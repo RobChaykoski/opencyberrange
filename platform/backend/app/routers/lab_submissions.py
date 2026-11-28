@@ -9,6 +9,12 @@ Which sections are required comes from the lab's own ``lab.yaml``
 (``evidence_required`` and ``analyst_finding_required``); no new lab schema
 keys are introduced here. The ``labs`` table has no column for either field,
 so the file is the only source until the sync job stores them.
+
+The instructor queue and grading endpoints live on ``admin_router``. ``Lab``
+has no tenant column, so grading scope derives from the course that assigns the
+lab: a platform ``admin`` grades anything, an ``institution_admin`` grades
+courses in their own institution, and an instructor grades only their own
+courses.
 """
 
 from __future__ import annotations
@@ -21,17 +27,26 @@ from pathlib import Path
 from typing import Any, Literal
 
 import yaml
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.api_errors import api_error
-from app.auth import get_current_active_user
+from app.auth import get_current_active_user, get_current_reporting_user
 from app.database import get_db
-from app.models import Lab, LabSession, LabSubmission, User
+from app.models import (
+    Course,
+    CourseLabAssignment,
+    Lab,
+    LabSession,
+    LabSubmission,
+    User,
+)
 from app.routers.curriculum import _is_lab_visible, get_accessible_exclusive_lab_ids
+from app.services.audit import AuditActions, log_admin_action
 
 router = APIRouter()
+admin_router = APIRouter()
 
 # API field name -> ORM column. The JSON columns stay canonical JSON text.
 _COLUMNS = {
@@ -43,6 +58,10 @@ _COLUMNS = {
 }
 _JSON_FIELDS = ("notebook", "timeline", "findings", "attack_mapping")
 _CONTENT_FIELDS = tuple(_COLUMNS)
+
+# States the instructor queue shows. A draft is the learner's working copy, so
+# it is neither listed nor gradeable.
+_GRADABLE_STATUSES = ("submitted", "graded")
 
 # lab.yaml ``evidence_required`` values -> the submission field they gate.
 # These are the section names in docs/LAB-SUBMISSION-OBJECT.md. Anything else
@@ -172,6 +191,14 @@ class SubmissionIn(BaseModel):
     findings: Any | None = None
     detection_text: str | None = Field(None, max_length=20000)
     attack_mapping: Any | None = None
+
+
+class GradeIn(BaseModel):
+    """Instructor grade. ``verdict_override`` corrects the learner's label."""
+
+    score: int = Field(..., ge=0, le=100)
+    feedback: str | None = Field(None, max_length=20000)
+    verdict_override: str | None = Field(None, max_length=64)
 
 
 def _visible_lab(db: Session, user: User, lab_id: int) -> Lab:
@@ -335,3 +362,156 @@ async def submit_my_submission(
     db.commit()
     db.refresh(row)
     return _payload(lab, row)
+
+
+# ─── Instructor queue and grading ────────────────────────────────────────────
+
+
+def _grades_lab(db: Session, user: User, lab_id: int) -> bool:
+    """True when the caller may read and grade this lab's submissions.
+
+    Course ownership is the authority because ``labs`` has no tenant column.
+    Platform ``admin`` grades any submission; otherwise the lab must be
+    assigned to a course the caller owns, or to a course in the caller's own
+    institution for ``institution_admin``. This mirrors the answer-key reveal
+    rule in ``routers/instructor.py`` and adds no new tenancy model.
+    """
+    if (getattr(user, "role", "") or "") == "admin":
+        return True
+    query = (
+        db.query(CourseLabAssignment.id)
+        .join(Course, Course.id == CourseLabAssignment.course_id)
+        .filter(CourseLabAssignment.lab_id == lab_id)
+    )
+    if (getattr(user, "role", "") or "") == "institution_admin":
+        query = query.filter(Course.institution_id == user.institution_id)
+    else:
+        query = query.filter(Course.instructor_id == user.id)
+    return query.first() is not None
+
+
+def _gradable_lab(db: Session, user: User, lab_id: int) -> Lab:
+    lab = db.query(Lab).filter(Lab.id == lab_id).first()
+    if lab is None:
+        raise api_error(404, "lab_not_found", "Exercise not found.")
+    if not _grades_lab(db, user, lab_id):
+        raise api_error(
+            403,
+            "submission_grading_denied",
+            "You do not grade submissions for this exercise.",
+        )
+    return lab
+
+
+def _grading_payload(lab: Lab, row: LabSubmission, learner: User | None) -> dict:
+    payload = _payload(lab, row)
+    payload.update(
+        {
+            "user_id": row.user_id,
+            "username": learner.username if learner else None,
+            "display_name": learner.display_name if learner else None,
+        }
+    )
+    return payload
+
+
+@admin_router.get("/labs/{lab_id}/submissions")
+async def list_lab_submissions(
+    lab_id: int,
+    status: Literal["submitted", "graded"] | None = None,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_reporting_user),
+):
+    """Submitted and graded work for one lab the caller may grade.
+
+    Drafts stay private to the learner. A caller without grading scope gets a
+    403 rather than a filtered page, so the response never reveals how many
+    submissions another instructor has.
+    """
+    lab = _gradable_lab(db, current_user, lab_id)
+    statuses = (status,) if status else _GRADABLE_STATUSES
+
+    rows = (
+        db.query(LabSubmission, User)
+        .join(User, User.id == LabSubmission.user_id)
+        .filter(
+            LabSubmission.lab_id == lab.id,
+            LabSubmission.status.in_(statuses),
+        )
+        .order_by(LabSubmission.submitted_at.desc(), LabSubmission.id.desc())
+        .all()
+    )
+    return {
+        "lab": {
+            "id": lab.id,
+            "slug": lab.slug,
+            "name": lab.name,
+            # The instructor rubric, authored in lab.yaml as assessment_criteria.
+            "assessment_criteria": _json_value(lab.assessment_criteria) or [],
+        },
+        "submissions": [
+            _grading_payload(lab, row, learner) for row, learner in rows
+        ],
+    }
+
+
+@admin_router.post("/submissions/{submission_id}/grade")
+async def grade_submission(
+    submission_id: int,
+    payload: GradeIn,
+    request: Request,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_reporting_user),
+):
+    """Score a submitted attempt. A regrade updates the row and is audited."""
+    row = db.query(LabSubmission).filter(LabSubmission.id == submission_id).first()
+    if row is None:
+        raise api_error(404, "submission_not_found", "No submission found.")
+    # A caller who may not grade this lab gets the same 404 as a missing row, so
+    # a submission id cannot be probed for existence.
+    if not _grades_lab(db, current_user, row.lab_id):
+        raise api_error(404, "submission_not_found", "No submission found.")
+    lab = db.query(Lab).filter(Lab.id == row.lab_id).first()
+    if row.status == "draft":
+        raise api_error(
+            409,
+            "submission_not_submitted",
+            "This submission is still a draft; the learner must submit it first.",
+        )
+
+    learner = db.query(User).filter(User.id == row.user_id).first()
+    previous_score = row.score
+    regrade = row.status == "graded"
+
+    row.graded_by_id = current_user.id
+    row.graded_at = _now()
+    row.score = payload.score
+    feedback = (payload.feedback or "").strip()
+    row.feedback = feedback or None
+    if payload.verdict_override is not None:
+        row.verdict = payload.verdict_override.strip() or None
+    row.status = "graded"
+    db.commit()
+    db.refresh(row)
+
+    # A grade is a judgment about a learner, so both the first mark and every
+    # regrade leave a record of who changed it and from what.
+    log_admin_action(
+        action=AuditActions.SUBMISSION_GRADED,
+        admin_user_id=current_user.id,
+        admin_username=current_user.username,
+        target_type="lab_submission",
+        target_id=row.id,
+        target_identifier=learner.username if learner else None,
+        details={
+            "lab_id": lab.id,
+            "lab_slug": lab.slug,
+            "learner_user_id": row.user_id,
+            "score": payload.score,
+            "previous_score": previous_score,
+            "regrade": regrade,
+            "verdict_override": payload.verdict_override,
+        },
+        ip_address=request.client.host if request.client else None,
+    )
+    return _grading_payload(lab, row, learner)

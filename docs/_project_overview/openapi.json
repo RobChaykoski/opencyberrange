@@ -2480,6 +2480,46 @@
         "title": "GpsRequest",
         "type": "object"
       },
+      "GradeIn": {
+        "description": "Instructor grade. ``verdict_override`` corrects the learner's label.",
+        "properties": {
+          "feedback": {
+            "anyOf": [
+              {
+                "maxLength": 20000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feedback"
+          },
+          "score": {
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Score",
+            "type": "integer"
+          },
+          "verdict_override": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Verdict Override"
+          }
+        },
+        "required": [
+          "score"
+        ],
+        "title": "GradeIn",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -10225,6 +10265,72 @@
         ]
       }
     },
+    "/api/admin/labs/{lab_id}/submissions": {
+      "get": {
+        "description": "Submitted and graded work for one lab the caller may grade.\n\nDrafts stay private to the learner. A caller without grading scope gets a\n403 rather than a filtered page, so the response never reveals how many\nsubmissions another instructor has.",
+        "operationId": "list_lab_submissions_api_admin_labs__lab_id__submissions_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lab_id",
+            "required": true,
+            "schema": {
+              "title": "Lab Id",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "submitted",
+                    "graded"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Status"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "List Lab Submissions",
+        "tags": [
+          "Lab submissions"
+        ]
+      }
+    },
     "/api/admin/labs/{lab_id}/toggle": {
       "post": {
         "description": "Enable or disable a lab",
@@ -12429,6 +12535,62 @@
         "summary": "Generate Stress Report Pdf",
         "tags": [
           "Admin"
+        ]
+      }
+    },
+    "/api/admin/submissions/{submission_id}/grade": {
+      "post": {
+        "description": "Score a submitted attempt. A regrade updates the row and is audited.",
+        "operationId": "grade_submission_api_admin_submissions__submission_id__grade_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "submission_id",
+            "required": true,
+            "schema": {
+              "title": "Submission Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GradeIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Grade Submission",
+        "tags": [
+          "Lab submissions"
         ]
       }
     },
