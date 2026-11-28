@@ -40,7 +40,9 @@ changes only raise the scripting bar.
 | `malware-1-5-inetsim-c2-detection` (Halcyon) | 9.3 | Live capture, INetSim, tap topology | `strings` shortcut; reasoning unmeasured | Beacon characterisation, detection content, baseline question, timeline |
 | `malware-1-6-email-attachment-analysis` (Halcyon) | 9.4 | Multi-source correlation, MIME | SPF/DKIM/DMARC not assessed; no verdict | Analyst verdict schema, auth table, mail-gateway controls, user impact |
 | `malware-1-7-embedded-js-worddoc-inetsim` (Halcyon) | 9.6 | Document → JS → DNS → HTTP → tap evidence chain; DOCX internals | `strings` bypass; beacon reasoning and timeline unmeasured | IOC report, detection rule, ATT&CK reasoning; **model lab for future content** |
-| `malware-2-1-pe-header-analysis` (Halcyon) | 9.0 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test, timestamp interpretation, YARA rule, risk scoring |
+| `malware-2-1-pe-header-analysis` (Halcyon) | 9.3 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test (`0x1000`), timestamp interpretation, YARA rule, risk scoring |
+| `malware-2-2-yara-fundamentals` | 8.7 | YARA scope, honest limits | No investigation; exact match only | Partial-match decoys, second rule, `$a and $b`; treat as the detection-engineering entry, not malware analysis |
+| `malware-2-3-yara-incident-triage` | 9.3 | Match → log correlation; detections are leads | One file, one log entry; timeline unmeasured | Multiple matching events, a false lead, timeline correlation, analyst evidence note |
 | `ot-2-1-s7comm-register-access` (Trailline) | — | S7/DB read workflow | 2 checks; 45 min is low; hints give commands | 10 checks, 60 min, staged hints, notebook artifacts |
 | `ot-3-1-ics-pcap-forensics` | — | TRITON/IEC-104/GOOSE breadth | Flag in analyst env; tests prove mechanics only | Flag removed from container (done), notebook/timeline/detection/ATT&CK requirements (done), staged walkthroughs (platform) |
 
@@ -65,4 +67,6 @@ When the submission object lands, the email lab requires:
 2. Email lab verdict schema; Ghidra function/XREF evidence; C2 base64 payload.
 3. EICAR decoy/logs/ticket; PE entry-point and timestamp questions.
 4. S7 QA expansion and staged hints.
-5. Staged walkthroughs (unlock hints after evidence) as a platform feature.
+5. YARA false-positive decoys, second rule, and boolean condition; assess whether
+   it should seed a detection-engineering track rather than stay under malware.
+6. Staged walkthroughs (unlock hints after evidence) as a platform feature.
