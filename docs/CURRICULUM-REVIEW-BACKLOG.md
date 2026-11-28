@@ -99,6 +99,45 @@ Proposal: give each assessment a distinct required path — for example:
 If differentiation is not possible, retire one of the three rather than ship a
 third variation of the same exercise.
 
+## Findings to labs
+
+Every security finding in this repository should be able to become a lab. The
+loop is: find the defect, write the lab that recreates the misconception, use
+the fix as the debrief. A lab written from a real finding teaches judgment
+rather than a command sequence.
+
+Template for a findings-derived lab:
+
+| Element | Rule |
+|---|---|
+| Scenario | A believable operational mistake, not a puzzle |
+| Artifact | The vulnerable config, binary, backup, status code, or secret |
+| Intended path | Evidence → hypothesis → validation |
+| Decoy | One plausible thing that does not work, so judgment matters |
+| Debrief | The control that prevents it and the signal that detects it |
+| Grade | Findings and chain, not only the flag |
+
+### Proposed: HTTP status-code trust (`web-1-x-http-status-trust`)
+
+From the 403/404 walkthrough. Teaches that a status code is a routing hint, not
+a security boundary.
+
+- `/secret-panel` → 403 from a header check that trusts `X-Forwarded-For`; the
+  correct control is to derive the client from the proxy connection, not the
+  header.
+- `/api/v1/user` → 404 on GET, 200 on `/api/v1/user/1`; a 404 can mean "wrong
+  method or shape", not "absent".
+- `/api/v1/admin` → 403 for every variant: the decoy, so fuzzing alone fails.
+- Flag behind the correct record; the report asks which status code lied and
+  why, plus the proxy rule and the deny-by-default control.
+
+### Other candidates from the register
+
+- Backup exposure and weak service credentials (from `linux-9-1`).
+- Flag shipped in a container environment (from the pcap lab review).
+- Tenant-boundary confusion (from the submission-object work).
+- Trusting `X-Forwarded-For` in logs (from the rate-limit middleware).
+
 ## Per-lab verdict schema (email lab)
 
 When the submission object lands, the email lab requires:
