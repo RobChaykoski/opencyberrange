@@ -89,19 +89,19 @@ hints:
   - text: |
       You have sudo access. Start by searching common data directories:
       /var/backups, /opt, and hidden dotfiles. Look for files with unusual
-      extensions (.b64, .gpg) and hidden directories. The command
-      find / -name ".*" -type f 2>/dev/null can reveal concealed files.
+      extensions (.b64, .gpg) and hidden directories.
     unlock_after_minutes: 15
   - text: |
-      Token 1 is in a base64-encoded file under /var/backups/obsidian/.
-      Token 2 is locked in a GPG-encrypted archive under /opt/obsidian/data/ -
-      check the operator's shell history for the decryption passphrase.
-      Token 3 is hex-encoded inside a hidden dotfile under /opt/obsidian/.
+      Three artifacts use three different protections: one is encoded, one is
+      encrypted, one is hex-encoded. Encoding is reversible by anyone; encryption
+      is only reversible with the key material. Decide which is which before you
+      try to read them.
     unlock_after_minutes: 25
   - text: |
-      1. base64 -d /var/backups/obsidian/export.b64 and look for the assessment_marker value
-      2. Check ~/.bash_history for the gpg command with --passphrase, then run it
-      3. cat /opt/obsidian/.cache/.data_store | xxd -r -p
+      Match each artifact to its encoding and reverse it. For the encrypted
+      archive, the operator's shell history shows how it was produced and what
+      protects it - use that, do not guess. Then classify each protection: what it
+      conceals, and what it does not protect against.
     unlock_after_minutes: 35
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."

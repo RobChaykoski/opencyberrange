@@ -96,19 +96,16 @@ hints:
       The encryption method matters. Not all files use the same tool.
     unlock_after_minutes: 10
   - text: |
-      Check the .bash_history file in the departed employee's home directory.
-      It reveals that Marcus used openssl enc (not GPG) to encrypt his files.
-      The company's passphrase recovery policy is in /etc/company-policy/.
-      The passphrase follows a specific format combining company data with
-      employee information.
+      Check the shell history in the departed employee's home directory. It shows
+      which tool encrypted the files and with which options. The company's
+      passphrase recovery policy is in /etc/company-policy/. The passphrase
+      follows a format that combines company data with employee information.
     unlock_after_minutes: 18
   - text: |
-      The passphrase format from /etc/company-policy/encryption-standard.txt is:
-      {Company_Prefix}-{Employee_ID}-{Year}
-      Marcus's employee ID is in /home/mwebb/employee-record.txt (EMP-4471).
-      The company prefix is CryptoVault. Assemble: CryptoVault-EMP-4471-2025
-      Then decrypt: openssl enc -aes-256-cbc -d -pbkdf2 -in audit_backup.enc
-      -out audit.txt -pass pass:CryptoVault-EMP-4471-2025
+      Assemble the passphrase from the policy format and the employee record.
+      Confirm the cipher and options from the history entry, decrypt the archive,
+      and record how each source contributed to the recovery. A recovered
+      passphrase is only defensible if you can show the derivation.
     unlock_after_minutes: 25
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."

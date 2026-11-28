@@ -104,9 +104,10 @@ hints:
       Also check the home directory for assessment tokens.
     unlock_after_minutes: 25
   - text: |
-      Use curl to query the core API. The endpoint is on port 8080 at the /api/vault
-      path. You need to pass the API key in an X-API-Key header. Combine all three
-      tokens in the format: first_second_third to build the flag.
+      The gateway configuration names the endpoint, the port, and the header the
+      service expects for authentication. Query the core API from the application
+      server using those values, then combine the three tokens in the order the
+      brief specifies.
     unlock_after_minutes: 35
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."

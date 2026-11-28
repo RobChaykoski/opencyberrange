@@ -88,19 +88,19 @@ hints:
   - text: |
       Start by exploring the filesystem for backup files. Common backup
       locations include /opt, /var/backups, /tmp, and home directories.
-      Look for files named shadow, passwd, or anything with .bak extension.
+      Look for files named shadow, passwd, or anything with a .bak extension.
     unlock_after_minutes: 8
   - text: |
-      There's a backup of /etc/shadow at /opt/ironforge/backups/shadow.bak.
-      It's world-readable (the vulnerability). Copy the hashes and crack
-      them with john: john --wordlist=/usr/share/wordlists/rockyou.txt shadow.bak
-      Focus on the sysadmin user - their password is weak.
+      A copy of the password database is readable outside its normal location -
+      that readable copy is the vulnerability, regardless of what the hashes
+      contain. Treat it as evidence: record the path, owner, and permissions
+      before you crack anything.
     unlock_after_minutes: 18
   - text: |
-      Crack the shadow.bak file with john. The sysadmin password is "dragon".
-      Switch to the sysadmin account: su sysadmin (password: dragon).
-      Then read /home/sysadmin/flag.txt for the second flag part.
-      The first part is in the backup directory alongside the shadow file.
+      Use a wordlist against the copied hashes and let the tool report the
+      weakest account. The human administrator account is the target, not a
+      service account. Verify the recovered credential by switching to that
+      account, then read the marker in its home directory.
     unlock_after_minutes: 26
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
