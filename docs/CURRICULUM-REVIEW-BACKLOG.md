@@ -79,8 +79,25 @@ changes only raise the scripting bar.
 | `linux-midterm-3-blind-penetration-test` | 9.7 | Directory traversal → config exposure → credentials → pivot; realistic info-disclosure entry | Direct attacker → backend removes the pivot; reuses SUID `find`; "blind" overclaims; hints are an answer key | Force web → backend reachability, vary the escalation (sudo/cron/capability), rename to limited-knowledge assessment, and require the pentest report |
 | `linux-final-1-branch-office-practice` | 9.3 | Exam rehearsal across SNMP/SMB/web; repetition builds confidence | SQLi is a one-line bypass; hints contradict closed-book | Grade the findings/report, deepen the web phase (discovery → parameter → SQLi), and keep hints off in exam mode |
 | `linux-final-2-clinic-final` | 9.6 | No workbook or hints; independent execution; PHI impact | Nearly identical to the practice exam; SQLi remains a one-line bypass | Differentiate the exam from the practice lab, add decoy shares/directories, deepen the web phase, and grade the findings report |
+| `linux-final-3-architecture-mock` | 9.2 | Reordered token sequence defeats position memorisation | Third repetition of SNMP → SMB → SQLi; same bypass; SNMP is one field | Assign distinct required paths per assessment (or retire one), deepen SNMP (multiple OIDs, misleading values), and grade findings with a weighted rubric |
 | `ot-2-1-s7comm-register-access` (Trailline) | — | S7/DB read workflow | 2 checks; 45 min is low; hints give commands | 10 checks, 60 min, staged hints, notebook artifacts |
 | `ot-3-1-ics-pcap-forensics` | — | TRITON/IEC-104/GOOSE breadth | Flag in analyst env; tests prove mechanics only | Flag removed from container (done), notebook/timeline/detection/ATT&CK requirements (done), staged walkthroughs (platform) |
+
+## Assessment sequencing
+
+Three assessment labs now share one chain: `linux-final-1-branch-office-practice`,
+`linux-final-2-clinic-final`, and `linux-final-3-architecture-mock` all require
+SNMP → SMB → SQLi with the same one-line bypass. Reordering the token sequence
+is not differentiation; it tests memory of the order rather than transfer.
+
+Proposal: give each assessment a distinct required path — for example:
+
+- practice: SNMP → SMB → SQLi (the taught baseline);
+- final: web discovery → credentials → NSE or history analysis;
+- mock: a decoy-heavy, multi-path engagement with a weighted rubric.
+
+If differentiation is not possible, retire one of the three rather than ship a
+third variation of the same exercise.
 
 ## Per-lab verdict schema (email lab)
 
