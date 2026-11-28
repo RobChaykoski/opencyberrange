@@ -159,6 +159,7 @@ COVERED_FILES = [
     "scripts/lab_harness.py",
     "scripts/audit-publication.py",
     "scripts/audit-privacy-exclusions.py",
+    "scripts/check-wiki-csp-hashes.py",
     "platform/tester/Dockerfile",
     "platform/tester/manifest.schema.json",
     "platform/frontend/package.json",
