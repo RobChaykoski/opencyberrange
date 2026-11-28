@@ -49,6 +49,7 @@ changes only raise the scripting bar.
 | `forensics-2-3-topology-forensics-independent` | 9.4 | Decoy service forces verification; report required | Decoy is labelled in its status output | Make both services plausible (`records-01`/`records-02`), evidence-chain table, competing paths as a Level 3 |
 | `forensics-3-1-live-linux-memory` | 9.7 | Acquisition before analysis; AVML; chain of custody | Hints reveal `strings`; Volatility underused; no process attribution | Require the PID that owned the environment, a second secret (`API_TOKEN`), and an acquisition timeline (access/AVML/hash/transfer/analyse) |
 | `linux-1-1-ssh-service-detection` | 7.8 | Nmap/SSH fundamentals for absolute beginners | Command → flag; no analysis; one service | Asset-inventory table, version/vulnerability assessment, multiple services, SOC 2 control recommendations; legacy refresh |
+| `linux-1-2-multi-service-discovery` | 8.6 | Split flag across FTP/HTTP; service interaction; anonymous-FTP realism | Tool-focused; SOC 2 context unused; every service matters | Grid the asset inventory, add a decoy service, rank remediation (anonymous FTP first) with justification |
 | `ot-2-1-s7comm-register-access` (Trailline) | — | S7/DB read workflow | 2 checks; 45 min is low; hints give commands | 10 checks, 60 min, staged hints, notebook artifacts |
 | `ot-3-1-ics-pcap-forensics` | — | TRITON/IEC-104/GOOSE breadth | Flag in analyst env; tests prove mechanics only | Flag removed from container (done), notebook/timeline/detection/ATT&CK requirements (done), staged walkthroughs (platform) |
 
