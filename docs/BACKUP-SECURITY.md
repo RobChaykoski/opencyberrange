@@ -38,6 +38,10 @@ the host and the `backups_data` volume are encrypted at rest.
   prunes only its own filename patterns.
 - Off-host copies require `BACKUP_GPG_RECIPIENT`; a plaintext off-host copy
   requires the explicit `BACKUP_ALLOW_PLAINTEXT=1`.
+- Encryption is fail-closed. The script rejects a recipient with no encryption
+  capability **before** dumping, aborts when any file fails to encrypt, and
+  rejects an empty ciphertext. The release tag key is signing-only and is
+  refused with a clear message.
 - Admin snapshots are pruned after `OCR_BACKUP_RETENTION_DAYS` (default 30).
   Host snapshots default to 14 days.
 
@@ -96,3 +100,19 @@ writing with an owner and an expiry.
 - [Deployment runbook](DEPLOYMENT-RUNBOOK.md)
 - `scripts/backup-production.sh`
 - `platform/backend/app/services/backups.py`
+
+## Verification
+
+Exercised on the development host on 28 November 2026:
+
+- The release tag key (signing-only) is rejected before the dump with
+  "has no encryption capability".
+- An encryption-capable test key encrypted the dump, ledger, env, and
+  checksums; the ciphertext decrypted to a **4.0 MB** archive that
+  `pg_restore -l` listed as **2,037 objects**.
+- A deliberately broken recipient fails the run; plaintext is never handed to
+  an off-host destination in place of the ciphertext.
+
+Still an operator control: local snapshots are plaintext by design, so the
+host and `backups_data` volume must be encrypted at rest, and a full restore
+drill remains part of onboarding.
