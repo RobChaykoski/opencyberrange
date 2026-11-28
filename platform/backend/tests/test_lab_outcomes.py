@@ -8,6 +8,8 @@ from pathlib import Path
 
 import yaml
 
+from app.services.competency_contract import load_contracts
+
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "platform/backend/app/data"
 OUTCOMES = DATA / "lab-outcomes.yaml"
@@ -37,7 +39,7 @@ def test_every_lab_has_a_complete_outcome_contract():
     labs = document.get("labs") or {}
     slugs = {path.parent.name for path in LABS.rglob("lab.yaml")}
     assert set(labs) == slugs
-    assert len(labs) == 223
+    assert len(labs) == len((load_contracts().get("labs") or {}))
     for slug, entry in labs.items():
         assert entry["track"], slug
         assert entry["difficulty"] in {"beginner", "intermediate", "advanced", "expert", "unknown"}

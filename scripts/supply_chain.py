@@ -160,6 +160,7 @@ COVERED_FILES = [
     "scripts/audit-publication.py",
     "scripts/audit-privacy-exclusions.py",
     "scripts/check-wiki-csp-hashes.py",
+    "scripts/check-lab-counts.py",
     "platform/tester/Dockerfile",
     "platform/tester/manifest.schema.json",
     "platform/frontend/package.json",

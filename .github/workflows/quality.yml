@@ -70,6 +70,9 @@ jobs:
       - name: Verify lab test manifests are current
         run: python scripts/generate-lab-manifests.py --check
 
+      - name: Verify published lab counts match the tree
+        run: python scripts/check-lab-counts.py --check
+
       - name: Validate lab test contracts
         run: python scripts/lab_harness.py --validate-all
 

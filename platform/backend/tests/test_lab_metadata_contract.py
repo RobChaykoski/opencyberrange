@@ -13,6 +13,7 @@ from jsonschema import Draft202012Validator
 REPO = Path(__file__).resolve().parents[3]
 SCHEMA = REPO / "platform" / "backend" / "lab_metadata.schema.json"
 LABS = REPO / "platform" / "labs"
+MANIFESTS = REPO / "platform" / "tester" / "manifests"
 VALIDATOR = REPO / "scripts" / "validate_lab_metadata.py"
 
 
@@ -28,7 +29,10 @@ def _first_lab() -> dict:
 def test_every_lab_matches_the_contract():
     validator = _validator()
     files = sorted(LABS.rglob("lab.yaml"))
-    assert len(files) == 223
+    # Compare sources rather than a pinned number; docs/COUNTS.md is the one
+    # place that publishes the count and scripts/check-lab-counts.py gates it.
+    assert len(files) > 0
+    assert len(files) == len(list(MANIFESTS.glob("*.yaml")))
     failures = []
     for path in files:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
