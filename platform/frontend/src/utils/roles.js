@@ -3,7 +3,7 @@
  * Roles: student < instructor < admin
  */
 
-const ROLE_HIERARCHY = { student: 0, instructor: 1, admin: 2 }
+const ROLE_HIERARCHY = { student: 0, institution_admin: 1, instructor: 1, admin: 2 }
 
 export function getUserRole() {
   try {

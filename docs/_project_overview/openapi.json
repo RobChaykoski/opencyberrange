@@ -28200,6 +28200,52 @@
         ]
       }
     },
+    "/api/labs/{lab_id}/submission/requirements": {
+      "get": {
+        "description": "What the lab asks for, without creating the learner's draft row.\n\nThe learner view calls this before rendering the form so a lab that only\ngrades its flag does not show an empty notebook. It reads the same lab.yaml\nthe submission object and the instructor queue use.",
+        "operationId": "get_submission_requirements_api_labs__lab_id__submission_requirements_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "lab_id",
+            "required": true,
+            "schema": {
+              "title": "Lab Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Submission Requirements",
+        "tags": [
+          "Lab submissions"
+        ]
+      }
+    },
     "/api/labs/{lab_id}/submission/submit": {
       "post": {
         "description": "Validate the required sections and mark the submission as submitted.",

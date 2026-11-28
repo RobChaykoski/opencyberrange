@@ -71,6 +71,29 @@ def other_headers(client, db_session):
 def test_draft_save_and_read(client, auth_headers, test_user, test_lab, db_session):
     assert _get(client, auth_headers, test_lab.id).status_code == 404
 
+    # The requirements endpoint answers before a row exists and never creates
+    # one. The test lab has no lab.yaml, so the notebook fallback applies.
+    resp = client.get(
+        f"/api/labs/{test_lab.id}/submission/requirements", headers=auth_headers
+    )
+    assert resp.status_code == 200, resp.text
+    assert resp.json() == {
+        "required_sections": ["notebook"],
+        "notebook_required": True,
+        "report_questions": [],
+        "assessment_criteria": [],
+    }
+    assert _get(client, auth_headers, test_lab.id).status_code == 404
+    assert (
+        db_session.query(LabSubmission)
+        .filter(
+            LabSubmission.user_id == test_user.id,
+            LabSubmission.lab_id == test_lab.id,
+        )
+        .count()
+        == 0
+    )
+
     notebook = {"finding": "The document beacons to c2.test every 60s."}
     resp = _put(
         client,
@@ -179,6 +202,42 @@ def test_invalid_json_string_is_rejected(client, auth_headers, test_lab):
     resp = _put(client, auth_headers, test_lab.id, notebook="{not json")
     assert resp.status_code == 400
     assert "JSON" in resp.json()["detail"]
+
+
+def test_requirements_read_lab_yaml(client, auth_headers, test_lab, monkeypatch):
+    """Requirements and rubric come from the lab.yaml loader, not a new table."""
+    from app.routers import lab_submissions
+
+    monkeypatch.setattr(
+        lab_submissions,
+        "_load_lab_yaml",
+        lambda _slug: {
+            "evidence_required": ["flag", "artifact", "timeline"],
+            "report_questions": ["Which artifact supports your timeline?"],
+            "assessment_criteria": ["Submit the correct flag.", "Explain the timeline."],
+        },
+    )
+    lab_submissions._lab_requirements.cache_clear()
+    lab_submissions._lab_assessment_criteria.cache_clear()
+    try:
+        resp = client.get(
+            f"/api/labs/{test_lab.id}/submission/requirements", headers=auth_headers
+        )
+        assert resp.status_code == 200, resp.text
+        body = resp.json()
+        # "flag" is the solvability check, not a submission section.
+        assert body["required_sections"] == ["notebook", "timeline"]
+        assert body["notebook_required"] is True
+        assert body["report_questions"] == ["Which artifact supports your timeline?"]
+        assert body["assessment_criteria"] == [
+            "Submit the correct flag.",
+            "Explain the timeline.",
+        ]
+        # Reading the requirements did not create a draft row.
+        assert _get(client, auth_headers, test_lab.id).status_code == 404
+    finally:
+        lab_submissions._lab_requirements.cache_clear()
+        lab_submissions._lab_assessment_criteria.cache_clear()
 
 
 # ─── Instructor queue and grading ────────────────────────────────────────────

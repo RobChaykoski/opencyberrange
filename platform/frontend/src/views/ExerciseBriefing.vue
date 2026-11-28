@@ -17,6 +17,20 @@
         >
           Print briefing
         </button>
+        <router-link
+          v-if="state === 'ready'"
+          :to="notebookLink"
+          class="btn btn--secondary btn--sm"
+        >
+          Evidence notebook
+        </router-link>
+        <router-link
+          v-if="state === 'ready' && canGrade"
+          :to="gradeLink"
+          class="btn btn--secondary btn--sm"
+        >
+          Grade submissions
+        </router-link>
         <router-link :to="backLink" class="btn btn--secondary btn--sm">
           Back to exercise
         </router-link>
@@ -66,6 +80,27 @@ const hostnames = ref([])
 const hints = ref([])
 
 const labId = computed(() => Number(route.query.labId || 0))
+
+// Roles are read from the cached session, the same way App.vue and the router
+// guards decide access. The grading route itself repeats the check with
+// requiresInstructor, so this only controls whether the link is offered.
+const userRole = computed(() => {
+  try {
+    return JSON.parse(localStorage.getItem('user') || '{}').role || ''
+  } catch {
+    return ''
+  }
+})
+const canGrade = computed(() => ['instructor', 'institution_admin', 'admin'].includes(userRole.value))
+
+const notebookLink = computed(() => ({
+  name: 'LabSubmission',
+  params: { labId: String(labId.value) },
+}))
+const gradeLink = computed(() => ({
+  name: 'SubmissionQueue',
+  params: { labId: String(labId.value) },
+}))
 
 // Keep the workbook URL reactive: App.vue loads the wiki origin from
 // /api/config/public after the route mounts, so computing this once in
