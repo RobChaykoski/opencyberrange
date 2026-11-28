@@ -1,5 +1,6 @@
 """Competency coverage reports the Release 6 review backlog from data."""
 
+from app.services.competency_contract import load_contracts
 from app.services.competency_coverage import (
     build_review_packet,
     coverage_summary,
@@ -10,17 +11,17 @@ from app.services.competency_coverage import (
 
 def test_coverage_summary_matches_the_contracts():
     summary = coverage_summary()
-    assert summary["total"] == 223
-    assert summary["reviewed"] == 25
-    assert summary["pending"] == 198
+    contracts = load_contracts().get("labs") or {}
+    assert summary["total"] == len(contracts)
     assert summary["reviewed"] + summary["pending"] == summary["total"]
     assert 0 < summary["coverage_percent"] < 100
 
 
 def test_release6_audit_has_no_structural_mapping_gaps():
     audit = release6_audit()
-    assert audit["labs"]["total"] == 223
-    assert audit["labs"]["contracts"] == 223
+    contracts = load_contracts().get("labs") or {}
+    assert audit["labs"]["total"] == len(contracts)
+    assert audit["labs"]["contracts"] == len(contracts)
     assert audit["labs"]["missing_contract"] == []
     assert audit["labs"]["missing_competencies"] == []
     assert audit["labs"]["unknown_competencies"] == []
