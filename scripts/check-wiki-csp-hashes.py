@@ -27,11 +27,33 @@ import re
 import subprocess
 import sys
 import tempfile
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.S | re.I)
-HANDLER_RE = re.compile(r"\son[a-z]+\s*=", re.I)
+SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
+
+
+class InlineHandlerCounter(HTMLParser):
+    """Count on* attributes without regex-matching HTML."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.handlers = 0
+
+    def handle_starttag(self, tag, attrs) -> None:
+        self.handlers += sum(
+            1 for name, _ in attrs if name.lower().startswith("on")
+        )
+
+    def handle_startendtag(self, tag, attrs) -> None:
+        self.handle_starttag(tag, attrs)
+
+
+def count_inline_handlers(text: str) -> int:
+    counter = InlineHandlerCounter()
+    counter.feed(text)
+    return counter.handlers
 
 
 def scan_site(root: Path) -> tuple[set[str], int, int]:
@@ -46,7 +68,7 @@ def scan_site(root: Path) -> tuple[set[str], int, int]:
         hashes.update(
             hashlib.sha256(body.encode("utf-8")).hexdigest() for body in bodies
         )
-        handlers += len(HANDLER_RE.findall(text))
+        handlers += count_inline_handlers(text)
     return hashes, pages, handlers
 
 
@@ -97,7 +119,7 @@ def main() -> int:
         print(f"building {config} -> {site_dir}")
         try:
             build(config, site_dir)
-        except subprocess.CalledProcessError as exc:
+        except subprocess.CalledProcessError:
             print(f"ERROR: mkdocs build failed for {config}", file=sys.stderr)
             return 2
         roots.append(site_dir)
