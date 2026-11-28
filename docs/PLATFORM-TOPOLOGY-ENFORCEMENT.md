@@ -1,0 +1,148 @@
+# Platform-enforced lab topology
+
+Status: **decided, phase 1 implemented (contract + audit)**. The runtime
+conversion of individual labs is phase 2.
+
+## The problem
+
+Every lab declares a `topology` block with nodes and edges. An edge whose
+`access` is `internal` or `routed` is a claim about the scenario: the learner is
+supposed to reach that tier only through the preceding host. Nothing enforces
+the claim.
+
+At spawn the platform creates one bridge per session
+(`lab_<user>_<slug>`) and attaches every compose service to it with a static
+`10.<second>.<third>.<ip_offset>` address
+(`platform/backend/app/services/docker_manager.py`). The student container and
+the test harness join the same bridge. A learner can therefore skip the pivot
+and reach the protected host directly. The story says "pivot"; the network says
+"flat".
+
+This is the systemic finding in `docs/CURRICULUM-REVIEW-BACKLOG.md`: the tests
+grade the artifact, not the method. A hint that says "pivot" is not a topology.
+
+## The mechanism
+
+Two pieces already exist and do not need new runtime code:
+
+1. **Opt-out from the student bridge.** A compose service labelled
+   `ocr_lab_net: "false"` is skipped by the spawn override and by the
+   post-start `network.connect` loop. It stays only on the networks its own
+   compose file declares.
+2. **A named student network.** The spawn environment exports
+   `NETWORK_NAME=lab_<user>_<slug>`. Compose interpolates it, so a lab can
+   attach its entry service to the same bridge the student uses under the
+   `default` key.
+
+The lab therefore declares tier networks and attaches each service to exactly
+the tiers it belongs to:
+
+```yaml
+services:
+  host-a:                      # entry: student + first hop
+    networks: [default, tier-ab]
+
+  host-b:                      # second hop: reachable only from host-a
+    labels:
+      ip_offset: "32"
+      ocr_lab_net: "false"
+    networks: [tier-ab, tier-bc]
+
+  host-c:                      # third hop: reachable only from host-b
+    labels:
+      ip_offset: "48"
+      ocr_lab_net: "false"
+    networks: [tier-bc]
+
+networks:
+  tier-ab:
+  tier-bc:
+```
+
+`default` is the per-session student bridge created by the platform. The two
+tier networks are private to the compose project. The student container joins
+only `default`, so `host-b` and `host-c` have no route from it; `host-a` does,
+and forwards or proxies the rest.
+
+Top-level `x-ocr-enforce-topology: true` marks a lab as converted. The contract
+gate rejects a marked lab whose protected services are still on `default`, or
+whose tier services do not form a connected path from the entry.
+
+## Invariants
+
+A lab marked `x-ocr-enforce-topology` must satisfy all of:
+
+1. At least one service is on `default`; at least one service is not.
+2. No `ocr_lab_net: "false"` service declares `default` in its networks.
+3. Every protected service is attached to a declared non-default network.
+4. Every tier network is shared by at least two services, and the
+   service-network graph connects every service to a `default`-attached entry.
+5. The lab's `topology` edges are consistent with the graph: an `internal` edge
+   `A -> B` has a tier network whose only members are `A`, `B`, and any
+   router/forwarder explicitly declared between them.
+6. Every declared node's `ip_offset` maps to a compose service.
+
+`scripts/check-lab-topology.py --check` enforces 1-4 and 6 for marked labs and
+validates the metadata contract for all labs. `--audit` reports unenforced
+claims across the tree and writes
+`docs/TOPOLOGY-ENFORCEMENT-REPORT.md`.
+
+## Consequence for tests
+
+The harness runs from the tester container on `default`. After conversion it
+can reach only the entry host. Test steps that currently do
+`ssh {target.host-b}` must run through the entry host, for example:
+
+```yaml
+- name: "Reach host-b through host-a"
+  command: >-
+    sshpass -p '{cred.teller.pass}' ssh -o StrictHostKeyChecking=no
+    {cred.teller.user}@{target.host-a}
+    "sshpass -p '{cred.appuser.pass}' ssh -o StrictHostKeyChecking=no
+    {cred.appuser.user}@{target.host-b} 'whoami'"
+  expect: "appuser"
+```
+
+This is the point: the test now exercises the same path the learner must take.
+A test that cannot pivot is evidence that the topology is not real.
+
+## Migration
+
+The audit lists the claims. The first batch, by story dependency:
+
+| Lab | Claim today |
+|---|---|
+| `linux-4-1-credential-pivot-attack` | database server is directly reachable |
+| `linux-4-3-three-hop-pivot` | already declares internal hops; runtime is flat |
+| `linux-5-5-capstone-ctf` | web, app, and datastore all direct |
+| `linux-5-7-black-box-ctf` | all four hosts are declared `direct`; the chain is not even claimed yet |
+| `linux-9-1-meridian-data-breach-assessment` | database is direct |
+| `linux-midterm-2-full-penetration-test` | attacker can reach the core server |
+| `linux-midterm-3-blind-penetration-test` | attacker can reach the backend |
+
+Device-topology labs (`network-12-*`, `forensics-2-2`, `forensics-2-3`) use
+`x-ocr-topology`; they already get point-to-point /29 links from
+`topology_engine.py`. They are out of scope until the engine stops attaching
+their nodes to the student bridge as well.
+
+The audit can only see claims the metadata makes. `linux-5-7-black-box-ctf`
+declares all four attacker edges as `direct`, so its chain has to be declared
+before it can be enforced; that is a metadata correction, not a runtime gap.
+
+## Rollout
+
+1. **Contract and audit (done).** `check-lab-topology.py`, CI `--check`, report
+   generation.
+2. **One pilot.** Convert `linux-4-3-three-hop-pivot`: tier networks, entry
+   service on `default`, harness steps pivoted through `host-a`, live spawn on
+   development, verify from the student container that `host-b` and `host-c`
+   are unreachable directly.
+3. **Batch.** Convert the remaining six labs in the table, one PR per lab group,
+   each with a live spawn check.
+4. **Ratchet.** Turn on `--fail-on-unenforced` in CI so a new lab cannot claim
+   an internal edge without a tier network.
+5. **Device labs.** Teach `topology_engine.py` to keep topology nodes off the
+   student bridge, with the entry node explicitly attached.
+
+Phase 2 changes learner-visible behaviour and must be verified on a running
+range before release. It is not part of the 5.61.0 line.

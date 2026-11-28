@@ -73,6 +73,9 @@ jobs:
       - name: Verify published lab counts match the tree
         run: python scripts/check-lab-counts.py --check
 
+      - name: Validate the lab topology contract
+        run: python scripts/check-lab-topology.py --check
+
       - name: Validate lab test contracts
         run: python scripts/lab_harness.py --validate-all
 
