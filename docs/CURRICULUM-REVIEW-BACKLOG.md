@@ -1,0 +1,67 @@
+# Curriculum review backlog
+
+Pilot reviews of the malware and OT labs, and the changes they imply. This page
+exists so the feedback is tracked in the repository instead of a chat thread.
+
+Status: **intake**. No item here is a release blocker; the platform item is a
+prerequisite for the assessment changes.
+
+## The systemic finding
+
+Every reviewed lab is strong on scenario and workflow, and every one has the
+same weakness: **the automated tests grade the artifact, not the method.**
+`strings`, a scripted XOR, or a grep can produce the marker; the tests prove
+the sample is solvable, not that the learner reasoned. The metadata already
+lists `timeline`, `interpretation`, and `report`; nothing collects or grades
+them.
+
+### Platform prerequisite
+
+Add a lab submission object so completion can require a graded artifact:
+
+- notebook entry: finding, evidence, confidence, alternative explanation,
+  recommended response;
+- timeline, detection rule, and ATT&CK mapping as first-class fields when the
+  lab requires them;
+- an instructor rubric per evidence type;
+- label automated tests as "sample solvable", not "learner assessed".
+
+One feature, adopted by every lab below. Until it exists, per-lab encoding
+changes only raise the scripting bar.
+
+## Reviews
+
+| Lab | Score | Strength | Gap | Action |
+|---|---|---|---|---|
+| `malware-1-1-eicar-triage` (Northwind) | 8.9 | Evidence handling, EICAR safety | Linear walkthrough; flag-only grading | Decoy attachment, mail-gateway/proxy logs, incident ticket, timeline, IOC table |
+| `malware-1-2-strings-static-analysis` | — | Static indicators | Not reviewed in this batch | — |
+| `malware-1-3-ghidra-static-reversing` (Halcyon) | 8.9 | Ghidra introduction, runtime vs. strings | Tests XOR the binary; no function-level evidence | Require function names, XOR key, call-path explanation, XREF question |
+| `malware-1-4-c2-pcap-wireshark` (Halcyon) | 9.1 | DFIR reconstruction, TLS noise | `strings` yields URI and flag | Base64 payload in JSON, stream reassembly, timeline, detection rule |
+| `malware-1-5-inetsim-c2-detection` (Halcyon) | 9.3 | Live capture, INetSim, tap topology | `strings` shortcut; reasoning unmeasured | Beacon characterisation, detection content, baseline question, timeline |
+| `malware-1-6-email-attachment-analysis` (Halcyon) | 9.4 | Multi-source correlation, MIME | SPF/DKIM/DMARC not assessed; no verdict | Analyst verdict schema, auth table, mail-gateway controls, user impact |
+| `malware-2-1-pe-header-analysis` (Halcyon) | 9.0 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test, timestamp interpretation, YARA rule, risk scoring |
+| `ot-2-1-s7comm-register-access` (Trailline) | — | S7/DB read workflow | 2 checks; 45 min is low; hints give commands | 10 checks, 60 min, staged hints, notebook artifacts |
+| `ot-3-1-ics-pcap-forensics` | — | TRITON/IEC-104/GOOSE breadth | Flag in analyst env; tests prove mechanics only | Flag removed from container (done), notebook/timeline/detection/ATT&CK requirements (done), staged walkthroughs (platform) |
+
+## Per-lab verdict schema (email lab)
+
+When the submission object lands, the email lab requires:
+
+| Field | Expected |
+|---|---|
+| Displayed sender | `billing@northwind-invoices.com` |
+| Envelope sender | differs from the displayed domain |
+| Reply-To | `it-support@halcyon-retail.co` (lookalike) |
+| SPF / DKIM / DMARC | fail / pass / fail, alignment failed |
+| Attachment | `.doc` that is HTML with JScript |
+| Verdict | phishing, high confidence |
+| Controls | DMARC enforcement, attachment sandboxing, user reporting |
+| User impact | script execution, staging, follow-on payload |
+
+## Order of work
+
+1. Platform submission object and rubric label for automated tests.
+2. Email lab verdict schema; Ghidra function/XREF evidence; C2 base64 payload.
+3. EICAR decoy/logs/ticket; PE entry-point and timestamp questions.
+4. S7 QA expansion and staged hints.
+5. Staged walkthroughs (unlock hints after evidence) as a platform feature.

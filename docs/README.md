@@ -76,6 +76,7 @@ group, a label set, a review cadence, and a storage/retention class.
 - [Wiki CSP hardening design](WIKI-CSP-HARDENING.md)
 - [TLS renewal runbook](TLS-RENEWAL.md)
 - [Monitoring and the dead-man switch](MONITORING.md)
+- [Curriculum review backlog](CURRICULUM-REVIEW-BACKLOG.md)
 - [Open-source readiness](OPEN-SOURCE-READINESS.md)
 - [Legal and institutional readiness](LEGAL-READINESS.md)
 - [Flag exposure](FLAG-EXPOSURE.md)
