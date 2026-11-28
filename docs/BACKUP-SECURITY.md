@@ -42,6 +42,10 @@ the host and the `backups_data` volume are encrypted at rest.
   capability **before** dumping, aborts when any file fails to encrypt, and
   rejects an empty ciphertext. The release tag key is signing-only and is
   refused with a clear message.
+- The recipient is supplied explicitly, so gpg runs with
+  `--trust-model always`; verify the key fingerprint out of band before
+  setting `BACKUP_GPG_RECIPIENT`. Encryption proves only that the chosen key
+  can read the archive.
 - Admin snapshots are pruned after `OCR_BACKUP_RETENTION_DAYS` (default 30).
   Host snapshots default to 14 days.
 
