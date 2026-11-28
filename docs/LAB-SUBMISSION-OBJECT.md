@@ -1,0 +1,96 @@
+# Lab submission object
+
+Status: **design.** Every lab review in `CURRICULUM-REVIEW-BACKLOG.md` converges
+on this: the automated tests prove the sample is solvable, but nothing collects
+or grades the reasoning the lab claims to teach.
+
+## Principle
+
+Separate two outcomes that are currently conflated:
+
+| Outcome | Evidence | Grading |
+|---|---|---|
+| Sample solvable | Automated `test.steps` | Machine, pass/fail |
+| Learner assessed | Notebook, timeline, findings, detection, mapping | Instructor rubric |
+
+A learner can hold a valid flag and an incomplete assessment. The UI and the
+gradebook must show both. Automated tests keep their current role but are
+labelled **"sample solvable"**, not "completed".
+
+## Data model
+
+`lab_submissions`
+
+| Column | Type | Notes |
+|---|---|---|
+| `id` | int PK | |
+| `user_id` | int FK | |
+| `lab_id` | int FK | |
+| `session_id` | int FK, nullable | ties the artifact to a lab run |
+| `status` | enum | `draft`, `submitted`, `graded` |
+| `verdict` | string, nullable | e.g. `phishing`, `production-host`, `critical` |
+| `confidence` | enum, nullable | `low`, `medium`, `high` |
+| `notebook_json` | text | finding, evidence, alternative explanation, recommended response |
+| `timeline_json` | text | `[{time, event, evidence}]` |
+| `findings_json` | text | `[{finding, severity, evidence}]` |
+| `detection_text` | text | Sigma / Suricata / Zeek |
+| `attack_mapping_json` | text | `[{tactic, technique, objective, impact}]` |
+| `submitted_at` | datetime | |
+| `graded_by_id` | int FK, nullable | |
+| `graded_at` | datetime, nullable | |
+| `score` | int, nullable | 0–100 |
+| `feedback` | text, nullable | |
+
+One row per learner per lab; resubmission overwrites the draft and increments an
+attempt counter.
+
+## What a lab requires
+
+Driven from existing `lab.yaml` fields, no new schema keys:
+
+- `evidence_required` selects the required sections (`artifact`, `timeline`,
+  `interpretation`, `report`, plus future `detection_rule`, `attack_mapping`).
+- `report_questions` become the notebook prompts.
+- `analyst_finding_required: true` makes the notebook mandatory.
+- `assessment_criteria` become the instructor rubric rows.
+
+Labs without `analyst_finding_required` keep the current flag-only behaviour, so
+this is opt-in per lab and backward compatible.
+
+## API
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/labs/{lab_id}/submission` | current learner draft/result |
+| `PUT` | `/api/labs/{lab_id}/submission` | save draft |
+| `POST` | `/api/labs/{lab_id}/submission/submit` | validate required fields, mark `submitted` |
+| `GET` | `/api/admin/labs/{lab_id}/submissions` | instructor queue (tenant-scoped) |
+| `POST` | `/api/admin/submissions/{id}/grade` | score, feedback, `graded` |
+
+Completion rule: `flagged` when the flag is accepted; `assessed` when the
+submission is graded at or above the lab's threshold. A course can require
+`assessed` rather than `flagged`.
+
+## UI
+
+- Lab page: "Evidence notebook" panel appears when the lab requires it.
+- Sections render from `evidence_required`; timeline and findings are small
+  editable tables, not free text.
+- The flag field stays, labelled "solvability check".
+- Instructor view: queue, rubric rows from `assessment_criteria`, score,
+  feedback. Reuse the existing reauth and audit patterns.
+
+## Rollout
+
+1. Migration and model, with `assessment_mode` off by default.
+2. API + tests (tenant isolation, required-field validation, regrade audit).
+3. UI for the three pilot labs: `malware-1-7-embedded-js-worddoc-inetsim`,
+   `forensics-1-1-windows-memory-volatility`, `malware-1-6-email-attachment-analysis`.
+4. Extend `audit-privacy-exclusions`-style gates: a lab marked
+   `analyst_finding_required` must define at least one rubric row.
+
+## Why this comes before more lab edits
+
+Fifteen reviews found the same gap. Rewriting labs without the submission object
+just moves the shortcut one step; the object makes the reasoning the grade, and
+the lab edits then become small, purposeful additions.
