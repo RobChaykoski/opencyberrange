@@ -178,7 +178,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "44c26f9d1eebe66cd688674a38a33871131cc142f499252f58865ba72f09c3a2"
+      "sha256": "0684d4752bb5c7c56f2fbce2ca7653398d69288e6973270d9c5d719b4eec49f7"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -748,7 +748,7 @@
       ]
     },
     "linux-3-3-suid-maze": {
-      "content_hash": "946cd0a680a42eea828c882fa300c6449e305df07cf32f585cda5de71bbfadda",
+      "content_hash": "89f3a00acb91d889384a1499e309449f329c4b2977e5970ded36bdb119166c68",
       "services": [
         "target"
       ]
@@ -795,7 +795,7 @@
       ]
     },
     "linux-5-5-capstone-ctf": {
-      "content_hash": "88e12da1e3a4beb049fd0300fc9e3c3bc3478b47d1ae67bee4d864bb763a21f6",
+      "content_hash": "97a873038c1f8138128283bd589eb61333c2a97bb09634fe72fe09d09ba1cc65",
       "services": [
         "appserver",
         "datastore",
@@ -833,7 +833,7 @@
       ]
     },
     "linux-final-1-branch-office-practice": {
-      "content_hash": "74973c9148fe21d014f267d1982692179b1ebd7df49a89f47c82dda1f475c9f4",
+      "content_hash": "0c189ddb4b60faaffcbb6295c84f9d3edd2b2d8a950a9fda2af5919c46b42020",
       "services": [
         "branch-fs",
         "branch-portal"
@@ -854,14 +854,14 @@
       ]
     },
     "linux-midterm-2-full-penetration-test": {
-      "content_hash": "33152a5d94681b62b24f6e473b42a6a6d3fb7620ea6c601579e32eecbe9a2c67",
+      "content_hash": "411c06a8e78fa6adccb60c3367ec2bb72723a54d1c5739bc5f7dd1a3b186279f",
       "services": [
         "core",
         "perimeter"
       ]
     },
     "linux-midterm-3-blind-penetration-test": {
-      "content_hash": "fa9c87360a37a15b644383e3707f23f3743bfbbfb24a2a2a82d4846d4970e0b5",
+      "content_hash": "b71e282aeaca9fcf6784a1c9c53d88b5efbe8102f0775cb3ca01cec8efdda886",
       "services": [
         "backend",
         "webserver"

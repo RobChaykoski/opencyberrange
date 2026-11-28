@@ -93,10 +93,8 @@ credentials:
 hints:
   - text: |
       Start with basic enumeration. Check your identity, group memberships, and
-      sudo permissions. Then search for SUID binaries:
-      find / -perm -4000 -type f 2>/dev/null
-      You should find five binaries with SUID set. Most are harmless - your job
-      is to figure out which one is not.
+      sudo permissions. Then look for files with the SUID bit set. Five binaries
+      have it; most are harmless - your job is to find the one that is not.
     unlock_after_minutes: 15
   - text: |
       Look at the file /opt/cobalt/readme.txt for context on which SUID binaries
@@ -105,12 +103,10 @@ hints:
       https://gtfobins.github.io/ to identify exploitation techniques.
     unlock_after_minutes: 25
   - text: |
-      The "find" binary has the SUID bit set, which is abnormal. GTFOBins documents
-      a well-known privilege escalation technique for SUID find:
-      find . -exec /bin/sh -p \; -quit
-      The -p flag preserves the elevated effective UID. Once you have a root shell,
-      look in /root/ for the second token. Combine the token from ~/clue.txt with
-      the one from /root/flag.txt in the format OCR{token1_token2}.
+      One of the five is a standard utility that can execute commands, which is
+      exactly why the SUID bit is dangerous there. The GTFOBins entry names the
+      technique; preserve the effective UID when you try it. Root's marker is
+      under /root. Combine the clue token with it in the documented format.
     unlock_after_minutes: 35
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."

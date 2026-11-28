@@ -91,36 +91,12 @@ credentials: []
 
 hints:
   - text: |
-      Begin with a full sweep of the branch subnet using nmap. The file server
-      exposes more than just SMB; check UDP for SNMP. Token 1 is embedded in
-      an SNMP system field. snmpwalk with the default community string will
-      return it. The web portal exposes only HTTP on port 80; the login form
-      you need is not on the homepage.
+      This is a timed rehearsal, so the hints stop at process. Sweep the subnet
+      for TCP and UDP, then treat each service as a separate phase: one leaks a
+      token in its management data, one exposes a share with documentation, and
+      one hides an application path behind directory discovery. Record each
+      token and the request that produced it.
     unlock_after_minutes: 60
-  - text: |
-      SMB phase: smbclient -L lists shares with anonymous access. One share
-      has a handover document from the previous IT admin that leaks the
-      password for a backup service account. Use those credentials to access
-      the restricted share and read token 2 from a status report file.
-      Web phase: run gobuster against the portal with a directory wordlist
-      to discover the hidden login path. The login form is vulnerable to
-      authentication bypass via SQL injection. Token 3 appears on the
-      staff dashboard after authentication bypass.
-    unlock_after_minutes: 90
-  - text: |
-      File server commands:
-        snmpwalk -v2c -c public <fs_ip> system
-        smbclient -L //<fs_ip> -N
-        smbclient //<fs_ip>/branch-shared -N
-        smbclient //<fs_ip>/dispatch-backups -U dispatch_svc%B4ckup_Atl4s_2024#
-      Web portal commands:
-        gobuster dir -u http://<portal_ip>/ -w /usr/share/wordlists/dirb/common.txt
-        Look for /staff-portal/ in the output, then post to
-        /staff-portal/login with username=admin and a SQLi payload
-        such as: password=anything' OR '1'='1
-      Each phase yields a token. Assemble in order:
-        OCR{token1_token2_token3}
-    unlock_after_minutes: 120
 
 difficulty_evidence: "Instructor-led assessment design review; live cohort run not recorded; declared difficulty 'advanced' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
