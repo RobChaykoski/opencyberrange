@@ -78,6 +78,7 @@ group, a label set, a review cadence, and a storage/retention class.
 - [Monitoring and the dead-man switch](MONITORING.md)
 - [Curriculum review backlog](CURRICULUM-REVIEW-BACKLOG.md)
 - [Lab submission object](LAB-SUBMISSION-OBJECT.md)
+- [Platform-enforced lab topology](PLATFORM-TOPOLOGY-ENFORCEMENT.md)
 - [Open-source readiness](OPEN-SOURCE-READINESS.md)
 - [Legal and institutional readiness](LEGAL-READINESS.md)
 - [Flag exposure](FLAG-EXPOSURE.md)

@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "3145f9fb2e38e8ee4bbf848d1ac8cd4b994c24e4b007f59b800986d154b3f243"
+      "sha256": "42fd62044e5c22c6b5cb244e76947051737b0d63d0b8e9ee539ad90eb2c3e675"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -324,6 +324,9 @@
     "scripts/check-lab-counts.py": {
       "sha256": "0c6728dd10aa165af878900ca87a7115d88fc9693b1e75abb57d157fa7e160fd"
     },
+    "scripts/check-lab-topology.py": {
+      "sha256": "3c454401c88515dfa9d063b7efe6ecd04f4f1830393e29d6a330a19407822763"
+    },
     "scripts/check-labd-agent.py": {
       "sha256": "2b3d02f5dbf6f0cb431b2c346be1aabc48b8737aba5567ed7c15a992ac6aa585"
     },
@@ -415,7 +418,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "422637d8384961617006b9fb66249c0a20d40df686ba1ff857079e9fb3bd87af"
+      "sha256": "0aeb0bec227a69e8f7f411042c585ce1f9b55f51596a0e0b0e293718172c3bdb"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

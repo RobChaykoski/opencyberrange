@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-79 document(s) in this group.
+81 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -22,6 +22,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Language and localization](../../LANGUAGE-AND-LOCALIZATION.md) | `standard` | internal | unreviewed |  | unset |
 | [LTI 1.3 Advantage: design contract](../../LTI.md) | `reference` | internal | unreviewed |  | unset |
 | [Next steps](../../NEXT-STEPS.md) | `reference` | internal | unreviewed |  | unset |
+| [Platform-enforced lab topology](../../PLATFORM-TOPOLOGY-ENFORCEMENT.md) | `reference` | internal | unreviewed |  | unset |
 | [Release 5 production readiness](../../RELEASE-5-PRODUCTION-READINESS.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5 scope: enterprise procurement and compliance](../../RELEASE-5-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.39.0 deliverables](../../RELEASE-5.39.0-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
@@ -77,6 +78,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |
 | [Releases](../../RELEASES.md) | `reference` | internal | unreviewed |  | unset |
 | [TLS renewal](../../TLS-RENEWAL.md) | `reference` | internal | unreviewed |  | unset |
+| [Topology enforcement report](../../TOPOLOGY-ENFORCEMENT-REPORT.md) | `reference` | internal | unreviewed |  | unset |
 | [Upstream relicensing permission request](../../UPSTREAM-LICENSE-PERMISSION-REQUEST.md) | `reference` | internal | unreviewed |  | unset |
 | [V2 Program Charter](../../V2-PROGRAM-CHARTER.md) | `reference` | internal | unreviewed |  | unset |
 | [SWOCTS Cyber Range Enterprise preview parking lot](../../V3-PARKING-LOT.md) | `reference` | internal | unreviewed |  | unset |
