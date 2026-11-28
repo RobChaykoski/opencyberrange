@@ -14,10 +14,10 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 
 | Measure | Value |
 |---|---:|
-| Contracts | **222** |
+| Contracts | **223** |
 | Reviewed | **25** |
-| Awaiting review | **197** |
-| Review coverage | **11.3%** |
+| Awaiting review | **198** |
+| Review coverage | **11.2%** |
 
 | Track | Awaiting review |
 |---|---:|
@@ -32,12 +32,12 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 | OSINT | 10 |
 | OT | 5 |
 | Software Security | 6 |
-| Web | 26 |
+| Web | 27 |
 | Windows | 48 |
 
 | Contract status | Count |
 |---|---:|
-| `baseline_derived` | 197 |
+| `baseline_derived` | 198 |
 
 ## Review campaign
 
@@ -214,6 +214,7 @@ Per-track worksheets: [`docs/reviews/competency/`](reviews/competency/README.md)
 | `web-11-8-kubernetes-security` DevSecOps: Kubernetes Security | Web | advanced | public | 120 | WEB-001, WEB-005, WEB-009, WEB-019 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-11-9-supply-chain-integrity` DevSecOps: Supply Chain and Artifact Integrity | Web | intermediate | public | 80 | WEB-001, WEB-005, WEB-009, WEB-019 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-2-1-basic-sql-injection-get` Basic SQL Injection (Login) | Web | beginner | public | 120 | WEB-007, WEB-009, WEB-013, WEB-018 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-2-1-http-status-trust` Northwind API Gateway - Status Code Trust | Web | beginner | public | 30 | WEB-001, WEB-005, WEB-009, WEB-019 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-1-7-directory-traversal` Pinnacle Cloud - Directory Traversal | Web | beginner | course | 35 | WEB-009, WEB-017, WEB-019, NET-022 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-1-8-traversal-scavenger-hunt` Cascade Digital Media - Traversal Scavenger Hunt | Web | intermediate | course | 40 | WEB-009, WEB-017, WEB-019, NET-022 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-11-11-zap-baseline-triage` Northshore Arts - ZAP Baseline Triage | Web | intermediate | course | 60 | WEB-001, WEB-005, WEB-009, WEB-019 | flag, validation_step, analyst_answer, artifact | baseline_derived |

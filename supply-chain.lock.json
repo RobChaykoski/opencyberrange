@@ -163,7 +163,7 @@
       "sha256": "97a2e8374f7ea624e397a972afa75747c253d6add702debf5dd8568557828040"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "d629f6b7d3f9e3e4a81b208c71c8edc768d7f71463ccd5e5f142fb2fcada23f4"
+      "sha256": "7c7e41028a5787aaa5576bf45ee1b7c4bdd17106228201a46bff537bef77dc5b"
     },
     "platform/backend/app/data/malware-samples.yaml": {
       "sha256": "4e6a00ce7febc54336c44fe167b45180fbc8ae8cbb4343f772b2ad0554cc77be"
@@ -178,7 +178,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "407b61d69f57f878a6d864d673a5063994bc491e2d086cc70f18a6c94e0e4717"
+      "sha256": "33117fb863c80c1640f447fd656e8722ea349984acfabac9741d7ef117a8e50c"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -1348,7 +1348,7 @@
       ]
     },
     "web-2-1-http-status-trust": {
-      "content_hash": "fe241dab2fb068b21009943310aaa7715f29f5330d55c2025c5e34e973d45540",
+      "content_hash": "fdd61daf2da64012c58ab4f79e96befffab6b72faf6313767698dbe83ec996ca",
       "services": [
         "gateway"
       ]

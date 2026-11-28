@@ -6,7 +6,7 @@ localization remain. This page is the scope contract for the release; the signed
 tag and [`versions.yaml`](../versions.yaml) remain the source of truth for the
 current release.
 
-Release 5 proved the teaching loop: 222 labs, a competency contract for every
+Release 5 proved the teaching loop: 223 labs, a competency contract for every
 lab, deterministic flag scoring, Cyber DNA v3, and a single-host deployment that
 two campuses can run. Release 6 makes that loop **institution-grade**. It turns
 the competency model into the authoritative vocabulary, makes evidence a
@@ -70,7 +70,7 @@ Release 6 builds on shipped pieces; it is not a blank page.
 | Foundation | Current state |
 |---|---|
 | Competency taxonomy | 212 competencies in domains and categories (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 222 labs mapped; 25 reviewed, 197 baseline derived, awaiting subject-matter review |
+| Lab contracts | 223 labs mapped; 25 reviewed, 198 baseline derived, awaiting subject-matter review |
 | Scoring model | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Rubric registry | Three versioned rubrics: blue-team timeline, vulnerability report, capstone brief (`app/data/rubrics/`) |
 | Pathways | 13 curriculum roles, including SOC Analyst, Incident Responder, and Detection Engineer |
@@ -110,7 +110,7 @@ critical path.
 | Evidence Engine (6.0) | **Shipped** | Records, competency links, rubrics, reviews, appeals, flag/quiz adapters, workbook answers, replay-safe provenance |
 | Rubric registry | **Shipped** | Five versioned rubrics, including the capstone brief |
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
-| Competency contracts | **Partial** | 25 of 222 reviewed; 197 baseline-derived contracts await subject-matter review |
+| Competency contracts | **Partial** | 25 of 223 reviewed; 198 baseline-derived contracts await subject-matter review |
 | Coverage gate for every object | **Partial** | Labs and all 9 quiz pathways are mapped; the CI gate exists as `scripts/audit-release6-coverage.py --fail-on-gaps`; capstones are not implemented and badges are derived |
 | Learner-visible score gate | **Partial** | DNA, portfolio, readiness, and competency views now show an unmeasured state with a regression test; the transcript PDF and exported reports still need the same audit |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
@@ -211,7 +211,7 @@ Release 6 is designed for the questions an academic review actually asks.
 
 | Measure | Target |
 |---|---|
-| Labs with a reviewed competency contract | 222 of 222 |
+| Labs with a reviewed competency contract | 223 of 223 |
 | Objects with a competency mapping | 100% of labs, quizzes, assessments, capstones, badges |
 | Evidence records with a rubric version and provenance | 100% |
 | Capstone generation coverage of a role profile | At least 90% of critical competencies |
