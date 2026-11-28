@@ -178,7 +178,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "7d909fb5eeb9c053bc5c5e0eb74de307220dea5e6be59ffe2e8fd892b1e85226"
+      "sha256": "2ee75f3d9c328ba0d5c89e031dc98153b04455a87e18a3eea5480fb1d140774b"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -1182,7 +1182,7 @@
       ]
     },
     "ot-3-1-ics-pcap-forensics": {
-      "content_hash": "03c15caa4340e75e2c0ff19aa4d8fa9f711f0446080219d39ee82da649640dbf",
+      "content_hash": "e75e4984265b5e628e018d2ffb901e5d6107e9db25cf6bab851cd7034a070dd8",
       "services": [
         "analyst",
         "guide"

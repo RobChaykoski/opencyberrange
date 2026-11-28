@@ -15,7 +15,10 @@ mapped_skills:
   - incident_forensics
 assessment_criteria:
   - Submit the correct flag.
-  - Submit a short analyst finding (what happened, evidence, confidence, next step), not only the flag.
+  - Submit an analyst notebook entry (finding, evidence, confidence, alternative explanation, recommended response), not only the flag.
+  - Produce an incident timeline for the TRITON and Industroyer2 activity.
+  - Write one detection (Sigma, Suricata, or Zeek) for an observed technique.
+  - Map each observed activity to an ATT&CK for ICS tactic, technique, and objective.
   - Record the tshark filters and counts used to support each finding.
 analyst_finding_required: true
 learning_concepts:
@@ -42,11 +45,17 @@ evidence_required:
   - "segmentation_plan"
   - "interpretation"
   - "report"
+  - "timeline"
+  - "detection_rule"
+  - "attack_mapping"
 report_questions:
   - "Which register, packet, or control action changed?"
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "Why is reading an engineering protocol without authentication risky, even when no command was sent?"
+  - "For each activity, which ATT&CK for ICS tactic and technique applies, and what was the attacker's objective?"
+  - "What alternative explanation did you consider, and why did the evidence rule it out?"
 
 mitre_attack:
   - tactic: Execution
@@ -55,8 +64,8 @@ mitre_attack:
     detection: Alert on any TriStation or IEC-104 engineering session outside a planned maintenance window, especially from a non-engineering host.
 
 owner: "OpenCyberRange Curriculum"
-content_version: "2.5.3"
-reviewed_at: "2026-11-20"
+content_version: "2.6.0"
+reviewed_at: "2026-11-28"
 review_status: "guided challenge range; live walkthrough pending"
 description: "Analyse real, licensed ICS/OT packet captures from a safety instrumented system and a substation. Work 17 guided challenges covering TRITON/TRISIS, Industroyer2, GOOSE false-data injection, and a protocol library, entirely offline."
 visibility: public

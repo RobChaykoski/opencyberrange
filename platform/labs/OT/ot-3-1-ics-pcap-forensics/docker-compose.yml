@@ -16,8 +16,6 @@ services:
     hostname: analyst.lab
     labels:
       ip_offset: "95"
-    environment:
-      FLAG: "OCR{192.168.1.88_1502_896}"
     restart: unless-stopped
 
   guide:
