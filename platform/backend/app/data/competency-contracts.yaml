@@ -2260,7 +2260,7 @@ labs:
     lab_id: linux-2-1-ssh-basic-login
     track: Linux
     difficulty: beginner
-    expected_duration_minutes: 120
+    expected_duration_minutes: 20
     prerequisites:
     - linux-1-1-ssh-service-detection
     - linux-1-2-multi-service-discovery
@@ -3514,7 +3514,7 @@ labs:
     lab_id: linux-9-1-meridian-data-breach-assessment
     track: Linux
     difficulty: intermediate
-    expected_duration_minutes: 60
+    expected_duration_minutes: 90
     prerequisites:
     - linux-5-4-suricata-live-detection
     - linux-5-5-capstone-ctf
@@ -6947,7 +6947,7 @@ labs:
     lab_id: ot-2-1-s7comm-register-access
     track: OT
     difficulty: intermediate
-    expected_duration_minutes: 45
+    expected_duration_minutes: 60
     prerequisites:
     - ot-1-1-modbus-register-analysis
     workbook: wiki/range/ot/CH_OT02_S7comm_Data_Blocks/01_S7comm_Data_Block_Read/

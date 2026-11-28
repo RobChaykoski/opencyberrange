@@ -48,10 +48,14 @@ report_questions:
   - "What would you record before escalating?"
 
 mitre_attack:
-  - tactic: Credential Access
-    technique: T1110
-    technique_name: Brute Force
-    detection: Alert on repeated authentication failures and account lockout events.
+  - tactic: Initial Access
+    technique: T1190
+    technique_name: Exploit Public-Facing Application
+    detection: Alert on SQL metacharacters in query strings sent to the portal.
+  - tactic: Execution
+    technique: T1059
+    technique_name: Command and Scripting Interpreter
+    detection: Alert on shell command strings in request bodies and correlate with web-server process activity.
 
 owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
@@ -114,16 +118,9 @@ hints:
       sudo kill -USR2 $(pgrep -x Suricata-Main)
     unlock_after_minutes: 20
   - text: |
-      Example Suricata rules:
-      alert http any any -> any any (msg:"SQLi Detected"; content:"UNION SELECT"; nocase; http_uri; sid:1000001; rev:1;)
-      alert http any any -> any any (msg:"CMDi Detected"; content:"cat /etc"; nocase; http_client_body; sid:1000002; rev:1;)
-
-      After reloading, wait 15-20 seconds for the next attack cycle. Then check:
-      jq 'select(.alert)' /var/log/suricata/eve.json
-
-      The payloads contain campaign and exfil tags - those are your first two flag
-      parts. For the third part, SSH to the target web portal and examine the nginx
-      access log. The attacker's User-Agent string contains the final IOC.
+      If the rules are loaded but no alerts appear, check two things: the buffer
+      the payload actually lands in (URI vs request body) and whether Suricata
+      reloaded. Then wait for the next attack cycle before judging the rule.
     unlock_after_minutes: 30
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
