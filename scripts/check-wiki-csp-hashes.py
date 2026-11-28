@@ -34,26 +34,37 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT_RE = re.compile(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", re.DOTALL | re.IGNORECASE)
 
 
-class InlineHandlerCounter(HTMLParser):
-    """Count on* attributes without regex-matching HTML."""
+class WikiHTML(HTMLParser):
+    """Collect inline script bodies and on* attributes without regexes."""
 
     def __init__(self) -> None:
-        super().__init__(convert_charrefs=True)
+        super().__init__(convert_charrefs=False)
         self.handlers = 0
+        self.hashes: set[str] = set()
+        self._script: list[str] | None = None
 
     def handle_starttag(self, tag, attrs) -> None:
-        self.handlers += sum(
-            1 for name, _ in attrs if name.lower().startswith("on")
-        )
+        lower = tag.lower()
+        if lower == "script":
+            if not any(name.lower() == "src" for name, _ in attrs):
+                self._script = []
+        else:
+            self.handlers += sum(
+                1 for name, _ in attrs if name.lower().startswith("on")
+            )
 
     def handle_startendtag(self, tag, attrs) -> None:
         self.handle_starttag(tag, attrs)
 
+    def handle_data(self, data) -> None:
+        if self._script is not None:
+            self._script.append(data)
 
-def count_inline_handlers(text: str) -> int:
-    counter = InlineHandlerCounter()
-    counter.feed(text)
-    return counter.handlers
+    def handle_endtag(self, tag) -> None:
+        if tag.lower() == "script" and self._script is not None:
+            body = "".join(self._script)
+            self.hashes.add(hashlib.sha256(body.encode("utf-8")).hexdigest())
+            self._script = None
 
 
 def scan_site(root: Path) -> tuple[set[str], int, int]:
@@ -62,13 +73,13 @@ def scan_site(root: Path) -> tuple[set[str], int, int]:
     handlers = 0
     for path in root.rglob("*.html"):
         text = path.read_text(encoding="utf-8", errors="replace")
-        bodies = SCRIPT_RE.findall(text)
-        if bodies:
+        parser = WikiHTML()
+        parser.feed(text)
+        parser.close()
+        if parser.hashes:
             pages += 1
-        hashes.update(
-            hashlib.sha256(body.encode("utf-8")).hexdigest() for body in bodies
-        )
-        handlers += count_inline_handlers(text)
+        hashes |= parser.hashes
+        handlers += parser.handlers
     return hashes, pages, handlers
 
 

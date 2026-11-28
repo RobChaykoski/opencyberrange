@@ -346,7 +346,7 @@
       "sha256": "b3244bd471e4557f8a184f362dfa643a5dce6db7702d786f405274c55e4f6175"
     },
     "scripts/check-wiki-csp-hashes.py": {
-      "sha256": "0d0824a92a3deb31f043b1e2f01244835e4384a84d41500298d1ecce34c2f4a3"
+      "sha256": "a63d1ac81b87a7b4b58e4eb662387f0655c853dd34d4622652344a634c9bea1a"
     },
     "scripts/check_db_roles.py": {
       "sha256": "a188534ab5135c289a572edb7982b38e11d27deea8da9c421ed21af5ffada74b"
