@@ -114,6 +114,7 @@ from app.models.evidence import (
     EvidenceRecord,
     EvidenceReview,
 )
+from app.models.submission import LabSubmission
 from app.models.workbook import WorkbookAnswer
 from app.models.journey import LearnerJourney
 from app.models.impact import ImpactContribution, StewardshipEvent
@@ -197,6 +198,7 @@ __all__ = [
     "Lab",
     "LabCompletion",
     "LabSession",
+    "LabSubmission",
     "CapstonePlan",
     "CompetencyContractReview",
     "PracticeSession",

@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-11-28T05:31:48+00:00.
+Generated from the live FastAPI application on 2026-11-28T19:45:58+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-11-28T05:31:48+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.60.0` |
-| Paths | 495 |
-| Operations | 553 |
-| Methods | DELETE 36, GET 293, PATCH 6, POST 187, PUT 31 |
+| Paths | 497 |
+| Operations | 556 |
+| Methods | DELETE 36, GET 294, PATCH 6, POST 188, PUT 32 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -604,6 +604,14 @@ share with an integrator.
 | POST | `/api/lti/launch` | Lti Launch | public / none |
 | GET | `/api/lti/login` | Lti Login Get | public / none |
 | POST | `/api/lti/login` | Lti Login Post | public / none |
+
+### Lab submissions
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/labs/{lab_id}/submission` | Get My Submission | OAuth2PasswordBearer |
+| PUT | `/api/labs/{lab_id}/submission` | Save My Submission | OAuth2PasswordBearer |
+| POST | `/api/labs/{lab_id}/submission/submit` | Submit My Submission | OAuth2PasswordBearer |
 
 ### Labs
 
@@ -1339,6 +1347,9 @@ the application and are documented here for completeness.
 | GET | /api/labs/vpn-config | Get Vpn Config | OAuth2PasswordBearer |
 | GET | /api/labs/vpn-config/qr | Get Vpn Config Qr | OAuth2PasswordBearer |
 | GET | /api/labs/vpn-status | Get Vpn Status | OAuth2PasswordBearer |
+| GET | /api/labs/{lab_id}/submission | Get My Submission | OAuth2PasswordBearer |
+| PUT | /api/labs/{lab_id}/submission | Save My Submission | OAuth2PasswordBearer |
+| POST | /api/labs/{lab_id}/submission/submit | Submit My Submission | OAuth2PasswordBearer |
 | GET | /api/lti/admin/links | List Links | OAuth2PasswordBearer |
 | POST | /api/lti/admin/links/{link_id}/lineitem | Create Link Lineitem | OAuth2PasswordBearer |
 | GET | /api/lti/admin/links/{link_id}/results | Get Link Results | OAuth2PasswordBearer |

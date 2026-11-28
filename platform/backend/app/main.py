@@ -62,6 +62,7 @@ from app.routers import reports as reports_router
 from app.routers import question_bank as question_bank_router
 from app.routers import security_admin as security_admin_router
 from app.routers import portfolio_shares as portfolio_shares_router
+from app.routers import lab_submissions as lab_submissions_router
 from app.services.scheduler import start_scheduler, shutdown_scheduler
 from app.services.db_integrity import ensure_ledger
 from app.services.wiki_origin import app_origin as request_app_origin
@@ -1504,6 +1505,11 @@ app.include_router(
     tags=["Security administration"],
 )
 app.include_router(portfolio_shares_router.router, tags=["Portfolio shares"])
+app.include_router(
+    lab_submissions_router.router,
+    prefix="/api",
+    tags=["Lab submissions"],
+)
 app.include_router(curriculum.router, prefix="/api/exercises", tags=["Exercises"])
 app.include_router(quiz.router, prefix="/api/exercises", tags=["Quizzes"])
 app.include_router(exercise_quiz.router, prefix="/api/exercises", tags=["Exercise Quizzes"])
