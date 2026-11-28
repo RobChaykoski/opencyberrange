@@ -405,7 +405,9 @@ def test_regrade_updates_the_row_and_is_audited(
 def test_institution_admin_is_scoped_to_their_institution(
     client, auth_headers, test_lab, grading
 ):
-    owner, _ = grading.actor("instructor")
+    # The tenant derivation trigger sets a course's institution from its
+    # instructor, so the owner must belong to tenant-a for the course to.
+    owner, _ = grading.actor("instructor", "tenant-a")
     grading.assign(owner, test_lab, institution="tenant-a")
     _, tenant_a = grading.actor("institution_admin", "tenant-a")
     _, tenant_b = grading.actor("institution_admin", "tenant-b")
@@ -415,7 +417,7 @@ def test_institution_admin_is_scoped_to_their_institution(
     resp = _grade(client, tenant_a, submitted["id"], 75)
     assert resp.status_code == 200, resp.text
     assert _queue(client, tenant_b, test_lab.id).status_code == 403
-    assert _grade(client, tenant_b, submitted["id"], 75).status_code == 403
+    assert _grade(client, tenant_b, submitted["id"], 75).status_code == 404
 
 
 def test_missing_lab_and_submission_are_404(client, grading):
