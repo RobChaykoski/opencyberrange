@@ -89,6 +89,19 @@ submission is graded at or above the lab's threshold. A course can require
 4. Extend `audit-privacy-exclusions`-style gates: a lab marked
    `analyst_finding_required` must define at least one rubric row.
 
+## Exam mode
+
+Labs used as midterms or capstones set `assessment_mode: exam`:
+
+- hints stay hidden; the "reveal" action is unavailable, or records a
+  `guided` flag when an instructor enables it for accessibility;
+- hint reveals are logged and visible to the grader, so a four-hint attempt is
+  distinguishable from an unaided one;
+- the report is required; the flag alone never completes the attempt.
+
+This separates practice from assessment without removing the accessibility path
+for a learner who is genuinely stuck.
+
 ## Why this comes before more lab edits
 
 Fifteen reviews found the same gap. Rewriting labs without the submission object
