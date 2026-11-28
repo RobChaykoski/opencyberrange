@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-11-28T19:45:58+00:00.
+Generated from the live FastAPI application on 2026-11-28T20:03:21+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-11-28T19:45:58+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.60.0` |
-| Paths | 497 |
-| Operations | 556 |
-| Methods | DELETE 36, GET 294, PATCH 6, POST 188, PUT 32 |
+| Paths | 499 |
+| Operations | 558 |
+| Methods | DELETE 36, GET 295, PATCH 6, POST 189, PUT 32 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -609,6 +609,8 @@ share with an integrator.
 
 | Method | Path | Summary | Security |
 |---|---|---|---|
+| GET | `/api/admin/labs/{lab_id}/submissions` | List Lab Submissions | OAuth2PasswordBearer |
+| POST | `/api/admin/submissions/{submission_id}/grade` | Grade Submission | OAuth2PasswordBearer |
 | GET | `/api/labs/{lab_id}/submission` | Get My Submission | OAuth2PasswordBearer |
 | PUT | `/api/labs/{lab_id}/submission` | Save My Submission | OAuth2PasswordBearer |
 | POST | `/api/labs/{lab_id}/submission/submit` | Submit My Submission | OAuth2PasswordBearer |
@@ -961,6 +963,7 @@ the application and are documented here for completeness.
 | DELETE | /api/admin/labs/{lab_id}/images | Delete Lab Images | OAuth2PasswordBearer |
 | GET | /api/admin/labs/{lab_id}/images | Get Lab Images | OAuth2PasswordBearer |
 | POST | /api/admin/labs/{lab_id}/reject | Reject Lab | OAuth2PasswordBearer |
+| GET | /api/admin/labs/{lab_id}/submissions | List Lab Submissions | OAuth2PasswordBearer |
 | POST | /api/admin/labs/{lab_id}/toggle | Toggle Lab | OAuth2PasswordBearer |
 | GET | /api/admin/question-banks | List certification question banks | OAuth2PasswordBearer |
 | POST | /api/admin/question-banks/validate | Validate the question banks | OAuth2PasswordBearer |
@@ -1009,6 +1012,7 @@ the application and are documented here for completeness.
 | GET | /api/admin/stress-test/events/{run_id} | Get Stress Test Events | OAuth2PasswordBearer |
 | GET | /api/admin/stress-test/last-result | Get Last Stress Result | OAuth2PasswordBearer |
 | POST | /api/admin/stress-test/report | Generate Stress Report Pdf | OAuth2PasswordBearer |
+| POST | /api/admin/submissions/{submission_id}/grade | Grade Submission | OAuth2PasswordBearer |
 | GET | /api/admin/system/activity-calendar | Activity Calendar | OAuth2PasswordBearer |
 | POST | /api/admin/system/backup | Create Backup | OAuth2PasswordBearer |
 | GET | /api/admin/system/backups | List Backups | OAuth2PasswordBearer |

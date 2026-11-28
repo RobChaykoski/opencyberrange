@@ -133,6 +133,10 @@ class AuditActions:
     LAB_FLAG_REVEALED = "LAB_FLAG_REVEALED"
     LAB_EXPORTED = "LAB_EXPORTED"
     LAB_IMPORTED = "LAB_IMPORTED"
+
+    # Lab submission grading. A regrade reuses the same action with a
+    # ``regrade`` detail flag so the history stays one query.
+    SUBMISSION_GRADED = "SUBMISSION_GRADED"
     
     # Session management
     SESSION_TERMINATED = "SESSION_TERMINATED"

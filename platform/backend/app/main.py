@@ -1510,6 +1510,11 @@ app.include_router(
     prefix="/api",
     tags=["Lab submissions"],
 )
+app.include_router(
+    lab_submissions_router.admin_router,
+    prefix="/api/admin",
+    tags=["Lab submissions"],
+)
 app.include_router(curriculum.router, prefix="/api/exercises", tags=["Exercises"])
 app.include_router(quiz.router, prefix="/api/exercises", tags=["Quizzes"])
 app.include_router(exercise_quiz.router, prefix="/api/exercises", tags=["Exercise Quizzes"])

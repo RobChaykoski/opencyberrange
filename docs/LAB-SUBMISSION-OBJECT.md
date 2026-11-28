@@ -89,13 +89,25 @@ submission is graded at or above the lab's threshold. A course can require
 4. Extend `audit-privacy-exclusions`-style gates: a lab marked
    `analyst_finding_required` must define at least one rubric row.
 
-## Known gap: lab tenancy
+## Grading scope and the remaining tenancy gap
 
 `Lab` has no `institution_id`, so `require_tenant` cannot scope a submission to
 the lab's owner. The learner endpoints are safe because every row is scoped to
-`user.id` and the lab must be visible to that learner, but the future instructor
-queue and grading endpoints must add tenant scoping explicitly. Until then the
-table is not in `tenant_rls.TENANT_TABLES`.
+`user.id` and the lab must be visible to that learner.
+
+The instructor queue and grading endpoints close most of that gap through the
+course instead. A platform `admin` may grade any submission. An
+`institution_admin` may grade a lab assigned to a course in their own
+institution. An instructor may grade a lab only when it is assigned to a course
+they own (`CourseLabAssignment` joined to `Course.instructor_id`). Every other
+caller gets a 403 on both the queue and the grade call, so the queue is never a
+filtered page that leaks counts. Each grade and regrade is written to the audit
+log with the actor, learner, lab, score, and previous score.
+
+Two gaps remain. The table still has no tenant column of its own, so it is not
+in `tenant_rls.TENANT_TABLES` and database-level RLS does not cover it. Course
+co-instructors and teaching assistants (`course_staff`) are not recognised yet;
+only `courses.instructor_id` is.
 
 ## Exam mode
 

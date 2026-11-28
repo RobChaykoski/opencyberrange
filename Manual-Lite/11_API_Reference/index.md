@@ -160,6 +160,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `DELETE` | `/api/admin/labs/{lab_id}/images` | Delete Lab Images | OAuth2PasswordBearer |
 | `GET` | `/api/admin/labs/{lab_id}/images` | Get Lab Images | OAuth2PasswordBearer |
 | `POST` | `/api/admin/labs/{lab_id}/reject` | Reject Lab | OAuth2PasswordBearer |
+| `GET` | `/api/admin/labs/{lab_id}/submissions` | List Lab Submissions | OAuth2PasswordBearer |
 | `POST` | `/api/admin/labs/{lab_id}/toggle` | Toggle Lab | OAuth2PasswordBearer |
 | `GET` | `/api/admin/question-banks` | List certification question banks | OAuth2PasswordBearer |
 | `POST` | `/api/admin/question-banks/validate` | Validate the question banks | OAuth2PasswordBearer |
@@ -208,6 +209,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/admin/stress-test/events/{run_id}` | Get Stress Test Events | OAuth2PasswordBearer |
 | `GET` | `/api/admin/stress-test/last-result` | Get Last Stress Result | OAuth2PasswordBearer |
 | `POST` | `/api/admin/stress-test/report` | Generate Stress Report Pdf | OAuth2PasswordBearer |
+| `POST` | `/api/admin/submissions/{submission_id}/grade` | Grade Submission | OAuth2PasswordBearer |
 | `GET` | `/api/admin/system/activity-calendar` | Activity Calendar | OAuth2PasswordBearer |
 | `POST` | `/api/admin/system/backup` | Create Backup | OAuth2PasswordBearer |
 | `GET` | `/api/admin/system/backups` | List Backups | OAuth2PasswordBearer |
@@ -8224,6 +8226,55 @@ OIDC third-party initiated login from the LMS (form POST).
 - `200`: Successful Response
 
 ## Lab submissions
+
+### `GET /api/admin/labs/{lab_id}/submissions`
+
+**List Lab Submissions**
+
+Submitted and graded work for one lab the caller may grade.  Drafts stay private to the learner. A caller without grading scope gets a 403 rather than a filtered page, so the response never reveals how many submissions another instructor has.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `lab_id` | path | integer | yes |  |
+| `status` | query | `submitted` | `graded` or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/admin/submissions/{submission_id}/grade`
+
+**Grade Submission**
+
+Score a submitted attempt. A regrade updates the row and is audited.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `submission_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `GradeIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `score` | integer | yes |  |
+| `feedback` | string or null | no |  |
+| `verdict_override` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ### `GET /api/labs/{lab_id}/submission`
 
