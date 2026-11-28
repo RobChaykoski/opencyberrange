@@ -60,7 +60,7 @@ replace the detailed pages it references.
 | RB-06 | Wiki served same-origin with `unsafe-inline` CSP on internet-facing installs | High | Partial | HSTS, Referrer-Policy, and Permissions-Policy are now present in every generated wiki location, and `server_tokens off` is set. Design and measurements for removing `script-src 'unsafe-inline'` via build-time hashes are in `docs/WIKI-CSP-HARDENING.md`; `style-src` remains inline (residual). |
 | RB-07 | Manual TLS renewal | Medium | Partial | `scripts/check-tls-expiry.sh` reports subject/issuer/expiry and exits 1/2 inside warning/failure windows; `docs/TLS-RENEWAL.md` documents the self-signed origin, edge ACME, and origin ACME paths with a timer example. Renewal itself stays with the certificate source (provider-specific). |
 | RB-08 | Backups unencrypted at rest | High | Partial | Off-host GPG path verified end-to-end (encrypt → decrypt → `pg_restore -l`, 2,037 objects) and now fail-closed: a recipient without encryption capability is rejected before the dump, and encryption/empty-ciphertext failures abort. Local snapshots stay plaintext by design; host-volume encryption and a full restore drill remain operator controls. |
-| RB-09 | No external monitoring or dead-man switch | Medium | Open | Add an external ping and a host agent; blocked on host access. |
+| RB-09 | No external monitoring or dead-man switch | Medium | Partial | `scripts/ocr-heartbeat.sh` pings an operator-supplied monitor only while `/api/version` is healthy, so a dead platform stops the heartbeat. `docs/MONITORING.md` lists the daily checks and a systemd timer. The monitor account/alert routing and an external vantage point remain institution-owned. |
 
 ## Accepted recommendations
 
