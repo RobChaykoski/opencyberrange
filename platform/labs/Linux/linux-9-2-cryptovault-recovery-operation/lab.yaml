@@ -44,6 +44,12 @@ report_questions:
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
 
+mitre_attack:
+  - tactic: Credential Access
+    technique: T1552
+    technique_name: Unsecured Credentials
+    detection: Alert on recovery material or employee records read outside HR and IT recovery workflows.
+
 owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"

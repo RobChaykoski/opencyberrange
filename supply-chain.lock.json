@@ -178,7 +178,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "70350a98c45937ffea4192e0aff6622f58ea8ec9466c7540029ffdfb4c957c48"
+      "sha256": "44c26f9d1eebe66cd688674a38a33871131cc142f499252f58865ba72f09c3a2"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -827,7 +827,7 @@
       ]
     },
     "linux-9-2-cryptovault-recovery-operation": {
-      "content_hash": "385587825b9032d9448c0d0c88f708060f697bed686cdd900804dc09b106585b",
+      "content_hash": "65a40246e165a7e720285774bed7c2cb8352a32c7586fcd907213c0dad99c2ce",
       "services": [
         "workstation"
       ]
