@@ -1,0 +1,13 @@
+services:
+  gateway:
+    mem_limit: 256m
+    cpus: 0.25
+    build:
+      context: ./containers/gateway
+      dockerfile: Dockerfile
+    hostname: gateway
+    labels:
+      ip_offset: "71"
+    environment:
+      LAB_FLAG: "OCR{st4tus_c0d3s_4r3_n0t_b0und4r13s}"
+    restart: unless-stopped

@@ -1,0 +1,49 @@
+# Generated from platform/labs/Web/web-2-1-http-status-trust/lab.yaml by scripts/generate-lab-manifests.py.
+# Do not edit by hand; change the lab definition or the generator.
+lab_id: web-2-1-http-status-trust
+track: Web
+difficulty: beginner
+source: platform/labs/Web/web-2-1-http-status-trust/lab.yaml
+expected_services:
+- port: 80
+  protocol: tcp
+health_timeout_seconds: 60
+solver:
+  image: ocr-tester:latest
+  command: /tests/web-2-1-http-status-trust.sh
+  steps:
+  - name: Gateway root responds
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.gateway}/
+    expect: '200'
+  - name: Debug panel refuses an unmodified request
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.gateway}/secret-panel
+    expect: '403'
+  - name: Debug panel accepts a loopback forwarding header
+    command: 'curl -s -o /dev/null -w ''%{http_code}'' -H ''X-Forwarded-For: 127.0.0.1'' http://{target.gateway}/secret-panel'
+    expect: '200'
+  - name: A non-loopback forwarding header is still refused
+    command: 'curl -s -o /dev/null -w ''%{http_code}'' -H ''X-Forwarded-For: 10.9.9.9'' http://{target.gateway}/secret-panel'
+    expect: '403'
+  - name: The user collection returns 404
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.gateway}/api/v1/user
+    expect: '404'
+  - name: The wrong method returns 405
+    command: curl -s -o /dev/null -w '%{http_code}' -X POST http://{target.gateway}/api/v1/user
+    expect: '405'
+  - name: The member route returns the analyst record
+    command: curl -s http://{target.gateway}/api/v1/user/1
+    expect: j.morrison
+  - name: The admin decoy refuses even the loopback header
+    command: 'curl -s -o /dev/null -w ''%{http_code}'' -H ''X-Forwarded-For: 127.0.0.1'' http://{target.gateway}/api/v1/admin'
+    expect: '403'
+  - name: The record carries the analyst flag
+    command: curl -s http://{target.gateway}/api/v1/user/1 | python3 -c "import json,sys;print(json.load(sys.stdin)['flag'])"
+    expect: '{flag}'
+expected_flag_count: 1
+expected_flag: '{flag}'
+forbidden_networks:
+- control-plane
+- database
+- other-learners
+max_memory_mb: 512
+max_cpu: 0.5

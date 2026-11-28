@@ -152,6 +152,7 @@
     "web-11-8-kubernetes-security": "105382ad09181da980aef833c4a39a2f618722423645ec83c73b6991b4204e01",
     "web-11-9-supply-chain-integrity": "541262d239166517514e4ea29a908ea18f4a17c9aaeb25f8fdca1233a2cbf900",
     "web-2-1-basic-sql-injection-get": "b9dad45d462eaad52b4c2614d10f47c6dac487c09c24bcf63c350161be9ce3a8",
+    "web-2-1-http-status-trust": "fdd61daf2da64012c58ab4f79e96befffab6b72faf6313767698dbe83ec996ca",
     "web-2-2-insecure-api-endpoints": "476759de3f72907468a4ddc3993cbadaa97e37cf6e2543776b80261d61898b71",
     "web-2-3-command-injection": "02a2c73df020e14a356d4ff37230f3e01cf17e640f489afa02de2fbcbc482367",
     "web-2-4-api-enumeration-gauntlet": "68688a3f99895f73bf89ea17bc1cbf3e0aea77b176f8bd210dc1d5bd0602cf4c",

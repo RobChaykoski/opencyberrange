@@ -5,25 +5,25 @@ when updating the README, release notes, or a deployment record.
 
 | Count | Value | Source |
 |---|---:|---|
-| Lab definitions | **222** | every `platform/labs/**/lab.yaml` |
-| Unique lab slugs | **222** | directory name of each `lab.yaml` |
-| Tester manifests | **222** | `platform/tester/manifests/*.yaml` |
-| Competency contracts | **222** | `platform/backend/app/data/competency-contracts.yaml` |
+| Lab definitions | **223** | every `platform/labs/**/lab.yaml` |
+| Unique lab slugs | **223** | directory name of each `lab.yaml` |
+| Tester manifests | **223** | `platform/tester/manifests/*.yaml` |
+| Competency contracts | **223** | `platform/backend/app/data/competency-contracts.yaml` |
 | Labs with a workbook link | **211** | non-empty `workbook:` in `lab.yaml` |
-| Labs without a workbook link | **11** | remaining `lab.yaml` files |
+| Labs without a workbook link | **12** | remaining `lab.yaml` files |
 | Registered labs (production) | **218** | `labs` table after discovery |
 | Registered labs (development) | **231** | `labs` table; development keeps extra test rows |
-| Public catalogue labs | **175** | `visibility = 'public'`; what a student sees before course enrolment |
+| Public catalogue labs | **176** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Tracks | **13** | track folders under `platform/labs` |
 
-The badge and headline should use **222 lab definitions** and, when referring
+The badge and headline should use **223 lab definitions** and, when referring
 to workbook coverage, **211 workbook-mapped labs**. A deployment record should
 state the registered count for that host: production **218**, development
 **231** (development keeps extra test rows).
 
 The student dashboard and exercise catalogue show **175 public exercises**,
-because 47 of the 222 are course-scoped. Do not treat the 175 total as a
+because 47 of the 223 are course-scoped. Do not treat the 175 total as a
 missing-content bug; confirm the public/course split before changing the count.
 
 The 5.17.2 wave added 19 pathway labs: 9 Active Directory exercises
