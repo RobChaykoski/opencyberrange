@@ -45,10 +45,10 @@ report_questions:
   - "What would you record before escalating?"
 
 mitre_attack:
-  - tactic: Lateral Movement
-    technique: T1021
-    technique_name: Remote Services
-    detection: Correlate remote logons across hosts and protocols.
+  - tactic: Credential Access
+    technique: T1552
+    technique_name: Unsecured Credentials
+    detection: Alert on recovery material or employee records read outside HR and IT recovery workflows.
 
 owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"

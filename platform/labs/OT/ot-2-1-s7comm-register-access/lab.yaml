@@ -1,7 +1,7 @@
 title: Trailline Industrial - S7comm Data Block Read
 category: ot
 difficulty: intermediate
-estimated_time: 45
+estimated_time: 60
 prerequisites:
   - ot-1-1-modbus-register-analysis
 # By completion students will be able to:
@@ -99,20 +99,19 @@ topology:
 
 hints:
   - text: |
-      Confirm the service before writing a client:
-      nmap -sn -PR 10.100.x.0/24
-      nmap -sT -Pn -p 102 --scan-delay 5s --max-parallelism 1 <plc_ip>
-      S7comm usually appears as "s7comm" or "iso-tsap" on TCP 102.
+      Start with reachability, not a client. Scan the control subnet for hosts
+      and look for a service on TCP 102. Note what the port responds as before
+      you try to speak the protocol.
     unlock_after_minutes: 5
   - text: |
-      The tester and RangeBox ship python-snap7. Connect with rack 0, slot 1:
-
-      python3 -c "import snap7; c=snap7.client.Client(); c.connect('<plc_ip>', 0, 1); print('connected')"
+      The environment ships a protocol client. Siemens-style addressing uses a
+      rack and slot; a connection attempt tells you whether the controller
+      accepts a session. Confirm the session before reading anything.
     unlock_after_minutes: 12
   - text: |
-      Read DB1 and inspect the bytes from offset 32. The marker is ASCII:
-
-      python3 -c "import snap7; c=snap7.client.Client(); c.connect('<plc_ip>', 0, 1); d=c.db_read(1, 0, 96); print(d[32:].split(bytes([0]))[0].decode())"
+      Data blocks are numbered. Enumerate DB1, read enough of it to see the
+      process image, and interpret the ASCII run that starts at the offset the
+      audit note names. Stop at the first zero byte.
     unlock_after_minutes: 22
 
 test:

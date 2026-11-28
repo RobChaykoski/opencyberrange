@@ -1,7 +1,7 @@
 title: SSH Basic Login
 category: authentication
 difficulty: beginner
-estimated_time: 120
+estimated_time: 20
 prerequisites:
   - linux-1-1-ssh-service-detection
   - linux-1-2-multi-service-discovery
