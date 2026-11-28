@@ -43,6 +43,7 @@ changes only raise the scripting bar.
 | `malware-2-1-pe-header-analysis` (Halcyon) | 9.3 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test (`0x1000`), timestamp interpretation, YARA rule, risk scoring |
 | `malware-2-2-yara-fundamentals` | 8.7 | YARA scope, honest limits | No investigation; exact match only | Partial-match decoys, second rule, `$a and $b`; treat as the detection-engineering entry, not malware analysis |
 | `malware-2-3-yara-incident-triage` | 9.3 | Match → log correlation; detections are leads | One file, one log entry; timeline unmeasured | Multiple matching events, a false lead, timeline correlation, analyst evidence note |
+| `forensics-1-1-windows-memory-volatility` | 9.5 | Realistic acquisition scenario; Volatility workflow; analyst finding already required | Flag recoverable; `pslist` informational; timeline unmeasured | Justify a suspicious process, add netscan/cmdline as progression, mini incident report (OS/evidence/observation/artifact/confidence/recommendation) |
 | `ot-2-1-s7comm-register-access` (Trailline) | — | S7/DB read workflow | 2 checks; 45 min is low; hints give commands | 10 checks, 60 min, staged hints, notebook artifacts |
 | `ot-3-1-ics-pcap-forensics` | — | TRITON/IEC-104/GOOSE breadth | Flag in analyst env; tests prove mechanics only | Flag removed from container (done), notebook/timeline/detection/ATT&CK requirements (done), staged walkthroughs (platform) |
 
