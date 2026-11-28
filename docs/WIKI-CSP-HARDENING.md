@@ -1,7 +1,8 @@
 # Wiki CSP hardening
 
-Status: **design, not implemented.** RB-06 remains partial until the hash
-pipeline ships.
+Status: **hash list and CI gate shipped; the CSP flip is pending.** RB-06
+remains partial until `script-src 'unsafe-inline'` is removed after a browser
+check.
 
 ## Problem
 
@@ -23,16 +24,30 @@ build and emitted into the same generated nginx blocks.
 
 ## Measured
 
-Built two sites with the current toolchain (`mkdocs 1.6.1`, Material 9.8.0):
+Built **all 14 sites** with the current toolchain (`mkdocs 1.6.1`,
+Material 9.8.0): 4,215 pages, **14 distinct inline-script hashes**, and **0**
+inline event handlers. The list is committed as
+`tools/wiki-gen/csp-script-hashes.txt`; the count is small enough to review by
+eye and stable across sites because the scripts come from the theme, not the
+content.
 
-| Site | Pages | Distinct inline-script hashes | Inline event handlers |
+| Site | Pages | Distinct hashes | Inline event handlers |
 |---|---|---|---|
 | `mkdocs-manual-lite.yml` | 122 | 10 | 0 |
 | `mkdocs-webpt.yml` | 334 | 10 | 0 |
+| all 14 sites | 4,215 | 14 | 0 |
 
-The union across both sites is **14 hashes**, with 6 shared. The count is small
-enough for a single server-level list, and no page uses `onclick`/`on*`
-attributes, so there is no second inline vector to account for.
+## Gate
+
+`scripts/check-wiki-csp-hashes.py` builds sites, extracts every inline
+`<script>` body, hashes it, and fails when a hash is not in the committed list.
+It also fails if any inline event handler appears, because a hash-only CSP
+cannot allow those without `unsafe-hashes`. CI builds `mkdocs-manual-lite.yml`
+and `mkdocs-webpt.yml` (the two that together cover the union) and runs the
+check, so a Material upgrade that changes the scripts is a deliberate update
+rather than a silent break.
+
+`--write` regenerates the list after a reviewed theme change.
 
 ## Option A — build-time hash list (recommended)
 
@@ -74,8 +89,9 @@ weak, and `docs/TRACKED-EXCEPTIONS.md` keeps RB-06 partial.
 
 ## Validation checklist for the implementation
 
-- [ ] Hash collector runs after every site build, not per page.
-- [ ] Generated and committed CSP match; `--check` fails on drift.
-- [ ] A page with a deliberately modified inline script is blocked in a browser.
-- [ ] `style-src` residual documented with the Material upgrade path.
-- [ ] No inline event handlers in any generated page (currently 0).
+- [x] Hash collector runs over every built site, not per page.
+- [x] The committed hash list is checked in CI; a missing hash fails the build.
+- [ ] A page with a deliberately modified inline script is blocked in a browser
+      after the CSP flip.
+- [x] `style-src` residual documented with the Material upgrade path.
+- [x] No inline event handlers in any generated page (currently 0).

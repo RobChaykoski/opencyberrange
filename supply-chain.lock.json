@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "fbafbe33edf4c2b1da9d66a4b4be60dff782b5a3363e7fed344fa50d781f43dc"
+      "sha256": "2eb0d711f0b43daf3650877005812ef46ed4804113855b9b753e0c59a7792ae0"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -345,6 +345,9 @@
     "scripts/check-tenant-pilot-api.py": {
       "sha256": "b3244bd471e4557f8a184f362dfa643a5dce6db7702d786f405274c55e4f6175"
     },
+    "scripts/check-wiki-csp-hashes.py": {
+      "sha256": "332f05097af8cc5fcc95ebf23da038aa92473a628773938f8aff09afcfd33eea"
+    },
     "scripts/check_db_roles.py": {
       "sha256": "a188534ab5135c289a572edb7982b38e11d27deea8da9c421ed21af5ffada74b"
     },
@@ -409,7 +412,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "c8d17c78cd8af6b614e04d6126cdacd60aef5ac257152c5a52dcac8a9ee63525"
+      "sha256": "801ff0f4b51bcba7da39ecd5cdf161b04b78860f0264390cbc47eb910e863d78"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
