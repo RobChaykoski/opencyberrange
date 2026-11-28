@@ -39,6 +39,7 @@ changes only raise the scripting bar.
 | `malware-1-4-c2-pcap-wireshark` (Halcyon) | 9.1 | DFIR reconstruction, TLS noise | `strings` yields URI and flag | Base64 payload in JSON, stream reassembly, timeline, detection rule |
 | `malware-1-5-inetsim-c2-detection` (Halcyon) | 9.3 | Live capture, INetSim, tap topology | `strings` shortcut; reasoning unmeasured | Beacon characterisation, detection content, baseline question, timeline |
 | `malware-1-6-email-attachment-analysis` (Halcyon) | 9.4 | Multi-source correlation, MIME | SPF/DKIM/DMARC not assessed; no verdict | Analyst verdict schema, auth table, mail-gateway controls, user impact |
+| `malware-1-7-embedded-js-worddoc-inetsim` (Halcyon) | 9.6 | Document → JS → DNS → HTTP → tap evidence chain; DOCX internals | `strings` bypass; beacon reasoning and timeline unmeasured | IOC report, detection rule, ATT&CK reasoning; **model lab for future content** |
 | `malware-2-1-pe-header-analysis` (Halcyon) | 9.0 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test, timestamp interpretation, YARA rule, risk scoring |
 | `ot-2-1-s7comm-register-access` (Trailline) | — | S7/DB read workflow | 2 checks; 45 min is low; hints give commands | 10 checks, 60 min, staged hints, notebook artifacts |
 | `ot-3-1-ics-pcap-forensics` | — | TRITON/IEC-104/GOOSE breadth | Flag in analyst env; tests prove mechanics only | Flag removed from container (done), notebook/timeline/detection/ATT&CK requirements (done), staged walkthroughs (platform) |
