@@ -395,6 +395,18 @@ def _gradable_lab(db: Session, user: User, lab_id: int) -> Lab:
     if lab is None:
         raise api_error(404, "lab_not_found", "Exercise not found.")
     if not _grades_lab(db, user, lab_id):
+        import logging
+
+        logging.getLogger(__name__).warning(
+            "grading denied role=%r institution=%r lab=%s candidates=%s",
+            getattr(user, "role", None),
+            getattr(user, "institution_id", None),
+            lab_id,
+            db.query(Course.institution_id, Course.instructor_id)
+            .join(CourseLabAssignment, Course.id == CourseLabAssignment.course_id)
+            .filter(CourseLabAssignment.lab_id == lab_id)
+            .all(),
+        )
         raise api_error(
             403,
             "submission_grading_denied",
