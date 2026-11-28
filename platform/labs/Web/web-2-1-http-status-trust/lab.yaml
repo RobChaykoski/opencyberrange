@@ -1,0 +1,144 @@
+title: Northwind API Gateway - Status Code Trust
+category: web
+difficulty: beginner
+estimated_time: 30
+prerequisites:
+  - web-1-3-http-methods-enumeration
+learning_outcomes:
+  - Distinguish routing status codes (404, 405) from authorization decisions (403)
+  - Recognise a proxy that trusts a client-supplied forwarding header
+  - Shape requests by method and path to reach a routed resource
+  - Explain why a 403 is a hypothesis, not a boundary
+  - Document the request that proved the bypass and the control that prevents it
+mapped_skills:
+  - web_api
+assessment_criteria:
+  - Submit the correct flag.
+  - Explain which status code was misleading and why.
+  - Name the proxy control and the deny-by-default control that would prevent the bypass.
+learning_concepts:
+  - "HTTP status codes"
+  - "request routing"
+  - "reverse proxy trust"
+  - "access control"
+  - "hypothesis-driven enumeration"
+competency_tags:
+  - "web.status_code_trust"
+  - "web.request_shaping"
+  - "web.api"
+  - "web.fundamentals"
+defensive_skills:
+  - "derive_client_address_from_the_proxy_connection"
+  - "deny_by_default_on_management_paths"
+  - "log_and_alert_on_forwarded_header_use"
+evidence_required:
+  - "flag"
+  - "request_and_response"
+  - "interpretation"
+  - "report"
+report_questions:
+  - "Which status code was truthful, and which one only described routing?"
+  - "Why did the panel accept your request? What did the server trust?"
+  - "Which control would have prevented the bypass, and what would it log?"
+  - "What does the evidence not prove?"
+mitre_attack:
+  - tactic: Discovery
+    technique: T1083
+    technique_name: File and Directory Discovery
+    detection: Alert on management paths requested with forwarding headers from non-proxy sources.
+owner: "OpenCyberRange Curriculum"
+content_version: "1.0.0"
+reviewed_at: "2026-11-28"
+review_status: "new lab; live walkthrough pending"
+description: "A Northwind API gateway hides a debug panel behind a 403 and a user record behind a 404. Learn to tell routing from authorization and recover the record."
+visibility: public
+flag: "OCR{st4tus_c0d3s_4r3_n0t_b0und4r13s}"
+tools:
+  - curl
+  - browser
+  - python3
+scenario: |
+  Northwind's API gateway was reviewed after an internal report said the
+  debug panel was "protected by the proxy". The gateway answers on port 80 and
+  fronts a small user API.
+
+  A 403 does not prove the resource is safe; it proves the proxy decided to
+  refuse your request. A 404 does not prove the resource is absent; it may mean
+  the route expects a different method or path shape. Map the surface, test what
+  the proxy trusts, and recover the analyst record.
+troubleshooting: "If the gateway is unreachable, confirm the lab is running and use the hostname from the panel. If a request returns 403, change one variable at a time: method, path shape, or headers. Report a persistent technical failure to the instructor."
+defensive_takeaways: "Derive the client address from the proxy connection, never from a client-supplied X-Forwarded-For. Deny management paths by default and allow-list the proxy. Log forwarded-header use and alert when a management path is requested with one."
+difficulty_evidence: "New lab; static definition only, live walkthrough pending."
+difficulty_evidence_source: "reviewer_walkthrough"
+difficulty_evidence_sample: 1
+difficulty_evidence_quality: "provisional"
+difficulty_evidence_reviewed_at: "2026-11-28"
+hostnames:
+  - ip_offset: "71"
+    hostname: "gateway"
+    description: "Northwind API gateway (HTTP/80)"
+topology:
+  nodes:
+    - id: "gateway"
+      label: "API Gateway"
+      type: "server"
+      ip_offset: "71"
+      ports: [80]
+      services: ["http"]
+      x: 1
+      y: 1
+hints:
+  - text: |
+      Map the surface before changing anything. Compare what a 403, a 404, and
+      a 405 each tell you. Only one of them is an authorization decision.
+    unlock_after_minutes: 5
+  - text: |
+      The gateway refuses /secret-panel. Ask what a reverse proxy adds to a
+      request and whether the application trusts it. Test the forwarding header
+      a proxy would set when the request comes from the host itself.
+    unlock_after_minutes: 12
+  - text: |
+      The debug panel names the API prefix. A collection route can 404 while a
+      member route exists: try /api/v1/user/1. The analyst record carries the flag.
+    unlock_after_minutes: 25
+test:
+  expected_services:
+    - port: 80
+      protocol: tcp
+  steps:
+    - name: "Gateway root responds"
+      command: "curl -s -o /dev/null -w '%{http_code}' http://{target.gateway}/"
+      expect: "200"
+      timeout: 15
+    - name: "Debug panel refuses an unmodified request"
+      command: "curl -s -o /dev/null -w '%{http_code}' http://{target.gateway}/secret-panel"
+      expect: "403"
+      timeout: 15
+    - name: "Debug panel accepts a loopback forwarding header"
+      command: "curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-For: 127.0.0.1' http://{target.gateway}/secret-panel"
+      expect: "200"
+      timeout: 15
+    - name: "A non-loopback forwarding header is still refused"
+      command: "curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-For: 10.9.9.9' http://{target.gateway}/secret-panel"
+      expect: "403"
+      timeout: 15
+    - name: "The user collection returns 404"
+      command: "curl -s -o /dev/null -w '%{http_code}' http://{target.gateway}/api/v1/user"
+      expect: "404"
+      timeout: 15
+    - name: "The wrong method returns 405"
+      command: "curl -s -o /dev/null -w '%{http_code}' -X POST http://{target.gateway}/api/v1/user"
+      expect: "405"
+      timeout: 15
+    - name: "The member route returns the analyst record"
+      command: "curl -s http://{target.gateway}/api/v1/user/1"
+      expect: "j.morrison"
+      timeout: 15
+    - name: "The admin decoy refuses even the loopback header"
+      command: "curl -s -o /dev/null -w '%{http_code}' -H 'X-Forwarded-For: 127.0.0.1' http://{target.gateway}/api/v1/admin"
+      expect: "403"
+      timeout: 15
+    - name: "The record carries the analyst flag"
+      command: "curl -s http://{target.gateway}/api/v1/user/1 | python3 -c \"import json,sys;print(json.load(sys.stdin)['flag'])\""
+      expect: "OCR{st4tus_c0d3s_4r3_n0t_b0und4r13s}"
+      timeout: 15
