@@ -89,6 +89,14 @@ submission is graded at or above the lab's threshold. A course can require
 4. Extend `audit-privacy-exclusions`-style gates: a lab marked
    `analyst_finding_required` must define at least one rubric row.
 
+## Known gap: lab tenancy
+
+`Lab` has no `institution_id`, so `require_tenant` cannot scope a submission to
+the lab's owner. The learner endpoints are safe because every row is scoped to
+`user.id` and the lab must be visible to that learner, but the future instructor
+queue and grading endpoints must add tenant scoping explicitly. Until then the
+table is not in `tenant_rls.TENANT_TABLES`.
+
 ## Exam mode
 
 Labs used as midterms or capstones set `assessment_mode: exam`:

@@ -546,6 +546,9 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/labs/vpn-config` | Get Vpn Config | OAuth2PasswordBearer |
 | `GET` | `/api/labs/vpn-config/qr` | Get Vpn Config Qr | OAuth2PasswordBearer |
 | `GET` | `/api/labs/vpn-status` | Get Vpn Status | OAuth2PasswordBearer |
+| `GET` | `/api/labs/{lab_id}/submission` | Get My Submission | OAuth2PasswordBearer |
+| `PUT` | `/api/labs/{lab_id}/submission` | Save My Submission | OAuth2PasswordBearer |
+| `POST` | `/api/labs/{lab_id}/submission/submit` | Submit My Submission | OAuth2PasswordBearer |
 | `GET` | `/api/lti/admin/links` | List Links | OAuth2PasswordBearer |
 | `POST` | `/api/lti/admin/links/{link_id}/lineitem` | Create Link Lineitem | OAuth2PasswordBearer |
 | `GET` | `/api/lti/admin/links/{link_id}/results` | Get Link Results | OAuth2PasswordBearer |
@@ -8219,6 +8222,80 @@ OIDC third-party initiated login from the LMS (form POST).
 **Responses**
 
 - `200`: Successful Response
+
+## Lab submissions
+
+### `GET /api/labs/{lab_id}/submission`
+
+**Get My Submission**
+
+The caller's draft or result for this exercise.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `lab_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `PUT /api/labs/{lab_id}/submission`
+
+**Save My Submission**
+
+Create or update the caller's draft. A graded row is immutable.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `lab_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `SubmissionIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `verdict` | string or null | no |  |
+| `confidence` | `low` | `medium` | `high` or null | no |  |
+| `session_id` | integer or null | no |  |
+| `notebook` | any or null | no |  |
+| `timeline` | any or null | no |  |
+| `findings` | any or null | no |  |
+| `detection_text` | string or null | no |  |
+| `attack_mapping` | any or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/labs/{lab_id}/submission/submit`
+
+**Submit My Submission**
+
+Validate the required sections and mark the submission as submitted.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `lab_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ## Labs
 
