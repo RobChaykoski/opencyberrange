@@ -2,6 +2,32 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.61.0] - 2026-11-28
+
+### Added
+
+- **Evidence notebook (submission object):** a learner can submit the notebook,
+  timeline, findings, detection rule, and ATT&CK mapping; required sections come
+  from each lab's `evidence_required` and `analyst_finding_required`.
+- **Instructor grading:** a course-scoped queue, score, feedback, verdict
+  override, and audited regrades.
+- **Notebook UI:** learner view at `/labs/:id/submission`; instructor queue at
+  `/instructor/submissions/:id`.
+- **Status-code trust lab:** `web-2-1-http-status-trust` teaches that 403 and
+  404 describe routing and policy, not truth, with a real 403 decoy.
+- **Lab-count gate:** `scripts/check-lab-counts.py`; tests compare sources
+  instead of a pinned number.
+
+### Security
+
+- Host updater: database dump in backups, `--list-backups`, opt-in `--canary`,
+  log rotation, and a non-fatal systemd write on a sudo-less deploy.
+- Egress `--audit` reports drift without changing rules.
+- Backup GPG is fail-closed and rejects a recipient with no encryption
+  capability; a valid key round-trips to a 4.0 MB archive with 2,037 objects.
+- TLS expiry check and renewal runbook; dead-man heartbeat and monitoring
+  runbook; wiki CSP inline-script hash gate.
+
 ## [5.60.0] - 2026-11-28
 
 ### Security
