@@ -34,6 +34,22 @@ ENV_FILE="${ENV_FILE:-$HOME/opencyberrange/platform/.env}"
 STAMP="$(date -u +%Y%m%d-%H%M%S)"
 PREFIX="ocr-backup"
 
+# Fail before dumping when the recipient cannot encrypt. A signing-only key
+# (such as the release tag key) has no encryption subkey, and discovering that
+# after a multi-hundred-megabyte dump wastes the run.
+if [ -n "${BACKUP_GPG_RECIPIENT:-}" ]; then
+  command -v gpg >/dev/null || { echo "ERROR: gpg not found for backup encryption" >&2; exit 1; }
+  if ! gpg --batch --list-keys "$BACKUP_GPG_RECIPIENT" >/dev/null 2>&1; then
+    echo "ERROR: BACKUP_GPG_RECIPIENT $BACKUP_GPG_RECIPIENT is not in the keyring" >&2
+    exit 1
+  fi
+  if ! gpg --batch --with-colons --list-keys "$BACKUP_GPG_RECIPIENT" \
+      | awk -F: '$1 == "pub" && $12 ~ /[eE]/ { found = 1 } END { exit found ? 0 : 1 }'; then
+    echo "ERROR: BACKUP_GPG_RECIPIENT $BACKUP_GPG_RECIPIENT has no encryption capability (use an encryption key, not the release signing key)" >&2
+    exit 1
+  fi
+fi
+
 mkdir -p "$BACKUP_DIR"
 chmod 700 "$BACKUP_DIR"
 
@@ -97,9 +113,17 @@ if [ "$DESTINATIONS" = 1 ]; then
     [ -n "$LEDGER_FILE" ] && sensitive+=("$LEDGER_FILE")
     [ -n "$ENV_COPY" ] && sensitive+=("$ENV_COPY")
     for src in "${sensitive[@]}"; do
-      gpg --batch --yes --trust-model always \
-        --recipient "$BACKUP_GPG_RECIPIENT" \
-        --output "$src.gpg" --encrypt "$src"
+      if ! gpg --batch --yes --trust-model always \
+          --recipient "$BACKUP_GPG_RECIPIENT" \
+          --output "$src.gpg" --encrypt "$src"; then
+        rm -f "$src.gpg"
+        echo "ERROR: GPG encryption failed for $src; refusing to continue" >&2
+        exit 1
+      fi
+      if [ ! -s "$src.gpg" ]; then
+        echo "ERROR: GPG produced an empty ciphertext for $src" >&2
+        exit 1
+      fi
       files+=("$src.gpg")
       encrypted+=("$src.gpg")
     done

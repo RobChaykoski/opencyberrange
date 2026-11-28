@@ -59,7 +59,7 @@ replace the detailed pages it references.
 | RB-05 | Analytics minor exclusion misses `course_pulse_comments` and `survey_responses` | High | Open | Apply the same under-18 exclusion used elsewhere; add a test. |
 | RB-06 | Wiki served same-origin with `unsafe-inline` CSP on internet-facing installs | High | Partial | HSTS, Referrer-Policy, and Permissions-Policy are now present in every generated wiki location, and `server_tokens off` is set. Design and measurements for removing `script-src 'unsafe-inline'` via build-time hashes are in `docs/WIKI-CSP-HARDENING.md`; `style-src` remains inline (residual). |
 | RB-07 | Manual TLS renewal | Medium | Open | Automate renewal or document a checked runbook. |
-| RB-08 | Backups unencrypted at rest | High | Open | Confirm GPG/age encryption on every target; test a restore. |
+| RB-08 | Backups unencrypted at rest | High | Partial | Off-host GPG path verified end-to-end (encrypt → decrypt → `pg_restore -l`, 2,037 objects) and now fail-closed: a recipient without encryption capability is rejected before the dump, and encryption/empty-ciphertext failures abort. Local snapshots stay plaintext by design; host-volume encryption and a full restore drill remain operator controls. |
 | RB-09 | No external monitoring or dead-man switch | Medium | Open | Add an external ping and a host agent; blocked on host access. |
 
 ## Accepted recommendations
