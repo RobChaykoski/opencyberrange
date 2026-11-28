@@ -7045,11 +7045,14 @@ labs:
       rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
     assessment_criteria:
     - Submit the correct flag.
-    - Submit a short analyst finding (what happened, evidence, confidence, next step), not only the flag.
+    - Submit an analyst notebook entry (finding, evidence, confidence, alternative explanation, recommended response), not only the flag.
+    - Produce an incident timeline for the TRITON and Industroyer2 activity.
+    - Write one detection (Sigma, Suricata, or Zeek) for an observed technique.
+    - Map each observed activity to an ATT&CK for ICS tactic, technique, and objective.
     - Record the tshark filters and counts used to support each finding.
     test_steps: 7
     flag_required: true
-    content_version: 2.5.3
+    content_version: 2.6.0
     usage_rank: null
     usage_completions: null
     usage_source: null
