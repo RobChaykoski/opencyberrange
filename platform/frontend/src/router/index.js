@@ -1,6 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-const ROLE_HIERARCHY = { student: 0, instructor: 1, admin: 2 }
+const ROLE_HIERARCHY = { student: 0, institution_admin: 1, instructor: 1, admin: 2 }
 
 function userHasRole(required) {
   try {
@@ -223,6 +223,18 @@ const routes = [
     name: 'ExerciseBriefing',
     component: () => import('../views/ExerciseBriefing.vue'),
     meta: { requiresAuth: true, bare: true }
+  },
+  {
+    path: '/labs/:labId/submission',
+    name: 'LabSubmission',
+    component: () => import('../views/LabSubmission.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/instructor/submissions/:labId',
+    name: 'SubmissionQueue',
+    component: () => import('../views/SubmissionQueue.vue'),
+    meta: { requiresAuth: true, requiresInstructor: true }
   },
   {
     path: '/labs',

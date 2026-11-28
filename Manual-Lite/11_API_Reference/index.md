@@ -550,6 +550,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/labs/vpn-status` | Get Vpn Status | OAuth2PasswordBearer |
 | `GET` | `/api/labs/{lab_id}/submission` | Get My Submission | OAuth2PasswordBearer |
 | `PUT` | `/api/labs/{lab_id}/submission` | Save My Submission | OAuth2PasswordBearer |
+| `GET` | `/api/labs/{lab_id}/submission/requirements` | Get Submission Requirements | OAuth2PasswordBearer |
 | `POST` | `/api/labs/{lab_id}/submission/submit` | Submit My Submission | OAuth2PasswordBearer |
 | `GET` | `/api/lti/admin/links` | List Links | OAuth2PasswordBearer |
 | `POST` | `/api/lti/admin/links/{link_id}/lineitem` | Create Link Lineitem | OAuth2PasswordBearer |
@@ -8323,6 +8324,25 @@ Create or update the caller's draft. A graded row is immutable.
 | `findings` | any or null | no |  |
 | `detection_text` | string or null | no |  |
 | `attack_mapping` | any or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/labs/{lab_id}/submission/requirements`
+
+**Get Submission Requirements**
+
+What the lab asks for, without creating the learner's draft row.  The learner view calls this before rendering the form so a lab that only grades its flag does not show an empty notebook. It reads the same lab.yaml the submission object and the instructor queue use.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `lab_id` | path | integer | yes |  |
 
 **Responses**
 

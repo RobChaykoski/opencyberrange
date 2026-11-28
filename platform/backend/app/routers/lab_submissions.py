@@ -140,6 +140,21 @@ def _lab_requirements(lab_slug: str) -> tuple[bool, tuple[str, ...], tuple[str, 
     )
 
 
+@lru_cache(maxsize=512)
+def _lab_assessment_criteria(lab_slug: str) -> tuple[str, ...]:
+    """Instructor rubric rows from the same lab.yaml the tester reads.
+
+    ``assessment_criteria`` is authored as a list of plain statements in the
+    lab files. The learner view only needs the same list so the exercise
+    briefing and the grading queue describe one rubric, not two.
+    """
+    data = _load_lab_yaml(lab_slug)
+    criteria = data.get("assessment_criteria") or []
+    if not isinstance(criteria, list):
+        criteria = [criteria]
+    return tuple(str(item).strip() for item in criteria if str(item).strip())
+
+
 def _json_text(value: Any, field: str) -> str | None:
     """Store a JSON-capable field as canonical text.
 
@@ -277,6 +292,28 @@ def _validate_for_submit(lab: Lab, row: LabSubmission) -> None:
             "submission_empty",
             "A submission needs at least one of: " + ", ".join(_CONTENT_FIELDS),
         )
+
+
+@router.get("/labs/{lab_id}/submission/requirements")
+async def get_submission_requirements(
+    lab_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """What the lab asks for, without creating the learner's draft row.
+
+    The learner view calls this before rendering the form so a lab that only
+    grades its flag does not show an empty notebook. It reads the same lab.yaml
+    the submission object and the instructor queue use.
+    """
+    lab = _visible_lab(db, current_user, lab_id)
+    notebook_required, sections, questions = _lab_requirements(lab.slug)
+    return {
+        "required_sections": list(sections),
+        "notebook_required": notebook_required,
+        "report_questions": list(questions),
+        "assessment_criteria": list(_lab_assessment_criteria(lab.slug)),
+    }
 
 
 @router.get("/labs/{lab_id}/submission")

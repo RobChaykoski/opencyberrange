@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-11-28T20:03:21+00:00.
+Generated from the live FastAPI application on 2026-11-28T22:21:55+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-11-28T20:03:21+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.60.0` |
-| Paths | 499 |
-| Operations | 558 |
-| Methods | DELETE 36, GET 295, PATCH 6, POST 189, PUT 32 |
+| Paths | 500 |
+| Operations | 559 |
+| Methods | DELETE 36, GET 296, PATCH 6, POST 189, PUT 32 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -613,6 +613,7 @@ share with an integrator.
 | POST | `/api/admin/submissions/{submission_id}/grade` | Grade Submission | OAuth2PasswordBearer |
 | GET | `/api/labs/{lab_id}/submission` | Get My Submission | OAuth2PasswordBearer |
 | PUT | `/api/labs/{lab_id}/submission` | Save My Submission | OAuth2PasswordBearer |
+| GET | `/api/labs/{lab_id}/submission/requirements` | Get Submission Requirements | OAuth2PasswordBearer |
 | POST | `/api/labs/{lab_id}/submission/submit` | Submit My Submission | OAuth2PasswordBearer |
 
 ### Labs
@@ -1353,6 +1354,7 @@ the application and are documented here for completeness.
 | GET | /api/labs/vpn-status | Get Vpn Status | OAuth2PasswordBearer |
 | GET | /api/labs/{lab_id}/submission | Get My Submission | OAuth2PasswordBearer |
 | PUT | /api/labs/{lab_id}/submission | Save My Submission | OAuth2PasswordBearer |
+| GET | /api/labs/{lab_id}/submission/requirements | Get Submission Requirements | OAuth2PasswordBearer |
 | POST | /api/labs/{lab_id}/submission/submit | Submit My Submission | OAuth2PasswordBearer |
 | GET | /api/lti/admin/links | List Links | OAuth2PasswordBearer |
 | POST | /api/lti/admin/links/{link_id}/lineitem | Create Link Lineitem | OAuth2PasswordBearer |

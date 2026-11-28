@@ -89,6 +89,16 @@ submission is graded at or above the lab's threshold. A course can require
 4. Extend `audit-privacy-exclusions`-style gates: a lab marked
    `analyst_finding_required` must define at least one rubric row.
 
+## Decisions (2026-11-28)
+
+- **UI scope:** learner panel plus instructor queue and grading. Exports,
+  analytics, and rubric templates are later.
+- **Lab networks:** the platform enforces the declared path. Labs declare
+  networks and edges; the launcher attaches only the declared networks, so the
+  attacker cannot reach an inner tier the story says is segmented.
+- **Exam mode:** midterms, finals, and capstones hide hints, log reveals, and
+  require the report: Nexus, Apex, Atlas, Pinecrest, Kestrel, Zenith, Titan.
+
 ## Grading scope and the remaining tenancy gap
 
 `Lab` has no `institution_id`, so `require_tenant` cannot scope a submission to
