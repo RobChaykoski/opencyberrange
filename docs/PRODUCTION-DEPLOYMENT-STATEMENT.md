@@ -9,6 +9,29 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.61.0 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.61.0` on production and development |
+| Alembic | **`0070_lab_submissions` (head)** |
+| Health | Production and development backend/frontend containers `healthy` |
+| Change scope | Evidence notebook and instructor grading (API + UI), the status-code trust lab, the lab-count gate, and host-script/backup/TLS/monitoring hardening |
+| Registered labs | Production **223** (after discovery), development 232 (keeps extra test rows) |
+| Production wiki | **14** sites rebuilt |
+| Pre-deploy backup (production) | `~/backups/ocr-backup-20261128-225217.dump` |
+| Pre-deploy backup (development) | `~/opencyberrange/.backups/20261128_224604` |
+| Rollback images | `opencyberrange-backend:pre-v5.61.0`, `ocr-frontend:pre-v5.61.0` on production; development rolls back by rebuilding `v5.60.0` |
+
+The development deploy ran twice: the first run was executing the 5.60.0
+script, so it still aborted at the systemd write. The second run used the
+5.61.0 script, skipped the unit with a warning, and wrote `.update-state` with
+`verified_ref` and `verified_sha`. That is the bootstrapping behaviour expected
+from a host-script fix: it applies on the next deploy.
+
+Production registered 222 labs after the deploy and 223 after
+`discover_labs.py`, confirming the new lab is seeded.
+
 ## 5.60.0 deployment verification
 
 | Check | Result |
