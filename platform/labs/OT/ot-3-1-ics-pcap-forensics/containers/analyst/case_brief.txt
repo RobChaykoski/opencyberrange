@@ -32,6 +32,17 @@ OBJECTIVES
   4. Compare normal and injected GOOSE traffic in the substation capture.
   5. Record detection guidance for each technique.
 
+DELIVERABLES (submit with the flag)
+  1. Analyst notebook, one entry per scenario:
+       Finding / Evidence / Confidence (high|medium|low) /
+       Alternative explanation / Recommended response
+  2. Incident timeline for TRITON and Industroyer2:
+       time, event, supporting filter and count
+  3. One detection rule for an observed technique
+       (Sigma, Suricata, or Zeek) with the field logic explained
+  4. ATT&CK for ICS mapping per activity:
+       tactic, technique, objective, impact
+
 FINAL FLAG
   Build the flag from the TRITON capture:
     OCR{<engineering-workstation-ip>_<TriStation-port>_<frames-on-that-port>}
