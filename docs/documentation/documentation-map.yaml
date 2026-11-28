@@ -3216,6 +3216,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/MONITORING.md
+  title: Monitoring and the dead-man switch
+  group: operations
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/MOODLE-AUTHENTIK-AND-SECRETS-PLAN.md
   title: 'Moodle pilot: Authentik and secrets plan'
   group: integrations

@@ -8,7 +8,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 - **NIST SP 800-53 Rev. 5:** CM-6, CP-10, IR-4, SI-2, SI-4, AU-2, AU-6
 - **Owner:** Platform operator
 
-34 document(s) in this group.
+35 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -29,6 +29,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 | [Manual publishing](../../MANUAL-PUBLISHING.md) | `procedure` | internal | unreviewed |  | unset |
 | [Refreshing the manual screenshots](../../MANUAL-SCREENSHOTS.md) | `reference` | internal | unreviewed |  | unset |
 | [MinIO object storage: design note](../../MINIO-OBJECT-STORAGE.md) | `reference` | internal | unreviewed |  | unset |
+| [Monitoring and the dead-man switch](../../MONITORING.md) | `reference` | internal | unreviewed |  | unset |
 | [Advanced network sandbox (Mininet) — design note](../../NETWORK-SANDBOX.md) | `reference` | internal | unreviewed |  | unset |
 | [Operations monitoring and the external watchdog](../../OPERATIONS-MONITORING.md) | `reference` | internal | unreviewed |  | unset |
 | [Host OS Support and Ubuntu 24.04 Decision](../../OS-SUPPORT.md) | `reference` | internal | unreviewed |  | unset |
