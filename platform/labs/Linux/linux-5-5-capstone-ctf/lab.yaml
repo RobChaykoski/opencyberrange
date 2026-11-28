@@ -80,27 +80,11 @@ credentials: []
 
 hints:
   - text: |
-      Start with the web frontend. Enumerate all services with nmap. The web
-      application has an API that serves order data. One API endpoint has an
-      IDOR (Insecure Direct Object Reference) vulnerability - it returns data
-      for any order ID without authorization. Interesting data might include
-      internal system credentials.
+      This capstone is assessed without hints. Work the chain you have practised:
+      enumerate the web tier, test object-level authorization, discover
+      credentials, move to the app tier, escalate, and reach the datastore.
+      Record each finding and the request that proved it.
     unlock_after_minutes: 30
-  - text: |
-      Try /api/orders/1 through /api/orders/10. Order #7 contains internal
-      notes with SSH credentials for the appserver. Marker 1 is in the web
-      frontend's config. SSH to the appserver as the discovered user. The
-      appserver has python3 with SUID - use it for privesc. Then find the
-      database credentials and query the datastore.
-    unlock_after_minutes: 50
-  - text: |
-      Frontend: curl http://<webfront>/api/orders/7 - gives SSH creds
-      Also: curl http://<webfront>/api/config (broken access) - marker 1
-      Appserver: ssh appuser@<appserver> with discovered password.
-      Privesc: python3 -c "import os;os.setuid(0);os.system('/bin/sh')"  # security-delta: allow os.system - intentional privesc fixture
-      Marker 2 in /root/marker.txt. DB creds in /opt/zenith/db.conf.
-      Datastore: mysql -h <datastore> -u zenith_app -p'...' zenith -e "SELECT * FROM flags"
-    unlock_after_minutes: 70
 
 difficulty_evidence: "Instructor-led assessment design review; live cohort run not recorded; declared difficulty 'advanced' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"

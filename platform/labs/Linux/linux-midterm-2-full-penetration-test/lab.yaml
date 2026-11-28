@@ -83,24 +83,11 @@ credentials: []
 
 hints:
   - text: |
-      Start with the perimeter server. Run nmap to discover services. The web
-      application has a diagnostic feature that accepts user input - test it
-      for injection vulnerabilities. Once you can execute commands, search for
-      credentials that connect to the core server.
+      This midterm is assessed without hints. Start from the perimeter, map the
+      services, and test the application's input handling. When you can execute
+      a command, look for the configuration that lets you reach the next tier;
+      then escalate on the second host. Record each step and its evidence.
     unlock_after_minutes: 20
-  - text: |
-      The web server has command injection on /healthcheck (POST with host=
-      parameter). Inject commands to read files. Look in /var/www/nexus-app/
-      for configuration files containing SSH credentials for the core server.
-      Marker 1 is in /opt/nexus/assessment/marker1.txt on the perimeter server.
-    unlock_after_minutes: 35
-  - text: |
-      Perimeter: curl -X POST http://<perimeter>/healthcheck -d "host=127.0.0.1;cat /opt/nexus/assessment/marker1.txt"
-      Then: cat /var/www/nexus-app/.env to find CORE_SSH_USER=deploy, CORE_SSH_PASS=N3xus_D3pl0y#
-      Core server: ssh deploy@<core> with the discovered password.
-      On the core server, find has SUID: find . -exec /bin/sh -p \; -quit
-      Marker 2: /home/deploy/marker2.txt, Marker 3: /root/marker3.txt
-    unlock_after_minutes: 50
 
 difficulty_evidence: "Instructor-led assessment design review; live cohort run not recorded; declared difficulty 'advanced' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
