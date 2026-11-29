@@ -147,6 +147,10 @@ authenticated user; the cohort route requires course staff.
 | `POST /api/campaigns/{id}/complete` | close the run once every competency is demonstrated |
 | `GET /api/campaigns/{id}/cohort` | staff: one row per learner, counts only |
 
+Journey metadata is excluded from the signed `lab_hash`: connecting a lab to a
+campaign must not invalidate the competency review that judged it. Every other
+line of `lab.yaml` and every other contract-bearing file stays covered.
+
 Rules the server enforces:
 
 - artifact types and state fields must exist in `journey-registry.yaml`;

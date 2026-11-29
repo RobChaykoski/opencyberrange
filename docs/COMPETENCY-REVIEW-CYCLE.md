@@ -179,7 +179,9 @@ dashboard. They are not grandfathered: the release gate must see the signature.
 - **Precise staleness.** The lab hash covers the contract-bearing Markdown and
   YAML files plus the test manifest. The taxonomy hash covers only the
   competency ids in the review, so an unrelated taxonomy addition does not stale
-  every contract.
+  every contract. The top-level `journey` block in `lab.yaml` is excluded
+  because it records platform routing, not assessed content: connecting a lab
+  to a campaign must not invalidate a signature on how it is judged.
 - **Audit events.** Sign, supersede, and export actions are written to the audit
   log with the review, actor, decision, and hashes.
 - **Export gate.** Export-ready returns only current or due-soon reviews. Stale,
