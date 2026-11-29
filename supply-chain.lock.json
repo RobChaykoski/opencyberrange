@@ -70,7 +70,7 @@
       "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
     },
     "docs/GRADUATION-AND-CONTRIBUTION.md": {
-      "sha256": "bb7a2e9c154ebf4209ec3d4d98cf3d93ae486994e3f3f81e8152ab5dff7d020b"
+      "sha256": "8511820b11e09e35455bf2e9d651344938f9c6af1470bed4eb70a612ca6af7e2"
     },
     "docs/INTERFACE-DESIGN-DECISIONS.md": {
       "sha256": "f7700bc31edd3889adc19f7edcacb0346a1742fc8693c7f9a3dfc0e26de33f92"
@@ -86,6 +86,12 @@
     },
     "docs/PILOT-2-READINESS.md": {
       "sha256": "a3cd6aaf42bb7757bc4e8c184133c12dca8578d22fe303a172684ec49be5c659"
+    },
+    "docs/SKILLS-TRANSCRIPT.md": {
+      "sha256": "8b86399894e6d369a0f077f5db4d4ebade2165610b8c5ef87232c12100c53bc2"
+    },
+    "docs/skills-transcript.schema.json": {
+      "sha256": "a60a4ff0df19f180750ac1e4c765c54db9fbaa09f84cea0fd1b38d17b55ddb49"
     },
     "platform/backend/Dockerfile": {
       "sha256": "972d9b7cba928f15c2619157acf42177ed359c6cdda90e420b2dbdee1f84cc19"
@@ -526,7 +532,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "d8e6cbdf3b9d843b3ba9db6baf14e9dedfa7d78082646eff50fff768074d1ccd"
+      "sha256": "d6bc2009704927113802e972d3e0637ff3d0d669fa260c8b9306c966bd5905ed"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

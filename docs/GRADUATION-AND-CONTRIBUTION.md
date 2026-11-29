@@ -138,6 +138,19 @@ Cartographer / Architect / Chronicler / Pathfinder / Guardian → Legacy Holder*
 5. The archive is exportable, and the learner may correct or retire their own
    entry.
 
+## Your interpretation, their record
+
+The journey, the archive voice, and the 2040 framing are the **learner's
+interpretation**. They belong to the learner: editable, exportable, and never
+shown as a credential.
+
+An employer receives a separate **skills transcript** — competencies, evidence
+counts, assessment methods, dates, and who verifies them — with no narrative,
+reflections, badges, or ranking. See [`SKILLS-TRANSCRIPT.md`](SKILLS-TRANSCRIPT.md)
+and the schema in `skills-transcript.schema.json`. Both artefacts come from the
+same accepted evidence; the transcript may not claim what the evidence cannot
+prove, and the narrative may not imply verification it does not have.
+
 ## What "finished" means
 
 Not "223 of 223 labs". Completion is **pathway-scoped**: every exercise in the

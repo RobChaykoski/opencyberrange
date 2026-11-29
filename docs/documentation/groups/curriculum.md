@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-93 document(s) in this group.
+94 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -93,6 +93,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [SFIA 9 ingestion plan](../../SFIA-9-INGESTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Simulated cloud range](../../SIMULATED-CLOUD.md) | `reference` | internal | unreviewed |  | unset |
 | [Skill DNA](../../SKILL-DNA.md) | `reference` | internal | unreviewed |  | unset |
+| [Skills transcript: the employer-facing record](../../SKILLS-TRANSCRIPT.md) | `reference` | internal | unreviewed |  | unset |
 | [Student risk engine](../../STUDENT-RISK-ENGINE.md) | `reference` | internal | unreviewed |  | unset |
 | [Supply chain security pathway](../../SUPPLY-CHAIN-SECURITY-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
 | [Tracked exceptions and open findings](../../TRACKED-EXCEPTIONS.md) | `reference` | internal | unreviewed |  | unset |
