@@ -2,6 +2,30 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.62.0] - 2026-11-29
+
+### Added
+
+- **Evidence provenance (6.5):** course, purpose, sensitivity, retention
+  policy, destination, and data mode on every evidence record.
+- **Per-course data contract and consent:** one versioned contract per course,
+  one consent per learner/course/version, modes A/B/C, and an API to publish,
+  read, choose, and withdraw.
+- **Artifact retention:** `course`, `course+1y`, and `course+3y` policies,
+  legal hold, and a dry-run/apply disposal that records a `RetentionRun`.
+- **Research approvals:** per-request, per-course institutional approval and
+  per-learner approval, with clean-room defaults and enforced field exclusions.
+- **Connected journeys (7.1):** the `journey` block, artifact/state registry,
+  Linux exposure-to-response campaign manifest, a CI validator with circular
+  unlock detection, and the first three labs declaring what they consume and
+  produce.
+- **Curriculum documents:** revision plan, acceptance tests, instructor kit,
+  learner guide, and the connected-journey design.
+
+### Migrations
+
+- `0071_evidence_contract` and `0072_research_requests`.
+
 ## [5.61.5] - 2026-11-29
 
 ### Fixed
