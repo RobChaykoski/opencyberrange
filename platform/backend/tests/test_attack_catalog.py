@@ -2,6 +2,13 @@
 
 from __future__ import annotations
 
+import json
+from types import SimpleNamespace
+
+import pytest
+from fastapi import HTTPException
+
+from app.routers.lab_submissions import _validate_for_submit
 from app.services.attack_catalog import (
     catalog_payload,
     tactic_names,
@@ -48,3 +55,26 @@ def test_tactic_names_are_display_names():
     names = tactic_names()
     assert names["execution"] == "Execution"
     assert len(techniques()) > 600
+
+
+def _row(mapping):
+    return SimpleNamespace(
+        notebook_json=json.dumps({"finding": "Beacon to c2.example.test"}),
+        timeline_json="[]",
+        findings_json="[]",
+        detection_text=None,
+        attack_mapping_json=json.dumps(mapping),
+    )
+
+
+def test_submit_reads_the_json_column_and_accepts_a_known_technique():
+    lab = SimpleNamespace(slug="linux-1-1-ssh-service-detection")
+    _validate_for_submit(lab, _row([{"tactic": "Execution", "technique": "T1059.001"}]))
+
+
+def test_submit_rejects_an_unknown_technique():
+    lab = SimpleNamespace(slug="linux-1-1-ssh-service-detection")
+    with pytest.raises(HTTPException) as exc:
+        _validate_for_submit(lab, _row([{"tactic": "Execution", "technique": "T9999"}]))
+    assert "T9999" in str(exc.value.detail)
+    assert exc.value.status_code == 400

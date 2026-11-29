@@ -302,7 +302,15 @@ def _validate_for_submit(lab: Lab, row: LabSubmission) -> None:
         )
     from app.services.attack_catalog import validate_attack_rows
 
-    attack_errors = validate_attack_rows(row.attack_mapping)
+    attack_rows = getattr(row, "attack_mapping_json", None)
+    if isinstance(attack_rows, str):
+        try:
+            attack_rows = json.loads(attack_rows)
+        except ValueError:
+            attack_rows = []
+    attack_errors = validate_attack_rows(
+        attack_rows if isinstance(attack_rows, list) else []
+    )
     if attack_errors:
         raise api_error(
             400,
