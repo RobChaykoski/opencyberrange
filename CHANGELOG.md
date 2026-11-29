@@ -2,6 +2,36 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.61.5] - 2026-11-29
+
+### Fixed
+
+- **Submit without save:** the Submit button graded the stored row, so a learner
+  who filled the notebook and pressed Submit without Save draft got
+  `No submission found`. The form is saved first.
+- **ATT&CK validator:** the submit check read `row.attack_mapping`; the model
+  column is `attack_mapping_json`. Both valid and rejected paths are covered.
+- **Email links:** invented addresses in lab prose were auto-linked as `mailto:`
+  and opened the learner's mail client. Both markdown paths unwrap them; web
+  links stay clickable.
+
+### Added
+
+- **Exam mode** for the 11 confirmed assessments: no hints or workbook for
+  learners, staff retain both, and the notebook is required.
+- **Notebook links** in the workspace tab bar and the RangeBox dock.
+- **Notebook guidance:** timeline Now button and format, examples on every
+  field, and ATT&CK validation against a bundled 718-technique MITRE catalog
+  with autocomplete and the Navigator linked.
+- **Curriculum revision plan** and **lab revision acceptance tests** as the
+  release gate.
+- **Re-attested contract reviews** imported from production: 223 reviewed.
+
+### Changed
+
+- **SWOCTS wallpaper** in the Kali RangeBox (5.61.4), with a fast image overlay
+  for hosts that already pulled the base image.
+
 ## [5.61.4] - 2026-11-29
 
 ### Changed

@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-85 document(s) in this group.
+87 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -20,6 +20,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Flag exposure](../../FLAG-EXPOSURE.md) | `reference` | internal | unreviewed |  | unset |
 | [Session handoff — 26 November 2026](../../HANDOFF-2026-11-26.md) | `reference` | internal | unreviewed |  | unset |
 | [Language and localization](../../LANGUAGE-AND-LOCALIZATION.md) | `standard` | internal | unreviewed |  | unset |
+| [OpenCyberRange learner course guide](../../LEARNER-COURSE-GUIDE.md) | `reference` | internal | unreviewed |  | unset |
 | [LTI 1.3 Advantage: design contract](../../LTI.md) | `reference` | internal | unreviewed |  | unset |
 | [Next steps](../../NEXT-STEPS.md) | `reference` | internal | unreviewed |  | unset |
 | [Platform-enforced lab topology](../../PLATFORM-TOPOLOGY-ENFORCEMENT.md) | `reference` | internal | unreviewed |  | unset |
@@ -78,6 +79,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5.61.2 deliverables](../../RELEASE-5.61.2-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.61.3 deliverables](../../RELEASE-5.61.3-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.61.4 deliverables](../../RELEASE-5.61.4-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
+| [Release 5.61.5 deliverables](../../RELEASE-5.61.5-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6 scope: competency, evidence, scale, and federation](../../RELEASE-6-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |
 | [Releases](../../RELEASES.md) | `reference` | internal | unreviewed |  | unset |

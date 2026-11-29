@@ -77,6 +77,10 @@ group, a label set, a review cadence, and a storage/retention class.
 - [TLS renewal runbook](TLS-RENEWAL.md)
 - [Monitoring and the dead-man switch](MONITORING.md)
 - [Curriculum review backlog](CURRICULUM-REVIEW-BACKLOG.md)
+- [Curriculum revision plan](CURRICULUM-REVISION-PLAN.md)
+- [Lab revision acceptance tests](LAB-REVISION-ACCEPTANCE-TESTS.md)
+- [Instructor implementation kit](INSTRUCTOR-IMPLEMENTATION-KIT.md)
+- [Learner course guide](LEARNER-COURSE-GUIDE.md)
 - [Lab submission object](LAB-SUBMISSION-OBJECT.md)
 - [Platform-enforced lab topology](PLATFORM-TOPOLOGY-ENFORCEMENT.md)
 - [Open-source readiness](OPEN-SOURCE-READINESS.md)
@@ -93,7 +97,7 @@ scale, federation, then the AI mentor.
 
 - [Release 6 scope](RELEASE-6-SCOPE.md)
 - [Next steps](NEXT-STEPS.md) — the open work and the blockers
-- [Release 5.61.4 deliverables](RELEASE-5.61.4-DELIVERABLES.md) — current signed release
+- [Release 5.61.5 deliverables](RELEASE-5.61.5-DELIVERABLES.md) — current signed release
 - [Release tags and release records](RELEASES.md) — every earlier release, in order
 - [Program layer: organizations, scenarios, transcript, and analytics](PROGRAM-LAYER.md)
 - [The Age of Foundations](FOUNDATIONS.md)

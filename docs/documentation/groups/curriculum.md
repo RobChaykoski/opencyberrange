@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-91 document(s) in this group.
+92 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -56,6 +56,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Identity and Quests](../../IDENTITY-QUESTS.md) | `reference` | internal | unreviewed |  | unset |
 | [Impact and Legacy](../../IMPACT-AND-LEGACY.md) | `reference` | internal | unreviewed |  | unset |
 | [Instructor Analytics](../../INSTRUCTOR-ANALYTICS.md) | `reference` | internal | unreviewed |  | unset |
+| [OpenCyberRange instructor implementation kit](../../INSTRUCTOR-IMPLEMENTATION-KIT.md) | `reference` | internal | unreviewed |  | unset |
 | [OWASP Juice Shop software-security labs](../../JUICE-SHOP-LABS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab creation engine](../../LAB-CREATION-ENGINE.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab Definitions Repository (OpenCyberRange-Labs)](../../LAB-DEFINITIONS-REPOSITORY.md) | `reference` | internal | unreviewed |  | unset |
