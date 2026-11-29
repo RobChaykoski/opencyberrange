@@ -57,8 +57,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-1-2-jailbreak-policy-bypass:
     track: AI
     difficulty: beginner
@@ -110,8 +110,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-1-3-indirect-prompt-injection:
     track: AI
     difficulty: beginner
@@ -163,8 +163,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-2-1-agent-hijacking:
     track: AI
     difficulty: intermediate
@@ -216,8 +216,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-2-2-multi-agent-privilege-escalation:
     track: AI
     difficulty: expert
@@ -271,8 +271,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-1-1-windows-memory-volatility:
     track: Forensics
     difficulty: intermediate
@@ -324,8 +324,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-2-1-voip-call-reconstruction:
     track: Forensics
     difficulty: intermediate
@@ -377,8 +377,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-2-2-topology-forensics-guided:
     track: Forensics
     difficulty: beginner
@@ -431,8 +431,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-2-3-topology-forensics-independent:
     track: Forensics
     difficulty: intermediate
@@ -485,8 +485,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-3-1-live-linux-memory:
     track: Forensics
     difficulty: intermediate
@@ -539,8 +539,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-1-rangebox-network-basics:
     track: High School
     difficulty: beginner
@@ -594,8 +594,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-2-rangebox-browser-and-source:
     track: High School
     difficulty: beginner
@@ -649,8 +649,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-3-email-metadata:
     track: High School
     difficulty: beginner
@@ -704,8 +704,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-4-mfa-lost-phone:
     track: High School
     difficulty: beginner
@@ -762,8 +762,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-5-rangebox-log-review:
     track: High School
     difficulty: beginner
@@ -816,8 +816,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-6-rangebox-beginner-challenge:
     track: High School
     difficulty: beginner
@@ -871,8 +871,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-11-1-rangebox-log-detective:
     track: High School
     difficulty: beginner
@@ -925,8 +925,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-11-2-media-provenance:
     track: High School
     difficulty: intermediate
@@ -979,8 +979,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-12-1-devfest-community-portal:
     track: High School
     difficulty: beginner
@@ -1028,8 +1028,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-12-2-crypto-rug-pull:
     track: High School
     difficulty: intermediate
@@ -1082,8 +1082,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-1-rangebox-first-steps:
     track: High School
     difficulty: beginner
@@ -1130,8 +1130,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-2-rangebox-file-hunt:
     track: High School
     difficulty: beginner
@@ -1178,8 +1178,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-3-cyberchef-base64-basics:
     track: High School
     difficulty: beginner
@@ -1232,8 +1232,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-4-cyberchef-caesar-shift:
     track: High School
     difficulty: beginner
@@ -1286,8 +1286,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-5-cyberchef-layered-message:
     track: High School
     difficulty: beginner
@@ -1340,8 +1340,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-6-read-the-link:
     track: High School
     difficulty: beginner
@@ -1387,8 +1387,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-7-know-the-file:
     track: High School
     difficulty: beginner
@@ -1434,8 +1434,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-8-forwarded-message:
     track: High School
     difficulty: beginner
@@ -1482,8 +1482,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-1-1-secure-authentication:
     track: Identity
     difficulty: beginner
@@ -1538,8 +1538,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-1-2-oauth-oidc-sso:
     track: Identity
     difficulty: intermediate
@@ -1594,8 +1594,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-1-3-nhi-oauth-abuse:
     track: Identity
     difficulty: intermediate
@@ -1650,8 +1650,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-2-1-identity-lifecycle:
     track: Identity
     difficulty: beginner
@@ -1706,8 +1706,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-1-1-ssh-service-detection:
     track: Linux
     difficulty: beginner
@@ -1755,7 +1755,7 @@ labs:
       basis: 'Three clean live harness runs passed on 2026-11-16: health, isolation, declared port, flag
         retrieval, repeat solve, resource ceiling, reset, and teardown.'
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-2-multi-service-discovery:
     track: Linux
     difficulty: beginner
@@ -1803,7 +1803,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-3-service-interaction:
     track: Linux
     difficulty: beginner
@@ -1853,7 +1853,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-4-non-standard-port-discovery:
     track: Linux
     difficulty: beginner
@@ -1901,7 +1901,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-5-nse-script-enumeration:
     track: Linux
     difficulty: intermediate
@@ -1951,7 +1951,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-6-version-vulnerability-identification:
     track: Linux
     difficulty: intermediate
@@ -2001,7 +2001,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-7-network-discovery:
     track: Linux
     difficulty: beginner
@@ -2056,8 +2056,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-1-8-service-triage:
     track: Linux
     difficulty: beginner
@@ -2112,8 +2112,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-1-ssh-basic-login:
     track: Linux
     difficulty: beginner
@@ -2166,8 +2166,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-10-snmp-breadcrumb-trail:
     track: Linux
     difficulty: intermediate
@@ -2222,8 +2222,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-2-ssh-user-discovery:
     track: Linux
     difficulty: beginner
@@ -2276,8 +2276,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-3-ssh-file-discovery:
     track: Linux
     difficulty: beginner
@@ -2330,8 +2330,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-4-ssh-command-execution:
     track: Linux
     difficulty: beginner
@@ -2384,8 +2384,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-5-ssh-history-analysis:
     track: Linux
     difficulty: intermediate
@@ -2438,8 +2438,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-6-ssh-privilege-escalation:
     track: Linux
     difficulty: intermediate
@@ -2492,8 +2492,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-7-smb-share-enumeration:
     track: Linux
     difficulty: beginner
@@ -2548,8 +2548,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-8-snmp-community-strings:
     track: Linux
     difficulty: beginner
@@ -2604,8 +2604,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-9-smb-credential-hunt:
     track: Linux
     difficulty: intermediate
@@ -2660,8 +2660,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-1-suid-privilege-escalation:
     track: Linux
     difficulty: intermediate
@@ -2714,8 +2714,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-2-password-hash-cracking:
     track: Linux
     difficulty: intermediate
@@ -2768,8 +2768,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-3-suid-maze:
     track: Linux
     difficulty: intermediate
@@ -2822,8 +2822,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-4-hash-relay:
     track: Linux
     difficulty: intermediate
@@ -2876,8 +2876,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-1-credential-pivot-attack:
     track: Linux
     difficulty: intermediate
@@ -2930,8 +2930,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-2-post-exploitation-data-harvest:
     track: Linux
     difficulty: intermediate
@@ -2984,8 +2984,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-3-three-hop-pivot:
     track: Linux
     difficulty: intermediate
@@ -3038,8 +3038,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-4-encrypted-exfiltration:
     track: Linux
     difficulty: intermediate
@@ -3092,8 +3092,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-4-suricata-live-detection:
     track: Linux
     difficulty: intermediate
@@ -3146,8 +3146,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-5-capstone-ctf:
     track: Linux
     difficulty: advanced
@@ -3202,8 +3202,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-6-brute-force-detection:
     track: Linux
     difficulty: intermediate
@@ -3256,8 +3256,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-7-black-box-ctf:
     track: Linux
     difficulty: advanced
@@ -3312,8 +3312,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-9-1-meridian-data-breach-assessment:
     track: Linux
     difficulty: intermediate
@@ -3368,8 +3368,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-9-2-cryptovault-recovery-operation:
     track: Linux
     difficulty: intermediate
@@ -3424,8 +3424,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-final-1-branch-office-practice:
     track: Linux
     difficulty: advanced
@@ -3480,8 +3480,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-final-2-clinic-final:
     track: Linux
     difficulty: advanced
@@ -3536,8 +3536,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-final-3-architecture-mock:
     track: Linux
     difficulty: advanced
@@ -3592,8 +3592,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-midterm-2-full-penetration-test:
     track: Linux
     difficulty: advanced
@@ -3648,8 +3648,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-midterm-3-blind-penetration-test:
     track: Linux
     difficulty: advanced
@@ -3704,8 +3704,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   malware-1-1-eicar-triage:
     track: Malware
     difficulty: beginner
@@ -3758,8 +3758,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   malware-1-2-strings-static-analysis:
     track: Malware
     difficulty: beginner
@@ -3812,8 +3812,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-3-ghidra-static-reversing:
     track: Malware
     difficulty: intermediate
@@ -3866,8 +3866,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-4-c2-pcap-wireshark:
     track: Malware
     difficulty: beginner
@@ -3920,8 +3920,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-5-inetsim-c2-detection:
     track: Malware
     difficulty: intermediate
@@ -3974,8 +3974,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-6-email-attachment-analysis:
     track: Malware
     difficulty: intermediate
@@ -4028,8 +4028,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   malware-1-7-embedded-js-worddoc-inetsim:
     track: Malware
     difficulty: intermediate
@@ -4082,8 +4082,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-2-1-pe-header-analysis:
     track: Malware
     difficulty: intermediate
@@ -4136,8 +4136,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-2-2-yara-fundamentals:
     track: Malware
     difficulty: beginner
@@ -4187,8 +4187,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-2-3-yara-incident-triage:
     track: Malware
     difficulty: intermediate
@@ -4238,8 +4238,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-1-workspace-and-modules:
     track: Metasploit
     difficulty: beginner
@@ -4285,8 +4285,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-2-service-discovery:
     track: Metasploit
     difficulty: beginner
@@ -4334,8 +4334,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-3-validate-before-exploit:
     track: Metasploit
     difficulty: beginner
@@ -4388,8 +4388,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-4-first-shell:
     track: Metasploit
     difficulty: intermediate
@@ -4442,8 +4442,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   metasploit-2-1-meterpreter-session:
     track: Metasploit
     difficulty: intermediate
@@ -4491,8 +4491,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-2-2-database-credentials:
     track: Metasploit
     difficulty: intermediate
@@ -4540,8 +4540,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   metasploit-2-3-pivot-to-local-service:
     track: Metasploit
     difficulty: advanced
@@ -4589,8 +4589,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-2-4-persistence-and-reporting:
     track: Metasploit
     difficulty: advanced
@@ -4638,8 +4638,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-0-1-ping-basics:
     track: Network
     difficulty: beginner
@@ -4684,7 +4684,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   network-0-2-dns-basics:
     track: Network
     difficulty: beginner
@@ -4729,7 +4729,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   network-0-3-name-or-network:
     track: Network
     difficulty: beginner
@@ -4781,8 +4781,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-1-packet-capture-analysis:
     track: Network
     difficulty: intermediate
@@ -4835,8 +4835,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-1-1-port-scan-detection:
     track: Network
     difficulty: beginner
@@ -4895,8 +4895,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-1-2-http-traffic-analysis:
     track: Network
     difficulty: beginner
@@ -4955,8 +4955,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-2-log-correlation:
     track: Network
     difficulty: intermediate
@@ -5009,8 +5009,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-3-dns-anomaly-detection:
     track: Network
     difficulty: beginner
@@ -5069,8 +5069,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-4-failed-login-analysis:
     track: Network
     difficulty: beginner
@@ -5129,8 +5129,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-1-firewall-fundamentals:
     track: Network
     difficulty: beginner
@@ -5182,8 +5182,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-12-2-device-topology-engine:
     track: Network
     difficulty: intermediate
@@ -5235,8 +5235,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-12-2-firewall-policy-hardening:
     track: Network
     difficulty: intermediate
@@ -5288,8 +5288,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-3-two-router-transit:
     track: Network
     difficulty: intermediate
@@ -5341,8 +5341,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-4-firewall-service-path:
     track: Network
     difficulty: intermediate
@@ -5394,8 +5394,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-5-multi-service-router:
     track: Network
     difficulty: intermediate
@@ -5447,8 +5447,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-6-appliance-segment:
     track: Network
     difficulty: intermediate
@@ -5500,8 +5500,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-1-ftp-credential-extraction:
     track: Network
     difficulty: intermediate
@@ -5554,8 +5554,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-2-smtp-email-analysis:
     track: Network
     difficulty: intermediate
@@ -5608,8 +5608,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-3-http-session-hijacking:
     track: Network
     difficulty: intermediate
@@ -5662,8 +5662,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-4-dns-exfiltration:
     track: Network
     difficulty: intermediate
@@ -5716,8 +5716,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-5-attack-chain-analysis:
     track: Network
     difficulty: intermediate
@@ -5770,8 +5770,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-6-wstunnel-c2-tunneling:
     track: Network
     difficulty: intermediate
@@ -5824,8 +5824,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-7-arkime-session-triage:
     track: Network
     difficulty: advanced
@@ -5878,8 +5878,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   osint-1-1-public-footprint:
     track: OSINT
     difficulty: beginner
@@ -5931,8 +5931,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-1-2-image-intelligence:
     track: OSINT
     difficulty: intermediate
@@ -5984,8 +5984,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-1-3-exif-metadata:
     track: OSINT
     difficulty: beginner
@@ -6037,8 +6037,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-1-4-researcher-self-audit:
     track: OSINT
     difficulty: beginner
@@ -6090,8 +6090,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-1-source-code-intelligence:
     track: OSINT
     difficulty: intermediate
@@ -6143,8 +6143,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-2-public-homepage:
     track: OSINT
     difficulty: beginner
@@ -6196,8 +6196,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-3-responsive-leak:
     track: OSINT
     difficulty: beginner
@@ -6249,8 +6249,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-4-public-profile:
     track: OSINT
     difficulty: beginner
@@ -6302,8 +6302,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-5-public-banner:
     track: OSINT
     difficulty: beginner
@@ -6355,8 +6355,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-3-1-noise-in-the-nest:
     track: OSINT
     difficulty: intermediate
@@ -6409,8 +6409,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-1-1-modbus-register-analysis:
     track: OT
     difficulty: beginner
@@ -6462,8 +6462,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-1-2-modbus-setpoint-tampering:
     track: OT
     difficulty: beginner
@@ -6515,8 +6515,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-1-3-modbus-gateway-bypass:
     track: OT
     difficulty: intermediate
@@ -6568,8 +6568,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-2-1-s7comm-register-access:
     track: OT
     difficulty: intermediate
@@ -6621,8 +6621,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-3-1-ics-pcap-forensics:
     track: OT
     difficulty: advanced
@@ -6675,8 +6675,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-1-1-hidden-export-route:
     track: Software Security
     difficulty: beginner
@@ -6729,8 +6729,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   software-security-2-1-diagnostics-command-injection:
     track: Software Security
     difficulty: beginner
@@ -6783,8 +6783,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-1-first-karate-feature:
     track: Software Security
     difficulty: beginner
@@ -6837,8 +6837,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-2-assertions-and-examples:
     track: Software Security
     difficulty: beginner
@@ -6891,8 +6891,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-3-authentication-and-reuse:
     track: Software Security
     difficulty: intermediate
@@ -6949,8 +6949,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-4-negative-tests-and-evidence:
     track: Software Security
     difficulty: intermediate
@@ -7003,8 +7003,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-1-basic-directory-enumeration:
     track: Web
     difficulty: beginner
@@ -7051,7 +7051,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   web-1-2-technology-identification:
     track: Web
     difficulty: beginner
@@ -7103,8 +7103,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-3-http-methods-enumeration:
     track: Web
     difficulty: beginner
@@ -7156,8 +7156,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-4-header-analysis:
     track: Web
     difficulty: beginner
@@ -7209,8 +7209,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-5-subdomain-discovery:
     track: Web
     difficulty: beginner
@@ -7262,8 +7262,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-6-comprehensive-web-reconnaissance:
     track: Web
     difficulty: beginner
@@ -7315,8 +7315,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-7-directory-traversal:
     track: Web
     difficulty: beginner
@@ -7370,8 +7370,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-8-traversal-scavenger-hunt:
     track: Web
     difficulty: intermediate
@@ -7425,8 +7425,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-1-api-inventory:
     track: Web
     difficulty: beginner
@@ -7478,8 +7478,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-10-modern-appsec-capstone:
     track: Web
     difficulty: advanced
@@ -7533,8 +7533,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-11-zap-baseline-triage:
     track: Web
     difficulty: intermediate
@@ -7586,8 +7586,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-2-api-bola-bfla:
     track: Web
     difficulty: intermediate
@@ -7639,8 +7639,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-3-graphql-security:
     track: Web
     difficulty: intermediate
@@ -7692,8 +7692,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-4-jwt-security:
     track: Web
     difficulty: intermediate
@@ -7745,8 +7745,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-5-oauth-abuse:
     track: Web
     difficulty: advanced
@@ -7798,8 +7798,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-6-devsecops-pipeline:
     track: Web
     difficulty: intermediate
@@ -7851,8 +7851,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-7-container-security:
     track: Web
     difficulty: intermediate
@@ -7904,8 +7904,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-8-kubernetes-security:
     track: Web
     difficulty: advanced
@@ -7957,8 +7957,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-9-supply-chain-integrity:
     track: Web
     difficulty: intermediate
@@ -8010,8 +8010,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-1-basic-sql-injection-get:
     track: Web
     difficulty: beginner
@@ -8063,8 +8063,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-1-http-status-trust:
     track: Web
     difficulty: beginner
@@ -8116,8 +8116,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-2-insecure-api-endpoints:
     track: Web
     difficulty: intermediate
@@ -8169,8 +8169,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-3-command-injection:
     track: Web
     difficulty: intermediate
@@ -8222,8 +8222,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-4-api-enumeration-gauntlet:
     track: Web
     difficulty: intermediate
@@ -8275,8 +8275,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-5-filtered-injection:
     track: Web
     difficulty: intermediate
@@ -8328,8 +8328,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-3-1-hidden-login-discovery:
     track: Web
     difficulty: intermediate
@@ -8381,8 +8381,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-3-2-sql-injection-to-shell:
     track: Web
     difficulty: intermediate
@@ -8434,8 +8434,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-3-3-full-web-to-root:
     track: Web
     difficulty: advanced
@@ -8487,8 +8487,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-1-1-basic-port-scan:
     track: Windows
     difficulty: beginner
@@ -8535,7 +8535,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-2-multiple-port-discovery:
     track: Windows
     difficulty: beginner
@@ -8582,7 +8582,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-3-windows-service-version-detection:
     track: Windows
     difficulty: beginner
@@ -8629,7 +8629,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-4-windows-os-detection:
     track: Windows
     difficulty: beginner
@@ -8676,7 +8676,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-5-comprehensive-windows-enumeration:
     track: Windows
     difficulty: beginner
@@ -8725,7 +8725,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-10-1-network-enumeration-assessment:
     track: Windows
     difficulty: intermediate
@@ -8780,8 +8780,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-10-2-midterm-assessment:
     track: Windows
     difficulty: intermediate
@@ -8836,8 +8836,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-1-ad-domain-enumeration:
     track: Windows
     difficulty: beginner
@@ -8889,8 +8889,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-2-kerberoasting:
     track: Windows
     difficulty: intermediate
@@ -8942,8 +8942,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-3-asrep-spray:
     track: Windows
     difficulty: intermediate
@@ -8995,8 +8995,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-4-acl-dacl-abuse:
     track: Windows
     difficulty: advanced
@@ -9043,8 +9043,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-5-delegation-abuse:
     track: Windows
     difficulty: advanced
@@ -9091,8 +9091,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-6-adcs-abuse:
     track: Windows
     difficulty: advanced
@@ -9139,8 +9139,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-7-dcsync-tickets:
     track: Windows
     difficulty: advanced
@@ -9192,8 +9192,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-8-gpo-laps-defence:
     track: Windows
     difficulty: intermediate
@@ -9249,8 +9249,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-9-ad-capstone:
     track: Windows
     difficulty: advanced
@@ -9304,8 +9304,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-2-1-smb-connection-test:
     track: Windows
     difficulty: beginner
@@ -9353,7 +9353,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-10-ad-to-smb-scenario:
     track: Windows
     difficulty: intermediate
@@ -9407,8 +9407,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-2-2-smb-share-listing:
     track: Windows
     difficulty: beginner
@@ -9456,7 +9456,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-3-smb-anonymous-share-access:
     track: Windows
     difficulty: beginner
@@ -9504,7 +9504,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-4-smb-file-retrieval:
     track: Windows
     difficulty: beginner
@@ -9554,7 +9554,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-5-smb-null-session-connection:
     track: Windows
     difficulty: beginner
@@ -9602,7 +9602,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-6-smb-null-session-share-enumeration:
     track: Windows
     difficulty: beginner
@@ -9650,7 +9650,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-7-smb-user-enumeration-via-null-session:
     track: Windows
     difficulty: beginner
@@ -9698,7 +9698,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-8-smb-comprehensive-null-session-enumeration:
     track: Windows
     difficulty: beginner
@@ -9746,7 +9746,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-9-ad-fundamentals-basics:
     track: Windows
     difficulty: beginner
@@ -9800,8 +9800,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-3-1-smb-manual-credential-test:
     track: Windows
     difficulty: beginner
@@ -9849,7 +9849,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-3-2-smb-multiple-credential-testing:
     track: Windows
     difficulty: beginner
@@ -9897,7 +9897,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-3-3-smb-single-user-brute-force:
     track: Windows
     difficulty: intermediate
@@ -9947,7 +9947,7 @@ labs:
       basis: Curated evidence map for a high-use lab. The flag, solve-step, analyst-answer, and artifact
         contract is explicit; the three-run live harness evidence is recorded separately.
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-3-4-smb-username-enumeration-and-brute-force:
     track: Windows
     difficulty: intermediate
@@ -10000,8 +10000,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-3-5-smb-full-credential-attack:
     track: Windows
     difficulty: intermediate
@@ -10054,8 +10054,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-1-rdp-service-detection:
     track: Windows
     difficulty: beginner
@@ -10108,8 +10108,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-2-rdp-version-enumeration:
     track: Windows
     difficulty: beginner
@@ -10162,8 +10162,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-3-rdp-manual-connection-test:
     track: Windows
     difficulty: beginner
@@ -10216,8 +10216,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-4-rdp-credential-guessing:
     track: Windows
     difficulty: beginner
@@ -10270,8 +10270,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-5-rdp-brute-force-attack:
     track: Windows
     difficulty: intermediate
@@ -10324,8 +10324,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-6-rdp-session-access-and-flag-retrieval:
     track: Windows
     difficulty: beginner
@@ -10378,8 +10378,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-1-winrm-service-detection:
     track: Windows
     difficulty: beginner
@@ -10432,8 +10432,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-2-winrm-version-and-configuration-enumeration:
     track: Windows
     difficulty: beginner
@@ -10486,8 +10486,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-3-winrm-manual-authentication:
     track: Windows
     difficulty: beginner
@@ -10540,8 +10540,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-4-winrm-credential-brute-force:
     track: Windows
     difficulty: intermediate
@@ -10594,8 +10594,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-5-winrm-command-execution:
     track: Windows
     difficulty: intermediate
@@ -10648,8 +10648,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-6-winrm-file-retrieval:
     track: Windows
     difficulty: intermediate
@@ -10702,8 +10702,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-1-mssql-service-detection:
     track: Windows
     difficulty: intermediate
@@ -10757,8 +10757,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-2-mssql-version-and-instance-enumeration:
     track: Windows
     difficulty: intermediate
@@ -10812,8 +10812,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-3-mssql-manual-authentication:
     track: Windows
     difficulty: intermediate
@@ -10867,8 +10867,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-4-mssql-credential-brute-force:
     track: Windows
     difficulty: intermediate
@@ -10922,8 +10922,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-5-mssql-basic-query-execution:
     track: Windows
     difficulty: intermediate
@@ -10977,8 +10977,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-6-mssql-xp-cmdshell-activation:
     track: Windows
     difficulty: intermediate
@@ -11032,8 +11032,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-7-mssql-file-system-access-via-xp-cmdshell:
     track: Windows
     difficulty: intermediate
@@ -11087,8 +11087,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-1-ldap-service-detection:
     track: Windows
     difficulty: intermediate
@@ -11141,8 +11141,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-2-ldap-anonymous-bind-test:
     track: Windows
     difficulty: intermediate
@@ -11195,8 +11195,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-3-ldap-base-dn-enumeration:
     track: Windows
     difficulty: intermediate
@@ -11249,8 +11249,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-4-ldap-user-enumeration:
     track: Windows
     difficulty: intermediate
@@ -11303,8 +11303,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-5-ldap-group-enumeration:
     track: Windows
     difficulty: intermediate
@@ -11357,8 +11357,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-6-ldap-comprehensive-enumeration:
     track: Windows
     difficulty: intermediate
@@ -11411,8 +11411,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-1-single-service-credential-discovery:
     track: Windows
     difficulty: intermediate
@@ -11465,8 +11465,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-2-cross-service-credential-reuse:
     track: Windows
     difficulty: intermediate
@@ -11519,8 +11519,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-3-multi-service-credential-reuse:
     track: Windows
     difficulty: intermediate
@@ -11573,8 +11573,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-4-credential-discovery-and-reuse-chain:
     track: Windows
     difficulty: intermediate
@@ -11627,8 +11627,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-5-cme-credential-reuse-automation:
     track: Windows
     difficulty: intermediate
@@ -11681,8 +11681,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-9-1-windows-network-assessment:
     track: Windows
     difficulty: intermediate
@@ -11737,8 +11737,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-9-2-multi-service-exploitation:
     track: Windows
     difficulty: intermediate
@@ -11793,8 +11793,8 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-9-3-complete-windows-penetration-test:
     track: Windows
     difficulty: intermediate
@@ -11849,5 +11849,5 @@ labs:
       basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'

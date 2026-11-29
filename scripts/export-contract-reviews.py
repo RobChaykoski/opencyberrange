@@ -86,8 +86,12 @@ def utc_now() -> datetime:
     return datetime.now(UTC).replace(tzinfo=None)
 
 
-def iso(value: datetime | None) -> str | None:
-    return value.isoformat() + "Z" if value else None
+def iso(value: datetime | str | None) -> str | None:
+    if not value:
+        return None
+    if isinstance(value, str):
+        return value if value.endswith("Z") else value + "Z"
+    return value.isoformat() + "Z"
 
 
 def parse_iso(value) -> datetime | None:
@@ -154,6 +158,14 @@ def fetch_reviews(database_url: str, institution_id: str) -> list[dict]:
         """
     )
     with engine.connect() as connection:
+        # The runtime role is subject to forced row-level security, so the
+        # tenant setting has to be applied to this connection exactly as the
+        # application does. Without it the query silently returns zero rows.
+        if connection.dialect.name == "postgresql":
+            connection.execute(
+                text("SELECT set_config('ocr.institution_id', :institution_id, false)"),
+                {"institution_id": institution_id},
+            )
         rows = connection.execute(
             query, {"institution_id": institution_id}
         ).mappings().all()
@@ -241,6 +253,26 @@ def write_manifest(path: Path, document: dict) -> None:
     path.write_text(canonical_json(document), encoding="utf-8", newline="\n")
 
 
+def _coerce_reliability(snapshot: dict) -> dict:
+    """Restore numeric reliability values the signed snapshot stringified.
+
+    The review service stores every reliability value as text for attestation.
+    The contract generator formats ``score`` as a number, so writing the
+    stringified value into the overrides breaks generation. Numeric strings are
+    converted back; the rest stay text.
+    """
+    out = {}
+    for key, value in (snapshot or {}).items():
+        if isinstance(value, str):
+            try:
+                out[key] = float(value)
+                continue
+            except ValueError:
+                pass
+        out[key] = value
+    return out
+
+
 def merge_overrides(rows: list[dict], path: Path = OVERRIDES) -> dict:
     document = load_yaml(path)
     labs = document.setdefault("labs", {})
@@ -250,7 +282,9 @@ def merge_overrides(rows: list[dict], path: Path = OVERRIDES) -> dict:
         entry = dict(labs.get(slug) or {})
         entry["competency_ids"] = snapshot.get("competency_ids") or []
         entry["evidence"] = snapshot.get("evidence") or []
-        entry["assessment_reliability"] = snapshot.get("assessment_reliability") or {}
+        entry["assessment_reliability"] = _coerce_reliability(
+            snapshot.get("assessment_reliability") or {}
+        )
         entry["assessment_criteria"] = snapshot.get("assessment_criteria") or []
         entry["review_status"] = "reviewed"
         signed_at = parse_iso(row.get("signed_at"))

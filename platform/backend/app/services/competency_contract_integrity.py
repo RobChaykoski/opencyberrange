@@ -84,13 +84,49 @@ def contract_snapshot(contract: dict) -> dict:
     """Return the signed fields of a generated contract.
 
     The order and membership match the review service's snapshot so a hash can
-    be compared without loading the database.
+    be compared without loading the database. The review service normalises
+    reliability values to strings and truncates free text; mirror that here or
+    every signed review will hash differently from the offline gate (a numeric
+    ``score`` was the original mismatch).
     """
+    reliability = contract.get("assessment_reliability") or {}
+    allowed_reliability = {
+        "level",
+        "score",
+        "evidence_completeness",
+        "determinism",
+        "independent_validation",
+        "rationale",
+    }
     return {
-        "competency_ids": contract.get("competency_ids") or [],
-        "evidence": contract.get("evidence") or [],
-        "assessment_reliability": contract.get("assessment_reliability") or {},
-        "assessment_criteria": contract.get("assessment_criteria") or [],
+        "competency_ids": [
+            {
+                "id": str(item.get("id")),
+                "weight": float(item.get("weight") or 0),
+            }
+            for item in (contract.get("competency_ids") or [])
+            if isinstance(item, dict)
+        ],
+        "evidence": [
+            {
+                "type": str(item.get("type")),
+                "weight": float(item.get("weight") or 0),
+                "source": str(item.get("source") or "")[:300] or None,
+                "validation": str(item.get("validation") or "")[:80] or None,
+            }
+            for item in (contract.get("evidence") or [])
+            if isinstance(item, dict)
+        ],
+        "assessment_reliability": {
+            key: str(value)[:2000]
+            for key, value in reliability.items()
+            if key in allowed_reliability
+        },
+        "assessment_criteria": [
+            str(item)[:500]
+            for item in (contract.get("assessment_criteria") or [])
+            if str(item).strip()
+        ][:20],
     }
 
 

@@ -52,14 +52,19 @@ def test_collection_policy_excludes_surveillance_signals():
 def test_highest_use_25_are_reviewed_and_ranked():
     overrides = yaml.safe_load(OVERRIDES.read_text(encoding="utf-8"))
     labs = overrides["labs"]
-    assert len(labs) == 25
-    ranks = sorted(item["usage_rank"] for item in labs.values())
+    ranked = {
+        slug: item for slug, item in labs.items() if "usage_rank" in item
+    }
+    assert len(ranked) == 25
+    ranks = sorted(item["usage_rank"] for item in ranked.values())
     assert ranks == list(range(1, 26))
     for slug, override in labs.items():
         contract = competency_contract.contract_for_lab(slug)
         assert contract is not None
         assert contract["review_status"] == "reviewed"
-        assert contract["reviewed_at"] == "2026-11-16"
+        assert contract["reviewed_at"]
+    for slug, override in ranked.items():
+        contract = competency_contract.contract_for_lab(slug)
         assert contract["usage_rank"] == override["usage_rank"]
         assert contract["usage_completions"] == override["usage_completions"]
 

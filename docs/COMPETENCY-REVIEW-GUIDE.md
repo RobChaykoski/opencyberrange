@@ -53,6 +53,37 @@ The manifest at `docs/competency-reviews.lock.json` is pseudonymous and
 committable. The administrator export contains reviewer names and rationales;
 store it outside the repository.
 
+### Post-sign-off drift
+
+A review binds the contract snapshot **and** a hash of the lab directory. If a
+lab file changes after sign-off, the gate reports `lab content changed after
+the signature` even when the competencies are unchanged. That is deliberate:
+the reviewer attested to the content, not only the mapping.
+
+As of 29 November 2026, 17 labs were corrected after the first sign-off pass
+(ATT&CK mappings, timings, and answer-key hints). Re-attest them in the review
+UI after the next release, then re-export the manifest:
+
+```
+linux-2-1-ssh-basic-login
+linux-2-3-ssh-file-discovery
+linux-3-2-password-hash-cracking
+linux-3-3-suid-maze
+linux-4-1-credential-pivot-attack
+linux-4-3-three-hop-pivot
+linux-4-4-encrypted-exfiltration
+linux-5-4-suricata-live-detection
+linux-5-5-capstone-ctf
+linux-5-6-brute-force-detection
+linux-9-1-meridian-data-breach-assessment
+linux-9-2-cryptovault-recovery-operation
+linux-final-1-branch-office-practice
+linux-midterm-2-full-penetration-test
+linux-midterm-3-blind-penetration-test
+ot-2-1-s7comm-register-access
+forensics-3-1-live-linux-memory
+```
+
 ## File-based workflow
 
 Use this only when the dashboard is unavailable. A signed review is still the
