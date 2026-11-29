@@ -511,6 +511,11 @@ async function submitForGrading() {
   error.value = ''
   message.value = ''
   try {
+    // /submit grades the stored row. Persist the current form first so a
+    // learner who filled the notebook and pressed Submit (without Save draft)
+    // does not get "No submission found".
+    const saved = await axios.put(`/labs/${labId.value}/submission`, buildPayload())
+    applySubmission(saved.data)
     const { data } = await axios.post(`/labs/${labId.value}/submission/submit`)
     applySubmission(data)
     message.value = 'Submitted for grading.'
