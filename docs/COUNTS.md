@@ -11,19 +11,19 @@ when updating the README, release notes, or a deployment record.
 | Competency contracts | **223** | `platform/backend/app/data/competency-contracts.yaml` |
 | Labs with a workbook link | **211** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **12** | remaining `lab.yaml` files |
-| Registered labs (production) | **218** | `labs` table after discovery |
-| Registered labs (development) | **231** | `labs` table; development keeps extra test rows |
+| Registered labs (production) | **223** | `labs` table after discovery |
+| Registered labs (development) | **232** | `labs` table; development keeps extra test rows |
 | Public catalogue labs | **176** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Tracks | **13** | track folders under `platform/labs` |
 
 The badge and headline should use **223 lab definitions** and, when referring
 to workbook coverage, **211 workbook-mapped labs**. A deployment record should
-state the registered count for that host: production **218**, development
-**231** (development keeps extra test rows).
+state the registered count for that host: production **223**, development
+**232** (development keeps extra test rows).
 
-The student dashboard and exercise catalogue show **175 public exercises**,
-because 47 of the 223 are course-scoped. Do not treat the 175 total as a
+The student dashboard and exercise catalogue show **176 public exercises**,
+because 47 of the 223 are course-scoped. Do not treat the 176 total as a
 missing-content bug; confirm the public/course split before changing the count.
 
 The 5.17.2 wave added 19 pathway labs: 9 Active Directory exercises
