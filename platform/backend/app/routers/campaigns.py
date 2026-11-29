@@ -221,6 +221,10 @@ def get_campaign(
 ):
     found = _campaign(campaign_id)
     instance = active_instance(db, current_user.id, campaign_id)
+    if instance is not None:
+        artifact_types, competencies = _accepted(db, instance)
+    else:
+        artifact_types, competencies = set(), set()
     return {
         "campaign": {
             "id": found.get("id"),
@@ -231,6 +235,7 @@ def get_campaign(
             "persistent_state": found.get("persistent_state") or [],
         },
         "instance": instance_payload(db, instance) if instance else None,
+        "labs": campaign_catalogue.lab_rows(found, artifact_types, competencies),
     }
 
 

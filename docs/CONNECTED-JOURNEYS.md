@@ -71,8 +71,9 @@ Containers never cross a lab boundary. The campaign state does.
 
 All 19 labs carry the contract; the defensive follow-up consumes
 `detection_coverage` and `attack_path` and produces `remediation_plan`, so the
-journey ends in a control change rather than a flag. The remaining work is the
-learner-facing UI and the campaign view.
+journey ends in a control change rather than a flag. The learner view is
+`/campaign`: capacity, each stage and lab with the exact reason a lab is locked,
+and the ticket board with accept, complete, fail, and abandon.
 
 ## The narrative rule
 

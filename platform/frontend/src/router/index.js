@@ -160,6 +160,12 @@ const routes = [
     meta: { requiresAuth: true }
   },
   {
+    path: '/campaign',
+    name: 'Campaign',
+    component: () => import('../views/Campaign.vue'),
+    meta: { requiresAuth: true }
+  },
+  {
     path: '/impact',
     name: 'Impact',
     component: () => import('../views/Impact.vue'),

@@ -36,6 +36,20 @@ def test_every_campaign_lab_is_connected():
         assert catalogue.lab_journey(slug) is not None, slug
 
 
+def test_lab_rows_explain_each_lock():
+    found = catalogue.campaign("linux-exposure-to-response")
+    rows = catalogue.lab_rows(found, {"asset_record"}, {"NET-031"})
+    assert len(rows) == 19
+
+    first = next(item for item in rows if item["slug"] == "linux-1-1-ssh-service-detection")
+    assert first["allowed"] is True
+    assert first["missing"] == []
+
+    later = next(item for item in rows if item["slug"] == "linux-4-3-three-hop-pivot")
+    assert later["allowed"] is False
+    assert any("attack_path" in reason for reason in later["missing"])
+
+
 def test_defensive_follow_up_consumes_the_attack_evidence():
     journey = catalogue.lab_journey("network-12-2-firewall-policy-hardening")
     assert journey is not None
