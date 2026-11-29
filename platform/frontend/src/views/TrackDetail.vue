@@ -342,6 +342,7 @@
         <div class="active-lab-panel__header" :style="{ '--track-color': track?.color }">
           <div class="active-lab-panel__title-group">
             <h2>{{ activeLab.lab.name }}</h2>
+            <span v-if="activeLab.lab.exam_mode" class="exam-badge">Exam</span>
             <span v-if="activeLab.session" class="active-badge">Active</span>
             <span v-else-if="activeLab.lab.is_completed" class="completed-badge">Completed</span>
             <details class="lab-tools-menu">
@@ -582,7 +583,11 @@
             <button type="button" @click="scrollToLabSection('lab-briefing')">Briefing</button>
             <button type="button" @click="scrollToLabSection('lab-targets')">Targets</button>
             <button type="button" @click="scrollToLabSection('lab-flag')">Flag</button>
-            <button type="button" @click="scrollToLabSection('lab-hints')">Hints</button>
+            <button
+              v-if="!activeLab?.lab?.exam_materials_hidden"
+              type="button"
+              @click="scrollToLabSection('lab-hints')"
+            >Hints</button>
           </nav>
           <nav
             v-if="workspaceMode && !wideWorkspace"
@@ -626,6 +631,7 @@
               Exercise
             </button>
             <button
+              v-if="!activeLab?.lab?.exam_materials_hidden"
               type="button"
               id="workspace-tab-workbook"
               role="tab"
@@ -4066,6 +4072,17 @@ watch(timeRemaining, (val) => {
   font-weight: 600;
   color: var(--text-primary);
   overflow-wrap: anywhere;
+}
+
+.exam-badge {
+  background: #7c2d12;
+  color: #fed7aa;
+  font-size: 0.72rem;
+  padding: 0.22rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .active-badge {

@@ -127,6 +127,14 @@ def _lab_requirements(lab_slug: str) -> tuple[bool, tuple[str, ...], tuple[str, 
             sections.append(section)
 
     notebook_required = bool(data.get("analyst_finding_required")) or "notebook" in sections
+
+    # Assessments always require the analyst notebook, even when the lab.yaml
+    # does not repeat the evidence requirement.
+    from app.services.exam_mode import is_exam_lab
+
+    if is_exam_lab(lab_slug):
+        notebook_required = True
+
     if notebook_required and "notebook" not in sections:
         sections.insert(0, "notebook")
 

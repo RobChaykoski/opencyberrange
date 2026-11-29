@@ -2561,6 +2561,15 @@ async def get_lab_details(
         hints = json.loads(lab.hints) if lab.hints else []
     except Exception:
         hints = []
+
+    # Assessment policy: learners do not receive hints or the workbook. Staff
+    # keep the full material for running and grading the exam.
+    from app.services.exam_mode import is_exam_lab, materials_hidden_for
+
+    exam_mode = is_exam_lab(lab.slug)
+    exam_hidden = materials_hidden_for(current_user.role, lab.slug)
+    if exam_hidden:
+        hints = []
     
     # Parse hostnames. When show_target_ips is set, surface the computed IP so
     # the scenario page can pre-fill the /etc/hosts block; otherwise the IP stays
@@ -2728,7 +2737,9 @@ async def get_lab_details(
             "hint_point_costs": [h.get("point_cost", 0) for h in hints if isinstance(h, dict)],
             "requested_hints": requested_hints,  # All previously requested hints
             "is_completed": lab.id in completed_ids,
-            "workbook": lab.workbook,
+            "workbook": None if exam_hidden else lab.workbook,
+            "exam_mode": exam_mode,
+            "exam_materials_hidden": exam_hidden,
             "chapter_id": lab.chapter_id,
             "chapter_name": lab.chapter_name,
             "chapter_label": chapter_label(lab.chapter_id),

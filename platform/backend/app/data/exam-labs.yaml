@@ -1,0 +1,18 @@
+# Labs that run as assessments.
+#
+# Kept outside lab.yaml so enabling exam mode does not change the lab content
+# hash and invalidate a subject-matter contract review. The API withholds
+# hints and the workbook from learners for these slugs and requires the evidence
+# notebook, while instructors and admins still see the full material.
+exam_labs:
+  - linux-midterm-2-full-penetration-test
+  - linux-midterm-3-blind-penetration-test
+  - linux-final-1-branch-office-practice
+  - linux-final-2-clinic-final
+  - linux-final-3-architecture-mock
+  - linux-5-5-capstone-ctf
+  - linux-5-7-black-box-ctf
+  - linux-9-1-meridian-data-breach-assessment
+  - windows-10-1-network-enumeration-assessment
+  - windows-10-2-midterm-assessment
+  - windows-11-9-ad-capstone
