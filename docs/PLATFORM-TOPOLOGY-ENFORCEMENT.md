@@ -117,6 +117,47 @@ therefore needs one of:
 
 That choice is open for phase 2; the network mechanism does not depend on it.
 
+## Harness
+
+The contract gate proves the compose file declares tiers; the harness proves the
+running project behaves that way.
+
+```bash
+python scripts/topology_harness.py --check                 # CI: every plan is complete
+python scripts/topology_harness.py --plan --lab linux-4-3-three-hop-pivot
+python scripts/topology_harness.py --run  --lab linux-4-3-three-hop-pivot
+```
+
+The plan derives two kinds of check from the topology and the compose networks:
+
+- **denial**, context `default` (the student bridge): every node without a
+  `direct` edge from `attacker` must be blocked. This is the probe that fails
+  while a lab is still flat.
+- **positive**, context `tier:<networks>`: for each `internal` or `routed` edge
+  `A -> B`, a probe attached to A's tier networks must reach B's port.
+
+`--run` builds the lab under a throwaway project name, starts one probe per
+context, waits for the declared entry ports, then removes the project. It needs
+Docker and does not touch the deployed platform. Exit code is non-zero when any
+check disagrees with the topology.
+
+### Baseline before conversion (development, 2026-11-29)
+
+`linux-4-3-three-hop-pivot`, 5 checks, 2 failures:
+
+| Expect | From | To | Result |
+|---|---|---|---|
+| open | default | host-a:22 | pass |
+| blocked | default | host-b:22 | **fail** |
+| blocked | default | host-c:8080 | **fail** |
+| open | default | host-b:22 (host-a -> host-b internal) | pass |
+| open | default | host-c:8080 (host-b -> host-c internal) | pass |
+
+The student bridge reaches both protected hosts directly: the runtime is flat,
+exactly as the audit claimed. The positive checks pass only because every
+service is on that same bridge, which is why the denial check is the one that
+decides whether a lab is enforced. The project was removed after the run.
+
 ## Verification (development, 2026-11-28)
 
 A disposable compose project used the real `linux-4-3-three-hop-pivot` images
