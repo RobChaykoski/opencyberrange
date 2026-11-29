@@ -60,6 +60,9 @@
     "deploy/systemd/ocr-labd.service": {
       "sha256": "d8c5e2c73f596d5e2dbdf8cbc533bfcd371a307842344d527e06ff9e3f25db68"
     },
+    "docs/CLEAN-ROOM.md": {
+      "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
+    },
     "platform/backend/Dockerfile": {
       "sha256": "972d9b7cba928f15c2619157acf42177ed359c6cdda90e420b2dbdee1f84cc19"
     },
@@ -207,6 +210,9 @@
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
     },
+    "platform/backend/app/routers/cleanroom.py": {
+      "sha256": "b4f6aaef6db3d4d1a8597c60b2aaeede1a088f345a7968bb96d37a20eb5c8cae"
+    },
     "platform/backend/app/routers/tickets.py": {
       "sha256": "06b479dad4b2ebcd41c03eae6a47a37c7eeecc1bc03ed454ba0504d3c1c36167"
     },
@@ -224,6 +230,9 @@
     },
     "platform/backend/app/services/campaigns.py": {
       "sha256": "5546458f22e239efa2bd025861443d0dfd9f56f7fc44efaf978d30a3231e131f"
+    },
+    "platform/backend/app/services/cleanroom.py": {
+      "sha256": "0bfb976ddc4980b29e2bd0d8f2c2218f9bb764c1fca7c1ab3c967949fd5f1ee8"
     },
     "platform/backend/app/services/competency_contract_integrity.py": {
       "sha256": "1fc6b9c641bf79a804f5b55e826cbbe30cdee76c4e6e790fb4c97b07d3613b59"
@@ -475,7 +484,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "75daa6993d5076268de753962ea6cebbc837a43f9d10541b7e503b126c858548"
+      "sha256": "4ef228a688f4a7816b6539cc4939e4f63e3be58c7f5b2784a5a0447dce7a3946"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

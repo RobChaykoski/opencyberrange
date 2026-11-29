@@ -120,3 +120,40 @@ class ResearchApproval(Base):
         ),
         Index("ix_research_approvals_request_course", "request_id", "course_id"),
     )
+
+class CleanroomSession(Base):
+    __tablename__ = "cleanroom_sessions"
+
+    id = Column(Integer, primary_key=True)
+    institution_id = Column(
+        String(64),
+        nullable=False,
+        default="default",
+        server_default=text("'default'"),
+        index=True,
+    )
+    request_id = Column(
+        Integer,
+        ForeignKey("research_requests.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    status = Column(
+        String(16), nullable=False, default="active", server_default="active", index=True
+    )
+    opened_by_id = Column(
+        Integer, ForeignKey("users.id", ondelete="SET NULL"), nullable=True
+    )
+    opened_at = Column(DateTime, server_default=func.now(), nullable=False)
+    expires_at = Column(DateTime, nullable=True)
+    closed_at = Column(DateTime, nullable=True)
+    dataset_path = Column(String(500), nullable=True)
+    record_count = Column(Integer, nullable=False, default=0, server_default="0")
+    fields_json = Column(Text, nullable=False, default="[]", server_default="[]")
+    unavailable_json = Column(Text, nullable=False, default="[]", server_default="[]")
+    excluded_learners = Column(Integer, nullable=False, default=0, server_default="0")
+    external_endpoint = Column(String(500), nullable=True)
+    external_receipt = Column(String(500), nullable=True)
+    external_shared_at = Column(DateTime, nullable=True)
+
+    request = relationship("ResearchRequest")
