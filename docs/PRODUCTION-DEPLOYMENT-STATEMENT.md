@@ -9,6 +9,25 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.61.1 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.61.1` on production and development |
+| Alembic | **`0070_lab_submissions` (head)** |
+| Health | Production and development backend/frontend containers `healthy` |
+| Change scope | Lab-launch flag fix, 223 imported contract reviews (RLS and hash export fixes), topology contract gate, hint/ATT&CK corrections |
+| Contract coverage | **223 of 223 reviewed (100%)** on both hosts |
+| NICE mapping | Production **223 of 223** labs; 222 reviewed and the status-code lab provisional |
+| Registered labs | Production **223**, development **232** |
+| Production wiki | **14** sites rebuilt |
+| Pre-deploy backup (production) | `~/backups/ocr-backup-20261129-043352.dump` |
+| Pre-deploy backup (development) | `~/opencyberrange/.backups/20261129_042733` |
+| Rollback images | `opencyberrange-backend:pre-v5.61.1`, `ocr-frontend:pre-v5.61.1` on production; development rolls back by rebuilding `v5.61.0` |
+
+Development skipped the systemd unit without root, as expected on a sudo-less
+deploy. Both hosts wrote the verified ref and SHA to the state file.
+
 ## 5.61.0 deployment verification
 
 | Check | Result |
