@@ -156,6 +156,7 @@ COVERED_FILES = [
     "platform/backend/app/data/attack-techniques.yaml",
     "platform/backend/app/services/exam_mode.py",
     "platform/backend/app/services/attack_catalog.py",
+    "platform/backend/app/services/course_data_contract.py",
     "platform/backend/app/data/competency-contract.schema.json",
     "platform/backend/app/services/competency_contract_integrity.py",
     "scripts/export-contract-reviews.py",

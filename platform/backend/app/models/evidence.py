@@ -67,6 +67,12 @@ IMMUTABLE_EVIDENCE_FIELDS = frozenset(
         "artifact_size",
         "artifact_sha256",
         "content_text",
+        "course_id",
+        "purpose",
+        "sensitivity",
+        "retention_policy",
+        "destination_json",
+        "data_mode",
     }
 )
 
@@ -128,6 +134,26 @@ class EvidenceRecord(Base):
     # reviewer sees exactly the text that was collected, even if the learner
     # edits the live workbook-answer row later.
     content_text = Column(Text, nullable=True)
+    # Release 6.5 provenance. The course is the scope the artifact was collected
+    # for; the mode and purpose are snapshotted so an as-of view does not depend
+    # on the learner's current consent.
+    course_id = Column(
+        Integer,
+        ForeignKey("courses.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    purpose = Column(
+        String(32), nullable=False, default="grading", server_default="grading"
+    )
+    sensitivity = Column(
+        String(16), nullable=False, default="course", server_default="course"
+    )
+    retention_policy = Column(
+        String(32), nullable=False, default="course", server_default="course", index=True
+    )
+    destination_json = Column(Text, nullable=False, default="[]", server_default="[]")
+    data_mode = Column(String(1), nullable=False, default="A", server_default="A")
     created_at = Column(DateTime, server_default=func.now(), nullable=False)
 
     learner = relationship("User", foreign_keys=[learner_id])
@@ -318,3 +344,93 @@ def _guard_evidence_content(mapper, connection, target):  # noqa: ARG001
             "evidence content is append-only; create a new record that "
             f"supersedes this one (changed: {', '.join(sorted(changed))})"
         )
+
+
+class CourseDataContract(Base):
+    """The data terms a course publishes before learners enrol.
+
+    One row per course version. A material change publishes a new version; the
+    older version stays readable so a consent can always name the terms it
+    accepted.
+    """
+
+    __tablename__ = "course_data_contracts"
+
+    id = Column(Integer, primary_key=True)
+    institution_id = Column(
+        String(64),
+        nullable=False,
+        default="default",
+        server_default=text("'default'"),
+        index=True,
+    )
+    course_id = Column(
+        Integer,
+        ForeignKey("courses.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    version = Column(String(16), nullable=False)
+    supported_modes_json = Column(Text, nullable=False, default='["A"]')
+    default_mode = Column(String(1), nullable=False, default="A", server_default="A")
+    required_processing_json = Column(Text, nullable=False, default="[]")
+    optional_processing_json = Column(Text, nullable=False, default="[]")
+    unsupported_consequences_json = Column(Text, nullable=False, default="{}")
+    published_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    course = relationship("Course")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "course_id", "version", name="uq_course_data_contract_version"
+        ),
+        Index("ix_course_data_contract_course_published", "course_id", "published_at"),
+    )
+
+
+class LearnerConsent(Base):
+    """A learner's accepted data mode for one course contract version."""
+
+    __tablename__ = "learner_consents"
+
+    id = Column(Integer, primary_key=True)
+    institution_id = Column(
+        String(64),
+        nullable=False,
+        default="default",
+        server_default=text("'default'"),
+        index=True,
+    )
+    learner_id = Column(
+        Integer,
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    course_id = Column(
+        Integer,
+        ForeignKey("courses.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    contract_version = Column(String(16), nullable=False)
+    mode = Column(String(1), nullable=False, default="A", server_default="A")
+    purposes_json = Column(Text, nullable=False, default="{}")
+    granted_at = Column(DateTime, nullable=False)
+    withdrawn_at = Column(DateTime, nullable=True)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+
+    learner = relationship("User", foreign_keys=[learner_id])
+    course = relationship("Course")
+
+    __table_args__ = (
+        UniqueConstraint(
+            "learner_id",
+            "course_id",
+            "contract_version",
+            name="uq_learner_consent_course_version",
+        ),
+        Index("ix_learner_consent_course_mode", "course_id", "mode"),
+    )
+
