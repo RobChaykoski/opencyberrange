@@ -113,6 +113,30 @@ def test_detail_returns_the_contract_and_hashes(client, db_session):
 
 
 @pytest.mark.db
+def test_sign_refuses_another_labs_contract(client, db_session):
+    """A signature must attest the contract the platform holds for this lab."""
+    instructor = _user(db_session)
+    try:
+        other = (load_contracts().get("labs") or {})["linux-2-1-ssh-basic-login"]
+        payload = _payload(
+            competency_ids=[
+                {"id": link["id"], "weight": link["weight"]}
+                for link in other["competency_ids"]
+            ]
+        )
+        response = client.post(
+            f"/api/competency-reviews/{LAB}/sign",
+            json=payload,
+            headers=_headers(client, instructor),
+        )
+        assert response.status_code == 409, response.text
+        assert response.headers["X-Error-Code"] == "contract_review_contract_mismatch"
+        assert "Reload the review page" in response.json()["detail"]
+    finally:
+        _cleanup(db_session, [instructor])
+
+
+@pytest.mark.db
 def test_sign_creates_a_current_review_with_a_next_date(client, db_session):
     instructor = _user(db_session)
     admin = _user(db_session, "admin")

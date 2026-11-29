@@ -537,10 +537,50 @@ def _owned_draft(
     return draft
 
 
+def _assert_contract_matches(
+    slug: str, contract: dict, competency_ids: list[dict]
+) -> None:
+    """Refuse a signature whose competency set belongs to another lab.
+
+    The review form submits the contract it displayed. If that payload does not
+    match the contract the platform holds for this slug, the reviewer is signing
+    something the platform will never serve — exactly what happened to
+    linux-1-1 on 2026-11-29, where another lab's competencies were signed.
+    """
+    expected = {
+        str(item.get("id")): round(float(item.get("weight") or 0), 3)
+        for item in contract.get("competency_ids") or []
+        if isinstance(item, dict)
+    }
+    submitted = {
+        str(item.get("id")): round(float(item.get("weight") or 0), 3)
+        for item in competency_ids
+        if isinstance(item, dict)
+    }
+    if expected == submitted:
+        return
+    added = sorted(set(submitted) - set(expected))
+    removed = sorted(set(expected) - set(submitted))
+    reweighted = sorted(
+        key
+        for key in set(expected) & set(submitted)
+        if expected[key] != submitted[key]
+    )
+    raise ReviewError(
+        "contract_review_contract_mismatch",
+        f"The submitted competencies do not match the contract for {slug}. "
+        f"Added: {', '.join(added) or 'none'}; removed: {', '.join(removed) or 'none'}; "
+        f"weight changes: {', '.join(reweighted) or 'none'}. "
+        "Reload the review page for this lab and sign the contract shown there.",
+        409,
+    )
+
+
 def save_draft(db: Session, user: User, slug: str, payload: dict) -> dict:
     _require_signer(user)
     contract = _contract(slug)
     normalized = _validate_payload(payload)
+    _assert_contract_matches(slug, contract, normalized["competency_ids"])
     tenant = _tenant_scope(user)
     review = _owned_draft(db, user, slug, tenant)
     if review is None:
@@ -595,6 +635,7 @@ def sign(db: Session, user: User, slug: str, payload: dict) -> dict:
     _require_signer(user)
     contract = _contract(slug)
     normalized = _validate_payload(payload)
+    _assert_contract_matches(slug, contract, normalized["competency_ids"])
     if not payload.get("attestation"):
         raise ReviewError(
             "contract_review_attestation_required",
