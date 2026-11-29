@@ -9,6 +9,20 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.63.0 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.63.0` on production and development |
+| Alembic | **`0075_cleanroom_sessions` (head)**; migrations `0073`–`0075` applied |
+| New tables | `campaign_instances`, `campaign_artifacts`, `campaign_state`, `campaign_events`, `campaign_questions`, `campaign_tickets`, `capacity_ledger`, `cleanroom_sessions` |
+| Health | Backend `/health` 200 on both hosts; frontend containers healthy |
+| Endpoints | `/api/campaigns`, `/api/research/requests/{id}/cleanroom`, and `/api/evidence/export` return 401 unauthenticated |
+| Workbook | `wiki_origin` is the proxied 443 origin on both hosts; `/wiki/` returns 302 to sign-in; no `:8443` origin advertised |
+| Supply chain | Signed tag `v5.63.0` verified; lock 195 files / 223 labs |
+| Backups | Dev and prod pre-release dumps taken and gzip-tested |
+| Rollback | `opencyberrange-backend:pre-v5.63.0`, `ocr-frontend:pre-v5.63.0` on production |
+
 ## 5.62.0 deployment verification
 
 | Check | Result |
