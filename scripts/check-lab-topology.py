@@ -67,6 +67,24 @@ def _services_by_offset(compose: dict) -> dict[str, dict]:
     return out
 
 
+def _service_for_node(compose: dict, node_id: str, offset: str) -> dict | None:
+    """Resolve a topology node to its compose service.
+
+    A protected service stays off the student bridge, so it must not carry an
+    ``ip_offset`` (that label claims a bridge address). Such a service is found
+    by name instead, which is the convention in converted labs.
+    """
+    services = compose.get("services") or {}
+    by_name = services.get(node_id)
+    if isinstance(by_name, dict):
+        return by_name
+    for service in services.values():
+        labels = (service or {}).get("labels") or {}
+        if offset and str(labels.get("ip_offset")) == offset:
+            return service
+    return None
+
+
 def _isolated(service: dict) -> bool:
     labels = service.get("labels") or {}
     return str(labels.get("ocr_lab_net", "true")).lower() == "false"
@@ -249,18 +267,18 @@ def check_lab(path: Path) -> tuple[list[Finding], LabResult]:
 
     compose = yaml.safe_load(compose_path.read_text(encoding="utf-8")) or {}
     findings.extend(check_marked_compose(result.slug, compose))
-    by_offset = _services_by_offset(compose)
     offset_by_id = {
         str(n.get("id")): str(n.get("ip_offset")) for n in nodes
     }
     for src, dst, access in result.claims:
-        target = by_offset.get(offset_by_id.get(dst, ""))
+        target = _service_for_node(compose, dst, offset_by_id.get(dst, ""))
         if target is None:
             findings.append(
                 Finding(
                     result.slug,
                     "unmapped-node",
-                    f"{dst} has no compose service with ip_offset {offset_by_id.get(dst)}",
+                    f"{dst} has no compose service by name or ip_offset "
+                    f"{offset_by_id.get(dst)}",
                 )
             )
             continue
@@ -270,7 +288,7 @@ def check_lab(path: Path) -> tuple[list[Finding], LabResult]:
         # The implicit attacker has no compose service; being off the student
         # bridge is enough. For host-to-host claims the two services must also
         # share a tier network.
-        source = by_offset.get(offset_by_id.get(src, ""))
+        source = _service_for_node(compose, src, offset_by_id.get(src, ""))
         if source is None:
             result.enforced.append((src, dst, access))
             continue
@@ -368,9 +386,8 @@ def main() -> int:
 
     if findings:
         return 1
-    if args.fail_on_unenforced and args.audit:
-        if any(r.unenforced for r in results):
-            return 1
+    if args.fail_on_unenforced and args.audit and any(r.unenforced for r in results):
+        return 1
     if args.check:
         print(f"OK: topology contract valid across {len(results)} lab(s) with edges")
     return 0

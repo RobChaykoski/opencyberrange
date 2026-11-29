@@ -199,7 +199,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "e1a13c6f1669dcbb3ccc784bb0c3160d4fbe331d5feba9c475e749732d24dd28"
+      "sha256": "e113b62746e250da09f88269433a4a284e575a1aff7efdc45b0256dde6df1b9b"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -379,7 +379,7 @@
       "sha256": "0c6728dd10aa165af878900ca87a7115d88fc9693b1e75abb57d157fa7e160fd"
     },
     "scripts/check-lab-topology.py": {
-      "sha256": "3c454401c88515dfa9d063b7efe6ecd04f4f1830393e29d6a330a19407822763"
+      "sha256": "f68b053c7700df420b1ba0f3be1917904d26d0e0ee37b160893ec9c1ee3e37fb"
     },
     "scripts/check-labd-agent.py": {
       "sha256": "2b3d02f5dbf6f0cb431b2c346be1aabc48b8737aba5567ed7c15a992ac6aa585"
@@ -490,7 +490,7 @@
       "sha256": "a88dd5173306d5bf8b340995f81a5ea4cce79eecf63b2c8830c65e6bab98873f"
     },
     "scripts/validate-lab.py": {
-      "sha256": "53eb429e48c6ebcadba04ac71bc34e77be5176c537921c9698a025ca178d7ea1"
+      "sha256": "4a6a2c19c76fb68aa48f278b9d391b2f5ac1b0a3431755b23e86ef6280c063e1"
     },
     "scripts/validate_lab_metadata.py": {
       "sha256": "6d0cad12c5c6277a02a512b7ee6703def024aa1008a5621a38b2203cd2f3cd20"
@@ -839,7 +839,7 @@
       ]
     },
     "linux-4-3-three-hop-pivot": {
-      "content_hash": "4f8e662f7156bef9436010465882d9c52ae12fe59bbe5b4e0ac9fb49efebbe5b",
+      "content_hash": "23bc2f9362674f080c716889086dcaac99034729e8e60bb6e41c7e543139f641",
       "services": [
         "host-a",
         "host-b",

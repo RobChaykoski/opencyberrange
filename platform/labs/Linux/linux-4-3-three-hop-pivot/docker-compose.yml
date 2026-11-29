@@ -23,8 +23,8 @@ services:
       dockerfile: Dockerfile
     hostname: meridian-appsvr
     labels:
-      ip_offset: "32"
-      # Only on the tier networks: the student bridge must not reach it.
+      # Only on the tier networks: the student bridge must not reach it, so it
+      # claims no bridge address.
       ocr_lab_net: "false"
     networks:
       - tier-ab
@@ -39,7 +39,6 @@ services:
       dockerfile: Dockerfile
     hostname: meridian-core
     labels:
-      ip_offset: "48"
       ocr_lab_net: "false"
     networks:
       - tier-bc

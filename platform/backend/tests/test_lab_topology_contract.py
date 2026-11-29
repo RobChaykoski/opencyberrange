@@ -97,6 +97,18 @@ def test_tree_passes_the_structural_gate():
     assert result.returncode == 0, result.stderr
 
 
+def test_enforced_lab_maps_protected_nodes_without_offsets(tmp_path):
+    """Off-bridge services claim no address, so the node is matched by name."""
+    module = _module()
+    compose = _compose_marked()
+    del compose["services"]["host-b"]["labels"]["ip_offset"]
+    del compose["services"]["host-c"]["labels"]["ip_offset"]
+
+    findings, result = module.check_lab(_write_lab(tmp_path, _topology(), compose))
+    assert findings == []
+    assert result.enforced
+
+
 def test_enforced_lab_has_no_findings(tmp_path):
     module = _module()
     findings, result = module.check_lab(_write_lab(tmp_path, _topology(), _compose_marked()))
