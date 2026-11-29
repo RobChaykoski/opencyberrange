@@ -2,6 +2,35 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.61.1] - 2026-11-29
+
+### Fixed
+
+- **Lab launch:** the launch path still read `lab.flag`, a column removed from
+  the model, so every lab with a flag-render plan raised `AttributeError` and
+  surfaced as a failed start. The session flag now comes from the render plan.
+- **Contract review export:** the export query now sets `ocr.institution_id`
+  before reading a `FORCE ROW LEVEL SECURITY` table, and the signed snapshot
+  normalises numeric reliability values the same way the review service does.
+  Without both, the export returned zero rows and every signed contract failed
+  the offline gate.
+
+### Added
+
+- **223 subject-matter-reviewed contracts** imported with a signed manifest;
+  coverage is 100% and the review queue is empty.
+- **Topology contract gate:** `scripts/check-lab-topology.py` validates every
+  topology block and audits internal/routed claims; the report records 25
+  claims across 18 labs, none enforced at runtime yet.
+
+### Changed
+
+- Answer-key hints removed from the capstone, both midterms, the practice
+  final, the SUID maze, and eight guided labs; process hints remain.
+- ATT&CK mappings corrected (Suricata T1190/T1059, Meridian and CryptoVault
+  T1552); S7comm 60 minutes, SSH basic login 20, Meridian 90.
+- NICE mapping added for the status-code lab: 223/223.
+
 ## [5.61.0] - 2026-11-28
 
 ### Added

@@ -18,7 +18,7 @@ in [Reporting a vulnerability](#reporting-a-vulnerability).
 ## Supported versions
 
 Security fixes land on the current supported release. The current platform
-release is **5.61.0** (`v5.61.0`, signed annotated tag), with security fixes
+release is **5.61.1** (`v5.61.1`, signed annotated tag), with security fixes
 also maintained on the **1.1.3** Community / Academic maintenance line where
 the same defect applies.
 
@@ -48,7 +48,7 @@ Releases and the supply-chain lock are signed with the OCR release key.
 
 - Public key: `docs/release-signing-key.asc`
 - Fingerprint: `68A817762C831475F00DB54E775050A4C4921814`
-- Verify a tag: `git verify-tag v5.61.0`
+- Verify a tag: `git verify-tag v5.61.1`
 - Verify the lock: `python scripts/supply_chain.py --check --signature supply-chain.lock.json.asc --gpg-public-key docs/release-signing-key.asc --gpg-fingerprint 68A817762C831475F00DB54E775050A4C4921814`
 
 The private key is held offline by the maintainer and is never stored in the
