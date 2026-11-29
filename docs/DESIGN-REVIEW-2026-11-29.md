@@ -135,9 +135,9 @@ Same-origin is the only choice that survives IP access, LAN names, proxies, and
 self-signed hosts. A second origin is a deliberate deployment decision with a
 certificate, not a default.
 
-**Also learned:** an unused DNS name pointed at the proxy returns an openresty
-400. It should be removed at the DNS provider (or repointed and certified); it is
-not referenced by the platform.
+**Also learned:** a second DNS name on the proxy is reserved for the OpenGRC
+test install. It is intentional and must not be removed; it needs its own
+certificate and a working virtual host before it is advertised.
 
 ## 9. Operations and testing
 
@@ -162,7 +162,7 @@ not referenced by the platform.
 | Signature guard PR (#161) | in CI |
 | Re-sign `linux-1-1` after #161 deploys | you |
 | Re-attest `4-3`, `4-1`, `9-1`, `5-5` | you |
-| Remove or repoint an unused DNS name on the proxy | DNS provider |
+| Keep the OpenGRC test DNS name, certify its virtual host | ops |
 | Capstone/midterm chain revision | scheduled with the exam cycle |
 | Instructor GPG signing for exports | next 6.5 slice |
 | Container-isolated clean room | 6.6.1 |
