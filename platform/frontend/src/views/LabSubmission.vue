@@ -75,6 +75,10 @@
                   data-field="verdict"
                   placeholder="e.g. phishing, production-host, critical"
                 />
+                <small class="form-hint">
+                  One or two words: what is this? Example: phishing, compromised
+                  web server, benign scan.
+                </small>
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Confidence</span>
@@ -110,6 +114,10 @@
                   data-field="notebook-finding"
                   placeholder="What happened, in one or two sentences?"
                 ></textarea>
+                <small class="form-hint">
+                  Example: the attachment spawned a JavaScript loader that
+                  resolved c2.example.test and fetched a second stage.
+                </small>
               </label>
               <label class="submission-page__field submission-page__field--wide">
                 <span class="form-label">Evidence</span>
@@ -120,6 +128,10 @@
                   data-field="notebook-evidence"
                   placeholder="The artifacts, commands, or observations that support the finding."
                 ></textarea>
+                <small class="form-hint">
+                  Name the exact artifact: a command and its output, a log line,
+                  a packet frame, a file path, or a SHA-256.
+                </small>
               </label>
               <label class="submission-page__field submission-page__field--wide">
                 <span class="form-label">Alternative explanation</span>
@@ -130,6 +142,11 @@
                   data-field="notebook-alternative"
                   placeholder="What else could explain the same evidence?"
                 ></textarea>
+                <small class="form-hint">
+                  Give the most plausible benign explanation, then say what
+                  rules it out. Example: a scanner test, ruled out because the
+                  source was a user document.
+                </small>
               </label>
               <label class="submission-page__field submission-page__field--wide">
                 <span class="form-label">Recommended response</span>
@@ -140,6 +157,10 @@
                   data-field="notebook-response"
                   placeholder="What should happen next, and why?"
                 ></textarea>
+                <small class="form-hint">
+                  One action and the control it enforces. Example: isolate the
+                  host, block the domain at the proxy, and preserve the image.
+                </small>
               </label>
             </div>
           </section>
@@ -149,6 +170,11 @@
               <h2 id="submission-timeline">Timeline</h2>
               <span v-if="isRequired('timeline')" class="submission-page__required">Required</span>
             </div>
+            <p class="form-hint">
+              One row per observable event. Copy the timestamp from the log or
+              artifact; ISO dates and HH:MM:SS are both fine. Use Now when you
+              are recording something as it happens.
+            </p>
             <p v-if="!form.timeline.length" class="submission-page__empty">
               No timeline rows yet.
             </p>
@@ -159,15 +185,43 @@
             >
               <label class="submission-page__field">
                 <span class="form-label">Time</span>
-                <input v-model="row.time" class="form-input" type="text" data-field="timeline-time" />
+                <span class="submission-page__time">
+                  <input
+                    v-model="row.time"
+                    class="form-input"
+                    type="text"
+                    placeholder="2026-11-29 14:32:07"
+                    data-field="timeline-time"
+                  />
+                  <button
+                    type="button"
+                    class="btn btn--secondary btn--sm"
+                    title="Insert the current local time"
+                    @click="setNow(row)"
+                  >
+                    Now
+                  </button>
+                </span>
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Event</span>
-                <input v-model="row.event" class="form-input" type="text" data-field="timeline-event" />
+                <input
+                  v-model="row.event"
+                  class="form-input"
+                  type="text"
+                  placeholder="What happened at this time"
+                  data-field="timeline-event"
+                />
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Evidence</span>
-                <input v-model="row.evidence" class="form-input" type="text" data-field="timeline-evidence" />
+                <input
+                  v-model="row.evidence"
+                  class="form-input"
+                  type="text"
+                  placeholder="Log line, pcap frame, or file"
+                  data-field="timeline-evidence"
+                />
               </label>
               <button
                 type="button"
@@ -186,6 +240,10 @@
             <div class="submission-page__section-head">
               <h2 id="submission-findings">Findings</h2>
             </div>
+            <p class="form-hint">
+              One row per issue. Severity is your judgement; evidence is the
+              artifact that proves it.
+            </p>
             <p v-if="!form.findings.length" class="submission-page__empty">
               No findings recorded yet.
             </p>
@@ -196,7 +254,13 @@
             >
               <label class="submission-page__field">
                 <span class="form-label">Finding</span>
-                <input v-model="row.finding" class="form-input" type="text" data-field="finding-finding" />
+                <input
+                  v-model="row.finding"
+                  class="form-input"
+                  type="text"
+                  placeholder="e.g. credentials stored in a world-readable backup"
+                  data-field="finding-finding"
+                />
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Severity</span>
@@ -239,6 +303,10 @@
                 data-field="detection"
                 placeholder="Sigma, Suricata, Zeek, or the query you would ship."
               ></textarea>
+              <small class="form-hint">
+                Include the field or selector the rule matches and one benign
+                case it should not alert on. A short rule is better than a list.
+              </small>
             </label>
           </section>
 
@@ -247,6 +315,36 @@
               <h2 id="submission-mapping">ATT&amp;CK mapping</h2>
               <span v-if="isRequired('attack_mapping')" class="submission-page__required">Required</span>
             </div>
+            <p class="form-hint">
+              Use the technique ID and the tactic name. The ID is checked against
+              the bundled MITRE ATT&amp;CK Enterprise catalog when you submit.
+              Open the Navigator to research a technique.
+            </p>
+            <div class="submission-page__section-actions">
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                @click="openTool('attacknavigator')"
+              >
+                Open ATT&amp;CK Navigator
+              </button>
+            </div>
+            <datalist id="attack-tactics">
+              <option
+                v-for="tactic in attackCatalog.tactics"
+                :key="tactic.id"
+                :value="tactic.name"
+              />
+            </datalist>
+            <datalist id="attack-techniques">
+              <option
+                v-for="technique in attackCatalog.techniques"
+                :key="technique.id"
+                :value="technique.id"
+              >
+                {{ technique.id }} — {{ technique.name }}
+              </option>
+            </datalist>
             <p v-if="!form.attack_mapping.length" class="submission-page__empty">
               No ATT&amp;CK rows recorded yet.
             </p>
@@ -257,19 +355,55 @@
             >
               <label class="submission-page__field">
                 <span class="form-label">Tactic</span>
-                <input v-model="row.tactic" class="form-input" type="text" data-field="mapping-tactic" />
+                <input
+                  v-model="row.tactic"
+                  class="form-input"
+                  type="text"
+                  list="attack-tactics"
+                  placeholder="Execution"
+                  data-field="mapping-tactic"
+                />
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Technique</span>
-                <input v-model="row.technique" class="form-input" type="text" data-field="mapping-technique" />
+                <input
+                  v-model="row.technique"
+                  class="form-input"
+                  type="text"
+                  list="attack-techniques"
+                  placeholder="T1059.001"
+                  data-field="mapping-technique"
+                />
+                <small
+                  v-if="techniqueStatus(row)"
+                  class="form-hint"
+                  :class="{
+                    'form-hint--ok': techniqueStatus(row).ok,
+                    'form-hint--error': !techniqueStatus(row).ok,
+                  }"
+                >
+                  {{ techniqueStatus(row).text }}
+                </small>
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Objective</span>
-                <input v-model="row.objective" class="form-input" type="text" data-field="mapping-objective" />
+                <input
+                  v-model="row.objective"
+                  class="form-input"
+                  type="text"
+                  placeholder="What the adversary was trying to achieve"
+                  data-field="mapping-objective"
+                />
               </label>
               <label class="submission-page__field">
                 <span class="form-label">Impact</span>
-                <input v-model="row.impact" class="form-input" type="text" data-field="mapping-impact" />
+                <input
+                  v-model="row.impact"
+                  class="form-input"
+                  type="text"
+                  placeholder="What it meant for this environment"
+                  data-field="mapping-impact"
+                />
               </label>
               <button
                 type="button"
@@ -307,6 +441,7 @@
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from '../api/axios'
+import { useToolPanel } from '../composables/useToolPanel'
 
 const TIMELINE_FIELDS = ['time', 'event', 'evidence']
 const FINDING_FIELDS = ['finding', 'severity', 'evidence']
@@ -363,6 +498,39 @@ const statusLabel = computed(() => {
   if (!submission.value) return 'New draft'
   return status.value.charAt(0).toUpperCase() + status.value.slice(1)
 })
+
+const { openTool } = useToolPanel()
+const attackCatalog = ref({ tactics: [], techniques: [] })
+const attackById = computed(
+  () =>
+    new Map(
+      attackCatalog.value.techniques.map((item) => [
+        String(item.id).toUpperCase(),
+        item,
+      ]),
+    ),
+)
+
+function techniqueStatus(row) {
+  const raw = String(row?.technique || '').trim()
+  if (!raw) return null
+  const entry = attackById.value.get(raw.toUpperCase())
+  if (!entry) {
+    return {
+      ok: false,
+      text: 'Unknown technique ID. Search the ATT&CK Navigator, then use the T-number.',
+    }
+  }
+  const tactics = entry.tactics.length ? ` — ${entry.tactics.join(', ')}` : ''
+  return { ok: true, text: `${entry.name}${tactics}` }
+}
+
+function setNow(row) {
+  const now = new Date()
+  const date = now.toISOString().slice(0, 10)
+  const time = now.toTimeString().slice(0, 8)
+  row.time = `${date} ${time}`
+}
 
 function apiDetail(err, fallback) {
   const detail = err?.response?.data?.detail
@@ -453,6 +621,16 @@ async function load() {
     state.value = 'error'
     error.value = 'This exercise link is missing a lab id.'
     return
+  }
+
+  try {
+    const { data } = await axios.get('/labs/attack-catalog')
+    attackCatalog.value = {
+      tactics: Array.isArray(data?.tactics) ? data.tactics : [],
+      techniques: Array.isArray(data?.techniques) ? data.techniques : [],
+    }
+  } catch {
+    // Validation still runs on the server; the form works without the datalists.
   }
 
   try {
@@ -709,6 +887,38 @@ onMounted(load)
 
 .submission-page__field--wide {
   grid-column: 1 / -1;
+}
+
+.form-hint {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.form-hint--ok {
+  color: #4ade80;
+}
+
+.form-hint--error {
+  color: #fca5a5;
+}
+
+.submission-page__time {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.submission-page__time .form-input {
+  flex: 1 1 auto;
+}
+
+.submission-page__section-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
 }
 
 .submission-page__row {
