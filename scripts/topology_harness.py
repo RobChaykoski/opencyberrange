@@ -157,7 +157,7 @@ def build_plan(slug: str, lab: dict, compose: dict) -> dict:
 
     return {
         "slug": slug,
-        "enforced": bool(lab.get("x-ocr-enforce-topology")),
+        "enforced": bool(compose.get("x-ocr-enforce-topology")),
         "nodes": sorted(nodes),
         "direct": sorted(direct),
         "checks": [asdict(check) for check in checks],

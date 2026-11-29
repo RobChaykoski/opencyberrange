@@ -57,7 +57,7 @@
     "linux-3-4-hash-relay": "28f7e8f01fe0850fad767cae4cc03a1ae1c3ab00ba971b9820dd432b0b018f0e",
     "linux-4-1-credential-pivot-attack": "4182ce6ea65a71def82985edc1716af0f4bb78fb36dab703fac682097115548a",
     "linux-4-2-post-exploitation-data-harvest": "d81ed599724fe7169e66e595754f04c6b6f76e7ee3e36d61941b5a50dda5b77f",
-    "linux-4-3-three-hop-pivot": "6b3b7beea0410ab7050de85bc0c4b89d0c25c4050b2e1ad45c9d74e90eeabe9c",
+    "linux-4-3-three-hop-pivot": "23bc2f9362674f080c716889086dcaac99034729e8e60bb6e41c7e543139f641",
     "linux-4-4-encrypted-exfiltration": "8f7b7e80bb416e0dd5b65b2542b37d6849d506609c09838867f0229477ceaab1",
     "linux-5-4-suricata-live-detection": "995ad84e8333eecb38941568ee5f6788a934432707daa7a9169b89fe6173f677",
     "linux-5-5-capstone-ctf": "97a873038c1f8138128283bd589eb61333c2a97bb09634fe72fe09d09ba1cc65",

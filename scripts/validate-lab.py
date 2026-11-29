@@ -856,8 +856,11 @@ def check_topology_ip_offset_match(lab_dir):
     if not topo_nodes or not services:
         return []
 
-    # Build service → ip_offset map from docker-compose
+    # Build service → ip_offset map from docker-compose. A service labelled
+    # ocr_lab_net: "false" is deliberately kept off the student bridge, so it
+    # must not claim a bridge address; such a node is matched by service name.
     compose_offsets = {}
+    off_lab_services = set()
     for svc_name, svc_def in services.items():
         if not isinstance(svc_def, dict):
             continue
@@ -869,6 +872,8 @@ def check_topology_ip_offset_match(lab_dir):
                     k, v = str(item).split("=", 1)
                     label_dict[k.strip()] = v.strip()
             labels = label_dict
+        if str(labels.get("ocr_lab_net", "true")).lower() == "false":
+            off_lab_services.add(svc_name)
         if "ip_offset" in labels:
             compose_offsets[svc_name] = str(labels["ip_offset"])
 
@@ -882,6 +887,15 @@ def check_topology_ip_offset_match(lab_dir):
         node_id = node.get("id", "")
         node_offset = str(node.get("ip_offset", ""))
         if not node_offset or node_id == "attacker":
+            continue
+
+        if node_id in off_lab_services:
+            # Off the student bridge: no bridge address to match, but the node
+            # must still have a compose service of the same name.
+            results.append(CheckResult(
+                f"Topology node '{node_id}' maps to an off-lab service",
+                True,
+            ))
             continue
 
         if node_id == "network-tap" and tap_enabled:

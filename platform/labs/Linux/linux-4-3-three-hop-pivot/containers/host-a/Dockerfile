@@ -6,6 +6,7 @@ ENV TZ=UTC
 RUN apt-get update && apt-get install -y --no-install-recommends \
     openssh-server \
     openssh-client \
+    sshpass \
     curl \
     net-tools \
     && rm -rf /var/lib/apt/lists/*

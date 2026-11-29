@@ -56,11 +56,24 @@ def test_internal_edges_produce_positive_checks():
     assert targets == {("host-b", 22), ("host-c", 8080)}
 
 
-def test_unconverted_lab_probes_positives_from_the_student_bridge():
+def test_converted_lab_probes_positives_from_tier_networks():
     lab, compose = _lab("linux-4-3-three-hop-pivot")
     plan = harness.build_plan("linux-4-3-three-hop-pivot", lab, compose)
     positives = [check for check in plan["checks"] if check["why"].endswith("is internal")]
-    assert {check["context"] for check in positives} == {"default"}
+    assert {check["context"] for check in positives} == {
+        "tier:tier-ab",
+        "tier:tier-ab,tier-bc",
+    }
+
+
+def test_pilot_is_marked_and_protected_hosts_stay_off_the_student_bridge():
+    _lab_file, compose = _lab("linux-4-3-three-hop-pivot")
+    assert compose.get("x-ocr-enforce-topology") is True
+    definitions = compose["services"]
+    assert "default" in harness.service_networks(compose, "host-a")
+    assert "default" not in harness.service_networks(compose, "host-b")
+    assert "default" not in harness.service_networks(compose, "host-c")
+    assert definitions["host-b"]["labels"]["ocr_lab_net"] == "false"
 
 
 def test_plans_cover_every_protected_node():

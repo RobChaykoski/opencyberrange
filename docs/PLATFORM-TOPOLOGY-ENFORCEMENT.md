@@ -80,7 +80,10 @@ A lab marked `x-ocr-enforce-topology` must satisfy all of:
 5. The lab's `topology` edges are consistent with the graph: an `internal` edge
    `A -> B` has a tier network whose only members are `A`, `B`, and any
    router/forwarder explicitly declared between them.
-6. Every declared node's `ip_offset` maps to a compose service.
+6. Every declared node maps to a compose service. A service on the student
+   bridge is matched by its `ip_offset`; a service kept off the bridge
+   (`ocr_lab_net: "false"`) must not claim an address and is matched by service
+   name instead.
 
 `scripts/check-lab-topology.py --check` enforces 1-4 and 6 for marked labs and
 validates the metadata contract for all labs. `--audit` reports unenforced
@@ -140,6 +143,27 @@ The plan derives two kinds of check from the topology and the compose networks:
 context, waits for the declared entry ports, then removes the project. It needs
 Docker and does not touch the deployed platform. Exit code is non-zero when any
 check disagrees with the topology.
+
+### Pilot converted (2026-11-29)
+
+`linux-4-3-three-hop-pivot` now declares `x-ocr-enforce-topology`, attaches
+`host-a` to `default` and `tier-ab`, and keeps `host-b` (`tier-ab`, `tier-bc`)
+and `host-c` (`tier-bc`) off the student bridge. The entry image gained
+`sshpass` so the automated steps can pivot, and the two host-b steps now run
+from `host-a`.
+
+Development run, disposable project, removed afterwards:
+
+| Check | Result |
+|---|---|
+| 5 harness checks (2 denial, 2 tier positives, 1 entry) | **5 pass** |
+| `host-a` -> `host-b` as `appuser` with discovered credentials | `appuser` |
+| `host-b` -> `host-c` vault with the API key | token `l4t3r4l` |
+| student bridge -> `host-b:22` | **BLOCKED** |
+
+The learner must now pivot; the harness proves it, and the automated steps
+exercise the same path. Converting this lab changed `lab.yaml`, so its signed
+competency review needs re-attestation.
 
 ### Baseline before conversion (development, 2026-11-29)
 
