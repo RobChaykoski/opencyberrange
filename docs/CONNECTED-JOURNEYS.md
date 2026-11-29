@@ -156,6 +156,24 @@ Rules the server enforces:
 A lock is never explained as "locked": the access route returns the specific
 artifact or competency still missing.
 
+## Ticket board (7.3)
+
+| Route | Purpose |
+|---|---|
+| `GET /api/campaigns/{id}/tickets` | capacity, available tickets with what each still needs, taken tickets |
+| `GET /api/campaigns/{id}/capacity` | total, remaining, WIP, cooldown, pending refunds |
+| `POST .../tickets/{key}/accept` | reserve effort now; competency is checked first |
+| `POST .../tickets/{key}/complete` | requires the declared artifacts to be accepted |
+| `POST .../tickets/{key}/fail` | closes the ticket and consumes its capacity |
+| `POST .../tickets/{key}/abandon` | returns effort only after the cooldown |
+
+Capacity is configuration in the campaign manifest (`capacity.total`,
+`wip_limit`, `abandon_cooldown_hours`); tickets declare effort, competencies,
+required artifacts, outputs, and decoys. The ledger is append-only: accept writes
+a negative delta, abandon writes a positive delta with a future `effective_at`,
+and the balance is always the sum of effective rows. A refusal names the real
+obstacle in order: competency, then WIP, then capacity.
+
 ## Validation
 
 `scripts/validate-journeys.py --check` fails CI when:
@@ -175,7 +193,8 @@ manifests live in `platform/backend/app/data/campaigns/`.
 - **7.1 contract** (this document) is implemented.
 - **7.2 campaign state** persists accepted artifacts and evaluates unlocks; the
   data model and API are implemented, the UI is not.
-- **7.3 tickets and capacity** adds the board and the capacity ledger.
+- **7.3 tickets and capacity** adds the board and the capacity ledger; the data
+  model and API are implemented, the UI is not.
 - **7.4** converts the remaining Linux chain labs and wires the first defensive
   follow-up.
 

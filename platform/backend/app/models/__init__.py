@@ -125,6 +125,7 @@ from app.models.campaign import (
     CampaignQuestion,
     CampaignState,
 )
+from app.models.ticket import CampaignTicket, CapacityLedger
 from app.models.workbook import WorkbookAnswer
 from app.models.journey import LearnerJourney
 from app.models.impact import ImpactContribution, StewardshipEvent
@@ -216,6 +217,8 @@ __all__ = [
     "CampaignInstance",
     "CampaignQuestion",
     "CampaignState",
+    "CampaignTicket",
+    "CapacityLedger",
     "ResearchApproval",
     "ResearchRequest",
     "CapstonePlan",

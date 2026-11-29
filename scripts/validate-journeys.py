@@ -124,6 +124,71 @@ def validate_journey(
     return errors
 
 
+def validate_tickets(
+    campaign_id: str,
+    campaign: dict,
+    artifact_types: set[str],
+    taxonomy_ids: set[str],
+) -> list[str]:
+    """Ticket definitions must name real competencies, artifacts, and stages."""
+    errors: list[str] = []
+    tickets = campaign.get("tickets") or []
+    if not isinstance(tickets, list):
+        return [f"{campaign_id}: tickets must be a list"]
+
+    capacity = campaign.get("capacity") or {}
+    total = capacity.get("total")
+    if total is not None and (not isinstance(total, int) or total <= 0):
+        errors.append(f"{campaign_id}: capacity.total must be a positive integer")
+    wip_limit = capacity.get("wip_limit")
+    if wip_limit is not None and (not isinstance(wip_limit, int) or wip_limit <= 0):
+        errors.append(f"{campaign_id}: capacity.wip_limit must be a positive integer")
+    cooldown = capacity.get("abandon_cooldown_hours")
+    if cooldown is not None and (not isinstance(cooldown, int) or cooldown < 0):
+        errors.append(
+            f"{campaign_id}: capacity.abandon_cooldown_hours must be zero or more"
+        )
+
+    stages = {str(stage.get("id")) for stage in campaign.get("stages") or []}
+    seen: set[str] = set()
+    for ticket in tickets:
+        if not isinstance(ticket, dict):
+            errors.append(f"{campaign_id}: ticket entries must be objects")
+            continue
+        ticket_id = str(ticket.get("id") or "")
+        if not ticket_id:
+            errors.append(f"{campaign_id}: ticket without an id")
+            continue
+        if ticket_id in seen:
+            errors.append(f"{campaign_id}: duplicate ticket id {ticket_id!r}")
+        seen.add(ticket_id)
+
+        effort = ticket.get("effort")
+        if not isinstance(effort, int) or effort <= 0:
+            errors.append(f"{campaign_id}/{ticket_id}: effort must be positive")
+            continue
+        if isinstance(total, int) and effort > total:
+            errors.append(
+                f"{campaign_id}/{ticket_id}: effort {effort} exceeds total capacity {total}"
+            )
+        if ticket.get("stage") and str(ticket["stage"]) not in stages:
+            errors.append(
+                f"{campaign_id}/{ticket_id}: unknown stage {ticket['stage']!r}"
+            )
+        for competency in ticket.get("required_competencies") or []:
+            if str(competency) not in taxonomy_ids:
+                errors.append(
+                    f"{campaign_id}/{ticket_id}: unknown competency {competency!r}"
+                )
+        for kind in ("required_artifacts", "outputs"):
+            for artifact in ticket.get(kind) or []:
+                if str(artifact) not in artifact_types:
+                    errors.append(
+                        f"{campaign_id}/{ticket_id}: unknown {kind} artifact {artifact!r}"
+                    )
+    return errors
+
+
 def detect_cycles(journeys: dict[str, dict]) -> list[str]:
     """Return one message per produce/consume cycle."""
     produced: dict[str, set[str]] = {}
@@ -209,6 +274,12 @@ def main() -> int:
 
     for cycle in detect_cycles(journeys):
         errors.append(f"cycle in produce/consume graph: {cycle}")
+
+    artifact_types = {str(item) for item in registry.get("artifact_types") or []}
+    for campaign_id, campaign in campaigns.items():
+        errors.extend(
+            validate_tickets(campaign_id, campaign, artifact_types, taxonomy_ids)
+        )
 
     for error in errors:
         print(f"FAIL: {error}", file=sys.stderr)

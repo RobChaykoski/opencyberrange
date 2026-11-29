@@ -19,7 +19,7 @@ def _script() -> ScriptDirectory:
 def test_alembic_head_is_the_metadata_revision():
     script = _script()
     heads = script.get_heads()
-    assert heads == ["0073_campaign_state"]
+    assert heads == ["0074_tickets"]
 
 
 def test_revision_graph_is_linear():

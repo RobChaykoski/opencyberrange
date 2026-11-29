@@ -337,6 +337,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/campaigns` | List Campaigns | OAuth2PasswordBearer |
 | `GET` | `/api/campaigns/{campaign_id}` | Get Campaign | OAuth2PasswordBearer |
 | `POST` | `/api/campaigns/{campaign_id}/artifacts` | Record Artifact | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns/{campaign_id}/capacity` | Get Capacity | OAuth2PasswordBearer |
 | `GET` | `/api/campaigns/{campaign_id}/cohort` | Campaign Cohort | OAuth2PasswordBearer |
 | `POST` | `/api/campaigns/{campaign_id}/complete` | Complete Campaign | OAuth2PasswordBearer |
 | `GET` | `/api/campaigns/{campaign_id}/instance` | Get Instance | OAuth2PasswordBearer |
@@ -345,6 +346,11 @@ owner-only unless an explicit share or break-glass grant exists.
 | `POST` | `/api/campaigns/{campaign_id}/questions/{question_id}/resolve` | Resolve Campaign Question | OAuth2PasswordBearer |
 | `POST` | `/api/campaigns/{campaign_id}/start` | Start Campaign | OAuth2PasswordBearer |
 | `PUT` | `/api/campaigns/{campaign_id}/state` | Put State | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns/{campaign_id}/tickets` | Board | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/abandon` | Abandon Ticket | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/accept` | Accept Ticket | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/complete` | Complete Ticket | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/fail` | Fail Ticket | OAuth2PasswordBearer |
 | `POST` | `/api/capstones/plan` | Capstone Plan | OAuth2PasswordBearer |
 | `GET` | `/api/capstones/plans` | List Capstone Plans | OAuth2PasswordBearer |
 | `POST` | `/api/capstones/plans` | Save Capstone Plan | OAuth2PasswordBearer |
@@ -3707,6 +3713,126 @@ Chapter directories of a course wiki this user may open right now.  Feeds the wo
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `slug` | query | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+## Campaign tickets
+
+### `GET /api/campaigns/{campaign_id}/capacity`
+
+**Get Capacity**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/campaigns/{campaign_id}/tickets`
+
+**Board**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/tickets/{ticket_key}/abandon`
+
+**Abandon Ticket**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+| `ticket_key` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/tickets/{ticket_key}/accept`
+
+**Accept Ticket**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+| `ticket_key` | path | string | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `AcceptIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `origin_question_id` | integer or null | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/tickets/{ticket_key}/complete`
+
+**Complete Ticket**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+| `ticket_key` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/tickets/{ticket_key}/fail`
+
+**Fail Ticket**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+| `ticket_key` | path | string | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `ReasonIn` or null
 
 **Responses**
 
