@@ -78,3 +78,26 @@ with the release and compare against the gate.
 
 If the gate passes, move toward the Release 7 public pilot. If it fails, fix
 onboarding before anything else — the labs are already good enough to teach.
+
+## Baseline comparison
+
+Pilot 2 is measured against Pilot 1, not against zero. Fill the baseline column
+from the Pilot 1 record before the first Pilot 2 session, then report both
+numbers side by side; a target without a baseline hides the trend.
+
+| Metric | Pilot 1 (baseline) | Pilot 2 target |
+|---|---|---|
+| Registration completion | record | ≥95% |
+| First lab launch | record | ≥90% |
+| First lab completion | record | ≥80% |
+| Completion ≤15 minutes | record | ≥80% |
+| No assistance required | record | ≥70% |
+| Average survey score | record | ≥4/5 |
+| Would return | record | ≥85% |
+| Would recommend | record | ≥80% |
+| Curious to learn more | record | ≥90% |
+| Critical defects | record | 0 |
+| Data-loss events | record | 0 |
+
+Use `PILOT-2-CHECKLIST.md` per session and the preloaded surveys for the
+self-reported measures.
