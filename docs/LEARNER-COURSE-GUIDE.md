@@ -69,6 +69,48 @@ embedded terminal; a text editor for notes and reports. No specific personal OS
 unless the instructor identifies a requirement. All testing occurs in assigned
 isolated labs.
 
+## Before your first lab
+
+If you have never used a cyber range, these six answers are the whole
+orientation. Nothing here needs to be installed on your own computer.
+
+### Where the terminal is
+
+The lab runs inside a **browser desktop**. Open the exercise workspace and choose
+the **Desktop** tab; the terminal is the terminal application in that desktop
+(for example, Terminal or xterm). The desktop is the machine you work on.
+
+### Which machine to use
+
+Use the **browser desktop**, not your own laptop. It is already attached to the
+lab network, so the lab's hostnames resolve there. Commands typed on your own
+computer cannot reach the lab.
+
+### Where commands are entered
+
+Type commands into the terminal **inside the desktop**, or into the target's
+shell after you connect to it. The course page, workbook, and notes fields are
+for writing and evidence; they are not a shell.
+
+### Where lab hostnames come from
+
+The **Briefing** tab lists the target hostnames for this lab, and the lab notes
+repeat the addresses you need. Use those names. They resolve only inside the lab,
+so do not invent names or reuse addresses from another exercise.
+
+### What a flag looks like
+
+A flag is a short token in braces, for example `OCR{example_token}`. You will
+find it in a file, a command's output, or a service response. Case matters, and
+the braces are part of the value. Copy the whole thing.
+
+### Where flag submission happens
+
+Open the **Flag** section of the exercise page (the **Flag** button in the
+workspace tabs), paste the complete `OCR{...}` value, and submit. A correct flag
+is recorded against your evidence. An incorrect one tells you what was wrong so
+you can check your evidence rather than guess again.
+
 ## Structure
 
 **Week 1 - Orientation and service evidence.** Launch and reset, scope, identify

@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "cd2721e7987d88f77177ef12da0f81c7cc3d223a99b9bc1acd4508a8f411e712"
+      "sha256": "b28d0d6da808b551a41e484b3de2d114200131d13a77c1a50f19bda7b8e9906b"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -60,11 +60,11 @@
     "deploy/systemd/ocr-labd.service": {
       "sha256": "d8c5e2c73f596d5e2dbdf8cbc533bfcd371a307842344d527e06ff9e3f25db68"
     },
+    "docs/BEGINNER-HELP-COVERAGE.md": {
+      "sha256": "865370351bd1fde85a62f5c6607b48763592c437ef898ce3a9427398f28d0772"
+    },
     "docs/CLEAN-ROOM.md": {
       "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
-    },
-    "docs/INCLUSIVITY-SAFETY-AUDIT.md": {
-      "sha256": "cd613cdb36d890d4ce96786a37422062554a68bd5c6c2a12753fdd5a8e6fa5ee"
     },
     "platform/backend/Dockerfile": {
       "sha256": "972d9b7cba928f15c2619157acf42177ed359c6cdda90e420b2dbdee1f84cc19"
@@ -205,7 +205,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "3c3c797e85812ea58df2243f9e69e2879c056033af0f5ee3d78fc83890578ad0"
+      "sha256": "0d09322089894e03a7243ea7c97126ab9118c6e16097e4dd140047c0cb0ef72e"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -295,10 +295,10 @@
       "sha256": "5e773728234f776d387017e7fe46368a308fc80167c64ffdd6d2a46e86cf4b9e"
     },
     "platform/frontend/nginx-ssl.conf": {
-      "sha256": "95ee27f4e79cc525812e9df218a9508d35658f5efd161eae89541b0052c46181"
+      "sha256": "db6c5344195f5fa0469669affb2c5aac40caac605eb1944503f2bc691938fe07"
     },
     "platform/frontend/nginx.conf": {
-      "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
+      "sha256": "cbf84904dec90a950915a4c4f475597108a26151f549cd0f7716d753e93c16e7"
     },
     "platform/frontend/package-lock.json": {
       "sha256": "dae0c0e34bf54fee972f4a1a51e2f466e2bff8a075be85919c6ab4f3cf1e2e6a"
@@ -307,7 +307,7 @@
       "sha256": "9733843656756c92e1df799a2caa8de90e271ecd44e020fb30dd1c3c201738c5"
     },
     "platform/frontend/security-headers.conf": {
-      "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
+      "sha256": "dedacc7cf8e9ae24225045f3cb3c47a5f5fa3141cab22ce59fc9b51eff25053f"
     },
     "platform/frontend/src/composables/useToolPanel.js": {
       "sha256": "cfef50f3e9bdfc884676416a186701cb742a1735a56af744fe227e4a3010bff2"
@@ -372,6 +372,9 @@
     "scripts/check-alembic-safety.py": {
       "sha256": "66358759b53ebf52b79c3f09821048794182bcebcc857754e0b16277778685a1"
     },
+    "scripts/check-beginner-help.py": {
+      "sha256": "f6a2675fe76e70e2dd293b68e88976c219b05109c3fe4f8ab529dbbbe238eeb3"
+    },
     "scripts/check-built-docs.py": {
       "sha256": "1669ff84cb7e69ec11f35e115c8e1c7ef51a32d3ea7302c46946e97db8a77fb9"
     },
@@ -386,9 +389,6 @@
     },
     "scripts/check-external-targets.py": {
       "sha256": "6836a51290b66c4888e35d7b4e4dbf6ce7e46180ce5bd6914f6bfaa349a408e0"
-    },
-    "scripts/check-inclusive-language.py": {
-      "sha256": "8316be5e7c6acb0745b5fce323266b2cd43a46c0250557c7283adf0143daf559"
     },
     "scripts/check-lab-counts.py": {
       "sha256": "0c6728dd10aa165af878900ca87a7115d88fc9693b1e75abb57d157fa7e160fd"
@@ -490,7 +490,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "2b8176a4d9c8fa93c421b8881e9bb8f3cfb8d968ba503beb728b3c0b68a51e31"
+      "sha256": "b2696a1eac7d47e2ad46a548a33f5a4eb56638b418222cdf05ad3e4a2f624b08"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -876,7 +876,7 @@
       ]
     },
     "linux-5-5-capstone-ctf": {
-      "content_hash": "3a9dc47024669ecc41d8e5708bea585f5f52452de30b9f9608d367f26584eed0",
+      "content_hash": "ac3a873166718572e37981091817fe5d31d6753258596d30f461eeaa211e27ba",
       "services": [
         "appserver",
         "datastore",
@@ -1087,7 +1087,7 @@
       ]
     },
     "network-1-3-dns-anomaly-detection": {
-      "content_hash": "5c092d516febd61727e9ad4e54065c7d8ae20d09cc81b17c17620116af2e485b",
+      "content_hash": "0074cf2700c39677d36b086517d7c4b10ff58509b6527c7d6e3f3c07b65a76ba",
       "services": [
         "dns-server"
       ]
@@ -1425,7 +1425,7 @@
       ]
     },
     "web-2-1-basic-sql-injection-get": {
-      "content_hash": "a5b6cb5741cee4b86ffc1d1182d8df486c9733aa5e113e0374e492c30e410dbd",
+      "content_hash": "b9dad45d462eaad52b4c2614d10f47c6dac487c09c24bcf63c350161be9ce3a8",
       "services": [
         "database",
         "webserver"

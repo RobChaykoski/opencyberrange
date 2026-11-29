@@ -85,6 +85,9 @@ jobs:
       - name: Validate the connected-journey contract
         run: python scripts/validate-journeys.py --check
 
+      - name: Check beginner help coverage
+        run: python scripts/check-beginner-help.py --summary
+
       - name: Validate lab test contracts
         run: python scripts/lab_harness.py --validate-all
 
