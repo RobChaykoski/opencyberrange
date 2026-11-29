@@ -1081,6 +1081,10 @@
                 </div>
                 <p v-if="reviewMessage" class="review-request__message">{{ reviewMessage }}</p>
               </details>
+              <ReportIssue
+                :lab-slug="activeLab.lab.slug"
+                :step="workspaceTab === 'desktop' ? 'workspace' : workspaceTab"
+              />
             </div>
 
             <!-- Hints -->
@@ -1365,6 +1369,7 @@ import { renderLabMarkdown } from '../utils/markdown'
 import { resolveWorkbookUrl } from '../utils/workbook'
 import axios from '../api/axios'
 import ExerciseBrief from '../components/ExerciseBrief.vue'
+import ReportIssue from '../components/ReportIssue.vue'
 
 // Icons
 import { getTrackIcon } from '../components/icons/trackIcons.js'

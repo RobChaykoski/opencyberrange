@@ -1,5 +1,5 @@
 {
-  "total": 5771,
+  "total": 5780,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -55,6 +55,7 @@
     "src/components/QuizQuestionDots.vue": 1,
     "src/components/RangeBox.vue": 41,
     "src/components/ReauthDialog.vue": 6,
+    "src/components/ReportIssue.vue": 9,
     "src/components/RoleReadinessPanel.vue": 36,
     "src/components/SecurityCenter.vue": 193,
     "src/components/SkillDnaProfile.vue": 63,

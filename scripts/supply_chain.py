@@ -171,6 +171,8 @@ COVERED_FILES = [
     "platform/backend/app/services/tickets.py",
     "platform/backend/app/services/cleanroom.py",
     "platform/backend/app/routers/cleanroom.py",
+    "platform/backend/app/services/lab_issues.py",
+    "platform/backend/app/routers/issues.py",
     "docs/CLEAN-ROOM.md",
     "platform/backend/app/routers/tickets.py",
     "platform/backend/app/data/competency-contract.schema.json",

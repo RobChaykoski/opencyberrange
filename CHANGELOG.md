@@ -2,6 +2,22 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.2] - 2026-11-29
+
+### Added
+
+- **Report an issue** in the exercise workspace: category, what happened, and an
+  optional anonymous report, sent from the point of failure with the lab and
+  step. Reports are staff-readable by institution and can be marked
+  acknowledged, fixed, or closed. This is the first input for Quality
+  Contributor recognition.
+
+### Fixed
+
+- Contract review forms now sign the contract the platform serves; a stale draft
+  could previously seed the competency rows and reproduce a mismatch after
+  reload.
+
 ## [5.63.1] - 2026-11-29
 
 ### Fixed
