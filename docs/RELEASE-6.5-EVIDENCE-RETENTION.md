@@ -74,7 +74,8 @@ These must be separated in the data model from the start:
 
 1. **Learner portfolio** - learner-owned, signed, portable.
 2. **Institutional record** - retention per policy, instructor/admin access.
-3. **Research copy** - de-identified, ethics approval, separate store.
+3. **Research dataset** - created only for one approved research request, in a
+   separate store, from the fields named in that request.
 
 If they are not separated, the first deletion request or research use forces a
 rewrite.
@@ -88,8 +89,8 @@ support. Neither choice is silent.
 
 | Mode | Learner gets | Institution keeps | Optional uses |
 |---|---|---|---|
-| **A - Standard institutional** | Grading, feedback, credential, portfolio | Accepted artifacts and decisions per retention matrix | Portfolio publication, research, org memory |
-| **B - Learner-controlled** | Grading and feedback; portfolio owned by the learner | Minimum needed to grade and to meet legal/safety duties; accepted artifacts only, not raw activity | None by default; each use requires a new opt-in |
+| **A - Standard institutional** | Grading, feedback, credential, portfolio | Accepted artifacts and decisions per retention matrix | Portfolio publication; no research without a per-request approval |
+| **B - Learner-controlled** | Grading and feedback; portfolio owned by the learner | Minimum needed to grade and to meet legal/safety duties; accepted artifacts only, not raw activity | None by default |
 | **C - Opt-out of the course contract** | No institutional record beyond a legal-minimum enrollment record; learner manages their own evidence | Legal minimum only | None |
 
 ### Organizational support matrix
@@ -130,7 +131,6 @@ learner_consent:
     grading: required
     institutional_retention: declined
     portfolio_publication: granted
-    research_reuse: declined
     organizational_memory: declined
   granted_at: 2026-11-29T10:00:00Z
   withdrawn_at: null
@@ -153,8 +153,75 @@ learner_consent:
   their own signed portfolio without institutional-only fields.
 - **Withdrawal is recorded.** Revoking an optional purpose writes an event, and
   retention jobs exclude artifacts whose only purpose was revoked.
-- **Research is never bundled.** It is a separate opt-in, de-identified, and
-  ethics-reviewed; declining it has no academic consequence.
+- **Research is per request, never a standing consent.** See below.
+
+### Research requests
+
+There is no blanket research permission and no research copy created at
+enrolment. Every study is a separate request that both the institution and the
+learner review and accept.
+
+```yaml
+research_request:
+  id: RR-2027-03
+  title: Does evidence-first feedback improve transfer?
+  investigator:
+    name: internal-reference
+    institution: example.edu
+  purpose: Evaluate transfer of service-identification competency
+  ethics_reference: REB-2027-014
+  data_fields:
+    - competency_id
+    - assessment_level
+    - artifact_type
+    - course_cohort
+    - deidentified_evidence_excerpt
+  excluded_fields:
+    - username
+    - email
+    - learner_id
+    - raw_credentials
+    - free_text_notes
+  deidentification: Replace identifiers with study keys; remove free text unless excerpted and approved.
+  retention: 24 months after publication
+  storage: Separate research store; no production access
+  publication: Aggregate results only; no learner-level quotes without a second approval
+  withdrawal: Stop future use; prior aggregate results cannot be retracted
+  access:
+    - investigator
+    - ethics_office
+  approvals:
+    institution:
+      status: pending
+      reviewer: internal-reference
+      decided_at: null
+    learner:
+      status: pending
+      decided_at: null
+      guardian_required: false
+```
+
+Rules:
+
+- **Both approvals are required** before any row is copied. Institution approval
+  is not a substitute for learner approval, and a learner opt-in cannot override
+  the institution's refusal.
+- **The request is the schema.** Only the fields listed in `data_fields` are
+  copied; `excluded_fields` are enforced by the export job, not by convention.
+- **Full details to both sides.** The institution and the learner see the same
+  purpose, fields, retention, storage, publication plan, risks, and withdrawal
+  terms before deciding.
+- **Minors and guardians.** If the learner is a minor, guardian approval is
+  required in addition to the learner's assent and the institution's approval.
+- **No production access.** The research store is separate; investigators do not
+  query the live platform.
+- **Expiry is automatic.** The dataset is destroyed at the stated retention,
+  with an audit event.
+- **Publication is limited to what was approved.** Aggregate results only unless
+  a second approval covers a specific quotation.
+- **Declining has no academic consequence** and is not visible to the instructor
+  as a performance signal.
+
 
 ### What the learner is choosing
 
@@ -199,6 +266,8 @@ marker; it is not organizational evidence.
 - The three ownership domains with separate access rules.
 - Learner-selected data modes (A/B/C), a versioned consent record, and the
   course support matrix stated before enrolment.
+- Per-request research approval with full details to the institution and the
+  learner, enforced field lists, a separate store, and automatic expiry.
 - Purpose-scoped access checks on evidence queries and exports.
 - Signed export for the portfolio and institutional record.
 - Redaction rules at capture.
@@ -226,6 +295,11 @@ marker; it is not organizational evidence.
   prospectively.
 - A course cannot accept an unsupported mode silently; the consequence is
   stated before enrolment.
+- No research dataset exists without one approved request record containing both
+  the institutional and learner approvals and an ethics reference.
+- The research export copies only the request's `data_fields`; excluded fields
+  are rejected by test.
+- The research dataset is destroyed at its stated retention, with an audit event.
 
 ## Relationship to Release 7
 
