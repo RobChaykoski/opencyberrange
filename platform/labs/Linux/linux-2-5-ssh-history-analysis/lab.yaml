@@ -1045,3 +1045,33 @@ test:
     - name: "SSH login and retrieve flag from bash history"
       command: "sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.ssh-user.user}@{target.target} 'grep OCR ~/.bash_history 2>/dev/null' 2>&1"
       expect: "OCR{h1st0ry_l34k}"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: assess
+  sequence: 3
+  consumes:
+    - artifact_type: account_inventory
+      competency: LIN-005
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: credential_lineage
+      competency: LIN-003
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: credential
+      field: validation_status
+      value: discovered
+  unlocks:
+    all_of:
+      - artifact_type: credential_lineage
+        status: accepted
+  carry_forward:
+    - credential.scope
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

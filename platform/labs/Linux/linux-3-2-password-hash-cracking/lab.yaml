@@ -153,3 +153,33 @@ test:
     - name: "Verify complete flag"
       command: "echo 'OCR{cr4ck3d_h4sh3s}'"
       expect: "OCR{cr4ck3d_h4sh3s}"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: expand
+  sequence: 3
+  consumes:
+    - artifact_type: secrets_inventory
+      competency: LIN-006
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: credential_lineage
+      competency: LIN-003
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: credential
+      field: validation_status
+      value: cracked
+  unlocks:
+    all_of:
+      - artifact_type: credential_lineage
+        status: accepted
+  carry_forward:
+    - credential.scope
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

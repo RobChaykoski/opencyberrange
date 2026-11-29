@@ -294,3 +294,35 @@ test:
     - name: "Combine flag parts from FTP and HTTP"
       command: "FTP_PART=$( (curl -s --ftp-port - ftp://anonymous@{target.target}/pub/readme.txt --connect-timeout 10 || curl -s ftp://anonymous@{target.target}/pub/readme.txt --connect-timeout 10) | grep -o 'OCR{[^}]*') && HTTP_PART=$(curl -s http://{target.target}/ | grep -o 'Part 2: [^ <]*' | sed 's/Part 2: //') && echo \"${FTP_PART}${HTTP_PART}\""
       expect: "OCR{"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: discover
+  sequence: 2
+  consumes:
+    - artifact_type: asset_record
+      competency: NET-031
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: service_inventory
+      competency: NET-031
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: asset
+      field: exposure_status
+      value: enumerated
+  unlocks:
+    all_of:
+      - artifact_type: service_inventory
+        status: accepted
+  carry_forward:
+    - asset.hostname
+    - asset.ip_address
+    - service.port
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

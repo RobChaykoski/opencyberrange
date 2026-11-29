@@ -160,3 +160,33 @@ test:
       command: "echo 'OCR{su1d_m4z3_p01s0n}'"
       expect: "OCR{"
       timeout: 5
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: escalate
+  sequence: 2
+  consumes:
+    - artifact_type: privilege_finding
+      competency: LIN-003
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: privilege_finding
+      competency: LIN-004
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: identity
+      field: privilege_status
+      value: root
+  unlocks:
+    all_of:
+      - artifact_type: privilege_finding
+        status: accepted
+  carry_forward:
+    - asset.hostname
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

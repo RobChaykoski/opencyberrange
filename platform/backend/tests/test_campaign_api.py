@@ -11,7 +11,7 @@ def test_campaign_manifest_is_published():
     assert found is not None
     stage_ids = [stage["id"] for stage in found["stages"]]
     assert stage_ids[0] == "discover"
-    assert stage_ids[-1] == "respond"
+    assert stage_ids[-2:] == ["respond", "defend"]
 
 
 def test_campaign_labs_are_declared_in_the_registry():
@@ -24,6 +24,29 @@ def test_lab_journey_reads_the_first_stage_lab():
     journey = catalogue.lab_journey("linux-1-1-ssh-service-detection")
     assert journey is not None
     assert "consumes" in journey or "unlocks" in journey
+
+
+def test_every_campaign_lab_is_connected():
+    found = catalogue.campaign("linux-exposure-to-response")
+    slugs = [
+        slug for stage in found["stages"] for slug in stage.get("labs") or []
+    ]
+    assert len(slugs) == 19
+    for slug in slugs:
+        assert catalogue.lab_journey(slug) is not None, slug
+
+
+def test_defensive_follow_up_consumes_the_attack_evidence():
+    journey = catalogue.lab_journey("network-12-2-firewall-policy-hardening")
+    assert journey is not None
+    consumed = {
+        item.get("artifact_type") for item in journey.get("consumes") or []
+    }
+    assert {"detection_coverage", "attack_path"} <= consumed
+    produced = {
+        item.get("artifact_type") for item in journey.get("produces") or []
+    }
+    assert "remediation_plan" in produced
 
 
 def test_unknown_artifact_type_is_rejected():

@@ -67,9 +67,12 @@ Containers never cross a lab boundary. The campaign state does.
 | Expand | SMB Share Enumeration, SNMP Breadcrumb Trail, Password Hash Cracking, Credential Exposure Cascade |
 | Escalate | SSH Privilege Escalation, SUID Maze, Credential Pivot, Three-Hop Pivot |
 | Respond | Live IDS Detection, Brute Force Detection |
+| Defend | Firewall Policy Hardening (Network track) |
 
-The first three labs now carry the contract (`linux-1-1`, `linux-1-5`,
-`linux-2-1`). The rest are added as the engine lands.
+All 19 labs carry the contract; the defensive follow-up consumes
+`detection_coverage` and `attack_path` and produces `remediation_plan`, so the
+journey ends in a control change rather than a flag. The remaining work is the
+learner-facing UI and the campaign view.
 
 ## The narrative rule
 

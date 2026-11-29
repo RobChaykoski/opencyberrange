@@ -53,4 +53,4 @@ state_entities:
 campaigns:
   linux-exposure-to-response:
     title: Linux Exposure to Response
-    version: 1.0.0
+    version: 1.1.0

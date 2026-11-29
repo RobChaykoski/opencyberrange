@@ -1,6 +1,6 @@
 id: linux-exposure-to-response
 title: Linux Exposure to Response
-version: 1.0.0
+version: 1.1.0
 
 # The first connected journey. Stage 1 establishes the surface; each later
 # stage exists because the previous one left a question open. See
@@ -45,6 +45,13 @@ stages:
       - linux-5-4-suricata-live-detection
       - linux-5-6-brute-force-detection
 
+  # The first defensive follow-up: the evidence the attack left behind becomes
+  # the input to a control change, so the journey ends with a fix, not a flag.
+  - id: defend
+    title: Defensive Follow-Up
+    labs:
+      - network-12-2-firewall-policy-hardening
+
 completion:
   required_competencies:
     - NET-031
@@ -58,7 +65,7 @@ completion:
 # the cooldown, and failure consumes it for good. Competency gates are checked
 # before capacity so the refusal names the real obstacle.
 capacity:
-  total: 8
+  total: 9
   wip_limit: 2
   abandon_cooldown_hours: 24
 
@@ -144,6 +151,24 @@ tickets:
     decoys:
       - Every finding needs a CVE.
       - The client wants tool output, not decisions.
+
+  - id: harden-the-perimeter
+    title: Turn the evidence into a control change
+    type: response
+    priority: high
+    effort: 1
+    stage: defend
+    required_competencies:
+      - LIN-018
+      - LIN-021
+    required_artifacts:
+      - detection_coverage
+      - attack_path
+    outputs:
+      - remediation_plan
+    decoys:
+      - A rule that would have fired is the same as a rule that did fire.
+      - Blocking the observed source address fixes the exposed service.
 
 persistent_state:
   - assets

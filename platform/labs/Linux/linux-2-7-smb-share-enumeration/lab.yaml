@@ -153,3 +153,33 @@ test:
     - name: "Verify complete flag"
       command: "echo 'OCR{3num_sh4r3d}'"
       expect: "OCR{3num_sh4r3d}"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: expand
+  sequence: 1
+  consumes:
+    - artifact_type: account_inventory
+      competency: LIN-005
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: secrets_inventory
+      competency: LIN-006
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: service
+      field: authentication_methods
+      value: guest_allowed
+  unlocks:
+    all_of:
+      - artifact_type: secrets_inventory
+        status: accepted
+  carry_forward:
+    - service.port
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain
