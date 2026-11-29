@@ -48,6 +48,31 @@ harness steps - is the shared blocker and should be done once, not six times.
 Also required by the acceptance criteria: tests that prove **both** the allowed
 path and the denied direct path.
 
+## Acceptance gate
+
+The release gate is
+[`LAB-REVISION-ACCEPTANCE-TESTS.md`](LAB-REVISION-ACCEPTANCE-TESTS.md): shared
+production gates, per-lab criteria, the cross-lab regression suite, and the
+Definition of Done. A lab is production-ready only when all P0 pass and at least
+90% of P1 pass with documented exceptions.
+
+### What is automated today
+
+| Gate area | Status |
+|---|---|
+| Metadata and schema (COMMON-015 part) | Automated: `validate_lab_metadata.py`, `check-lab-counts.py` |
+| Compose safety and the restricted feature set (COMMON-001 part) | Automated: `validate_lab_compose` at spawn and in the tester |
+| Flag and credential exposure (COMMON-010) | Automated: `audit_flag_exposure.py` |
+| ATT&CK ID validity (CROSS-016 part) | Automated: submission validation against the bundled catalog |
+| Declared topology contract (CROSS-005/006 part) | Automated: `check-lab-topology.py`; audit only until conversion |
+| Hint answer keys (CROSS-013 part) | Manual review; add a static scan with the harness |
+| Build, start, reset, import (COMMON-002/003/006/008) | Harness exists; clean-build and export/import jobs are per-lab work |
+| Network allow/deny, path, negative (CROSS-005/006/007/008) | Requires the topology conversion and a denial probe |
+| Evidence, findings, timing, accessibility (COMMON-011/013/014, CROSS-009..012) | Platform supports submission; pilot measurement is manual |
+
+The topology conversion is the first harness deliverable because it supplies the
+NETWORK, PATH, and NEGATIVE groups that priorities 1-6 depend on.
+
 ## Per-lab scope
 
 ### 1. Pinecrest Family Practice - Final Exam
