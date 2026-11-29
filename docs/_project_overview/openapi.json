@@ -1257,6 +1257,35 @@
         "title": "ConsentGrantRequest",
         "type": "object"
       },
+      "ConsentIn": {
+        "properties": {
+          "contract_version": {
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Contract Version",
+            "type": "string"
+          },
+          "mode": {
+            "maxLength": 1,
+            "minLength": 1,
+            "title": "Mode",
+            "type": "string"
+          },
+          "purposes": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Purposes",
+            "type": "object"
+          }
+        },
+        "required": [
+          "contract_version",
+          "mode"
+        ],
+        "title": "ConsentIn",
+        "type": "object"
+      },
       "ConsentRequest": {
         "properties": {
           "include_name": {
@@ -1298,6 +1327,54 @@
           }
         },
         "title": "ConsentRevokeRequest",
+        "type": "object"
+      },
+      "ContractIn": {
+        "properties": {
+          "default_mode": {
+            "default": "A",
+            "title": "Default Mode",
+            "type": "string"
+          },
+          "optional_processing": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Optional Processing",
+            "type": "array"
+          },
+          "required_processing": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Required Processing",
+            "type": "array"
+          },
+          "supported_modes": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Supported Modes",
+            "type": "array"
+          },
+          "unsupported_consequences": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Unsupported Consequences",
+            "type": "object"
+          },
+          "version": {
+            "maxLength": 16,
+            "minLength": 1,
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "title": "ContractIn",
         "type": "object"
       },
       "ContributionIn": {
@@ -7190,6 +7267,24 @@
           "visibility"
         ],
         "title": "VisibilityUpdate",
+        "type": "object"
+      },
+      "WithdrawIn": {
+        "properties": {
+          "purpose": {
+            "anyOf": [
+              {
+                "maxLength": 32,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Purpose"
+          }
+        },
+        "title": "WithdrawIn",
         "type": "object"
       },
       "WorkbookAnswerIn": {
@@ -20698,6 +20793,257 @@
         "summary": "Set Cohort Members",
         "tags": [
           "Course planning"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/consent": {
+      "get": {
+        "operationId": "get_my_consent_api_courses__course_id__consent_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get My Consent",
+        "tags": [
+          "Course data"
+        ]
+      },
+      "put": {
+        "operationId": "put_my_consent_api_courses__course_id__consent_put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConsentIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Put My Consent",
+        "tags": [
+          "Course data"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/consent/withdraw": {
+      "post": {
+        "operationId": "withdraw_my_consent_api_courses__course_id__consent_withdraw_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Withdraw My Consent",
+        "tags": [
+          "Course data"
+        ]
+      }
+    },
+    "/api/courses/{course_id}/data-contract": {
+      "get": {
+        "operationId": "get_data_contract_api_courses__course_id__data_contract_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Data Contract",
+        "tags": [
+          "Course data"
+        ]
+      },
+      "post": {
+        "operationId": "publish_data_contract_api_courses__course_id__data_contract_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "title": "Course Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContractIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Publish Data Contract",
+        "tags": [
+          "Course data"
         ]
       }
     },

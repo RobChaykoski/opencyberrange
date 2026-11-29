@@ -12,6 +12,7 @@ from app.models.evidence import (
     EvidenceRecord,
     LearnerConsent,
 )
+from app.routers.course_data import ContractIn, ConsentIn, validate_consent, validate_contract
 from app.services.course_data_contract import (
     ESSENTIAL_PURPOSES,
     MODES,
@@ -79,3 +80,52 @@ def test_parse_json_tolerates_text_objects_and_garbage():
     assert parse_json({"a": 1}, {}) == {"a": 1}
     assert parse_json(None, {}) == {}
     assert parse_json("not json", {}) == {}
+
+
+def test_contract_validation_rejects_unknown_modes_and_bad_default():
+    errors = validate_contract(
+        ContractIn(
+            version="1.0.0",
+            supported_modes=["A", "Z"],
+            default_mode="B",
+            required_processing=["grading"],
+        )
+    )
+    assert any("unknown mode" in error for error in errors)
+    assert any("default_mode" in error for error in errors)
+
+
+def test_contract_validation_accepts_a_supported_default():
+    errors = validate_contract(
+        ContractIn(
+            version="1.0.0",
+            supported_modes=["A", "B"],
+            default_mode="B",
+            required_processing=["grading"],
+            unsupported_consequences={"C": "Ungraded attendance only."},
+        )
+    )
+    assert errors == []
+
+
+def test_consent_validation_rejects_an_unsupported_mode():
+    contract = SimpleNamespace(supported_modes_json='["A", "B"]')
+    errors = validate_consent(
+        ConsentIn(contract_version="1.0.0", mode="C", purposes={}), contract
+    )
+    assert any("not supported" in error for error in errors)
+
+
+def test_consent_validation_accepts_a_supported_mode():
+    contract = SimpleNamespace(supported_modes_json='["A", "B"]')
+    assert (
+        validate_consent(
+            ConsentIn(
+                contract_version="1.0.0",
+                mode="B",
+                purposes={"portfolio_publication": "granted"},
+            ),
+            contract,
+        )
+        == []
+    )

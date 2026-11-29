@@ -399,6 +399,11 @@ owner-only unless an explicit share or break-glass grant exists.
 | `DELETE` | `/api/courses/{course_id}/cohorts/{cohort_id}` | Delete Cohort | OAuth2PasswordBearer |
 | `PATCH` | `/api/courses/{course_id}/cohorts/{cohort_id}` | Update Cohort | OAuth2PasswordBearer |
 | `PUT` | `/api/courses/{course_id}/cohorts/{cohort_id}/members` | Set Cohort Members | OAuth2PasswordBearer |
+| `GET` | `/api/courses/{course_id}/consent` | Get My Consent | OAuth2PasswordBearer |
+| `PUT` | `/api/courses/{course_id}/consent` | Put My Consent | OAuth2PasswordBearer |
+| `POST` | `/api/courses/{course_id}/consent/withdraw` | Withdraw My Consent | OAuth2PasswordBearer |
+| `GET` | `/api/courses/{course_id}/data-contract` | Get Data Contract | OAuth2PasswordBearer |
+| `POST` | `/api/courses/{course_id}/data-contract` | Publish Data Contract | OAuth2PasswordBearer |
 | `POST` | `/api/courses/{course_id}/enroll-bulk` | Enroll Students Bulk | OAuth2PasswordBearer |
 | `DELETE` | `/api/courses/{course_id}/enroll/{user_id}` | Remove Student | OAuth2PasswordBearer |
 | `POST` | `/api/courses/{course_id}/exercise-sets` | Create Set | OAuth2PasswordBearer |
@@ -4450,6 +4455,124 @@ Immediately block a feature and queue destructive cleanup.
 **Responses**
 
 - `202`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+## Course data
+
+### `GET /api/courses/{course_id}/consent`
+
+**Get My Consent**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `course_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `PUT /api/courses/{course_id}/consent`
+
+**Put My Consent**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `course_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `ConsentIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `contract_version` | string | yes |  |
+| `mode` | string | yes |  |
+| `purposes` | map[string, string] | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/courses/{course_id}/consent/withdraw`
+
+**Withdraw My Consent**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `course_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `WithdrawIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `purpose` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/courses/{course_id}/data-contract`
+
+**Get Data Contract**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `course_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/courses/{course_id}/data-contract`
+
+**Publish Data Contract**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `course_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `ContractIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `version` | string | yes |  |
+| `supported_modes` | array[string] | no |  |
+| `default_mode` | string | no |  |
+| `required_processing` | array[string] | no |  |
+| `optional_processing` | array[string] | no |  |
+| `unsupported_consequences` | map[string, string] | no |  |
+
+**Responses**
+
+- `201`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
 
 ## Course planning
