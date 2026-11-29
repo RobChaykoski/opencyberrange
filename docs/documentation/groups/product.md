@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-95 document(s) in this group.
+96 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -23,6 +23,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Federation](../../FEDERATION.md) | `design` | internal | unreviewed |  | unset |
 | [First 15 minutes](../../FIRST-15-MINUTES.md) | `reference` | internal | unreviewed |  | unset |
 | [Flag exposure](../../FLAG-EXPOSURE.md) | `reference` | internal | unreviewed |  | unset |
+| [Graduation and contribution](../../GRADUATION-AND-CONTRIBUTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Session handoff — 26 November 2026](../../HANDOFF-2026-11-26.md) | `reference` | internal | unreviewed |  | unset |
 | [Interface and experience decisions](../../INTERFACE-DESIGN-DECISIONS.md) | `reference` | internal | unreviewed |  | unset |
 | [Language and localization](../../LANGUAGE-AND-LOCALIZATION.md) | `standard` | internal | unreviewed |  | unset |

@@ -69,6 +69,9 @@
     "docs/FIRST-15-MINUTES.md": {
       "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
     },
+    "docs/GRADUATION-AND-CONTRIBUTION.md": {
+      "sha256": "48b703677fe03f304bbdd036e0b2943325aa7936368b078337f8d83d2475078c"
+    },
     "docs/INTERFACE-DESIGN-DECISIONS.md": {
       "sha256": "f7700bc31edd3889adc19f7edcacb0346a1742fc8693c7f9a3dfc0e26de33f92"
     },
@@ -523,7 +526,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "73623925acb680e370e794a4b270c7cc5fc2d2c52e161eb09a1eabe4d3f6104d"
+      "sha256": "d8e6cbdf3b9d843b3ba9db6baf14e9dedfa7d78082646eff50fff768074d1ccd"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
