@@ -199,7 +199,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "ab43d1e66942baebac5aff3548cb3382642e8076128ba34ff759746bca574a3f"
+      "sha256": "0d09322089894e03a7243ea7c97126ab9118c6e16097e4dd140047c0cb0ef72e"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -861,7 +861,7 @@
       ]
     },
     "linux-5-5-capstone-ctf": {
-      "content_hash": "97a873038c1f8138128283bd589eb61333c2a97bb09634fe72fe09d09ba1cc65",
+      "content_hash": "ac3a873166718572e37981091817fe5d31d6753258596d30f461eeaa211e27ba",
       "services": [
         "appserver",
         "datastore",
@@ -886,7 +886,7 @@
       ]
     },
     "linux-9-1-meridian-data-breach-assessment": {
-      "content_hash": "f934118f28d05e9f6cf877391cbc69cc6a0790fc3363393af2aac6b0cce32b0b",
+      "content_hash": "4ec6e0ee48569e34c864a55ce2406bc834bca7315596f006230f533c0009eb42",
       "services": [
         "dbserver",
         "webserver"
