@@ -50,6 +50,7 @@ from app.routers import workbook_answers as workbook_answers_router
 from app.routers import journeys as journeys_router
 from app.routers import campaigns as campaigns_router
 from app.routers import tickets as tickets_router
+from app.routers import cleanroom as cleanroom_router
 from app.routers import impact as impact_router
 from app.routers import recognition as recognition_router
 from app.routers import archive as archive_router
@@ -1554,6 +1555,11 @@ app.include_router(
     tickets_router.router,
     prefix="/api/campaigns",
     tags=["Campaign tickets"],
+)
+app.include_router(
+    cleanroom_router.router,
+    prefix="/api/research",
+    tags=["Research clean room"],
 )
 app.include_router(
     impact_router.router,
