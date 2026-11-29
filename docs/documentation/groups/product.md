@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-103 document(s) in this group.
+104 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -95,6 +95,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5.61.4 deliverables](../../RELEASE-5.61.4-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.61.5 deliverables](../../RELEASE-5.61.5-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.62.0 deliverables](../../RELEASE-5.62.0-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
+| [Release 5.63.0 deliverables](../../RELEASE-5.63.0-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6 scope: competency, evidence, scale, and federation](../../RELEASE-6-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6.5 - long-term evidence retention](../../RELEASE-6.5-EVIDENCE-RETENTION.md) | `release` | internal | unreviewed |  | unset |
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |
