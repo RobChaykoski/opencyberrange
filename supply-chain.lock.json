@@ -75,8 +75,11 @@
     "docs/PILOT-2-CHECKLIST.md": {
       "sha256": "ed31c33172d00ebc8d2ac2fef9273d79c528cb1f1c072a6bdb2f4a5cbc2a97cf"
     },
+    "docs/PILOT-2-OPERATIONS.md": {
+      "sha256": "c768c391f2e18475c3b60f775c630c447ffe3659b7ef1a04475098bb19a4b0b6"
+    },
     "docs/PILOT-2-READINESS.md": {
-      "sha256": "a65a2bfdd1123c6230dfa8e573471aeb3b7cb96d4e61c6042c3d3930caaf3294"
+      "sha256": "a3cd6aaf42bb7757bc4e8c184133c12dca8578d22fe303a172684ec49be5c659"
     },
     "platform/backend/Dockerfile": {
       "sha256": "972d9b7cba928f15c2619157acf42177ed359c6cdda90e420b2dbdee1f84cc19"
@@ -517,7 +520,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "ba08446593c43b1db2ae8e0e30b7656c8acf4409922c72428698a2534e445c2a"
+      "sha256": "1cfda01febd8d6a7924c340e8ba9ad659922dedfc059a49c555fa50b2219ac10"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

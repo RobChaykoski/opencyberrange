@@ -58,6 +58,10 @@ organisation use it? Target ≥80% positive.
 
 ## What must exist before Pilot 2
 
+Operational readiness — support, communications, severity, recovery, golden
+path, day-2 tracking, privacy checks, instructor kit, known issues, and the
+fresh-eyes test — is specified in `PILOT-2-OPERATIONS.md`.
+
 | Item | State |
 |---|---|
 | Beginner orientation (terminal, machine, commands, hostnames, flag, submission) | `BEGINNER-HELP-COVERAGE.md`, guide and launch panel |
