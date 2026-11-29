@@ -1,7 +1,7 @@
 # Platform-enforced lab topology
 
-Status: **decided, phase 1 implemented (contract + audit)**. The runtime
-conversion of individual labs is phase 2.
+Status: **decided; contract, audit, and mechanism verified on development**.
+Per-lab conversion is phase 2.
 
 ## The problem
 
@@ -106,6 +106,23 @@ can reach only the entry host. Test steps that currently do
 This is the point: the test now exercises the same path the learner must take.
 A test that cannot pivot is evidence that the topology is not real.
 
+## Verification (development, 2026-11-28)
+
+A disposable compose project used the real `linux-4-3-three-hop-pivot` images
+with two tier networks and three probe containers. Reachability (SSH 22, or
+HTTP 8080 on the core):
+
+| From | host-a | host-b | host-c |
+|---|---|---|---|
+| student bridge | **open** | blocked | blocked |
+| tier-ab | - | **open** | blocked |
+| tier-bc | - | open | **open** |
+
+That is the intended path: the student reaches the entry only, the entry reaches
+the app tier, and the app tier reaches the core. It also confirms the audit's
+definition of enforcement. The project was removed after the run; the deployed
+platform was not changed.
+
 ## Migration
 
 The audit lists the claims. The first batch, by story dependency:
@@ -136,7 +153,8 @@ before it can be enforced; that is a metadata correction, not a runtime gap.
 2. **One pilot.** Convert `linux-4-3-three-hop-pivot`: tier networks, entry
    service on `default`, harness steps pivoted through `host-a`, live spawn on
    development, verify from the student container that `host-b` and `host-c`
-   are unreachable directly.
+   are unreachable directly. The network mechanism itself is already verified
+   (see above); what remains is wiring it into the lab and its test steps.
 3. **Batch.** Convert the remaining six labs in the table, one PR per lab group,
    each with a live spawn check.
 4. **Ratchet.** Turn on `--fail-on-unenforced` in CI so a new lab cannot claim
