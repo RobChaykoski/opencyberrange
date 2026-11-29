@@ -11,6 +11,7 @@ from app.models import Lab, LabSession
 from app.routers.curriculum import _expected_flag_hash
 from app.routers.labs import (
     _flag_render_plan,
+    _render_flag_for_plan,
     _session_flag_env,
     _session_flag_value,
 )
@@ -21,6 +22,17 @@ STATIC_FLAG = "OCR{static_flag}"
 
 def _hash(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
+
+
+def test_render_flag_uses_the_plan_static_flag():
+    flag = _render_flag_for_plan({"static_flag": STATIC_FLAG})
+    assert flag.startswith("OCR{static_flag_")
+    assert flag.endswith("}")
+
+
+def test_render_flag_falls_back_without_a_static_flag():
+    flag = _render_flag_for_plan({})
+    assert flag.startswith("OCR{session_flag_")
 
 
 def test_session_flag_env_rotates_matching_dict_environment():
