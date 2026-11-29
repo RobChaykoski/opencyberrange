@@ -117,6 +117,7 @@ from app.models.evidence import (
     LearnerConsent,
 )
 from app.models.submission import LabSubmission
+from app.models.research import ResearchApproval, ResearchRequest
 from app.models.workbook import WorkbookAnswer
 from app.models.journey import LearnerJourney
 from app.models.impact import ImpactContribution, StewardshipEvent
@@ -203,6 +204,8 @@ __all__ = [
     "LabSession",
     "LabSubmission",
     "LearnerConsent",
+    "ResearchApproval",
+    "ResearchRequest",
     "CapstonePlan",
     "CompetencyContractReview",
     "PracticeSession",
