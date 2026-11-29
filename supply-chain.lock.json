@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "b28d0d6da808b551a41e484b3de2d114200131d13a77c1a50f19bda7b8e9906b"
+      "sha256": "738db218d659a0f450a9994195e489b2bc94f6fba7ff0152d06d3e3bd65f4fde"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -66,6 +66,9 @@
     "docs/CLEAN-ROOM.md": {
       "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
     },
+    "docs/FIRST-15-MINUTES.md": {
+      "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
+    },
     "platform/backend/Dockerfile": {
       "sha256": "972d9b7cba928f15c2619157acf42177ed359c6cdda90e420b2dbdee1f84cc19"
     },
@@ -92,6 +95,9 @@
     },
     "platform/backend/app/data/competency-taxonomy.yaml": {
       "sha256": "c8b608b0ef494aca07395987421de15ea873947ec05ce31d81ea4df0e0418fd7"
+    },
+    "platform/backend/app/data/consent-statements.yaml": {
+      "sha256": "bb8bc7e20ec5b6a17c34980a11d40ecb6b203bb8fe5a9bc86610f0809c75be38"
     },
     "platform/backend/app/data/detection-datasets/README.md": {
       "sha256": "383319fa4559e474c52acfbb26ed3f797d485c65e6ae6f58117f47e1f1e735f9"
@@ -207,6 +213,9 @@
     "platform/backend/app/data/software-integrity.json": {
       "sha256": "0d09322089894e03a7243ea7c97126ab9118c6e16097e4dd140047c0cb0ef72e"
     },
+    "platform/backend/app/data/survey-templates.yaml": {
+      "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
+    },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
     },
@@ -240,6 +249,9 @@
     "platform/backend/app/services/competency_contract_integrity.py": {
       "sha256": "1fc6b9c641bf79a804f5b55e826cbbe30cdee76c4e6e790fb4c97b07d3613b59"
     },
+    "platform/backend/app/services/consent_statements.py": {
+      "sha256": "68f54dc7cdcbc54b011d9ac482efa2841c7082a90d0afadc3c71f078516e14bd"
+    },
     "platform/backend/app/services/course_data_contract.py": {
       "sha256": "1feee5e8d7e93136373fc48203eece5849319594951ffa21a23ef5c1b16e1157"
     },
@@ -257,6 +269,9 @@
     },
     "platform/backend/app/services/research_requests.py": {
       "sha256": "78896995fec9fadf5a5f3bf0a3ceafc249f957b733939a238d794ededafa89ae"
+    },
+    "platform/backend/app/services/survey_templates.py": {
+      "sha256": "34f1188b6942a68fc3fca6d8afc60a7fb0dcedd6af9d63d267a912aad9f1e90b"
     },
     "platform/backend/app/services/tickets.py": {
       "sha256": "0b34089ba36a15e2d34d984a7667cf5d9655bfb0c1097c1a9552d7da1d40292c"
@@ -411,6 +426,9 @@
     "scripts/check-minor-safe.py": {
       "sha256": "59be07a3a748ecc99b2e7bd1216d2c6e3ea62209c4abe800500c3c2c176ba3e3"
     },
+    "scripts/check-onboarding.py": {
+      "sha256": "6aad239fc756e733248b197583f687bdcff991a33a27b0d88fe91fcf6fe62876"
+    },
     "scripts/check-restore-drift.sh": {
       "sha256": "7c1c58ac85dbf7a0533b68e5e683fcdb9fe5e7a53bf4135b197e2ebc49b9d199"
     },
@@ -490,7 +508,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "b2696a1eac7d47e2ad46a548a33f5a4eb56638b418222cdf05ad3e4a2f624b08"
+      "sha256": "f5053ee0647947a640d41a7c3d78be48768afc1031d9249e344c08114a714e10"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

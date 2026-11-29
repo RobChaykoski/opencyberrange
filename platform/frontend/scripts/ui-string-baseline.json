@@ -1,5 +1,5 @@
 {
-  "total": 5752,
+  "total": 5766,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -95,7 +95,7 @@
     "src/views/InstructorPanel.vue": 307,
     "src/views/Journey.vue": 22,
     "src/views/LabSubmission.vue": 74,
-    "src/views/Login.vue": 92,
+    "src/views/Login.vue": 100,
     "src/views/MyEvidence.vue": 13,
     "src/views/Practice.vue": 34,
     "src/views/Privacy.vue": 126,
@@ -108,9 +108,9 @@
     "src/views/ResetPassword.vue": 12,
     "src/views/Setup.vue": 36,
     "src/views/SsoCallback.vue": 4,
-    "src/views/StudentDashboard.vue": 40,
+    "src/views/StudentDashboard.vue": 42,
     "src/views/SubmissionQueue.vue": 48,
-    "src/views/Surveys.vue": 34,
+    "src/views/Surveys.vue": 38,
     "src/views/ThreatAwareness.vue": 37,
     "src/views/Tools.vue": 21,
     "src/views/TrackDetail.vue": 190,
