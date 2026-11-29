@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-89 document(s) in this group.
+90 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -38,6 +38,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Competency contract review guide](../../COMPETENCY-REVIEW-GUIDE.md) | `reference` | internal | unreviewed |  | unset |
 | [Competency-contract review queue](../../COMPETENCY-REVIEW-QUEUE.md) | `reference` | internal | unreviewed |  | unset |
 | [Curriculum review backlog](../../CURRICULUM-REVIEW-BACKLOG.md) | `reference` | internal | unreviewed |  | unset |
+| [Curriculum revision plan](../../CURRICULUM-REVISION-PLAN.md) | `reference` | internal | unreviewed |  | unset |
 | [2027 curriculum tracks: IAM, vulnerability management, SOC, platform engineering](../../CURRICULUM-TRACKS-2027.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber DNA v3 — talent discovery graph](../../CYBER-DNA-V3.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber-physical CTF pack](../../CYBER-PHYSICAL-CTF-PACK.md) | `reference` | internal | unreviewed |  | unset |

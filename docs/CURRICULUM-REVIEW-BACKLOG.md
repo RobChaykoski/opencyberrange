@@ -4,7 +4,9 @@ Pilot reviews of the malware and OT labs, and the changes they imply. This page
 exists so the feedback is tracked in the repository instead of a chat thread.
 
 Status: **intake**. No item here is a release blocker; the platform item is a
-prerequisite for the assessment changes.
+prerequisite for the assessment changes. The **order of work** is now in
+[`CURRICULUM-REVISION-PLAN.md`](CURRICULUM-REVISION-PLAN.md), which prioritises
+by risk to learning validity rather than by score.
 
 ## Progress
 
