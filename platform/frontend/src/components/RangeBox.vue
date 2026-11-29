@@ -62,7 +62,6 @@
           Reconnect
         </button>
         <button
-          v-if="transport !== 'kasm'"
           @click="toggleClipboard"
           class="rangebox__btn"
           :class="{ 'rangebox__btn--active': showClipboard }"
@@ -88,8 +87,8 @@
       </div>
     </div>
 
-    <!-- Clipboard panel (noVNC transport; KasmVNC has its own control bar) -->
-    <div v-if="transport !== 'kasm' && showClipboard && !isCollapsed" class="rangebox__clipboard">
+    <!-- Clipboard panel (noVNC injects keystrokes; KasmVNC uses postMessage) -->
+    <div v-if="showClipboard && !isCollapsed" class="rangebox__clipboard">
       <textarea
         v-model="clipboardText"
         placeholder="Paste text here, then press Send to transfer to RangeBox..."
@@ -129,6 +128,7 @@
     <div v-show="!isCollapsed" ref="vncContainer" class="rangebox__viewport">
       <iframe
         v-if="transport === 'kasm' && kasmUrl"
+        ref="kasmFrame"
         :src="kasmUrl"
         class="rangebox__kasm"
         title="RangeBox desktop"
@@ -228,6 +228,7 @@ import { useRouter } from 'vue-router'
 import axios from '../api/axios'
 import { isAdmin } from '../utils/roles'
 import { usePoll } from '../composables/usePoll'
+import { useKasmClipboard } from '../composables/useKasmClipboard'
 
 const props = defineProps({
   sessionId: { type: Number, default: null },
@@ -252,6 +253,7 @@ const QUALITY_PRESETS = {
 // State
 const rangeboxRoot = ref(null)
 const vncContainer = ref(null)
+const kasmFrame = ref(null)
 const connectionState = ref('connecting') // connecting | connected | disconnected
 const connectionMessage = ref('')
 const isFullscreen = ref(false)
@@ -267,6 +269,15 @@ const qualityPreset = ref(localStorage.getItem('ocr.rangebox.quality') || 'balan
 // "kasm" when the container serves KasmVNC's own browser client.
 const transport = ref('novnc')
 const kasmUrl = ref('')
+
+const kasmClipboard = useKasmClipboard({
+  clipboardText,
+  clipboardNotice,
+})
+
+function onWindowMessage(event) {
+  kasmClipboard.handleMessage(event, kasmFrame.value?.contentWindow)
+}
 
 const FILE_TRANSFER_NOTICE = 'Files cannot leave or enter the RangeBox. Copy text only.'
 
@@ -877,8 +888,15 @@ function _charKeysym(ch) {
   return cp < 0x100 ? cp : 0x01000000 + cp   // Latin-1: keysym==codepoint; else X11 Unicode keysym
 }
 const sendClipboard = async () => {
-  if (!rfb || !clipboardText.value) return
+  if (!clipboardText.value) return
   const text = clipboardText.value
+  if (transport.value === 'kasm') {
+    if (kasmClipboard.send(kasmFrame.value?.contentWindow, text)) {
+      clipboardNotice.value = 'Sent to the desktop clipboard.'
+    }
+    return
+  }
+  if (!rfb) return
   try { rfb.focus() } catch {}
   // Best-effort clipboard set too (harmless; helps guests that DO have an agent).
   try { rfb.clipboardPasteFrom(text) } catch {}
@@ -893,6 +911,10 @@ const sendClipboard = async () => {
 }
 
 const receiveClipboard = () => {
+  if (transport.value === 'kasm') {
+    clipboardNotice.value = 'Copy inside the desktop; the text appears here automatically.'
+    return
+  }
   // Request clipboard from VNC — the 'clipboard' event handler above will catch it
   if (rfb) {
     rfb.focus()
@@ -909,6 +931,7 @@ const handleKeydown = (e) => {
 
 onMounted(async () => {
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('message', onWindowMessage)
   document.addEventListener('fullscreenchange', handleFullscreenChange)
   document.addEventListener('fullscreenerror', handleFullscreenError)
 
@@ -935,6 +958,7 @@ onMounted(async () => {
 onUnmounted(() => {
   unmounted = true
   window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('message', onWindowMessage)
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
   document.removeEventListener('fullscreenerror', handleFullscreenError)
   if (document.fullscreenElement === rangeboxRoot.value) {
