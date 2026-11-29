@@ -58,8 +58,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-1-2-jailbreak-policy-bypass:
     lab_id: ai-1-2-jailbreak-policy-bypass
     track: AI
@@ -114,8 +114,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-1-3-indirect-prompt-injection:
     lab_id: ai-1-3-indirect-prompt-injection
     track: AI
@@ -170,8 +170,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-2-1-agent-hijacking:
     lab_id: ai-2-1-agent-hijacking
     track: AI
@@ -226,8 +226,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   ai-2-2-multi-agent-privilege-escalation:
     lab_id: ai-2-2-multi-agent-privilege-escalation
     track: AI
@@ -285,8 +285,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-1-1-windows-memory-volatility:
     lab_id: forensics-1-1-windows-memory-volatility
     track: Forensics
@@ -342,8 +342,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-2-1-voip-call-reconstruction:
     lab_id: forensics-2-1-voip-call-reconstruction
     track: Forensics
@@ -400,8 +400,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-2-2-topology-forensics-guided:
     lab_id: forensics-2-2-topology-forensics-guided
     track: Forensics
@@ -458,8 +458,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-2-3-topology-forensics-independent:
     lab_id: forensics-2-3-topology-forensics-independent
     track: Forensics
@@ -516,8 +516,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-3-1-live-linux-memory:
     lab_id: forensics-3-1-live-linux-memory
     track: Forensics
@@ -575,8 +575,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-1-rangebox-network-basics:
     lab_id: high-school-10-1-rangebox-network-basics
     track: High School
@@ -632,8 +632,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-2-rangebox-browser-and-source:
     lab_id: high-school-10-2-rangebox-browser-and-source
     track: High School
@@ -688,8 +688,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-3-email-metadata:
     lab_id: high-school-10-3-email-metadata
     track: High School
@@ -745,8 +745,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-4-mfa-lost-phone:
     lab_id: high-school-10-4-mfa-lost-phone
     track: High School
@@ -802,8 +802,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-5-rangebox-log-review:
     lab_id: high-school-10-5-rangebox-log-review
     track: High School
@@ -859,8 +859,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-10-6-rangebox-beginner-challenge:
     lab_id: high-school-10-6-rangebox-beginner-challenge
     track: High School
@@ -916,8 +916,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-11-1-rangebox-log-detective:
     lab_id: high-school-11-1-rangebox-log-detective
     track: High School
@@ -974,8 +974,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-11-2-media-provenance:
     lab_id: high-school-11-2-media-provenance
     track: High School
@@ -1031,8 +1031,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-12-1-devfest-community-portal:
     lab_id: high-school-12-1-devfest-community-portal
     track: High School
@@ -1086,8 +1086,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-12-2-crypto-rug-pull:
     lab_id: high-school-12-2-crypto-rug-pull
     track: High School
@@ -1144,8 +1144,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-1-rangebox-first-steps:
     lab_id: high-school-9-1-rangebox-first-steps
     track: High School
@@ -1198,8 +1198,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-2-rangebox-file-hunt:
     lab_id: high-school-9-2-rangebox-file-hunt
     track: High School
@@ -1253,8 +1253,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-3-cyberchef-base64-basics:
     lab_id: high-school-9-3-cyberchef-base64-basics
     track: High School
@@ -1310,8 +1310,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-4-cyberchef-caesar-shift:
     lab_id: high-school-9-4-cyberchef-caesar-shift
     track: High School
@@ -1367,8 +1367,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-5-cyberchef-layered-message:
     lab_id: high-school-9-5-cyberchef-layered-message
     track: High School
@@ -1423,8 +1423,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-6-read-the-link:
     lab_id: high-school-9-6-read-the-link
     track: High School
@@ -1478,8 +1478,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-7-know-the-file:
     lab_id: high-school-9-7-know-the-file
     track: High School
@@ -1533,8 +1533,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   high-school-9-8-forwarded-message:
     lab_id: high-school-9-8-forwarded-message
     track: High School
@@ -1588,8 +1588,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-1-1-secure-authentication:
     lab_id: identity-1-1-secure-authentication
     track: Identity
@@ -1645,8 +1645,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-1-2-oauth-oidc-sso:
     lab_id: identity-1-2-oauth-oidc-sso
     track: Identity
@@ -1703,8 +1703,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-1-3-nhi-oauth-abuse:
     lab_id: identity-1-3-nhi-oauth-abuse
     track: Identity
@@ -1761,8 +1761,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   identity-2-1-identity-lifecycle:
     lab_id: identity-2-1-identity-lifecycle
     track: Identity
@@ -1819,8 +1819,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-1-1-ssh-service-detection:
     lab_id: linux-1-1-ssh-service-detection
     track: Linux
@@ -1873,7 +1873,7 @@ labs:
     usage_completions: 6
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-2-multi-service-discovery:
     lab_id: linux-1-2-multi-service-discovery
     track: Linux
@@ -1927,7 +1927,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-3-service-interaction:
     lab_id: linux-1-3-service-interaction
     track: Linux
@@ -1981,7 +1981,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-4-non-standard-port-discovery:
     lab_id: linux-1-4-non-standard-port-discovery
     track: Linux
@@ -2035,7 +2035,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-5-nse-script-enumeration:
     lab_id: linux-1-5-nse-script-enumeration
     track: Linux
@@ -2089,7 +2089,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-6-version-vulnerability-identification:
     lab_id: linux-1-6-version-vulnerability-identification
     track: Linux
@@ -2143,7 +2143,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   linux-1-7-network-discovery:
     lab_id: linux-1-7-network-discovery
     track: Linux
@@ -2198,8 +2198,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-1-8-service-triage:
     lab_id: linux-1-8-service-triage
     track: Linux
@@ -2254,8 +2254,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-1-ssh-basic-login:
     lab_id: linux-2-1-ssh-basic-login
     track: Linux
@@ -2317,8 +2317,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-10-snmp-breadcrumb-trail:
     lab_id: linux-2-10-snmp-breadcrumb-trail
     track: Linux
@@ -2373,8 +2373,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-2-ssh-user-discovery:
     lab_id: linux-2-2-ssh-user-discovery
     track: Linux
@@ -2429,8 +2429,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-3-ssh-file-discovery:
     lab_id: linux-2-3-ssh-file-discovery
     track: Linux
@@ -2485,8 +2485,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-4-ssh-command-execution:
     lab_id: linux-2-4-ssh-command-execution
     track: Linux
@@ -2541,8 +2541,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-5-ssh-history-analysis:
     lab_id: linux-2-5-ssh-history-analysis
     track: Linux
@@ -2597,8 +2597,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-6-ssh-privilege-escalation:
     lab_id: linux-2-6-ssh-privilege-escalation
     track: Linux
@@ -2653,8 +2653,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-7-smb-share-enumeration:
     lab_id: linux-2-7-smb-share-enumeration
     track: Linux
@@ -2709,8 +2709,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-8-snmp-community-strings:
     lab_id: linux-2-8-snmp-community-strings
     track: Linux
@@ -2765,8 +2765,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-2-9-smb-credential-hunt:
     lab_id: linux-2-9-smb-credential-hunt
     track: Linux
@@ -2821,8 +2821,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-1-suid-privilege-escalation:
     lab_id: linux-3-1-suid-privilege-escalation
     track: Linux
@@ -2886,8 +2886,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-2-password-hash-cracking:
     lab_id: linux-3-2-password-hash-cracking
     track: Linux
@@ -2942,8 +2942,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-3-suid-maze:
     lab_id: linux-3-3-suid-maze
     track: Linux
@@ -2998,8 +2998,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-3-4-hash-relay:
     lab_id: linux-3-4-hash-relay
     track: Linux
@@ -3054,8 +3054,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-1-credential-pivot-attack:
     lab_id: linux-4-1-credential-pivot-attack
     track: Linux
@@ -3113,8 +3113,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-2-post-exploitation-data-harvest:
     lab_id: linux-4-2-post-exploitation-data-harvest
     track: Linux
@@ -3169,8 +3169,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-3-three-hop-pivot:
     lab_id: linux-4-3-three-hop-pivot
     track: Linux
@@ -3225,8 +3225,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-4-4-encrypted-exfiltration:
     lab_id: linux-4-4-encrypted-exfiltration
     track: Linux
@@ -3281,8 +3281,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-4-suricata-live-detection:
     lab_id: linux-5-4-suricata-live-detection
     track: Linux
@@ -3340,8 +3340,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-5-capstone-ctf:
     lab_id: linux-5-5-capstone-ctf
     track: Linux
@@ -3396,8 +3396,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-6-brute-force-detection:
     lab_id: linux-5-6-brute-force-detection
     track: Linux
@@ -3452,8 +3452,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-5-7-black-box-ctf:
     lab_id: linux-5-7-black-box-ctf
     track: Linux
@@ -3508,8 +3508,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-9-1-meridian-data-breach-assessment:
     lab_id: linux-9-1-meridian-data-breach-assessment
     track: Linux
@@ -3567,8 +3567,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-9-2-cryptovault-recovery-operation:
     lab_id: linux-9-2-cryptovault-recovery-operation
     track: Linux
@@ -3623,8 +3623,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-final-1-branch-office-practice:
     lab_id: linux-final-1-branch-office-practice
     track: Linux
@@ -3679,8 +3679,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-final-2-clinic-final:
     lab_id: linux-final-2-clinic-final
     track: Linux
@@ -3735,8 +3735,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-final-3-architecture-mock:
     lab_id: linux-final-3-architecture-mock
     track: Linux
@@ -3791,8 +3791,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-midterm-2-full-penetration-test:
     lab_id: linux-midterm-2-full-penetration-test
     track: Linux
@@ -3847,8 +3847,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   linux-midterm-3-blind-penetration-test:
     lab_id: linux-midterm-3-blind-penetration-test
     track: Linux
@@ -3903,8 +3903,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   malware-1-1-eicar-triage:
     lab_id: malware-1-1-eicar-triage
     track: Malware
@@ -3958,8 +3958,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   malware-1-2-strings-static-analysis:
     lab_id: malware-1-2-strings-static-analysis
     track: Malware
@@ -4014,8 +4014,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-3-ghidra-static-reversing:
     lab_id: malware-1-3-ghidra-static-reversing
     track: Malware
@@ -4070,8 +4070,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-4-c2-pcap-wireshark:
     lab_id: malware-1-4-c2-pcap-wireshark
     track: Malware
@@ -4126,8 +4126,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-5-inetsim-c2-detection:
     lab_id: malware-1-5-inetsim-c2-detection
     track: Malware
@@ -4182,8 +4182,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-1-6-email-attachment-analysis:
     lab_id: malware-1-6-email-attachment-analysis
     track: Malware
@@ -4238,8 +4238,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   malware-1-7-embedded-js-worddoc-inetsim:
     lab_id: malware-1-7-embedded-js-worddoc-inetsim
     track: Malware
@@ -4294,8 +4294,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-2-1-pe-header-analysis:
     lab_id: malware-2-1-pe-header-analysis
     track: Malware
@@ -4356,8 +4356,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-2-2-yara-fundamentals:
     lab_id: malware-2-2-yara-fundamentals
     track: Malware
@@ -4410,8 +4410,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   malware-2-3-yara-incident-triage:
     lab_id: malware-2-3-yara-incident-triage
     track: Malware
@@ -4465,8 +4465,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-1-workspace-and-modules:
     lab_id: metasploit-1-1-workspace-and-modules
     track: Metasploit
@@ -4519,8 +4519,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-2-service-discovery:
     lab_id: metasploit-1-2-service-discovery
     track: Metasploit
@@ -4574,8 +4574,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-3-validate-before-exploit:
     lab_id: metasploit-1-3-validate-before-exploit
     track: Metasploit
@@ -4631,8 +4631,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-1-4-first-shell:
     lab_id: metasploit-1-4-first-shell
     track: Metasploit
@@ -4688,8 +4688,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   metasploit-2-1-meterpreter-session:
     lab_id: metasploit-2-1-meterpreter-session
     track: Metasploit
@@ -4743,8 +4743,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-2-2-database-credentials:
     lab_id: metasploit-2-2-database-credentials
     track: Metasploit
@@ -4798,8 +4798,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   metasploit-2-3-pivot-to-local-service:
     lab_id: metasploit-2-3-pivot-to-local-service
     track: Metasploit
@@ -4853,8 +4853,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   metasploit-2-4-persistence-and-reporting:
     lab_id: metasploit-2-4-persistence-and-reporting
     track: Metasploit
@@ -4908,8 +4908,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-0-1-ping-basics:
     lab_id: network-0-1-ping-basics
     track: Network
@@ -4962,7 +4962,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   network-0-2-dns-basics:
     lab_id: network-0-2-dns-basics
     track: Network
@@ -5016,7 +5016,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   network-0-3-name-or-network:
     lab_id: network-0-3-name-or-network
     track: Network
@@ -5071,8 +5071,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-1-packet-capture-analysis:
     lab_id: network-1-1-packet-capture-analysis
     track: Network
@@ -5126,8 +5126,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-1-1-port-scan-detection:
     lab_id: network-1-1-port-scan-detection
     track: Network
@@ -5182,8 +5182,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-1-2-http-traffic-analysis:
     lab_id: network-1-2-http-traffic-analysis
     track: Network
@@ -5238,8 +5238,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-2-log-correlation:
     lab_id: network-1-2-log-correlation
     track: Network
@@ -5294,8 +5294,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-3-dns-anomaly-detection:
     lab_id: network-1-3-dns-anomaly-detection
     track: Network
@@ -5350,8 +5350,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-1-4-failed-login-analysis:
     lab_id: network-1-4-failed-login-analysis
     track: Network
@@ -5406,8 +5406,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-1-firewall-fundamentals:
     lab_id: network-12-1-firewall-fundamentals
     track: Network
@@ -5466,8 +5466,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-12-2-device-topology-engine:
     lab_id: network-12-2-device-topology-engine
     track: Network
@@ -5522,8 +5522,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   network-12-2-firewall-policy-hardening:
     lab_id: network-12-2-firewall-policy-hardening
     track: Network
@@ -5578,8 +5578,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-3-two-router-transit:
     lab_id: network-12-3-two-router-transit
     track: Network
@@ -5634,8 +5634,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-4-firewall-service-path:
     lab_id: network-12-4-firewall-service-path
     track: Network
@@ -5690,8 +5690,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-5-multi-service-router:
     lab_id: network-12-5-multi-service-router
     track: Network
@@ -5746,8 +5746,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-12-6-appliance-segment:
     lab_id: network-12-6-appliance-segment
     track: Network
@@ -5802,8 +5802,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-1-ftp-credential-extraction:
     lab_id: network-2-1-ftp-credential-extraction
     track: Network
@@ -5863,8 +5863,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-2-smtp-email-analysis:
     lab_id: network-2-2-smtp-email-analysis
     track: Network
@@ -5919,8 +5919,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-3-http-session-hijacking:
     lab_id: network-2-3-http-session-hijacking
     track: Network
@@ -5975,8 +5975,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-4-dns-exfiltration:
     lab_id: network-2-4-dns-exfiltration
     track: Network
@@ -6031,8 +6031,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-5-attack-chain-analysis:
     lab_id: network-2-5-attack-chain-analysis
     track: Network
@@ -6087,8 +6087,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-6-wstunnel-c2-tunneling:
     lab_id: network-2-6-wstunnel-c2-tunneling
     track: Network
@@ -6143,8 +6143,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   network-2-7-arkime-session-triage:
     lab_id: network-2-7-arkime-session-triage
     track: Network
@@ -6201,8 +6201,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   osint-1-1-public-footprint:
     lab_id: osint-1-1-public-footprint
     track: OSINT
@@ -6256,8 +6256,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-1-2-image-intelligence:
     lab_id: osint-1-2-image-intelligence
     track: OSINT
@@ -6313,8 +6313,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-1-3-exif-metadata:
     lab_id: osint-1-3-exif-metadata
     track: OSINT
@@ -6370,8 +6370,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-1-4-researcher-self-audit:
     lab_id: osint-1-4-researcher-self-audit
     track: OSINT
@@ -6430,8 +6430,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-1-source-code-intelligence:
     lab_id: osint-2-1-source-code-intelligence
     track: OSINT
@@ -6489,8 +6489,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-2-public-homepage:
     lab_id: osint-2-2-public-homepage
     track: OSINT
@@ -6546,8 +6546,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-3-responsive-leak:
     lab_id: osint-2-3-responsive-leak
     track: OSINT
@@ -6602,8 +6602,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-4-public-profile:
     lab_id: osint-2-4-public-profile
     track: OSINT
@@ -6659,8 +6659,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-2-5-public-banner:
     lab_id: osint-2-5-public-banner
     track: OSINT
@@ -6716,8 +6716,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   osint-3-1-noise-in-the-nest:
     lab_id: osint-3-1-noise-in-the-nest
     track: OSINT
@@ -6773,8 +6773,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-1-1-modbus-register-analysis:
     lab_id: ot-1-1-modbus-register-analysis
     track: OT
@@ -6829,8 +6829,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-1-2-modbus-setpoint-tampering:
     lab_id: ot-1-2-modbus-setpoint-tampering
     track: OT
@@ -6885,8 +6885,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-1-3-modbus-gateway-bypass:
     lab_id: ot-1-3-modbus-gateway-bypass
     track: OT
@@ -6941,8 +6941,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-2-1-s7comm-register-access:
     lab_id: ot-2-1-s7comm-register-access
     track: OT
@@ -6997,8 +6997,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   ot-3-1-ics-pcap-forensics:
     lab_id: ot-3-1-ics-pcap-forensics
     track: OT
@@ -7056,8 +7056,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-1-1-hidden-export-route:
     lab_id: software-security-1-1-hidden-export-route
     track: Software Security
@@ -7112,8 +7112,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   software-security-2-1-diagnostics-command-injection:
     lab_id: software-security-2-1-diagnostics-command-injection
     track: Software Security
@@ -7169,8 +7169,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-1-first-karate-feature:
     lab_id: software-security-3-1-first-karate-feature
     track: Software Security
@@ -7227,8 +7227,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-2-assertions-and-examples:
     lab_id: software-security-3-2-assertions-and-examples
     track: Software Security
@@ -7285,8 +7285,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-3-authentication-and-reuse:
     lab_id: software-security-3-3-authentication-and-reuse
     track: Software Security
@@ -7343,8 +7343,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   software-security-3-4-negative-tests-and-evidence:
     lab_id: software-security-3-4-negative-tests-and-evidence
     track: Software Security
@@ -7401,8 +7401,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-1-basic-directory-enumeration:
     lab_id: web-1-1-basic-directory-enumeration
     track: Web
@@ -7455,7 +7455,7 @@ labs:
     usage_completions: 2
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   web-1-2-technology-identification:
     lab_id: web-1-2-technology-identification
     track: Web
@@ -7510,8 +7510,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-3-http-methods-enumeration:
     lab_id: web-1-3-http-methods-enumeration
     track: Web
@@ -7566,8 +7566,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-4-header-analysis:
     lab_id: web-1-4-header-analysis
     track: Web
@@ -7622,8 +7622,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-5-subdomain-discovery:
     lab_id: web-1-5-subdomain-discovery
     track: Web
@@ -7678,8 +7678,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-6-comprehensive-web-reconnaissance:
     lab_id: web-1-6-comprehensive-web-reconnaissance
     track: Web
@@ -7734,8 +7734,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-7-directory-traversal:
     lab_id: web-1-7-directory-traversal
     track: Web
@@ -7790,8 +7790,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-1-8-traversal-scavenger-hunt:
     lab_id: web-1-8-traversal-scavenger-hunt
     track: Web
@@ -7846,8 +7846,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-1-api-inventory:
     lab_id: web-11-1-api-inventory
     track: Web
@@ -7902,8 +7902,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-10-modern-appsec-capstone:
     lab_id: web-11-10-modern-appsec-capstone
     track: Web
@@ -7960,8 +7960,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-11-zap-baseline-triage:
     lab_id: web-11-11-zap-baseline-triage
     track: Web
@@ -8017,8 +8017,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-2-api-bola-bfla:
     lab_id: web-11-2-api-bola-bfla
     track: Web
@@ -8073,8 +8073,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-3-graphql-security:
     lab_id: web-11-3-graphql-security
     track: Web
@@ -8129,8 +8129,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-4-jwt-security:
     lab_id: web-11-4-jwt-security
     track: Web
@@ -8185,8 +8185,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-5-oauth-abuse:
     lab_id: web-11-5-oauth-abuse
     track: Web
@@ -8241,8 +8241,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-6-devsecops-pipeline:
     lab_id: web-11-6-devsecops-pipeline
     track: Web
@@ -8297,8 +8297,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-7-container-security:
     lab_id: web-11-7-container-security
     track: Web
@@ -8353,8 +8353,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-8-kubernetes-security:
     lab_id: web-11-8-kubernetes-security
     track: Web
@@ -8409,8 +8409,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-11-9-supply-chain-integrity:
     lab_id: web-11-9-supply-chain-integrity
     track: Web
@@ -8465,8 +8465,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-1-basic-sql-injection-get:
     lab_id: web-2-1-basic-sql-injection-get
     track: Web
@@ -8528,8 +8528,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-1-http-status-trust:
     lab_id: web-2-1-http-status-trust
     track: Web
@@ -8585,8 +8585,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-2-insecure-api-endpoints:
     lab_id: web-2-2-insecure-api-endpoints
     track: Web
@@ -8641,8 +8641,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-3-command-injection:
     lab_id: web-2-3-command-injection
     track: Web
@@ -8697,8 +8697,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-4-api-enumeration-gauntlet:
     lab_id: web-2-4-api-enumeration-gauntlet
     track: Web
@@ -8753,8 +8753,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-2-5-filtered-injection:
     lab_id: web-2-5-filtered-injection
     track: Web
@@ -8809,8 +8809,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-3-1-hidden-login-discovery:
     lab_id: web-3-1-hidden-login-discovery
     track: Web
@@ -8869,8 +8869,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-3-2-sql-injection-to-shell:
     lab_id: web-3-2-sql-injection-to-shell
     track: Web
@@ -8925,8 +8925,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   web-3-3-full-web-to-root:
     lab_id: web-3-3-full-web-to-root
     track: Web
@@ -8981,8 +8981,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-1-1-basic-port-scan:
     lab_id: windows-1-1-basic-port-scan
     track: Windows
@@ -9035,7 +9035,7 @@ labs:
     usage_completions: 7
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-2-multiple-port-discovery:
     lab_id: windows-1-2-multiple-port-discovery
     track: Windows
@@ -9089,7 +9089,7 @@ labs:
     usage_completions: 5
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-3-windows-service-version-detection:
     lab_id: windows-1-3-windows-service-version-detection
     track: Windows
@@ -9143,7 +9143,7 @@ labs:
     usage_completions: 5
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-4-windows-os-detection:
     lab_id: windows-1-4-windows-os-detection
     track: Windows
@@ -9197,7 +9197,7 @@ labs:
     usage_completions: 5
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-1-5-comprehensive-windows-enumeration:
     lab_id: windows-1-5-comprehensive-windows-enumeration
     track: Windows
@@ -9251,7 +9251,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-10-1-network-enumeration-assessment:
     lab_id: windows-10-1-network-enumeration-assessment
     track: Windows
@@ -9308,8 +9308,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-10-2-midterm-assessment:
     lab_id: windows-10-2-midterm-assessment
     track: Windows
@@ -9364,8 +9364,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-1-ad-domain-enumeration:
     lab_id: windows-11-1-ad-domain-enumeration
     track: Windows
@@ -9420,8 +9420,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-2-kerberoasting:
     lab_id: windows-11-2-kerberoasting
     track: Windows
@@ -9476,8 +9476,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-3-asrep-spray:
     lab_id: windows-11-3-asrep-spray
     track: Windows
@@ -9532,8 +9532,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-4-acl-dacl-abuse:
     lab_id: windows-11-4-acl-dacl-abuse
     track: Windows
@@ -9586,8 +9586,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-5-delegation-abuse:
     lab_id: windows-11-5-delegation-abuse
     track: Windows
@@ -9640,8 +9640,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-6-adcs-abuse:
     lab_id: windows-11-6-adcs-abuse
     track: Windows
@@ -9694,8 +9694,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-7-dcsync-tickets:
     lab_id: windows-11-7-dcsync-tickets
     track: Windows
@@ -9750,8 +9750,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-8-gpo-laps-defence:
     lab_id: windows-11-8-gpo-laps-defence
     track: Windows
@@ -9806,8 +9806,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-11-9-ad-capstone:
     lab_id: windows-11-9-ad-capstone
     track: Windows
@@ -9864,8 +9864,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-2-1-smb-connection-test:
     lab_id: windows-2-1-smb-connection-test
     track: Windows
@@ -9923,7 +9923,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-10-ad-to-smb-scenario:
     lab_id: windows-2-10-ad-to-smb-scenario
     track: Windows
@@ -9978,8 +9978,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-2-2-smb-share-listing:
     lab_id: windows-2-2-smb-share-listing
     track: Windows
@@ -10033,7 +10033,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-3-smb-anonymous-share-access:
     lab_id: windows-2-3-smb-anonymous-share-access
     track: Windows
@@ -10087,7 +10087,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-4-smb-file-retrieval:
     lab_id: windows-2-4-smb-file-retrieval
     track: Windows
@@ -10141,7 +10141,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-5-smb-null-session-connection:
     lab_id: windows-2-5-smb-null-session-connection
     track: Windows
@@ -10195,7 +10195,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-6-smb-null-session-share-enumeration:
     lab_id: windows-2-6-smb-null-session-share-enumeration
     track: Windows
@@ -10249,7 +10249,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-7-smb-user-enumeration-via-null-session:
     lab_id: windows-2-7-smb-user-enumeration-via-null-session
     track: Windows
@@ -10303,7 +10303,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-8-smb-comprehensive-null-session-enumeration:
     lab_id: windows-2-8-smb-comprehensive-null-session-enumeration
     track: Windows
@@ -10357,7 +10357,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-2-9-ad-fundamentals-basics:
     lab_id: windows-2-9-ad-fundamentals-basics
     track: Windows
@@ -10412,8 +10412,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-3-1-smb-manual-credential-test:
     lab_id: windows-3-1-smb-manual-credential-test
     track: Windows
@@ -10474,7 +10474,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-3-2-smb-multiple-credential-testing:
     lab_id: windows-3-2-smb-multiple-credential-testing
     track: Windows
@@ -10528,7 +10528,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-3-3-smb-single-user-brute-force:
     lab_id: windows-3-3-smb-single-user-brute-force
     track: Windows
@@ -10582,7 +10582,7 @@ labs:
     usage_completions: 3
     usage_source: Production lab_completions, queried 2026-11-16
     review_status: reviewed
-    reviewed_at: '2026-11-16'
+    reviewed_at: '2026-11-29'
   windows-3-4-smb-username-enumeration-and-brute-force:
     lab_id: windows-3-4-smb-username-enumeration-and-brute-force
     track: Windows
@@ -10637,8 +10637,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-3-5-smb-full-credential-attack:
     lab_id: windows-3-5-smb-full-credential-attack
     track: Windows
@@ -10693,8 +10693,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-1-rdp-service-detection:
     lab_id: windows-4-1-rdp-service-detection
     track: Windows
@@ -10753,8 +10753,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-2-rdp-version-enumeration:
     lab_id: windows-4-2-rdp-version-enumeration
     track: Windows
@@ -10809,8 +10809,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-3-rdp-manual-connection-test:
     lab_id: windows-4-3-rdp-manual-connection-test
     track: Windows
@@ -10865,8 +10865,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-4-rdp-credential-guessing:
     lab_id: windows-4-4-rdp-credential-guessing
     track: Windows
@@ -10921,8 +10921,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-5-rdp-brute-force-attack:
     lab_id: windows-4-5-rdp-brute-force-attack
     track: Windows
@@ -10977,8 +10977,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-4-6-rdp-session-access-and-flag-retrieval:
     lab_id: windows-4-6-rdp-session-access-and-flag-retrieval
     track: Windows
@@ -11033,8 +11033,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-1-winrm-service-detection:
     lab_id: windows-5-1-winrm-service-detection
     track: Windows
@@ -11094,8 +11094,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-2-winrm-version-and-configuration-enumeration:
     lab_id: windows-5-2-winrm-version-and-configuration-enumeration
     track: Windows
@@ -11150,8 +11150,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-3-winrm-manual-authentication:
     lab_id: windows-5-3-winrm-manual-authentication
     track: Windows
@@ -11206,8 +11206,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-4-winrm-credential-brute-force:
     lab_id: windows-5-4-winrm-credential-brute-force
     track: Windows
@@ -11262,8 +11262,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-5-winrm-command-execution:
     lab_id: windows-5-5-winrm-command-execution
     track: Windows
@@ -11318,8 +11318,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-5-6-winrm-file-retrieval:
     lab_id: windows-5-6-winrm-file-retrieval
     track: Windows
@@ -11374,8 +11374,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-1-mssql-service-detection:
     lab_id: windows-6-1-mssql-service-detection
     track: Windows
@@ -11435,8 +11435,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-2-mssql-version-and-instance-enumeration:
     lab_id: windows-6-2-mssql-version-and-instance-enumeration
     track: Windows
@@ -11491,8 +11491,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-3-mssql-manual-authentication:
     lab_id: windows-6-3-mssql-manual-authentication
     track: Windows
@@ -11547,8 +11547,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-4-mssql-credential-brute-force:
     lab_id: windows-6-4-mssql-credential-brute-force
     track: Windows
@@ -11603,8 +11603,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-5-mssql-basic-query-execution:
     lab_id: windows-6-5-mssql-basic-query-execution
     track: Windows
@@ -11659,8 +11659,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-6-mssql-xp-cmdshell-activation:
     lab_id: windows-6-6-mssql-xp-cmdshell-activation
     track: Windows
@@ -11715,8 +11715,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-6-7-mssql-file-system-access-via-xp-cmdshell:
     lab_id: windows-6-7-mssql-file-system-access-via-xp-cmdshell
     track: Windows
@@ -11771,8 +11771,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-1-ldap-service-detection:
     lab_id: windows-7-1-ldap-service-detection
     track: Windows
@@ -11833,8 +11833,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-2-ldap-anonymous-bind-test:
     lab_id: windows-7-2-ldap-anonymous-bind-test
     track: Windows
@@ -11889,8 +11889,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-3-ldap-base-dn-enumeration:
     lab_id: windows-7-3-ldap-base-dn-enumeration
     track: Windows
@@ -11945,8 +11945,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-4-ldap-user-enumeration:
     lab_id: windows-7-4-ldap-user-enumeration
     track: Windows
@@ -12001,8 +12001,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-5-ldap-group-enumeration:
     lab_id: windows-7-5-ldap-group-enumeration
     track: Windows
@@ -12057,8 +12057,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-7-6-ldap-comprehensive-enumeration:
     lab_id: windows-7-6-ldap-comprehensive-enumeration
     track: Windows
@@ -12113,8 +12113,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-1-single-service-credential-discovery:
     lab_id: windows-8-1-single-service-credential-discovery
     track: Windows
@@ -12174,8 +12174,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-2-cross-service-credential-reuse:
     lab_id: windows-8-2-cross-service-credential-reuse
     track: Windows
@@ -12230,8 +12230,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-3-multi-service-credential-reuse:
     lab_id: windows-8-3-multi-service-credential-reuse
     track: Windows
@@ -12286,8 +12286,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-4-credential-discovery-and-reuse-chain:
     lab_id: windows-8-4-credential-discovery-and-reuse-chain
     track: Windows
@@ -12342,8 +12342,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-8-5-cme-credential-reuse-automation:
     lab_id: windows-8-5-cme-credential-reuse-automation
     track: Windows
@@ -12398,8 +12398,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-9-1-windows-network-assessment:
     lab_id: windows-9-1-windows-network-assessment
     track: Windows
@@ -12458,8 +12458,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-9-2-multi-service-exploitation:
     lab_id: windows-9-2-multi-service-exploitation
     track: Windows
@@ -12514,8 +12514,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'
   windows-9-3-complete-windows-penetration-test:
     lab_id: windows-9-3-complete-windows-penetration-test
     track: Windows
@@ -12570,5 +12570,5 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-11-29'

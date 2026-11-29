@@ -70,7 +70,7 @@ Release 6 builds on shipped pieces; it is not a blank page.
 | Foundation | Current state |
 |---|---|
 | Competency taxonomy | 212 competencies in domains and categories (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 223 labs mapped; 25 reviewed, 198 baseline derived, awaiting subject-matter review |
+| Lab contracts | 223 labs mapped; **223 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
 | Scoring model | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Rubric registry | Three versioned rubrics: blue-team timeline, vulnerability report, capstone brief (`app/data/rubrics/`) |
 | Pathways | 13 curriculum roles, including SOC Analyst, Incident Responder, and Detection Engineer |

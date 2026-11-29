@@ -1,5 +1,5 @@
 framework: NICE
-generated_at: '2026-11-27T01:20:40.240886+00:00'
+generated_at: '2026-11-29T03:54:23.595246+00:00'
 mappings:
   ai-1-1-prompt-injection-basics:
     confidence: medium
@@ -324,9 +324,9 @@ mappings:
     - S0475
     source: derived_from_competency_and_category
     tasks:
+    - T1104
     - T0510
     - T1084
-    - T1085
     work_roles:
     - PD-WRL-003
     - PD-WRL-002
@@ -643,8 +643,8 @@ mappings:
     source: derived_from_competency_and_category
     tasks:
     - T1021
+    - T1112
     - T1130
-    - T1428
     work_roles:
     - PD-WRL-001
     - IO-WRL-005
@@ -2516,21 +2516,21 @@ mappings:
   osint-2-2-public-homepage:
     confidence: medium
     knowledge:
-    - K1028
-    - K1035
-    - K1067
+    - K0778
+    - K0891
+    - K0989
     review_status: provisional
     reviewed_at: null
     reviewed_by: null
     skills:
     - S0695
+    - S0751
     - S0436
-    - S0512
     source: derived_from_competency_and_category
     tasks:
     - T0751
-    - T1053
-    - T1260
+    - T0569
+    - T0707
     work_roles:
     - PD-WRL-006
     - IN-WRL-001
@@ -2569,12 +2569,12 @@ mappings:
     skills:
     - S0695
     - S0712
-    - S0751
+    - S0434
     source: derived_from_competency_and_category
     tasks:
+    - T1407
+    - T1489
     - T0751
-    - T1054
-    - T1198
     work_roles:
     - PD-WRL-006
     - IN-WRL-001
@@ -3284,6 +3284,28 @@ mappings:
     - T0311
     - T1098
     - T1118
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-2-1-http-status-trust:
+    confidence: medium
+    knowledge:
+    - K0639
+    - K0685
+    - K0686
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0382
+    - S0597
+    - S0883
+    source: derived_from_competency_and_category
+    tasks:
+    - T0077
+    - T1073
+    - T1074
     work_roles:
     - DD-WRL-005
     - PD-WRL-007

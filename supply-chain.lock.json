@@ -58,13 +58,13 @@
       "sha256": "ae7447af25af1e61ceb88a5743dd7c9cf58d75912acf39d94bedf542d25dbd69"
     },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
-      "sha256": "13b4360476eb7f01ea93eb037e25e10f1c10f99e538fce2d6a61c6bc7a0745d3"
+      "sha256": "16f8b447ffb29b248a13c58f352627963bd773c9a271914b056720fe1b2ea742"
     },
     "platform/backend/app/data/competency-contract.schema.json": {
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "e0e4333c00e095ddf276f7939ba3b399e1b4944665111f5c04a1923c50f80a92"
+      "sha256": "f6108893c348667dcad33f998b3f3c8391825e65340bb7167713304cbd952770"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
       "sha256": "23cd82a50b8c2c23970cdc5a9eb77afcc0e5a96b018bcd5fa791e5b306fc0c32"
@@ -163,7 +163,7 @@
       "sha256": "97a2e8374f7ea624e397a972afa75747c253d6add702debf5dd8568557828040"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "00e535fad7c8dc90a3b3a2a9d0765dfff28c0a79661e4c8db8fcdb91c4977571"
+      "sha256": "0868f190704792f75273b5d56bc8f08e66497864a08bed4333bdd6805ffdb154"
     },
     "platform/backend/app/data/malware-samples.yaml": {
       "sha256": "4e6a00ce7febc54336c44fe167b45180fbc8ae8cbb4343f772b2ad0554cc77be"
@@ -190,7 +190,7 @@
       "sha256": "b91a8826be3d417d08e7376fc7d1baeb91ea629da3c4d2f5a5ea39551756051d"
     },
     "platform/backend/app/services/competency_contract_integrity.py": {
-      "sha256": "80770bd21f27cf8829ea9f990b653c0d870f1192372d0a73ce0e09bc91880361"
+      "sha256": "64ad764762d67bd567c699db6c57183ecfa11332d01b9304de17f225fd9d8826"
     },
     "platform/backend/app/services/production_control.py": {
       "sha256": "79191e58f3c06bd97d5212087b9a7b135cf06a0e9fd3949e341a22625c2f48af"
@@ -370,7 +370,7 @@
       "sha256": "5218370e25658fefbdc2d4848c62c31bbc7f306bb2e4ad4a7cc44c75390665a3"
     },
     "scripts/export-contract-reviews.py": {
-      "sha256": "65945aa34ece82cda4eb8aed0d47e10f7fc7bab91dce51b0c94f2ac50ce50b1a"
+      "sha256": "5deba7f753f1b503ecafa0ad263e93a6b129a775afa02bf6f9a102a9492db32d"
     },
     "scripts/fetch-external-datasets.py": {
       "sha256": "8860a9a4742af0c4d0962b36c5b46ebfadc856a22ee1bc7a02c473005ce2f386"

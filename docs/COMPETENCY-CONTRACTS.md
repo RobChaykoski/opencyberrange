@@ -21,8 +21,8 @@ history. Those signals are prohibited for every lab.
 ## Coverage
 
 - Labs: **223**
-- Reviewed: **25**
-- Baseline derived, awaiting review: **198**
+- Reviewed: **223**
+- Baseline derived, awaiting review: **0**
 
 ## Highest-use reviewed labs
 
@@ -55,6 +55,204 @@ Ranked by recorded completions in the production database on 2026-11-16.
 | 23 | 2 | `network-0-1-ping-basics` | Network | beginner | 15 | `NET-001` 0.35, `NET-011` 0.35, `NET-033` 0.30 | high (0.85) |
 | 24 | 2 | `network-0-2-dns-basics` | Network | beginner | 25 | `NET-021` 0.50, `NET-011` 0.25, `NET-033` 0.25 | high (0.85) |
 | 25 | 2 | `web-1-1-basic-directory-enumeration` | Web | beginner | 120 | `WEB-005` 0.35, `WEB-009` 0.35, `NET-033` 0.30 | high (0.85) |
+| - | - | `ai-1-1-prompt-injection-basics` | AI | beginner | 35 | `AI-001` 0.40, `AI-002` 0.30, `AI-003` 0.20, `AI-004` 0.10 | medium (0.65) |
+| - | - | `ai-1-2-jailbreak-policy-bypass` | AI | beginner | 35 | `AI-001` 0.40, `AI-002` 0.30, `AI-003` 0.20, `AI-004` 0.10 | medium (0.65) |
+| - | - | `ai-1-3-indirect-prompt-injection` | AI | beginner | 40 | `AI-001` 0.40, `AI-002` 0.30, `AI-003` 0.20, `AI-004` 0.10 | medium (0.65) |
+| - | - | `ai-2-1-agent-hijacking` | AI | intermediate | 55 | `AI-001` 0.40, `AI-005` 0.30, `AI-006` 0.20, `AI-008` 0.10 | medium (0.65) |
+| - | - | `ai-2-2-multi-agent-privilege-escalation` | AI | expert | 90 | `AI-001` 0.40, `AI-005` 0.30, `AI-006` 0.20, `AI-008` 0.10 | medium (0.65) |
+| - | - | `forensics-1-1-windows-memory-volatility` | Forensics | intermediate | 50 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-012` 0.20, `FOR-013` 0.10 | medium (0.65) |
+| - | - | `forensics-2-1-voip-call-reconstruction` | Forensics | intermediate | 45 | `FOR-001` 0.40, `FOR-005` 0.30, `FOR-006` 0.20, `FOR-009` 0.10 | medium (0.65) |
+| - | - | `forensics-2-2-topology-forensics-guided` | Forensics | beginner | 25 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-005` 0.20, `FOR-011` 0.10 | medium (0.65) |
+| - | - | `forensics-2-3-topology-forensics-independent` | Forensics | intermediate | 35 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-005` 0.20, `FOR-011` 0.10 | medium (0.65) |
+| - | - | `forensics-3-1-live-linux-memory` | Forensics | intermediate | 120 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-005` 0.20, `FOR-011` 0.10 | medium (0.65) |
+| - | - | `high-school-10-1-rangebox-network-basics` | High School | beginner | 25 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `high-school-10-2-rangebox-browser-and-source` | High School | beginner | 20 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `high-school-10-3-email-metadata` | High School | beginner | 25 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `high-school-10-4-mfa-lost-phone` | High School | beginner | 25 | `WIN-012` 0.40, `WEB-007` 0.30, `WEB-010` 0.20, `CLD-002` 0.10 | medium (0.65) |
+| - | - | `high-school-10-5-rangebox-log-review` | High School | beginner | 20 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `high-school-10-6-rangebox-beginner-challenge` | High School | beginner | 30 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `high-school-11-1-rangebox-log-detective` | High School | beginner | 20 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `high-school-11-2-media-provenance` | High School | intermediate | 35 | `FOR-001` 0.40, `FOR-005` 0.30, `FOR-006` 0.20, `FOR-007` 0.10 | medium (0.65) |
+| - | - | `high-school-12-1-devfest-community-portal` | High School | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `high-school-12-2-crypto-rug-pull` | High School | intermediate | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-004` 0.10 | medium (0.65) |
+| - | - | `high-school-9-1-rangebox-first-steps` | High School | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `high-school-9-2-rangebox-file-hunt` | High School | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `high-school-9-3-cyberchef-base64-basics` | High School | beginner | 15 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
+| - | - | `high-school-9-4-cyberchef-caesar-shift` | High School | beginner | 15 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
+| - | - | `high-school-9-5-cyberchef-layered-message` | High School | beginner | 20 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
+| - | - | `high-school-9-6-read-the-link` | High School | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `high-school-9-7-know-the-file` | High School | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `high-school-9-8-forwarded-message` | High School | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `identity-1-1-secure-authentication` | Identity | beginner | 45 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
+| - | - | `identity-1-2-oauth-oidc-sso` | Identity | intermediate | 50 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
+| - | - | `identity-1-3-nhi-oauth-abuse` | Identity | intermediate | 55 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
+| - | - | `identity-2-1-identity-lifecycle` | Identity | beginner | 40 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
+| - | - | `linux-1-7-network-discovery` | Linux | beginner | 30 | `LIN-011` 0.40, `LIN-014` 0.30, `NET-011` 0.20, `NET-013` 0.10 | medium (0.65) |
+| - | - | `linux-1-8-service-triage` | Linux | beginner | 40 | `LIN-011` 0.40, `LIN-014` 0.30, `NET-011` 0.20, `NET-013` 0.10 | medium (0.65) |
+| - | - | `linux-2-1-ssh-basic-login` | Linux | beginner | 20 | `LIN-005` 0.40, `LIN-006` 0.30, `LIN-011` 0.20, `LIN-021` 0.10 | medium (0.65) |
+| - | - | `linux-2-10-snmp-breadcrumb-trail` | Linux | intermediate | 45 | `LIN-006` 0.40, `LIN-011` 0.30, `LIN-014` 0.20, `NET-023` 0.10 | medium (0.65) |
+| - | - | `linux-2-2-ssh-user-discovery` | Linux | beginner | 120 | `LIN-005` 0.40, `LIN-006` 0.30, `LIN-011` 0.20, `LIN-021` 0.10 | medium (0.65) |
+| - | - | `linux-2-3-ssh-file-discovery` | Linux | beginner | 120 | `LIN-005` 0.40, `LIN-006` 0.30, `LIN-011` 0.20, `LIN-021` 0.10 | medium (0.65) |
+| - | - | `linux-2-4-ssh-command-execution` | Linux | beginner | 120 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-2-5-ssh-history-analysis` | Linux | intermediate | 120 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-2-6-ssh-privilege-escalation` | Linux | intermediate | 120 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-2-7-smb-share-enumeration` | Linux | beginner | 35 | `LIN-006` 0.40, `LIN-011` 0.30, `LIN-014` 0.20, `NET-023` 0.10 | medium (0.65) |
+| - | - | `linux-2-8-snmp-community-strings` | Linux | beginner | 35 | `LIN-006` 0.40, `LIN-011` 0.30, `LIN-014` 0.20, `NET-023` 0.10 | medium (0.65) |
+| - | - | `linux-2-9-smb-credential-hunt` | Linux | intermediate | 40 | `LIN-006` 0.40, `LIN-011` 0.30, `LIN-014` 0.20, `NET-023` 0.10 | medium (0.65) |
+| - | - | `linux-3-1-suid-privilege-escalation` | Linux | intermediate | 45 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-3-2-password-hash-cracking` | Linux | intermediate | 45 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-3-3-suid-maze` | Linux | intermediate | 50 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-3-4-hash-relay` | Linux | intermediate | 50 | `LIN-003` 0.40, `LIN-004` 0.30, `LIN-019` 0.20, `LIN-020` 0.10 | medium (0.65) |
+| - | - | `linux-4-1-credential-pivot-attack` | Linux | intermediate | 50 | `LIN-003` 0.40, `LIN-005` 0.30, `LIN-021` 0.20, `LIN-024` 0.10 | medium (0.65) |
+| - | - | `linux-4-2-post-exploitation-data-harvest` | Linux | intermediate | 45 | `LIN-003` 0.40, `LIN-005` 0.30, `LIN-021` 0.20, `LIN-024` 0.10 | medium (0.65) |
+| - | - | `linux-4-3-three-hop-pivot` | Linux | intermediate | 55 | `LIN-003` 0.40, `LIN-005` 0.30, `LIN-021` 0.20, `LIN-024` 0.10 | medium (0.65) |
+| - | - | `linux-4-4-encrypted-exfiltration` | Linux | intermediate | 50 | `LIN-003` 0.40, `LIN-005` 0.30, `LIN-021` 0.20, `LIN-024` 0.10 | medium (0.65) |
+| - | - | `linux-5-4-suricata-live-detection` | Linux | intermediate | 75 | `LIN-018` 0.40, `LIN-022` 0.30, `LIN-024` 0.20, `LIN-025` 0.10 | medium (0.65) |
+| - | - | `linux-5-5-capstone-ctf` | Linux | advanced | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `linux-5-6-brute-force-detection` | Linux | intermediate | 75 | `LIN-018` 0.40, `LIN-022` 0.30, `LIN-024` 0.20, `LIN-025` 0.10 | medium (0.65) |
+| - | - | `linux-5-7-black-box-ctf` | Linux | advanced | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `linux-9-1-meridian-data-breach-assessment` | Linux | intermediate | 90 | `LIN-019` 0.40, `LIN-021` 0.30, `LIN-024` 0.20, `IR-001` 0.10 | medium (0.65) |
+| - | - | `linux-9-2-cryptovault-recovery-operation` | Linux | intermediate | 60 | `LIN-019` 0.40, `LIN-021` 0.30, `LIN-024` 0.20, `IR-001` 0.10 | medium (0.65) |
+| - | - | `linux-final-1-branch-office-practice` | Linux | advanced | 180 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `linux-final-2-clinic-final` | Linux | advanced | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `linux-final-3-architecture-mock` | Linux | advanced | 180 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `linux-midterm-2-full-penetration-test` | Linux | advanced | 90 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `linux-midterm-3-blind-penetration-test` | Linux | advanced | 90 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `malware-1-1-eicar-triage` | Malware | beginner | 45 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-1-2-strings-static-analysis` | Malware | beginner | 30 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-1-3-ghidra-static-reversing` | Malware | intermediate | 60 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-1-4-c2-pcap-wireshark` | Malware | beginner | 40 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-1-5-inetsim-c2-detection` | Malware | intermediate | 45 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-1-6-email-attachment-analysis` | Malware | intermediate | 45 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-1-7-embedded-js-worddoc-inetsim` | Malware | intermediate | 60 | `MAL-001` 0.40, `MAL-002` 0.30, `MAL-003` 0.20, `MAL-004` 0.10 | medium (0.65) |
+| - | - | `malware-2-1-pe-header-analysis` | Malware | intermediate | 50 | `MAL-005` 0.40, `MAL-006` 0.30, `MAL-008` 0.20, `MAL-009` 0.10 | medium (0.65) |
+| - | - | `malware-2-2-yara-fundamentals` | Malware | beginner | 30 | `MAL-008` 0.40, `IR-001` 0.35, `NET-035` 0.25 | medium (0.65) |
+| - | - | `malware-2-3-yara-incident-triage` | Malware | intermediate | 40 | `MAL-008` 0.40, `IR-001` 0.35, `NET-035` 0.25 | medium (0.65) |
+| - | - | `metasploit-1-1-workspace-and-modules` | Metasploit | beginner | 75 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `metasploit-1-2-service-discovery` | Metasploit | beginner | 90 | `OSINT-002` 0.40, `OSINT-005` 0.35, `NET-033` 0.25 | medium (0.65) |
+| - | - | `metasploit-1-3-validate-before-exploit` | Metasploit | beginner | 90 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `metasploit-1-4-first-shell` | Metasploit | intermediate | 105 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `metasploit-2-1-meterpreter-session` | Metasploit | intermediate | 105 | `IR-004` 0.40, `IR-009` 0.35, `PROF-010` 0.25 | medium (0.65) |
+| - | - | `metasploit-2-2-database-credentials` | Metasploit | intermediate | 90 | `IR-004` 0.40, `IR-009` 0.35, `PROF-010` 0.25 | medium (0.65) |
+| - | - | `metasploit-2-3-pivot-to-local-service` | Metasploit | advanced | 120 | `IR-004` 0.40, `IR-009` 0.35, `PROF-010` 0.25 | medium (0.65) |
+| - | - | `metasploit-2-4-persistence-and-reporting` | Metasploit | advanced | 120 | `IR-004` 0.40, `IR-009` 0.35, `PROF-010` 0.25 | medium (0.65) |
+| - | - | `network-0-3-name-or-network` | Network | beginner | 30 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-1-1-packet-capture-analysis` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-1-1-port-scan-detection` | Network | beginner | 45 | `NET-035` 0.40, `LIN-018` 0.30, `TH-003` 0.20, `SOC-001` 0.10 | medium (0.65) |
+| - | - | `network-1-2-http-traffic-analysis` | Network | beginner | 45 | `NET-035` 0.40, `LIN-018` 0.30, `TH-003` 0.20, `SOC-001` 0.10 | medium (0.65) |
+| - | - | `network-1-2-log-correlation` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-1-3-dns-anomaly-detection` | Network | beginner | 45 | `NET-035` 0.40, `LIN-018` 0.30, `TH-003` 0.20, `SOC-001` 0.10 | medium (0.65) |
+| - | - | `network-1-4-failed-login-analysis` | Network | beginner | 45 | `NET-035` 0.40, `LIN-018` 0.30, `TH-003` 0.20, `SOC-001` 0.10 | medium (0.65) |
+| - | - | `network-12-1-firewall-fundamentals` | Network | beginner | 60 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-12-2-device-topology-engine` | Network | intermediate | 45 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-12-2-firewall-policy-hardening` | Network | intermediate | 75 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-12-3-two-router-transit` | Network | intermediate | 60 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-12-4-firewall-service-path` | Network | intermediate | 50 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-12-5-multi-service-router` | Network | intermediate | 70 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-12-6-appliance-segment` | Network | intermediate | 60 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `network-2-1-ftp-credential-extraction` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-2-2-smtp-email-analysis` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-2-3-http-session-hijacking` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-2-4-dns-exfiltration` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-2-5-attack-chain-analysis` | Network | intermediate | 90 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-2-6-wstunnel-c2-tunneling` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `network-2-7-arkime-session-triage` | Network | advanced | 120 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
+| - | - | `osint-1-1-public-footprint` | OSINT | beginner | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
+| - | - | `osint-1-2-image-intelligence` | OSINT | intermediate | 45 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
+| - | - | `osint-1-3-exif-metadata` | OSINT | beginner | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
+| - | - | `osint-1-4-researcher-self-audit` | OSINT | beginner | 45 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
+| - | - | `osint-2-1-source-code-intelligence` | OSINT | intermediate | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
+| - | - | `osint-2-2-public-homepage` | OSINT | beginner | 25 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
+| - | - | `osint-2-3-responsive-leak` | OSINT | beginner | 25 | `OSINT-003` 0.40, `OSINT-004` 0.30, `OSINT-006` 0.20, `OSINT-008` 0.10 | medium (0.65) |
+| - | - | `osint-2-4-public-profile` | OSINT | beginner | 20 | `OSINT-003` 0.40, `OSINT-004` 0.30, `OSINT-006` 0.20, `OSINT-008` 0.10 | medium (0.65) |
+| - | - | `osint-2-5-public-banner` | OSINT | beginner | 25 | `OSINT-003` 0.40, `OSINT-004` 0.30, `OSINT-006` 0.20, `OSINT-008` 0.10 | medium (0.65) |
+| - | - | `osint-3-1-noise-in-the-nest` | OSINT | intermediate | 45 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-008` 0.20, `OSINT-012` 0.10 | medium (0.65) |
+| - | - | `ot-1-1-modbus-register-analysis` | OT | beginner | 40 | `OT-001` 0.40, `OT-002` 0.30, `OT-003` 0.20, `OT-004` 0.10 | medium (0.65) |
+| - | - | `ot-1-2-modbus-setpoint-tampering` | OT | beginner | 45 | `OT-001` 0.40, `OT-002` 0.30, `OT-003` 0.20, `OT-004` 0.10 | medium (0.65) |
+| - | - | `ot-1-3-modbus-gateway-bypass` | OT | intermediate | 50 | `OT-001` 0.40, `OT-002` 0.30, `OT-003` 0.20, `OT-004` 0.10 | medium (0.65) |
+| - | - | `ot-2-1-s7comm-register-access` | OT | intermediate | 60 | `OT-001` 0.40, `OT-002` 0.30, `OT-006` 0.20, `OT-010` 0.10 | medium (0.65) |
+| - | - | `ot-3-1-ics-pcap-forensics` | OT | advanced | 120 | `OT-001` 0.40, `OT-002` 0.30, `OT-006` 0.20, `OT-010` 0.10 | medium (0.65) |
+| - | - | `software-security-1-1-hidden-export-route` | Software Security | beginner | 15 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `software-security-2-1-diagnostics-command-injection` | Software Security | beginner | 15 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `software-security-3-1-first-karate-feature` | Software Security | beginner | 25 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `software-security-3-2-assertions-and-examples` | Software Security | beginner | 35 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `software-security-3-3-authentication-and-reuse` | Software Security | intermediate | 40 | `WIN-012` 0.40, `WEB-007` 0.30, `WEB-010` 0.20, `CLD-002` 0.10 | medium (0.65) |
+| - | - | `software-security-3-4-negative-tests-and-evidence` | Software Security | intermediate | 45 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-1-2-technology-identification` | Web | beginner | 120 | `WEB-001` 0.40, `WEB-003` 0.30, `WEB-004` 0.20, `WEB-005` 0.10 | medium (0.65) |
+| - | - | `web-1-3-http-methods-enumeration` | Web | beginner | 120 | `WEB-001` 0.40, `WEB-003` 0.30, `WEB-004` 0.20, `WEB-005` 0.10 | medium (0.65) |
+| - | - | `web-1-4-header-analysis` | Web | beginner | 120 | `WEB-001` 0.40, `WEB-003` 0.30, `WEB-004` 0.20, `WEB-005` 0.10 | medium (0.65) |
+| - | - | `web-1-5-subdomain-discovery` | Web | beginner | 120 | `WEB-001` 0.40, `WEB-003` 0.30, `WEB-004` 0.20, `WEB-005` 0.10 | medium (0.65) |
+| - | - | `web-1-6-comprehensive-web-reconnaissance` | Web | beginner | 120 | `WEB-001` 0.40, `WEB-003` 0.30, `WEB-004` 0.20, `WEB-005` 0.10 | medium (0.65) |
+| - | - | `web-1-7-directory-traversal` | Web | beginner | 35 | `WEB-009` 0.40, `WEB-017` 0.30, `WEB-019` 0.20, `NET-022` 0.10 | medium (0.65) |
+| - | - | `web-1-8-traversal-scavenger-hunt` | Web | intermediate | 40 | `WEB-009` 0.40, `WEB-017` 0.30, `WEB-019` 0.20, `NET-022` 0.10 | medium (0.65) |
+| - | - | `web-11-1-api-inventory` | Web | beginner | 60 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-10-modern-appsec-capstone` | Web | advanced | 160 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `web-11-11-zap-baseline-triage` | Web | intermediate | 60 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-2-api-bola-bfla` | Web | intermediate | 80 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-3-graphql-security` | Web | intermediate | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-4-jwt-security` | Web | intermediate | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-5-oauth-abuse` | Web | advanced | 100 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-6-devsecops-pipeline` | Web | intermediate | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-7-container-security` | Web | intermediate | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-8-kubernetes-security` | Web | advanced | 120 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-9-supply-chain-integrity` | Web | intermediate | 80 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-2-1-basic-sql-injection-get` | Web | beginner | 120 | `WEB-007` 0.40, `WEB-009` 0.30, `WEB-013` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `web-2-1-http-status-trust` | Web | beginner | 30 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-2-2-insecure-api-endpoints` | Web | intermediate | 40 | `WEB-009` 0.40, `WEB-012` 0.30, `WEB-013` 0.20, `WEB-014` 0.10 | medium (0.65) |
+| - | - | `web-2-3-command-injection` | Web | intermediate | 40 | `WEB-009` 0.40, `WEB-012` 0.30, `WEB-013` 0.20, `WEB-014` 0.10 | medium (0.65) |
+| - | - | `web-2-4-api-enumeration-gauntlet` | Web | intermediate | 45 | `WEB-009` 0.40, `WEB-012` 0.30, `WEB-013` 0.20, `WEB-014` 0.10 | medium (0.65) |
+| - | - | `web-2-5-filtered-injection` | Web | intermediate | 45 | `WEB-009` 0.40, `WEB-012` 0.30, `WEB-013` 0.20, `WEB-014` 0.10 | medium (0.65) |
+| - | - | `web-3-1-hidden-login-discovery` | Web | intermediate | 60 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
+| - | - | `web-3-2-sql-injection-to-shell` | Web | intermediate | 60 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
+| - | - | `web-3-3-full-web-to-root` | Web | advanced | 90 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
+| - | - | `windows-10-1-network-enumeration-assessment` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `windows-10-2-midterm-assessment` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `windows-11-1-ad-domain-enumeration` | Windows | beginner | 60 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
+| - | - | `windows-11-2-kerberoasting` | Windows | intermediate | 90 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
+| - | - | `windows-11-3-asrep-spray` | Windows | intermediate | 80 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
+| - | - | `windows-11-4-acl-dacl-abuse` | Windows | advanced | 110 | `LIN-020` 0.40, `WIN-012` 0.35, `WIN-021` 0.25 | medium (0.65) |
+| - | - | `windows-11-5-delegation-abuse` | Windows | advanced | 110 | `LIN-020` 0.40, `WIN-012` 0.35, `WIN-021` 0.25 | medium (0.65) |
+| - | - | `windows-11-6-adcs-abuse` | Windows | advanced | 110 | `LIN-020` 0.40, `WIN-012` 0.35, `WIN-021` 0.25 | medium (0.65) |
+| - | - | `windows-11-7-dcsync-tickets` | Windows | advanced | 130 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
+| - | - | `windows-11-8-gpo-laps-defence` | Windows | intermediate | 90 | `WIN-012` 0.40, `WEB-007` 0.30, `WEB-010` 0.20, `CLD-002` 0.10 | medium (0.65) |
+| - | - | `windows-11-9-ad-capstone` | Windows | advanced | 160 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `windows-2-10-ad-to-smb-scenario` | Windows | intermediate | 40 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `NET-027` 0.10 | medium (0.65) |
+| - | - | `windows-2-9-ad-fundamentals-basics` | Windows | beginner | 35 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `NET-027` 0.10 | medium (0.65) |
+| - | - | `windows-3-4-smb-username-enumeration-and-brute-force` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-3-5-smb-full-credential-attack` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-4-1-rdp-service-detection` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-4-2-rdp-version-enumeration` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-4-3-rdp-manual-connection-test` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-4-4-rdp-credential-guessing` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-4-5-rdp-brute-force-attack` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-4-6-rdp-session-access-and-flag-retrieval` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-5-1-winrm-service-detection` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-5-2-winrm-version-and-configuration-enumeration` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-5-3-winrm-manual-authentication` | Windows | beginner | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-5-4-winrm-credential-brute-force` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-5-5-winrm-command-execution` | Windows | intermediate | 120 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `windows-5-6-winrm-file-retrieval` | Windows | intermediate | 120 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `windows-6-1-mssql-service-detection` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-6-2-mssql-version-and-instance-enumeration` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-6-3-mssql-manual-authentication` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-6-4-mssql-credential-brute-force` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-6-5-mssql-basic-query-execution` | Windows | intermediate | 120 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `windows-6-6-mssql-xp-cmdshell-activation` | Windows | intermediate | 120 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `windows-6-7-mssql-file-system-access-via-xp-cmdshell` | Windows | intermediate | 120 | `WEB-013` 0.40, `WEB-014` 0.30, `WEB-017` 0.20, `WEB-018` 0.10 | medium (0.65) |
+| - | - | `windows-7-1-ldap-service-detection` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-7-2-ldap-anonymous-bind-test` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-7-3-ldap-base-dn-enumeration` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-7-4-ldap-user-enumeration` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-7-5-ldap-group-enumeration` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-7-6-ldap-comprehensive-enumeration` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-8-1-single-service-credential-discovery` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-8-2-cross-service-credential-reuse` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-8-3-multi-service-credential-reuse` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-8-4-credential-discovery-and-reuse-chain` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-8-5-cme-credential-reuse-automation` | Windows | intermediate | 120 | `NET-001` 0.40, `NET-002` 0.30, `NET-003` 0.20, `NET-004` 0.10 | medium (0.65) |
+| - | - | `windows-9-1-windows-network-assessment` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `windows-9-2-multi-service-exploitation` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
+| - | - | `windows-9-3-complete-windows-penetration-test` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
 
 ## Review queue
 

@@ -278,7 +278,9 @@ Attach to the release record:
   penetration test of the host.
 - Backup restore is a manual drill with a disposable host.
 - Accessibility needs human testers with NVDA, JAWS, and Narrator.
-- The 197 pending competency contracts are a content gate, not a test failure.
+- All 223 competency contracts carry a signed subject-matter review. Seventeen
+  labs changed after sign-off (hint and timing corrections), so their lab hash
+  no longer matches; re-attest those in the review UI before Release 6.
 
 ## Related
 
