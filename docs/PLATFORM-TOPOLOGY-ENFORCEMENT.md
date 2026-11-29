@@ -120,6 +120,21 @@ therefore needs one of:
 
 That choice is open for phase 2; the network mechanism does not depend on it.
 
+## Reviewed: direct access is the finding
+
+`linux-9-1-meridian-data-breach-assessment` declared the database as both
+`direct` and reachable only through the intranet server. Direct access is the
+point of that lab: an exposed MySQL service found through a leaked backup is the
+breach the learner assesses. Enforcing a pivot there would invert the lesson, so
+the contradictory `internal` edge was removed and the lab is left genuinely
+direct. Its steps were already written against the exposed service.
+
+The same contradiction exists in `linux-5-5-capstone-ctf` and
+`linux-5-7-black-box-ctf`, where every host is also declared direct. Those are
+capstone assessments: deciding whether each becomes a real chain (which needs
+forwarding on the intermediate hosts) or an exposure assessment like 9-1 is a
+curriculum decision, not a metadata edit.
+
 ## Harness
 
 The contract gate proves the compose file declares tiers; the harness proves the

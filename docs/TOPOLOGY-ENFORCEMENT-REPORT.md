@@ -9,9 +9,9 @@ supposed to reach the target only through the preceding host. It is
 (`ocr_lab_net: "false"`) and attached only to a compose network it
 shares with the allowed peer.
 
-- Labs with topology edges: **18**
+- Labs with topology edges: **17**
 - Labs with at least one enforced claim: **2**
-- Labs with at least one unenforced claim: **16**
+- Labs with at least one unenforced claim: **15**
 
 ## Unenforced claims
 
@@ -22,7 +22,6 @@ shares with the allowed peer.
 | `forensics-2-3-topology-forensics-independent` | `router` -> `decoy` | routed |
 | `linux-5-5-capstone-ctf` | `webfront` -> `appserver` | internal |
 | `linux-5-5-capstone-ctf` | `appserver` -> `datastore` | internal |
-| `linux-9-1-meridian-data-breach-assessment` | `webserver` -> `dbserver` | internal |
 | `linux-midterm-2-full-penetration-test` | `perimeter` -> `core` | internal |
 | `linux-midterm-3-blind-penetration-test` | `webserver` -> `backend` | internal |
 | `network-12-1-firewall-fundamentals` | `devserver` -> `firewall` | internal |
