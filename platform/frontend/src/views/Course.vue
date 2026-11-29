@@ -36,6 +36,12 @@
           Feedback
         </button>
         <button
+          @click="setTab('data')"
+          :class="['tab', { active: activeTab === 'data' }]"
+        >
+          Data &amp; privacy
+        </button>
+        <button
           v-if="viewerIsInstructor"
           @click="setTab('analytics')"
           :class="['tab', { active: activeTab === 'analytics' }]"
@@ -156,6 +162,14 @@
         <CourseFeedbackPanel :course-id="courseId" :is-instructor="viewerIsInstructor" />
       </div>
 
+      <!-- Data and privacy tab -->
+      <div v-if="activeTab === 'data'" class="tab-content">
+        <CourseDataContractPanel
+          :course-id="courseId"
+          :is-instructor="viewerIsInstructor"
+        />
+      </div>
+
       <!-- Analytics Tab -->
       <div v-if="activeTab === 'analytics'" class="tab-content">
         <CourseAnalytics :course-id="courseId" />
@@ -179,6 +193,7 @@ import { getUserTimeZone } from '../utils/timezone'
 import { requireExportReason } from '../utils/exportReason'
 import { downloadBlob } from '../utils/download'
 import CourseFeedbackPanel from '../components/CourseFeedbackPanel.vue'
+import CourseDataContractPanel from '../components/CourseDataContractPanel.vue'
 import CourseHealthOverview from '../components/CourseHealthOverview.vue'
 
 // Analytics pulls the ECharts chunk. Load it only when the instructor opens
@@ -201,7 +216,7 @@ const expandedScoreboardRow = ref(null)
 const tabFromRoute = () => {
   const tab = route.query.tab
   if (tab === 'scoreboard') return 'feedback'
-  return (tab && ['overview', 'feedback', 'analytics', 'manage-labs', 'students', 'settings'].includes(tab))
+  return (tab && ['overview', 'feedback', 'analytics', 'data', 'manage-labs', 'students', 'settings'].includes(tab))
     ? tab
     : 'overview'
 }

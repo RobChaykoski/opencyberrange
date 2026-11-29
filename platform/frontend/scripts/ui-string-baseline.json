@@ -1,5 +1,5 @@
 {
-  "total": 5698,
+  "total": 5734,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -15,6 +15,7 @@
     "src/components/CompetencyTaxonomy.vue": 16,
     "src/components/ConsentPanel.vue": 28,
     "src/components/CourseAnalytics.vue": 67,
+    "src/components/CourseDataContractPanel.vue": 35,
     "src/components/CourseFeedbackPanel.vue": 63,
     "src/components/CourseHealthOverview.vue": 39,
     "src/components/CoursePlanningPanel.vue": 45,
@@ -78,7 +79,7 @@
     "src/views/CompetitionDetail.vue": 38,
     "src/views/Competitions.vue": 61,
     "src/views/ContractReview.vue": 61,
-    "src/views/Course.vue": 17,
+    "src/views/Course.vue": 18,
     "src/views/CourseList.vue": 17,
     "src/views/Curriculum.vue": 28,
     "src/views/Dashboard.vue": 155,
