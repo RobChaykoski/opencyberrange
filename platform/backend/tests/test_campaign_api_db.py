@@ -2,16 +2,50 @@
 
 from __future__ import annotations
 
+import pytest
+
+from app.models import Lab
+
 CAMPAIGN = "linux-exposure-to-response"
+LAB_SLUGS = (
+    "linux-1-1-ssh-service-detection",
+    "linux-2-5-ssh-history-analysis",
+    "linux-2-1-ssh-basic-login",
+)
+
+
+@pytest.fixture()
+def campaign_labs(db_session):
+    """The manifest names production labs; create rows only if the DB lacks them."""
+    created: list[int] = []
+    for slug in LAB_SLUGS:
+        if db_session.query(Lab).filter(Lab.slug == slug).first() is None:
+            lab = Lab(
+                name=slug,
+                slug=slug,
+                description="Created by the campaign API test",
+                compose_file="services: {}\n",
+                is_active=True,
+                visibility="public",
+            )
+            db_session.add(lab)
+            db_session.commit()
+            created.append(lab.id)
+    yield
+    for lab_id in created:
+        db_session.query(Lab).filter(Lab.id == lab_id).delete()
+    db_session.commit()
 
 
 def test_unknown_campaign_is_404(client, auth_headers):
     resp = client.get("/api/campaigns/not-a-campaign", headers=auth_headers)
     assert resp.status_code == 404
-    assert resp.json()["detail"] == "campaign_not_found"
+    assert resp.headers["X-Error-Code"] == "campaign_not_found"
 
 
-def test_start_accept_state_question_and_access(client, auth_headers):
+def test_start_accept_state_question_and_access(
+    client, auth_headers, campaign_labs
+):
     started = client.post(f"/api/campaigns/{CAMPAIGN}/start", headers=auth_headers)
     assert started.status_code == 201
     assert started.json()["status"] == "active"
@@ -81,14 +115,14 @@ def test_artifact_from_another_campaign_is_rejected(client, auth_headers):
         json={"artifact_type": "asset_record", "source_lab": "pytest-not-in-campaign"},
     )
     assert resp.status_code == 400
-    assert resp.json()["detail"] == "campaign_lab_not_in_campaign"
+    assert resp.headers["X-Error-Code"] == "campaign_lab_not_in_campaign"
 
 
 def test_completion_requires_every_competency(client, auth_headers):
     client.post(f"/api/campaigns/{CAMPAIGN}/start", headers=auth_headers)
     resp = client.post(f"/api/campaigns/{CAMPAIGN}/complete", headers=auth_headers)
     assert resp.status_code == 409
-    assert resp.json()["detail"] == "campaign_incomplete"
+    assert resp.headers["X-Error-Code"] == "campaign_incomplete"
 
 
 def test_cohort_is_staff_only(client, auth_headers):
