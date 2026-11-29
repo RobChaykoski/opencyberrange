@@ -30,6 +30,15 @@
     ".trivyignore.yaml": {
       "sha256": "5fc1cdffada725d1dabd6a2d55d9b53e9821390175544bdf86807eb5b1ec37dd"
     },
+    "RangeBox/Dockerfile": {
+      "sha256": "f9378be000f3247503392b0c70eacb63fa16e66495f408ea19cd40e145e28469"
+    },
+    "RangeBox/branding.Dockerfile": {
+      "sha256": "121dbb543e33d09e0a905b9d8c716494bb391b6a8ddd5b693c357a407ae2234c"
+    },
+    "RangeBox/ocr-wallpaper.png": {
+      "sha256": "456e1fbe877fa019fde6c2ad94f076fbbefde4d1709e042ce0a9c7c6e33f7a96"
+    },
     "db/bootstrap-db-roles.sql": {
       "sha256": "0ddd3fb65983a4f54913ddaa6472686692791971868df0d600c2d0c7a63eb3a7"
     },
@@ -303,6 +312,9 @@
     "scripts/build-helper-images.sh": {
       "sha256": "a6d5cc43d638a4afcca7c9abb6f3853297266b36305450c184f8dfbdd1ec65ed"
     },
+    "scripts/build-rangebox-branding.sh": {
+      "sha256": "5c698722756636b71faa9db5723d310d9757ec587975ad8493f747949b4d22e3"
+    },
     "scripts/check-alembic-safety.py": {
       "sha256": "66358759b53ebf52b79c3f09821048794182bcebcc857754e0b16277778685a1"
     },
@@ -418,7 +430,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "0aeb0bec227a69e8f7f411042c585ce1f9b55f51596a0e0b0e293718172c3bdb"
+      "sha256": "ebe615abdc4fd72654a738d6b60a60aae9c1b8e4ce7e1d1786480989d7d13802"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
