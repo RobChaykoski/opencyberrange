@@ -576,7 +576,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   high-school-10-1-rangebox-network-basics:
     lab_id: high-school-10-1-rangebox-network-basics
     track: High School
@@ -2318,7 +2318,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-2-10-snmp-breadcrumb-trail:
     lab_id: linux-2-10-snmp-breadcrumb-trail
     track: Linux
@@ -2486,7 +2486,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-2-4-ssh-command-execution:
     lab_id: linux-2-4-ssh-command-execution
     track: Linux
@@ -2943,7 +2943,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-3-3-suid-maze:
     lab_id: linux-3-3-suid-maze
     track: Linux
@@ -2999,7 +2999,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-3-4-hash-relay:
     lab_id: linux-3-4-hash-relay
     track: Linux
@@ -3114,7 +3114,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-4-2-post-exploitation-data-harvest:
     lab_id: linux-4-2-post-exploitation-data-harvest
     track: Linux
@@ -3226,7 +3226,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-4-4-encrypted-exfiltration:
     lab_id: linux-4-4-encrypted-exfiltration
     track: Linux
@@ -3282,7 +3282,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-4-suricata-live-detection:
     lab_id: linux-5-4-suricata-live-detection
     track: Linux
@@ -3341,7 +3341,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-5-capstone-ctf:
     lab_id: linux-5-5-capstone-ctf
     track: Linux
@@ -3397,7 +3397,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-6-brute-force-detection:
     lab_id: linux-5-6-brute-force-detection
     track: Linux
@@ -3453,7 +3453,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-7-black-box-ctf:
     lab_id: linux-5-7-black-box-ctf
     track: Linux
@@ -3568,7 +3568,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-9-2-cryptovault-recovery-operation:
     lab_id: linux-9-2-cryptovault-recovery-operation
     track: Linux
@@ -3624,7 +3624,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-final-1-branch-office-practice:
     lab_id: linux-final-1-branch-office-practice
     track: Linux
@@ -3680,7 +3680,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-final-2-clinic-final:
     lab_id: linux-final-2-clinic-final
     track: Linux
@@ -3848,7 +3848,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-midterm-3-blind-penetration-test:
     lab_id: linux-midterm-3-blind-penetration-test
     track: Linux
@@ -3904,7 +3904,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   malware-1-1-eicar-triage:
     lab_id: malware-1-1-eicar-triage
     track: Malware
@@ -3959,7 +3959,7 @@ labs:
     usage_completions: null
     usage_source: null
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   malware-1-2-strings-static-analysis:
     lab_id: malware-1-2-strings-static-analysis
     track: Malware

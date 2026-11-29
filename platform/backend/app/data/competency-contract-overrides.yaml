@@ -1516,11 +1516,11 @@ labs:
     - Record the acquisition command, file size, and SHA-256 hash.
     - Explain why the flag exists in memory but not in a disk file.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 37
+    reviewed_at: '2026-11-29'
+    review_id: 226
     review_hash: 4c0be4e864164734df9682c25c1fd15ed2cdad3e75a0cb8a3ff8f37e43d728f4
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   high-school-10-1-rangebox-network-basics:
     competency_ids:
     - id: NET-001
@@ -2602,11 +2602,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 64
+    reviewed_at: '2026-11-29'
+    review_id: 227
     review_hash: aef7d86d6248911d13e3e854b77ff34838e5bfde3fa8580a3fc5db271915a95c
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-2-10-snmp-breadcrumb-trail:
     competency_ids:
     - id: LIN-006
@@ -2731,11 +2731,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 67
+    reviewed_at: '2026-11-29'
+    review_id: 232
     review_hash: 49cba4b3f6b1833f0b4e843f7ce36e85b6ae30e48579ddefa7c569525760c25d
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-2-4-ssh-command-execution:
     competency_ids:
     - id: LIN-003
@@ -3075,11 +3075,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 75
+    reviewed_at: '2026-11-29'
+    review_id: 240
     review_hash: d534db4604183ee372a5ac571a7219e2d4c6b58a50074765b64968e7a4cccbc3
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-3-3-suid-maze:
     competency_ids:
     - id: LIN-003
@@ -3118,11 +3118,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 76
+    reviewed_at: '2026-11-29'
+    review_id: 241
     review_hash: e41b24873a85e8aaad1933502100b016e6fb02d116c8d978f11edc4303f27ceb
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-3-4-hash-relay:
     competency_ids:
     - id: LIN-003
@@ -3204,11 +3204,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 78
+    reviewed_at: '2026-11-29'
+    review_id: 242
     review_hash: 510058de9b4b513095d9758e8720e9298d7f2410b215e3bb3a428be628a9a293
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-4-2-post-exploitation-data-harvest:
     competency_ids:
     - id: LIN-003
@@ -3290,11 +3290,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 80
+    reviewed_at: '2026-11-29'
+    review_id: 243
     review_hash: 28dd850b7af7d1157ce7d68eeb567be82e38a6099424451109910c204e13b965
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-4-4-encrypted-exfiltration:
     competency_ids:
     - id: LIN-003
@@ -3333,11 +3333,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 81
+    reviewed_at: '2026-11-29'
+    review_id: 244
     review_hash: 94e2a47dba1c974a6f5609fdde055e09aab40cfc5109f89cb8a76428b1429864
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-5-4-suricata-live-detection:
     competency_ids:
     - id: LIN-018
@@ -3376,11 +3376,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 82
+    reviewed_at: '2026-11-29'
+    review_id: 239
     review_hash: d18cd80fbb67161a695c43b9a03a40f43d54d4c4151dc2e70b0a91f0982af3f0
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-5-5-capstone-ctf:
     competency_ids:
     - id: IR-008
@@ -3419,11 +3419,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 83
+    reviewed_at: '2026-11-29'
+    review_id: 237
     review_hash: 5bad3cf62e69ac6728f804a27fab7322f78edeceb9d160c1673f5c75826c8eef
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-5-6-brute-force-detection:
     competency_ids:
     - id: LIN-018
@@ -3462,11 +3462,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 84
+    reviewed_at: '2026-11-29'
+    review_id: 236
     review_hash: acf8d2fff2d3b0d0314be8b280304faa88a605d5e76c8d31baaa32a02bc836eb
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-5-7-black-box-ctf:
     competency_ids:
     - id: IR-008
@@ -3548,11 +3548,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 86
+    reviewed_at: '2026-11-29'
+    review_id: 235
     review_hash: 59d3a725487a0f3c42947c332f0f619d066e0a394ebe5d0edc225994289cd9f2
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-9-2-cryptovault-recovery-operation:
     competency_ids:
     - id: LIN-019
@@ -3591,11 +3591,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 87
+    reviewed_at: '2026-11-29'
+    review_id: 233
     review_hash: 9d69a32f298540f281b798c1a349477dc1c877496c2b2ece23de7077002a1380
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-final-1-branch-office-practice:
     competency_ids:
     - id: IR-008
@@ -3634,11 +3634,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 88
+    reviewed_at: '2026-11-29'
+    review_id: 234
     review_hash: 88db9f0fa7c18d04f55d2bf5918b2d3311a2ea6cf3415532440852bc5cf7c504
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-final-2-clinic-final:
     competency_ids:
     - id: IR-008
@@ -3763,11 +3763,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 91
+    reviewed_at: '2026-11-29'
+    review_id: 231
     review_hash: 660c702f5f54ac5c555ba8b7ebf2ccba3f309ea316528069e22525f22b54c2a6
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   linux-midterm-3-blind-penetration-test:
     competency_ids:
     - id: IR-008
@@ -3806,11 +3806,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 92
+    reviewed_at: '2026-11-29'
+    review_id: 230
     review_hash: ef84d48e094a460b0e4a3e07c26b453ffe85ebe3df0ddc21d3e27d6d9d591129
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   malware-1-1-eicar-triage:
     competency_ids:
     - id: MAL-001
@@ -3849,11 +3849,11 @@ labs:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
-    review_id: 57
+    reviewed_at: '2026-11-29'
+    review_id: 229
     review_hash: 700720872716e9e8869af38e50d38145fca13c06c4f7ca9ea4e72ed9b9df95c4
-    reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
-    reviewer_role: instructor
+    reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
+    reviewer_role: admin
   malware-1-2-strings-static-analysis:
     competency_ids:
     - id: MAL-001
@@ -6089,7 +6089,7 @@ labs:
     - Pass every automated test step in the lab manifest.
     review_status: reviewed
     reviewed_at: '2026-11-29'
-    review_id: 127
+    review_id: 228
     review_hash: 9d878d1d70fac4c615344c4999726c25472c393347007ba62f3368193faad277
     reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
     reviewer_role: admin
