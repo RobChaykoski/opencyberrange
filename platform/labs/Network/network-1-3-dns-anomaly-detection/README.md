@@ -282,7 +282,7 @@ When you detect malicious DNS activity:
 
 1. **Identify**: Extract C2 domain, infected IP, query count
 2. **Isolate**: Quarantine infected workstation immediately
-3. **Block**: Add C2 domain to DNS blacklist
+3. **Block**: Add C2 domain to DNS denylist
 4. **Investigate**:
    - Check infected system for malware (EDR scan)
    - Review historical logs for initial infection
@@ -399,7 +399,7 @@ grep "c2-dns-3xf1ltr4t10n.tk" dns.log | grep -v '^#' | awk '{print $4}' | head -
 
 **Use these IOCs to**:
 - Block the C2 domain in DNS firewall
-- Add C2 IP to network blacklist
+- Add C2 IP to network denylist
 - Search other logs for the same IOCs
 - Share with security community (MISP, ISACs)
 

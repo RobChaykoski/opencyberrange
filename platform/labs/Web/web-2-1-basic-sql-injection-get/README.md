@@ -231,7 +231,7 @@ $query = "SELECT * FROM users WHERE username = '" . $username . "' AND password 
    ```
 
 2. **Input Validation:**
-   - Whitelist allowed characters
+   - Allowlist allowed characters
    - Escape special characters
    - Use parameterized queries
 
