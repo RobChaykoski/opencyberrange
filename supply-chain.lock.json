@@ -102,6 +102,9 @@
     "docs/PROFESSIONAL-SCENARIO-STANDARD.md": {
       "sha256": "fdd6a711d9c0ee82620067b161cd21c61446164f48610ccc0a6d1e043b801805"
     },
+    "docs/RECOGNITION-FOR-CONTRIBUTION.md": {
+      "sha256": "7a2d4d70b65df0aa3bc40cd05f70dd8398f7a1b1996900f477dd63f324b01390"
+    },
     "docs/SKILLS-TRANSCRIPT.md": {
       "sha256": "8b86399894e6d369a0f077f5db4d4ebade2165610b8c5ef87232c12100c53bc2"
     },
@@ -550,7 +553,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "270fd09c13e708deadc7c77fcb548350b6b34d849acba906b7f25b85656c5fc2"
+      "sha256": "fbb3f030e5472e502628130fe325821e7521f785f2dfa9f16d60a968c3ac8431"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

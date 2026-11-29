@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-100 document(s) in this group.
+101 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -35,6 +35,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Platform-enforced lab topology](../../PLATFORM-TOPOLOGY-ENFORCEMENT.md) | `reference` | internal | unreviewed |  | unset |
 | [Polish standard](../../POLISH-STANDARD.md) | `reference` | internal | unreviewed |  | unset |
 | [Professional scenario standard](../../PROFESSIONAL-SCENARIO-STANDARD.md) | `reference` | internal | unreviewed |  | unset |
+| [Recognition for help and contribution](../../RECOGNITION-FOR-CONTRIBUTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Release 5 production readiness](../../RELEASE-5-PRODUCTION-READINESS.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5 scope: enterprise procurement and compliance](../../RELEASE-5-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.39.0 deliverables](../../RELEASE-5.39.0-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |

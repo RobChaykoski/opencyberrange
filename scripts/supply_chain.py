@@ -203,6 +203,7 @@ COVERED_FILES = [
     "scripts/audit-professional-language.py",
     "docs/DISCOVERY-AND-PLAY.md",
     "docs/POLISH-STANDARD.md",
+    "docs/RECOGNITION-FOR-CONTRIBUTION.md",
     "docs/INTERFACE-DESIGN-DECISIONS.md",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",
