@@ -1,4 +1,4 @@
-"""Default workbook origin for the TLS :8443 split."""
+"""Workbook origin: same-origin by default, split only when configured."""
 
 from __future__ import annotations
 
@@ -31,72 +31,15 @@ def _request(headers=None, scheme="http", path="/api/config/public"):
     )
 
 
-def _split_request(host="ctfd.example.edu", origin=None):
+def _request_with_split_header(host="ctfd.example.edu"):
     return _request(
         {
             "host": host,
             "x-forwarded-proto": "https",
             "x-forwarded-host": host,
-            "x-ocr-wiki-split-origin": origin or f"https://{host}:8443",
+            "x-ocr-wiki-split-origin": f"https://{host}:8443",
         },
         scheme="https",
-    )
-
-
-def test_split_origin_uses_the_announced_8443_origin():
-    assert (
-        wiki_origin.split_origin(_split_request())
-        == "https://ctfd.example.edu:8443"
-    )
-
-
-def test_split_origin_must_match_the_request_host():
-    request = _split_request(origin="https://attacker.example:8443")
-
-    assert wiki_origin.split_origin(request) == ""
-
-
-def test_split_origin_requires_the_wiki_port_and_https():
-    assert (
-        wiki_origin.split_origin(
-            _split_request(origin="https://ctfd.example.edu:9443")
-        )
-        == ""
-    )
-    assert (
-        wiki_origin.split_origin(
-            _split_request(origin="http://ctfd.example.edu:8443")
-        )
-        == ""
-    )
-    # A plain-HTTP request cannot turn on the split, even with the header.
-    assert (
-        wiki_origin.split_origin(
-            _request(
-                {
-                    "host": "ctfd.example.edu",
-                    "x-ocr-wiki-split-origin": "https://ctfd.example.edu:8443",
-                }
-            )
-        )
-        == ""
-    )
-
-
-def test_app_origin_is_the_https_request_origin():
-    assert (
-        wiki_origin.app_origin(_split_request())
-        == "https://ctfd.example.edu"
-    )
-    assert wiki_origin.app_origin(_request({"host": "ctfd.example.edu"})) == ""
-    assert (
-        wiki_origin.app_origin(
-            _request(
-                {"host": "ctfd.example.edu:8443", "x-forwarded-proto": "https"},
-                scheme="https",
-            )
-        )
-        == "https://ctfd.example.edu:8443"
     )
 
 
@@ -111,27 +54,49 @@ def _patch_settings(monkeypatch, wiki_origin_value=""):
     monkeypatch.setattr(public_config_router, "get_setting_fresh", fake_setting)
 
 
-def test_public_config_derives_the_split_origin_when_unset(monkeypatch):
+def test_public_config_keeps_the_wiki_same_origin_by_default(monkeypatch):
+    """No deployment is pushed onto a split origin it never asked for."""
     _patch_settings(monkeypatch)
 
-    response = public_config_router.public_config(_split_request(), db=object())
+    response = public_config_router.public_config(_request_with_split_header(), db=object())
 
-    assert json.loads(response.body)["wiki_origin"] == "https://ctfd.example.edu:8443"
+    assert json.loads(response.body)["wiki_origin"] == ""
 
 
-def test_public_config_prefers_the_saved_origin(monkeypatch):
+def test_public_config_ignores_an_advertised_split_origin(monkeypatch):
+    """A proxy header cannot move the workbook onto an uncertified port."""
+    _patch_settings(monkeypatch)
+
+    response = public_config_router.public_config(_request_with_split_header(), db=object())
+
+    assert ":8443" not in json.loads(response.body)["wiki_origin"]
+
+
+def test_public_config_uses_a_configured_origin(monkeypatch):
     _patch_settings(monkeypatch, wiki_origin_value="https://wiki.example.edu")
-
-    response = public_config_router.public_config(_split_request(), db=object())
-
-    assert json.loads(response.body)["wiki_origin"] == "https://wiki.example.edu"
-
-
-def test_public_config_keeps_the_same_origin_fallback(monkeypatch):
-    _patch_settings(monkeypatch)
 
     response = public_config_router.public_config(
         _request({"host": "ctfd.example.edu"}), db=object()
     )
 
-    assert json.loads(response.body)["wiki_origin"] == ""
+    assert json.loads(response.body)["wiki_origin"] == "https://wiki.example.edu"
+
+
+def test_app_origin_is_the_https_request_origin():
+    assert wiki_origin.app_origin(_request_with_split_header()) == "https://ctfd.example.edu"
+    assert wiki_origin.app_origin(_request({"host": "ctfd.example.edu"})) == ""
+    assert (
+        wiki_origin.app_origin(
+            _request(
+                {"host": "ctfd.example.edu:8443", "x-forwarded-proto": "https"},
+                scheme="https",
+            )
+        )
+        == "https://ctfd.example.edu:8443"
+    )
+
+
+def test_normalize_origin_rejects_paths_and_plain_http():
+    assert wiki_origin.normalize_origin("https://wiki.example.edu/") == "https://wiki.example.edu"
+    assert wiki_origin.normalize_origin("https://wiki.example.edu/wiki/") == ""
+    assert wiki_origin.normalize_origin("http://wiki.example.edu") == ""

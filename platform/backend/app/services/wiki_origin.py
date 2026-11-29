@@ -1,24 +1,16 @@
-"""Resolve the browser-facing workbook origin for an API request.
+"""Browser-facing origins for the platform and its workbook.
 
-The TLS frontend serves the workbook from a dedicated ``:8443`` origin so the
-framed wiki keeps its own storage without being able to read the SPA's token.
-When the admin has not set ``wiki_origin``, nginx announces that split with
-``X-OCR-Wiki-Split-Origin``. A fresh HTTPS deployment therefore gets the split
-without an operator remembering the setting. HTTP-only deployments (dev mode,
-or a TLS-terminating tunnel with no 8443 route) send no header and keep the
-same-origin fallback.
-
-The header is trusted only when it is an https origin on the documented wiki
-port whose hostname matches the request host; a client-supplied value cannot
-point the frame at another site.
+The workbook is same-origin by default: it is served under ``/wiki/`` on the
+same host and certificate as the SPA, which works on any deployment — an IP, a
+LAN name, a proxied domain, or a self-signed host. A split origin is opt-in and
+comes only from the administrator setting; HSTS makes a certificate mistake on a
+split origin impossible for a learner to bypass, so the platform never invents
+one on the operator's behalf.
 """
 
 from __future__ import annotations
 
 from urllib.parse import urlsplit
-
-SPLIT_ORIGIN_HEADER = "x-ocr-wiki-split-origin"
-WIKI_ORIGIN_PORT = 8443
 
 
 def _first_header(request, name: str) -> str:
@@ -60,26 +52,6 @@ def normalize_origin(value: str) -> str:
         host = f"[{host}]"
     netloc = host if port in (None, 443) else f"{host}:{port}"
     return f"https://{netloc}"
-
-
-def split_origin(request) -> str:
-    """The nginx-declared workbook origin, when it belongs to this host."""
-    if _request_scheme(request) != "https":
-        return ""
-    origin = normalize_origin(_first_header(request, SPLIT_ORIGIN_HEADER))
-    if not origin:
-        return ""
-    parsed = urlsplit(origin)
-    host_header = _request_host(request)
-    if not host_header:
-        return ""
-    try:
-        request_hostname = urlsplit(f"//{host_header}").hostname
-    except ValueError:
-        return ""
-    if parsed.port != WIKI_ORIGIN_PORT or parsed.hostname != request_hostname:
-        return ""
-    return origin
 
 
 def app_origin(request) -> str:

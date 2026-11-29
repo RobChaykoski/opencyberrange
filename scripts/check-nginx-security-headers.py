@@ -50,8 +50,13 @@ else:
     for marker in REQUIRED_SNIPPET_MARKERS:
         if marker not in snippet:
             fail(f"security-headers.conf is missing {marker}")
-    if "frame-src 'self' https://*:8443" not in snippet:
-        fail("security-headers.conf must allow the dedicated workbook origin frame")
+    if "frame-src 'self'" not in snippet:
+        fail("security-headers.conf must frame the same-origin workbook")
+    if "https://*:8443" in snippet:
+        fail(
+            "security-headers.conf must not allow a wildcard :8443 frame origin; "
+            "a split origin is configured per deployment and must be certified"
+        )
 
 for path in NGINX_FILES:
     if not path.exists():

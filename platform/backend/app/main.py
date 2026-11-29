@@ -68,8 +68,6 @@ from app.routers import portfolio_shares as portfolio_shares_router
 from app.routers import lab_submissions as lab_submissions_router
 from app.services.scheduler import start_scheduler, shutdown_scheduler
 from app.services.db_integrity import ensure_ledger
-from app.services.wiki_origin import app_origin as request_app_origin
-from app.services.wiki_origin import split_origin as request_split_origin
 from app.config import settings, validate_settings
 from app.version import APP_VERSION, RELEASE_NAME
 from app.ratelimit import create_limiter
@@ -1211,11 +1209,9 @@ async def wiki_frame_ancestor_header(request: Request, call_next):
             finally:
                 db.close()
             _frame_ancestor_cache = (now + _FRAME_ANCESTOR_TTL, value)
-        # A TLS frontend that serves the :8443 split announces it, and the
-        # request host is the SPA origin that frames the wiki. This keeps a
-        # fresh deployment working before anyone sets wiki_origin.
-        if not value and request_split_origin(request):
-            value = request_app_origin(request)
+        # The wiki is same-origin by default, so the SPA origin that frames it is
+        # the request origin. An explicit wiki_origin setting wins; the platform
+        # never derives an uncertified split origin on its own.
         if value:
             response.headers["X-Wiki-Frame-Ancestor"] = value
     return response

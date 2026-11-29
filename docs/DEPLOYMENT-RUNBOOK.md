@@ -511,6 +511,12 @@ python scripts/check-links.py Manual-Lite docs Workbook --mkdocs
 
 ## Release 5.17 deployment notes
 
+**Workbook origin (current, 5.63+).** The workbook is same-origin under
+`/wiki/` on the host and certificate the proxy already serves. Do not expose or
+advertise `:8443`: it bypasses the proxy and presents the container's
+self-signed certificate, which HSTS makes impossible to bypass. A deliberate
+split must be a **certified hostname** set in `wiki_origin`.
+
 Release 5.17 adds the admin release indicator, RBAC/PBAC role editing and
 Moves/Adds/Changes, the ATT&CK Navigator tool, the report-based DFIR pathway,
 the external dataset registry, and the OWASP API/web/agentic validation
