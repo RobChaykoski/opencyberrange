@@ -79,6 +79,97 @@ These must be separated in the data model from the start:
 If they are not separated, the first deletion request or research use forces a
 rewrite.
 
+## Learner-selected data contract
+
+The learner chooses the data mode. The organization chooses which modes it can
+support. Neither choice is silent.
+
+### Modes
+
+| Mode | Learner gets | Institution keeps | Optional uses |
+|---|---|---|---|
+| **A - Standard institutional** | Grading, feedback, credential, portfolio | Accepted artifacts and decisions per retention matrix | Portfolio publication, research, org memory |
+| **B - Learner-controlled** | Grading and feedback; portfolio owned by the learner | Minimum needed to grade and to meet legal/safety duties; accepted artifacts only, not raw activity | None by default; each use requires a new opt-in |
+| **C - Opt-out of the course contract** | No institutional record beyond a legal-minimum enrollment record; learner manages their own evidence | Legal minimum only | None |
+
+### Organizational support matrix
+
+A course declares, **before enrolment**, which modes it supports and what each
+mode means for the learner:
+
+```yaml
+course_data_contract:
+  version: 1.0.0
+  supported_modes: [A, B]
+  default_mode: A
+  unsupported_mode_consequences:
+    C: >-
+      This course cannot grade or credential a learner who opts out of the
+      institutional record, because assessment evidence would not be retained
+      or verifiable. A learner may still attend as an ungraded participant if
+      the instructor approves.
+  required_processing:
+    - grading
+    - platform_security
+    - legal_obligation
+```
+
+The organization may opt out of supporting a mode. It may not pretend to support
+it and then degrade the learner quietly.
+
+### Consent record
+
+Consent is versioned and purpose-scoped, not a single checkbox:
+
+```yaml
+learner_consent:
+  learner: internal-reference
+  contract_version: 1.0.0
+  mode: B
+  purposes:
+    grading: required
+    institutional_retention: declined
+    portfolio_publication: granted
+    research_reuse: declined
+    organizational_memory: declined
+  granted_at: 2026-11-29T10:00:00Z
+  withdrawn_at: null
+```
+
+### Rules
+
+- **Essential processing is named.** Grading, platform security, and legal
+  obligations are stated as required for the chosen mode. A learner cannot
+  consent to a mode the organization cannot deliver.
+- **No silent downgrade.** If a learner selects an unsupported mode, the course
+  says so at enrolment and offers the supported alternatives. It does not accept
+  the choice and fail later.
+- **Prospective change.** A learner can move to a stricter mode at any time.
+  Future collection and optional uses stop; prior grading records remain unless
+  policy or law allows deletion.
+- **Artifacts carry purpose.** Each artifact records the purpose it was collected
+  for and the mode in force. Access checks test both, not just role.
+- **Portfolio is always exportable.** Even in Mode A, the learner can export
+  their own signed portfolio without institutional-only fields.
+- **Withdrawal is recorded.** Revoking an optional purpose writes an event, and
+  retention jobs exclude artifacts whose only purpose was revoked.
+- **Research is never bundled.** It is a separate opt-in, de-identified, and
+  ethics-reviewed; declining it has no academic consequence.
+
+### What the learner is choosing
+
+Not "share everything or nothing", but **which record exists**:
+
+- Mode A: the institution keeps the record and the learner holds a copy.
+- Mode B: the learner holds the record; the institution keeps the minimum needed
+  to grade and defend the grade.
+- Mode C: the institution keeps almost nothing; the learner holds the record and
+  the institution may decline to grade or credential.
+
+That is a real choice, and it is enforceable in the data model rather than in a
+policy paragraph.
+
+
 ## Platform mechanisms
 
 - **Append-only event log** for state changes (the existing evidence ledger is
@@ -106,6 +197,9 @@ marker; it is not organizational evidence.
 - Per-artifact retention policy and a scheduled disposal job that logs.
 - As-of views for findings, assets, and identities.
 - The three ownership domains with separate access rules.
+- Learner-selected data modes (A/B/C), a versioned consent record, and the
+  course support matrix stated before enrolment.
+- Purpose-scoped access checks on evidence queries and exports.
 - Signed export for the portfolio and institutional record.
 - Redaction rules at capture.
 
@@ -126,6 +220,12 @@ marker; it is not organizational evidence.
 - The institution can export its record without learner-private fields.
 - No plaintext secret or container state is stored in any evidence table.
 - Tenant and campaign isolation are covered by tests.
+- Every evidence query and export tests the learner's mode and purpose, not only
+  the caller's role.
+- A learner can move to a stricter mode, and optional retention stops
+  prospectively.
+- A course cannot accept an unsupported mode silently; the consequence is
+  stated before enrolment.
 
 ## Relationship to Release 7
 
