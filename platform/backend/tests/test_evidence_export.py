@@ -121,6 +121,8 @@ def test_granted_purpose_exports_only_learner_owned_fields(
     body = resp.json()
     assert body["mode"] == "B"
     assert body["purpose"] == PURPOSE
+    assert body["signed"] is False
+    assert body["signature"] is None
     assert body["records"]
 
     exported = body["records"][0]

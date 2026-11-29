@@ -139,10 +139,12 @@ recorded as a curriculum follow-up rather than done silently.
 
 `linux-midterm-2-full-penetration-test` and
 `linux-midterm-3-blind-penetration-test` have the same shape: the core/backend
-host is declared direct **and** internal from the perimeter. Because these are
-exam labs, the metadata was left untouched; the follow-up is to design the chain
-and adjust the exam brief together, not to change what the exam measures
-mid-cycle.
+host is declared direct **and** internal from the perimeter. **Decision
+(2026-11-29): treat both as a planned revision.** The metadata and the exams are
+left untouched now; the chain, the brief, and the test steps will change
+together in a scheduled exam revision, so no learner sits a different exam
+mid-cycle. Until then the audit keeps both claims visible rather than hiding
+them behind a metadata edit.
 
 ## Harness
 

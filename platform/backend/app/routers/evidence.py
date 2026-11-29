@@ -285,6 +285,11 @@ async def export_evidence(
         "purpose": purpose,
         "mode": effective_mode(db, current_user.id, course_id),
         "exported_at": datetime.now(timezone.utc).isoformat(),
+        # A signed export must carry an instructor's detached GPG signature.
+        # Until that signature is attached and verified, the export says so
+        # plainly rather than implying an authority it does not have.
+        "signed": False,
+        "signature": None,
         "records": [evidence_service.export_payload(row) for row in records],
     }
 

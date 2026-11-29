@@ -1,5 +1,5 @@
 {
-  "total": 5734,
+  "total": 5736,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -96,7 +96,7 @@
     "src/views/Journey.vue": 22,
     "src/views/LabSubmission.vue": 74,
     "src/views/Login.vue": 92,
-    "src/views/MyEvidence.vue": 11,
+    "src/views/MyEvidence.vue": 13,
     "src/views/Practice.vue": 34,
     "src/views/Privacy.vue": 126,
     "src/views/Profile.vue": 190,

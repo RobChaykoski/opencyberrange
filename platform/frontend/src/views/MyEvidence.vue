@@ -7,6 +7,28 @@
         Every reviewed or automatically verified practice record appears here.
         A rejected record can be appealed for a second review.
       </p>
+      <div v-if="courses.length" class="my-evidence__export">
+        <label>
+          <span>Export portfolio for</span>
+          <select v-model="exportCourseId" class="form-input">
+            <option v-for="course in courses" :key="course.id" :value="course.id">
+              {{ course.name }}
+            </option>
+          </select>
+        </label>
+        <button
+          type="button"
+          class="btn btn--secondary btn--sm"
+          :disabled="exporting || !exportCourseId"
+          @click="exportPortfolio"
+        >
+          {{ exporting ? 'Preparing...' : 'Export portfolio (JSON)' }}
+        </button>
+        <p class="my-evidence__note">
+          Your course consent decides whether this export is allowed. Reviewer
+          notes and raw answers stay with the institution.
+        </p>
+      </div>
     </header>
 
     <p v-if="message" class="my-evidence__message" role="status">{{ message }}</p>
@@ -97,8 +119,12 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
+import { downloadBlob } from '../utils/download'
 
 const records = ref([])
+const courses = ref([])
+const exportCourseId = ref(null)
+const exporting = ref(false)
 const loading = ref(false)
 const error = ref('')
 const message = ref('')
@@ -171,7 +197,44 @@ async function appeal(item) {
   }
 }
 
-onMounted(loadEvidence)
+async function loadCourses() {
+  try {
+    const response = await axios.get('/courses/')
+    courses.value = response.data.courses || []
+    if (!exportCourseId.value && courses.value.length) {
+      exportCourseId.value = courses.value[0].id
+    }
+  } catch {
+    courses.value = []
+  }
+}
+
+async function exportPortfolio() {
+  exporting.value = true
+  error.value = ''
+  message.value = ''
+  try {
+    const response = await axios.get('/evidence/export', {
+      params: { course_id: exportCourseId.value, purpose: 'portfolio_publication' },
+    })
+    const body = response.data
+    downloadBlob(
+      new Blob([JSON.stringify(body, null, 2)], { type: 'application/json' }),
+      `evidence-portfolio-course-${exportCourseId.value}.json`,
+    )
+    message.value = `Exported ${body.records.length} record(s) for this course.`
+  } catch (err) {
+    error.value =
+      err.response?.data?.detail || 'Could not export your evidence for that course.'
+  } finally {
+    exporting.value = false
+  }
+}
+
+onMounted(() => {
+  loadEvidence()
+  loadCourses()
+})
 </script>
 
 <style scoped>
@@ -201,9 +264,32 @@ onMounted(loadEvidence)
   color: var(--text-muted);
 }
 
-.my-evidence__list {
-  list-style: none;
+.my-evidence__export {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+.my-evidence__export label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.my-evidence__export .my-evidence__note {
+  flex-basis: 100%;
   margin: 0;
+}
+
+.my-evidence__list {
+  list-style: none;  margin: 0;
   padding: 0;
   display: grid;
   gap: 0.75rem;
