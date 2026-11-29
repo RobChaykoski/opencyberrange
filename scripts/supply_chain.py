@@ -201,6 +201,7 @@ COVERED_FILES = [
     "docs/ADAPTIVE-PLATFORM.md",
     "docs/PROFESSIONAL-SCENARIO-STANDARD.md",
     "scripts/audit-professional-language.py",
+    "docs/DISCOVERY-AND-PLAY.md",
     "docs/INTERFACE-DESIGN-DECISIONS.md",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",

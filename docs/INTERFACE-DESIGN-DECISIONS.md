@@ -117,6 +117,16 @@ year against the profession. See `ADAPTIVE-PLATFORM.md`.
 **Why:** if the content model is plural, the vocabulary must be able to change
 without invalidating evidence or rewriting a learner's history.
 
+### D13. Serious work, playful discovery
+
+**Decision:** two registers. Labs, workbooks, and tasks stay professional and
+assessed; Cyber DNA, Cyber GPS, naming, side paths, and the archive carry the
+curiosity and play. Neither register leaks into the other, and nothing in the
+discovery layer changes a grade. See `DISCOVERY-AND-PLAY.md`.
+
+**Why:** learners stay for the work but return for the discovery. Confusing the
+two makes the work feel like a game and the identity feel like a score.
+
 ## What we will not do
 
 - No public ranking, leaderboard, or comparative score.

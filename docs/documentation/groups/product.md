@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-98 document(s) in this group.
+99 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -20,6 +20,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Connected journeys (Release 7)](../../CONNECTED-JOURNEYS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab and content counts](../../COUNTS.md) | `generated` | internal | unreviewed |  | unset |
 | [Course data contract and consent](../../COURSE-DATA-CONTRACT.md) | `reference` | internal | unreviewed |  | unset |
+| [Discovery and play](../../DISCOVERY-AND-PLAY.md) | `reference` | internal | unreviewed |  | unset |
 | [SWOCTS Cyber Range editions](../../EDITIONS.md) | `standard` | public | unreviewed |  | unset |
 | [Federation](../../FEDERATION.md) | `design` | internal | unreviewed |  | unset |
 | [First 15 minutes](../../FIRST-15-MINUTES.md) | `reference` | internal | unreviewed |  | unset |

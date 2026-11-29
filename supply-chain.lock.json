@@ -69,6 +69,9 @@
     "docs/CLEAN-ROOM.md": {
       "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
     },
+    "docs/DISCOVERY-AND-PLAY.md": {
+      "sha256": "a65b9c1c00db5eaa081f0cb915d4d15d809ea4ea62d1ccfa8f44136dea363473"
+    },
     "docs/FIRST-15-MINUTES.md": {
       "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
     },
@@ -76,7 +79,7 @@
       "sha256": "8511820b11e09e35455bf2e9d651344938f9c6af1470bed4eb70a612ca6af7e2"
     },
     "docs/INTERFACE-DESIGN-DECISIONS.md": {
-      "sha256": "479f82be81cce6a0019b62d7da97e0c06b78e9630d8b6177780ba2dc7382dd95"
+      "sha256": "372d508c8c9a97df98f72a3fcd3632d48930e9de9e88dd939e5e2012a1a022ab"
     },
     "docs/LANGUAGE-FOR-LEARNING.md": {
       "sha256": "4bafd3133d338dec643e92315ae6ac0e300a9c4b665494af660d5977b1e51dc7"
@@ -544,7 +547,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "e41106449f5f1a8a926415d9ea9d788c140ac2a0ee322cd3af9ff8d5e2e14f84"
+      "sha256": "1e127e7eb391af5510795c8c019f586d4164fa810a6b13b743021fbb6db0bf4d"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
