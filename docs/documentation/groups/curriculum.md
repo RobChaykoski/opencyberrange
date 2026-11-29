@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-89 document(s) in this group.
+91 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -38,6 +38,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Competency contract review guide](../../COMPETENCY-REVIEW-GUIDE.md) | `reference` | internal | unreviewed |  | unset |
 | [Competency-contract review queue](../../COMPETENCY-REVIEW-QUEUE.md) | `reference` | internal | unreviewed |  | unset |
 | [Curriculum review backlog](../../CURRICULUM-REVIEW-BACKLOG.md) | `reference` | internal | unreviewed |  | unset |
+| [Curriculum revision plan](../../CURRICULUM-REVISION-PLAN.md) | `reference` | internal | unreviewed |  | unset |
 | [2027 curriculum tracks: IAM, vulnerability management, SOC, platform engineering](../../CURRICULUM-TRACKS-2027.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber DNA v3 — talent discovery graph](../../CYBER-DNA-V3.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber-physical CTF pack](../../CYBER-PHYSICAL-CTF-PACK.md) | `reference` | internal | unreviewed |  | unset |
@@ -61,6 +62,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Lab freshness](../../LAB-FRESHNESS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab outcomes contract](../../LAB-OUTCOMES.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab QA pipeline](../../LAB-QA-PIPELINE.md) | `reference` | internal | unreviewed |  | unset |
+| [Lab revision acceptance tests](../../LAB-REVISION-ACCEPTANCE-TESTS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab submission object](../../LAB-SUBMISSION-OBJECT.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner archetypes](../../LEARNER-ARCHETYPES.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner Development Vector (LDV)](../../LEARNER-DEVELOPMENT-VECTOR.md) | `reference` | internal | unreviewed |  | unset |
