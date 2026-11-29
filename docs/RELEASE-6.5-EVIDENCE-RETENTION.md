@@ -90,8 +90,9 @@ per-request research approval by both the institution and each learner - is in
 
 6.5 provides the mechanism; each course supplies its policy. A learner can hold
 Mode A in one course and Mode B in another. Research is never a standing consent:
-each study names its courses, fields, retention, and storage, and needs an
-institutional approval per course and an approval from each learner in it.
+each study names its courses, fields, retention, storage, and access model, runs
+in a clean room by default, and needs an institutional approval per course and an
+approval from each learner in it.
 
 ## Platform mechanisms
 
@@ -124,7 +125,8 @@ marker; it is not organizational evidence.
   course support matrix stated before enrolment, and per-request research
   approval.
 - Per-request research approval with full details to the institution and the
-  learner, enforced field lists, a separate store, and automatic expiry.
+  learner, enforced field lists, a clean-room access model, a separate store, and
+  automatic expiry.
 - Purpose-scoped access checks on evidence queries and exports.
 - Signed export for the portfolio and institutional record.
 - Redaction rules at capture.

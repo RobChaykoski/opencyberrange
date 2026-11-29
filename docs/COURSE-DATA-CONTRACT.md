@@ -124,6 +124,20 @@ research_request:
   deidentification: Replace identifiers with study keys; remove free text unless excerpted and approved.
   retention: 24 months after publication
   storage: Separate research store; no production access
+  access_model: clean_room
+  clean_room:
+    environment: Approved analysis enclave; data never leaves it
+    allowed_operations:
+      - aggregate_query
+      - statistical_analysis
+      - model_training
+    output_controls:
+      minimum_cell_size: 10
+      forbid_row_level: true
+      forbid_free_text: true
+      reviewer: ethics_office
+      release: after_review
+    audit: Every query, output, and release is logged
   publication: Aggregate results only; no learner-level quotes without a second approval
   withdrawal: Stop future use; prior aggregate results cannot be retracted
   access:
@@ -162,10 +176,34 @@ Rules:
 - **Minors and guardians.** Guardian approval is required in addition to the
   learner's assent and the institution's approval.
 - **No production access.** The research store is separate.
+- **The clean room is the default access model.** Investigators do not receive a
+  row-level extract. They run approved operations inside the enclave, and only
+  reviewed outputs leave it.
 - **Expiry is automatic**, with an audit event.
 - **Publication is limited to what was approved.**
 - **Declining has no academic consequence** and is not visible to the instructor
   as a performance signal.
+
+### Data clean rooms
+
+The research dataset is not a file that is handed over. It is a controlled
+environment with an approved analysis surface.
+
+| Control | Rule |
+|---|---|
+| Access | Named investigators only, per approved request |
+| Compute | Approved operations inside the enclave; no raw export |
+| Output | Reviewed before release; minimum cell size; no free text |
+| Row-level data | Forbidden by default; a separate, higher-tier approval is required to change that |
+| Re-identification | Tested against the request's excluded fields and cohort sizes |
+| Audit | Every query, output, and release is logged |
+| Expiry | Enclave and dataset destroyed at the stated retention |
+| Linkage | No joins to production data or external datasets without a new approval |
+
+A request may choose a lower-assurance model (a de-identified extract) only by
+declaring it explicitly and obtaining a separate approval from the institution
+and every learner. The default is the clean room.
+
 
 ## Data model sketch
 
@@ -177,6 +215,8 @@ Rules:
 | `research_requests` | id, version | No dataset until approvals |
 | `research_approvals` | request_id, course_id, actor, decision | Institutional and learner rows |
 | `research_datasets` | request_id | Separate store; expires |
+| `clean_room_sessions` | id, request_id, investigator | Enclave access, logged |
+| `research_outputs` | id, session_id, status | Reviewed before release |
 | Artifact purpose | artifact_id, purpose, course_id, mode | Enforced on query/export |
 
 ## Definition of done
@@ -193,5 +233,10 @@ Rules:
   course and an approval from **each** learner in it.
 - The export copies only the request's `data_fields`; excluded fields are
   rejected by test.
-- The dataset is destroyed at its stated retention, with an audit event.
+- Research defaults to a clean room; a row-level extract is refused unless a
+  separate approval names it.
+- Every clean-room query and output is logged, and an output is released only
+  after review.
+- The dataset and enclave are destroyed at the stated retention, with an audit
+  event.
 - Declining research or choosing Mode B/C has no effect on grading.
