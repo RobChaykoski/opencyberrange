@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-11-29T06:44:30+00:00.
+Generated from the live FastAPI application on 2026-11-29T07:29:18+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-11-29T06:44:30+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.61.5` |
-| Paths | 501 |
-| Operations | 560 |
-| Methods | DELETE 36, GET 297, PATCH 6, POST 189, PUT 32 |
+| Paths | 504 |
+| Operations | 565 |
+| Methods | DELETE 36, GET 299, PATCH 6, POST 191, PUT 33 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -326,6 +326,16 @@ share with an integrator.
 | GET | `/api/consent/types` | Available consent types | OAuth2PasswordBearer |
 | POST | `/api/consent/{consent_type}/grant` | Grant Consent | OAuth2PasswordBearer |
 | POST | `/api/consent/{consent_type}/revoke` | Revoke Consent | OAuth2PasswordBearer |
+
+### Course data
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/courses/{course_id}/consent` | Get My Consent | OAuth2PasswordBearer |
+| PUT | `/api/courses/{course_id}/consent` | Put My Consent | OAuth2PasswordBearer |
+| POST | `/api/courses/{course_id}/consent/withdraw` | Withdraw My Consent | OAuth2PasswordBearer |
+| GET | `/api/courses/{course_id}/data-contract` | Get Data Contract | OAuth2PasswordBearer |
+| POST | `/api/courses/{course_id}/data-contract` | Publish Data Contract | OAuth2PasswordBearer |
 
 ### Course planning
 
@@ -1204,6 +1214,11 @@ the application and are documented here for completeness.
 | DELETE | /api/courses/{course_id}/cohorts/{cohort_id} | Delete Cohort | OAuth2PasswordBearer |
 | PATCH | /api/courses/{course_id}/cohorts/{cohort_id} | Update Cohort | OAuth2PasswordBearer |
 | PUT | /api/courses/{course_id}/cohorts/{cohort_id}/members | Set Cohort Members | OAuth2PasswordBearer |
+| GET | /api/courses/{course_id}/consent | Get My Consent | OAuth2PasswordBearer |
+| PUT | /api/courses/{course_id}/consent | Put My Consent | OAuth2PasswordBearer |
+| POST | /api/courses/{course_id}/consent/withdraw | Withdraw My Consent | OAuth2PasswordBearer |
+| GET | /api/courses/{course_id}/data-contract | Get Data Contract | OAuth2PasswordBearer |
+| POST | /api/courses/{course_id}/data-contract | Publish Data Contract | OAuth2PasswordBearer |
 | POST | /api/courses/{course_id}/enroll-bulk | Enroll Students Bulk | OAuth2PasswordBearer |
 | DELETE | /api/courses/{course_id}/enroll/{user_id} | Remove Student | OAuth2PasswordBearer |
 | POST | /api/courses/{course_id}/exercise-sets | Create Set | OAuth2PasswordBearer |
