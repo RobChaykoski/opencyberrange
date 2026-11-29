@@ -60,6 +60,9 @@
     "deploy/systemd/ocr-labd.service": {
       "sha256": "d8c5e2c73f596d5e2dbdf8cbc533bfcd371a307842344d527e06ff9e3f25db68"
     },
+    "docs/ADAPTIVE-PLATFORM.md": {
+      "sha256": "7b90f6229f050120ae739036e2bce8476ba0f9937383ce2e8bcc844cb083d127"
+    },
     "docs/BEGINNER-HELP-COVERAGE.md": {
       "sha256": "865370351bd1fde85a62f5c6607b48763592c437ef898ce3a9427398f28d0772"
     },
@@ -73,7 +76,7 @@
       "sha256": "8511820b11e09e35455bf2e9d651344938f9c6af1470bed4eb70a612ca6af7e2"
     },
     "docs/INTERFACE-DESIGN-DECISIONS.md": {
-      "sha256": "0ffd579b97b3aaff111fb030aae40f5425beb31757b254b6cf6a396c97deafd8"
+      "sha256": "479f82be81cce6a0019b62d7da97e0c06b78e9630d8b6177780ba2dc7382dd95"
     },
     "docs/LANGUAGE-FOR-LEARNING.md": {
       "sha256": "4bafd3133d338dec643e92315ae6ac0e300a9c4b665494af660d5977b1e51dc7"
@@ -535,7 +538,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "7743268ffc9fb864b9c77af85c586e2a377a330e42aed5f789daa296208fdf07"
+      "sha256": "b9a202f1ad5a1ee0f0a89de82121e1a6f8de62bb0d45cb527516e4668452929c"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

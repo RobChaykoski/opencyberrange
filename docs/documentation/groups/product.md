@@ -8,11 +8,12 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-96 document(s) in this group.
+97 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
 | [About area](../../ABOUT-AREA.md) | `reference` | public | unreviewed |  | unset |
+| [An adaptive platform](../../ADAPTIVE-PLATFORM.md) | `reference` | internal | unreviewed |  | unset |
 | [AI Mentor](../../AI-MENTOR.md) | `design` | internal | unreviewed |  | unset |
 | [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Clean room (Release 6.6)](../../CLEAN-ROOM.md) | `reference` | internal | unreviewed |  | unset |

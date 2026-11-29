@@ -107,6 +107,16 @@ pathway is complete, never in a task.
 language excludes adult learners and second-language readers as effectively as a
 missing alt attribute.
 
+### D12. The platform outlives its vocabulary
+
+**Decision:** stable primitives (learner, evidence, artifact, consent, review) are
+separated from changing vocabularies (domains, pathways, role names, archive
+titles), which are versioned, deprecated rather than deleted, and reviewed once a
+year against the profession. See `ADAPTIVE-PLATFORM.md`.
+
+**Why:** if the content model is plural, the vocabulary must be able to change
+without invalidating evidence or rewriting a learner's history.
+
 ## What we will not do
 
 - No public ranking, leaderboard, or comparative score.
