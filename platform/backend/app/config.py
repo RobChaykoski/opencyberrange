@@ -43,6 +43,14 @@ class Settings(BaseSettings):
     # Dedicated key for report manifests. Empty falls back to JWT_SECRET with
     # domain separation. Keep it stable so old reports remain verifiable.
     REPORT_SIGNING_KEY: str = ""
+
+    # Local clean room (Release 6.6). The dataset is written under this root with
+    # mode 0600 and removed on close. Sharing to an external enclave is off until
+    # both the URL and the HMAC secret are set.
+    CLEANROOM_ROOT: str = ""
+    CLEANROOM_TTL_HOURS: int = 24
+    CLEANROOM_EXTERNAL_URL: str = ""
+    CLEANROOM_EXTERNAL_SECRET: str = ""
     
     # CORS - set via environment variable to match your domain
     CORS_ORIGINS: str = "https://localhost"
