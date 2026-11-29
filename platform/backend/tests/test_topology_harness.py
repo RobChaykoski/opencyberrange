@@ -76,6 +76,22 @@ def test_pilot_is_marked_and_protected_hosts_stay_off_the_student_bridge():
     assert definitions["host-b"]["labels"]["ocr_lab_net"] == "false"
 
 
+def test_credential_pivot_is_enforced_behind_the_web_server():
+    lab, compose = _lab("linux-4-1-credential-pivot-attack")
+    plan = harness.build_plan("linux-4-1-credential-pivot-attack", lab, compose)
+
+    assert plan["enforced"] is True
+    assert plan["direct"] == ["webserver"]
+    denials = {
+        (check["target"], check["port"])
+        for check in plan["checks"]
+        if check["context"] == "default" and check["expect"] == "blocked"
+    }
+    assert denials == {("dbserver", 22)}
+    positives = [check for check in plan["checks"] if check["why"].endswith("is internal")]
+    assert {check["context"] for check in positives} == {"tier:tier-db"}
+
+
 def test_plans_cover_every_protected_node():
     errors = []
     for plan in harness.all_plans():

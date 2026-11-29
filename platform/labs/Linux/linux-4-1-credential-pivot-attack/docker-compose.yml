@@ -1,3 +1,5 @@
+x-ocr-enforce-topology: true
+
 services:
   webserver:
     mem_limit: 512m
@@ -8,6 +10,9 @@ services:
     hostname: crestline-web
     labels:
       ip_offset: "12"
+    networks:
+      - default
+      - tier-db
     restart: unless-stopped
 
   dbserver:
@@ -18,5 +23,12 @@ services:
       dockerfile: Dockerfile
     hostname: crestline-db
     labels:
-      ip_offset: "34"
+      # The database is reachable only from the web server, so it claims no
+      # address on the student bridge.
+      ocr_lab_net: "false"
+    networks:
+      - tier-db
     restart: unless-stopped
+
+networks:
+  tier-db:

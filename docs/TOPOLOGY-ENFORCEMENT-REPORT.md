@@ -10,8 +10,8 @@ supposed to reach the target only through the preceding host. It is
 shares with the allowed peer.
 
 - Labs with topology edges: **18**
-- Labs with at least one enforced claim: **1**
-- Labs with at least one unenforced claim: **17**
+- Labs with at least one enforced claim: **2**
+- Labs with at least one unenforced claim: **16**
 
 ## Unenforced claims
 
@@ -20,7 +20,6 @@ shares with the allowed peer.
 | `forensics-2-2-topology-forensics-guided` | `router` -> `case-svc` | routed |
 | `forensics-2-3-topology-forensics-independent` | `router` -> `case-svc` | routed |
 | `forensics-2-3-topology-forensics-independent` | `router` -> `decoy` | routed |
-| `linux-4-1-credential-pivot-attack` | `webserver` -> `dbserver` | internal |
 | `linux-5-5-capstone-ctf` | `webfront` -> `appserver` | internal |
 | `linux-5-5-capstone-ctf` | `appserver` -> `datastore` | internal |
 | `linux-9-1-meridian-data-breach-assessment` | `webserver` -> `dbserver` | internal |
@@ -45,5 +44,6 @@ shares with the allowed peer.
 
 | Lab | Edge | Access |
 |---|---|---|
+| `linux-4-1-credential-pivot-attack` | `webserver` -> `dbserver` | internal |
 | `linux-4-3-three-hop-pivot` | `host-a` -> `host-b` | internal |
 | `linux-4-3-three-hop-pivot` | `host-b` -> `host-c` | internal |
