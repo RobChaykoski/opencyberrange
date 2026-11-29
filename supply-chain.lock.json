@@ -292,10 +292,10 @@
       "sha256": "5e773728234f776d387017e7fe46368a308fc80167c64ffdd6d2a46e86cf4b9e"
     },
     "platform/frontend/nginx-ssl.conf": {
-      "sha256": "db6c5344195f5fa0469669affb2c5aac40caac605eb1944503f2bc691938fe07"
+      "sha256": "95ee27f4e79cc525812e9df218a9508d35658f5efd161eae89541b0052c46181"
     },
     "platform/frontend/nginx.conf": {
-      "sha256": "cbf84904dec90a950915a4c4f475597108a26151f549cd0f7716d753e93c16e7"
+      "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
       "sha256": "dae0c0e34bf54fee972f4a1a51e2f466e2bff8a075be85919c6ab4f3cf1e2e6a"
@@ -304,7 +304,7 @@
       "sha256": "9733843656756c92e1df799a2caa8de90e271ecd44e020fb30dd1c3c201738c5"
     },
     "platform/frontend/security-headers.conf": {
-      "sha256": "dedacc7cf8e9ae24225045f3cb3c47a5f5fa3141cab22ce59fc9b51eff25053f"
+      "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
     },
     "platform/frontend/src/composables/useToolPanel.js": {
       "sha256": "cfef50f3e9bdfc884676416a186701cb742a1735a56af744fe227e4a3010bff2"

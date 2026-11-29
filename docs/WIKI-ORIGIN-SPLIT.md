@@ -1,9 +1,16 @@
 # Wiki origin split
 
-Status: **implemented. The TLS frontend's `:8443` split is used automatically
-when the `wiki_origin` setting is empty; a different wiki hostname is configured
-in Platform Settings.** The same-origin fallback (opaque sandbox plus an
-HttpOnly wiki cookie) remains for deployments without a second origin.
+Status: **split is opt-in. Same-origin `/wiki/` is the default; the platform no
+longer invents a `:8443` origin.** A split is configured explicitly in Platform
+Settings as a **certified hostname** (for example `https://wiki.example.edu`)
+that serves the same deployment.
+
+> **Why the automatic port split was removed (2026-11-29).** The TLS frontend
+> used to advertise `https://<host>:8443` whenever `wiki_origin` was empty. On a
+> proxied deployment that port bypassed the proxy and presented the container's
+> self-signed certificate. With HSTS, the browser refused the frame and offered
+> no bypass: `<platform-host>:8443` became unusable. The workbook must stay
+> behind the proxy, on the host and certificate the learner already trusts.
 
 ## Why
 

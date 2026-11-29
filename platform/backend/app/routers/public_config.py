@@ -11,7 +11,6 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.services.community_events import get_community_events
 from app.services.settings_service import get_setting_fresh
-from app.services.wiki_origin import split_origin
 
 router = APIRouter()
 
@@ -25,10 +24,12 @@ def public_config(request: Request, db: Session = Depends(get_db)):
     ).strip().lower() != "false"
     return JSONResponse(
         {
-            # A TLS frontend that serves the :8443 split announces it, so a
-            # fresh deployment does not depend on the admin setting to escape
-            # the opaque same-origin sandbox.
-            "wiki_origin": configured_origin or split_origin(request),
+            # Same-origin by default: the wiki is served under /wiki/ on the
+            # same host and certificate the SPA already uses. A split origin is
+            # used only when an administrator sets one explicitly, because a
+            # split needs its own trusted certificate and HSTS makes a
+            # certificate error impossible to bypass.
+            "wiki_origin": configured_origin,
             "require_approval": require_approval,
         },
         headers={"Cache-Control": "no-store"},
