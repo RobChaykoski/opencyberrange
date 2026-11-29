@@ -942,6 +942,46 @@ def record_payload(record: EvidenceRecord) -> dict:
     }
 
 
+def export_payload(record: EvidenceRecord) -> dict:
+    """A learner-owned record stripped of institutional-only fields.
+
+    Reviewer notes, raw answer text, learner identity, and reviewer identity
+    stay with the institution. The export keeps what a portfolio needs: what was
+    verified, when, at what confidence, and the artifact whose hash proves it.
+    """
+    reviews = sorted(record.reviews, key=lambda row: row.id or 0)
+    return {
+        "id": record.id,
+        "source_type": record.source_type,
+        "source_id": record.source_id,
+        "rubric": {"id": record.rubric_id, "version": record.rubric_version},
+        "status": record.status,
+        "confidence": record.confidence,
+        "collected_at": _iso(record.collected_at),
+        "artifact": (
+            {
+                "mime": record.artifact_mime,
+                "size": record.artifact_size,
+                "sha256": record.artifact_sha256,
+            }
+            if record.artifact_sha256
+            else None
+        ),
+        "competencies": [
+            {"competency_id": link.competency_id, "weight": link.weight}
+            for link in sorted(record.competencies, key=lambda row: row.id or 0)
+        ],
+        "reviews": [
+            {
+                "decision": review.decision,
+                "weighted_score": review.weighted_score,
+                "created_at": _iso(review.created_at),
+            }
+            for review in reviews
+        ],
+    }
+
+
 def ensure_append_only(connection) -> None:
     """Install the PostgreSQL guard that keeps evidence content immutable.
 

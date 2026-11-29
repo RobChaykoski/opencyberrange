@@ -127,7 +127,10 @@ marker; it is not organizational evidence.
 - Per-request research approval with full details to the institution and the
   learner, enforced field lists, a clean-room access model, a separate store, and
   automatic expiry.
-- Purpose-scoped access checks on evidence queries and exports.
+- Purpose-scoped access checks on evidence queries and exports. **Implemented
+  for the learner export:** `GET /api/evidence/export` refuses a purpose the
+  learner's course consent does not allow, names the purpose, and strips
+  institutional-only fields from what it returns.
 - Signed export for the portfolio and institutional record.
 - Redaction rules at capture.
 

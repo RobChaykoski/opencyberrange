@@ -491,6 +491,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/evidence/analytics` | Evidence Analytics Overview | OAuth2PasswordBearer |
 | `GET` | `/api/evidence/appeals/queue` | Appeal Queue | OAuth2PasswordBearer |
 | `POST` | `/api/evidence/appeals/{appeal_id}/decision` | Decide Appeal | OAuth2PasswordBearer |
+| `GET` | `/api/evidence/export` | Export Evidence | OAuth2PasswordBearer |
 | `GET` | `/api/evidence/queue` | Review Queue | OAuth2PasswordBearer |
 | `GET` | `/api/evidence/rubrics` | List Evidence Rubrics | OAuth2PasswordBearer |
 | `GET` | `/api/evidence/{evidence_id}` | Get Evidence | OAuth2PasswordBearer |
@@ -6884,6 +6885,26 @@ Accept or reject an appeal. Acceptance returns evidence to review.
 |---|---|---|---|
 | `decision` | string | yes |  |
 | `notes` | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/evidence/export`
+
+**Export Evidence**
+
+Export the learner's own evidence for one purpose in one course.  The course contract decides what may happen with the evidence. A purpose the learner has not granted is refused with the reason, never quietly dropped. Institutional-only fields (reviewer notes, raw answer text, learner identity) are not part of a portfolio export.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `course_id` | query | integer | yes |  |
+| `purpose` | query | string | no |  |
 
 **Responses**
 
