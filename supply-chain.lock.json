@@ -204,6 +204,9 @@
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
     },
+    "platform/backend/app/routers/campaigns.py": {
+      "sha256": "6c10800abc3f85d8f110f7f33f146488ad32d43549a6df759dce9ee1fabd8fd5"
+    },
     "platform/backend/app/security/permissions.yaml": {
       "sha256": "8df4a537d137d826dbad3e333c09a02ac87a8ec281cf40c1dc3767b418ca0404"
     },
@@ -215,6 +218,9 @@
     },
     "platform/backend/app/services/campaign_state.py": {
       "sha256": "c9677d4d2a36fd4c39193f80567f07d61e60db473eb255a8e7a41fcbfa35cc7d"
+    },
+    "platform/backend/app/services/campaigns.py": {
+      "sha256": "6d9d90f61a5431bb114168a88605a90c3c9af331b932ec6e93a8bfe4c61c1f16"
     },
     "platform/backend/app/services/competency_contract_integrity.py": {
       "sha256": "64ad764762d67bd567c699db6c57183ecfa11332d01b9304de17f225fd9d8826"
@@ -463,7 +469,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "3b666105ccf341d8a3f64a1448ab27d563b3a216ec7b7f0e58bc442f057e47d5"
+      "sha256": "9fcc56bf957ed9a357c3754a74fd7895b1bb3a11cd4805551e4eb25ea82b5ceb"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
