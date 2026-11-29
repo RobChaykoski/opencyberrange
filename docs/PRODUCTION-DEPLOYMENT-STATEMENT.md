@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.62.0 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.62.0` on production and development |
+| Alembic | **`0072_research_requests` (head)**; migrations `0071` and `0072` applied |
+| New tables | `course_data_contracts`, `learner_consents`, `research_requests`, `research_approvals` present on both hosts |
+| Health | Production and development backend/frontend containers `healthy` |
+| Endpoints | `/api/courses/{id}/data-contract` and `/consent` return 401 unauthenticated |
+| Change scope | Evidence provenance, per-course contract and consent, artifact retention, research approvals, and the 7.1 journey contract |
+| Pre-deploy backup (production) | `~/backups/ocr-backup-20261129-122230.dump` |
+| Pre-deploy backup (development) | `~/opencyberrange/.backups/20261129_121544` |
+| Rollback images | `opencyberrange-backend:pre-v5.62.0`, `ocr-frontend:pre-v5.62.0` on production |
+
+Three labs changed content with the journey block and need one re-attestation
+each: `linux-1-1-ssh-service-detection`, `linux-1-5-nse-script-enumeration`,
+`linux-2-1-ssh-basic-login`.
+
 ## 5.61.5 deployment verification
 
 | Check | Result |
