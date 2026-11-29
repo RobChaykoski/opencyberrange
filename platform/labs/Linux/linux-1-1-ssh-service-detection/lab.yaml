@@ -70,6 +70,34 @@ flag_path: "/root/flag.txt"
 flag_service: "target"
 flag_command: ["python3", "-u", "/opt/ssh-server/ssh_server.py"]
 
+journey:
+  campaign: linux-exposure-to-response
+  stage: discover
+  sequence: 1
+  produces:
+    - artifact_type: asset_record
+      competency: NET-031
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: asset
+      field: discovery_status
+      value: verified
+  unlocks:
+    all_of:
+      - artifact_type: asset_record
+        status: accepted
+  carry_forward:
+    - asset.hostname
+    - asset.ip_address
+    - service.port
+    - service.product
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain
+
 hints:
   - text: |
       **SSH (Secure Shell)** is the primary protocol for secure remote access to Linux/Unix systems. It provides encrypted communication and authentication for system administration.

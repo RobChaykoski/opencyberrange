@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "42fd62044e5c22c6b5cb244e76947051737b0d63d0b8e9ee539ad90eb2c3e675"
+      "sha256": "175c44fb5ae0f711ab4bb2d1f05b313e8b9c2717d059a0ee271d13ee05f51c97"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -68,6 +68,9 @@
     },
     "platform/backend/app/data/attack-techniques.yaml": {
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
+    },
+    "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
+      "sha256": "6e1aef0ced36094904883e480cbe6e4f4e43c222525e9f70fb53762cca4f20d2"
     },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
       "sha256": "61c3577c30ae111b572e2593b691e7aed32c05f327eeda0cd44c76dd60c27c23"
@@ -177,6 +180,9 @@
     "platform/backend/app/data/external-targets.yaml": {
       "sha256": "97a2e8374f7ea624e397a972afa75747c253d6add702debf5dd8568557828040"
     },
+    "platform/backend/app/data/journey-registry.yaml": {
+      "sha256": "44325bcda5b2b15b3b76fc831211442393861a377c51fce848ae83d99449067b"
+    },
     "platform/backend/app/data/lab-outcomes.yaml": {
       "sha256": "b1350326dc3b3553aa3988eef2349abe22246f332cf25e0f2b181ca2d9d0f5d1"
     },
@@ -193,7 +199,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "aa7952e7672c0d8156854c8eaffd421cb87f57a2173d6a96d6d3602bab35d241"
+      "sha256": "eb2e4ba0ca891fe3ca7ebf7c0394277c014e7e7abd0d46bfd4b1efd173702b0b"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -232,7 +238,7 @@
       "sha256": "7652ebdf6731389ae050422cfa00d28927397a99702f68780d962edbf66b1dbf"
     },
     "platform/backend/lab_metadata.schema.json": {
-      "sha256": "b11e5780f59a892ed5c0621cb1f7d21c2f4071ce2f534b9d5165abf04f230d26"
+      "sha256": "91f15cd7ab773117fc3f9a13a7de8c735248b14e2bffd11ec3863b611f5c577e"
     },
     "platform/backend/pyproject.toml": {
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
@@ -454,7 +460,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "214280c7889fae43e6bb6e5462671558a64c4dd9f31bf70bfb268a29bdc9a9eb"
+      "sha256": "8ac0ecf080ce2fa8436ba26216f0e62c70429e66890436231398b4ea16f44dc8"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -668,7 +674,7 @@
       ]
     },
     "linux-1-1-ssh-service-detection": {
-      "content_hash": "f83fc3563b17cbb0f81a4607a9ba940bdf8f9064759c268d1c9356f35411394f",
+      "content_hash": "bca027967bfa2e357d39f6e007474a857bed615d3df679fd527e99abfb41ff64",
       "services": [
         "target"
       ]
@@ -692,7 +698,7 @@
       ]
     },
     "linux-1-5-nse-script-enumeration": {
-      "content_hash": "b78ed473dfc7a1d31b83614cee77c10fb12cd16a016065737e08ea6494afa21e",
+      "content_hash": "1c63cf117e39d2ec65d9444022bff897f6904de2e09f82eddb1b49a600e5bdc5",
       "services": [
         "target"
       ]
@@ -718,7 +724,7 @@
       ]
     },
     "linux-2-1-ssh-basic-login": {
-      "content_hash": "58e3768d82e913615d2e2c2d8d890d3bb24792d0e76dc50708879c3c49c8880f",
+      "content_hash": "dfe5fd481a550e69c9d9752c08d75515470032bf3dbe82d3c288a44d119a1de4",
       "services": [
         "target"
       ]

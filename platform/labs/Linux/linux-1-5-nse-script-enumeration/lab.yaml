@@ -81,6 +81,37 @@ flag_service: "target"
 flag_owner: "student:student"
 flag_command: ["/usr/sbin/sshd", "-D", "-e"]
 
+journey:
+  campaign: linux-exposure-to-response
+  stage: discover
+  sequence: 4
+  consumes:
+    - artifact_type: asset_record
+      competency: NET-031
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: configuration_assessment
+      competency: NET-033
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: asset
+      field: ssh_assessment_status
+      value: assessed
+  unlocks:
+    all_of:
+      - artifact_type: configuration_assessment
+        status: accepted
+  carry_forward:
+    - evidence.host_key_fingerprint
+    - service.authentication_methods
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain
+
 hints:
   - text: |
       **NSE (Nmap Scripting Engine)** provides advanced enumeration capabilities:

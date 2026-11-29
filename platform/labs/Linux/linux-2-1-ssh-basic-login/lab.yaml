@@ -93,6 +93,37 @@ flag_service: "target"
 flag_command: ["/entrypoint.sh"]
 flag_owner: "financecorp:financecorp"
 
+journey:
+  campaign: linux-exposure-to-response
+  stage: assess
+  sequence: 1
+  consumes:
+    - artifact_type: configuration_assessment
+      competency: NET-033
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: account_inventory
+      competency: LIN-005
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: identity
+      field: access_status
+      value: authenticated
+  unlocks:
+    all_of:
+      - artifact_type: account_inventory
+        status: accepted
+  carry_forward:
+    - asset.hostname
+    - identity.group_membership
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain
+
 hints:
   - text: |
       **SSH Authentication** is the gateway to Linux system access:

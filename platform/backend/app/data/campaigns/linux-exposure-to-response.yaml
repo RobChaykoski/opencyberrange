@@ -1,0 +1,64 @@
+id: linux-exposure-to-response
+title: Linux Exposure to Response
+version: 1.0.0
+
+# The first connected journey. Stage 1 establishes the surface; each later
+# stage exists because the previous one left a question open. See
+# docs/CONNECTED-JOURNEYS.md for the narrative rule.
+
+stages:
+  - id: discover
+    title: Establish the Attack Surface
+    labs:
+      - linux-1-1-ssh-service-detection
+      - linux-1-2-multi-service-discovery
+      - linux-1-4-non-standard-port-discovery
+      - linux-1-5-nse-script-enumeration
+      - linux-1-6-version-vulnerability-identification
+
+  - id: assess
+    title: Authenticated Assessment
+    labs:
+      - linux-2-1-ssh-basic-login
+      - linux-2-3-ssh-file-discovery
+      - linux-2-5-ssh-history-analysis
+
+  - id: expand
+    title: Access Expansion
+    labs:
+      - linux-2-7-smb-share-enumeration
+      - linux-2-10-snmp-breadcrumb-trail
+      - linux-3-2-password-hash-cracking
+      - linux-3-4-hash-relay
+
+  - id: escalate
+    title: Privilege and Lateral Movement
+    labs:
+      - linux-2-6-ssh-privilege-escalation
+      - linux-3-3-suid-maze
+      - linux-4-1-credential-pivot-attack
+      - linux-4-3-three-hop-pivot
+
+  - id: respond
+    title: Detection and Response
+    labs:
+      - linux-5-4-suricata-live-detection
+      - linux-5-6-brute-force-detection
+
+completion:
+  required_competencies:
+    - NET-031
+    - NET-033
+    - LIN-005
+    - LIN-011
+    - LIN-021
+
+persistent_state:
+  - assets
+  - services
+  - identities
+  - findings
+  - evidence_index
+  - attack_path
+  - detection_coverage
+  - unresolved_questions
