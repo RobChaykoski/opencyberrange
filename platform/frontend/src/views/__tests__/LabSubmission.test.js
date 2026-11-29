@@ -127,6 +127,45 @@ describe('LabSubmission', () => {
     expect(wrapper.text()).toContain('Attempt 1')
   })
 
+  it('saves the draft before submitting when nothing has been saved yet', async () => {
+    loadAsNewDraft()
+    put.mockResolvedValue({
+      data: submission({
+        id: 4,
+        verdict: 'compromise',
+        notebook: { finding: 'Beacon to c2.test' },
+      }),
+    })
+    post.mockResolvedValue({
+      data: submission({
+        id: 4,
+        status: 'submitted',
+        attempt_count: 1,
+        verdict: 'compromise',
+        notebook: { finding: 'Beacon to c2.test' },
+        submitted_at: '2026-11-29T10:00:00',
+      }),
+    })
+
+    const wrapper = mount(LabSubmission)
+    await flushPromises()
+
+    await wrapper.get('[data-field="notebook-finding"]').setValue('Beacon to c2.test')
+    await wrapper.get('[data-field="verdict"]').setValue('compromise')
+
+    const submitButton = wrapper
+      .findAll('button')
+      .find((button) => button.text().includes('Submit for grading'))
+    await submitButton.trigger('click')
+    await flushPromises()
+
+    expect(put).toHaveBeenCalledTimes(1)
+    expect(put.mock.calls[0][0]).toBe('/labs/12/submission')
+    expect(post).toHaveBeenCalledWith('/labs/12/submission/submit')
+    expect(wrapper.text()).toContain('Submitted for grading.')
+    expect(wrapper.text()).not.toContain('No submission found')
+  })
+
   it('shows the flag-only notice and locks a graded submission', async () => {
     get.mockImplementation((url) => {
       if (url === '/labs/12/submission/requirements') {
