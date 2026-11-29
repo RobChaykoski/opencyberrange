@@ -1,5 +1,5 @@
 {
-  "total": 5637,
+  "total": 5641,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -52,7 +52,7 @@
     "src/components/QuestionBankAdmin.vue": 17,
     "src/components/QuizNavigation.vue": 8,
     "src/components/QuizQuestionDots.vue": 1,
-    "src/components/RangeBox.vue": 39,
+    "src/components/RangeBox.vue": 41,
     "src/components/ReauthDialog.vue": 6,
     "src/components/RoleReadinessPanel.vue": 36,
     "src/components/SecurityCenter.vue": 193,
@@ -111,7 +111,7 @@
     "src/views/Surveys.vue": 34,
     "src/views/ThreatAwareness.vue": 37,
     "src/views/Tools.vue": 21,
-    "src/views/TrackDetail.vue": 171,
+    "src/views/TrackDetail.vue": 173,
     "src/views/VerifyCertificate.vue": 63,
     "src/views/WorkbookAnswers.vue": 27,
     "src/views/WorkbooksLanding.vue": 6,
