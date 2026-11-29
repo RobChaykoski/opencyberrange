@@ -80,7 +80,10 @@ A lab marked `x-ocr-enforce-topology` must satisfy all of:
 5. The lab's `topology` edges are consistent with the graph: an `internal` edge
    `A -> B` has a tier network whose only members are `A`, `B`, and any
    router/forwarder explicitly declared between them.
-6. Every declared node's `ip_offset` maps to a compose service.
+6. Every declared node maps to a compose service. A service on the student
+   bridge is matched by its `ip_offset`; a service kept off the bridge
+   (`ocr_lab_net: "false"`) must not claim an address and is matched by service
+   name instead.
 
 `scripts/check-lab-topology.py --check` enforces 1-4 and 6 for marked labs and
 validates the metadata contract for all labs. `--audit` reports unenforced
