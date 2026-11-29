@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 28 November 2026
+**Statement date:** 29 November 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,21 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.61.5 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.61.5` on production and development |
+| Alembic | **`0070_lab_submissions` (head)**; the 6.5 migration is not in this release |
+| Health | Production and development backend/frontend containers `healthy` |
+| Change scope | Exam mode, ATT&CK validation, notebook guidance and links, submit-save fix, unclickable email addresses, the SWOCTS wallpaper, and the re-attested contract manifest |
+| Contract coverage | **223 of 223 reviewed** |
+| NICE mapping | **223 of 223** reviewed |
+| Wallpaper | Branded `opencyberrange/rangebox:lite` built on both hosts |
+| Pre-deploy backup (production) | `~/backups/ocr-backup-20261129-065705.dump` |
+| Pre-deploy backup (development) | `~/opencyberrange/.backups/20261129_064654` |
+| Rollback images | `opencyberrange-backend:pre-v5.61.5`, `ocr-frontend:pre-v5.61.5` on production |
 
 ## 5.61.3 deployment verification
 
