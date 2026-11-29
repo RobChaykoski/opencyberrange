@@ -9,6 +9,20 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.61.3 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.61.3` on production and development |
+| Alembic | **`0070_lab_submissions` (head)** |
+| Health | Production and development backend/frontend containers `healthy` |
+| Change scope | Kasm clipboard bridge (5.61.2) and the EICAR flag/hint fix (5.61.3) |
+| EICAR render plan | **None**; the lab tree no longer declares `flag_path`, so the archive flag and the grader agree |
+| Registered labs | Production **223**, development **232** |
+| Pre-deploy backup (production) | `~/backups/ocr-backup-20261129-052347.dump` |
+| Pre-deploy backup (development) | `~/opencyberrange/.backups/20261129_051741` |
+| Rollback images | `opencyberrange-backend:pre-v5.61.3`, `ocr-frontend:pre-v5.61.3` on production |
+
 ## 5.61.1 deployment verification
 
 | Check | Result |
