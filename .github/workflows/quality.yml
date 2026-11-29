@@ -76,6 +76,9 @@ jobs:
       - name: Validate the lab topology contract
         run: python scripts/check-lab-topology.py --check
 
+      - name: Validate the topology harness plan
+        run: python scripts/topology_harness.py --check
+
       - name: Validate the connected-journey contract
         run: python scripts/validate-journeys.py --check
 

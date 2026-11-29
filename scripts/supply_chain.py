@@ -176,6 +176,7 @@ COVERED_FILES = [
     "scripts/check-wiki-csp-hashes.py",
     "scripts/check-lab-counts.py",
     "scripts/check-lab-topology.py",
+    "scripts/topology_harness.py",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",
     "scripts/retention-dispose.py",
