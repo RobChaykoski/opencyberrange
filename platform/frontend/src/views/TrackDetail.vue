@@ -741,6 +741,25 @@
                       Start with VPN
                     </button>
                   </div>
+                  <details class="launch-help">
+                    <summary>First time here?</summary>
+                    <ul>
+                      <li>
+                        Work in the <strong>RangeBox desktop</strong>, not your own
+                        laptop. It is already on the lab network.
+                      </li>
+                      <li>
+                        Open the <strong>Desktop</strong> tab and type commands into the
+                        terminal inside it.
+                      </li>
+                      <li>
+                        Target <strong>hostnames</strong> are listed in the
+                        <strong>Briefing</strong> tab. A flag looks like
+                        <code>OCR{...}</code> and is submitted in the
+                        <strong>Flag</strong> section.
+                      </li>
+                    </ul>
+                  </details>
                 </template>
               </div>
             </section>
@@ -5898,6 +5917,29 @@ watch(timeRemaining, (val) => {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.6rem;
+}
+
+.launch-help {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+}
+
+.launch-help summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.launch-help ul {
+  margin: 0.45rem 0 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
 }
 
 /* RangeBox launch bar (moved to VPN connection page) */
