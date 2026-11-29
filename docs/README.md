@@ -78,6 +78,7 @@ group, a label set, a review cadence, and a storage/retention class.
 - [Monitoring and the dead-man switch](MONITORING.md)
 - [Curriculum review backlog](CURRICULUM-REVIEW-BACKLOG.md)
 - [Curriculum revision plan](CURRICULUM-REVISION-PLAN.md)
+- [Connected journeys](CONNECTED-JOURNEYS.md)
 - [Release 6.5 evidence retention](RELEASE-6.5-EVIDENCE-RETENTION.md)
 - [Course data contract and consent](COURSE-DATA-CONTRACT.md)
 - [Lab revision acceptance tests](LAB-REVISION-ACCEPTANCE-TESTS.md)

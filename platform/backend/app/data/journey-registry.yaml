@@ -1,0 +1,56 @@
+# Connected-journey vocabulary (Release 7.1).
+#
+# Labs declare what they consume and produce using these names. The validator
+# rejects an unknown artifact type, state field, or campaign so a typo cannot
+# silently break the chain.
+
+artifact_types:
+  - asset_record
+  - service_inventory
+  - configuration_assessment
+  - vulnerability_research
+  - account_inventory
+  - secrets_inventory
+  - credential_lineage
+  - privilege_finding
+  - attack_path
+  - detection_coverage
+  - evidence_index
+  - security_finding
+  - remediation_plan
+  - timeline
+  - unresolved_question
+  - scan_evidence
+  - authentication_result
+
+state_entities:
+  asset:
+    - hostname
+    - ip_address
+    - discovery_status
+    - exposure_status
+    - ssh_assessment_status
+  service:
+    - port
+    - product
+    - version
+    - authentication_methods
+    - identity_status
+  identity:
+    - access_status
+    - privilege_status
+    - group_membership
+  credential:
+    - validation_status
+    - rotation_status
+    - scope
+  evidence:
+    - host_key_fingerprint
+    - artifact_hash
+  campaign:
+    - stage_status
+
+campaigns:
+  linux-exposure-to-response:
+    title: Linux Exposure to Response
+    version: 1.0.0

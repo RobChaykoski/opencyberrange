@@ -283,6 +283,7 @@
     "minor_safe_defaults": {
       "type": "boolean"
     },
+    "journey": {"$ref": "#/$defs/journey"},
     "topology": {
       "type": "object",
       "additionalProperties": false,
@@ -454,6 +455,98 @@
         "ip_offset": {"type": "string", "pattern": "^\\d+$"},
         "hostname": {"type": "string", "minLength": 1},
         "description": {"type": "string", "minLength": 1}
+      }
+    },
+    "journey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["campaign", "stage", "sequence", "produces"],
+      "properties": {
+        "campaign": {"type": "string", "minLength": 1},
+        "stage": {"type": "string", "minLength": 1},
+        "sequence": {"type": "integer", "minimum": 1},
+        "consumes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/journey_artifact"}
+        },
+        "produces": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/journey_artifact"}
+        },
+        "state_changes": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/journey_state_change"}
+        },
+        "unlocks": {"$ref": "#/$defs/journey_unlocks"},
+        "carry_forward": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        },
+        "reset_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "infrastructure": {"enum": ["recreate", "retain"]},
+            "campaign_state": {"enum": ["retain", "reset"]},
+            "learner_evidence": {"enum": ["retain", "reset"]}
+          }
+        }
+      }
+    },
+    "journey_artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_type"],
+      "properties": {
+        "artifact_type": {"type": "string", "minLength": 1},
+        "competency": {"type": "string", "minLength": 1},
+        "required": {"type": "boolean"},
+        "minimum_verification": {
+          "enum": ["automated", "instructor_review", "peer_review"]
+        },
+        "verification": {
+          "type": "array",
+          "items": {
+            "enum": ["automated", "instructor_review", "peer_review"]
+          }
+        }
+      }
+    },
+    "journey_state_change": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity", "field", "value"],
+      "properties": {
+        "entity": {"type": "string", "minLength": 1},
+        "field": {"type": "string", "minLength": 1},
+        "value": {"type": "string", "minLength": 1}
+      }
+    },
+    "journey_unlocks": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "all_of": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/journey_condition"}
+        },
+        "any_of": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/journey_condition"}
+        }
+      }
+    },
+    "journey_condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "artifact_type": {"type": "string", "minLength": 1},
+        "status": {"enum": ["accepted", "submitted"]},
+        "competency": {"type": "string", "minLength": 1},
+        "minimum_level": {
+          "enum": ["introduced", "practiced", "demonstrated"]
+        }
       }
     }
   }
