@@ -96,6 +96,17 @@ collapsible *Briefing / Submit* sheet; no horizontal scrolling, no tiny tabs.
 **Decision:** status uses text plus icon plus colour (lock, warning, success).
 This also satisfies the accessibility gate.
 
+### D11. Instructions are literal; the archive is poetic
+
+**Decision:** instructional text follows `LANGUAGE-FOR-LEARNING.md` — plain
+language, defined terms, no idiom, slang, memes, or heroic framing, one name for
+one thing, grade 9–10 reading level. The 2040 archive voice appears only after a
+pathway is complete, never in a task.
+
+**Why:** comprehension is the first accessibility barrier. Generation-specific
+language excludes adult learners and second-language readers as effectively as a
+missing alt attribute.
+
 ## What we will not do
 
 - No public ranking, leaderboard, or comparative score.

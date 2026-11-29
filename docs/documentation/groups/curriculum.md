@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-94 document(s) in this group.
+95 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -65,6 +65,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Lab QA pipeline](../../LAB-QA-PIPELINE.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab revision acceptance tests](../../LAB-REVISION-ACCEPTANCE-TESTS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab submission object](../../LAB-SUBMISSION-OBJECT.md) | `reference` | internal | unreviewed |  | unset |
+| [Language for learning](../../LANGUAGE-FOR-LEARNING.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner archetypes](../../LEARNER-ARCHETYPES.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner Development Vector (LDV)](../../LEARNER-DEVELOPMENT-VECTOR.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner-visible scores](../../LEARNER-VISIBLE-SCORES.md) | `reference` | internal | unreviewed |  | unset |

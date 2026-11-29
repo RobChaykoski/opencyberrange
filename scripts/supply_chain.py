@@ -197,6 +197,7 @@ COVERED_FILES = [
     "docs/GRADUATION-AND-CONTRIBUTION.md",
     "docs/SKILLS-TRANSCRIPT.md",
     "docs/skills-transcript.schema.json",
+    "docs/LANGUAGE-FOR-LEARNING.md",
     "docs/INTERFACE-DESIGN-DECISIONS.md",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",
