@@ -130,10 +130,19 @@ the contradictory `internal` edge was removed and the lab is left genuinely
 direct. Its steps were already written against the exposed service.
 
 The same contradiction exists in `linux-5-5-capstone-ctf` and
-`linux-5-7-black-box-ctf`, where every host is also declared direct. Those are
-capstone assessments: deciding whether each becomes a real chain (which needs
-forwarding on the intermediate hosts) or an exposure assessment like 9-1 is a
-curriculum decision, not a metadata edit.
+`linux-5-7-black-box-ctf`, where every host is also declared direct. The
+capstone's two internal edges were removed for now, so its metadata matches what
+the learner faces: every host is exposed. `linux-5-7-black-box-ctf` claims no
+chain at all. Turning either into a real chain needs a foothold or a forwarder
+on an HTTP-only entry host and a rewrite of the assessment steps, so it is
+recorded as a curriculum follow-up rather than done silently.
+
+`linux-midterm-2-full-penetration-test` and
+`linux-midterm-3-blind-penetration-test` have the same shape: the core/backend
+host is declared direct **and** internal from the perimeter. Because these are
+exam labs, the metadata was left untouched; the follow-up is to design the chain
+and adjust the exam brief together, not to change what the exam measures
+mid-cycle.
 
 ## Harness
 
