@@ -334,6 +334,17 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/badges/issuer/jwks` | Issuer Jwks | Public |
 | `GET` | `/api/badges/mine` | My Badges | OAuth2PasswordBearer |
 | `POST` | `/api/badges/{badge_id}/consent` | Badge Consent | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns` | List Campaigns | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns/{campaign_id}` | Get Campaign | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/artifacts` | Record Artifact | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns/{campaign_id}/cohort` | Campaign Cohort | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/complete` | Complete Campaign | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns/{campaign_id}/instance` | Get Instance | OAuth2PasswordBearer |
+| `GET` | `/api/campaigns/{campaign_id}/labs/{slug}/access` | Lab Access | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/questions` | Create Question | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/questions/{question_id}/resolve` | Resolve Campaign Question | OAuth2PasswordBearer |
+| `POST` | `/api/campaigns/{campaign_id}/start` | Start Campaign | OAuth2PasswordBearer |
+| `PUT` | `/api/campaigns/{campaign_id}/state` | Put State | OAuth2PasswordBearer |
 | `POST` | `/api/capstones/plan` | Capstone Plan | OAuth2PasswordBearer |
 | `GET` | `/api/capstones/plans` | List Capstone Plans | OAuth2PasswordBearer |
 | `POST` | `/api/capstones/plans` | Save Capstone Plan | OAuth2PasswordBearer |
@@ -3702,6 +3713,237 @@ Chapter directories of a course wiki this user may open right now.  Feeds the wo
 - `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
 
+## Campaigns
+
+### `GET /api/campaigns`
+
+**List Campaigns**
+
+The campaign catalogue, with each stage and its labs.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `GET /api/campaigns/{campaign_id}`
+
+**Get Campaign**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/artifacts`
+
+**Record Artifact**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `app__routers__campaigns__ArtifactIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `artifact_type` | string | yes |  |
+| `competency` | string or null | no |  |
+| `source_lab` | string or null | no |  |
+| `evidence_id` | integer or null | no |  |
+| `payload` | object | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/campaigns/{campaign_id}/cohort`
+
+**Campaign Cohort**
+
+Instructor view: one row per learner run, no lab-level surveillance.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/complete`
+
+**Complete Campaign**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/campaigns/{campaign_id}/instance`
+
+**Get Instance**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/campaigns/{campaign_id}/labs/{slug}/access`
+
+**Lab Access**
+
+Whether the learner may enter a lab, and every condition still missing.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+| `slug` | path | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/questions`
+
+**Create Question**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `QuestionIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `question` | string | yes |  |
+| `created_by_lab` | string or null | no |  |
+| `resolution_lab` | string or null | no |  |
+| `required_evidence` | array[string] | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/questions/{question_id}/resolve`
+
+**Resolve Campaign Question**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+| `question_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `ResolveIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `status` | string | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/campaigns/{campaign_id}/start`
+
+**Start Campaign**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `PUT /api/campaigns/{campaign_id}/state`
+
+**Put State**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `campaign_id` | path | string | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `StateIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `entity` | string | yes |  |
+| `field` | string | yes |  |
+| `value` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
 ## Capstones
 
 ### `POST /api/capstones/plan`
@@ -6463,7 +6705,7 @@ Record evidence from a reviewed rubric and competency contract.  Replaying the s
 | `provenance_version` | string or null | no |  |
 | `visibility` | string | no |  |
 | `formula_version` | string | no |  |
-| `artifact` | `ArtifactIn` or null | no |  |
+| `artifact` | `app__routers__evidence__ArtifactIn` or null | no |  |
 
 **Responses**
 

@@ -125,6 +125,37 @@ capacity.
 - The organization gains assets, findings, controls, and coverage; the learner
   gains a portfolio.
 
+## Campaign API (7.2)
+
+`/api/campaigns` is the learner's run of a campaign. Every route requires an
+authenticated user; the cohort route requires course staff.
+
+| Route | Purpose |
+|---|---|
+| `GET /api/campaigns` | catalogue: stages, labs, completion, persistent state |
+| `GET /api/campaigns/{id}` | manifest plus my instance, if started |
+| `POST /api/campaigns/{id}/start` | start or resume; one active run per learner |
+| `GET /api/campaigns/{id}/instance` | state, artifacts, questions |
+| `POST /api/campaigns/{id}/artifacts` | accept an artifact with optional lab, competency, evidence |
+| `PUT /api/campaigns/{id}/state` | set one entity/field value |
+| `POST /api/campaigns/{id}/questions` | record the question a lab leaves open |
+| `POST /api/campaigns/{id}/questions/{qid}/resolve` | close it as resolved or abandoned |
+| `GET /api/campaigns/{id}/labs/{slug}/access` | `allowed` plus every missing condition |
+| `POST /api/campaigns/{id}/complete` | close the run once every competency is demonstrated |
+| `GET /api/campaigns/{id}/cohort` | staff: one row per learner, counts only |
+
+Rules the server enforces:
+
+- artifact types and state fields must exist in `journey-registry.yaml`;
+- a source lab must be in the campaign, and evidence must belong to the learner;
+- artifact payloads are capped at 8 KB — link evidence instead of copying it;
+- completion requires every competency in the manifest's `completion` block;
+- the cohort view returns counts and stage, never keystrokes, screens, or
+  container state.
+
+A lock is never explained as "locked": the access route returns the specific
+artifact or competency still missing.
+
 ## Validation
 
 `scripts/validate-journeys.py --check` fails CI when:
@@ -142,7 +173,8 @@ manifests live in `platform/backend/app/data/campaigns/`.
 - **6.5** supplies the artifact record, consent, retention, and research
   boundary this contract refers to.
 - **7.1 contract** (this document) is implemented.
-- **7.2 campaign state** persists accepted artifacts and evaluates unlocks.
+- **7.2 campaign state** persists accepted artifacts and evaluates unlocks; the
+  data model and API are implemented, the UI is not.
 - **7.3 tickets and capacity** adds the board and the capacity ledger.
 - **7.4** converts the remaining Linux chain labs and wires the first defensive
   follow-up.
