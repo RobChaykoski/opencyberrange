@@ -559,6 +559,10 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/instructor/overview` | Instructor Overview | OAuth2PasswordBearer |
 | `GET` | `/api/instructor/stats` | Instructor Stats | OAuth2PasswordBearer |
 | `GET` | `/api/instructor/tracks-and-levels` | List Tracks And Levels | OAuth2PasswordBearer |
+| `GET` | `/api/issues` | List Issues | OAuth2PasswordBearer |
+| `POST` | `/api/issues` | Report Issue | OAuth2PasswordBearer |
+| `GET` | `/api/issues/mine` | My Issues | OAuth2PasswordBearer |
+| `PATCH` | `/api/issues/{issue_id}` | Set Status | OAuth2PasswordBearer |
 | `GET` | `/api/journeys` | List Journeys | OAuth2PasswordBearer |
 | `GET` | `/api/journeys/mine` | My Journey | OAuth2PasswordBearer |
 | `PUT` | `/api/journeys/mine` | Choose Journey | OAuth2PasswordBearer |
@@ -8801,6 +8805,85 @@ OIDC third-party initiated login from the LMS (form POST).
 **Responses**
 
 - `200`: Successful Response
+
+## Lab issues
+
+### `GET /api/issues`
+
+**List Issues**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `status` | query | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/issues`
+
+**Report Issue**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Request body** (`application/json`)
+
+**Schema:** `IssueIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `lab_slug` | string | yes |  |
+| `step` | string or null | no |  |
+| `category` | string | no |  |
+| `message` | string | yes |  |
+| `is_anonymous` | boolean | no |  |
+| `course_id` | integer or null | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/issues/mine`
+
+**My Issues**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `PATCH /api/issues/{issue_id}`
+
+**Set Status**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `issue_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `StatusIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `status` | string | yes |  |
+| `note` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ## Lab submissions
 
