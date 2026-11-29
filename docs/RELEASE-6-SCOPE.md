@@ -6,6 +6,14 @@ localization remain. This page is the scope contract for the release; the signed
 tag and [`versions.yaml`](../versions.yaml) remain the source of truth for the
 current release.
 
+## 6.5 merge
+
+Long-term evidence retention is a **6.x increment**, not Release 7. It gives the
+organization its memory - provenance, verification, sensitivity, retention, and
+destination for every accepted artifact - and Release 7's journeys and tickets
+build on it. Design and definition of done:
+[Release 6.5 evidence retention](RELEASE-6.5-EVIDENCE-RETENTION.md).
+
 Release 5 proved the teaching loop: 223 labs, a competency contract for every
 lab, deterministic flag scoring, Cyber DNA v3, and a single-host deployment that
 two campuses can run. Release 6 makes that loop **institution-grade**. It turns
