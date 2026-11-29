@@ -7,7 +7,7 @@ and access failures without changing the human-readable ``detail``.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, Query, Response
 from pydantic import BaseModel, Field
@@ -20,10 +20,15 @@ from app.auth import (
     get_current_reporting_user,
 )
 from app.database import get_db
-from app.models import User
+from app.models import EvidenceRecord, User
 from app.services import competency_reviews
 from app.services import evidence as evidence_service
 from app.services import evidence_analytics
+from app.services.course_data_contract import (
+    active_consent,
+    effective_mode,
+    purpose_allowed,
+)
 from app.services.evidence import EvidenceError
 from app.services.rubrics import load_rubrics
 
@@ -241,6 +246,47 @@ async def review_queue(
         limit=limit,
     )
     return {"evidence": [evidence_service.record_payload(row) for row in records]}
+
+
+@router.get("/export")
+async def export_evidence(
+    course_id: int = Query(..., ge=1),
+    purpose: str = Query("portfolio_publication", max_length=32),
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """Export the learner's own evidence for one purpose in one course.
+
+    The course contract decides what may happen with the evidence. A purpose the
+    learner has not granted is refused with the reason, never quietly dropped.
+    Institutional-only fields (reviewer notes, raw answer text, learner
+    identity) are not part of a portfolio export.
+    """
+    consent = active_consent(db, current_user.id, course_id)
+    if not purpose_allowed(consent, purpose):
+        raise api_error(
+            403,
+            "evidence_purpose_denied",
+            f"Your consent for course {course_id} does not allow '{purpose}'. "
+            "Choose that purpose in the course's Data & privacy tab, or export "
+            "for a purpose you have granted.",
+        )
+    records = (
+        db.query(EvidenceRecord)
+        .filter(
+            EvidenceRecord.learner_id == current_user.id,
+            EvidenceRecord.course_id == course_id,
+        )
+        .order_by(EvidenceRecord.collected_at.desc())
+        .all()
+    )
+    return {
+        "course_id": course_id,
+        "purpose": purpose,
+        "mode": effective_mode(db, current_user.id, course_id),
+        "exported_at": datetime.now(timezone.utc).isoformat(),
+        "records": [evidence_service.export_payload(row) for row in records],
+    }
 
 
 @router.get("/{evidence_id}")
