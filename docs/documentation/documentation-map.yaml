@@ -2442,7 +2442,7 @@ documents:
     evidence: false
     retention: R2
 - path: docs/GRADUATION-AND-CONTRIBUTION.md
-  title: Graduation and contribution
+  title: 'Graduate journey: from learner to community builder'
   group: product
   doc_type: reference
   audience:

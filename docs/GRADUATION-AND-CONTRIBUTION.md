@@ -1,87 +1,132 @@
-# Graduation and contribution
+# Graduate journey: from learner to community builder
 
-Finishing the curriculum must not be a dead end. Completion should move a
-learner from *consumer of training* to *member of the ecosystem*.
+OpenCyberRange has **no true 100% complete state**. The curriculum ends; the
+learner's journey continues as practitioner, specialist, builder, mentor,
+researcher, or community leader.
 
-This page defines what "finished" means, what graduation produces, and which
-parts are allowed during Pilot 2.
+```
+LEARNER
+  │
+  ▼
+OPEN CYBER RANGE GRADUATE
+  │  certificate · transcript · portfolio · Cyber GPS report · graduate badge
+  ▼
+CHOOSE YOUR NEXT PATH
+  ├── Practitioner   ├── Specialist   ├── Builder   ├── Mentor   └── Researcher
+  ▼
+COMMUNITY CONTRIBUTION
+  │  improve · create · support · share
+  ▼
+LEGACY ARCHIVE
+```
+
+## Stage 1 — Graduate
+
+**Requirements:** every required pathway complete; competencies demonstrated by
+accepted evidence across domains; capstone reflection completed.
+
+**Rewards:** graduate certificate, skills transcript, portfolio export, graduate
+badge, graduate archive entry.
+
+**Reflection (three questions, stored with the graduation record):**
+
+- What did you enjoy most? (web security, malware, networking, forensics, threat
+  hunting, AI security, GRC, cloud, other)
+- What challenged you most?
+- Where do you want to grow next?
+
+The reflection is the first Cyber GPS data point and part of the learner's
+evidence, not telemetry.
+
+## Stage 2 — Cyber GPS assessment
+
+Derived only from verified work: completed labs, topics explored, reflections,
+challenge preferences, and contribution history. Output is a short list of
+demonstrated strengths with evidence, for example:
+
+| Strength | Evidence |
+|---|---|
+| Investigator | OSINT, forensics, incident response, threat hunting |
+| Builder | secure coding, web security, scripting, automation |
+| Defender | SOC, log analysis, monitoring, detection |
+
+No strength is claimed without evidence; "not measured" is not "weak".
+
+## The five paths
+
+| Path | Mission | Unlocks | Outcome |
+|---|---|---|---|
+| **Practitioner** | Apply skills in realistic scenarios | multi-day incidents, case studies, purple-team exercises, operational simulations | workplace readiness |
+| **Specialist** | Develop depth in one area | SOC/SIEM/detection, DFIR, offensive, GRC, AI security tracks | specialization transcript |
+| **Builder** | Create content for others | lab author tools, workbook templates, challenge designer, scenario builder | contributor status |
+| **Mentor** | Help others succeed | welcome, answer, review submissions, community participation | mentorship portfolio (guide → coach → mentor → champion) |
+| **Researcher** | Advance knowledge | educational studies, surveys, learning analytics, new teaching approaches | research contributor status |
+
+Each path has its own progression, its own evidence, and its own review gate. A
+learner may change paths; the archive keeps the history.
+
+## Stage 3 — Community contribution
+
+Four categories, all credited in the archive and none ranked publicly:
+
+- **Improve** — fix workbooks, content, accessibility.
+- **Create** — new labs, challenges, pathways.
+- **Support** — mentor learners, review exercises, facilitate workshops.
+- **Share** — present case studies, run demonstrations, publish lessons.
+
+Contribution is earned, not bought by completion: reporting an issue is open to
+any learner; suggesting a hint needs the exercise completed and one instructor
+review; mentoring needs a completed pathway and nomination; authoring needs the
+builder path, review, and a signed competency contract.
+
+## Stage 4 — Legacy archive
+
+The archive grows over time and is learner-owned and exportable:
+
+```
+2027  completed first exercise
+2027  earned first badge
+2028  completed OpenCyberRange
+2028  mentored first learner
+2029  authored first lab
+2030  community contributor
+```
+
+The archive is the answer to "what did this add up to?", not a completion count.
+Contribution credit survives account deletion only as de-identified aggregate.
 
 ## What "finished" means
 
-Not "223 of 223 labs". Completion is **pathway-scoped**:
+Not "223 of 223 labs". Completion is **pathway-scoped**: every exercise in the
+learner's pathway, its required competencies demonstrated by accepted evidence,
+and its assessment lab passed. A Linux pathway graduate has finished something
+real even though web, malware, and OT remain.
 
-- every exercise in the learner's enrolled pathway or campaign is complete;
-- the pathway's required competencies are demonstrated by accepted evidence;
-- at least one capstone or assessment lab in that pathway is passed.
+## Mapping to what exists
 
-A learner who finishes the Linux pathway has finished something real, even
-though web, malware, and OT remain. The platform must never show a global
-"143/143" that implies the whole discipline is complete.
+| Capability | Base | Gap |
+|---|---|---|
+| Certificate, badge, portfolio | certificates, achievements, evidence | one graduation event that ties them together |
+| Narrative | evidence, reflection (planned) | template citing verified work |
+| Cyber GPS | Cyber DNA, Career GPS | completion-triggered report |
+| Advanced missions | campaigns, capstones | mission format beyond single labs |
+| Contribution | issue reporting (planned), reviews | workflow, credit, and archive entry |
+| Builder | Exercise Studio, capstone builder | apprentice → builder progression |
+| Legacy archive | archive, portfolio | exportable timeline |
 
-## The nine levels, mapped
+## Release boundary
 
-| Level | What it means | Existing base | Gap | When |
-|---|---|---|---|---|
-| 1 Recognition | certificate, capstone badge, graduate achievement, transcript, portfolio | certificates, badges, evidence, export | a graduation event that ties them together | Release 7 |
-| 2 Reflection | generated "Your Cyber Journey" narrative | evidence, reflections (planned) | narrative template from verified work | Release 7 |
-| 3 Cyber GPS | career directions from demonstrated strengths | Cyber DNA, Career GPS | completion-triggered report | Release 7 |
-| 4 Advanced missions | investigations, red/blue, threat hunting, multi-day scenarios | campaigns, capstones | mission format beyond single labs | later |
-| 5 Community contribution | lab fixes, hints, mentoring, review | issue reporting (planned), reviews | contribution workflow and credit | later |
-| 6 Instructor path | teaching, workshops, authoring, assessment | instructor tools | educator track and practice | later |
-| 7 Builder path | design labs, workbooks, CTFs, walkthroughs | Exercise Studio, capstone builder | apprentice → builder progression | later |
-| 8 Community impact | mentored learners, contributions, workshops | impact page | contribution metrics, not clicks | later |
-| 9 The Archive | permanent learner-owned record | archive, portfolio | exportable graduation archive | Release 7 |
-
-## Graduation event
-
-When the pathway completes, the learner sees one page, not a toast:
-
-- **What you demonstrated** — competencies with the evidence behind them.
-- **Your journey** — a short narrative generated from completed work, in the
-  learner's own pathway, with no invented claims.
-- **Your record** — certificate, transcript, and portfolio export, including the
-  consent-aware export rules.
-- **Where next** — two or three concrete directions and the exercises that would
-  start each.
-- **How to give back** — report a lab issue, suggest a hint, mentor a newcomer,
-  or apply for the educator/builder path.
-
-The closing message is explicit: *"You have finished this curriculum.
-Cybersecurity is not a curriculum. The next step is choosing where to
-contribute, specialize, and grow."*
-
-## Contribution gates
-
-Contribution is earned, not purchased by completion alone:
-
-- **Report a lab issue** — any learner, from any exercise.
-- **Suggest a hint or fix** — completed that exercise and one instructor review.
-- **Mentor a newcomer** — pathway complete and instructor nomination.
-- **Author a lab** — builder path, review, and signed competency contract.
-- **Educator track** — teaching practice plus review.
-
-Credit is recorded in the archive and visible to the learner, never as a public
-ranking.
+- **Pilot 2:** copy only. No completion message may tell a learner they are
+  finished with cybersecurity.
+- **Release 7:** graduation page (Stage 1), Cyber GPS report, archive timeline,
+  path selection.
+- **Later:** advanced missions, builder and mentor workflows, contribution
+  credit, research path.
 
 ## Constraints
 
-- No global completion percentage across all 223 labs.
-- No "you are done" state; there is always a next direction.
-- No public leaderboard of contributions.
-- The archive is learner-owned and exportable; contribution credit survives
-  account deletion only as de-identified aggregate.
-- Generated narrative cites only verified evidence.
-
-## What ships during Pilot 2
-
-Nothing here. The pilot measures whether a stranger can finish the first lab;
-graduation is a post-pilot feature. The only change permitted now is copy: a
-pathway completion message must never say the learner is finished with
-cybersecurity.
-
-## Success signals
-
-- Learners can name what they demonstrated, not just how many labs they did.
-- Graduates choose a next direction rather than stopping.
-- Contributions arrive from graduates, with credit.
-- The archive is still meaningful a year later.
+- No global completion percentage across all labs.
+- No public leaderboard or ranking of contributions.
+- No strength claim without evidence.
+- The archive is learner-owned and exportable.
+- Graduation is a transition, never a dead end.
