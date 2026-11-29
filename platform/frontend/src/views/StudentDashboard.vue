@@ -66,7 +66,7 @@
               {{ certificateCount }} {{ certificateCount === 1 ? 'certificate' : 'certificates' }}
             </span>
           </div>
-          <div v-if="quizLink" class="hero__actions">
+          <div v-if="quizLink && completedLabs > 0" class="hero__actions">
             <router-link :to="quizLink" class="btn btn--primary btn--sm">
               <BrainIcon class="btn-icon" />
               Take a quiz
