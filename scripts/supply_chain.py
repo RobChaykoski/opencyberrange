@@ -180,6 +180,8 @@ COVERED_FILES = [
     "scripts/check-lab-counts.py",
     "scripts/check-lab-topology.py",
     "scripts/topology_harness.py",
+    "scripts/check-inclusive-language.py",
+    "docs/INCLUSIVITY-SAFETY-AUDIT.md",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",
     "scripts/retention-dispose.py",
