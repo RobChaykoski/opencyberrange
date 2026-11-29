@@ -199,7 +199,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "e113b62746e250da09f88269433a4a284e575a1aff7efdc45b0256dde6df1b9b"
+      "sha256": "ab43d1e66942baebac5aff3548cb3382642e8076128ba34ff759746bca574a3f"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -826,7 +826,7 @@
       ]
     },
     "linux-4-1-credential-pivot-attack": {
-      "content_hash": "4182ce6ea65a71def82985edc1716af0f4bb78fb36dab703fac682097115548a",
+      "content_hash": "fc8c1074f65bd040011e9db53090248f0f2b7a44d338763180e794fcc299ba71",
       "services": [
         "dbserver",
         "webserver"

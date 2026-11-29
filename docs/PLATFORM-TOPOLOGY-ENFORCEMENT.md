@@ -144,6 +144,20 @@ context, waits for the declared entry ports, then removes the project. It needs
 Docker and does not touch the deployed platform. Exit code is non-zero when any
 check disagrees with the topology.
 
+### Converted labs
+
+| Lab | Tiers | Entry on the bridge | Protected |
+|---|---|---|---|
+| `linux-4-3-three-hop-pivot` | `tier-ab`, `tier-bc` | `host-a` | `host-b`, `host-c` |
+| `linux-4-1-credential-pivot-attack` | `tier-db` | `webserver` | `dbserver` |
+
+`linux-4-1` also needed a metadata correction: it claimed both `attacker ->
+dbserver` as direct **and** `webserver -> dbserver` as internal, and labelled
+the internal edge `PostgreSQL:5432` although the database image only exposes
+SSH. The direct edge is gone and the internal edge is `SSH:22`, which is the
+path the steps now exercise: `webserver` -> `dbserver` as `dbadmin` succeeds,
+and the student bridge is blocked.
+
 ### Pilot converted (2026-11-29)
 
 `linux-4-3-three-hop-pivot` now declares `x-ocr-enforce-topology`, attaches
