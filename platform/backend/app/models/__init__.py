@@ -118,6 +118,13 @@ from app.models.evidence import (
 )
 from app.models.submission import LabSubmission
 from app.models.research import ResearchApproval, ResearchRequest
+from app.models.campaign import (
+    CampaignArtifact,
+    CampaignEvent,
+    CampaignInstance,
+    CampaignQuestion,
+    CampaignState,
+)
 from app.models.workbook import WorkbookAnswer
 from app.models.journey import LearnerJourney
 from app.models.impact import ImpactContribution, StewardshipEvent
@@ -204,6 +211,11 @@ __all__ = [
     "LabSession",
     "LabSubmission",
     "LearnerConsent",
+    "CampaignArtifact",
+    "CampaignEvent",
+    "CampaignInstance",
+    "CampaignQuestion",
+    "CampaignState",
     "ResearchApproval",
     "ResearchRequest",
     "CapstonePlan",
