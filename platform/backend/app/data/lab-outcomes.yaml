@@ -540,7 +540,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   high-school-10-1-rangebox-network-basics:
     track: High School
     difficulty: beginner
@@ -2167,7 +2167,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-2-10-snmp-breadcrumb-trail:
     track: Linux
     difficulty: intermediate
@@ -2331,7 +2331,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-2-4-ssh-command-execution:
     track: Linux
     difficulty: beginner
@@ -2769,7 +2769,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-3-3-suid-maze:
     track: Linux
     difficulty: intermediate
@@ -2823,7 +2823,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-3-4-hash-relay:
     track: Linux
     difficulty: intermediate
@@ -2931,7 +2931,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-4-2-post-exploitation-data-harvest:
     track: Linux
     difficulty: intermediate
@@ -3039,7 +3039,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-4-4-encrypted-exfiltration:
     track: Linux
     difficulty: intermediate
@@ -3093,7 +3093,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-4-suricata-live-detection:
     track: Linux
     difficulty: intermediate
@@ -3147,7 +3147,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-5-capstone-ctf:
     track: Linux
     difficulty: advanced
@@ -3203,7 +3203,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-6-brute-force-detection:
     track: Linux
     difficulty: intermediate
@@ -3257,7 +3257,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-5-7-black-box-ctf:
     track: Linux
     difficulty: advanced
@@ -3369,7 +3369,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-9-2-cryptovault-recovery-operation:
     track: Linux
     difficulty: intermediate
@@ -3425,7 +3425,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-final-1-branch-office-practice:
     track: Linux
     difficulty: advanced
@@ -3481,7 +3481,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-final-2-clinic-final:
     track: Linux
     difficulty: advanced
@@ -3649,7 +3649,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   linux-midterm-3-blind-penetration-test:
     track: Linux
     difficulty: advanced
@@ -3705,7 +3705,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   malware-1-1-eicar-triage:
     track: Malware
     difficulty: beginner
@@ -3759,7 +3759,7 @@ labs:
         are explicit; live harness evidence and analyst-answer moderation are required before marking
         reviewed.
     review_status: reviewed
-    reviewed_at: '2026-11-28'
+    reviewed_at: '2026-11-29'
   malware-1-2-strings-static-analysis:
     track: Malware
     difficulty: beginner

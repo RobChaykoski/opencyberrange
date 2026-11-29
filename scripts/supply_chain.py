@@ -152,6 +152,8 @@ COVERED_FILES = [
     "platform/backend/app/data/competency-mapping.yaml",
     "platform/backend/app/data/competency-contracts.yaml",
     "platform/backend/app/data/competency-contract-overrides.yaml",
+    "platform/backend/app/data/exam-labs.yaml",
+    "platform/backend/app/services/exam_mode.py",
     "platform/backend/app/data/competency-contract.schema.json",
     "platform/backend/app/services/competency_contract_integrity.py",
     "scripts/export-contract-reviews.py",

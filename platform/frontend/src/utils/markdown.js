@@ -3,11 +3,23 @@ import DOMPurify from 'dompurify'
 
 marked.setOptions({ breaks: true, gfm: true })
 
+// Lab prose contains invented addresses such as it@financecorp.local. GFM
+// autolinks them and marked emits <a href="mailto:...">, which opens the
+// learner's mail client. Unwrap those anchors after sanitization so the text
+// stays readable but is not clickable. Sanitization already ran, and the
+// replacement only removes an anchor wrapper, never adds markup.
+function unlinkMailto(html) {
+  return String(html || '').replace(
+    /<a\b[^>]*\bhref\s*=\s*["']mailto:[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi,
+    '$1',
+  )
+}
+
 // The one sanctioned markdown-to-HTML path: parse with marked, sanitize with
 // DOMPurify. Every v-html of user or content-authored markdown goes through
 // here so the sanitization step can never be forgotten at a call site.
 export function renderMarkdown(text) {
-  return DOMPurify.sanitize(marked.parse(String(text || '')))
+  return unlinkMailto(DOMPurify.sanitize(marked.parse(String(text || ''))))
 }
 
 // Hints/scenarios use angle-bracket placeholders -- flag formats like
@@ -39,5 +51,5 @@ export function renderLabMarkdown(text, { unwrap = false } = {}) {
         .map((para) => para.replace(/\n/g, ' '))
         .join('\n\n')
     : source
-  return DOMPurify.sanitize(marked.parse(escapeLabPlaceholders(prepared)))
+  return unlinkMailto(DOMPurify.sanitize(marked.parse(escapeLabPlaceholders(prepared))))
 }
