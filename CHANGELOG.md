@@ -2,6 +2,16 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.61.2] - 2026-11-29
+
+### Fixed
+
+- **Kasm clipboard:** the RangeBox hid its clipboard controls for the Kasm
+  transport and never listened for the KasmVNC parent messages, so a learner
+  could not paste into or copy out of the desktop. The panel now appears for
+  both transports, receives `clipboardrx`, sends `clipboardsnd`, and validates
+  the message source. Three bridge tests.
+
 ## [5.61.1] - 2026-11-29
 
 ### Fixed

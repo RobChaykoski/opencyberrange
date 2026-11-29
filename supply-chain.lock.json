@@ -178,7 +178,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "934b748860611605294970d8ef18117815ed0bd9f5d2e0f157dd78a18a8249c8"
+      "sha256": "6718ca97d75413a32d0e66f83e8215e4052f17f2826f72dff513d5f4a5702244"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -199,7 +199,7 @@
       "sha256": "18f211d07b779cb88dbb4e5c71c6ae4d62f4f6e38c71104b901ede93df31f6bd"
     },
     "platform/backend/app/version.py": {
-      "sha256": "7cddc60a8ea67ccdf6574bc92503f0a65bdd8230be737451e95cef4bfa52727c"
+      "sha256": "9ebfa70ca27d198e5ff5d9620b6a44196b0f22e7229a993a067cefca089e7a6b"
     },
     "platform/backend/lab_metadata.schema.json": {
       "sha256": "b11e5780f59a892ed5c0621cb1f7d21c2f4071ce2f534b9d5165abf04f230d26"
@@ -238,10 +238,10 @@
       "sha256": "cbf84904dec90a950915a4c4f475597108a26151f549cd0f7716d753e93c16e7"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "1b6463cf7be6288bfe15359638bc1fedfb0f725540e00202c2f35161cbda2ad2"
+      "sha256": "51ed58f327fd3fa2792c59fd15ed5cb6b0a87ede477d142cd9c76126955da397"
     },
     "platform/frontend/package.json": {
-      "sha256": "d7628fc309fa4a1bae1004a8d0aac7ac1f1b8081448e684b5281afe6e04dab45"
+      "sha256": "57bfb13c181e256ba8cc362700840739bf2d11df285c6c390086060ac6f7274e"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "dedacc7cf8e9ae24225045f3cb3c47a5f5fa3141cab22ce59fc9b51eff25053f"
@@ -436,7 +436,7 @@
       "sha256": "f08f563a56860357a3c246993e4fd3da16cf1df35cce49f9890c0b09eb1ab769"
     },
     "versions.yaml": {
-      "sha256": "d9997ccf55a1b32ae74aab1874d8be5cb08553fd2882c558ef3d70a5fc6592b2"
+      "sha256": "3e0b82108baa946e73a5383e0bf99ac16d0ede9dcf4624a23279e4cce9cde600"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -1799,6 +1799,6 @@
       ]
     }
   },
-  "release": "5.61.1",
+  "release": "5.61.2",
   "schema": 1
 }
