@@ -106,6 +106,17 @@ can reach only the entry host. Test steps that currently do
 This is the point: the test now exercises the same path the learner must take.
 A test that cannot pivot is evidence that the topology is not real.
 
+The entry image in `linux-4-3-three-hop-pivot` ships `ssh` but **not**
+`sshpass`, and the core image has no SSH client at all. A converted lab
+therefore needs one of:
+
+- `sshpass` or a key-based jump in the entry image, so the harness can make the
+  second hop;
+- a platform test runner that executes steps from the entry container;
+- an SSH local-forward chain started once by the tester.
+
+That choice is open for phase 2; the network mechanism does not depend on it.
+
 ## Verification (development, 2026-11-28)
 
 A disposable compose project used the real `linux-4-3-three-hop-pivot` images
