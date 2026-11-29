@@ -17,7 +17,8 @@
     <template v-else-if="!campaign">
       <p class="campaign__empty">
         No campaign is published for you yet. Check back after your course team
-        enables one.
+        enables one, or
+        <router-link to="/exercises">browse the exercise catalogue</router-link>.
       </p>
     </template>
 
@@ -82,7 +83,7 @@
             <dd>{{ capacity?.wip ?? 0 }} / {{ capacity?.wip_limit ?? '—' }}</dd>
           </div>
           <div>
-            <dt>Cooling down</dt>
+            <dt>Refunds cooling down</dt>
             <dd>{{ Math.max(0, capacity?.pending_refunds ?? 0) }}</dd>
           </div>
           <div>
