@@ -2,6 +2,17 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.61.4] - 2026-11-29
+
+### Changed
+
+- **RangeBox wallpaper:** the Kali desktop now carries the SWOCTS Cyber Range
+  mark on a dark background instead of the OpenCyberRange shield. The canonical
+  `RangeBox/Dockerfile` bakes the asset; `RangeBox/branding.Dockerfile` and
+  `scripts/build-rangebox-branding.sh` refresh an existing image without
+  rebuilding the Kali tool layer. Running desktops keep the old wallpaper until
+  relaunched.
+
 ## [5.61.3] - 2026-11-29
 
 ### Fixed

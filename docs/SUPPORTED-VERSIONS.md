@@ -4,7 +4,7 @@ This file records the platform baseline, the target for the latest-supported-GA
 upgrade, and the reason for every exception. It is the human-readable companion
 to `versions.yaml`.
 
-Last reviewed: **2026-11-29**. Current **platform release: 5.61.3**. Development and production are on the signed `v5.61.3` tag. **Community /
+Last reviewed: **2026-11-29**. Current **platform release: 5.61.4**. Development and production are on the signed `v5.61.4` tag. **Community /
 Academic**, **Professional**, and **Enterprise** are edition profiles on that
 release, not separate platform version lines. **Community / Academic 1.1.3**
 remains a supported maintenance line for existing single-host installations. See
