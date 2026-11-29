@@ -53,6 +53,98 @@ completion:
     - LIN-011
     - LIN-021
 
+# Tickets are the work queue (Release 7.3). Capacity is the learner's finite
+# attention: accepting reserves effort at once, abandoning returns it only after
+# the cooldown, and failure consumes it for good. Competency gates are checked
+# before capacity so the refusal names the real obstacle.
+capacity:
+  total: 8
+  wip_limit: 2
+  abandon_cooldown_hours: 24
+
+tickets:
+  - id: triage-exposed-services
+    title: Triage the exposed services
+    type: investigation
+    priority: high
+    effort: 1
+    stage: discover
+    required_competencies:
+      - NET-031
+    required_artifacts:
+      - service_inventory
+    outputs:
+      - service_inventory
+    decoys:
+      - A closed port is never worth recording.
+      - Version banners are always accurate.
+
+  - id: validate-access-path
+    title: Validate the access path
+    type: investigation
+    priority: high
+    effort: 2
+    stage: assess
+    required_competencies:
+      - NET-031
+      - NET-033
+    required_artifacts:
+      - authentication_result
+    outputs:
+      - attack_path
+    decoys:
+      - A successful login proves the account is privileged.
+
+  - id: escalate-through-suid
+    title: Escalate through the SUID path
+    type: exploitation
+    priority: medium
+    effort: 2
+    stage: escalate
+    required_competencies:
+      - LIN-005
+    required_artifacts:
+      - privilege_finding
+    outputs:
+      - privilege_finding
+    decoys:
+      - Every SUID binary is exploitable.
+      - Root-owned files are always writable by the service account.
+
+  - id: contain-lateral-movement
+    title: Contain the lateral movement
+    type: response
+    priority: high
+    effort: 2
+    stage: respond
+    required_competencies:
+      - LIN-021
+    required_artifacts:
+      - detection_coverage
+    outputs:
+      - detection_coverage
+      - remediation_plan
+    decoys:
+      - Blocking the source address ends the incident.
+      - A signature that never fired proves the host is clean.
+
+  - id: document-the-exposure
+    title: Document the exposure for the client
+    type: reporting
+    priority: medium
+    effort: 1
+    stage: respond
+    required_competencies:
+      - LIN-011
+    required_artifacts:
+      - security_finding
+    outputs:
+      - security_finding
+      - timeline
+    decoys:
+      - Every finding needs a CVE.
+      - The client wants tool output, not decisions.
+
 persistent_state:
   - assets
   - services

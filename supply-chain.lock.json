@@ -70,7 +70,7 @@
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
     },
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
-      "sha256": "6e1aef0ced36094904883e480cbe6e4f4e43c222525e9f70fb53762cca4f20d2"
+      "sha256": "3cc5ccaf76e00450b90478b7864198bff1e1656d3bc51c65427ca2eeb565daa5"
     },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
       "sha256": "61c3577c30ae111b572e2593b691e7aed32c05f327eeda0cd44c76dd60c27c23"
@@ -207,6 +207,9 @@
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "6c10800abc3f85d8f110f7f33f146488ad32d43549a6df759dce9ee1fabd8fd5"
     },
+    "platform/backend/app/routers/tickets.py": {
+      "sha256": "06b479dad4b2ebcd41c03eae6a47a37c7eeecc1bc03ed454ba0504d3c1c36167"
+    },
     "platform/backend/app/security/permissions.yaml": {
       "sha256": "8df4a537d137d826dbad3e333c09a02ac87a8ec281cf40c1dc3767b418ca0404"
     },
@@ -242,6 +245,9 @@
     },
     "platform/backend/app/services/research_requests.py": {
       "sha256": "78896995fec9fadf5a5f3bf0a3ceafc249f957b733939a238d794ededafa89ae"
+    },
+    "platform/backend/app/services/tickets.py": {
+      "sha256": "0b34089ba36a15e2d34d984a7667cf5d9655bfb0c1097c1a9552d7da1d40292c"
     },
     "platform/backend/app/version.py": {
       "sha256": "b053092a39941f8c546de81e9ffc5e479f8832cfe3691306f0e4b573dca9b09c"
@@ -469,7 +475,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "9fcc56bf957ed9a357c3754a74fd7895b1bb3a11cd4805551e4eb25ea82b5ceb"
+      "sha256": "39e1b645a2f3ac8a87f3c0d67ec60f6e5128a7eb68a3b251790363ed53166fd9"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
