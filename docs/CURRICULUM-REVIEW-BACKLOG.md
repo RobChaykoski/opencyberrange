@@ -6,6 +6,20 @@ exists so the feedback is tracked in the repository instead of a chat thread.
 Status: **intake**. No item here is a release blocker; the platform item is a
 prerequisite for the assessment changes.
 
+## Progress
+
+- **2026-11-28 - Metadata corrections.** Suricata live detection now maps
+  T1190/T1059 instead of T1110; Meridian maps T1552; CryptoVault maps T1552 with
+  a recovery-controls detection; S7comm is 60 minutes, SSH basic login 20, and
+  Meridian 90.
+- **2026-11-28 - Answer-key hints removed.** The capstone, both midterms, the
+  practice final, and the guided labs no longer print the password, passphrase,
+  payload, path, or command. Each keeps a process hint that names the phase and
+  the evidence to record.
+- **Open:** findings grading per lab (waiting on the pilot), platform topology
+  enforcement phase 2 (contract and audit are in), and assessment
+  differentiation (needs a curriculum decision).
+
 ## The systemic finding
 
 Every reviewed lab is strong on scenario and workflow, and every one has the

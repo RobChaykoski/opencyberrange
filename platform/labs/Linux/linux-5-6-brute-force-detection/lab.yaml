@@ -105,25 +105,18 @@ hints:
       while some contain "login_success". Identify the patterns before writing rules.
     unlock_after_minutes: 15
   - text: |
-      The attacker sends HTTP POST login attempts to the IDS sensor every 3 seconds.
-      Write Suricata rules in /etc/suricata/rules/local.rules on the sensor:
-      - Rule 1: Detect POST requests with "password" in the body (brute-force attempts)
-      - Rule 2: Detect POST requests with "campaign=brut3" in the body (the successful login marker)
-      After writing rules, reload Suricata with:
-      sudo kill -USR2 $(pgrep -x Suricata-Main)
+      The attacker sends HTTP POST login attempts to the IDS sensor every few
+      seconds. Write Suricata rules in /etc/suricata/rules/local.rules on the
+      sensor: one for the repeated login attempt pattern, one for the marker that
+      distinguishes the successful attempt from the failures. Reload the sensor and
+      confirm the alerts fire.
     unlock_after_minutes: 25
   - text: |
-      Example Suricata rules:
-      alert http any any -> any any (msg:"Brute Force Login Attempt"; flow:to_server,established; content:"POST"; http_method; content:"password"; http_client_body; sid:1000001; rev:1;)
-      alert http any any -> any any (msg:"Campaign Marker Detected"; flow:to_server,established; content:"POST"; http_method; content:"campaign=brut3"; http_client_body; sid:1000002; rev:1;)
-
-      After reloading, wait 15-20 seconds for the next attack cycle. Then check:
-      jq 'select(.alert)' /var/log/suricata/eve.json
-
-      Token 1 (brut3) is in the campaign parameter of the successful login payload.
-      Token 2 (d3t3ct) is in the exfil parameter of the failed login payloads.
-      For token 3, SSH to the target web portal and examine the nginx access log -
-      the attacker's User-Agent string contains the final IOC.
+      Your first rule will match ordinary logins too. Tune it with the request
+      method, the body field, and the success marker so benign traffic does not
+      alert. Each token appears in the attack traffic or in the target's access
+      logs; cite the request that carried it, and note the false-positive trade-off
+      you accepted.
     unlock_after_minutes: 35
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."

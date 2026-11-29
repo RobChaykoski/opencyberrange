@@ -178,7 +178,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "0684d4752bb5c7c56f2fbce2ca7653398d69288e6973270d9c5d719b4eec49f7"
+      "sha256": "3bfdb184888aec3b9d4077d19cd0ca3e65c7884c30053ce86e44f9afe2511062"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -493,7 +493,7 @@
       "services": []
     },
     "forensics-3-1-live-linux-memory": {
-      "content_hash": "ec0dd435ef0d3344f0ae28f30f484c298f38fee0c2aef0468b27c4d2ba8dd81e",
+      "content_hash": "100bb5fed10e396981c0d5c574fb4d6080707a199314646b5b27503363f33664",
       "services": []
     },
     "high-school-10-1-rangebox-network-basics": {
@@ -697,7 +697,7 @@
       ]
     },
     "linux-2-3-ssh-file-discovery": {
-      "content_hash": "3dc3800dae737eac70755a61e4fc09e24287bddc1dbe0d97776dff14fa15db3f",
+      "content_hash": "5d342f410644fae3250ba48fa23967e687ba478db479bfe2a3159a30dc19d329",
       "services": [
         "target"
       ]
@@ -745,7 +745,7 @@
       ]
     },
     "linux-3-2-password-hash-cracking": {
-      "content_hash": "81db64c291ea7f91f0d9d64318aa5e19225aeff0492753a34d24cb0b569513fd",
+      "content_hash": "84e87c0440b9d8d6fbb362d017311213df50109507bae020ec58c92ba8c1e07e",
       "services": [
         "target"
       ]
@@ -763,7 +763,7 @@
       ]
     },
     "linux-4-1-credential-pivot-attack": {
-      "content_hash": "4eee72ab82577c9c83cbed9781a4fe0dc966c8b55736a7b1fc37d22a0c9c087e",
+      "content_hash": "9d74c7e285a26d8c4908d2f4f133c5fed49f550afc541afcc7ce86747e194674",
       "services": [
         "dbserver",
         "webserver"
@@ -776,7 +776,7 @@
       ]
     },
     "linux-4-3-three-hop-pivot": {
-      "content_hash": "ca9afea3d810288e3b719b2536a9c970ddd320c99aa0cf44abf1da510b036ea5",
+      "content_hash": "00e3a4966caf23ab5393ad825dd21602c32c5dfeff13e3849d26bbded4639547",
       "services": [
         "host-a",
         "host-b",
@@ -784,7 +784,7 @@
       ]
     },
     "linux-4-4-encrypted-exfiltration": {
-      "content_hash": "41075d36f6601ff424d65a67590c29f7cecca2b7d0b4cea8564b287135380cdf",
+      "content_hash": "8f7b7e80bb416e0dd5b65b2542b37d6849d506609c09838867f0229477ceaab1",
       "services": [
         "target"
       ]
@@ -806,7 +806,7 @@
       ]
     },
     "linux-5-6-brute-force-detection": {
-      "content_hash": "f92b74655496a94ee9c46d945306b9de2f2ad4b2ca88ba0e4b8040dce2a35079",
+      "content_hash": "a7af7ed9141df0288a88873e9ef1cdcb9344eb88346062c8c789e024c2ad08b9",
       "services": [
         "attacker",
         "sensor",
@@ -830,7 +830,7 @@
       ]
     },
     "linux-9-2-cryptovault-recovery-operation": {
-      "content_hash": "65a40246e165a7e720285774bed7c2cb8352a32c7586fcd907213c0dad99c2ce",
+      "content_hash": "01dcc616f747389b1d5499dca3aa007ff7ae9550516850e20e418fe970a21287",
       "services": [
         "workstation"
       ]
