@@ -27770,6 +27770,31 @@
         ]
       }
     },
+    "/api/labs/attack-catalog": {
+      "get": {
+        "description": "MITRE ATT&CK Enterprise IDs and tactics for notebook validation.",
+        "operationId": "get_attack_catalog_api_labs_attack_catalog_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Get Attack Catalog",
+        "tags": [
+          "Lab submissions"
+        ]
+      }
+    },
     "/api/labs/extend": {
       "post": {
         "description": "Extend the user's active lab session by 1 hour",

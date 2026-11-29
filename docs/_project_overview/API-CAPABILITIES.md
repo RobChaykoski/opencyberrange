@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-11-29T05:44:46+00:00.
+Generated from the live FastAPI application on 2026-11-29T06:38:01+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-11-29T05:44:46+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.61.4` |
-| Paths | 500 |
-| Operations | 559 |
-| Methods | DELETE 36, GET 296, PATCH 6, POST 189, PUT 32 |
+| Paths | 501 |
+| Operations | 560 |
+| Methods | DELETE 36, GET 297, PATCH 6, POST 189, PUT 32 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -611,6 +611,7 @@ share with an integrator.
 |---|---|---|---|
 | GET | `/api/admin/labs/{lab_id}/submissions` | List Lab Submissions | OAuth2PasswordBearer |
 | POST | `/api/admin/submissions/{submission_id}/grade` | Grade Submission | OAuth2PasswordBearer |
+| GET | `/api/labs/attack-catalog` | Get Attack Catalog | OAuth2PasswordBearer |
 | GET | `/api/labs/{lab_id}/submission` | Get My Submission | OAuth2PasswordBearer |
 | PUT | `/api/labs/{lab_id}/submission` | Save My Submission | OAuth2PasswordBearer |
 | GET | `/api/labs/{lab_id}/submission/requirements` | Get Submission Requirements | OAuth2PasswordBearer |
@@ -1342,6 +1343,7 @@ the application and are documented here for completeness.
 | PUT | /api/journeys/mine | Choose Journey | OAuth2PasswordBearer |
 | GET | /api/labs/ | Get Labs | OAuth2PasswordBearer |
 | GET | /api/labs/active | Get Active Lab | OAuth2PasswordBearer |
+| GET | /api/labs/attack-catalog | Get Attack Catalog | OAuth2PasswordBearer |
 | POST | /api/labs/extend | Extend Lab Session | OAuth2PasswordBearer |
 | POST | /api/labs/pause | Pause Lab Session | OAuth2PasswordBearer |
 | GET | /api/labs/prebuild-status | Prebuild Status | OAuth2PasswordBearer |
