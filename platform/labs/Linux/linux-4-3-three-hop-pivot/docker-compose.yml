@@ -1,3 +1,5 @@
+x-ocr-enforce-topology: true
+
 services:
   host-a:
     mem_limit: 512m
@@ -8,6 +10,9 @@ services:
     hostname: meridian-teller
     labels:
       ip_offset: "15"
+    networks:
+      - default
+      - tier-ab
     restart: unless-stopped
 
   host-b:
@@ -19,6 +24,11 @@ services:
     hostname: meridian-appsvr
     labels:
       ip_offset: "32"
+      # Only on the tier networks: the student bridge must not reach it.
+      ocr_lab_net: "false"
+    networks:
+      - tier-ab
+      - tier-bc
     restart: unless-stopped
 
   host-c:
@@ -30,4 +40,11 @@ services:
     hostname: meridian-core
     labels:
       ip_offset: "48"
+      ocr_lab_net: "false"
+    networks:
+      - tier-bc
     restart: unless-stopped
+
+networks:
+  tier-ab:
+  tier-bc:

@@ -141,6 +141,27 @@ context, waits for the declared entry ports, then removes the project. It needs
 Docker and does not touch the deployed platform. Exit code is non-zero when any
 check disagrees with the topology.
 
+### Pilot converted (2026-11-29)
+
+`linux-4-3-three-hop-pivot` now declares `x-ocr-enforce-topology`, attaches
+`host-a` to `default` and `tier-ab`, and keeps `host-b` (`tier-ab`, `tier-bc`)
+and `host-c` (`tier-bc`) off the student bridge. The entry image gained
+`sshpass` so the automated steps can pivot, and the two host-b steps now run
+from `host-a`.
+
+Development run, disposable project, removed afterwards:
+
+| Check | Result |
+|---|---|
+| 5 harness checks (2 denial, 2 tier positives, 1 entry) | **5 pass** |
+| `host-a` -> `host-b` as `appuser` with discovered credentials | `appuser` |
+| `host-b` -> `host-c` vault with the API key | token `l4t3r4l` |
+| student bridge -> `host-b:22` | **BLOCKED** |
+
+The learner must now pivot; the harness proves it, and the automated steps
+exercise the same path. Converting this lab changed `lab.yaml`, so its signed
+competency review needs re-attestation.
+
 ### Baseline before conversion (development, 2026-11-29)
 
 `linux-4-3-three-hop-pivot`, 5 checks, 2 failures:

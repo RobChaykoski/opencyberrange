@@ -199,7 +199,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "6eb53da81689f83e3d679480d4bf91205038649ecefa37c6e8cb12b7370231c5"
+      "sha256": "e1a13c6f1669dcbb3ccc784bb0c3160d4fbe331d5feba9c475e749732d24dd28"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -481,7 +481,7 @@
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
     },
     "scripts/topology_harness.py": {
-      "sha256": "bc26fc6b196f0afb1cfb70d99002125afff9264f547a867fb0105f69e4444545"
+      "sha256": "c0aa880d9fc067d4146a7a058e0b1258a2d415874ab68c9ab54c1cc34411bd07"
     },
     "scripts/ui-smoke.mjs": {
       "sha256": "b9b266e5517eb35bb0614f6f41f618780b70fdc004e591d787b8d4b02a3bdb3a"
@@ -839,7 +839,7 @@
       ]
     },
     "linux-4-3-three-hop-pivot": {
-      "content_hash": "6b3b7beea0410ab7050de85bc0c4b89d0c25c4050b2e1ad45c9d74e90eeabe9c",
+      "content_hash": "4f8e662f7156bef9436010465882d9c52ae12fe59bbe5b4e0ac9fb49efebbe5b",
       "services": [
         "host-a",
         "host-b",
