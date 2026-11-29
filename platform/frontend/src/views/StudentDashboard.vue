@@ -75,6 +75,15 @@
               Knowledge check for {{ data.next_quiz.lab_name }}
             </span>
           </div>
+          <div v-if="completedLabs === 0" class="hero__actions">
+            <router-link to="/exercises" class="btn btn--primary btn--sm">
+              Take me to my first exercise
+            </router-link>
+            <span class="hero__action-note">
+              About 15 minutes. Work in the browser desktop; the guide answers
+              the first-time questions.
+            </span>
+          </div>
         </div>
       </div>
 
