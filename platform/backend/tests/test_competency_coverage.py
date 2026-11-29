@@ -14,7 +14,8 @@ def test_coverage_summary_matches_the_contracts():
     contracts = load_contracts().get("labs") or {}
     assert summary["total"] == len(contracts)
     assert summary["reviewed"] + summary["pending"] == summary["total"]
-    assert 0 < summary["coverage_percent"] < 100
+    assert summary["coverage_percent"] == 100.0
+    assert summary["pending"] == 0
 
 
 def test_release6_audit_has_no_structural_mapping_gaps():
@@ -31,7 +32,7 @@ def test_release6_audit_has_no_structural_mapping_gaps():
     assert audit["quiz_pathways"]["unmapped"] == []
     assert audit["exercise_quizzes"]["without_contract"] == []
     assert audit["structural_gaps"] is False
-    assert audit["foundation_ready"] is False  # 192 contracts still pending
+    assert audit["foundation_ready"] is True  # every contract carries a signed review
     assert audit["release_6_ready"] is False
 
 
@@ -44,11 +45,9 @@ def test_review_packet_names_the_contract_and_the_checklist():
 
 
 def test_pending_contracts_filter_by_track():
-    rows = pending_contracts("AI")
-    assert len(rows) == 5
-    assert {row["track"] for row in rows} == {"AI"}
-    assert all(row["review_status"] != "reviewed" for row in rows)
-
+    # Every contract is reviewed, so no track has a backlog.
+    assert pending_contracts("AI") == []
+    assert pending_contracts() == []
 
 
 def test_track_counts_add_up():
@@ -59,9 +58,5 @@ def test_track_counts_add_up():
 
 def test_pending_labs_are_limited_and_labelled():
     summary = coverage_summary()
-    assert 1 <= len(summary["pending_labs"]) <= 25
-    for lab in summary["pending_labs"]:
-        assert lab["slug"]
-        assert lab["track"]
-        assert lab["status"] != "reviewed"
+    assert summary["pending_labs"] == []
 
