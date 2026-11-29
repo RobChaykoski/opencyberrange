@@ -70,7 +70,7 @@
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
     },
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
-      "sha256": "3cc5ccaf76e00450b90478b7864198bff1e1656d3bc51c65427ca2eeb565daa5"
+      "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
     },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
       "sha256": "61c3577c30ae111b572e2593b691e7aed32c05f327eeda0cd44c76dd60c27c23"
@@ -181,7 +181,7 @@
       "sha256": "97a2e8374f7ea624e397a972afa75747c253d6add702debf5dd8568557828040"
     },
     "platform/backend/app/data/journey-registry.yaml": {
-      "sha256": "44325bcda5b2b15b3b76fc831211442393861a377c51fce848ae83d99449067b"
+      "sha256": "0662aa837c3f744b56d79a8e735520414d4a37fe0f23bf8b1f61cbab073f8a6d"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
       "sha256": "b1350326dc3b3553aa3988eef2349abe22246f332cf25e0f2b181ca2d9d0f5d1"
@@ -199,7 +199,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "8ad847a30d27c0930c9fb733897d3bc7f0a83167f954543dcf0797ef36e3c4fc"
+      "sha256": "6eb53da81689f83e3d679480d4bf91205038649ecefa37c6e8cb12b7370231c5"
     },
     "platform/backend/app/data/threat-awareness.json": {
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
@@ -695,7 +695,7 @@
       ]
     },
     "linux-1-2-multi-service-discovery": {
-      "content_hash": "4920d3925bba5671a1800b352d8c7c9a98f9bb4d548e6d9e3889bfb3194531e0",
+      "content_hash": "df86143ef87dd1a69247e515b3a5684c882b472c44b280869a51666b807e5f6d",
       "services": [
         "target"
       ]
@@ -707,7 +707,7 @@
       ]
     },
     "linux-1-4-non-standard-port-discovery": {
-      "content_hash": "a79a57e98fbd392239ab54b5f3c62ce6795ed1457f2007043e2ad42bf56cbfe6",
+      "content_hash": "464bbd74714b5d216fa03a800679e68a5dd30c0cbcc812ad0032f64c2b098360",
       "services": [
         "target"
       ]
@@ -719,7 +719,7 @@
       ]
     },
     "linux-1-6-version-vulnerability-identification": {
-      "content_hash": "fc0f9de0e8cc06035ec91ec96d99845830668164c9b8d94385973a0ac8d59bf1",
+      "content_hash": "3c5e87986390510521d073e379c6bed7b89710d05c9cdac66c9ba2750ed5ca40",
       "services": [
         "target"
       ]
@@ -745,7 +745,7 @@
       ]
     },
     "linux-2-10-snmp-breadcrumb-trail": {
-      "content_hash": "9f2213d33891901ebaa494f99ed52a5a6a89d953b8c138494470fbbebfdfd5e2",
+      "content_hash": "3ff2097c137512e81672a82867ded49f98c9438499a349970f9cc7063b6e9b17",
       "services": [
         "target"
       ]
@@ -757,7 +757,7 @@
       ]
     },
     "linux-2-3-ssh-file-discovery": {
-      "content_hash": "5d342f410644fae3250ba48fa23967e687ba478db479bfe2a3159a30dc19d329",
+      "content_hash": "753b2a5bc06ccbaee21feaa01f2b631c837c1cfdaea04a8b5325ce90ad2d2eb5",
       "services": [
         "target"
       ]
@@ -769,19 +769,19 @@
       ]
     },
     "linux-2-5-ssh-history-analysis": {
-      "content_hash": "4924d72225f7c260b18d407ab714ba83798020e3b8dcf1ded3e3c607791350e2",
+      "content_hash": "47eeba5041a5aeb7b7265fed0d48f9b49ca7eb38fb9e1a9f9cb6461090dcaf18",
       "services": [
         "target"
       ]
     },
     "linux-2-6-ssh-privilege-escalation": {
-      "content_hash": "b47dc348e725072fb5d878047191bc9133d1170d710e5ae7659fd4f37b97611c",
+      "content_hash": "1f46778f1408121ceaeca0202836dd6f82b13524c700feef879123a653a11166",
       "services": [
         "target"
       ]
     },
     "linux-2-7-smb-share-enumeration": {
-      "content_hash": "4638e3dbbd8bc4e9e70671c857f5a2ddf09040901f34a8478dc23679d56b8d90",
+      "content_hash": "05b40080feaa1df27a2f6a7727ccd6d794864f8446fa584663f2b9ed36bc6015",
       "services": [
         "target"
       ]
@@ -805,25 +805,25 @@
       ]
     },
     "linux-3-2-password-hash-cracking": {
-      "content_hash": "84e87c0440b9d8d6fbb362d017311213df50109507bae020ec58c92ba8c1e07e",
+      "content_hash": "afcb922df954881d507765b991d32d758b81ecf07432653823403ebdc6458a8d",
       "services": [
         "target"
       ]
     },
     "linux-3-3-suid-maze": {
-      "content_hash": "89f3a00acb91d889384a1499e309449f329c4b2977e5970ded36bdb119166c68",
+      "content_hash": "72a1fa6cf1527997a5571032b9ea7352126962e7fb352d9ad736774251690bd0",
       "services": [
         "target"
       ]
     },
     "linux-3-4-hash-relay": {
-      "content_hash": "ed66f0688170be34393b9125101187fa43c6e1737bd7d9c034056e5cc775a2f3",
+      "content_hash": "28f7e8f01fe0850fad767cae4cc03a1ae1c3ab00ba971b9820dd432b0b018f0e",
       "services": [
         "target"
       ]
     },
     "linux-4-1-credential-pivot-attack": {
-      "content_hash": "9d74c7e285a26d8c4908d2f4f133c5fed49f550afc541afcc7ce86747e194674",
+      "content_hash": "4182ce6ea65a71def82985edc1716af0f4bb78fb36dab703fac682097115548a",
       "services": [
         "dbserver",
         "webserver"
@@ -836,7 +836,7 @@
       ]
     },
     "linux-4-3-three-hop-pivot": {
-      "content_hash": "00e3a4966caf23ab5393ad825dd21602c32c5dfeff13e3849d26bbded4639547",
+      "content_hash": "6b3b7beea0410ab7050de85bc0c4b89d0c25c4050b2e1ad45c9d74e90eeabe9c",
       "services": [
         "host-a",
         "host-b",
@@ -850,7 +850,7 @@
       ]
     },
     "linux-5-4-suricata-live-detection": {
-      "content_hash": "181fcdb3d5147465cd4785dcba2f532eb50782ddfa5ce4bf4d00451a1fe1bd99",
+      "content_hash": "995ad84e8333eecb38941568ee5f6788a934432707daa7a9169b89fe6173f677",
       "services": [
         "analyst",
         "attacker",
@@ -866,7 +866,7 @@
       ]
     },
     "linux-5-6-brute-force-detection": {
-      "content_hash": "a7af7ed9141df0288a88873e9ef1cdcb9344eb88346062c8c789e024c2ad08b9",
+      "content_hash": "520aeb85f68fec34b255980683e5e2df6b81f67cc19703960f191660a8615056",
       "services": [
         "attacker",
         "sensor",
@@ -1093,7 +1093,7 @@
       "services": []
     },
     "network-12-2-firewall-policy-hardening": {
-      "content_hash": "c86f89146948298c6be47811faf4d9e43666a185224609c7cc9220a745d8b8cd",
+      "content_hash": "b5f5c750c0c140f23d0b313c9a3c0bb9c7527026b575d64e24e18c92a12a36a6",
       "services": [
         "firewall",
         "traffic-gen",

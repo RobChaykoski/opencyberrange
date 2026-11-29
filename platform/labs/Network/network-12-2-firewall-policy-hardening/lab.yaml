@@ -232,3 +232,37 @@ test:
       command: "sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.analyst.user}@{target.firewall} 'sudo iptables -F FORWARD && sudo iptables -A FORWARD -p tcp --dport 80 -j ACCEPT && sudo iptables -A FORWARD -p tcp --dport 443 -j ACCEPT && sudo iptables -A FORWARD -j DROP && sleep 3 && sudo check-rules' 2>&1"
       expect: "OCR{d3f4ult_d3ny_m4st3r}"
       timeout: 30
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: defend
+  sequence: 1
+  consumes:
+    - artifact_type: detection_coverage
+      competency: LIN-018
+      required: true
+      minimum_verification: automated
+    - artifact_type: attack_path
+      competency: LIN-021
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: remediation_plan
+      competency: NET-001
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: campaign
+      field: stage_status
+      value: defended
+  unlocks:
+    all_of:
+      - artifact_type: remediation_plan
+        status: accepted
+  carry_forward:
+    - evidence.artifact_hash
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

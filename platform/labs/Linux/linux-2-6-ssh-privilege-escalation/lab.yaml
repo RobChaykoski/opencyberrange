@@ -1216,3 +1216,33 @@ test:
     - name: "SSH login and retrieve flag via sudo cat"
       command: "sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.ssh-user.user}@{target.target} 'sudo cat /root/flag.txt 2>/dev/null' 2>&1"
       expect: "OCR{sud0_3sc}"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: escalate
+  sequence: 1
+  consumes:
+    - artifact_type: account_inventory
+      competency: LIN-005
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: privilege_finding
+      competency: LIN-003
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: identity
+      field: privilege_status
+      value: escalated
+  unlocks:
+    all_of:
+      - artifact_type: privilege_finding
+        status: accepted
+  carry_forward:
+    - identity.group_membership
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

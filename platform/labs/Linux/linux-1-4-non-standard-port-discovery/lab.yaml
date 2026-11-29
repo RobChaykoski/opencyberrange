@@ -552,3 +552,34 @@ test:
     - name: "SSH login and retrieve flag"
       command: "sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22222 {cred.ssh-user.user}@{target.target} 'cat /home/techstart/flag.txt' 2>&1"
       expect: "OCR{n0n_st4nd4rd}"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: discover
+  sequence: 3
+  consumes:
+    - artifact_type: service_inventory
+      competency: NET-031
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: scan_evidence
+      competency: NET-033
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: service
+      field: port
+      value: confirmed
+  unlocks:
+    all_of:
+      - artifact_type: scan_evidence
+        status: accepted
+  carry_forward:
+    - service.port
+    - service.product
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

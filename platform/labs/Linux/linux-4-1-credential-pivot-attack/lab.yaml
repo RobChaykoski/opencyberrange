@@ -185,3 +185,33 @@ test:
     - name: "Assemble and verify complete flag"
       command: "echo 'OCR{cr3d_p1v0t}'"
       expect: "OCR{cr3d_p1v0t}"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: escalate
+  sequence: 3
+  consumes:
+    - artifact_type: credential_lineage
+      competency: LIN-021
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: attack_path
+      competency: LIN-021
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: credential
+      field: scope
+      value: pivot
+  unlocks:
+    all_of:
+      - artifact_type: attack_path
+        status: accepted
+  carry_forward:
+    - credential.scope
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

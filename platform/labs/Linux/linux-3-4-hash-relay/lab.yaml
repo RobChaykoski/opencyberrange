@@ -164,3 +164,33 @@ test:
     - name: "Verify assembled flag"
       command: "echo 'OCR{h4sh_r3l4y_ch41n}'"
       expect: "OCR{"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: expand
+  sequence: 4
+  consumes:
+    - artifact_type: credential_lineage
+      competency: LIN-003
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: authentication_result
+      competency: LIN-003
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: identity
+      field: access_status
+      value: relayed
+  unlocks:
+    all_of:
+      - artifact_type: authentication_result
+        status: accepted
+  carry_forward:
+    - asset.ip_address
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

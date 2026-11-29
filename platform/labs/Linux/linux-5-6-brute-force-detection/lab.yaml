@@ -209,3 +209,33 @@ test:
     - name: "Assemble and verify complete flag"
       command: "echo 'OCR{brut3_d3t3ct_bl0ck}'"
       expect: "OCR{"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: respond
+  sequence: 2
+  consumes:
+    - artifact_type: detection_coverage
+      competency: LIN-018
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: detection_coverage
+      competency: LIN-022
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: campaign
+      field: stage_status
+      value: responding
+  unlocks:
+    all_of:
+      - artifact_type: detection_coverage
+        status: accepted
+  carry_forward:
+    - evidence.artifact_hash
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

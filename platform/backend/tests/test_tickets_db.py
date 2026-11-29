@@ -54,7 +54,7 @@ def test_accept_reserves_capacity_and_counts_toward_wip(client, auth_headers):
     capacity = client.get(
         f"/api/campaigns/{CAMPAIGN}/capacity", headers=auth_headers
     ).json()
-    assert capacity["remaining"] == 7
+    assert capacity["remaining"] == 8
     assert capacity["wip"] == 1
 
     _artifact(client, auth_headers, "authentication_result", "NET-033")
@@ -124,7 +124,7 @@ def test_abandon_holds_the_refund_until_the_cooldown(client, auth_headers):
     assert abandoned.status_code == 200
     capacity = abandoned.json()["capacity"]
     assert capacity["pending_refunds"] == 1
-    assert capacity["remaining"] == 7
+    assert capacity["remaining"] == 8
     assert capacity["wip"] == 0
 
 
@@ -147,7 +147,7 @@ def test_failure_consumes_capacity(client, auth_headers):
     capacity = client.get(
         f"/api/campaigns/{CAMPAIGN}/capacity", headers=auth_headers
     ).json()
-    assert capacity["remaining"] == 7
+    assert capacity["remaining"] == 8
     assert capacity["pending_refunds"] == 0
     assert capacity["wip"] == 0
 
@@ -157,7 +157,7 @@ def test_board_marks_blocked_tickets(client, auth_headers):
     board = client.get(f"/api/campaigns/{CAMPAIGN}/tickets", headers=auth_headers)
     assert board.status_code == 200
     body = board.json()
-    assert body["capacity"]["remaining"] == 8
+    assert body["capacity"]["remaining"] == 9
     triage = next(
         item for item in body["available"] if item["id"] == "triage-exposed-services"
     )
@@ -174,6 +174,7 @@ def test_ticket_endpoints_require_authentication(client):
         ).status_code
         == 401
     )
+
 
 
 

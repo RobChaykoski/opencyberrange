@@ -194,3 +194,33 @@ test:
     - name: "Assemble and verify complete flag"
       command: "echo 'OCR{thr33_h0p_l4t3r4l}'"
       expect: "OCR{"
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: escalate
+  sequence: 4
+  consumes:
+    - artifact_type: attack_path
+      competency: LIN-021
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: attack_path
+      competency: LIN-024
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: asset
+      field: exposure_status
+      value: pivoted
+  unlocks:
+    all_of:
+      - artifact_type: attack_path
+        status: accepted
+  carry_forward:
+    - asset.ip_address
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain

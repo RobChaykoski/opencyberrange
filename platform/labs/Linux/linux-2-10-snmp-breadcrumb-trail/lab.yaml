@@ -148,3 +148,33 @@ test:
       command: "sshpass -p 'R1dg3_0ps_2024#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ops_user@{target.target} 'cat ~/flag.txt' 2>&1"
       expect: "OCR{"
       timeout: 20
+
+journey:
+  campaign: linux-exposure-to-response
+  stage: expand
+  sequence: 2
+  consumes:
+    - artifact_type: service_inventory
+      competency: NET-031
+      required: true
+      minimum_verification: automated
+  produces:
+    - artifact_type: credential_lineage
+      competency: LIN-006
+      verification:
+        - automated
+        - instructor_review
+  state_changes:
+    - entity: credential
+      field: scope
+      value: community_string
+  unlocks:
+    all_of:
+      - artifact_type: credential_lineage
+        status: accepted
+  carry_forward:
+    - credential.scope
+  reset_policy:
+    infrastructure: recreate
+    campaign_state: retain
+    learner_evidence: retain
