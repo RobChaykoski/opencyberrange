@@ -131,7 +131,14 @@ marker; it is not organizational evidence.
   for the learner export:** `GET /api/evidence/export` refuses a purpose the
   learner's course consent does not allow, names the purpose, and strips
   institutional-only fields from what it returns.
-- Signed export for the portfolio and institutional record.
+- Signed export for the portfolio and institutional record. **Signature rule:**
+  an export may be called signed only when an **instructor's detached GPG
+  signature** is attached to the export hash and verified against that
+  instructor's registered public key. The platform never stores an instructor's
+  private key. Until the signature is attached and verified, the export says
+  `signed: false` with no signature field filled in — it never implies an
+  authority it does not have. Key registration and verification are the next
+  slice.
 - Redaction rules at capture.
 
 **Out of 6.5**
