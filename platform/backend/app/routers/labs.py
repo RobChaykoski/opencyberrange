@@ -72,6 +72,16 @@ def _session_flag_value(static_flag: str) -> str:
     return f"OCR{{{inner}_{secrets.token_hex(4)}}}"
 
 
+def _render_flag_for_plan(plan: dict) -> str:
+    """Derive the per-session flag from the render plan's static flag.
+
+    The ``labs`` table no longer carries a ``flag`` column; the static value
+    lives in ``lab.yaml`` and reaches us through the cached render plan.
+    """
+    static_flag = str((plan or {}).get("static_flag") or "").strip()
+    return _session_flag_value(static_flag or "OCR{session_flag}")
+
+
 @lru_cache(maxsize=512)
 def _flag_render_plan(lab_slug: str) -> dict | None:
     """Read the runtime flag-render contract from the lab's lab.yaml.
@@ -495,7 +505,7 @@ async def spawn_lab(
     render_plan = _flag_render_plan(lab_slug)
     flag_render = None
     if render_plan and not session_flag:
-        session_flag = _session_flag_value(str(lab.flag or "OCR{session_flag}"))
+        session_flag = _render_flag_for_plan(render_plan)
         flag_render = {**render_plan, "flag": session_flag}
 
     async def bring_up_lab():
