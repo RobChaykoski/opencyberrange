@@ -538,6 +538,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `PUT` | `/api/journeys/mine` | Choose Journey | OAuth2PasswordBearer |
 | `GET` | `/api/labs/` | Get Labs | OAuth2PasswordBearer |
 | `GET` | `/api/labs/active` | Get Active Lab | OAuth2PasswordBearer |
+| `GET` | `/api/labs/attack-catalog` | Get Attack Catalog | OAuth2PasswordBearer |
 | `POST` | `/api/labs/extend` | Extend Lab Session | OAuth2PasswordBearer |
 | `POST` | `/api/labs/pause` | Pause Lab Session | OAuth2PasswordBearer |
 | `GET` | `/api/labs/prebuild-status` | Prebuild Status | OAuth2PasswordBearer |
@@ -8276,6 +8277,18 @@ Score a submitted attempt. A regrade updates the row and is audited.
 
 - `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/labs/attack-catalog`
+
+**Get Attack Catalog**
+
+MITRE ATT&CK Enterprise IDs and tactics for notebook validation.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
 
 ### `GET /api/labs/{lab_id}/submission`
 

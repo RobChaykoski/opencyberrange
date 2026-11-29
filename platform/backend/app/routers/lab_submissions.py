@@ -300,6 +300,33 @@ def _validate_for_submit(lab: Lab, row: LabSubmission) -> None:
             "submission_empty",
             "A submission needs at least one of: " + ", ".join(_CONTENT_FIELDS),
         )
+    from app.services.attack_catalog import validate_attack_rows
+
+    attack_rows = getattr(row, "attack_mapping_json", None)
+    if isinstance(attack_rows, str):
+        try:
+            attack_rows = json.loads(attack_rows)
+        except ValueError:
+            attack_rows = []
+    attack_errors = validate_attack_rows(
+        attack_rows if isinstance(attack_rows, list) else []
+    )
+    if attack_errors:
+        raise api_error(
+            400,
+            "submission_attack_mapping_invalid",
+            " ".join(attack_errors[:4]),
+        )
+
+
+@router.get("/labs/attack-catalog")
+async def get_attack_catalog(
+    current_user: User = Depends(get_current_active_user),
+):
+    """MITRE ATT&CK Enterprise IDs and tactics for notebook validation."""
+    from app.services.attack_catalog import catalog_payload
+
+    return catalog_payload()
 
 
 @router.get("/labs/{lab_id}/submission/requirements")

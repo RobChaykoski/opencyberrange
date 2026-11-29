@@ -66,6 +66,9 @@
     "platform/backend/app/data/ad-pathway.yaml": {
       "sha256": "ae7447af25af1e61ceb88a5743dd7c9cf58d75912acf39d94bedf542d25dbd69"
     },
+    "platform/backend/app/data/attack-techniques.yaml": {
+      "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
+    },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
       "sha256": "61c3577c30ae111b572e2593b691e7aed32c05f327eeda0cd44c76dd60c27c23"
     },
@@ -200,6 +203,9 @@
     },
     "platform/backend/app/security/policy_rules.py": {
       "sha256": "b91a8826be3d417d08e7376fc7d1baeb91ea629da3c4d2f5a5ea39551756051d"
+    },
+    "platform/backend/app/services/attack_catalog.py": {
+      "sha256": "0189176810c3c1b3d935f885fb01b9c1a30cfb7ade3c7f3697a5b2a62f932b02"
     },
     "platform/backend/app/services/competency_contract_integrity.py": {
       "sha256": "64ad764762d67bd567c699db6c57183ecfa11332d01b9304de17f225fd9d8826"
@@ -436,13 +442,16 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "9485fa0c690f2253aad9d75a269755dcfb6c3c4225c8ca9a0fb9e3229f53c4a9"
+      "sha256": "8977eb21b8f42fb67aca1bd5d3349fb62770b869fe0a7f9046d84032e5843dcd"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
     },
     "scripts/ui-smoke.mjs": {
       "sha256": "b9b266e5517eb35bb0614f6f41f618780b70fdc004e591d787b8d4b02a3bdb3a"
+    },
+    "scripts/update-attack-catalog.py": {
+      "sha256": "a88dd5173306d5bf8b340995f81a5ea4cce79eecf63b2c8830c65e6bab98873f"
     },
     "scripts/validate-lab.py": {
       "sha256": "53eb429e48c6ebcadba04ac71bc34e77be5176c537921c9698a025ca178d7ea1"
