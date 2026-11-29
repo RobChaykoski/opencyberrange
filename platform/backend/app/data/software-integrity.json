@@ -70,7 +70,7 @@
     "linux-final-3-architecture-mock": "ecceb0e1748c223c2ea9b1f3c940ed9804216d65e8926cb71bfc12c1364de1d1",
     "linux-midterm-2-full-penetration-test": "411c06a8e78fa6adccb60c3367ec2bb72723a54d1c5739bc5f7dd1a3b186279f",
     "linux-midterm-3-blind-penetration-test": "b71e282aeaca9fcf6784a1c9c53d88b5efbe8102f0775cb3ca01cec8efdda886",
-    "malware-1-1-eicar-triage": "0631a93a19b23f25d06375455cf0ea1a2181a26ccc633943a31663e0a5d4dad0",
+    "malware-1-1-eicar-triage": "bc16e4a1fae6d1e7fa13c0bdb1112f6fc5983c0fe03ac806b8e4b98b20a8d837",
     "malware-1-2-strings-static-analysis": "75bacb4b2a2b48c8960d3edb96ab0045809d5c74af66a56cecce4f980fdf2b1f",
     "malware-1-3-ghidra-static-reversing": "c5a676f8dac15ccc6b1fa744fe3cee452790ff4ac50b787ceb67e33a4fc958ae",
     "malware-1-4-c2-pcap-wireshark": "dd714bebf3bce8e13cf314dd7e8537c91a7711d05b9ec6230238c7723040137d",
@@ -225,7 +225,7 @@
     "windows-9-2-multi-service-exploitation": "54db020e813b3c37ce8c0b43fab3dde156b42ec79d846832e3a0bf7bad011109",
     "windows-9-3-complete-windows-penetration-test": "d0eb049a07d730ad0340f6ec4710025ecf74eb45e605342fc7c05699524de7d9"
   },
-  "release": "5.61.2",
+  "release": "5.61.3",
   "schema": 1,
   "source_lock": "supply-chain.lock.json"
 }

@@ -60,11 +60,13 @@ lab file changes after sign-off, the gate reports `lab content changed after
 the signature` even when the competencies are unchanged. That is deliberate:
 the reviewer attested to the content, not only the mapping.
 
-As of 29 November 2026, 17 labs were corrected after the first sign-off pass
-(ATT&CK mappings, timings, and answer-key hints). Re-attest them in the review
-UI after the next release, then re-export the manifest:
+As of 29 November 2026, 18 labs were corrected after the first sign-off pass
+(ATT&CK mappings, timings, answer-key hints, and the EICAR flag source).
+Re-attest them in the review UI after the next release, then re-export the
+manifest:
 
 ```
+malware-1-1-eicar-triage
 linux-2-1-ssh-basic-login
 linux-2-3-ssh-file-discovery
 linux-3-2-password-hash-cracking

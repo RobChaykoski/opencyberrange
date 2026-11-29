@@ -2,6 +2,19 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.61.3] - 2026-11-29
+
+### Fixed
+
+- **EICAR lab flag:** the flag was rotated into `/tmp/samples/flag.txt` on the
+  evidence server, but `samples.zip` was built at image build time with the
+  static flag. Learners read the static flag from the archive and the grader
+  expected the rotated one, so a correct answer was rejected. The lab no longer
+  declares a flag-render plan; the archive and the grader agree.
+- **EICAR hint:** removed the `<target-ip>` placeholder (pasting it made bash
+  treat it as input redirection, so curl reported "no URL specified") and
+  stopped promising `clamscan` on images that do not ship it.
+
 ## [5.61.2] - 2026-11-29
 
 ### Fixed
