@@ -213,6 +213,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
+import { contractForReview, draftForEditorial } from '../utils/contractReview'
 
 const queue = ref([])
 const counts = ref({})
@@ -307,10 +308,10 @@ function addEvidence() {
 
 function populate(detailPayload) {
   detail.value = detailPayload
-  const source =
-    detailPayload.draft?.contract_snapshot ||
-    detailPayload.latest?.contract_snapshot ||
-    detailPayload.contract
+  // Sign what the platform serves. A draft may be stale or carry another
+  // lab's content; it only seeds editorial fields such as the rationale.
+  const source = contractForReview(detailPayload)
+  const draft = draftForEditorial(detailPayload)
   form.competencies = (source.competency_ids || []).map((row) => ({
     id: String(row.id),
     weight: Number(row.weight) || 0,
@@ -322,7 +323,7 @@ function populate(detailPayload) {
     validation: row.validation || '',
   }))
   form.reliability = { ...(source.assessment_reliability || {}) }
-  form.rationale = detailPayload.draft?.rationale || detailPayload.latest?.rationale || ''
+  form.rationale = draft?.rationale || detailPayload.latest?.rationale || ''
   form.decision = ''
   form.cycle_months = detailPayload.latest?.review_cycle_months || 12
   form.attestation = false

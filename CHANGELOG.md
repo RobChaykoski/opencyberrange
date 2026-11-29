@@ -2,6 +2,16 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.1] - 2026-11-29
+
+### Fixed
+
+- `deploy-inplace.sh` fetches tags before selecting or verifying the release, so
+  a freshly pushed tag is not reported as unsigned. It also refuses to recreate
+  the platform while lab sessions are active unless `--force` is passed, and
+  auto-selection ignores prerelease tags. Prerelease filtering in
+  `deploy-updates.sh` already handled this.
+
 ## [5.63.0] - 2026-11-29
 
 ### Added

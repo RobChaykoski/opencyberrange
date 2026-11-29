@@ -38,6 +38,7 @@ DRY_RUN=0
 SKIP_WIKI=0
 SKIP_BACKUP=0
 CANARY=0
+FORCE=0
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
@@ -46,12 +47,31 @@ while [[ $# -gt 0 ]]; do
         --skip-wiki) SKIP_WIKI=1; shift ;;
         --skip-backup) SKIP_BACKUP=1; shift ;;
         --canary) CANARY=1; shift ;;
+        --force) FORCE=1; shift ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
     esac
 done
 
 log() { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
 fail() { printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
+
+# Recreating the backend and frontend interrupts any running lab. Refuse
+# unless the operator forces it, so a deploy cannot silently end a class.
+check_active_sessions() {
+    local active
+    active=$(docker network ls --format '{{.Name}}' 2>/dev/null | grep -cE '^lab_' || true)
+    if [[ "${active:-0}" -eq 0 || "$FORCE" == "1" ]]; then
+        return 0
+    fi
+    log "WARNING: ${active} active lab network(s); recreating the platform interrupts learners."
+    if [[ -t 0 ]]; then
+        local answer
+        read -r -p "Continue the deployment? [y/N] " answer
+        [[ "$answer" =~ ^[yY] ]] || fail "Deployment cancelled. Re-run with --force in a maintenance window."
+    else
+        fail "Active lab sessions detected. Re-run with --force or wait for a maintenance window."
+    fi
+}
 
 [[ -d "$REPO_DIR/.git" ]] || fail "Not a git checkout: $REPO_DIR"
 [[ -f "$PLATFORM_DIR/docker-compose.prod.yml" ]] || fail "Missing $PLATFORM_DIR/docker-compose.prod.yml"
@@ -64,19 +84,21 @@ if [[ -n "$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)" ]]; the
     fail "Tracked files are modified. Commit, stash, or discard them before deploying."
 fi
 
+# Fetch before selecting or verifying: a freshly pushed tag is invisible to a
+# checkout that has not fetched, and verification would fail on a release that
+# is actually published. This is read-only with respect to the working tree.
+log "Fetching tags"
+git -C "$REPO_DIR" fetch --tags origin
+
 if [[ -z "$TAG" ]]; then
-    TAG="$(git -C "$REPO_DIR" tag --list 'v*' --sort=-v:refname | head -n 1)"
+    TAG="$(git -C "$REPO_DIR" tag --list 'v[0-9]*' --sort=-v:refname \
+        | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1)"
 fi
 [[ -n "$TAG" ]] || fail "No release tag found. Pass --tag."
 
 log "Release $TAG"
 if [[ "$DRY_RUN" == "1" ]]; then
-    log "Dry run: no checkout, pull, build, or restart"
-fi
-
-if [[ "$DRY_RUN" == "0" ]]; then
-    log "Fetching tags"
-    git -C "$REPO_DIR" fetch --tags origin
+    log "Dry run: no checkout, build, or restart"
 fi
 
 log "Verifying the signed release tag"
@@ -150,6 +172,7 @@ log "Building frontend"
 "${COMPOSE[@]}" build frontend
 
 log "Recreating backend and frontend"
+check_active_sessions
 "${COMPOSE[@]}" up -d backend frontend
 
 if [[ "$SKIP_WIKI" == "0" ]]; then
