@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-92 document(s) in this group.
+93 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -69,6 +69,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Learner Development Vector (LDV)](../../LEARNER-DEVELOPMENT-VECTOR.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner-visible scores](../../LEARNER-VISIBLE-SCORES.md) | `reference` | internal | unreviewed |  | unset |
 | [Learning framework](../../LEARNING-FRAMEWORK.md) | `reference` | internal | unreviewed |  | unset |
+| [Learning journey vision](../../LEARNING-JOURNEY-VISION.md) | `reference` | internal | unreviewed |  | unset |
 | [Learning signal indices](../../LEARNING-SIGNAL-INDICES.md) | `reference` | internal | unreviewed |  | unset |
 | [Legal and institutional readiness](../../LEGAL-READINESS.md) | `reference` | internal | unreviewed |  | unset |
 | [Live memory forensics](../../LIVE-MEMORY-FORENSICS.md) | `reference` | internal | unreviewed |  | unset |

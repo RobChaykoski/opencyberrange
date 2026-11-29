@@ -72,6 +72,9 @@
     "docs/INTERFACE-DESIGN-DECISIONS.md": {
       "sha256": "f7700bc31edd3889adc19f7edcacb0346a1742fc8693c7f9a3dfc0e26de33f92"
     },
+    "docs/LEARNING-JOURNEY-VISION.md": {
+      "sha256": "58731c038a0487f6c2ff26a8830ba819bc525e9b97886941ef587a8432125e6d"
+    },
     "docs/PILOT-2-CHECKLIST.md": {
       "sha256": "ed31c33172d00ebc8d2ac2fef9273d79c528cb1f1c072a6bdb2f4a5cbc2a97cf"
     },
@@ -520,7 +523,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "1cfda01febd8d6a7924c340e8ba9ad659922dedfc059a49c555fa50b2219ac10"
+      "sha256": "73623925acb680e370e794a4b270c7cc5fc2d2c52e161eb09a1eabe4d3f6104d"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

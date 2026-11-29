@@ -193,6 +193,7 @@ COVERED_FILES = [
     "docs/PILOT-2-READINESS.md",
     "docs/PILOT-2-CHECKLIST.md",
     "docs/PILOT-2-OPERATIONS.md",
+    "docs/LEARNING-JOURNEY-VISION.md",
     "docs/INTERFACE-DESIGN-DECISIONS.md",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",
