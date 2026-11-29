@@ -74,6 +74,7 @@ class ConsentEvent(Base):
     consent_version = Column(Integer, nullable=False)
     actor = Column(String(16), nullable=False, default="self")
     reason = Column(String(500), nullable=True)
+    detail_json = Column(Text, nullable=False, default="{}", server_default="{}")
     occurred_at = Column(DateTime, server_default=func.now(), nullable=False)
 
     __table_args__ = (

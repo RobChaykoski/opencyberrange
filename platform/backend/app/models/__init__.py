@@ -109,10 +109,12 @@ from app.models.security import (
 )
 from app.models.readiness import ReadinessStudentNote, ReadinessLabReview
 from app.models.evidence import (
+    CourseDataContract,
     EvidenceAppeal,
     EvidenceCompetency,
     EvidenceRecord,
     EvidenceReview,
+    LearnerConsent,
 )
 from app.models.submission import LabSubmission
 from app.models.workbook import WorkbookAnswer
@@ -164,6 +166,7 @@ __all__ = [
     "ConsentState",
     "ConsentSuppression",
     "Course",
+    "CourseDataContract",
     "CourseCohort",
     "CourseCohortMember",
     "CourseStaff",
@@ -199,6 +202,7 @@ __all__ = [
     "LabCompletion",
     "LabSession",
     "LabSubmission",
+    "LearnerConsent",
     "CapstonePlan",
     "CompetencyContractReview",
     "PracticeSession",
