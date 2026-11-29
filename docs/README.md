@@ -79,6 +79,7 @@ group, a label set, a review cadence, and a storage/retention class.
 - [Curriculum review backlog](CURRICULUM-REVIEW-BACKLOG.md)
 - [Curriculum revision plan](CURRICULUM-REVISION-PLAN.md)
 - [Release 6.5 evidence retention](RELEASE-6.5-EVIDENCE-RETENTION.md)
+- [Course data contract and consent](COURSE-DATA-CONTRACT.md)
 - [Lab revision acceptance tests](LAB-REVISION-ACCEPTANCE-TESTS.md)
 - [Instructor implementation kit](INSTRUCTOR-IMPLEMENTATION-KIT.md)
 - [Learner course guide](LEARNER-COURSE-GUIDE.md)

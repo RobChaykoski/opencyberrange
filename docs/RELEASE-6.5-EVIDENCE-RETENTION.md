@@ -80,162 +80,18 @@ These must be separated in the data model from the start:
 If they are not separated, the first deletion request or research use forces a
 rewrite.
 
-## Learner-selected data contract
+## Course data contract and consent
 
-The learner chooses the data mode. The organization chooses which modes it can
-support. Neither choice is silent.
+The data mode is chosen **per course**, by the learner, with the organization
+declaring which modes it can support before enrolment. The full model - modes
+A/B/C, the course contract, versioned consent, per-course independence, and
+per-request research approval by both the institution and each learner - is in
+[COURSE-DATA-CONTRACT.md](COURSE-DATA-CONTRACT.md).
 
-### Modes
-
-| Mode | Learner gets | Institution keeps | Optional uses |
-|---|---|---|---|
-| **A - Standard institutional** | Grading, feedback, credential, portfolio | Accepted artifacts and decisions per retention matrix | Portfolio publication; no research without a per-request approval |
-| **B - Learner-controlled** | Grading and feedback; portfolio owned by the learner | Minimum needed to grade and to meet legal/safety duties; accepted artifacts only, not raw activity | None by default |
-| **C - Opt-out of the course contract** | No institutional record beyond a legal-minimum enrollment record; learner manages their own evidence | Legal minimum only | None |
-
-### Organizational support matrix
-
-A course declares, **before enrolment**, which modes it supports and what each
-mode means for the learner:
-
-```yaml
-course_data_contract:
-  version: 1.0.0
-  supported_modes: [A, B]
-  default_mode: A
-  unsupported_mode_consequences:
-    C: >-
-      This course cannot grade or credential a learner who opts out of the
-      institutional record, because assessment evidence would not be retained
-      or verifiable. A learner may still attend as an ungraded participant if
-      the instructor approves.
-  required_processing:
-    - grading
-    - platform_security
-    - legal_obligation
-```
-
-The organization may opt out of supporting a mode. It may not pretend to support
-it and then degrade the learner quietly.
-
-### Consent record
-
-Consent is versioned and purpose-scoped, not a single checkbox:
-
-```yaml
-learner_consent:
-  learner: internal-reference
-  contract_version: 1.0.0
-  mode: B
-  purposes:
-    grading: required
-    institutional_retention: declined
-    portfolio_publication: granted
-    organizational_memory: declined
-  granted_at: 2026-11-29T10:00:00Z
-  withdrawn_at: null
-```
-
-### Rules
-
-- **Essential processing is named.** Grading, platform security, and legal
-  obligations are stated as required for the chosen mode. A learner cannot
-  consent to a mode the organization cannot deliver.
-- **No silent downgrade.** If a learner selects an unsupported mode, the course
-  says so at enrolment and offers the supported alternatives. It does not accept
-  the choice and fail later.
-- **Prospective change.** A learner can move to a stricter mode at any time.
-  Future collection and optional uses stop; prior grading records remain unless
-  policy or law allows deletion.
-- **Artifacts carry purpose.** Each artifact records the purpose it was collected
-  for and the mode in force. Access checks test both, not just role.
-- **Portfolio is always exportable.** Even in Mode A, the learner can export
-  their own signed portfolio without institutional-only fields.
-- **Withdrawal is recorded.** Revoking an optional purpose writes an event, and
-  retention jobs exclude artifacts whose only purpose was revoked.
-- **Research is per request, never a standing consent.** See below.
-
-### Research requests
-
-There is no blanket research permission and no research copy created at
-enrolment. Every study is a separate request that both the institution and the
-learner review and accept.
-
-```yaml
-research_request:
-  id: RR-2027-03
-  title: Does evidence-first feedback improve transfer?
-  investigator:
-    name: internal-reference
-    institution: example.edu
-  purpose: Evaluate transfer of service-identification competency
-  ethics_reference: REB-2027-014
-  data_fields:
-    - competency_id
-    - assessment_level
-    - artifact_type
-    - course_cohort
-    - deidentified_evidence_excerpt
-  excluded_fields:
-    - username
-    - email
-    - learner_id
-    - raw_credentials
-    - free_text_notes
-  deidentification: Replace identifiers with study keys; remove free text unless excerpted and approved.
-  retention: 24 months after publication
-  storage: Separate research store; no production access
-  publication: Aggregate results only; no learner-level quotes without a second approval
-  withdrawal: Stop future use; prior aggregate results cannot be retracted
-  access:
-    - investigator
-    - ethics_office
-  approvals:
-    institution:
-      status: pending
-      reviewer: internal-reference
-      decided_at: null
-    learner:
-      status: pending
-      decided_at: null
-      guardian_required: false
-```
-
-Rules:
-
-- **Both approvals are required** before any row is copied. Institution approval
-  is not a substitute for learner approval, and a learner opt-in cannot override
-  the institution's refusal.
-- **The request is the schema.** Only the fields listed in `data_fields` are
-  copied; `excluded_fields` are enforced by the export job, not by convention.
-- **Full details to both sides.** The institution and the learner see the same
-  purpose, fields, retention, storage, publication plan, risks, and withdrawal
-  terms before deciding.
-- **Minors and guardians.** If the learner is a minor, guardian approval is
-  required in addition to the learner's assent and the institution's approval.
-- **No production access.** The research store is separate; investigators do not
-  query the live platform.
-- **Expiry is automatic.** The dataset is destroyed at the stated retention,
-  with an audit event.
-- **Publication is limited to what was approved.** Aggregate results only unless
-  a second approval covers a specific quotation.
-- **Declining has no academic consequence** and is not visible to the instructor
-  as a performance signal.
-
-
-### What the learner is choosing
-
-Not "share everything or nothing", but **which record exists**:
-
-- Mode A: the institution keeps the record and the learner holds a copy.
-- Mode B: the learner holds the record; the institution keeps the minimum needed
-  to grade and defend the grade.
-- Mode C: the institution keeps almost nothing; the learner holds the record and
-  the institution may decline to grade or credential.
-
-That is a real choice, and it is enforceable in the data model rather than in a
-policy paragraph.
-
+6.5 provides the mechanism; each course supplies its policy. A learner can hold
+Mode A in one course and Mode B in another. Research is never a standing consent:
+each study names its courses, fields, retention, and storage, and needs an
+institutional approval per course and an approval from each learner in it.
 
 ## Platform mechanisms
 
@@ -264,8 +120,9 @@ marker; it is not organizational evidence.
 - Per-artifact retention policy and a scheduled disposal job that logs.
 - As-of views for findings, assets, and identities.
 - The three ownership domains with separate access rules.
-- Learner-selected data modes (A/B/C), a versioned consent record, and the
-  course support matrix stated before enrolment.
+- Per-course learner-selected data modes (A/B/C), a versioned consent record, the
+  course support matrix stated before enrolment, and per-request research
+  approval.
 - Per-request research approval with full details to the institution and the
   learner, enforced field lists, a separate store, and automatic expiry.
 - Purpose-scoped access checks on evidence queries and exports.
