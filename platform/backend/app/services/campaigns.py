@@ -7,6 +7,8 @@ from pathlib import Path
 
 import yaml
 
+from app.services.campaign_state import evaluate_unlocks
+
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 REGISTRY_FILE = DATA_DIR / "journey-registry.yaml"
 CAMPAIGNS_DIR = DATA_DIR / "campaigns"
@@ -48,14 +50,52 @@ def stage(campaign_id: str, stage_id: str) -> dict | None:
 
 
 @lru_cache(maxsize=512)
-def lab_journey(slug: str) -> dict | None:
+def lab_meta(slug: str) -> dict | None:
+    """Title and journey block for one lab, or ``None`` if it does not exist."""
     for path in LABS_DIR.rglob("lab.yaml"):
         if path.parent.name != slug:
             continue
         data = _load(path)
         journey = data.get("journey")
-        return journey if isinstance(journey, dict) else None
+        return {
+            "slug": slug,
+            "title": str(data.get("title") or slug),
+            "journey": journey if isinstance(journey, dict) else None,
+        }
     return None
+
+
+@lru_cache(maxsize=512)
+def lab_journey(slug: str) -> dict | None:
+    meta = lab_meta(slug)
+    return meta["journey"] if meta else None
+
+
+def lab_rows(
+    campaign: dict,
+    artifact_types: set[str],
+    competencies: set[str],
+) -> list[dict]:
+    """Every campaign lab with its stage and whether the learner may enter it."""
+    rows: list[dict] = []
+    for stage in campaign.get("stages") or []:
+        for slug in stage.get("labs") or []:
+            slug = str(slug)
+            meta = lab_meta(slug) or {}
+            allowed, missing = evaluate_unlocks(
+                meta.get("journey") or {}, artifact_types, competencies
+            )
+            rows.append(
+                {
+                    "slug": slug,
+                    "title": meta.get("title") or slug,
+                    "stage": stage.get("id"),
+                    "stage_title": stage.get("title"),
+                    "allowed": allowed,
+                    "missing": missing,
+                }
+            )
+    return rows
 
 
 def artifact_types() -> set[str]:

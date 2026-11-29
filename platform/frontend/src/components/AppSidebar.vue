@@ -258,6 +258,13 @@
           </svg>
           <span v-show="!collapsed" class="nav-item__label">Journey &amp; mission</span>
         </router-link>
+        <router-link to="/campaign" aria-label="Campaign" title="Campaign: one investigation carried across connected labs" class="nav-item" :class="{ 'nav-item--active': isActive('/campaign') }">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
+            <path d="M4 4v16M4 4h11l-2 4 2 4H4"/>
+            <path d="M17 4h3v8h-3z"/>
+          </svg>
+          <span v-show="!collapsed" class="nav-item__label">Campaign</span>
+        </router-link>
         <router-link to="/impact" aria-label="Impact and recognition" title="Impact and recognition: what your verified work reached" class="nav-item" :class="{ 'nav-item--active': isActive('/impact') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
             <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>

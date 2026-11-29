@@ -205,7 +205,7 @@
       "sha256": "78703d33386e1b62becfa5cfb1b27a22f770fff20a3e38411b0787e76f7c48ea"
     },
     "platform/backend/app/routers/campaigns.py": {
-      "sha256": "6c10800abc3f85d8f110f7f33f146488ad32d43549a6df759dce9ee1fabd8fd5"
+      "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
     },
     "platform/backend/app/routers/tickets.py": {
       "sha256": "06b479dad4b2ebcd41c03eae6a47a37c7eeecc1bc03ed454ba0504d3c1c36167"
@@ -223,7 +223,7 @@
       "sha256": "c9677d4d2a36fd4c39193f80567f07d61e60db473eb255a8e7a41fcbfa35cc7d"
     },
     "platform/backend/app/services/campaigns.py": {
-      "sha256": "6d9d90f61a5431bb114168a88605a90c3c9af331b932ec6e93a8bfe4c61c1f16"
+      "sha256": "5546458f22e239efa2bd025861443d0dfd9f56f7fc44efaf978d30a3231e131f"
     },
     "platform/backend/app/services/competency_contract_integrity.py": {
       "sha256": "1fc6b9c641bf79a804f5b55e826cbbe30cdee76c4e6e790fb4c97b07d3613b59"
