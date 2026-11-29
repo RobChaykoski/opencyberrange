@@ -91,6 +91,9 @@ jobs:
       - name: Check first-15-minutes onboarding surfaces
         run: python scripts/check-onboarding.py --summary
 
+      - name: Check lab language reads as professional work
+        run: python scripts/audit-professional-language.py --fail-on 0
+
       - name: Validate lab test contracts
         run: python scripts/lab_harness.py --validate-all
 

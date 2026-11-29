@@ -4491,6 +4491,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/PROFESSIONAL-SCENARIO-STANDARD.md
+  title: Professional scenario standard
+  group: product
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/PROFILE-EXPERIENCE-REVIEW.md
   title: Profile and catalogue experience review
   group: research

@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "738db218d659a0f450a9994195e489b2bc94f6fba7ff0152d06d3e3bd65f4fde"
+      "sha256": "f46f1429b4893279f05f80f85bf717cc42572c2b69202159479c31327dfa447d"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -92,6 +92,9 @@
     },
     "docs/PILOT-2-READINESS.md": {
       "sha256": "a3cd6aaf42bb7757bc4e8c184133c12dca8578d22fe303a172684ec49be5c659"
+    },
+    "docs/PROFESSIONAL-SCENARIO-STANDARD.md": {
+      "sha256": "fdd6a711d9c0ee82620067b161cd21c61446164f48610ccc0a6d1e043b801805"
     },
     "docs/SKILLS-TRANSCRIPT.md": {
       "sha256": "8b86399894e6d369a0f077f5db4d4ebade2165610b8c5ef87232c12100c53bc2"
@@ -402,6 +405,9 @@
     "scripts/audit-privacy-exclusions.py": {
       "sha256": "37a41aaa8a484e70c8ff1f76e4464dbd9b953531c554f5734b3dc0f86011f4cc"
     },
+    "scripts/audit-professional-language.py": {
+      "sha256": "7d5cade123b7b165c6dc59c4b48051c753d1e2cdbf865b8f9422fce0164af0ba"
+    },
     "scripts/audit-publication.py": {
       "sha256": "2095ebcf19fa8c71d9e9628de0ae76beeb1fa3f26d93f58893fead5c462c9cf1"
     },
@@ -538,7 +544,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "b9a202f1ad5a1ee0f0a89de82121e1a6f8de62bb0d45cb527516e4668452929c"
+      "sha256": "e41106449f5f1a8a926415d9ea9d788c140ac2a0ee322cd3af9ff8d5e2e14f84"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"

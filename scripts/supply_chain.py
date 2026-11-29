@@ -199,6 +199,8 @@ COVERED_FILES = [
     "docs/skills-transcript.schema.json",
     "docs/LANGUAGE-FOR-LEARNING.md",
     "docs/ADAPTIVE-PLATFORM.md",
+    "docs/PROFESSIONAL-SCENARIO-STANDARD.md",
+    "scripts/audit-professional-language.py",
     "docs/INTERFACE-DESIGN-DECISIONS.md",
     "scripts/build-rangebox-branding.sh",
     "scripts/update-attack-catalog.py",
