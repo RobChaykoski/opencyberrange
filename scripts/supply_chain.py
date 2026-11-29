@@ -158,6 +158,7 @@ COVERED_FILES = [
     "platform/backend/app/services/attack_catalog.py",
     "platform/backend/app/services/course_data_contract.py",
     "platform/backend/app/services/evidence_retention.py",
+    "platform/backend/app/services/research_requests.py",
     "platform/backend/app/data/competency-contract.schema.json",
     "platform/backend/app/services/competency_contract_integrity.py",
     "scripts/export-contract-reviews.py",
