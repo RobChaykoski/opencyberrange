@@ -161,6 +161,7 @@ COVERED_FILES = [
     "platform/backend/app/data/journey-registry.yaml",
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml",
     "platform/backend/app/services/research_requests.py",
+    "platform/backend/app/services/campaign_state.py",
     "platform/backend/app/data/competency-contract.schema.json",
     "platform/backend/app/services/competency_contract_integrity.py",
     "scripts/export-contract-reviews.py",

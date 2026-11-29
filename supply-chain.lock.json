@@ -213,6 +213,9 @@
     "platform/backend/app/services/attack_catalog.py": {
       "sha256": "0189176810c3c1b3d935f885fb01b9c1a30cfb7ade3c7f3697a5b2a62f932b02"
     },
+    "platform/backend/app/services/campaign_state.py": {
+      "sha256": "c9677d4d2a36fd4c39193f80567f07d61e60db473eb255a8e7a41fcbfa35cc7d"
+    },
     "platform/backend/app/services/competency_contract_integrity.py": {
       "sha256": "64ad764762d67bd567c699db6c57183ecfa11332d01b9304de17f225fd9d8826"
     },
@@ -460,7 +463,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "8ac0ecf080ce2fa8436ba26216f0e62c70429e66890436231398b4ea16f44dc8"
+      "sha256": "3b666105ccf341d8a3f64a1448ab27d563b3a216ec7b7f0e58bc442f057e47d5"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
