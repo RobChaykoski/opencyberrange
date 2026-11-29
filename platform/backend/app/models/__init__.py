@@ -118,6 +118,7 @@ from app.models.evidence import (
 )
 from app.models.submission import LabSubmission
 from app.models.research import ResearchApproval, ResearchRequest
+from app.models.research import CleanroomSession
 from app.models.campaign import (
     CampaignArtifact,
     CampaignEvent,
@@ -221,6 +222,7 @@ __all__ = [
     "CapacityLedger",
     "ResearchApproval",
     "ResearchRequest",
+    "CleanroomSession",
     "CapstonePlan",
     "CompetencyContractReview",
     "PracticeSession",

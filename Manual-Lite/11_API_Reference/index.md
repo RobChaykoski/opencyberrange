@@ -650,6 +650,13 @@ owner-only unless an explicit share or break-glass grant exists.
 | `POST` | `/api/recognition/seen` | Mark Seen | OAuth2PasswordBearer |
 | `POST` | `/api/recognition/{learner_id}/award` | Manual Award | OAuth2PasswordBearer |
 | `POST` | `/api/reports/verify` | Verify Report File | Public |
+| `GET` | `/api/research/requests` | List Requests | OAuth2PasswordBearer |
+| `POST` | `/api/research/requests` | Create Request | OAuth2PasswordBearer |
+| `POST` | `/api/research/requests/{request_id}/approvals` | Decide Approval | OAuth2PasswordBearer |
+| `GET` | `/api/research/requests/{request_id}/cleanroom` | Cleanroom Status | OAuth2PasswordBearer |
+| `POST` | `/api/research/requests/{request_id}/cleanroom` | Open Cleanroom | OAuth2PasswordBearer |
+| `POST` | `/api/research/requests/{request_id}/cleanroom/close` | Close Cleanroom | OAuth2PasswordBearer |
+| `POST` | `/api/research/requests/{request_id}/cleanroom/share` | Share Cleanroom | OAuth2PasswordBearer |
 | `POST` | `/api/reviews` | Request Review | OAuth2PasswordBearer |
 | `GET` | `/api/reviews/mine` | List My Reviews | OAuth2PasswordBearer |
 | `PUT` | `/api/reviews/{review_id}/decision` | Decide Review | OAuth2PasswordBearer |
@@ -10483,6 +10490,152 @@ Verify that a report file matches the platform manifest.  This endpoint is inten
 |---|---|---|---|
 | `report_id` | string | yes |  |
 | `file` | string | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+## Research clean room
+
+### `GET /api/research/requests`
+
+**List Requests**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `POST /api/research/requests`
+
+**Create Request**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Request body** (`application/json`)
+
+**Schema:** `RequestIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `title` | string | yes |  |
+| `investigator_name` | string | yes |  |
+| `investigator_institution` | string or null | no |  |
+| `purpose` | string | yes |  |
+| `ethics_reference` | string | yes |  |
+| `courses` | array[integer] | no |  |
+| `data_fields` | array[string] | no |  |
+| `excluded_fields` | array[string] | no |  |
+| `deidentification` | string or null | no |  |
+| `retention_months` | integer | no |  |
+| `access_model` | string | no |  |
+| `publication` | string or null | no |  |
+| `withdrawal` | string or null | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/research/requests/{request_id}/approvals`
+
+**Decide Approval**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `request_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `ApprovalIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `course_id` | integer | yes |  |
+| `decision` | string | yes |  |
+| `note` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/research/requests/{request_id}/cleanroom`
+
+**Cleanroom Status**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `request_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/research/requests/{request_id}/cleanroom`
+
+**Open Cleanroom**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `request_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `OpenIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `ttl_hours` | integer or null | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/research/requests/{request_id}/cleanroom/close`
+
+**Close Cleanroom**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `request_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/research/requests/{request_id}/cleanroom/share`
+
+**Share Cleanroom**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `request_id` | path | integer | yes |  |
 
 **Responses**
 
