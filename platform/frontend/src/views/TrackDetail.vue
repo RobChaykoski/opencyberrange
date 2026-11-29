@@ -637,6 +637,14 @@
               Workbook
             </button>
           </nav>
+          <router-link
+            v-if="workspaceMode && activeLab?.lab?.id"
+            :to="`/labs/${activeLab.lab.id}/submission`"
+            class="workspace-tabs__notebook-link"
+            title="Open the evidence notebook for this exercise"
+          >
+            Evidence notebook
+          </router-link>
           <div
             ref="workspaceGrid"
             class="active-lab-grid"
@@ -4245,6 +4253,23 @@ watch(timeRemaining, (val) => {
   scrollbar-width: thin;
 }
 
+.workspace-tabs__notebook-link {
+  align-self: center;
+  margin-left: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #38bdf8;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.workspace-tabs__notebook-link:hover {
+  background: rgba(56, 189, 248, 0.12);
+}
+
 .workspace-tabs__tab {
   flex: 0 0 auto;
   padding: 0.35rem 0.85rem;
@@ -4255,8 +4280,7 @@ watch(timeRemaining, (val) => {
   font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
-  cursor: pointer;
-}
+  cursor: pointer;}
 
 .workspace-tabs__tab:hover:not(:disabled) {
   background: var(--bg-secondary);

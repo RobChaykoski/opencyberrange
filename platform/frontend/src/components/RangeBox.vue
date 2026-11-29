@@ -205,6 +205,14 @@
         <button type="submit" class="rangebox__btn rangebox__btn--primary" :disabled="flagSubmitting || !flagValue.trim()">
           {{ flagSubmitting ? 'Checking...' : 'Submit flag' }}
         </button>
+        <router-link
+          v-if="labContext.lab_id"
+          :to="`/labs/${labContext.lab_id}/submission`"
+          class="rangebox__btn"
+          title="Open the evidence notebook for this exercise"
+        >
+          Notebook
+        </router-link>
         <span v-if="flagMessage" class="rangebox__flag-message" :class="{ 'rangebox__flag-message--error': flagError }">
           {{ flagMessage }}
         </span>
