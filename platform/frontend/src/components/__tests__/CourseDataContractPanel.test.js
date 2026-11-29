@@ -98,6 +98,12 @@ describe('CourseDataContractPanel', () => {
       .findAll('button')
       .find((item) => item.text() === 'Withdraw consent')
     await withdraw.trigger('click')
+    expect(wrapper.text()).toContain('future exports that need your consent will be refused')
+
+    const confirm = wrapper
+      .findAll('button')
+      .find((item) => item.text() === 'Yes, withdraw')
+    await confirm.trigger('click')
     await flushPromises()
 
     expect(post).toHaveBeenCalledWith('/courses/4/consent/withdraw', {})

@@ -8,27 +8,36 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-94 document(s) in this group.
+103 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
 | [About area](../../ABOUT-AREA.md) | `reference` | public | unreviewed |  | unset |
+| [An adaptive platform](../../ADAPTIVE-PLATFORM.md) | `reference` | internal | unreviewed |  | unset |
 | [AI Mentor](../../AI-MENTOR.md) | `design` | internal | unreviewed |  | unset |
+| [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Clean room (Release 6.6)](../../CLEAN-ROOM.md) | `reference` | internal | unreviewed |  | unset |
 | [Connected journeys (Release 7)](../../CONNECTED-JOURNEYS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab and content counts](../../COUNTS.md) | `generated` | internal | unreviewed |  | unset |
 | [Course data contract and consent](../../COURSE-DATA-CONTRACT.md) | `reference` | internal | unreviewed |  | unset |
 | [Design review — 29 November 2026](../../DESIGN-REVIEW-2026-11-29.md) | `reference` | internal | unreviewed |  | unset |
+| [Discovery and play](../../DISCOVERY-AND-PLAY.md) | `reference` | internal | unreviewed |  | unset |
 | [SWOCTS Cyber Range editions](../../EDITIONS.md) | `standard` | public | unreviewed |  | unset |
 | [Federation](../../FEDERATION.md) | `design` | internal | unreviewed |  | unset |
+| [First 15 minutes](../../FIRST-15-MINUTES.md) | `reference` | internal | unreviewed |  | unset |
 | [Flag exposure](../../FLAG-EXPOSURE.md) | `reference` | internal | unreviewed |  | unset |
+| [Graduate journey: from learner to community builder](../../GRADUATION-AND-CONTRIBUTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Session handoff — 26 November 2026](../../HANDOFF-2026-11-26.md) | `reference` | internal | unreviewed |  | unset |
 | [Inclusivity, safety, and content audit](../../INCLUSIVITY-SAFETY-AUDIT.md) | `reference` | internal | unreviewed |  | unset |
+| [Interface and experience decisions](../../INTERFACE-DESIGN-DECISIONS.md) | `reference` | internal | unreviewed |  | unset |
 | [Language and localization](../../LANGUAGE-AND-LOCALIZATION.md) | `standard` | internal | unreviewed |  | unset |
 | [OpenCyberRange learner course guide](../../LEARNER-COURSE-GUIDE.md) | `reference` | internal | unreviewed |  | unset |
 | [LTI 1.3 Advantage: design contract](../../LTI.md) | `reference` | internal | unreviewed |  | unset |
 | [Next steps](../../NEXT-STEPS.md) | `reference` | internal | unreviewed |  | unset |
 | [Platform-enforced lab topology](../../PLATFORM-TOPOLOGY-ENFORCEMENT.md) | `reference` | internal | unreviewed |  | unset |
+| [Polish standard](../../POLISH-STANDARD.md) | `reference` | internal | unreviewed |  | unset |
+| [Professional scenario standard](../../PROFESSIONAL-SCENARIO-STANDARD.md) | `reference` | internal | unreviewed |  | unset |
+| [Recognition for help and contribution](../../RECOGNITION-FOR-CONTRIBUTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Release 5 production readiness](../../RELEASE-5-PRODUCTION-READINESS.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5 scope: enterprise procurement and compliance](../../RELEASE-5-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.39.0 deliverables](../../RELEASE-5.39.0-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |

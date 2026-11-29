@@ -1,0 +1,352 @@
+# Preloaded survey templates (Release 6.5 UX/onboarding feedback).
+#
+# These are starting points for the survey builder, not compulsory surveys. An
+# instructor picks one, edits it, and attaches it to their own course. Every
+# template follows the first-15-minutes checklist (docs/FIRST-15-MINUTES.md) and
+# the inclusivity audit (docs/INCLUSIVITY-SAFETY-AUDIT.md).
+
+templates:
+  - id: first-15-minutes
+    title: First 15 minutes
+    audience: learner
+    description: >-
+      Ask a new learner whether the first exercise was findable, understandable,
+      and completable without help. Use after exercise one.
+    questions:
+      - prompt: Were you able to find a terminal without asking for help?
+        type: choice
+        options: [Yes, No, Not sure]
+        required: true
+      - prompt: Which machine did your commands run on?
+        type: choice
+        options: [The browser desktop, My own computer, Not sure]
+        required: true
+      - prompt: Did you find the target hostnames for this exercise?
+        type: choice
+        options: [Yes, No, I did not look for them]
+        required: true
+      - prompt: Did you recognise the flag format when you saw it?
+        type: choice
+        options: [Yes, No, Not sure]
+        required: true
+      - prompt: Where did you submit the flag?
+        type: choice
+        options: [The Flag section, Somewhere else, I did not submit one]
+        required: true
+      - prompt: How confident do you feel about starting the next exercise?
+        type: scale
+        options: []
+        required: true
+      - prompt: How confused did you feel during the first 15 minutes?
+        type: scale
+        options: []
+        required: true
+      - prompt: What would you do next, in your own words?
+        type: text
+        options: []
+        required: false
+      - prompt: What almost stopped you?
+        type: text
+        options: []
+        required: false
+
+  - id: onboarding-experience
+    title: Onboarding experience
+    audience: learner
+    description: >-
+      Broader first-session experience: finding the starting point, the time
+      estimate, and anything technical that got in the way.
+    questions:
+      - prompt: How easy was it to know where to start?
+        type: scale
+        options: []
+        required: true
+      - prompt: How accurate was the 15-minute estimate for your first exercise?
+        type: scale
+        options: []
+        required: true
+      - prompt: How clear were the instructions on screen?
+        type: scale
+        options: []
+        required: true
+      - prompt: Did anything technical get in the way (browser, connection, desktop, clipboard)?
+        type: text
+        options: []
+        required: false
+      - prompt: What one change would have made your first session easier?
+        type: text
+        options: []
+        required: false
+
+  - id: inclusive-learning-experience
+    title: Inclusive learning experience
+    audience: learner
+    description: >-
+      Belonging, assumed knowledge, and accessibility. Anonymous by default; it
+      asks for barriers, not demographics.
+    questions:
+      - prompt: This felt designed for learners like me.
+        type: scale
+        options: []
+        required: true
+      - prompt: Did any part assume knowledge or experience you did not have?
+        type: text
+        options: []
+        required: false
+      - prompt: Did colour, contrast, text size, or motion make anything harder to use?
+        type: text
+        options: []
+        required: false
+      - prompt: Did any wording feel exclusionary or unwelcoming?
+        type: text
+        options: []
+        required: false
+      - prompt: Could you work the way you prefer (keyboard, screen reader, zoom, reduced motion)?
+        type: text
+        options: []
+        required: false
+      - prompt: Which part took longer than you expected?
+        type: text
+        options: []
+        required: false
+
+  - id: first-15-minute-feedback
+    title: First 15-minute experience assessment
+    audience: learner
+    description: >-
+      The full onboarding and belonging assessment: registration, navigation,
+      workbook, first lab, confidence, inclusion, open feedback, and success
+      indicators. Administer immediately after the first exercise, completed or
+      abandoned. Anonymous by default; it asks about background and barriers,
+      never age or identity.
+    questions:
+      - prompt: How much cybersecurity experience did you have before today?
+        type: choice
+        options: [None, Beginner, Intermediate, Advanced]
+        required: true
+      - prompt: Which best describes your background?
+        type: choice
+        options: ["High school student", "College or university student", "Software development", "IT support or system administration", "Networking", "Security", "Career changer", "Other"]
+        required: false
+      - prompt: Have you used a cyber range before?
+        type: choice
+        options: [Never, "Once or twice", Occasionally, Frequently]
+        required: true
+
+      - prompt: Creating an account was easy.
+        type: scale
+        options: []
+        required: true
+      - prompt: The login instructions were clear.
+        type: scale
+        options: []
+        required: true
+      - prompt: I knew what to do after logging in.
+        type: scale
+        options: []
+        required: true
+
+      - prompt: I could easily find my first exercise.
+        type: scale
+        options: []
+        required: true
+      - prompt: The platform layout made sense.
+        type: scale
+        options: []
+        required: true
+      - prompt: I understood where the learning materials were.
+        type: scale
+        options: []
+        required: true
+      - prompt: I understood how to launch the exercise.
+        type: scale
+        options: []
+        required: true
+
+      - prompt: The exercise instructions were easy to follow.
+        type: scale
+        options: []
+        required: true
+      - prompt: Technical terms were explained clearly.
+        type: scale
+        options: []
+        required: true
+      - prompt: I understood why I was performing each task.
+        type: scale
+        options: []
+        required: true
+      - prompt: The screenshots and examples were helpful.
+        type: scale
+        options: []
+        required: false
+
+      - prompt: I understood the goal of the exercise.
+        type: scale
+        options: []
+        required: true
+      - prompt: I knew where to enter commands or actions.
+        type: scale
+        options: []
+        required: true
+      - prompt: I could tell when I was making progress.
+        type: scale
+        options: []
+        required: true
+      - prompt: I understood what a flag was.
+        type: scale
+        options: []
+        required: true
+      - prompt: I understood how to submit the flag.
+        type: scale
+        options: []
+        required: true
+
+      - prompt: I felt confident completing the exercise.
+        type: scale
+        options: []
+        required: true
+      - prompt: I could complete the exercise without help.
+        type: scale
+        options: []
+        required: true
+      - prompt: I feel encouraged to continue learning.
+        type: scale
+        options: []
+        required: true
+      - prompt: I would recommend this experience to others.
+        type: scale
+        options: []
+        required: false
+
+      - prompt: I felt welcome using the platform.
+        type: scale
+        options: []
+        required: true
+      - prompt: The content was respectful and professional.
+        type: scale
+        options: []
+        required: true
+      - prompt: I felt the platform was designed for learners like me.
+        type: scale
+        options: []
+        required: true
+      - prompt: I felt comfortable exploring and making mistakes.
+        type: scale
+        options: []
+        required: true
+
+      - prompt: What was the most confusing part of your experience?
+        type: text
+        options: []
+        required: false
+      - prompt: What was the easiest part of your experience?
+        type: text
+        options: []
+        required: false
+      - prompt: What almost caused you to quit?
+        type: text
+        options: []
+        required: false
+      - prompt: What helped you succeed?
+        type: text
+        options: []
+        required: false
+      - prompt: What improvements would you suggest?
+        type: text
+        options: []
+        required: false
+
+      - prompt: Were you able to complete the first exercise?
+        type: choice
+        options: [Yes, No, Partly]
+        required: true
+      - prompt: About how long did the first exercise take?
+        type: choice
+        options: ["Less than 5 minutes", "5 to 10 minutes", "10 to 15 minutes", "15 to 20 minutes", "More than 20 minutes"]
+        required: true
+      - prompt: Did you need assistance?
+        type: choice
+        options: [No assistance, Documentation only, Hint system, Another learner, Instructor, Technical support]
+        required: true
+      - prompt: At any point did you feel lost?
+        type: choice
+        options: [Never, Once, A few times, Frequently]
+        required: true
+      - prompt: Did you know what to do next after the exercise?
+        type: choice
+        options: [Yes, No, Not sure]
+        required: true
+
+      - prompt: How likely are you to recommend OpenCyberRange to a friend, classmate, or colleague?
+        type: choice
+        options: ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+        required: true
+      - prompt: If you had found OpenCyberRange on your own today, would you come back tomorrow to start another exercise?
+        type: choice
+        options: [Yes, Maybe, No]
+        required: true
+      - prompt: What would make you come back?
+        type: text
+        options: []
+        required: false
+
+  - id: first-lab-quick
+    title: First-lab quick pulse (60 seconds)
+    audience: learner
+    description: >-
+      Ten statements plus completion, duration, and one open question. Use when
+      you want a sub-minute read on usability, confidence, belonging, and
+      intent to return. Pilot targets are in docs/FIRST-15-MINUTES.md.
+    questions:
+      - prompt: I was able to create an account and log in without difficulty.
+        type: scale
+        options: []
+        required: true
+      - prompt: I knew what to do next after logging in.
+        type: scale
+        options: []
+        required: true
+      - prompt: I could easily find and launch my first exercise.
+        type: scale
+        options: []
+        required: true
+      - prompt: The exercise instructions were clear and easy to follow.
+        type: scale
+        options: []
+        required: true
+      - prompt: I understood the goal of the exercise.
+        type: scale
+        options: []
+        required: true
+      - prompt: I knew how to find and submit the flag.
+        type: scale
+        options: []
+        required: true
+      - prompt: I was able to complete the exercise without assistance.
+        type: scale
+        options: []
+        required: true
+      - prompt: I felt welcome and comfortable using OpenCyberRange.
+        type: scale
+        options: []
+        required: true
+      - prompt: I feel confident attempting another exercise.
+        type: scale
+        options: []
+        required: true
+      - prompt: If I found OpenCyberRange on my own, I would come back to continue learning.
+        type: scale
+        options: []
+        required: true
+      - prompt: Did you complete the first exercise?
+        type: choice
+        options: [Yes, No]
+        required: true
+      - prompt: About how long did it take?
+        type: choice
+        options: ["Less than 5 minutes", "5 to 10 minutes", "10 to 15 minutes", "15 to 20 minutes", "More than 20 minutes"]
+        required: true
+      - prompt: What was the most confusing part of the experience?
+        type: text
+        options: []
+        required: false

@@ -27,6 +27,7 @@ from app.services.activity import EventTypes, log_activity
 from app.services.audit import log_admin_action, AuditActions
 from app.services import settings_service
 from app.services.curriculum_manifest import chapter_label
+from app.services import survey_templates
 from app.services.forecast import linear_forecast
 from app.services.period import parse_window
 from app.services.privacy import pseudonymous_user_id
@@ -2681,6 +2682,22 @@ async def create_survey(
         db.add(SurveyAttachment(survey_id=survey.id, course_id=course.id))
     db.commit()
     return {"message": "Survey created", "id": survey.id}
+
+
+@router.get("/surveys/templates")
+async def survey_template_bank(
+    current_user: User = Depends(get_current_instructor_user),
+):
+    """Preloaded onboarding and experience surveys the builder can start from."""
+    errors = survey_templates.validate()
+    if errors:
+        raise HTTPException(
+            status_code=500,
+            detail="Survey templates are invalid: " + "; ".join(errors),
+        )
+    return {
+        "templates": [survey_templates.payload(row) for row in survey_templates.templates()]
+    }
 
 
 @router.get("/surveys/available")

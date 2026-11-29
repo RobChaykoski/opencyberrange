@@ -31,6 +31,23 @@
 
     <section v-if="showCreate" class="survey-builder">
       <h2>Create a survey</h2>
+      <div v-if="templates.length" class="template-picker">
+        <label class="field">
+          <span>Start from a ready-made survey</span>
+          <select :value="selectedTemplateId" @change="applyTemplate($event.target.value)">
+            <option value="">Blank survey</option>
+            <option v-for="template in templates" :key="template.id" :value="template.id">
+              {{ template.title }} · {{ template.questions.length }} question{{
+                template.questions.length === 1 ? '' : 's'
+              }}
+            </option>
+          </select>
+        </label>
+        <p class="template-picker__hint">
+          Onboarding and experience templates from the first-15-minutes and
+          inclusivity reviews. Edit anything before saving.
+        </p>
+      </div>
       <div class="builder-row">
         <label class="field">
           <span>Title</span>
@@ -145,6 +162,8 @@ import axios from '../api/axios'
 
 const surveys = ref([])
 const courses = ref([])
+const templates = ref([])
+const selectedTemplateId = ref('')
 const pulse = ref(null)
 const loading = ref(true)
 const error = ref('')
@@ -185,19 +204,35 @@ const resetForm = () => {
 const load = async () => {
   loading.value = true
   try {
-    const [surveyRes, courseRes, pulseRes] = await Promise.all([
+    const [surveyRes, courseRes, pulseRes, templateRes] = await Promise.all([
       axios.get('/analytics/surveys'),
       axios.get('/instructor/courses'),
       axios.get('/analytics/reports/overview'),
+      axios.get('/analytics/surveys/templates'),
     ])
     surveys.value = surveyRes.data.surveys || []
     courses.value = courseRes.data || []
     pulse.value = pulseRes.data
+    templates.value = templateRes.data.templates || []
   } catch (e) {
     error.value = e.response?.data?.detail || 'Could not load surveys.'
   } finally {
     loading.value = false
   }
+}
+
+const applyTemplate = (templateId) => {
+  selectedTemplateId.value = templateId
+  const template = templates.value.find((item) => item.id === templateId)
+  if (!template) return
+  form.title = template.title
+  form.description = template.description || ''
+  form.questions = template.questions.map((question) => ({
+    ...newQuestion(),
+    prompt: question.prompt,
+    type: question.type,
+    optionsText: (question.options || []).join(', '),
+  }))
 }
 
 const createSurvey = async () => {
@@ -381,6 +416,20 @@ onMounted(load)
   margin: 0 0 0.7rem;
   color: var(--text-primary);
   font-size: 1rem;
+}
+
+.template-picker {
+  margin-bottom: 0.8rem;
+  padding: 0.7rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-primary);
+}
+
+.template-picker__hint {
+  margin: 0.35rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
 }
 
 .builder-row {

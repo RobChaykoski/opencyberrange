@@ -51,6 +51,7 @@ from app.routers import journeys as journeys_router
 from app.routers import campaigns as campaigns_router
 from app.routers import tickets as tickets_router
 from app.routers import cleanroom as cleanroom_router
+from app.routers import consent_statements as consent_statements_router
 from app.routers import impact as impact_router
 from app.routers import recognition as recognition_router
 from app.routers import archive as archive_router
@@ -1560,6 +1561,11 @@ app.include_router(
     cleanroom_router.router,
     prefix="/api/research",
     tags=["Research clean room"],
+)
+app.include_router(
+    consent_statements_router.router,
+    prefix="/api/consent",
+    tags=["Consent statements"],
 )
 app.include_router(
     impact_router.router,

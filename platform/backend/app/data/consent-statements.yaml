@@ -1,0 +1,95 @@
+# Prebuilt consent statements with autofill variables.
+#
+# Two different promises, deliberately kept apart:
+#   - platform improvement / pilot evaluation (lightweight, no research claims)
+#   - formal research (separate ethics approval, never implied by a survey)
+#
+# A variable is written {like_this}. The renderer refuses a missing value rather
+# than shipping a statement with an empty promise in it.
+
+statements:
+  - id: onboarding-survey
+    title: Onboarding survey consent
+    audience: learner
+    purpose: platform_improvement
+    requires_acknowledgement: true
+    variables:
+      platform_name:
+        label: Platform name
+        default: OpenCyberRange
+      institution_name:
+        label: Institution
+        example: Example College
+      survey_purpose:
+        label: What the feedback is used for
+        default: evaluate and improve the learning experience
+      contact:
+        label: Who to contact
+        example: your instructor or the platform help desk
+    body: |
+      Participation in this survey is voluntary. The feedback you provide will be
+      used to {survey_purpose} on {platform_name} at {institution_name}. Responses
+      may be analysed in aggregate to identify usability, accessibility, and
+      educational improvements. No academic penalties or rewards are associated
+      with participation, and you may skip any question or stop at any time.
+      Questions can be raised with {contact}.
+    acknowledgement: >-
+      I have read and understand the above information and agree to participate.
+
+  - id: course-feedback
+    title: Course feedback consent
+    audience: learner
+    purpose: course_improvement
+    requires_acknowledgement: true
+    variables:
+      platform_name:
+        label: Platform name
+        default: OpenCyberRange
+      course_name:
+        label: Course
+        example: Linux Security
+      instructor_name:
+        label: Instructor
+        example: the course instructor
+      retention:
+        label: How long feedback is kept
+        example: until the end of the academic year
+    body: |
+      This feedback about {course_name} is voluntary and is used by
+      {instructor_name} to improve the course. Responses are reviewed in summary,
+      are not part of your grade, and are kept {retention}. You may skip any
+      question, and you can ask for your response to be removed by contacting
+      {instructor_name}.
+    acknowledgement: >-
+      I understand this feedback is voluntary and is used to improve the course.
+
+  - id: formal-research
+    title: Research participation consent
+    audience: learner
+    purpose: research
+    requires_acknowledgement: true
+    variables:
+      study_title:
+        label: Study title
+        example: Onboarding usability study
+      investigator:
+        label: Investigator
+        example: Dr Example
+      institution_name:
+        label: Institution
+        example: Example University
+      ethics_reference:
+        label: Ethics approval reference
+        example: REB-2026-001
+      contact:
+        label: Research contact
+        example: research@example.edu
+    body: |
+      You are invited to take part in "{study_title}", led by {investigator} at
+      {institution_name}, under ethics approval {ethics_reference}. Participation
+      is voluntary and separate from your course. You may withdraw at any time
+      without consequence, and you may ask what data is held about you. Data is
+      handled only as described in the approved protocol and this statement.
+      Contact {contact} with any question or to withdraw.
+    acknowledgement: >-
+      I have read this statement and voluntarily agree to take part in the study.

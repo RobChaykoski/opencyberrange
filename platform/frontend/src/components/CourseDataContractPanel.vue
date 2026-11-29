@@ -139,14 +139,29 @@
             {{ consent && !staleConsent ? 'Update consent' : 'Record consent' }}
           </button>
           <button
-            v-if="consent"
+            v-if="consent && !confirmingWithdraw"
             type="button"
             class="btn btn--secondary"
             :disabled="busy"
-            @click="withdrawConsent"
+            @click="confirmingWithdraw = true"
           >
             Withdraw consent
           </button>
+          <div v-if="consent && confirmingWithdraw" class="contract__confirm" role="group" aria-label="Confirm withdrawal">
+            <p>
+              Withdrawing stops optional processing. Your existing evidence
+              stays, but future exports that need your consent will be refused
+              until you consent again.
+            </p>
+            <div class="contract__actions">
+              <button type="button" class="btn btn--danger btn--sm" :disabled="busy" @click="withdrawConsent">
+                Yes, withdraw
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm" :disabled="busy" @click="confirmingWithdraw = false">
+                Keep consent
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -248,6 +263,7 @@ const contract = ref(null)
 const consent = ref(null)
 const loading = ref(true)
 const busy = ref(false)
+const confirmingWithdraw = ref(false)
 const error = ref('')
 const message = ref('')
 
@@ -382,6 +398,7 @@ async function saveConsent() {
 
 async function withdrawConsent() {
   busy.value = true
+  confirmingWithdraw.value = false
   error.value = ''
   message.value = ''
   try {
@@ -564,8 +581,23 @@ onMounted(load)
   font: inherit;
 }
 
-.contract__current {
+.contract__confirm {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--danger, #c0392b);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  font-size: 0.86rem;
+}
+
+.contract__confirm p {
   margin: 0;
+  color: var(--text-secondary);
+}
+
+.contract__current {  margin: 0;
   padding: 0.55rem 0.7rem;
   border-left: 3px solid var(--accent);
   border-radius: 0 6px 6px 0;

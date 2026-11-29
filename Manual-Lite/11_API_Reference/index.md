@@ -278,6 +278,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/analytics/surveys` | List Surveys | OAuth2PasswordBearer |
 | `POST` | `/api/analytics/surveys` | Create Survey | OAuth2PasswordBearer |
 | `GET` | `/api/analytics/surveys/available` | Available Surveys | OAuth2PasswordBearer |
+| `GET` | `/api/analytics/surveys/templates` | Survey Template Bank | OAuth2PasswordBearer |
 | `DELETE` | `/api/analytics/surveys/{survey_id}` | Delete Survey | OAuth2PasswordBearer |
 | `GET` | `/api/analytics/surveys/{survey_id}/responses` | Survey Responses | OAuth2PasswordBearer |
 | `POST` | `/api/analytics/surveys/{survey_id}/responses` | Submit Survey Response | OAuth2PasswordBearer |
@@ -390,6 +391,8 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/consent/admin/revocations` | All revocation workflows | OAuth2PasswordBearer |
 | `POST` | `/api/consent/admin/run-jobs` | Run due purge and verification jobs | OAuth2PasswordBearer |
 | `GET` | `/api/consent/revocations` | The learner's own revocation history | OAuth2PasswordBearer |
+| `GET` | `/api/consent/statements` | List Statements | OAuth2PasswordBearer |
+| `POST` | `/api/consent/statements/{statement_id}/render` | Render Statement | OAuth2PasswordBearer |
 | `GET` | `/api/consent/types` | Available consent types | OAuth2PasswordBearer |
 | `POST` | `/api/consent/{consent_type}/grant` | Grant Consent | OAuth2PasswordBearer |
 | `POST` | `/api/consent/{consent_type}/revoke` | Revoke Consent | OAuth2PasswordBearer |
@@ -2990,6 +2993,18 @@ Cross-course reporting landing data for instructors and admins.
 
 - `200`: Successful Response
 
+### `GET /api/analytics/surveys/templates`
+
+**Survey Template Bank**
+
+Preloaded onboarding and experience surveys the builder can start from.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
 ### `DELETE /api/analytics/surveys/{survey_id}`
 
 **Delete Survey**
@@ -4831,6 +4846,47 @@ Immediately block a feature and queue destructive cleanup.
 **Responses**
 
 - `202`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+## Consent statements
+
+### `GET /api/consent/statements`
+
+**List Statements**
+
+Consent statements a course or survey can present, with their variables.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `POST /api/consent/statements/{statement_id}/render`
+
+**Render Statement**
+
+Fill a statement's variables. A missing value is refused, never blank.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `statement_id` | path | string | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `RenderIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `values` | map[string, string] | no |  |
+
+**Responses**
+
+- `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
 
 ## Course data

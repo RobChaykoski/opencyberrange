@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-92 document(s) in this group.
+95 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -65,10 +65,12 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Lab QA pipeline](../../LAB-QA-PIPELINE.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab revision acceptance tests](../../LAB-REVISION-ACCEPTANCE-TESTS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab submission object](../../LAB-SUBMISSION-OBJECT.md) | `reference` | internal | unreviewed |  | unset |
+| [Language for learning](../../LANGUAGE-FOR-LEARNING.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner archetypes](../../LEARNER-ARCHETYPES.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner Development Vector (LDV)](../../LEARNER-DEVELOPMENT-VECTOR.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner-visible scores](../../LEARNER-VISIBLE-SCORES.md) | `reference` | internal | unreviewed |  | unset |
 | [Learning framework](../../LEARNING-FRAMEWORK.md) | `reference` | internal | unreviewed |  | unset |
+| [Learning journey vision](../../LEARNING-JOURNEY-VISION.md) | `reference` | internal | unreviewed |  | unset |
 | [Learning signal indices](../../LEARNING-SIGNAL-INDICES.md) | `reference` | internal | unreviewed |  | unset |
 | [Legal and institutional readiness](../../LEGAL-READINESS.md) | `reference` | internal | unreviewed |  | unset |
 | [Live memory forensics](../../LIVE-MEMORY-FORENSICS.md) | `reference` | internal | unreviewed |  | unset |
@@ -92,6 +94,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [SFIA 9 ingestion plan](../../SFIA-9-INGESTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Simulated cloud range](../../SIMULATED-CLOUD.md) | `reference` | internal | unreviewed |  | unset |
 | [Skill DNA](../../SKILL-DNA.md) | `reference` | internal | unreviewed |  | unset |
+| [Skills transcript: the employer-facing record](../../SKILLS-TRANSCRIPT.md) | `reference` | internal | unreviewed |  | unset |
 | [Student risk engine](../../STUDENT-RISK-ENGINE.md) | `reference` | internal | unreviewed |  | unset |
 | [Supply chain security pathway](../../SUPPLY-CHAIN-SECURITY-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
 | [Tracked exceptions and open findings](../../TRACKED-EXCEPTIONS.md) | `reference` | internal | unreviewed |  | unset |

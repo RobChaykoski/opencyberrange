@@ -66,13 +66,22 @@
               {{ certificateCount }} {{ certificateCount === 1 ? 'certificate' : 'certificates' }}
             </span>
           </div>
-          <div v-if="quizLink" class="hero__actions">
+          <div v-if="quizLink && completedLabs > 0" class="hero__actions">
             <router-link :to="quizLink" class="btn btn--primary btn--sm">
               <BrainIcon class="btn-icon" />
               Take a quiz
             </router-link>
             <span v-if="data.next_quiz?.lab_name" class="hero__action-note">
               Knowledge check for {{ data.next_quiz.lab_name }}
+            </span>
+          </div>
+          <div v-if="completedLabs === 0" class="hero__actions">
+            <router-link to="/exercises" class="btn btn--primary btn--sm">
+              Take me to my first exercise
+            </router-link>
+            <span class="hero__action-note">
+              About 15 minutes. Work in the browser desktop; the guide answers
+              the first-time questions.
             </span>
           </div>
         </div>

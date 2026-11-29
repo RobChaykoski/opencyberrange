@@ -319,6 +319,18 @@
               Hands-on labs, a browser-based RangeBox, and a Cyber DNA profile
               that turns your practice into career direction.
             </p>
+            <ul class="hero-facts" aria-label="Before you start">
+              <li><strong>No experience required</strong></li>
+              <li>First exercise takes about <strong>15 minutes</strong></li>
+              <li>Runs in your browser: Chrome, Edge, Firefox, or Safari</li>
+              <li>
+                Anything to install? No. A keyboard and a browser are enough.
+              </li>
+              <li>
+                <router-link to="/about">What to know before you start</router-link>
+                · <router-link to="/register">Create an account</router-link>
+              </li>
+            </ul>
           </div>
 
           <div class="preview-grid">
@@ -1425,6 +1437,28 @@ const handleLogin = async () => {
   color: #cbd5e1;
   font-size: 0.86rem;
   line-height: 1.55;
+}
+
+.hero-facts {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+  color: #cbd5e1;
+  font-size: 0.82rem;
+}
+
+.hero-facts li::before {
+  content: "·";
+  margin-right: 0.45rem;
+  color: var(--accent, #38bdf8);
+}
+
+.hero-facts a {
+  color: #e2e8f0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .preview-grid {
