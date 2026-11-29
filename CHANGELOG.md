@@ -2,6 +2,41 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.0] - 2026-11-29
+
+### Added
+
+- **Connected campaigns (7.2/7.3):** campaign instances, accepted artifacts,
+  persistent entity state, unresolved questions, a ticket board with capacity,
+  WIP limits and competency gates, and unlock reasons that name what is missing.
+- **Campaign view:** stages, reachable and locked labs with the missing
+  condition, capacity, and ticket actions.
+- **6.5 UI:** per-course data contract and learner consent, including publishing
+  a new version; the evidence page exports a portfolio for a granted purpose and
+  says `signed: false` until an instructor signature is attached.
+- **Clean room (6.6):** research request API, local request-scoped dataset,
+  opt-in HMAC-signed external sharing, and approvals per course and learner.
+- **Topology enforcement:** denial and tier probes, `linux-4-3` and `linux-4-1`
+  converted and verified; exposure labs corrected rather than forced into a
+  pivot.
+- **Pilot 2 assets:** onboarding coverage, first-15-minutes plan and checklist,
+  survey templates, consent statements, recognition for help and contributions,
+  and the design standards for language, professional scenarios, discovery,
+  graduation, transcripts, and polish.
+
+### Changed
+
+- The workbook is same-origin under `/wiki/` through the proxy; the platform no
+  longer advertises a `:8443` origin.
+- Journey metadata is excluded from the signed `lab_hash`; a submitted
+  competency set must match the server's contract.
+- Interface: one primary action per screen; consent withdrawal explains its
+  cost; campaign empty state offers the catalogue.
+
+### Migrations
+
+- `0073_campaign_state`, `0074_tickets`, `0075_cleanroom_sessions`.
+
 ## [5.62.0] - 2026-11-29
 
 ### Added
