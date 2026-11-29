@@ -226,7 +226,7 @@
       "sha256": "6d9d90f61a5431bb114168a88605a90c3c9af331b932ec6e93a8bfe4c61c1f16"
     },
     "platform/backend/app/services/competency_contract_integrity.py": {
-      "sha256": "64ad764762d67bd567c699db6c57183ecfa11332d01b9304de17f225fd9d8826"
+      "sha256": "1fc6b9c641bf79a804f5b55e826cbbe30cdee76c4e6e790fb4c97b07d3613b59"
     },
     "platform/backend/app/services/course_data_contract.py": {
       "sha256": "1feee5e8d7e93136373fc48203eece5849319594951ffa21a23ef5c1b16e1157"

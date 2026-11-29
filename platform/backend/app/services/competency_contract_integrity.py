@@ -52,6 +52,42 @@ def taxonomy_hash_for(competency_ids) -> str:
     return sha(canonical(payload))
 
 
+def strip_journey(raw: bytes) -> bytes:
+    """Remove the top-level ``journey`` block from ``lab.yaml`` bytes.
+
+    Journey metadata is platform routing, not assessed content. Removing it here
+    keeps every other line of ``lab.yaml`` inside the signed hash while letting a
+    lab join a campaign without staling the review that judged it.
+
+    The block is removed with the single blank separator line that precedes it,
+    so re-serialising is not involved and a file without the block is unchanged
+    byte for byte.
+    """
+    text = raw.decode("utf-8")
+    lines = text.splitlines(keepends=True)
+    start = next(
+        (i for i, line in enumerate(lines) if line.rstrip("\r\n") == "journey:"),
+        None,
+    )
+    if start is None:
+        return raw
+
+    end = len(lines)
+    for i in range(start + 1, len(lines)):
+        line = lines[i]
+        if line and not line[0].isspace() and line.strip() and not line.startswith("#"):
+            end = i
+            break
+
+    # A block appended at the end of the file was introduced by a blank separator
+    # line. A block inserted between two existing keys kept the blank line that
+    # already separated them, so only the trailing case removes one.
+    if end == len(lines) and start > 0 and not lines[start - 1].strip():
+        start -= 1
+
+    return "".join(lines[:start] + lines[end:]).encode("utf-8")
+
+
 @lru_cache(maxsize=1024)
 def lab_hash(slug: str) -> str:
     lab = next(
@@ -72,7 +108,10 @@ def lab_hash(slug: str) -> str:
         if "img" in parts or "images" in parts:
             continue
         digest.update(str(path.relative_to(lab)).replace("\\", "/").encode("utf-8"))
-        digest.update(path.read_bytes())
+        raw = path.read_bytes()
+        if path.name == "lab.yaml":
+            raw = strip_journey(raw)
+        digest.update(raw)
     manifest = LABS_DIR.parent / "tester" / "manifests" / f"{slug}.yaml"
     if manifest.is_file():
         digest.update(b"tester-manifest")
