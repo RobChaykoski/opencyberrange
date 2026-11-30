@@ -37,7 +37,7 @@ Status: **released and deployed** to development and production on 26 November
 | Publication audit | `0 findings`; `218` lab flags indexed |
 | Link check | `1,241` Markdown files, no broken links |
 | External targets | Pass; the lab is offline and adds no live target |
-| Minor-safe check | Pass; the lab is adult OSINT and does not affect High School scope |
+| Minor-safe check | Pass; the lab is adult OSINT and does not affect Beginning Cybersecurity scope |
 | Lab freshness | `218` labs, `0` stale or missing review |
 | Backend tests | `671 passed`, `562 skipped` |
 | Frontend tests | `77 passed` |

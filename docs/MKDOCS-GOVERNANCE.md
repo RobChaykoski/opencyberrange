@@ -23,7 +23,7 @@ All of these use `docs_dir: Workbook` and are built from `Workbook/`,
 
 - `mkdocs-ai.yml`
 - `mkdocs-forensics.yml`
-- `mkdocs-highschool.yml`
+- `mkdocs-beginning.yml`
 - `mkdocs-identity.yml`
 - `mkdocs-linpt.yml`
 - `mkdocs-malware.yml`
@@ -45,7 +45,7 @@ bash platform/scripts/deploy-wiki.sh build  # namespaced frontend tree
 bash scripts/deploy-updates.sh              # copies all configs and builds
 ```
 
-`mkdocs-highschool.yml` additionally must keep its `exclude_docs` policy for
+`mkdocs-beginning.yml` additionally must keep its `exclude_docs` policy for
 minor-safe content; `scripts/check-minor-safe.py` enforces it.
 
 ## Rules

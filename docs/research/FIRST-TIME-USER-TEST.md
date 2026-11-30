@@ -20,7 +20,7 @@ not five independent features.
 1. Can a first-time user reach an accepted flag in under 15 minutes?
 2. Which step consumes the most time for each persona?
 3. Where do users get stuck, and what do they believe is wrong?
-4. Does the flow work for a non-technical learner, a high-school learner, and a
+4. Does the flow work for a non-technical learner, a beginning-cybersecurity learner, and a
    security professional without facilitator rescue?
 5. Which fixes would move the most people under the target?
 
@@ -31,7 +31,7 @@ not five independent features.
 | Software developer | Comfortable with terminals, Git, and APIs; new to cyber range tooling | VPN client, course invite, lab network model | `linux-1-1-ssh-service-detection` |
 | General IT technician | Windows/desktop support, some networking; little Linux | WireGuard install, terminal use, flag format | `linux-1-1-ssh-service-detection` |
 | College student | Digital native, limited networking; motivated by the course | Registration rules, VPN, first terminal command | `linux-1-1-ssh-service-detection` |
-| High school student | Grades 9-12; minor-safe stream; guardian consent | Account rules, browser lab, reading the brief | A High School lab, no live target |
+| Minor participant | Beginners; minor-safe stream; guardian consent | Account rules, browser lab, reading the brief | A Beginning Cybersecurity lab, no live target |
 | Security professional | Pentester or analyst; knows the tools, not this platform | Finding the course, VPN profile, lab start | `linux-1-1-ssh-service-detection` |
 
 A persona is a test lens, not a stereotype. Recruit people who match the
@@ -169,7 +169,7 @@ Run the test on a staging or development deployment, never production.
 4. Prepare a fresh browser profile per participant. Do not reuse a logged-in
    profile.
 5. Prepare the course card and the lab card. Do not include a hint in the card.
-6. For a high-school participant, use a minor-safe High School lab and have the
+6. For a beginning-cybersecurity participant, use a minor-safe Beginning Cybersecurity lab and have the
    guardian consent form ready. No live OSINT extension, no personal data.
 7. Have a reset step ready: delete the account, revoke the VPN peer, remove the
    browser profile, and delete downloads.

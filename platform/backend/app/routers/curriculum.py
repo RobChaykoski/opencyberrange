@@ -67,6 +67,11 @@ docker_manager = DockerManager()
 # from being parsed as a level number, while emoji, kanji, fullwidth letters,
 # whitespace, and punctuation are rejected before any database lookup.
 _CERTIFICATE_ID_MAX_LENGTH = 40
+# Short, readable track codes for certificate IDs. Without this the ID slices the
+# first eight characters, so beginning-cybersecurity becomes "BEGINNIN".
+_CERTIFICATE_TRACK_CODES = {
+    "beginning-cybersecurity": "BEG",
+}
 _CERTIFICATE_ID_RE = re.compile(
     r"^OCR-([A-Z0-9-]{1,8})-L([0-9]{2})-([A-F0-9]{10})$",
     re.ASCII,
@@ -317,7 +322,7 @@ def _is_lab_visible(
         return False
     # Fictional OSINT scenarios can involve public-profile, phone, or live-site
     # material that is not appropriate as a default for a learner who has
-    # declared themselves under 18. The High School pathway keeps its own
+    # declared themselves under 18. The Beginning Cybersecurity pathway keeps its own
     # local, synthetic exercises; the OSINT track remains available to adults
     # and to instructor-assigned courses.
     if getattr(user, "is_minor", False) and getattr(lab, "category", "") == "osint":
@@ -898,7 +903,10 @@ def build_level_certificate(
     digest = hashlib.sha256(
         f"{current_user.id}:{track.slug}:{level.id}".encode()
     ).hexdigest()[:10].upper()
-    certificate_id = f"OCR-{track.slug.upper()[:8]}-L{level.level_number:02d}-{digest}"
+    certificate_id = (
+        f"OCR-{_CERTIFICATE_TRACK_CODES.get(track.slug, track.slug.upper()[:8])}"
+        f"-L{level.level_number:02d}-{digest}"
+    )
 
     # Verification URL. Prefer an explicit request-derived base, then the
     # certificate_verify_url setting, then the platform's public host.
@@ -1473,7 +1481,7 @@ async def verify_certificate(
 
     tracks = [
         track for track in db.query(Track).filter(Track.is_active == True).all()
-        if track.slug.upper()[:8] == track_prefix
+        if _CERTIFICATE_TRACK_CODES.get(track.slug, track.slug.upper()[:8]) == track_prefix
     ]
     if not tracks:
         return invalid

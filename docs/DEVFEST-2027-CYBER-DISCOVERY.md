@@ -11,7 +11,7 @@ Status: **planning** (12 November 2026). The machine-readable plan is
 
 **Discover Your Cyber DNA. Find Your Cyber Path.**
 
-A six-hour, beginner-friendly experience for high-school students, college
+A six-hour, beginner-friendly experience for beginning-cybersecurity students, college
 students, developers, IT professionals, and career changers. It is not a CTF.
 It is a career-discovery day built on the Career DNA and Cyber GPS layers already
 in the platform.

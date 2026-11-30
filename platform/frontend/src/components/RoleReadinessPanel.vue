@@ -20,6 +20,12 @@
       </label>
     </header>
 
+    <p class="readiness__flagship-note">
+      <strong>Flagship</strong> marks the five anchor roles with the deepest
+      curriculum coverage. It is not a ranking; every role is selectable and
+      scored the same way.
+    </p>
+
     <p v-if="loading" class="readiness__state">Loading your pathway answer…</p>
     <p v-else-if="error" class="readiness__state readiness__state--error" role="alert">{{ error }}</p>
 
@@ -359,6 +365,17 @@ onMounted(async () => {
   font-size: 0.8rem;
   text-transform: none;
   letter-spacing: normal;
+}
+
+.readiness__flagship-note {
+  margin: 0.65rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+
+.readiness__flagship-note strong {
+  color: var(--text-secondary);
 }
 
 .readiness__state {

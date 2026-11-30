@@ -55,7 +55,7 @@ python -m mkdocs build -f mkdocs-manual-lite.yml --strict
 - **No live learner rows in the wiki.** The workbook is public or course-scoped
   content, not a report.
 - **Broken links fail CI.** `check-links.py --mkdocs` must pass.
-- **Minor-safe.** The high-school config excludes content outside its scope.
+- **Minor-safe.** The beginning-cybersecurity config excludes content outside its scope.
 
 ## Storage
 

@@ -98,7 +98,7 @@ should contain three short exercises:
 
 | Sort | Lab | Time |
 |---|---|---|
-| 0 | `high-school-12-1-devfest-community-portal` | ~25 min |
+| 0 | `beginning-cybersecurity-4-1-devfest-community-portal` | ~25 min |
 | 1 | `software-security-1-1-hidden-export-route` | ~15 min |
 | 2 | `software-security-2-1-diagnostics-command-injection` | ~15 min |
 

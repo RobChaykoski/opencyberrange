@@ -285,7 +285,7 @@ them at rest where possible, and delete them once the retention period ends.
 - [ ] Record the lawful basis for each processing purpose (contract for the
       account, legitimate interest for security logs).
 - [ ] Maintain a retention schedule for activity, audit, logs, and backups.
-- [ ] Define and document the high-school/minor consent process (parental
+- [ ] Define and document the beginning-cybersecurity/minor consent process (parental
       consent rules vary by member state). The platform provides the under-18
       reporting flag; the institution must still collect any required consent
       and verify age for its programme.

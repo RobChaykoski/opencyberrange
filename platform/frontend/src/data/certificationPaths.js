@@ -93,8 +93,8 @@ export const CERTIFICATION_PATHS = {
     advanced: ['Microsoft SC-100', 'ISC2 CISSP', 'Okta Certified Administrator'],
     roles: ['IAM engineer', 'Identity and access administrator', 'Security architect'],
   },
-  'high-school': {
-    summary: 'Digital safety, identity, evidence, and applied cybersecurity foundations for Grades 9-12.',
+  'beginning-cybersecurity': {
+    summary: 'Digital safety, identity, evidence, and applied cybersecurity foundations for new learners.',
     entry: ['CompTIA ITF+', 'ISC2 CC'],
     core: ['CompTIA Security+', 'Microsoft SC-900', 'CompTIA CySA+'],
     advanced: ['CompTIA PenTest+', 'CompTIA SecurityX (CASP+)', 'ISC2 CISSP'],
@@ -126,7 +126,7 @@ export function getCertificationPath(track) {
     ['ot', ['ot ', 'ics', 'industrial']],
     ['ai', [' ai', 'artificial intelligence', 'machine learning']],
     ['web', ['web']],
-    ['high-school', ['high school', 'foundation']],
+    ['beginning-cybersecurity', ['foundation', 'beginner']],
   ]
 
   for (const [key, needles] of aliases) {

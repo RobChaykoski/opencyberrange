@@ -1,0 +1,36 @@
+# Generated from platform/labs/Beginning Cybersecurity/beginning-cybersecurity-4-1-devfest-community-portal/lab.yaml by scripts/generate-lab-manifests.py.
+# Do not edit by hand; change the lab definition or the generator.
+lab_id: beginning-cybersecurity-4-1-devfest-community-portal
+track: Beginning Cybersecurity
+difficulty: intermediate
+source: platform/labs/Beginning Cybersecurity/beginning-cybersecurity-4-1-devfest-community-portal/lab.yaml
+expected_services:
+- port: 80
+  protocol: tcp
+- port: 8080
+  protocol: tcp
+health_timeout_seconds: 60
+solver:
+  image: ocr-tester:latest
+  command: /tests/beginning-cybersecurity-4-1-devfest-community-portal.sh
+  steps:
+  - name: Community Dev Day portal responds
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/
+    expect: '200'
+  - name: Speaker page responds
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/speakers/ada-mercer
+    expect: '200'
+  - name: Slide export is served
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/assets/devfest-slide.png
+    expect: '200'
+  - name: Flag is present in the slide metadata
+    command: curl -s http://{target.portal}:8080/assets/devfest-slide.png | grep -a -o 'OCR{[^}]*}'
+    expect: '{flag}'
+expected_flag_count: 1
+expected_flag: '{flag}'
+forbidden_networks:
+- control-plane
+- database
+- other-learners
+max_memory_mb: 416
+max_cpu: 0.45

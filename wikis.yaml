@@ -39,8 +39,8 @@ tracks:
     docs_dir: Workbook
     auth: student
     theme: teal
-  high-school:
-    config: mkdocs-highschool.yml
+  beginning-cybersecurity:
+    config: mkdocs-beginning.yml
     docs_dir: Workbook
     auth: student
     theme: deep purple

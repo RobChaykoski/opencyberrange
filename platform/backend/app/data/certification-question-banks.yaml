@@ -23,7 +23,7 @@ pathways:
   - osint
   - forensics
   - identity
-  - high-school
+  - beginning-cybersecurity
   domains:
   - id: '1'
     name: General Security Concepts
@@ -2149,7 +2149,7 @@ pathways:
   url: https://www.isc2.org/certifications/cc
   objectives_url: https://www.isc2.org/certifications/cc
   tracks:
-  - high-school
+  - beginning-cybersecurity
   - network
   - linux
   domains:

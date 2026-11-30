@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-97 document(s) in this group.
+98 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -24,6 +24,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Automated scoring and AI: transparency statement](../../AUTOMATED-SCORING.md) | `reference` | internal | unreviewed |  | unset |
 | [Automotive and aerospace security pathways](../../AUTOMOTIVE-AND-AEROSPACE-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
 | [Basic learning analytics](../../BASIC-LEARNING-ANALYTICS.md) | `reference` | internal | unreviewed |  | unset |
+| [Beginning Cybersecurity pathway rename](../../BEGINNING-PATHWAY-RENAME.md) | `reference` | internal | unreviewed |  | unset |
 | [Capstone Builder](../../CAPSTONE-BUILDER.md) | `reference` | internal | unreviewed |  | unset |
 | [Career and certification resources](../../CAREER-AND-CERTIFICATION-RESOURCES.md) | `reference` | internal | unreviewed |  | unset |
 | [Career Atlas and Momentum](../../CAREER-ATLAS-AND-MOMENTUM.md) | `reference` | internal | unreviewed |  | unset |

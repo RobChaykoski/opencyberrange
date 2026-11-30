@@ -15,6 +15,8 @@ terms:
     definition: "A curated group of exercises and labs around one topic. A chapter has a stable display identifier such as WIN01 or NET02."
   - term: Track
     definition: "A themed pathway made of chapters, levels, exercises, and labs, such as Windows Penetration Testing or OSINT."
+  - term: Flagship role
+    definition: "One of five anchor roles with the deepest curriculum coverage. Flagship is a content label, not a ranking; every role is selectable and scored the same way."
   - term: RangeBox
     definition: "The browser-delivered Linux practice desktop provided by the platform. It is the workstation where terminal and browser activities run."
   - term: Target

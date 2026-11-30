@@ -1,0 +1,152 @@
+title: RangeBox First Steps
+category: general
+difficulty: beginner
+estimated_time: 20
+prerequisites: []
+# By completion learners will be able to:
+learning_outcomes:
+  - Launch a RangeBox desktop and open a terminal
+  - Run pwd, ls, whoami, and curl
+  - Read a plain-text response from a practice web server
+  - Explain what a command prompt is and why it is useful
+mapped_skills:
+  - network_systems
+  - identity_access
+  - web_api
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Record the commands you ran, what each returned, and one thing you learned about the desktop.
+learning_concepts:
+  - command-line orientation
+  - host and user context
+  - evidence notes
+competency_tags:
+  - foundations.command_line
+  - foundations.host_orientation
+  - foundations.evidence_notes
+defensive_skills:
+  - read_output_before_the_next_command
+  - stay_within_scope
+  - keep_command_notes
+evidence_required:
+  - terminal_orientation
+  - command_output
+  - short_explanation
+report_questions:
+  - Which command told you who you are?
+  - What did each command return, and what does it mean?
+  - Why should you keep notes of the commands you run?
+mitre_attack:
+  - tactic: Discovery
+    technique: T1083
+    technique_name: File and Directory Discovery
+    detection: Audit file and directory access telemetry for unusual enumeration.
+
+owner: "OpenCyberRange Curriculum"
+content_version: "2.5.3"
+reviewed_at: "2026-11-08"
+review_status: "automated static proof; live walkthrough pending"
+description: "A gentle first exercise in the browser-based RangeBox desktop. Open the terminal, run four basic commands, and retrieve a welcome file from a safe practice target. No prior experience needed."
+visibility: public
+audience: beginners
+offline_only: true
+external_targets: []
+personal_data: none
+free_text: false
+public_profiles: false
+phone_required: false
+analytics: aggregate_only
+minor_safe_defaults: true
+flag: "OCR{r4ng3b0x_f1rst_st3ps}"
+
+tools:
+  - rangebox
+  - browser
+  - terminal
+
+scenario: |
+  This session is starting its first hands-on cybersecurity unit. Before you
+  investigate anything, you need to know how to move around the training
+  desktop.
+
+  RangeBox gives you a Kali, Ubuntu, or REMnux desktop in the browser. In this
+  exercise you will open the desktop, start a terminal, and use a few simple
+  commands to retrieve a welcome file from a practice server.
+
+  The target is fictional and safe. You cannot break it, you can use hints, and
+  you can stop at any time. If this is your first terminal session, take it one
+  command at a time.
+
+troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
+defensive_takeaways: "A command prompt is a precise way to ask a system a question. Read the output before running the next command. Only run commands on systems you own or have written permission to test, and keep notes of what you ran and what it returned."
+difficulty_evidence: "Static learner review walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'beginner' retained as provisional."
+difficulty_evidence_source: "reviewer_walkthrough"
+difficulty_evidence_sample: 1
+difficulty_evidence_quality: "provisional"
+difficulty_evidence_reviewed_at: "2026-11-08"
+workbook: "wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/01_First_Steps/"
+
+hostnames:
+  - ip_offset: "91"
+    hostname: "rangebox.lab"
+    description: "RangeBox practice target (HTTP 8080)"
+
+topology:
+  nodes:
+    - id: "portal"
+      label: "RangeBox practice target"
+      type: "server"
+      ip_offset: "91"
+      ports: [8080]
+      services: ["http"]
+      x: 1
+      y: 1
+
+hints:
+  - text: |
+      From the exercise page, choose **Launch RangeBox** and pick the Kali
+      desktop. Wait for the desktop to finish loading, then open the terminal
+      from the taskbar or application menu.
+
+      If RangeBox is not available, use the lab browser and open
+      http://rangebox.lab:8080 instead.
+    unlock_after_minutes: 0
+
+  - text: |
+      In the terminal, try each command and read the output before running the
+      next one:
+
+      pwd
+      whoami
+      ls
+
+      pwd prints your current folder. whoami prints your account name. ls lists
+      the files in the current folder.
+    unlock_after_minutes: 5
+
+  - text: |
+      Download the welcome file with curl:
+
+      curl http://rangebox.lab:8080/welcome.txt
+
+      The training token is on the line that starts with "Training token:".
+      Copy the OCR{...} value into the flag box.
+    unlock_after_minutes: 10
+
+test:
+  steps:
+    - name: "Practice target responds"
+      command: "curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/"
+      expect: "200"
+      timeout: 20
+
+    - name: "Welcome file is served"
+      command: "curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/welcome.txt"
+      expect: "200"
+      timeout: 20
+
+    - name: "Welcome file contains the training token"
+      command: "curl -s http://{target.portal}:8080/welcome.txt | grep -o 'OCR{[^}]*}'"
+      expect: "OCR{r4ng3b0x_f1rst_st3ps}"
+      timeout: 20

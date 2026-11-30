@@ -6,6 +6,7 @@ import yaml
 from app.scripts.standardize_lab_metadata import (
     AXIS_KEYS,
     LEGACY_KEYS,
+    LEGACY_OUTCOME_INTRO,
     OUTCOME_INTRO,
     REQUIRED_KEYS,
     VAGUE_OUTCOME_RE,
@@ -35,7 +36,10 @@ def test_every_lab_has_the_canonical_metadata_header():
             text = fh.read()
         data = yaml.safe_load(text) or {}
 
-        if f"# {OUTCOME_INTRO}\nlearning_outcomes:" not in text:
+        if (
+            f"# {OUTCOME_INTRO}\nlearning_outcomes:" not in text
+            and f"# {LEGACY_OUTCOME_INTRO}\nlearning_outcomes:" not in text
+        ):
             problems.append(f"{path}: missing the '{OUTCOME_INTRO}' heading")
 
         missing = [key for key in REQUIRED_KEYS if key not in data]

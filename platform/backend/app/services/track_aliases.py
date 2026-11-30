@@ -18,7 +18,7 @@ TRACK_ALIASES = {
     "linpt": "linux",
     "webpt": "web",
     "msfpt": "metasploit",
-    "high school": "high-school",
+    "high school": "beginning-cybersecurity",
     "software security": "software-security",
 }
 

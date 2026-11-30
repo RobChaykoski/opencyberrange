@@ -81,8 +81,8 @@ The missing concept is a **cohort** (a learner group inside one course) and an
 
 ```text
 Course
-  ├── Cohort A (Grade 9) ── Requirement: Core set, 80% by 2026-12-01
-  ├── Cohort B (Grade 10) ─ Requirement: Advanced set, 5 exercises by 2027-01-15
+  ├── Cohort A (Level 1) ── Requirement: Core set, 80% by 2026-12-01
+  ├── Cohort B (Level 2) ─ Requirement: Advanced set, 5 exercises by 2027-01-15
   └── Cohort C (staff) ──── Requirement: Awareness set, optional
 
 Exercise set "Core"      = [web-1-1, web-1-2, linux-1-1, ...]
@@ -181,7 +181,7 @@ needs its own migration and regression tests.
 ## Open decisions
 
 1. Are "exercise groups" **cohorts inside one course** (recommended: one course
-   can serve Grade 9 and Grade 10 with different sets), or **separate courses**
+   can serve Level 1 and Level 2 with different sets), or **separate courses**
    per group?
 2. Should a requirement be completion-only, or also score/time/hint thresholds?
 3. Is the suppression threshold 5 appropriate for the institution?

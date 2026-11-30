@@ -95,10 +95,10 @@ Frameworks registered but not mapped yet are shown as **Not yet**. They remain i
 | `OSINT01` | OSINT Foundations | OSINT | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `OSINT02` | Mobile OSINT | OSINT | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `OSINT03` | Canary Tokens and Deception | OSINT | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
-| `BEG01` | RangeBox Foundations | Beginner Cybersecurity | `system_administration` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `BEG02` | Command Line, Files, and Networks | Beginner Cybersecurity | `system_administration` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `BEG03` | Defensive Evidence | Beginner Cybersecurity | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `BEG04` | Applied Challenges | Beginner Cybersecurity | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `BEG01` | RangeBox Foundations | Beginning Cybersecurity | `system_administration` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `BEG02` | Command Line, Files, and Networks | Beginning Cybersecurity | `system_administration` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `BEG03` | Defensive Evidence | Beginning Cybersecurity | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `BEG04` | Applied Challenges | Beginning Cybersecurity | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `SWSEC01` | Software Security Foundations | Software Security | `secure_development` | `NIST_SSDF` (NIST Secure Software Development Framework), `CWE` (Common Weakness Enumeration) |
 | `SWSEC02` | API Testing with Karate | Software Security | `secure_development` | `NIST_SSDF` (NIST Secure Software Development Framework), `CWE` (Common Weakness Enumeration) |
 | `IAM01` | Identity and Access Foundations | Identity & Access | `identity_access` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
@@ -158,21 +158,21 @@ Frameworks registered but not mapped yet are shown as **Not yet**. They remain i
 | `software-security-2-1-diagnostics-command-injection` | `—` | `NIST_SSDF` (NIST Secure Software Development Framework), `CWE` (Common Weakness Enumeration) |
 | `software-security-3-3-authentication-and-reuse` | `identity_access` | `OWASP_ASVS` (OWASP Application Security Verification Standard), `CWE` (Common Weakness Enumeration) |
 | `software-security-3-4-negative-tests-and-evidence` | `web_api` | `OWASP_TOP10` (OWASP Top 10), `CWE` (Common Weakness Enumeration) |
-| `high-school-9-3-cyberchef-base64-basics` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-9-4-cyberchef-caesar-shift` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-9-5-cyberchef-layered-message` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-9-6-read-the-link` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-9-7-know-the-file` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-9-8-forwarded-message` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-10-1-rangebox-network-basics` | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-10-2-rangebox-browser-and-source` | `web_api` | `NICE` (NICE Workforce Framework for Cybersecurity), `OWASP_TOP10` (OWASP Top 10) |
-| `high-school-10-3-email-metadata` | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-10-4-mfa-lost-phone` | `identity_access` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-10-5-rangebox-log-review` | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-10-6-rangebox-beginner-challenge` | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-11-2-media-provenance` | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-12-1-devfest-community-portal` | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
-| `high-school-12-2-crypto-rug-pull` | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-1-3-cyberchef-base64-basics` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-1-4-cyberchef-caesar-shift` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-1-5-cyberchef-layered-message` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-1-6-read-the-link` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-1-7-know-the-file` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-1-8-forwarded-message` | `digital_safety` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-2-1-rangebox-network-basics` | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-2-2-rangebox-browser-and-source` | `web_api` | `NICE` (NICE Workforce Framework for Cybersecurity), `OWASP_TOP10` (OWASP Top 10) |
+| `beginning-cybersecurity-2-3-email-metadata` | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-2-4-mfa-lost-phone` | `identity_access` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-2-5-rangebox-log-review` | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-2-6-rangebox-beginner-challenge` | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-3-2-media-provenance` | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-4-1-devfest-community-portal` | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `beginning-cybersecurity-4-2-crypto-rug-pull` | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `linux-5-5-capstone-ctf` | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `linux-5-7-black-box-ctf` | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `linux-final-1-branch-office-practice` | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |

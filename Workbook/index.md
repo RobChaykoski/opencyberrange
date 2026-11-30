@@ -105,13 +105,13 @@ See the [framework alignment](FRAMEWORKS.md) for the selective mapping.
 
 | Track ID | Display name | Audience | Difficulty | Prerequisites | Exercises | Duration | Status |
 |---|---|---|---|---|---:|---|---|
-| `high-school` | Beginner Cybersecurity | Grades 9-12 learners with everyday computer experience and no assumed cybersecurity background. | beginner | None | 18 | 7h 00m | published |
+| `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 18 | 7h 00m | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 22 | 19h 45m | published |
 | `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 27 | 38h 35m | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | published |
 | `malware` | Malware Analysis | Intermediate learners with networking and forensic evidence experience. | intermediate | NET02, FOR01 | 10 | 7h 25m | published |
 | `forensics` | Digital Forensics | Intermediate learners who want to investigate memory, disk, endpoint, email, browser, and network evidence. | intermediate | NET02 | 5 | 4h 35m | published |
-| `osint` | OSINT | Adult learners who want public-source investigation skills; Grades 9-12 are not assigned the live extensions. | beginner | NET00 | 10 | 5h 35m | published |
+| `osint` | OSINT | Adult learners who want public-source investigation skills; Beginners are not assigned the live extensions. | beginner | NET00 | 10 | 5h 35m | published |
 | `identity` | Identity & Access | Intermediate learners interested in authentication, federation, and account lifecycle. | intermediate | NET00 | 39 | 75h 10m | published |
 | `ot` | OT/ICS Security | Intermediate learners interested in industrial control systems and Modbus. | intermediate | NET00 | 4 | 3h 00m | published |
 | `ai` | AI Hacking | Intermediate learners exploring prompt injection, policy bypass, and AI-assisted security. | intermediate | WEB02 | 5 | 4h 15m | published |

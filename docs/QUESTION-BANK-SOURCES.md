@@ -23,13 +23,13 @@ The shared bank carries **158 original items across 9 pathways** (reviewed
 
 | Pathway | Code | Items | Tracks | Career pathways |
 |---|---|---:|---|---|
-| CompTIA Security+ | SY0-701 | 18 | network, linux, windows, web, osint, forensics, identity, high-school | SOC analyst, security administrator, junior penetration tester, IT auditor |
+| CompTIA Security+ | SY0-701 | 18 | network, linux, windows, web, osint, forensics, identity, beginning-cybersecurity | SOC analyst, security administrator, junior penetration tester, IT auditor |
 | CompTIA CySA+ | CS0-004 | 15 | forensics, malware, osint, windows, network, ot | SOC analyst, threat hunter, incident responder, vulnerability analyst |
 | CompTIA PenTest+ | PT0-003 | 18 | web, software-security, linux, windows, network | Penetration tester, red team operator, security consultant, application security tester |
 | CompTIA Network+ | N10-009 | 16 | network | Network administrator, network engineer, NOC analyst, network security analyst |
 | CompTIA Linux+ | XK0-006 | 19 | linux | Linux systems administrator, systems engineer, cloud operations engineer, site reliability engineer |
 | Microsoft SC-900 | SC-900 | 16 | identity, windows | Identity and access administrator, security operations analyst, compliance analyst, Microsoft 365 administrator |
-| ISC2 Certified in Cybersecurity | CC | 16 | high-school, network, linux | Security analyst, access control administrator, junior SOC analyst, IT support technician |
+| ISC2 Certified in Cybersecurity | CC | 16 | beginning-cybersecurity, network, linux | Security analyst, access control administrator, junior SOC analyst, IT support technician |
 | OWASP Top 10 | 2021 | 20 | web, software-security | Application security engineer, web developer, penetration tester, security code reviewer |
 | OWASP Top 10 for LLM Applications | 2025 | 20 | ai | AI security engineer, ML engineer, AI governance analyst, application security engineer |
 

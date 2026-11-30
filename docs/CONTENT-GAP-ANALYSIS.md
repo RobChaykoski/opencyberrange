@@ -96,7 +96,7 @@ firewall pair). Add:
 ## Smaller gaps
 
 - Applied cryptography for adults: hashing, password storage, TLS interception,
-  and certificate pinning. The high-school track has Caesar/Base64 only.
+  and certificate pinning. The beginning-cybersecurity track has Caesar/Base64 only.
 - Windows privilege escalation: service misconfiguration, UAC, and token
   escalation. Linux has a full SUID arc.
 - Defender-angle phishing analysis: write the verdict for an email, not just

@@ -8,7 +8,7 @@ def parse_lab_slug(dirname: str):
 
     Examples:
         web-1-1-basic-directory-enumeration -> (web, 1, 1)
-        high-school-10-1-rangebox-network-basics -> (high-school, 10, 1)
+        beginning-cybersecurity-2-1-rangebox-network-basics -> (beginning-cybersecurity, 10, 1)
         software-security-2-1-diagnostics-command-injection
             -> (software-security, 2, 1)
         linux-midterm-3-blind-penetration-test -> (linux, 9, 103)

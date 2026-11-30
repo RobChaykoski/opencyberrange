@@ -48,7 +48,7 @@ walkthrough and a screenshot.
 | OT/ICS Security | CH OT1 | 1 | 1 |
 | AI Hacking | CH AI1 | 3 | 3 |
 | Software Security | CH SWSEC | 2 | 2 |
-| High School | CH HS09–HS12 | 6 | 6 |
+| Beginning Cybersecurity | CH BC01–BC04 | 18 | 18 |
 | **Total** | | **149** | **140** |
 
 The AI Hacking chapter starts at

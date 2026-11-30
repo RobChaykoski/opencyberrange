@@ -273,6 +273,949 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-1-rangebox-first-steps:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/01_First_Steps/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    - Identity and access
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-2-rangebox-file-hunt:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/02_File_Hunt/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    - Identity and access
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-3-cyberchef-base64-basics:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 15
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/03_CyberChef_Base64/
+    skills_earned:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+    - id: WEB-002
+      name: CSS Fundamentals
+      weight: 0.3
+    - id: WEB-003
+      name: JavaScript Basics
+      weight: 0.2
+    - id: WEB-004
+      name: Browser Architecture
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+      category: Web Fundamentals
+    - id: WEB-002
+      name: CSS Fundamentals
+      weight: 0.3
+      category: Web Fundamentals
+    - id: WEB-003
+      name: JavaScript Basics
+      weight: 0.2
+      category: Web Fundamentals
+    - id: WEB-004
+      name: Browser Architecture
+      weight: 0.1
+      category: Web Fundamentals
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-4-cyberchef-caesar-shift:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 15
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/04_CyberChef_Caesar/
+    skills_earned:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+    - id: WEB-002
+      name: CSS Fundamentals
+      weight: 0.3
+    - id: WEB-003
+      name: JavaScript Basics
+      weight: 0.2
+    - id: WEB-004
+      name: Browser Architecture
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+      category: Web Fundamentals
+    - id: WEB-002
+      name: CSS Fundamentals
+      weight: 0.3
+      category: Web Fundamentals
+    - id: WEB-003
+      name: JavaScript Basics
+      weight: 0.2
+      category: Web Fundamentals
+    - id: WEB-004
+      name: Browser Architecture
+      weight: 0.1
+      category: Web Fundamentals
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-5-cyberchef-layered-message:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/05_CyberChef_Layers/
+    skills_earned:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+    - id: WEB-002
+      name: CSS Fundamentals
+      weight: 0.3
+    - id: WEB-003
+      name: JavaScript Basics
+      weight: 0.2
+    - id: WEB-004
+      name: Browser Architecture
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+      category: Web Fundamentals
+    - id: WEB-002
+      name: CSS Fundamentals
+      weight: 0.3
+      category: Web Fundamentals
+    - id: WEB-003
+      name: JavaScript Basics
+      weight: 0.2
+      category: Web Fundamentals
+    - id: WEB-004
+      name: Browser Architecture
+      weight: 0.1
+      category: Web Fundamentals
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-6-read-the-link:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/06_Read_The_Link/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Web and API
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-7-know-the-file:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/07_Know_The_File/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-8-forwarded-message:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/08_Forwarded_Message/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-1-rangebox-network-basics:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/05_Network_Communication_and_Ports/
+    skills_earned:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+    competencies_proven:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+      category: Core Networking
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+      category: Network Services
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    - Identity and access
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-2-rangebox-browser-and-source:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/02_Browser_and_Source/
+    skills_earned:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+    - id: WEB-005
+      name: HTTP Methods
+      weight: 0.3
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+      category: Web Fundamentals
+    - id: WEB-005
+      name: HTTP Methods
+      weight: 0.3
+      category: Web Fundamentals
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+      category: Web Security
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.1
+      category: Web Vulnerabilities
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Network systems
+    - Identity and access
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-3-email-metadata:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/03_Email_Metadata/
+    skills_earned:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+    competencies_proven:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+      category: Core Networking
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+      category: Network Services
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    - Identity and access
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-4-mfa-lost-phone:
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/04_MFA_Lost_Phone/
+    skills_earned:
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.4
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.3
+    - id: WEB-010
+      name: Session Security
+      weight: 0.2
+    - id: CLD-002
+      name: Microsoft Entra ID
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.4
+      category: Active Directory
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.3
+      category: Web Security
+    - id: WEB-010
+      name: Session Security
+      weight: 0.2
+      category: Web Security
+    - id: CLD-002
+      name: Microsoft Entra ID
+      weight: 0.1
+      category: Azure
+    knowledge_domains:
+    - id: CLD
+      label: Cloud Security
+    - id: WEB
+      label: Web Technologies
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-5-rangebox-log-review:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/07_Logs_and_Event_Review/
+    skills_earned:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+    competencies_proven:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+      category: Core Networking
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+      category: Network Services
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-6-rangebox-beginner-challenge:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 30
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/09_Guided_Cybersecurity_Challenge/
+    skills_earned:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+    competencies_proven:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+      category: Core Networking
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+      category: Network Services
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-3-1-rangebox-log-detective:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 20
+    workbook: wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/01_Log_Detective/
+    skills_earned:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+    competencies_proven:
+    - id: NET-001
+      name: OSI Model
+      weight: 0.4
+      category: Core Networking
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+      category: Network Services
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-3-2-media-provenance:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 35
+    workbook: wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/02_Media_Provenance/
+    skills_earned:
+    - id: FOR-001
+      name: Evidence Handling
+      weight: 0.4
+    - id: FOR-005
+      name: Timeline Analysis
+      weight: 0.3
+    - id: FOR-006
+      name: File Artifact Analysis
+      weight: 0.2
+    - id: FOR-007
+      name: Windows Artifacts
+      weight: 0.1
+    competencies_proven:
+    - id: FOR-001
+      name: Evidence Handling
+      weight: 0.4
+      category: Disk Forensics
+    - id: FOR-005
+      name: Timeline Analysis
+      weight: 0.3
+      category: Disk Forensics
+    - id: FOR-006
+      name: File Artifact Analysis
+      weight: 0.2
+      category: Disk Forensics
+    - id: FOR-007
+      name: Windows Artifacts
+      weight: 0.1
+      category: Host Forensics
+    knowledge_domains:
+    - id: FOR
+      label: Digital Forensics
+    practice_axes:
+    - OSINT
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-4-1-devfest-community-portal:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 25
+    workbook: wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/01_DevFest_Community_Portal/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Web and API
+    - Identity and access
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-4-2-crypto-rug-pull:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 35
+    workbook: wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/02_Crypto_Rug_Pull/
+    skills_earned:
+    - id: OSINT-001
+      name: Intelligence Lifecycle
+      weight: 0.4
+    - id: OSINT-002
+      name: Search Operator Usage
+      weight: 0.3
+    - id: OSINT-003
+      name: Advanced Search Techniques
+      weight: 0.2
+    - id: OSINT-004
+      name: Social Media Analysis
+      weight: 0.1
+    competencies_proven:
+    - id: OSINT-001
+      name: Intelligence Lifecycle
+      weight: 0.4
+      category: Collection
+    - id: OSINT-002
+      name: Search Operator Usage
+      weight: 0.3
+      category: Collection
+    - id: OSINT-003
+      name: Advanced Search Techniques
+      weight: 0.2
+      category: Collection
+    - id: OSINT-004
+      name: Social Media Analysis
+      weight: 0.1
+      category: Collection
+    knowledge_domains:
+    - id: OSINT
+      label: OSINT
+    practice_axes:
+    - OSINT
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-1-1-windows-memory-volatility:
     track: Forensics
     difficulty: intermediate
@@ -541,949 +1484,6 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-29'
-  high-school-10-1-rangebox-network-basics:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/05_Network_Communication_and_Ports/
-    skills_earned:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-    competencies_proven:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-      category: Core Networking
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-      category: IP and Routing
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-      category: Network Services
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-      category: Network Analysis
-    knowledge_domains:
-    - id: NET
-      label: Networking
-    practice_axes:
-    - Network systems
-    - Identity and access
-    - Web and API
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-2-rangebox-browser-and-source:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/02_Browser_and_Source/
-    skills_earned:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-    - id: WEB-005
-      name: HTTP Methods
-      weight: 0.3
-    - id: WEB-009
-      name: Input Validation
-      weight: 0.2
-    - id: WEB-019
-      name: OWASP Top 10 Mapping
-      weight: 0.1
-    competencies_proven:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-      category: Web Fundamentals
-    - id: WEB-005
-      name: HTTP Methods
-      weight: 0.3
-      category: Web Fundamentals
-    - id: WEB-009
-      name: Input Validation
-      weight: 0.2
-      category: Web Security
-    - id: WEB-019
-      name: OWASP Top 10 Mapping
-      weight: 0.1
-      category: Web Vulnerabilities
-    knowledge_domains:
-    - id: WEB
-      label: Web Technologies
-    practice_axes:
-    - Network systems
-    - Identity and access
-    - Web and API
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-3-email-metadata:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/03_Email_Metadata/
-    skills_earned:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-    competencies_proven:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-      category: Core Networking
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-      category: IP and Routing
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-      category: Network Services
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-      category: Network Analysis
-    knowledge_domains:
-    - id: NET
-      label: Networking
-    practice_axes:
-    - Network systems
-    - Identity and access
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-4-mfa-lost-phone:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/04_MFA_Lost_Phone/
-    skills_earned:
-    - id: WIN-012
-      name: Authentication Concepts
-      weight: 0.4
-    - id: WEB-007
-      name: Authentication Security
-      weight: 0.3
-    - id: WEB-010
-      name: Session Security
-      weight: 0.2
-    - id: CLD-002
-      name: Microsoft Entra ID
-      weight: 0.1
-    competencies_proven:
-    - id: WIN-012
-      name: Authentication Concepts
-      weight: 0.4
-      category: Active Directory
-    - id: WEB-007
-      name: Authentication Security
-      weight: 0.3
-      category: Web Security
-    - id: WEB-010
-      name: Session Security
-      weight: 0.2
-      category: Web Security
-    - id: CLD-002
-      name: Microsoft Entra ID
-      weight: 0.1
-      category: Azure
-    knowledge_domains:
-    - id: CLD
-      label: Cloud Security
-    - id: WEB
-      label: Web Technologies
-    - id: WIN
-      label: Windows
-    practice_axes:
-    - Identity and access
-    - Web and API
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-5-rangebox-log-review:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/07_Logs_and_Event_Review/
-    skills_earned:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-    competencies_proven:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-      category: Core Networking
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-      category: IP and Routing
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-      category: Network Services
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-      category: Network Analysis
-    knowledge_domains:
-    - id: NET
-      label: Networking
-    practice_axes:
-    - Incident and forensics
-    - Network systems
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-6-rangebox-beginner-challenge:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 30
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/09_Guided_Cybersecurity_Challenge/
-    skills_earned:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-    competencies_proven:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-      category: Core Networking
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-      category: IP and Routing
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-      category: Network Services
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-      category: Network Analysis
-    knowledge_domains:
-    - id: NET
-      label: Networking
-    practice_axes:
-    - Incident and forensics
-    - Network systems
-    - Identity and access
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-11-1-rangebox-log-detective:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS11_Grade_11_Defensive_Security/01_Log_Detective/
-    skills_earned:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-    competencies_proven:
-    - id: NET-001
-      name: OSI Model
-      weight: 0.4
-      category: Core Networking
-    - id: NET-011
-      name: IPv4 Addressing
-      weight: 0.3
-      category: IP and Routing
-    - id: NET-021
-      name: DNS Fundamentals
-      weight: 0.2
-      category: Network Services
-    - id: NET-033
-      name: Network Troubleshooting
-      weight: 0.1
-      category: Network Analysis
-    knowledge_domains:
-    - id: NET
-      label: Networking
-    practice_axes:
-    - Incident and forensics
-    - Network systems
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-11-2-media-provenance:
-    track: High School
-    difficulty: intermediate
-    expected_duration_minutes: 35
-    workbook: wiki/range/high-school/CH_HS11_Grade_11_Defensive_Security/02_Media_Provenance/
-    skills_earned:
-    - id: FOR-001
-      name: Evidence Handling
-      weight: 0.4
-    - id: FOR-005
-      name: Timeline Analysis
-      weight: 0.3
-    - id: FOR-006
-      name: File Artifact Analysis
-      weight: 0.2
-    - id: FOR-007
-      name: Windows Artifacts
-      weight: 0.1
-    competencies_proven:
-    - id: FOR-001
-      name: Evidence Handling
-      weight: 0.4
-      category: Disk Forensics
-    - id: FOR-005
-      name: Timeline Analysis
-      weight: 0.3
-      category: Disk Forensics
-    - id: FOR-006
-      name: File Artifact Analysis
-      weight: 0.2
-      category: Disk Forensics
-    - id: FOR-007
-      name: Windows Artifacts
-      weight: 0.1
-      category: Host Forensics
-    knowledge_domains:
-    - id: FOR
-      label: Digital Forensics
-    practice_axes:
-    - OSINT
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-12-1-devfest-community-portal:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    workbook: wiki/range/high-school/CH_HS12_Grade_12_Applied_Cybersecurity/01_DevFest_Community_Portal/
-    skills_earned:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-    competencies_proven:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-      category: Professional Practice
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-      category: Professional Practice
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-      category: Professional Practice
-    knowledge_domains:
-    - id: PROF
-      label: Professional Skills
-    practice_axes:
-    - Web and API
-    - Identity and access
-    - Network systems
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-12-2-crypto-rug-pull:
-    track: High School
-    difficulty: intermediate
-    expected_duration_minutes: 35
-    workbook: wiki/range/high-school/CH_HS12_Grade_12_Applied_Cybersecurity/02_Crypto_Rug_Pull/
-    skills_earned:
-    - id: OSINT-001
-      name: Intelligence Lifecycle
-      weight: 0.4
-    - id: OSINT-002
-      name: Search Operator Usage
-      weight: 0.3
-    - id: OSINT-003
-      name: Advanced Search Techniques
-      weight: 0.2
-    - id: OSINT-004
-      name: Social Media Analysis
-      weight: 0.1
-    competencies_proven:
-    - id: OSINT-001
-      name: Intelligence Lifecycle
-      weight: 0.4
-      category: Collection
-    - id: OSINT-002
-      name: Search Operator Usage
-      weight: 0.3
-      category: Collection
-    - id: OSINT-003
-      name: Advanced Search Techniques
-      weight: 0.2
-      category: Collection
-    - id: OSINT-004
-      name: Social Media Analysis
-      weight: 0.1
-      category: Collection
-    knowledge_domains:
-    - id: OSINT
-      label: OSINT
-    practice_axes:
-    - OSINT
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-1-rangebox-first-steps:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/01_First_Steps/
-    skills_earned:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-    competencies_proven:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-      category: Professional Practice
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-      category: Professional Practice
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-      category: Professional Practice
-    knowledge_domains:
-    - id: PROF
-      label: Professional Skills
-    practice_axes:
-    - Network systems
-    - Identity and access
-    - Web and API
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-2-rangebox-file-hunt:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/02_File_Hunt/
-    skills_earned:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-    competencies_proven:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-      category: Professional Practice
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-      category: Professional Practice
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-      category: Professional Practice
-    knowledge_domains:
-    - id: PROF
-      label: Professional Skills
-    practice_axes:
-    - Network systems
-    - Identity and access
-    - Web and API
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-3-cyberchef-base64-basics:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 15
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/03_CyberChef_Base64/
-    skills_earned:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-    - id: WEB-002
-      name: CSS Fundamentals
-      weight: 0.3
-    - id: WEB-003
-      name: JavaScript Basics
-      weight: 0.2
-    - id: WEB-004
-      name: Browser Architecture
-      weight: 0.1
-    competencies_proven:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-      category: Web Fundamentals
-    - id: WEB-002
-      name: CSS Fundamentals
-      weight: 0.3
-      category: Web Fundamentals
-    - id: WEB-003
-      name: JavaScript Basics
-      weight: 0.2
-      category: Web Fundamentals
-    - id: WEB-004
-      name: Browser Architecture
-      weight: 0.1
-      category: Web Fundamentals
-    knowledge_domains:
-    - id: WEB
-      label: Web Technologies
-    practice_axes:
-    - Web and API
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-4-cyberchef-caesar-shift:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 15
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/04_CyberChef_Caesar/
-    skills_earned:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-    - id: WEB-002
-      name: CSS Fundamentals
-      weight: 0.3
-    - id: WEB-003
-      name: JavaScript Basics
-      weight: 0.2
-    - id: WEB-004
-      name: Browser Architecture
-      weight: 0.1
-    competencies_proven:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-      category: Web Fundamentals
-    - id: WEB-002
-      name: CSS Fundamentals
-      weight: 0.3
-      category: Web Fundamentals
-    - id: WEB-003
-      name: JavaScript Basics
-      weight: 0.2
-      category: Web Fundamentals
-    - id: WEB-004
-      name: Browser Architecture
-      weight: 0.1
-      category: Web Fundamentals
-    knowledge_domains:
-    - id: WEB
-      label: Web Technologies
-    practice_axes:
-    - Web and API
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-5-cyberchef-layered-message:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/05_CyberChef_Layers/
-    skills_earned:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-    - id: WEB-002
-      name: CSS Fundamentals
-      weight: 0.3
-    - id: WEB-003
-      name: JavaScript Basics
-      weight: 0.2
-    - id: WEB-004
-      name: Browser Architecture
-      weight: 0.1
-    competencies_proven:
-    - id: WEB-001
-      name: HTML Fundamentals
-      weight: 0.4
-      category: Web Fundamentals
-    - id: WEB-002
-      name: CSS Fundamentals
-      weight: 0.3
-      category: Web Fundamentals
-    - id: WEB-003
-      name: JavaScript Basics
-      weight: 0.2
-      category: Web Fundamentals
-    - id: WEB-004
-      name: Browser Architecture
-      weight: 0.1
-      category: Web Fundamentals
-    knowledge_domains:
-    - id: WEB
-      label: Web Technologies
-    practice_axes:
-    - Web and API
-    - Incident and forensics
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-6-read-the-link:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/06_Read_The_Link/
-    skills_earned:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-    competencies_proven:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-      category: Professional Practice
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-      category: Professional Practice
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-      category: Professional Practice
-    knowledge_domains:
-    - id: PROF
-      label: Professional Skills
-    practice_axes:
-    - Web and API
-    - Identity and access
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-7-know-the-file:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/07_Know_The_File/
-    skills_earned:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-    competencies_proven:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-      category: Professional Practice
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-      category: Professional Practice
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-      category: Professional Practice
-    knowledge_domains:
-    - id: PROF
-      label: Professional Skills
-    practice_axes:
-    - Incident and forensics
-    - Network systems
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-8-forwarded-message:
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/08_Forwarded_Message/
-    skills_earned:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-    competencies_proven:
-    - id: PROF-001
-      name: Technical Documentation
-      weight: 0.4
-      category: Professional Practice
-    - id: PROF-004
-      name: Critical Thinking
-      weight: 0.35
-      category: Professional Practice
-    - id: PROF-007
-      name: Time Management
-      weight: 0.25
-      category: Professional Practice
-    knowledge_domains:
-    - id: PROF
-      label: Professional Skills
-    practice_axes:
-    - Web and API
-    - Incident and forensics
-    - Identity and access
-    evidence_artifacts:
-    - flag
-    - automated validation
-    - analyst finding
-    - submitted artifact
-    confidence:
-      score: 0.65
-      level: medium
-      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
-        are explicit; live harness evidence and analyst-answer moderation are required before marking
-        reviewed.
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
   identity-1-1-secure-authentication:
     track: Identity
     difficulty: beginner

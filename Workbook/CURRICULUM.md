@@ -13,13 +13,13 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 | Track ID | Display name | Audience | Difficulty | Prerequisites | Exercises | Duration | Required environment | Recommended next | Role alignment | Status |
 |---|---|---|---|---|---:|---|---|---|---|---|
-| `high-school` | Beginner Cybersecurity | Grades 9-12 learners with everyday computer experience and no assumed cybersecurity background. | beginner | None | 18 | 7h 00m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
+| `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 18 | 7h 00m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 22 | 19h 45m | RangeBox with terminal, browser, and network lab targets | `webpt` | Network Defender; SOC Analyst; Network Engineer | published |
 | `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 27 | 38h 35m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | RangeBox with browser and software-security lab targets | `malware` | Secure Developer; Application Security Engineer; Penetration Tester | published |
 | `malware` | Malware Analysis | Intermediate learners with networking and forensic evidence experience. | intermediate | NET02, FOR01 | 10 | 7h 25m | RangeBox with terminal and isolated malware-analysis targets | `forensics` | Malware Analyst; Incident Responder; Threat Intelligence Analyst | published |
 | `forensics` | Digital Forensics | Intermediate learners who want to investigate memory, disk, endpoint, email, browser, and network evidence. | intermediate | NET02 | 5 | 4h 35m | RangeBox with forensic evidence images, PCAPs, and the synthetic DFIR evidence pack | `osint` | Digital Forensics Examiner; Incident Responder; Threat Intelligence Analyst | published |
-| `osint` | OSINT | Adult learners who want public-source investigation skills; Grades 9-12 are not assigned the live extensions. | beginner | NET00 | 10 | 5h 35m | Browser and RangeBox; offline mirrors, with optional read-only adult extensions | `identity` | OSINT Analyst; Threat Intelligence Analyst; Investigator | published |
+| `osint` | OSINT | Adult learners who want public-source investigation skills; Beginners are not assigned the live extensions. | beginner | NET00 | 10 | 5h 35m | Browser and RangeBox; offline mirrors, with optional read-only adult extensions | `identity` | OSINT Analyst; Threat Intelligence Analyst; Investigator | published |
 | `identity` | Identity & Access | Intermediate learners interested in authentication, federation, and account lifecycle. | intermediate | NET00 | 39 | 75h 10m | RangeBox with browser and identity lab targets; Keycloak, Authentik, and OpenIAM containers or VMs | `forensics` | IAM Analyst; SOC Analyst; Identity Engineer | published |
 | `ot` | OT/ICS Security | Intermediate learners interested in industrial control systems and Modbus. | intermediate | NET00 | 4 | 3h 00m | RangeBox with terminal and Modbus lab target | `ai` | OT Security Analyst; ICS Engineer; SOC Analyst | published |
 | `ai` | AI Hacking | Intermediate learners exploring prompt injection, policy bypass, and AI-assisted security. | intermediate | WEB02 | 5 | 4h 15m | RangeBox with browser and mock AI lab target | `winpt` | AI Security Analyst; Red Team Operator; Secure AI Developer | published |
@@ -35,10 +35,10 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 | Chapter | Display name | Directory | Difficulty | Prerequisites | Exercises | Duration | Recommended next | Status |
 |---|---|---|---|---|---:|---|---|---|
-| `BEG01` | RangeBox Foundations | `CH_HS09_Grade_9_RangeBox_Basics` | beginner | None | 8 | 2h 40m | `BEG02` | published |
-| `BEG02` | Command Line, Files, and Networks | `CH_HS10_Grade_10_RangeBox_Basics` | beginner | BEG01 | 6 | 2h 25m | `BEG03` | published |
-| `BEG03` | Defensive Evidence | `CH_HS11_Grade_11_Defensive_Security` | beginner | BEG02 | 2 | 55m | `BEG04` | published |
-| `BEG04` | Applied Challenges | `CH_HS12_Grade_12_Applied_Cybersecurity` | beginner | BEG03 | 2 | 1h 00m | `NET00` | published |
+| `BEG01` | RangeBox Foundations | `CH_BC01_RangeBox_Foundations` | beginner | None | 8 | 2h 40m | `BEG02` | published |
+| `BEG02` | Command Line, Files, and Networks | `CH_BC02_Command_Line_Files_Networks` | beginner | BEG01 | 6 | 2h 25m | `BEG03` | published |
+| `BEG03` | Defensive Evidence | `CH_BC03_Defensive_Evidence` | beginner | BEG02 | 2 | 55m | `BEG04` | published |
+| `BEG04` | Applied Challenges | `CH_BC04_Applied_Challenges` | beginner | BEG03 | 2 | 1h 00m | `NET00` | published |
 | `NET00` | Network Foundations | `CH_N0_Network_Foundations` | beginner | None | 3 | 1h 15m | `NET01` | published |
 | `NET01` | Log Analysis | `CH_NET01_Log_Analysis` | beginner | NET00 | 4 | 3h 00m | `NET01B` | published |
 | `NET01B` | Traffic and Log Correlation | `CH_NET01B_Traffic_And_Logs` | beginner | NET01 | 2 | 2h 00m | `NET02` | published |
@@ -135,9 +135,9 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 ## Track details
 
-### Beginner Cybersecurity (`high-school`)
+### Beginning Cybersecurity (`beginning-cybersecurity`)
 
-- **Audience:** Grades 9-12 learners with everyday computer experience and no assumed cybersecurity background.
+- **Audience:** New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age.
 - **Difficulty:** beginner
 - **Track prerequisites:** None
 - **Exercises:** 18
@@ -149,10 +149,10 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 | Chapter | Directory | Prerequisites | Recommended next |
 |---|---|---|---|
-| `BEG01` — RangeBox Foundations | `CH_HS09_Grade_9_RangeBox_Basics` | None | `BEG02` |
-| `BEG02` — Command Line, Files, and Networks | `CH_HS10_Grade_10_RangeBox_Basics` | BEG01 | `BEG03` |
-| `BEG03` — Defensive Evidence | `CH_HS11_Grade_11_Defensive_Security` | BEG02 | `BEG04` |
-| `BEG04` — Applied Challenges | `CH_HS12_Grade_12_Applied_Cybersecurity` | BEG03 | `NET00` |
+| `BEG01` — RangeBox Foundations | `CH_BC01_RangeBox_Foundations` | None | `BEG02` |
+| `BEG02` — Command Line, Files, and Networks | `CH_BC02_Command_Line_Files_Networks` | BEG01 | `BEG03` |
+| `BEG03` — Defensive Evidence | `CH_BC03_Defensive_Evidence` | BEG02 | `BEG04` |
+| `BEG04` — Applied Challenges | `CH_BC04_Applied_Challenges` | BEG03 | `NET00` |
 
 ### Network Security (`netfor`)
 
@@ -252,7 +252,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 ### OSINT (`osint`)
 
-- **Audience:** Adult learners who want public-source investigation skills; Grades 9-12 are not assigned the live extensions.
+- **Audience:** Adult learners who want public-source investigation skills; Beginners are not assigned the live extensions.
 - **Difficulty:** beginner
 - **Track prerequisites:** NET00
 - **Exercises:** 10

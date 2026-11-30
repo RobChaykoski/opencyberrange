@@ -14,7 +14,7 @@
  * Optional:
  *   UI_INSTRUCTOR_USERNAME      dedicated test instructor account
  *   UI_INSTRUCTOR_PASSWORD
- *   UI_TRACK_SLUG               default: high-school
+ *   UI_TRACK_SLUG               default: beginning-cybersecurity
  *   UI_LAB_NAME                 default: RangeBox First Steps
  *   UI_ARTIFACT_DIR             default: ui-workspace-artifacts
  *   UI_BROWSER_EXECUTABLE       system Chromium/Edge path
@@ -34,7 +34,7 @@ const STUDENT_USER = process.env.UI_STUDENT_USERNAME || ''
 const STUDENT_PASS = process.env.UI_STUDENT_PASSWORD || ''
 const INSTRUCTOR_USER = process.env.UI_INSTRUCTOR_USERNAME || ''
 const INSTRUCTOR_PASS = process.env.UI_INSTRUCTOR_PASSWORD || ''
-const TRACK = process.env.UI_TRACK_SLUG || 'high-school'
+const TRACK = process.env.UI_TRACK_SLUG || 'beginning-cybersecurity'
 const LAB_NAME = process.env.UI_LAB_NAME || 'RangeBox First Steps'
 const OUT = process.env.UI_ARTIFACT_DIR || 'ui-workspace-artifacts'
 const ARTIFACTS = []

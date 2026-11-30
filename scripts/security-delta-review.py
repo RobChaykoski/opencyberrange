@@ -51,7 +51,7 @@ SKIP_PARTS = {
     "node_modules",
     "dist",
     "_site_manual_lite",
-    "_site_highschool",
+    "_site_beginning",
     "_site_webpt",
     ".venv",
     "__pycache__",

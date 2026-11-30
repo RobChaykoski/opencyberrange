@@ -44,6 +44,19 @@ tracked. The transcript and professional portfolio are the shareable evidence.
 The files are loaded once per process and cached. A missing or malformed file
 fails loudly at startup rather than silently returning empty data.
 
+## Flagship roles
+
+A **flagship role** is one of the five anchor destinations the curriculum is
+designed around. Flagship is a design and content-coverage label:
+
+- it marks the roles with the deepest lab, assessment, and capstone coverage;
+- it helps a new learner choose a well-supported starting direction;
+- it is **not** a ranking, a quality judgement, or a claim that the other eight
+  roles are secondary or less employable.
+
+Any role can be selected as a target. Readiness, gaps, certifications, and
+evidence are computed the same way for flagship and non-flagship roles.
+
 ## Assessment model
 
 Each competency is scored across five dimensions:

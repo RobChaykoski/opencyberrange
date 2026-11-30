@@ -99,7 +99,7 @@ def mapping_for_lab(lab) -> dict:
         _bump(weights, "ot_ics", 1.0)
     elif track == "ai":
         _bump(weights, "ai_security", 1.0)
-    elif track == "high-school":
+    elif track == "beginning-cybersecurity":
         if level >= 12:
             _bump(weights, "web_api", 0.4)
             _bump(weights, "identity_access", 0.2)

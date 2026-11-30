@@ -255,7 +255,7 @@ deployment.
 
 ## Learners under 18
 
-Where the platform is used in a high-school or youth programme, the institution
+Where the platform is used in a beginning-cybersecurity or youth programme, the institution
 or programme operator is responsible for obtaining any required parent or
 guardian consent and for limiting collection to what the programme needs.
 Learners under 18 should not be included in optional research, public

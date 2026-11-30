@@ -517,7 +517,7 @@ tracks:
   - id: osint
     pathway_order: 7
     display_name: "OSINT"
-    audience: "Adult learners who want public-source investigation skills; Grades 9-12 are not assigned the live extensions."
+    audience: "Adult learners who want public-source investigation skills; Beginners are not assigned the live extensions."
     difficulty: "beginner"
     prerequisites: ["NET00"]
     required_environment: "Browser and RangeBox; offline mirrors, with optional read-only adult extensions"
@@ -556,10 +556,10 @@ tracks:
         status: published
         intro: CH_OSINT03_Canary_And_Deception/00_Introduction.md
 
-  - id: high-school
+  - id: beginning-cybersecurity
     pathway_order: 1
-    display_name: "Beginner Cybersecurity"
-    audience: "Grades 9-12 learners with everyday computer experience and no assumed cybersecurity background."
+    display_name: "Beginning Cybersecurity"
+    audience: "New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age."
     difficulty: "beginner"
     prerequisites: []
     required_environment: "RangeBox with browser, terminal, and beginner lab targets"
@@ -568,7 +568,7 @@ tracks:
     status: "published"
     chapters:
       - id: BEG01
-        directory: CH_HS09_Grade_9_RangeBox_Basics
+        directory: CH_BC01_RangeBox_Foundations
         display_name: "RangeBox Foundations"
         difficulty: "beginner"
         prerequisites: []
@@ -576,9 +576,9 @@ tracks:
         estimated_minutes: 160
         recommended_next: BEG02
         status: published
-        intro: CH_HS09_Grade_9_RangeBox_Basics/00_Introduction.md
+        intro: CH_BC01_RangeBox_Foundations/00_Introduction.md
       - id: BEG02
-        directory: CH_HS10_Grade_10_RangeBox_Basics
+        directory: CH_BC02_Command_Line_Files_Networks
         display_name: "Command Line, Files, and Networks"
         difficulty: "beginner"
         prerequisites: [BEG01]
@@ -586,27 +586,27 @@ tracks:
         estimated_minutes: 145
         recommended_next: BEG03
         status: published
-        intro: CH_HS10_Grade_10_RangeBox_Basics/00_Introduction.md
+        intro: CH_BC02_Command_Line_Files_Networks/00_Introduction.md
       - id: BEG03
-        directory: CH_HS11_Grade_11_Defensive_Security
+        directory: CH_BC03_Defensive_Evidence
         display_name: "Defensive Evidence"
-        difficulty: "beginner"
+        difficulty: "intermediate"
         prerequisites: [BEG02]
         exercises: 2
         estimated_minutes: 55
         recommended_next: BEG04
         status: published
-        intro: CH_HS11_Grade_11_Defensive_Security/00_Introduction.md
+        intro: CH_BC03_Defensive_Evidence/00_Introduction.md
       - id: BEG04
-        directory: CH_HS12_Grade_12_Applied_Cybersecurity
+        directory: CH_BC04_Applied_Challenges
         display_name: "Applied Challenges"
-        difficulty: "beginner"
+        difficulty: "intermediate"
         prerequisites: [BEG03]
         exercises: 2
         estimated_minutes: 60
         recommended_next: NET00
         status: published
-        intro: CH_HS12_Grade_12_Applied_Cybersecurity/00_Introduction.md
+        intro: CH_BC04_Applied_Challenges/00_Introduction.md
 
   - id: software-security
     pathway_order: 4

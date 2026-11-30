@@ -13,7 +13,7 @@ Generated: **2026-11-27**. Policy: review every **365 days**; provisional diffic
 |---|---:|---:|---:|---:|
 | AI | 5 | 0 | 5 | 0 |
 | Forensics | 5 | 0 | 5 | 0 |
-| High School | 18 | 0 | 18 | 0 |
+| Beginning Cybersecurity | 18 | 0 | 18 | 0 |
 | Identity | 4 | 0 | 4 | 0 |
 | Linux | 37 | 0 | 37 | 0 |
 | Malware | 10 | 0 | 10 | 0 |
@@ -38,10 +38,10 @@ None. Every lab has a review date inside the policy window.
 | `ai-1-3-indirect-prompt-injection` | AI | 2026-11-08 | 19 |
 | `forensics-1-1-windows-memory-volatility` | Forensics | 2026-11-08 | 19 |
 | `forensics-2-1-voip-call-reconstruction` | Forensics | 2026-11-08 | 19 |
-| `high-school-11-1-rangebox-log-detective` | High School | 2026-11-08 | 19 |
-| `high-school-12-1-devfest-community-portal` | High School | 2026-11-08 | 19 |
-| `high-school-9-1-rangebox-first-steps` | High School | 2026-11-08 | 19 |
-| `high-school-9-2-rangebox-file-hunt` | High School | 2026-11-08 | 19 |
+| `beginning-cybersecurity-3-1-rangebox-log-detective` | Beginning Cybersecurity | 2026-11-08 | 19 |
+| `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | 2026-11-08 | 19 |
+| `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | 2026-11-08 | 19 |
+| `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | 2026-11-08 | 19 |
 | `linux-1-1-ssh-service-detection` | Linux | 2026-11-08 | 19 |
 
 ## Difficulty promotion candidates

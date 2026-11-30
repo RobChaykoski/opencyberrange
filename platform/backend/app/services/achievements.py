@@ -52,7 +52,7 @@ IDENTITY_GUARDIAN = "identity_guardian"
 OT_DEFENDER = "ot_defender"
 MALWARE_ANALYST = "malware_analyst"
 METASPLOIT_OPERATOR = "metasploit_operator"
-HIGH_SCHOOL_EXPLORER = "high_school_explorer"
+HIGH_SCHOOL_EXPLORER = "high_beginner_explorer"
 FORENSICS_CHAMPION = "forensics_champion"
 OSINT_INVESTIGATOR = "osint_investigator"
 QUIZ_ACE = "quiz_ace"
@@ -204,7 +204,7 @@ ACHIEVEMENT_DESCRIPTIONS = {
     OT_DEFENDER: "Completed all four OT and industrial protocol exercises",
     MALWARE_ANALYST: "Completed every malware analysis exercise",
     METASPLOIT_OPERATOR: "Completed every Metasploit operations exercise",
-    HIGH_SCHOOL_EXPLORER: "Completed all eight Grade 9 cyber foundations exercises",
+    HIGH_SCHOOL_EXPLORER: "Completed all eight beginning cyber foundations exercises",
     FORENSICS_CHAMPION: "Completed all five Digital Forensics exercises, including topology and live memory",
     OSINT_INVESTIGATOR: "Completed all eight OSINT exercises",
     LEARNING_1H: "Spent at least 1 hour learning on exercises",
@@ -230,7 +230,7 @@ ACHIEVEMENT_DESCRIPTIONS = {
 # The three browser-first DevFest starter exercises. These slugs are stable;
 # the hidden DevFest achievement uses them rather than a track-wide count.
 DEVFEST_LAB_SLUGS = (
-    "high-school-12-1-devfest-community-portal",
+    "beginning-cybersecurity-4-1-devfest-community-portal",
     "software-security-1-1-hidden-export-route",
     "software-security-2-1-diagnostics-command-injection",
 )
@@ -239,21 +239,21 @@ DEVFEST_LAB_SLUGS = (
 # global, so they are reachable whether the exercises are assigned to a course
 # or played as standalone labs.
 RANGEBOX_BASIC_LAB_SLUGS = (
-    "high-school-9-1-rangebox-first-steps",
-    "high-school-9-2-rangebox-file-hunt",
-    "high-school-10-1-rangebox-network-basics",
-    "high-school-10-2-rangebox-browser-and-source",
+    "beginning-cybersecurity-1-1-rangebox-first-steps",
+    "beginning-cybersecurity-1-2-rangebox-file-hunt",
+    "beginning-cybersecurity-2-1-rangebox-network-basics",
+    "beginning-cybersecurity-2-2-rangebox-browser-and-source",
 )
 
 # The six Stage 2 beginner labs form the first full command-line, network,
 # log, and evidence sequence. The collection badge is global.
 STAGE2_LAB_SLUGS = (
-    "high-school-10-1-rangebox-network-basics",
-    "high-school-10-2-rangebox-browser-and-source",
-    "high-school-10-3-email-metadata",
-    "high-school-10-4-mfa-lost-phone",
-    "high-school-10-5-rangebox-log-review",
-    "high-school-10-6-rangebox-beginner-challenge",
+    "beginning-cybersecurity-2-1-rangebox-network-basics",
+    "beginning-cybersecurity-2-2-rangebox-browser-and-source",
+    "beginning-cybersecurity-2-3-email-metadata",
+    "beginning-cybersecurity-2-4-mfa-lost-phone",
+    "beginning-cybersecurity-2-5-rangebox-log-review",
+    "beginning-cybersecurity-2-6-rangebox-beginner-challenge",
 )
 
 FORENSICS_LAB_SLUGS = (
@@ -263,9 +263,9 @@ FORENSICS_LAB_SLUGS = (
 
 # Grade 10-12 Digital Frontier collection. Each lab also awards its own badge.
 DIGITAL_FRONTIER_LAB_SLUGS = (
-    "high-school-10-4-mfa-lost-phone",
-    "high-school-11-2-media-provenance",
-    "high-school-12-2-crypto-rug-pull",
+    "beginning-cybersecurity-2-4-mfa-lost-phone",
+    "beginning-cybersecurity-3-2-media-provenance",
+    "beginning-cybersecurity-4-2-crypto-rug-pull",
 )
 
 # Level 11 pathways. A pathway badge is global, so a learner earns it whether
@@ -342,14 +342,14 @@ METASPLOIT_LAB_SLUGS = (
 )
 
 HIGH_SCHOOL_GRADE9_LAB_SLUGS = (
-    "high-school-9-1-rangebox-first-steps",
-    "high-school-9-2-rangebox-file-hunt",
-    "high-school-9-3-cyberchef-base64-basics",
-    "high-school-9-4-cyberchef-caesar-shift",
-    "high-school-9-5-cyberchef-layered-message",
-    "high-school-9-6-read-the-link",
-    "high-school-9-7-know-the-file",
-    "high-school-9-8-forwarded-message",
+    "beginning-cybersecurity-1-1-rangebox-first-steps",
+    "beginning-cybersecurity-1-2-rangebox-file-hunt",
+    "beginning-cybersecurity-1-3-cyberchef-base64-basics",
+    "beginning-cybersecurity-1-4-cyberchef-caesar-shift",
+    "beginning-cybersecurity-1-5-cyberchef-layered-message",
+    "beginning-cybersecurity-1-6-read-the-link",
+    "beginning-cybersecurity-1-7-know-the-file",
+    "beginning-cybersecurity-1-8-forwarded-message",
 )
 
 FORENSICS_ALL_LAB_SLUGS = (
@@ -727,25 +727,25 @@ def _check_lab_badges(
         _award(db, user_id, course_id, lab.id, VOICE_FROM_THE_WIRE)
         if completion.hints_used == 0 and completion.attempts == 1:
             _award(db, user_id, course_id, lab.id, SIP_WHISPERER)
-    elif lab.slug == "high-school-9-1-rangebox-first-steps":
+    elif lab.slug == "beginning-cybersecurity-1-1-rangebox-first-steps":
         _award(db, user_id, course_id, lab.id, RANGEBOX_ROOKIE)
-    elif lab.slug == "high-school-9-2-rangebox-file-hunt":
+    elif lab.slug == "beginning-cybersecurity-1-2-rangebox-file-hunt":
         _award(db, user_id, course_id, lab.id, FILE_HUNTER)
-    elif lab.slug == "high-school-10-1-rangebox-network-basics":
+    elif lab.slug == "beginning-cybersecurity-2-1-rangebox-network-basics":
         _award(db, user_id, course_id, lab.id, HEADER_HUNTER)
-    elif lab.slug == "high-school-10-2-rangebox-browser-and-source":
+    elif lab.slug == "beginning-cybersecurity-2-2-rangebox-browser-and-source":
         _award(db, user_id, course_id, lab.id, SOURCE_SLEUTH)
-    elif lab.slug == "high-school-11-1-rangebox-log-detective":
+    elif lab.slug == "beginning-cybersecurity-3-1-rangebox-log-detective":
         _award(db, user_id, course_id, lab.id, LOG_DETECTIVE)
-    elif lab.slug == "high-school-10-5-rangebox-log-review":
+    elif lab.slug == "beginning-cybersecurity-2-5-rangebox-log-review":
         _award(db, user_id, course_id, lab.id, LOG_REVIEWER)
-    elif lab.slug == "high-school-10-6-rangebox-beginner-challenge":
+    elif lab.slug == "beginning-cybersecurity-2-6-rangebox-beginner-challenge":
         _award(db, user_id, course_id, lab.id, EVIDENCE_EXPLORER)
-    elif lab.slug == "high-school-10-4-mfa-lost-phone":
+    elif lab.slug == "beginning-cybersecurity-2-4-mfa-lost-phone":
         _award(db, user_id, course_id, lab.id, MFA_RECOVERY_ACE)
-    elif lab.slug == "high-school-11-2-media-provenance":
+    elif lab.slug == "beginning-cybersecurity-3-2-media-provenance":
         _award(db, user_id, course_id, lab.id, PROVENANCE_ANALYST)
-    elif lab.slug == "high-school-12-2-crypto-rug-pull":
+    elif lab.slug == "beginning-cybersecurity-4-2-crypto-rug-pull":
         _award(db, user_id, course_id, lab.id, LIQUIDITY_TRACKER)
 
     # Existing hidden software-security badges.

@@ -46,7 +46,7 @@
     <div class="planning-block">
       <h4>Cohorts</h4>
       <form class="planning-form" @submit.prevent="createCohort">
-        <input v-model="cohortForm.name" class="form-input form-input--sm" placeholder="Cohort name (e.g. Grade 9)" required>
+        <input v-model="cohortForm.name" class="form-input form-input--sm" placeholder="Cohort name (e.g. Fall 2026)" required>
         <input v-model="cohortForm.description" class="form-input form-input--sm" placeholder="Description (optional)">
         <button class="btn btn--primary btn--sm" :disabled="saving">Add cohort</button>
       </form>

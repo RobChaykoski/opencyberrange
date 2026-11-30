@@ -36,7 +36,7 @@ VALID_CATEGORIES = {
 SLUG_PATTERN = re.compile(r"^[a-z]+(?:-[a-z]+)*-(?:\d+-\d+|midterm-\d+|final-\d+)-[a-z0-9-]+$")
 FLAG_PATTERN = re.compile(r"^OCR\{.+\}$")
 REQUIRED_YAML_FIELDS = ["title", "description", "difficulty", "flag"]
-KNOWN_TRACK_SLUGS = {"windows", "linux", "web", "network", "malware", "ot", "ai", "osint", "high-school", "software-security", "identity", "capitalflow", "forensics", "refinery", "windows-server", "metasploit"}
+KNOWN_TRACK_SLUGS = {"windows", "linux", "web", "network", "malware", "ot", "ai", "osint", "beginning-cybersecurity", "software-security", "identity", "capitalflow", "forensics", "refinery", "windows-server", "metasploit"}
 DANGEROUS_PASSWORD_CHARS = set('!`$\\"')
 DANGEROUS_PASSWORD_CHARS_DISPLAY = "! ` $ \\ \""
 
@@ -570,7 +570,7 @@ def check_track_placement(lab_dir):
         "malware": "Malware",
         "ot": "OT",
         "ai": "AI",
-        "high-school": "High School",
+        "beginning-cybersecurity": "Beginning Cybersecurity",
         "software-security": "Software Security",
         "identity": "Identity",
         "capitalflow": "Capital Flow",

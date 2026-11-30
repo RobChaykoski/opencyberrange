@@ -1,4 +1,4 @@
-"""Grades 9-12 labs are offline, fictional, and free of live targets."""
+"""Beginners labs are offline, fictional, and free of live targets."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def test_minor_does_not_enumerate_or_spawn_osint_labs(
         db_session.commit()
 
 
-def test_minor_safe_defaults_and_high_school_wiki_scope():
+def test_minor_safe_defaults_and_high_beginner_wiki_scope():
     result = subprocess.run(
         [sys.executable, str(SCRIPT)],
         cwd=ROOT,
@@ -81,4 +81,4 @@ def test_minor_safe_defaults_and_high_school_wiki_scope():
         text=True,
     )
     assert result.returncode == 0, result.stdout + result.stderr
-    assert "PASS: offline, fictional, no live targets, and High School wiki scope" in result.stdout
+    assert "PASS: offline, fictional, no live targets, and Beginning Cybersecurity wiki scope" in result.stdout

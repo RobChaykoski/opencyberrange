@@ -27,7 +27,7 @@ WORKLOAD_TOLERANCE = 0.10
 DIFFICULTY_ORDER = {"beginner": 0, "starter": 0, "intermediate": 1, "advanced": 2}
 
 TRACK_ALIASES = {
-    "high-school": "high school",
+    "beginning-cybersecurity": "beginning cybersecurity",
     "netfor": "network",
     "winpt": "windows",
     "linpt": "linux",

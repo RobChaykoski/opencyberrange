@@ -6,7 +6,7 @@ Contracts awaiting review: **190** of **215**.
 
 - [AI](ai.md) — 5 lab(s)
 - [Forensics](forensics.md) — 5 lab(s)
-- [High School](high-school.md) — 18 lab(s)
+- [Beginning Cybersecurity](beginning-cybersecurity.md) — 18 lab(s)
 - [Identity](identity.md) — 4 lab(s)
 - [Linux](linux.md) — 31 lab(s)
 - [Malware](malware.md) — 10 lab(s)

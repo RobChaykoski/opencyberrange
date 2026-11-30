@@ -8,8 +8,8 @@ from app.services.lab_naming import parse_lab_slug
     [
         ("windows-1-1-basic-port-scan", ("windows", 1, 1)),
         (
-            "high-school-10-1-rangebox-network-basics",
-            ("high-school", 10, 1),
+            "beginning-cybersecurity-2-1-rangebox-network-basics",
+            ("beginning-cybersecurity", 2, 1),
         ),
         (
             "software-security-2-1-diagnostics-command-injection",

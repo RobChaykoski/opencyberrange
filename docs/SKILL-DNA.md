@@ -246,7 +246,7 @@ access.
 
 ## Content additions and score validity
 
-Reviewed **2026-11-10** after adding the Grade 10-12 Digital Frontier labs.
+Reviewed **2026-11-10** after adding the Level 2-12 Digital Frontier labs.
 Reviewed again **2026-11-12** for formula **2026.15**: branch scores and the
 overall score are capped at 99, each branch decays from its own last practice
 date, the profile reports a 30-day trend and a 40-hour continuing-education

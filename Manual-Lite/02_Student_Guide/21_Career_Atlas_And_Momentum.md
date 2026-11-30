@@ -120,6 +120,11 @@ Use the **Canada (CAD)** / **United States (USD)** switch in the header. The
 role cards and the salary lens update to the selected country. The switch does
 not change your practice evidence or unlock state.
 
+Some roles are marked **flagship**. Flagship means the role is one of the five
+anchor destinations with the deepest curriculum coverage. It is a content label,
+not a rank, and it does not make another role less valid or less employable.
+Every role can be selected, and readiness is scored the same way for all of them.
+
 ### Read the role ladder
 
 Each family lists roles at three levels:

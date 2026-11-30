@@ -14,7 +14,7 @@
  *   UI_BASE_URL          deployment URL (required)
  *   UI_USERNAME          test learner (required)
  *   UI_PASSWORD          test learner password (required)
- *   UI_TRACK_SLUG        default high-school
+ *   UI_TRACK_SLUG        default beginning-cybersecurity
  *   UI_ARTIFACT_DIR      default ui-learning-artifacts
  *   UI_PLAYWRIGHT_PATH   module path or file URL for playwright/playwright-core
  *   UI_BROWSER_EXECUTABLE system browser executable
@@ -55,7 +55,7 @@ try {
 const BASE = (process.env.UI_BASE_URL || '').replace(/\/$/, '')
 const USER = process.env.UI_USERNAME || ''
 const PASS = process.env.UI_PASSWORD || ''
-const TRACK = process.env.UI_TRACK_SLUG || 'high-school'
+const TRACK = process.env.UI_TRACK_SLUG || 'beginning-cybersecurity'
 const OUT = process.env.UI_ARTIFACT_DIR || 'ui-learning-artifacts'
 if (!BASE || !USER || !PASS) {
   console.error('UI_BASE_URL, UI_USERNAME and UI_PASSWORD are required')

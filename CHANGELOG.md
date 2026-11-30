@@ -2,6 +2,37 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.12] - 2026-11-30
+
+### Changed
+
+- **Beginning Cybersecurity replaces High School.** The learner-facing track is
+  `beginning-cybersecurity`, "Beginning Cybersecurity", with levels 1-4 instead
+  of grades 9-12. The 18 labs, workbook chapters, tester manifests, competency
+  contracts, and workbook paths were renamed together. Migration
+  `0079_beginning_cybersecurity` keeps existing rows and completion history.
+- **Age-inclusive copy.** The pathway now uses learner/instructor language, with
+  no school, grade, teacher, classmate, or trusted-adult framing. A new
+  `scripts/check-age-inclusive.py` gate runs in Quality.
+- **Skill and difficulty progression.** Each exercise depends on the one before
+  it; the first exercise of each level depends on the previous level. The log
+  review, challenge, defensive-evidence, and applied levels are `intermediate`.
+  `tests/test_beginning_pathway.py` enforces the chain.
+- **Flagship is defined.** Flagship means one of the five anchor roles with the
+  deepest curriculum coverage, not a ranking. The readiness panel, role
+  switcher, Career Atlas page, and glossary say so.
+- **Capstone Builder** uses the platform surface tokens and one divided plan
+  body instead of white fallback panels and stacked boxes.
+- **Privacy notices** have a fixed **Close** control.
+
+### Verified
+
+- 823 backend tests passed; frontend 119 passed and the build succeeds.
+- Competency audit: 0 competency-id or weight changes across the 18 renamed
+  labs; 4 difficulty labels changed to `intermediate` for the progression.
+- DNA and GPS inputs are unchanged; existing completions keep their stored
+  mapping snapshots.
+
 ## [5.63.11] - 2026-11-30
 
 ### Fixed
@@ -1942,7 +1973,7 @@ practice, programme analytics, and migrations `0054`–`0058`.
 
 ### Lab readiness
 
-- Corrected the High School DevFest lab workbook path to the built chapter (`01_DevFest_Community_Portal`), removing the last dead workbook link found by `verify-lab-builds.sh`.
+- Corrected the Beginning Cybersecurity DevFest lab workbook path to the built chapter (`01_DevFest_Community_Portal`), removing the last dead workbook link found by `verify-lab-builds.sh`.
 - Rebuilt the supply-chain lock and software-integrity manifest for the corrected lab content.
 
 ## [5.27.7] - 2026-11-20
@@ -3587,7 +3618,7 @@ These five priorities are Professional 2.0 and Enterprise 3.0 only. See
 
 ### Labs and tools
 - Added CyberChef to the student Tools menu and the active-lab panel.
-- Added three entry-level High School Grade 9 CyberChef labs: Base64 decode,
+- Added three entry-level Beginning Cybersecurity Grade 9 CyberChef labs: Base64 decode,
   Caesar shift/ROT13, and a two-layer Base64 + ROT13 message, with workbook
   pages.
 - Added three Grade 9 digital-safety labs: read a lookalike link without
@@ -3601,7 +3632,7 @@ These five priorities are Professional 2.0 and Enterprise 3.0 only. See
 - Added the Identity & Access track with three labs: secure authentication and
   session forgery, OAuth/OIDC redirect and token trust, and joiner/mover/leaver
   lifecycle and access review.
-- Hardened the shared High School target with a restrictive CSP, `nosniff`,
+- Hardened the shared Beginning Cybersecurity target with a restrictive CSP, `nosniff`,
   `no-referrer`, frame denial, and a permissions policy.
 - Added student-tester and inclusive-curriculum reviews at
   `docs/reviews/CYBERCHEF-LABS-REVIEW.md` and
@@ -3663,7 +3694,7 @@ These five priorities are Professional 2.0 and Enterprise 3.0 only. See
   address (`.1` on a `/30`) for the desktop, so the viewer stayed on
   "Connecting". It now uses a `/29` with the desktop at `.2` and the backend at
   `.3`, and replaces legacy `/30` networks.
-- Student-tested on the High School RangeBox First Steps lab: desktop connected,
+- Student-tested on the Beginning Cybersecurity RangeBox First Steps lab: desktop connected,
   workbook loaded, flag completed the exercise, and the mobile view remained
   single-column without horizontal overflow.
 - **Open in new tab** now opens the resolved `/rangebox?...` URL in a new tab.

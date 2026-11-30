@@ -1,0 +1,33 @@
+# Generated from platform/labs/Beginning Cybersecurity/beginning-cybersecurity-1-1-rangebox-first-steps/lab.yaml by scripts/generate-lab-manifests.py.
+# Do not edit by hand; change the lab definition or the generator.
+lab_id: beginning-cybersecurity-1-1-rangebox-first-steps
+track: Beginning Cybersecurity
+difficulty: beginner
+source: platform/labs/Beginning Cybersecurity/beginning-cybersecurity-1-1-rangebox-first-steps/lab.yaml
+expected_services:
+- port: 80
+  protocol: tcp
+- port: 8080
+  protocol: tcp
+health_timeout_seconds: 60
+solver:
+  image: ocr-tester:latest
+  command: /tests/beginning-cybersecurity-1-1-rangebox-first-steps.sh
+  steps:
+  - name: Practice target responds
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/
+    expect: '200'
+  - name: Welcome file is served
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.portal}:8080/welcome.txt
+    expect: '200'
+  - name: Welcome file contains the training token
+    command: curl -s http://{target.portal}:8080/welcome.txt | grep -o 'OCR{[^}]*}'
+    expect: '{flag}'
+expected_flag_count: 1
+expected_flag: '{flag}'
+forbidden_networks:
+- control-plane
+- database
+- other-learners
+max_memory_mb: 384
+max_cpu: 0.4

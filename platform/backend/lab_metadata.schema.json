@@ -254,7 +254,7 @@
     },
     "audience": {
       "type": "string",
-      "enum": ["general", "grades_9_12", "adult"]
+      "enum": ["general", "beginners", "adult"]
     },
     "offline_only": {
       "type": "boolean"

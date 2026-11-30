@@ -35,7 +35,7 @@ pathways:
     family: defensive
     flagship: true
     aliases: ["Foundations", "Cybersecurity Foundations", "Entry Pathway"]
-    summary: "A first pathway for high-school students, first-year college learners, career changers, and IT professionals moving into security."
+    summary: "A first pathway for beginning-cybersecurity students, first-year college learners, career changers, and IT professionals moving into security."
     career_ready_threshold: 70
     domain_floor: 60
     level_requirements:
@@ -64,13 +64,13 @@ pathways:
       - IR-001
       - AI-001
       - PROF-001
-    tracks: [high-school, netfor, linpt, identity, osint, ai]
+    tracks: [beginning-cybersecurity, netfor, linpt, identity, osint, ai]
     categories: [general, network, authentication, osint, ai]
     capstone:
       title: "Small Business Cyber Assessment"
       description: "Evaluate a small business network, endpoints, users, and basic controls, then produce a prioritized remediation plan."
       deliverables: ["Asset and user summary", "Prioritized findings", "Remediation plan", "Executive summary"]
-      track: high-school
+      track: beginning-cybersecurity
       slug_hint: capstone
     certifications:
       entry: ["CompTIA ITF+", "ISC2 Certified in Cybersecurity (CC)"]
@@ -631,13 +631,13 @@ pathways:
       - PROF-006
       - PROF-007
       - PROF-009
-    tracks: [high-school, netfor, identity, webpt]
+    tracks: [beginning-cybersecurity, netfor, identity, webpt]
     categories: [general, network, authentication, web]
     capstone:
       title: "Teach-Back and Programme Review"
       description: "Teach one completed lab to a non-specialist and produce a short programme reflection."
       deliverables: ["Five-minute teach-back", "Learner-facing explainer", "Programme reflection"]
-      track: high-school
+      track: beginning-cybersecurity
       slug_hint: capstone
     certifications:
       entry: ["CompTIA ITF+", "ISC2 CC"]

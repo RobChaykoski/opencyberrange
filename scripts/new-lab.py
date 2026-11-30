@@ -42,7 +42,7 @@ TRACK_DIRS = {
     "network": "Network",
     "malware": "Malware",
     "osint": "OSINT",
-    "high-school": "High School",
+    "beginning-cybersecurity": "Beginning Cybersecurity",
     "software-security": "Software Security",
     "identity": "Identity",
     "capitalflow": "Capital Flow",

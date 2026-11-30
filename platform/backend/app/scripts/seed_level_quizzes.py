@@ -1,4 +1,4 @@
-"""Seed the optional level quizzes for the Beginner Cybersecurity track.
+"""Seed the optional level quizzes for the Beginning Cybersecurity track.
 
 The quiz runtime (models, endpoints, modal, scoring) already exists. This
 script supplies the missing level quiz banks. It is idempotent: it updates the
@@ -15,7 +15,7 @@ from app.database import SessionLocal
 from app.models import Level, LevelQuiz, QuizQuestion, Track
 
 QUIZZES = {
-    ("high-school", 9): {
+    ("beginning-cybersecurity", 1): {
         "title": "Beginner Stage 1 Check",
         "passing_score": 70,
         "questions": [
@@ -74,7 +74,7 @@ QUIZZES = {
             },
         ],
     },
-    ("high-school", 10): {
+    ("beginning-cybersecurity", 2): {
         "title": "Beginner Stage 2 Check",
         "passing_score": 70,
         "questions": [
@@ -133,7 +133,7 @@ QUIZZES = {
             },
         ],
     },
-    ("high-school", 11): {
+    ("beginning-cybersecurity", 3): {
         "title": "Beginner Stage 3 Check",
         "passing_score": 70,
         "questions": [
@@ -192,7 +192,7 @@ QUIZZES = {
             },
         ],
     },
-    ("high-school", 12): {
+    ("beginning-cybersecurity", 4): {
         "title": "Beginner Stage 4 Check",
         "passing_score": 70,
         "questions": [

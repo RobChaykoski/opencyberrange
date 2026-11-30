@@ -117,7 +117,7 @@ sessions:
           - Analyze alerts
           - Investigate activity
           - Build a timeline
-        lab_slugs: [high-school-10-1-rangebox-network-basics, high-school-11-1-rangebox-log-detective]
+        lab_slugs: [beginning-cybersecurity-2-1-rangebox-network-basics, beginning-cybersecurity-3-1-rangebox-log-detective]
         competencies: [IR-001, SIEM-002, SOC-001]
       - id: threat-hunter
         title: "Threat Hunter"
@@ -127,7 +127,7 @@ sessions:
           - Hunt for indicators
           - Map MITRE ATT&CK behaviours
           - Present findings
-        lab_slugs: [high-school-11-1-rangebox-log-detective, network-1-1-packet-capture-analysis]
+        lab_slugs: [beginning-cybersecurity-3-1-rangebox-log-detective, network-1-1-packet-capture-analysis]
         competencies: [TH-001, TH-004, TH-007]
       - id: ot-security-analyst
         title: "OT Security Analyst"

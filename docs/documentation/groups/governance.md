@@ -24,7 +24,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [The Living Archive](../../LIVING-ARCHIVE.md) | `reference` | internal | unreviewed |  | unset |
 | [Metadata-driven policy context](../../METADATA-POLICY-CONTEXT.md) | `reference` | internal | unreviewed |  | unset |
 | [Microsoft products and licensing notice](../../MICROSOFT-LEGAL-NOTICE.md) | `reference` | internal | unreviewed |  | unset |
-| [Minor-safe defaults (Grades 9-12)](../../MINOR-SAFE-DEFAULTS.md) | `standard` | internal | unreviewed |  | unset |
+| [Minor-safe defaults (Beginners)](../../MINOR-SAFE-DEFAULTS.md) | `standard` | internal | unreviewed |  | unset |
 | [MkDocs governance](../../MKDOCS-GOVERNANCE.md) | `standard` | internal | unreviewed |  | unset |
 | [Open-source readiness](../../OPEN-SOURCE-READINESS.md) | `reference` | public | unreviewed |  | unset |
 | [PIA / TRA findings and status](../../PIA-TRA-FINDINGS.md) | `assessment` | internal | unreviewed |  | unset |
@@ -42,13 +42,13 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [SWOCTS Cyber Range: survey privacy and consent](../../SURVEY-PRIVACY.md) | `reference` | internal | unreviewed |  | unset |
 | [Compliance and procurement](../../compliance/index.md) | `reference` | internal | unreviewed |  | unset |
 | [System administrator review - server settings](../../reviews/ADMIN-SETTINGS-REVIEW-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
+| [Levels 2–4 Digital Frontier labs: design and student-tester review](../../reviews/BEGINNING-PATHWAY-LEVELS-2-4-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Competency review campaign](../../reviews/COMPETENCY-REVIEW-CAMPAIGN.md) | `assessment` | internal | unreviewed |  | unset |
 | [CyberChef labs: student-tester and curriculum review](../../reviews/CYBERCHEF-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Data analyst review and sign-off - 2.7.x upgrade](../../reviews/DATA-ANALYST-SIGNOFF-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
 | [Demo feature-test data](../../reviews/DEMO-FEATURE-TEST-DATA.md) | `assessment` | internal | unreviewed |  | unset |
 | [Digital-safety and email labs: design, student-tester, and curriculum review](../../reviews/DIGITAL-SAFETY-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Identity & Access labs: design, student-tester, and curriculum review](../../reviews/IAM-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
-| [Grade 10–12 Digital Frontier labs: design and student-tester review](../../reviews/K12-GRADE-10-12-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Lab container isolation audit](../../reviews/LAB-ISOLATION-AUDIT.md) | `assessment` | internal | unreviewed |  | unset |
 | [Lab release proof](../../reviews/LAB-RELEASE-PROOF.md) | `assessment` | internal | unreviewed |  | unset |
 | [Technical debt review and recommendations](../../reviews/TECHNICAL-DEBT-REVIEW-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
@@ -59,8 +59,8 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [v2.5.4 release evidence pack](../../reviews/V2.5.4-RELEASE-EVIDENCE.md) | `assessment` | internal | unreviewed |  | unset |
 | [Competency review packets](../../reviews/competency/README.md) | `assessment` | internal | unreviewed |  | unset |
 | [AI competency review packet](../../reviews/competency/ai.md) | `assessment` | internal | unreviewed |  | unset |
+| [Beginning Cybersecurity competency review packet](../../reviews/competency/beginning-cybersecurity.md) | `assessment` | internal | unreviewed |  | unset |
 | [Forensics competency review packet](../../reviews/competency/forensics.md) | `assessment` | internal | unreviewed |  | unset |
-| [High School competency review packet](../../reviews/competency/high-school.md) | `assessment` | internal | unreviewed |  | unset |
 | [Identity competency review packet](../../reviews/competency/identity.md) | `assessment` | internal | unreviewed |  | unset |
 | [Linux competency review packet](../../reviews/competency/linux.md) | `assessment` | internal | unreviewed |  | unset |
 | [Malware competency review packet](../../reviews/competency/malware.md) | `assessment` | internal | unreviewed |  | unset |
