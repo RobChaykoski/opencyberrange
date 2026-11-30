@@ -116,6 +116,15 @@ def collect(db: Session) -> dict:
     except Exception:
         db.rollback()
 
+    # End the read transaction before the Docker API. Listing containers and
+    # images can take seconds on a busy host; holding the transaction open
+    # leaves the session "idle in transaction", keeps an ACCESS SHARE lock on
+    # lab_sessions, and blocks startup DDL such as the integrity-trigger drop.
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+
     docker_containers, docker_images, rangeboxes = _docker_counts()
     payload = {
         "load1": round(load1, 3),

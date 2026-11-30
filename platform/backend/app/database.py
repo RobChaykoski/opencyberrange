@@ -43,7 +43,16 @@ def _connect_args_for(url: str, application_name: str) -> dict:
         statement_timeout = max(
             1000, int(os.environ.get("DB_STATEMENT_TIMEOUT_MS", "30000"))
         )
-        args["options"] = f"-c statement_timeout={statement_timeout}"
+        # Backstop for a session left idle mid-transaction (a slow external
+        # call inside a read). It holds locks even when the request is gone;
+        # the long-lived value avoids killing legitimate migration work.
+        idle_timeout = max(
+            1000, int(os.environ.get("DB_IDLE_TX_TIMEOUT_MS", "120000"))
+        )
+        args["options"] = (
+            f"-c statement_timeout={statement_timeout} "
+            f"-c idle_in_transaction_session_timeout={idle_timeout}"
+        )
     return args
 
 
