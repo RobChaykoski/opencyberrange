@@ -337,7 +337,7 @@
       "sha256": "ab6a8abeeff20da8f884fc2497e597d2391528a4ab86b3cdf222494522068ed7"
     },
     "platform/backend/app/services/journey_tickets.py": {
-      "sha256": "28789b3cb539935b0f78224bf9ecc6bac21e5e9bfd54b72e85f5d5030903cd44"
+      "sha256": "4195ef742bd3602707c61c33aea5d69c5128c0deb20ed920134764a486711886"
     },
     "platform/backend/app/services/lab_issues.py": {
       "sha256": "960dae4378285cdcf0c1e349e556eb9cd0ac96485cbecfb70a3b3e6d8d98bee7"
