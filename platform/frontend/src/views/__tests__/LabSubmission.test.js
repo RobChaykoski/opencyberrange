@@ -1,11 +1,13 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-const { get, put, post, route } = vi.hoisted(() => ({
+const { get, put, post, route, back, push } = vi.hoisted(() => ({
   get: vi.fn(),
   put: vi.fn(),
   post: vi.fn(),
   route: { params: { labId: '12' }, query: {} },
+  back: vi.fn(),
+  push: vi.fn(),
 }))
 
 vi.mock('../../api/axios', () => ({
@@ -14,6 +16,7 @@ vi.mock('../../api/axios', () => ({
 
 vi.mock('vue-router', () => ({
   useRoute: () => route,
+  useRouter: () => ({ back, push }),
 }))
 
 import LabSubmission from '../LabSubmission.vue'
@@ -67,6 +70,24 @@ describe('LabSubmission', () => {
     get.mockReset()
     put.mockReset()
     post.mockReset()
+    back.mockReset()
+    push.mockReset()
+  })
+
+  it('offers a visible way back to the exercise', async () => {
+    loadAsNewDraft()
+    const wrapper = mount(LabSubmission)
+    await flushPromises()
+
+    const button = wrapper.findAll('button').find((item) => item.text().includes('Back to exercise'))
+    expect(button).toBeTruthy()
+    await button.trigger('click')
+    // jsdom starts with a one-entry history, so the component falls back to the
+    // exercise catalogue; a real workspace has history and uses back().
+    expect(
+      back.mock.calls.length > 0
+      || push.mock.calls.some((args) => args[0] === '/exercises'),
+    ).toBe(true)
   })
 
   it('treats a 404 as a new draft, then saves and submits the notebook', async () => {
