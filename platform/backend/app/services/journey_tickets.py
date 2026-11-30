@@ -21,7 +21,7 @@ from app.services import mail
 
 logger = logging.getLogger(__name__)
 
-FLAG_RE = re.compile(r"OCR\{[^}\n]*\}")
+FLAG_RE = re.compile(r"OCR\{[^}\n]{0,200}\}")
 STATUSES = ("open", "claimed", "resolved")
 PRIORITIES = ("low", "medium", "high", "critical")
 TICKET_TYPES = ("support",)
