@@ -3018,7 +3018,7 @@ fi
 
     # ==================== RangeBox (Browser-Based Attack Desktop) ====================
 
-    RANGEBOX_IMAGE = os.environ.get("RANGEBOX_IMAGE", "opencyberrange/rangebox:lite")
+    RANGEBOX_IMAGE = os.environ.get("RANGEBOX_IMAGE", "opencyberrange/rangebox:full")
     UBUNTUBOX_IMAGE = os.environ.get("UBUNTUBOX_IMAGE", "opencyberrange/ubuntubox:latest")
     REMNUX_IMAGE = os.environ.get("REMNUX_IMAGE", "opencyberrange/remnuxbox:noble")
     RANGEBOX_IMAGES = {

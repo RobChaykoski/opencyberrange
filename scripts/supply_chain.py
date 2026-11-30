@@ -177,6 +177,8 @@ COVERED_FILES = [
     "platform/backend/app/routers/question_bank.py",
     "platform/backend/app/models/question_review.py",
     "docs/QUESTION-BANK-REVIEW.md",
+    "scripts/audit-lab-tools.py",
+    "docs/LAB-TOOL-AUDIT.md",
     "docs/CLEAN-ROOM.md",
     "platform/backend/app/routers/tickets.py",
     "platform/backend/app/data/competency-contract.schema.json",
