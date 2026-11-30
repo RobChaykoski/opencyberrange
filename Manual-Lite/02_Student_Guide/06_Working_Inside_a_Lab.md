@@ -17,6 +17,7 @@ The Active Lab panel opens on the track page. It has a control bar and two worki
 - **New to this exercise?:** a short prompt and **Open workbook** when the lab has a workbook.
 - **Submit the flag:** the flag field, **Paste**, **Submit**, and **Request human review**. See [Submitting Flags](07_Submitting_Flags.md).
 - **Hints:** time-gated help inside the panel or the workbook callout. See [Using Hints](08_Using_Hints.md).
+- **Stuck? Ask for help:** sends a support ticket to a person without stopping your lab. See [Getting Help When You Are Stuck](34_Getting_Help_When_Stuck.md).
 - **Workbook pane:** the guided walkthrough, with **Shrink workbook** and **Open in new tab**.
 
 Scenario, objectives, target hostnames, and per-node IPs live in the workbook and the lab brief. Some labs also list target IPs in the connection panel; others ask you to scan the subnet.
@@ -92,6 +93,7 @@ correct flag shows the usual success message and tears the environment down.
 3. Connect: launch RangeBox from the panel, or activate your VPN tunnel and open **Open VPN Setup** for the config.
 4. Open the workbook with **Open workbook** for guided steps when one is provided.
 5. Work toward the objectives, then submit your flag.
+6. If a step does not behave the way the brief or workbook says, open **Stuck? Ask for help** and describe where you stopped. The lab keeps running while a person picks up the ticket.
 
 **What you should see:** the lab subnet in the connection panel, a reachable target once your tunnel or desktop is up, and the workbook pane if the lab ships one.
 

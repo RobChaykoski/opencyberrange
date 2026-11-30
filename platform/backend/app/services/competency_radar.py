@@ -5,16 +5,18 @@ from __future__ import annotations
 from datetime import datetime, timezone
 from statistics import median, quantiles
 
-from sqlalchemy.orm import joinedload
+from sqlalchemy.orm import joinedload, selectinload
 
 from app.models import (
     CourseFeedback,
+    EvidenceRecord,
     ExercisePulseSurvey,
     ExerciseQuizAttempt,
     Lab,
     LabCompletion,
     Level,
 )
+from app.services.competency_taxonomy import PRIMARY_AXIS_TO_DOMAIN
 from app.services.competency_model import (
     AXES,
     COMPETENCY_MODEL_VERSION,
@@ -102,6 +104,40 @@ def _pulse_rows(db, user_id):
     ).all()
 
 
+# Accepted workbook answers and graded submissions are verified evidence that no
+# completion or quiz row represents. Count them per axis so the portfolio grows
+# when an instructor accepts the work. Flag and quiz evidence is deliberately
+# excluded: those already arrive through the completion and quiz rows.
+VERIFIED_EVIDENCE_SOURCES = ("artifact", "workbook")
+_AXIS_BY_DOMAIN = {
+    domain: axis for axis, domain in PRIMARY_AXIS_TO_DOMAIN.items()
+}
+
+
+def _verified_rows(db, user_id):
+    return (
+        db.query(EvidenceRecord)
+        .options(selectinload(EvidenceRecord.competencies))
+        .filter(
+            EvidenceRecord.learner_id == user_id,
+            EvidenceRecord.status == "accepted",
+            EvidenceRecord.source_type.in_(VERIFIED_EVIDENCE_SOURCES),
+        )
+        .all()
+    )
+
+
+def _verified_by_axis(rows):
+    by_axis = {axis["key"]: {} for axis in AXES}
+    for row in rows:
+        for link in row.competencies:
+            domain = str(link.competency_id or "").split("-")[0].upper()
+            axis_key = _AXIS_BY_DOMAIN.get(domain)
+            if axis_key:
+                by_axis[axis_key][row.id] = row
+    return {key: list(values.values()) for key, values in by_axis.items()}
+
+
 def _axis_entries(axis_key, completions):
     entries = []
     for completion in completions:
@@ -151,7 +187,15 @@ def _retained_score(entries):
     return _independent_score(later)
 
 
-def _score(entries, assessments, feedback, *, include_assessment=True, include_feedback=True):
+def _score(
+    entries,
+    assessments,
+    feedback,
+    *,
+    include_assessment=True,
+    include_feedback=True,
+    accepted_count=0,
+):
     independent = _independent_score(entries)
     assessment = (
         _avg([quiz.score for quiz in assessments])
@@ -195,16 +239,20 @@ def _score(entries, assessments, feedback, *, include_assessment=True, include_f
         "provisional_score": provisional,
         "weight_coverage_pct": coverage,
         "provisional": available_weight < sum(SCORE_WEIGHTS.values()),
-        "evidence_quality": _quality(len(entries) + len(assessments) + len(feedback), coverage),
+        "evidence_quality": _quality(
+            len(entries) + len(assessments) + len(feedback) + accepted_count,
+            coverage,
+        ),
     }
 
 
-def _axis_payload(axis, entries, assessments, feedback, pulse):
+def _axis_payload(axis, entries, assessments, feedback, pulse, accepted=()):
     latest_candidates = []
     for entry in entries:
         latest_candidates.append(_utc(entry["completion"].completed_at))
     latest_candidates.extend(_utc(quiz.taken_at) for quiz in assessments)
     latest_candidates.extend(_utc(row.created_at) for row in feedback)
+    latest_candidates.extend(_utc(row.collected_at) for row in accepted)
     latest = max((value for value in latest_candidates if value), default=None)
 
     baseline_entries = sorted(
@@ -212,7 +260,7 @@ def _axis_payload(axis, entries, assessments, feedback, pulse):
     )
     baseline_count = max(1, int(len(baseline_entries) * 0.3)) if baseline_entries else 0
     baseline = _score(baseline_entries[:baseline_count], [], [], include_assessment=False, include_feedback=False)
-    current = _score(entries, assessments, feedback)
+    current = _score(entries, assessments, feedback, accepted_count=len(accepted))
 
     mapping_versions = sorted({
         str(entry["mapping"].get("mapping_version") or entry["mapping"].get("model_version"))
@@ -259,8 +307,9 @@ def _axis_payload(axis, entries, assessments, feedback, pulse):
         "evidence_quality": current["evidence_quality"],
         "components": current["components"],
         "component_status": current["component_status"],
-        "sample_size": len(entries) + len(assessments) + len(feedback),
-        "evidence_count": len(entries) + len(assessments) + len(feedback),
+        "sample_size": len(entries) + len(assessments) + len(feedback) + len(accepted),
+        "evidence_count": len(entries) + len(assessments) + len(feedback) + len(accepted),
+        "accepted_evidence": len(accepted),
         "latest_evidence_at": _iso(latest),
         "recency_days": (
             round((datetime.now(timezone.utc) - latest).total_seconds() / 86400, 1)
@@ -272,6 +321,7 @@ def _axis_payload(axis, entries, assessments, feedback, pulse):
             "observed": len(entries) + len(assessments),
             "self_reported": len(pulse),
             "instructor": len(feedback),
+            "verified": len(accepted),
         },
         "self_confidence": {
             "value": round(pulse_learning * 20, 1) if pulse_learning is not None else None,
@@ -288,6 +338,7 @@ def build_individual_radar(db, user_id: int) -> dict:
     quizzes = _quiz_rows(db, user_id)
     feedback = _feedback_rows(db, user_id)
     pulse = _pulse_rows(db, user_id)
+    verified = _verified_by_axis(_verified_rows(db, user_id))
 
     axes = []
     for axis in AXES:
@@ -298,7 +349,16 @@ def build_individual_radar(db, user_id: int) -> dict:
             row for row in pulse
             if row.lab_id in {entry["completion"].lab_id for entry in entries}
         ]
-        axes.append(_axis_payload(axis, entries, assessments, feedback, axis_pulse))
+        axes.append(
+            _axis_payload(
+                axis,
+                entries,
+                assessments,
+                feedback,
+                axis_pulse,
+                verified.get(key, ()),
+            )
+        )
 
     scored = [axis["current"] for axis in axes if axis["current"] is not None]
     return {

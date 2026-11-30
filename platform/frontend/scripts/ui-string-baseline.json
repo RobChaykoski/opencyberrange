@@ -1,5 +1,5 @@
 {
-  "total": 5841,
+  "total": 5844,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -58,7 +58,7 @@
     "src/components/ReportIssue.vue": 9,
     "src/components/RoleReadinessPanel.vue": 36,
     "src/components/SecurityCenter.vue": 193,
-    "src/components/SkillDnaProfile.vue": 63,
+    "src/components/SkillDnaProfile.vue": 66,
     "src/components/SponsorShowcase.vue": 4,
     "src/components/StuckHelp.vue": 8,
     "src/components/SupportQueue.vue": 21,

@@ -21,7 +21,8 @@ links into:
 
 - **Administration:** Users, Course catalogue, Exercise library, Evidence review.
 - **Operations:** Sessions & activity, Reports & analytics, Surveys, System
-  health, Platform settings.
+  health, Platform settings, and the **Support** queue inside Platform
+  settings.
 
 Tools, Governance, and Resources are separate sections. There is no top
 navigation bar; you move between areas from the sidebar.
@@ -89,6 +90,7 @@ flowchart TD
   M --> M2[VPN Peers]
   M --> M3[Activity Log]
   SET --> S1[General, Security, Labs, VPN]
+  SET --> S2[Support: learner help queue]
   SYS --> SY1[Health, snapshots, restore from another system]
   R --> R1[Cross-course signals and exports]
   R1 --> R2[Open a course Analytics tab]
@@ -113,6 +115,13 @@ Administrators see every active course. Instructors see only the courses they
 own. The page is a teaching signal, not a learner ranking. Follow a course link
 to the **Analytics** tab for the per-exercise evidence. See
 [Reporting and Analytics](28_Reporting_And_Analytics.md) for the full walkthrough.
+
+## Support at a glance
+
+The **Support** queue under Platform settings holds the requests learners send
+with **Stuck? Ask for help**. It is the durable record; the email notification is
+only a prompt. Claim a ticket before working it, then resolve it with a short
+note. See [Learner Support Queue](31_Learner_Support_Queue.md).
 
 ## Users tab at a glance
 

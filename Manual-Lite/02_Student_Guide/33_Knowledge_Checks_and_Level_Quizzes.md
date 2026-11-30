@@ -13,6 +13,13 @@ not the same assessment.
 Both use the same navigation and submission layout so you do not have to learn a
 second pattern.
 
+The platform shows the answer options in a different order for each attempt, and
+the order can differ between two learners on the same question. Answer by
+reading the option, not by remembering its position. The shuffle applies to the
+exercise knowledge check, level quizzes, and the threat-map quiz alike; the
+scoring still uses the authored answer, so a shuffled order never changes which
+answer is correct.
+
 ## Move between questions
 
 - Use the numbered buttons at the top to jump to any question. A filled number

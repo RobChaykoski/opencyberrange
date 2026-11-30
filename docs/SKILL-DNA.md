@@ -27,7 +27,7 @@ prediction of job performance, or a claim about a learner's ability.
 | Builder | Artificer | Hands-on completion, time, and clean solves | AppSec, secure development, web testing |
 | Tester | Assessor | Authorised offensive testing: exploitation, privilege escalation, post-exploitation, assessment, and reporting | Web application testing, penetration testing, AppSec |
 | Defender | Warden | Defensive, forensics, network-analysis, and OT practice | SOC, network defence, incident response |
-| Investigator | Seeker | OSINT, reconnaissance, traffic analysis, and forensics practice | DFIR, malware analysis, forensics |
+| Investigator | Seeker | OSINT, traffic analysis, and forensics practice | DFIR, malware analysis, forensics |
 | Leader | Commander | Event success, courses, badges, advanced labs, teaching | Security leadership, governance, programme delivery |
 
 The class is the highest-scoring trait. Ties break in the order Explorer,
@@ -46,8 +46,15 @@ the traits.
 |---|---|---|
 | Offensive Security / Penetration Testing | Web, exploitation, privilege-escalation, post-exploitation, credential-attack, and supporting reconnaissance or enumeration labs | Penetration tester, red team operator, security consultant |
 | Defensive Security / SOC | Forensics, network-analysis, and OT labs | SOC analyst, detection engineer, network security analyst |
-| DFIR / Investigation | OSINT, forensics, malware, and evidence-handling labs | DFIR analyst, forensic examiner, threat intelligence analyst |
+| DFIR / Investigation | OSINT, forensics, malware, and analysis labs (`osint`, `forensics`, `network-analysis`) | DFIR analyst, forensic examiner, threat intelligence analyst |
 | Security Leadership / Education | Event success and teaching practice | Security lead, security educator, programme coordinator |
+
+Classification is deliberately narrow. General Linux discovery and connectivity
+labs are `reconnaissance` or `network` work: they count for Explorer, Builder,
+and the defensive view, but **not** for DFIR. Version `2026.15` removed
+`reconnaissance` and the general `network` track from the investigative mapping
+because a beginner's first three Linux labs were presenting as "Growing
+evidence" for DFIR.
 
 Each affinity reports an evidence level (`no_evidence`, `early`, `growing`,
 `strong`) and the raw evidence behind it. A learner with no offensive labs sees
@@ -67,6 +74,24 @@ changes direction can move a new affinity to the top without losing the history
 of the old one. Leadership affinity counts teaching and event success, not
 course enrolment or advanced technical labs, so an active student is not
 misread as a programme lead.
+
+### Career alignment
+
+The profile's **Career alignment** card is separate from the affinities. It names
+the certification path supported by the labs the learner has actually completed:
+
+- the card is driven by completed lab **tracks** first, then by specific
+  categories when a track has no distinct path;
+- one completed lab is enough to show the path, with the count stated in the
+  card ("3 completed labs in Linux fundamentals");
+- a lab in the beginner, Metasploit, or other unmapped track contributes nothing
+  rather than being guessed into a neighbouring path;
+- with no completed lab in a mapped track, the card says **No aligned path yet**
+  and shows no certification list.
+
+The card previously used the highest-scoring DNA class, and Builder hard-coded
+the web/AppSec path, so any learner with enough completed labs received an AppSec
+roadmap. That is no longer how it works.
 
 ### Recognising a penetration-testing direction positively
 
@@ -116,7 +141,7 @@ data sources, and review checklist.
 
 Each trait is scored from **0 to 99**. Scores are capped, so a very active
 learner cannot reach 100: there is always another skill or branch to develop.
-Formula version: **2026.14**. The API returns the coefficients and recency
+Formula version: **2026.15**. The API returns the coefficients and recency
 steps in `factor_weights`, and every persisted career-dossier or portfolio
 snapshot stores that object with the report.
 
@@ -222,7 +247,7 @@ access.
 ## Content additions and score validity
 
 Reviewed **2026-11-10** after adding the Grade 10-12 Digital Frontier labs.
-Reviewed again **2026-11-12** for formula **2026.14**: branch scores and the
+Reviewed again **2026-11-12** for formula **2026.15**: branch scores and the
 overall score are capped at 99, each branch decays from its own last practice
 date, the profile reports a 30-day trend and a 40-hour continuing-education
 target, and spider-chart points scale with evidence strength.

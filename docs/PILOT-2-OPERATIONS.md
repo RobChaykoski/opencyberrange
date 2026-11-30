@@ -22,7 +22,13 @@ from the point of failure becomes "email Rob", which does not scale.
 It also carries **Stuck? Ask for help**: a support journey ticket (SUP-000123)
 that emails the operator and appears in Admin → Support. Claim the ticket before
 working it and resolve it with a note. The queue is the durable record; mail is
-best effort. See `docs/JOURNEY-TICKETS.md`.
+best effort. A claim held by another administrator returns `409`. See
+`docs/JOURNEY-TICKETS.md` and the manual page
+[Learner Support Queue](../Manual-Lite/04_Admin_Guide/31_Learner_Support_Queue.md).
+
+Record the **first response** and the **resolution** time per ticket. The
+difference between them is the support load; the step named most often is the
+onboarding defect.
 
 ## 2. Communications
 
@@ -97,6 +103,10 @@ First-lab completion is necessary but not sufficient. Track:
 
 Report the conversion between each pair. A learner who completes once and never
 returns is an onboarding success and a retention failure.
+
+`scripts/pilot-metrics.py` prints the funnel and the fresh-eyes gate after each
+session. Read the fifteen-minute count and the gate, not the launch count. The
+report also lists support tickets, so the queue and the funnel can be compared.
 
 ## 7. Privacy and data checks
 

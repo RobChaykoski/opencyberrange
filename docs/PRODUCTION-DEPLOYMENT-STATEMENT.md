@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 29 November 2026
+**Statement date:** 30 November 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,25 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.63.10 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.63.10` on production and development |
+| Alembic | **`0078_journey_tickets` (head)**; migrations `0076`–`0078` applied |
+| New tables | `lab_issues` (`0076`), `question_reviews` (`0077`), `journey_tickets` (`0078`) |
+| Health | Backend `/health` 200; backend and frontend containers `healthy` |
+| Endpoints | `/api/support/requests` and `/api/admin/support/requests` return 401 unauthenticated |
+| Tool sync | `python -m app.scripts.sync_lab_tools` reports `updated 0 lab(s)` (idempotent) |
+| Workbook | Served same-origin under `/wiki/`; iframe renders styled and pasted commands are not blocked |
+| Supply chain | Signed tag `v5.63.10` verified; lock 212 files / 223 labs |
+| Watch | `OK version=5.63.10 idle_tx=0 5xx_5m=0 disk_free_gb=46` |
+| Rollback | `opencyberrange-backend:pre-v5.63.10`, `ocr-frontend:pre-v5.63.10` on production |
+
+The deploy produced one `/api/version` 502 and two `/wiki/` 500s while the
+containers restarted; no backend application errors, and they aged out of the
+watch window.
 
 ## 5.63.0 deployment verification
 

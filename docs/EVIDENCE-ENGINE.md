@@ -192,6 +192,13 @@ Evidence -> dimension mapping -> weighted score -> coverage/confidence
 
 - Only accepted evidence contributes to a score. Collected evidence appears as
   coverage but not as a validated result.
+- A graded reasoning submission creates an evidence record. A score at or above
+  the acceptance threshold (70) is accepted immediately; a lower score is
+  collected for review. Accepted workbook answers and submissions are counted in
+  the learner's portfolio evidence per competency axis, so accepting work
+  increases the portfolio without changing the trait formula.
+- Flag and quiz evidence is not counted twice: those already arrive through the
+  completion and quiz rows.
 - Each dimension reports its evidence count.
 - A competency with no documentation or communication evidence stays
   provisional even if the execution score is high.

@@ -20,6 +20,7 @@ courses.
 from __future__ import annotations
 
 import json
+import logging
 import os
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -44,6 +45,7 @@ from app.models import (
 )
 from app.routers.curriculum import _is_lab_visible, get_accessible_exclusive_lab_ids
 from app.services.audit import AuditActions, log_admin_action
+from app.services.evidence_adapters import record_submission_evidence
 
 router = APIRouter()
 admin_router = APIRouter()
@@ -62,6 +64,8 @@ _CONTENT_FIELDS = tuple(_COLUMNS)
 # States the instructor queue shows. A draft is the learner's working copy, so
 # it is neither listed nor gradeable.
 _GRADABLE_STATUSES = ("submitted", "graded")
+
+logger = logging.getLogger(__name__)
 
 # lab.yaml ``evidence_required`` values -> the submission field they gate.
 # These are the section names in docs/LAB-SUBMISSION-OBJECT.md. Anything else
@@ -565,6 +569,15 @@ async def grade_submission(
     row.status = "graded"
     db.commit()
     db.refresh(row)
+
+    # Accepted reasoning work must reach the evidence portfolio. A failure here
+    # cannot undo the grade; it is logged and the reviewer can regrade.
+    if learner is not None and lab is not None:
+        try:
+            record_submission_evidence(db, learner, lab, row, current_user)
+        except Exception:  # pragma: no cover - defensive adapter guard
+            logger.exception("Submission evidence adapter failed for %s", row.id)
+            db.rollback()
 
     # A grade is a judgment about a learner, so both the first mark and every
     # regrade leave a record of who changed it and from what.

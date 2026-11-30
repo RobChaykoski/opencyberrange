@@ -89,6 +89,11 @@ so a reviewer can score it again.
 A decision is not a grade, a rank, or a prediction of employment. It is a
 reviewed practice record that can contribute to competency coverage.
 
+Accepting a workbook answer or a graded submission increases the evidence count
+in the learner's portfolio for the linked competency axis. Graded lab
+submissions at or above 70 are accepted automatically; below 70 they are
+collected so you can decide.
+
 ## Troubleshooting
 
 | Problem | What to check |

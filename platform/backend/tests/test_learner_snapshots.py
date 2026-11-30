@@ -39,6 +39,7 @@ def test_report_export_is_persisted_with_weights(
 def test_stored_report_survives_a_formula_change(
     client, db_session, auth_headers, test_user, monkeypatch
 ):
+    created_version = skill_dna.FORMULA_VERSION
     snapshot_id = _export_markdown(client, auth_headers)
 
     # A later scoring change must not rewrite the stored report.
@@ -47,7 +48,7 @@ def test_stored_report_survives_a_formula_change(
     stored = client.get(
         f"/api/profile/snapshots/{snapshot_id}", headers=auth_headers
     ).json()
-    assert stored["payload"]["cyber_dna"]["formula_version"] == "2026.14"
+    assert stored["payload"]["cyber_dna"]["formula_version"] == created_version
 
     live = client.get("/api/profile/career-dossier", headers=auth_headers).json()
     assert live["cyber_dna"]["formula_version"] == "9999.0"

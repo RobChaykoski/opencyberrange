@@ -21,6 +21,11 @@ Pilot lead: ____________________
 - [ ] Every manual run recorded in `docs/human-verification.yaml`; a refused
       correct flag treated as a defect, not a pass
 - [ ] Onboarding instructions, consent, observer form, and issue form ready
+- [ ] **Stuck? Ask for help** visible in the exercise workspace; a test ticket
+      appears in Admin → Platform settings → Support and can be claimed and
+      resolved
+- [ ] Manual and learner-facing pages reflect this release; screenshots are
+      current (`docs/MANUAL-SCREENSHOTS.md`)
 - [ ] Registration, launch, flag, completion, and survey timestamps captured
 - [ ] No open critical defects; accessibility, inclusivity, and security reviews
       complete
@@ -94,6 +99,10 @@ Targets: no critical defects, no data loss, no broken labs, availability ≥99%.
 - [ ] Success criteria visible
 - [ ] Learner knows what to do after exercise one
 - [ ] Help or hint system available
+- [ ] Learner can send a help request without stopping the lab, and is told a
+      person has been notified
+- [ ] Asking for help is explicitly not graded (stated in the manual and the
+      onboarding email)
 
 ## 7. Survey collection
 

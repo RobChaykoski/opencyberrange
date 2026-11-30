@@ -100,7 +100,13 @@ scale, federation, then the AI mentor.
 
 - [Release 6 scope](RELEASE-6-SCOPE.md)
 - [Next steps](NEXT-STEPS.md) — the open work and the blockers
-- [Release 5.62.0 deliverables](RELEASE-5.62.0-DELIVERABLES.md) — current signed release
+- [Release 5.63.11 deliverables](RELEASE-5.63.11-DELIVERABLES.md) — current signed release
+- [Journey tickets: support as the first ticket type](JOURNEY-TICKETS.md)
+- [Pilot 2 readiness](PILOT-2-READINESS.md), [operations](PILOT-2-OPERATIONS.md), and [checklist](PILOT-2-CHECKLIST.md)
+- [Lab tool coverage and audit](LAB-TOOL-AUDIT.md)
+- [Refreshing the manual screenshots](MANUAL-SCREENSHOTS.md)
+- [Code review, 30 November 2026](CODE-REVIEW-2026-11-30.md)
+- [Services audit, 30 November 2026](SERVICES-AUDIT-2026-11-30.md)
 - [Release tags and release records](RELEASES.md) — every earlier release, in order
 - [Program layer: organizations, scenarios, transcript, and analytics](PROGRAM-LAYER.md)
 - [The Age of Foundations](FOUNDATIONS.md)

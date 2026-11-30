@@ -13,7 +13,7 @@ Rules:
 * No learner is ranked, and no family is presented as the "best" career.
 * A learner with no evidence sees a positive next step, never a negative label.
 
-Data version ``2026.1``. Salary values are annual. Canadian values are
+Data version ``2026.2``. Salary values are annual. Canadian values are
 annualised from the national median hourly wage at 2,080 hours; US values are
 the national annual 10th/50th/90th percentiles.
 """
@@ -22,9 +22,13 @@ from __future__ import annotations
 
 from statistics import mean
 
-from app.services.skill_dna import DIMENSION_BY_KEY, DIMENSIONS
+from app.services.skill_dna import (
+    AFFINITY_OLDER_WEIGHT,
+    DIMENSION_BY_KEY,
+    DIMENSIONS,
+)
 
-CAREER_ATLAS_VERSION = "2026.1"
+CAREER_ATLAS_VERSION = "2026.2"
 
 SALARY_SOURCES = {
     "ca_jobbank": {
@@ -217,6 +221,8 @@ CAREER_FAMILIES = (
         "branch": "explorer",
         "affinity_key": "investigative",
         "dimension_keys": ("explorer", "investigator"),
+        "evidence_tracks": ("osint", "forensics", "malware"),
+        "evidence_categories": ("osint", "forensics", "network-analysis"),
         "certification_key": "osint",
         "next_step": (
             "Build one short intelligence product: a question, three verified "
@@ -253,7 +259,9 @@ CAREER_FAMILIES = (
         "branch": "builder",
         "affinity_key": "offensive",
         "dimension_keys": ("builder", "tester"),
-        "certification_key": "software-security",
+        "evidence_tracks": ("web", "software-security"),
+        "evidence_categories": ("web",),
+        "certification_key": "web",
         "next_step": (
             "Take one completed web exercise and write a secure-design note: the "
             "trust boundary, the failure, the fix, and the test that would catch it."
@@ -289,6 +297,8 @@ CAREER_FAMILIES = (
         "branch": "builder",
         "affinity_key": "defensive",
         "dimension_keys": ("builder", "defender"),
+        "evidence_tracks": ("cloud",),
+        "evidence_categories": ("cloud",),
         "certification_key": "network",
         "next_step": (
             "Map one lab to a cloud control: identity, network boundary, logging, "
@@ -325,6 +335,8 @@ CAREER_FAMILIES = (
         "branch": "builder",
         "affinity_key": None,
         "dimension_keys": ("builder", "defender"),
+        "evidence_tracks": ("identity",),
+        "evidence_categories": ("authentication",),
         "certification_key": "identity",
         "next_step": (
             "Draw the identity lifecycle for one lab account: join, authenticate, "
@@ -361,6 +373,14 @@ CAREER_FAMILIES = (
         "branch": "tester",
         "affinity_key": "offensive",
         "dimension_keys": ("tester", "explorer"),
+        "evidence_tracks": (),
+        "evidence_categories": (
+            "web",
+            "exploitation",
+            "privilege-escalation",
+            "post-exploitation",
+            "credential-attacks",
+        ),
         "certification_key": "web",
         "next_step": (
             "Pair one exploitation exercise with a scoping note, rules of engagement, "
@@ -403,6 +423,8 @@ CAREER_FAMILIES = (
         "branch": "defender",
         "affinity_key": "defensive",
         "dimension_keys": ("defender", "leader"),
+        "evidence_tracks": ("network", "forensics", "malware", "ot"),
+        "evidence_categories": ("network-analysis", "forensics", "ot"),
         "certification_key": "network",
         "next_step": (
             "Take one alert-style exercise and write the triage path: signal, "
@@ -445,6 +467,8 @@ CAREER_FAMILIES = (
         "branch": "defender",
         "affinity_key": None,
         "dimension_keys": ("defender", "investigator"),
+        "evidence_tracks": ("ot",),
+        "evidence_categories": ("ot",),
         "certification_key": "ot",
         "next_step": (
             "For one OT exercise, list the safety, availability, and security "
@@ -481,6 +505,8 @@ CAREER_FAMILIES = (
         "branch": "investigator",
         "affinity_key": "investigative",
         "dimension_keys": ("investigator", "defender"),
+        "evidence_tracks": ("osint", "forensics", "malware"),
+        "evidence_categories": ("osint", "forensics", "network-analysis"),
         "certification_key": "forensics",
         "next_step": (
             "Build a one-page timeline from a completed forensic exercise and mark "
@@ -523,6 +549,8 @@ CAREER_FAMILIES = (
         "branch": "investigator",
         "affinity_key": None,
         "dimension_keys": ("investigator", "builder"),
+        "evidence_tracks": ("ai",),
+        "evidence_categories": ("ai",),
         "certification_key": "ai",
         "next_step": (
             "Write a threat model for one AI feature: assets, trust boundaries, "
@@ -601,6 +629,8 @@ CAREER_FAMILIES = (
         "branch": "leader",
         "affinity_key": None,
         "dimension_keys": ("leader", "investigator"),
+        "evidence_tracks": ("grc",),
+        "evidence_categories": (),
         "certification_key": "general",
         "next_step": (
             "Map one completed lab to a control statement and the evidence an "
@@ -633,15 +663,63 @@ FAMILY_BY_KEY = {family["key"]: family for family in CAREER_FAMILIES}
 BRANCH_ORDER = tuple(spec.key for spec in DIMENSIONS)
 
 
+def _domain_evidence(family: dict, dna: dict) -> tuple[int, int] | None:
+    """Count completed labs in the family's own tracks or categories.
+
+    ``None`` means the family does not declare domain selectors and should use
+    the affinity counters (leadership is the only current example).
+    """
+    tracks = {
+        row.get("track"): int(row.get("count") or 0)
+        for row in dna.get("track_evidence", []) or []
+    }
+    track_recent = {
+        row.get("track"): int(row.get("count") or 0)
+        for row in dna.get("track_recent", []) or []
+    }
+    categories = {
+        row.get("category"): int(row.get("count") or 0)
+        for row in dna.get("category_evidence", []) or []
+    }
+    category_recent = {
+        row.get("category"): int(row.get("count") or 0)
+        for row in dna.get("category_recent", []) or []
+    }
+
+    selected = family.get("evidence_tracks") or ()
+    if not selected and not family.get("evidence_categories"):
+        return None
+
+    total = sum(int(tracks.get(slug, 0)) for slug in selected)
+    recent = sum(int(track_recent.get(slug, 0)) for slug in selected)
+    if total <= 0:
+        selected = family.get("evidence_categories") or ()
+        total = sum(int(categories.get(name, 0)) for name in selected)
+        recent = sum(int(category_recent.get(name, 0)) for name in selected)
+    return total, recent
+
+
 def _match_score(family: dict, dna: dict) -> tuple[int, int, float]:
     affinities = {row["key"]: row for row in dna.get("affinities", [])}
     dimensions = {row["key"]: row for row in dna.get("dimensions", [])}
-    affinity = affinities.get(family.get("affinity_key") or "")
-    evidence_count = int((affinity or {}).get("evidence_count") or 0)
-    # Recent practice drives the match; lifetime evidence is the tie-breaker
-    # and stays visible in the payload. A learner who changes direction can
-    # unlock a new family without erasing the old one.
-    rank_count = float((affinity or {}).get("rank_count") or evidence_count)
+
+    domain = _domain_evidence(family, dna)
+    if domain is not None:
+        evidence_count, recent_count = domain
+        if evidence_count <= 0:
+            return 0, 0, 0.0
+        older = max(0, evidence_count - recent_count)
+        rank_count = recent_count + older * AFFINITY_OLDER_WEIGHT
+    else:
+        affinity = affinities.get(family.get("affinity_key") or "")
+        evidence_count = int((affinity or {}).get("evidence_count") or 0)
+        if evidence_count <= 0:
+            return 0, 0, 0.0
+        # Recent practice drives the match; lifetime evidence is the tie-breaker
+        # and stays visible in the payload. A learner who changes direction can
+        # unlock a new family without erasing the old one.
+        rank_count = float((affinity or {}).get("rank_count") or evidence_count)
+
     dimension_scores = [
         float((dimensions.get(key) or {}).get("score") or 0)
         for key in family["dimension_keys"]

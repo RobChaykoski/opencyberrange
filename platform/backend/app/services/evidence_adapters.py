@@ -27,6 +27,10 @@ AUTO_RUBRIC = "automatic-check"
 AUTO_RUBRIC_VERSION = "1.0"
 ADAPTER_VERSION = "1.0"
 AUTO_CRITERION = "verified"
+# A graded reasoning submission is accepted when it reaches this score. Below
+# it the record is still collected, so a reviewer can decide; it is not counted
+# in the portfolio until accepted.
+SUBMISSION_ACCEPT_SCORE = 70
 
 
 def competency_links(
@@ -144,6 +148,58 @@ def record_quiz_evidence(
             db,
             record,
             note=f"Automatically verified by the quiz adapter at {score}%.",
+        )
+    return record
+
+
+def record_submission_evidence(
+    db: Session,
+    learner: User,
+    lab: Lab,
+    submission: object,
+    reviewer: User | None = None,
+) -> object | None:
+    """Record an instructor-graded reasoning submission as evidence.
+
+    A score at or above ``SUBMISSION_ACCEPT_SCORE`` is accepted immediately,
+    because the instructor has already verified the work. A lower score is
+    collected for review instead of inflating the portfolio.
+    """
+
+    score = getattr(submission, "score", None)
+    if score is None:
+        return None
+    contract = contract_for_lab(lab.slug)
+    links = competency_links(contract, "graded")
+    if not links:
+        logger.info("No competency contract for submission evidence: %s", lab.slug)
+        return None
+    confidence = (
+        "high" if score >= 90
+        else "medium" if score >= SUBMISSION_ACCEPT_SCORE
+        else "low"
+    )
+    record, created = create_record(
+        db,
+        learner_id=learner.id,
+        source_type="artifact",
+        source_id=f"{lab.slug}:submission",
+        competencies=links,
+        rubric_id="analyst-answer",
+        rubric_version="1.0",
+        confidence=confidence,
+        confidence_reason=f"Instructor graded the submission at {score}%.",
+        collected_at=getattr(submission, "graded_at", None),
+        provenance="submission-adapter",
+        provenance_version=ADAPTER_VERSION,
+        visibility="both",
+        formula_version="competency-v1",
+    )
+    if created and score >= SUBMISSION_ACCEPT_SCORE:
+        auto_accept_record(
+            db,
+            record,
+            note=f"Accepted from the instructor grade ({score}%).",
         )
     return record
 

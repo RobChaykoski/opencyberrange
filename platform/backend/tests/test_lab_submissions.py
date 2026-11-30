@@ -447,6 +447,8 @@ def test_regrade_updates_the_row_and_is_audited(
         .filter(
             SecurityEvent.action == "SUBMISSION_GRADED",
             SecurityEvent.target_id == str(submitted["id"]),
+            # Submission ids restart per test database, so scope by the lab.
+            SecurityEvent.detail.contains(test_lab.slug),
         )
         .order_by(SecurityEvent.id)
         .all()

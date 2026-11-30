@@ -21,6 +21,7 @@ from app.models import (
     Track,
 )
 from app.services.skill_dna import (
+    _career_alignment,
     _recency_factor,
     build_skill_dna,
     skill_branch_for_lab,
@@ -305,7 +306,7 @@ def test_skill_dna_scores_and_class(db_session, test_user):
     dna = build_skill_dna(db_session, test_user)
     scores = {row["key"]: row["score"] for row in dna["dimensions"]}
 
-    assert dna["formula_version"] == "2026.14"
+    assert dna["formula_version"] == "2026.15"
     assert scores["explorer"] > 0
     assert scores["builder"] > 0
     assert scores["tester"] > 0
@@ -423,6 +424,86 @@ def test_recent_practice_outranks_old_practice(db_session, test_user):
     assert affinities["investigative"]["recent_count"] == 0
     assert affinities["investigative"]["evidence_count"] == 2
     assert affinities["investigative"]["rank_count"] < 2
+
+
+def test_reconnaissance_and_network_do_not_create_investigative_affinity(db_session, test_user):
+    linux = _track(db_session, "Linux Fundamentals", "linux")
+    for name in ("Service Discovery", "Ping Basics"):
+        lab = _lab(db_session, linux, name=name, category="reconnaissance")
+        _complete(db_session, test_user, lab)
+    network_lab = _lab(db_session, linux, name="Ping Sweep", category="network")
+    _complete(db_session, test_user, network_lab)
+
+    dna = build_skill_dna(db_session, test_user)
+    investigative = next(
+        row for row in dna["affinities"] if row["key"] == "investigative"
+    )
+
+    assert investigative["evidence_count"] == 0
+    assert investigative["evidence_level"] == "no_evidence"
+    assert investigative["evidence"] == ""
+    assert dna["career_alignment"] is None
+
+
+def test_career_alignment_uses_completed_lab_evidence(db_session, test_user):
+    web = _track(db_session, "Web Application Security", "web")
+    lab = _lab(db_session, web, name="Access Control Review", category="web")
+    _complete(db_session, test_user, lab)
+
+    dna = build_skill_dna(db_session, test_user)
+    alignment = dna["career_alignment"]
+
+    assert alignment["key"] == "web"
+    assert alignment["evidence_count"] == 1
+    assert "1 completed lab" in alignment["basis"]
+
+
+def test_career_alignment_prefers_track_counts():
+    alignment = _career_alignment(
+        {
+            "track_counts": {"linux": 3, "network": 1},
+            "category_counts": {"reconnaissance": 3, "network": 1},
+        }
+    )
+    assert alignment["key"] == "linux"
+    assert alignment["evidence_count"] == 3
+
+    # A track with no distinct certification path contributes nothing rather
+    # than being forced into a neighbouring path.
+    assert (
+        _career_alignment(
+            {"track_counts": {"metasploit": 4}, "category_counts": {}}
+        )
+        is None
+    )
+
+
+def test_career_alignment_is_none_without_completed_labs(db_session, test_user):
+    dna = build_skill_dna(db_session, test_user)
+    assert dna["career_alignment"] is None
+
+
+def test_old_practice_is_not_reported_as_recent(db_session, test_user):
+    forensics = _track(db_session, "Digital Forensics", "forensics")
+    old = datetime.now(timezone.utc) - timedelta(days=730)
+    for index in range(3):
+        lab = _lab(
+            db_session,
+            forensics,
+            name=f"Old Timeline {index}",
+            category="forensics",
+        )
+        _complete(db_session, test_user, lab, completed_at=old)
+
+    dna = build_skill_dna(db_session, test_user)
+    investigative = next(
+        row for row in dna["affinities"] if row["key"] == "investigative"
+    )
+
+    assert investigative["evidence_count"] == 3
+    assert investigative["recent_count"] == 0
+    assert investigative["rank_count"] == 1.5
+    assert "no practice in the last year" in investigative["evidence"]
 
 
 def test_advanced_labs_do_not_create_leadership_affinity(db_session, test_user):

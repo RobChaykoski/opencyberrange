@@ -2,6 +2,34 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.11] - 2026-11-30
+
+### Fixed
+
+- **DFIR evidence no longer comes from general reconnaissance.** The
+  Investigator branch and DFIR affinity now require OSINT, forensics, malware, or
+  network-analysis work. Linux discovery and connectivity labs count for
+  Explorer, Builder, and the defensive view only. Cyber DNA formula `2026.15`.
+- **Career alignment follows completed labs.** The profile card uses the tracks
+  (then specific categories) of completed labs and states the count it used. It
+  no longer uses the highest generic DNA class, which gave every active learner
+  the Builder/AppSec roadmap. With no mapped lab it shows no path.
+- **Career Atlas requires domain evidence.** A family scores only from completed
+  labs in its own tracks or categories. Generic branch scores cannot unlock
+  OSINT, AppSec, cloud, identity, OT, AI, or GRC. Atlas version `2026.2`.
+- **Old-only practice is not counted as recent.** The affinity counters always
+  carry explicit zeroes, so a learner with only older work sees "no practice in
+  the last year" instead of a false recent count.
+- **Accepted submissions increase the evidence portfolio.** Grading a lab
+  submission creates an evidence record; a score at or above 70 is accepted
+  immediately, and accepted workbook/submission evidence is counted per
+  competency axis. A failed adapter cannot undo the grade.
+
+### Changed
+
+- The profile's Career alignment card hides the certification roadmap when no
+  completed lab supports a path.
+
 ## [5.63.10] - 2026-11-30
 
 ### Fixed

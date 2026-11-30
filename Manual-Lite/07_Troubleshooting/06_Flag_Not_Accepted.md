@@ -32,6 +32,14 @@ The Submit Flag form sits in the Active Lab panel with the placeholder `OCR{your
 !!! tip
     A correct flag stops and tears down the lab automatically, so submit it only once you are ready to end the session.
 
+!!! note "Still rejected?"
+    If the flag is exact, the rate limit has passed, and the lab is not already
+    complete, use **Request human review** in the flag form. That records the
+    attempt for an operator and is the correct path for a refused correct flag.
+    If you need to keep working in the meantime, send **Stuck? Ask for help** from
+    the same panel. Asking for help never affects your grade. See
+    [Getting Help When You Are Stuck](../02_Student_Guide/34_Getting_Help_When_Stuck.md).
+
 ## Flag validation flow
 
 The diagram below shows how a submitted flag is checked.
