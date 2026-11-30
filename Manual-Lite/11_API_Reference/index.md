@@ -212,6 +212,9 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/admin/stress-test/last-result` | Get Last Stress Result | OAuth2PasswordBearer |
 | `POST` | `/api/admin/stress-test/report` | Generate Stress Report Pdf | OAuth2PasswordBearer |
 | `POST` | `/api/admin/submissions/{submission_id}/grade` | Grade Submission | OAuth2PasswordBearer |
+| `GET` | `/api/admin/support/requests` | Support Queue | OAuth2PasswordBearer |
+| `POST` | `/api/admin/support/requests/{ticket_id}/claim` | Claim Support Request | OAuth2PasswordBearer |
+| `POST` | `/api/admin/support/requests/{ticket_id}/resolve` | Resolve Support Request | OAuth2PasswordBearer |
 | `GET` | `/api/admin/system/activity-calendar` | Activity Calendar | OAuth2PasswordBearer |
 | `POST` | `/api/admin/system/backup` | Create Backup | OAuth2PasswordBearer |
 | `GET` | `/api/admin/system/backups` | List Backups | OAuth2PasswordBearer |
@@ -685,6 +688,8 @@ owner-only unless an explicit share or break-glass grant exists.
 | `POST` | `/api/setup/complete` | Complete Setup | Public |
 | `GET` | `/api/setup/config` | Public Config | Public |
 | `GET` | `/api/setup/status` | Setup Status | Public |
+| `POST` | `/api/support/requests` | Create Support Request | OAuth2PasswordBearer |
+| `GET` | `/api/support/requests/mine` | My Support Requests | OAuth2PasswordBearer |
 | `GET` | `/api/threat-awareness` | Get Threat Awareness | OAuth2PasswordBearer |
 | `GET` | `/api/usage/admin` | Admin Usage | OAuth2PasswordBearer |
 | `GET` | `/api/usage/admin.csv` | Admin Usage Csv | OAuth2PasswordBearer |
@@ -4044,7 +4049,7 @@ Whether the learner may enter a lab, and every condition still missing.
 
 **Request body** (`application/json`)
 
-**Schema:** `ResolveIn`
+**Schema:** `app__routers__campaigns__ResolveIn`
 
 | Field | Type | Required | Description |
 |---|---|---|---|
@@ -11725,6 +11730,103 @@ List enabled providers for the login screen.  The global switch is evaluated her
 |---|---|---|---|---|
 | `provider_id` | path | integer | yes |  |
 | `return_to` | query | string | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+## Support
+
+### `POST /api/support/requests`
+
+**Create Support Request**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Request body** (`application/json`)
+
+**Schema:** `SupportIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `lab_slug` | string | yes |  |
+| `step` | string or null | no |  |
+| `message` | string | yes |  |
+| `contact_email` | string or null | no |  |
+| `session_id` | integer or null | no |  |
+| `journey_stage` | string | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/support/requests/mine`
+
+**My Support Requests**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+## Support admin
+
+### `GET /api/admin/support/requests`
+
+**Support Queue**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `status` | query | string | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/admin/support/requests/{ticket_id}/claim`
+
+**Claim Support Request**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `ticket_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/admin/support/requests/{ticket_id}/resolve`
+
+**Resolve Support Request**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `ticket_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `app__routers__support__ResolveIn`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `note` | string | no |  |
 
 **Responses**
 

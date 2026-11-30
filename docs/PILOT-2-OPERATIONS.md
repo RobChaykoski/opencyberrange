@@ -19,6 +19,11 @@ The exercise workspace must carry a **Report an issue** control that captures
 lab, exercise, step, and what the learner saw. Support without a way to report
 from the point of failure becomes "email Rob", which does not scale.
 
+It also carries **Stuck? Ask for help**: a support journey ticket (SUP-000123)
+that emails the operator and appears in Admin → Support. Claim the ticket before
+working it and resolve it with a note. The queue is the durable record; mail is
+best effort. See `docs/JOURNEY-TICKETS.md`.
+
 ## 2. Communications
 
 Four messages, each with a single purpose:

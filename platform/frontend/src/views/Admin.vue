@@ -2299,6 +2299,11 @@
             <QuestionBankAdmin />
           </div>
 
+          <!-- Journey tickets: learner help requests -->
+          <div v-else-if="activeSettingsCategory === 'support'" class="settings-form">
+            <SupportQueue />
+          </div>
+
           <!-- V3 identity providers -->
           <div v-else-if="activeSettingsCategory === 'identity'" class="settings-form">
             <IdentityProvidersPanel />
@@ -4892,6 +4897,7 @@ import { usePrivacy } from '../composables/usePrivacy'
 const AdminPendingTab = defineAsyncComponent(() => import('../components/AdminPendingTab.vue'))
 const AchievementStudio = defineAsyncComponent(() => import('../components/AchievementStudio.vue'))
 const QuestionBankAdmin = defineAsyncComponent(() => import('../components/QuestionBankAdmin.vue'))
+const SupportQueue = defineAsyncComponent(() => import('../components/SupportQueue.vue'))
 const IdentityProvidersPanel = defineAsyncComponent(() => import('../components/IdentityProvidersPanel.vue'))
 const OpenBadgesPanel = defineAsyncComponent(() => import('../components/OpenBadgesPanel.vue'))
 const AuditHistory = defineAsyncComponent(() => import('../components/AuditHistory.vue'))
@@ -5695,6 +5701,8 @@ const settingsCategories = computed(() => {
   base.push('achievements')
   // Certification question banks are admin-only data, not a platform setting.
   base.push('question-banks')
+  // Learner help requests from the Stuck? control.
+  base.push('support')
   // Identity provider settings: LDAP/OIDC/SAML configuration.
   base.push('identity')
   // Hosted Open Badges 3.0 issuer and credentials.
@@ -5707,7 +5715,7 @@ const settingsCategories = computed(() => {
   if (Object.keys(modules.value || {}).length > 0) base.push('modules')
   return base
 })
-const categoryLabels = { general: 'General', exports: 'Data labels', security: 'Security', wiki: 'Wiki', labs: 'Exercises', vpn: 'VPN', email: 'Email', notifications: 'Notifications', 'email-templates': 'Email templates', features: 'Features', modules: 'Modules', achievements: 'Achievements', 'question-banks': 'Question banks', identity: 'Identity providers', 'open-badges': 'Open Badges', lti: 'LTI platforms' }
+const categoryLabels = { general: 'General', exports: 'Data labels', security: 'Security', wiki: 'Wiki', labs: 'Exercises', vpn: 'VPN', email: 'Email', notifications: 'Notifications', 'email-templates': 'Email templates', features: 'Features', modules: 'Modules', achievements: 'Achievements', 'question-banks': 'Question banks', support: 'Support', identity: 'Identity providers', 'open-badges': 'Open Badges', lti: 'LTI platforms' }
 const categoryLabel = (cat) => categoryLabels[cat] || cat.charAt(0).toUpperCase() + cat.slice(1)
 
 function onSettingsTabKeydown(event, index) {

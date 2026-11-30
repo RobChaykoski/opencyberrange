@@ -53,6 +53,7 @@ from app.routers import tickets as tickets_router
 from app.routers import cleanroom as cleanroom_router
 from app.routers import consent_statements as consent_statements_router
 from app.routers import issues as issues_router
+from app.routers import support as support_router
 from app.routers import impact as impact_router
 from app.routers import recognition as recognition_router
 from app.routers import archive as archive_router
@@ -1572,6 +1573,16 @@ app.include_router(
     issues_router.router,
     prefix="/api/issues",
     tags=["Lab issues"],
+)
+app.include_router(
+    support_router.learner,
+    prefix="/api/support",
+    tags=["Support"],
+)
+app.include_router(
+    support_router.admin,
+    prefix="/api/admin/support",
+    tags=["Support admin"],
 )
 app.include_router(
     impact_router.router,

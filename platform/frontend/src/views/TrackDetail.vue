@@ -1085,6 +1085,11 @@
                 :lab-slug="activeLab.lab.slug"
                 :step="workspaceTab === 'desktop' ? 'workspace' : workspaceTab"
               />
+              <StuckHelp
+                :lab-slug="activeLab.lab.slug"
+                :step="workspaceTab === 'desktop' ? 'workspace' : workspaceTab"
+                :journey-stage="activeLab.lab.slug === 'linux-1-1-ssh-service-detection' ? 'first-lab' : 'exercise'"
+              />
             </div>
 
             <!-- Hints -->
@@ -1370,6 +1375,7 @@ import { resolveWorkbookUrl, workbookSandbox as workbookSandboxFor } from '../ut
 import axios from '../api/axios'
 import ExerciseBrief from '../components/ExerciseBrief.vue'
 import ReportIssue from '../components/ReportIssue.vue'
+import StuckHelp from '../components/StuckHelp.vue'
 
 // Icons
 import { getTrackIcon } from '../components/icons/trackIcons.js'
