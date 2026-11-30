@@ -2,6 +2,16 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.3] - 2026-11-30
+
+### Fixed
+
+- **Rate limits behind the proxy.** Every request arrived from the deployment
+  proxy, so login, spawn, and anonymous limits shared one bucket for all
+  learners. `OCR_TRUSTED_PROXIES` names the proxy; its `X-Forwarded-For` now
+  supplies the client address, and only a trusted peer may set it. This also
+  makes per-client abuse visible in the application logs.
+
 ## [5.63.2] - 2026-11-29
 
 ### Added
