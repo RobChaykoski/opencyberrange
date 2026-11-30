@@ -2,7 +2,7 @@
 """Create the Windsor-Essex DevFest 2026 special competition.
 
 Idempotent: if a competition with the same name already exists, nothing is
-created. Run inside the backend container after the high-school lab has been
+created. Run inside the backend container after the beginning-cybersecurity lab has been
 discovered:
 
     docker compose exec backend python /app/app/scripts/seed_devfest_competition.py
@@ -20,7 +20,7 @@ from app.database import SessionLocal
 from app.models import Competition, CompetitionLab, Lab, User
 
 LAB_SLUGS = (
-    "high-school-12-1-devfest-community-portal",
+    "beginning-cybersecurity-4-1-devfest-community-portal",
     "software-security-1-1-hidden-export-route",
     "software-security-2-1-diagnostics-command-injection",
 )

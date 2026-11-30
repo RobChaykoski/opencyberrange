@@ -221,7 +221,7 @@ mappings:
     - PD-WRL-003
     - PD-WRL-002
     - IN-WRL-001
-  high-school-10-1-rangebox-network-basics:
+  beginning-cybersecurity-2-1-rangebox-network-basics:
     confidence: medium
     knowledge:
     - K0717
@@ -243,7 +243,7 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
-  high-school-10-2-rangebox-browser-and-source:
+  beginning-cybersecurity-2-2-rangebox-browser-and-source:
     confidence: medium
     knowledge:
     - K0717
@@ -265,7 +265,7 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
-  high-school-10-3-email-metadata:
+  beginning-cybersecurity-2-3-email-metadata:
     confidence: medium
     knowledge:
     - K0716
@@ -287,7 +287,7 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
-  high-school-10-4-mfa-lost-phone:
+  beginning-cybersecurity-2-4-mfa-lost-phone:
     confidence: medium
     knowledge:
     - K0742
@@ -309,7 +309,7 @@ mappings:
     - PD-WRL-001
     - IO-WRL-005
     - IO-WRL-006
-  high-school-10-5-rangebox-log-review:
+  beginning-cybersecurity-2-5-rangebox-log-review:
     confidence: medium
     knowledge:
     - K0717
@@ -331,7 +331,7 @@ mappings:
     - PD-WRL-003
     - PD-WRL-002
     - IN-WRL-001
-  high-school-10-6-rangebox-beginner-challenge:
+  beginning-cybersecurity-2-6-rangebox-beginner-challenge:
     confidence: medium
     knowledge:
     - K0717
@@ -353,7 +353,7 @@ mappings:
     - PD-WRL-003
     - PD-WRL-002
     - IN-WRL-001
-  high-school-11-1-rangebox-log-detective:
+  beginning-cybersecurity-3-1-rangebox-log-detective:
     confidence: medium
     knowledge:
     - K0717
@@ -375,7 +375,7 @@ mappings:
     - PD-WRL-003
     - PD-WRL-002
     - IN-WRL-001
-  high-school-11-2-media-provenance:
+  beginning-cybersecurity-3-2-media-provenance:
     confidence: medium
     knowledge:
     - K0724
@@ -397,7 +397,7 @@ mappings:
     - PD-WRL-006
     - IN-WRL-001
     - PD-WRL-003
-  high-school-12-1-devfest-community-portal:
+  beginning-cybersecurity-4-1-devfest-community-portal:
     confidence: medium
     knowledge:
     - K0717
@@ -419,7 +419,7 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
-  high-school-12-2-crypto-rug-pull:
+  beginning-cybersecurity-4-2-crypto-rug-pull:
     confidence: medium
     knowledge:
     - K0701
@@ -441,7 +441,7 @@ mappings:
     - PD-WRL-006
     - IN-WRL-001
     - PD-WRL-003
-  high-school-9-1-rangebox-first-steps:
+  beginning-cybersecurity-1-1-rangebox-first-steps:
     confidence: medium
     knowledge:
     - K0717
@@ -463,7 +463,7 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
-  high-school-9-2-rangebox-file-hunt:
+  beginning-cybersecurity-1-2-rangebox-file-hunt:
     confidence: medium
     knowledge:
     - K0717
@@ -485,7 +485,7 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
-  high-school-9-3-cyberchef-base64-basics:
+  beginning-cybersecurity-1-3-cyberchef-base64-basics:
     confidence: medium
     knowledge:
     - K0891
@@ -503,7 +503,7 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
-  high-school-9-4-cyberchef-caesar-shift:
+  beginning-cybersecurity-1-4-cyberchef-caesar-shift:
     confidence: low
     knowledge:
     - K0639
@@ -522,7 +522,7 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
-  high-school-9-5-cyberchef-layered-message:
+  beginning-cybersecurity-1-5-cyberchef-layered-message:
     confidence: low
     knowledge:
     - K0826
@@ -544,7 +544,7 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
-  high-school-9-6-read-the-link:
+  beginning-cybersecurity-1-6-read-the-link:
     confidence: medium
     knowledge:
     - K0716
@@ -564,7 +564,7 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
-  high-school-9-7-know-the-file:
+  beginning-cybersecurity-1-7-know-the-file:
     confidence: medium
     knowledge:
     - K0717
@@ -586,7 +586,7 @@ mappings:
     - PD-WRL-003
     - PD-WRL-002
     - IN-WRL-001
-  high-school-9-8-forwarded-message:
+  beginning-cybersecurity-1-8-forwarded-message:
     confidence: medium
     knowledge:
     - K0716

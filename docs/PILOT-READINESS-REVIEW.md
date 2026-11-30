@@ -69,7 +69,7 @@ database, authenticated as an instructor:
 | Unique assets requested | 137, all `200` |
 | Unique internal wiki links requested | 385, all `200` |
 | Placeholder markers | 6 hits, all legitimate prose (`placeholders`, `TODO` in an OSINT exercise about source comments) |
-| Offline crawl (3,392 pages) | only 4 broken links, all in the high-school wiki (excluded pages) |
+| Offline crawl (3,392 pages) | only 4 broken links, all in the beginning-cybersecurity wiki (excluded pages) |
 
 The workbook URL used by the pilot activity is
 `https://<platform-host>/wiki/range/netfor/CH_N0_Network_Foundations/01_Ping_Basics/`.
@@ -112,8 +112,8 @@ inside the sandboxed iframe with the `ocr-embed` class.
   `instructor_group="Instructor"`.
 - Added LTI role-claim mapping and a regression test in the repository
   (`app/services/lti.py`, `tests/test_lti.py`). **Not deployed yet.**
-- Fixed the high-school wiki exclusions that produced four broken links
-  (`mkdocs-highschool.yml`). Takes effect on the next wiki build.
+- Fixed the beginning-cybersecurity wiki exclusions that produced four broken links
+  (`mkdocs-beginning.yml`). Takes effect on the next wiki build.
 
 ## Findings and recommendations
 
@@ -197,7 +197,7 @@ Completed after the pilot session:
 - Took fresh OpenCyberRange and Moodle backups
   (`~/backups/ocr-backup-20261122-010738.dump`,
   `~/moodle-prod/backups/moodle-db-20261122-010738.sql.gz`).
-- Rebuilt all workbook wikis, including the restored high-school pages.
+- Rebuilt all workbook wikis, including the restored beginning-cybersecurity pages.
 - Narrowed `wiki_frame_ancestor` from the raw-IP list to
   `https://<platform-host> https://<moodle-host>`; the platform still frames
   only its own origin and the LMS.

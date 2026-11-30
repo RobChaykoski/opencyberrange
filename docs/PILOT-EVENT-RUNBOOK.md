@@ -112,7 +112,7 @@ stack.
    localhost.
 5. Revert the pilot-only exceptions: `sso_enabled=true`, the relaxed Moodle
    cURL allow-list, and the broad `wiki_frame_ancestor` list.
-6. Rebuild the high-school wiki so the four restored links ship.
+6. Rebuild the beginning-cybersecurity wiki so the four restored links ship.
 7. Decide whether Workbooks cards should open the track’s first exercise rather
    than the shared workbook landing page.
 8. Remove the `pilot.instructor` local role workaround once role mapping is

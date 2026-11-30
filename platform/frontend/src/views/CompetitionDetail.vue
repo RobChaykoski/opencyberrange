@@ -295,7 +295,7 @@ const labLink = (lab) => (
     : '/exercises'
 )
 
-// High-school lessons carry no level label: the track name alone is the context.
+// Beginning pathway lessons carry no level label: the track name alone is the context.
 const labMeta = (lab) => (
   lab.level_label ? `${lab.track_name} · ${lab.level_label}` : lab.track_name
 )

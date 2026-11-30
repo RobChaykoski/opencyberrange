@@ -327,7 +327,7 @@
       <section id="learners-under-18">
         <h2>Learners under 18</h2>
         <p>
-          Where the platform is used in a high-school or youth programme, the
+          Where the platform is used in a beginning-cybersecurity or youth programme, the
           institution or programme operator is responsible for obtaining any
           required parent or guardian consent and for limiting collection to what
           the programme needs. Learners under 18 should not be included in

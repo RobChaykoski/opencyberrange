@@ -89,7 +89,7 @@ decision; the override is auditable.
 
 ## 4a. Minor-account mode and retention
 
-The high-school track means a deployment can include learners under 18 (and,
+The beginning-cybersecurity track means a deployment can include learners under 18 (and,
 depending on jurisdiction, under 16). The product already has an `is_minor`
 flag, consent events, analytics exclusion, and erasure; Release 5 turns those
 controls into a documented mode.

@@ -207,9 +207,9 @@ verify_supply_chain() {
         fi
     fi
     if [ -f "$REPO_DIR/scripts/check-minor-safe.py" ]; then
-        log "${BLUE}Checking minor-safe defaults and High School wiki scope...${NC}"
+        log "${BLUE}Checking minor-safe defaults and Beginning Cybersecurity wiki scope...${NC}"
         if ! (cd "$REPO_DIR" && python3 scripts/check-minor-safe.py); then
-            error_exit "Minor-safe check failed. Do not deploy live or adult content to the High School stream."
+            error_exit "Minor-safe check failed. Do not deploy live or adult content to the Beginning Cybersecurity stream."
         fi
     fi
 }

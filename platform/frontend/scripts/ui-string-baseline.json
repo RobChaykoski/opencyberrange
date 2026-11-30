@@ -1,5 +1,5 @@
 {
-  "total": 5848,
+  "total": 5852,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -56,14 +56,14 @@
     "src/components/RangeBox.vue": 41,
     "src/components/ReauthDialog.vue": 6,
     "src/components/ReportIssue.vue": 9,
-    "src/components/RoleReadinessPanel.vue": 36,
+    "src/components/RoleReadinessPanel.vue": 38,
     "src/components/SecurityCenter.vue": 193,
     "src/components/SkillDnaProfile.vue": 66,
     "src/components/SponsorShowcase.vue": 4,
     "src/components/StuckHelp.vue": 8,
     "src/components/SupportQueue.vue": 21,
     "src/components/SurveyConsentPanel.vue": 15,
-    "src/components/TargetRoleSwitcher.vue": 5,
+    "src/components/TargetRoleSwitcher.vue": 7,
     "src/components/ThreatMap.vue": 38,
     "src/components/ThreatMapQuiz.vue": 8,
     "src/components/TicketPanel.vue": 16,

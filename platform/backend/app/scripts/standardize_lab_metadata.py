@@ -79,7 +79,8 @@ DEFAULT_ASSESSMENT = (
     "Submit the correct flag.",
     "Pass every automated test step in the lab manifest.",
 )
-OUTCOME_INTRO = "By completion students will be able to:"
+OUTCOME_INTRO = "By completion learners will be able to:"
+LEGACY_OUTCOME_INTRO = "By completion students will be able to:"
 VAGUE_OUTCOME_RE = re.compile(
     r"^(?:understand|learn|know|appreciate|become familiar with|"
     r"gain (?:an )?understanding of)\b",
@@ -249,7 +250,7 @@ def _mapped_skills(track: str, level: int, category: str) -> list[str]:
         return ["ot_ics"]
     if track == "ai":
         return ["ai_security"]
-    if track == "high-school":
+    if track == "beginning-cybersecurity":
         if level >= 12:
             return [
                 "web_api",

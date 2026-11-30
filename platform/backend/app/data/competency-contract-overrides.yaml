@@ -1521,7 +1521,7 @@ labs:
     review_hash: 4c0be4e864164734df9682c25c1fd15ed2cdad3e75a0cb8a3ff8f37e43d728f4
     reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
     reviewer_role: admin
-  high-school-10-1-rangebox-network-basics:
+  beginning-cybersecurity-2-1-rangebox-network-basics:
     competency_ids:
     - id: NET-001
       weight: 0.4
@@ -1538,7 +1538,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-10-1-rangebox-network-basics.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-2-1-rangebox-network-basics.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1564,7 +1564,7 @@ labs:
     review_hash: 9d231d4043768a7d2a1678e416cf261a65bc23aa015d8f09941f4d28186dd30f
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-10-2-rangebox-browser-and-source:
+  beginning-cybersecurity-2-2-rangebox-browser-and-source:
     competency_ids:
     - id: WEB-001
       weight: 0.4
@@ -1581,7 +1581,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-10-2-rangebox-browser-and-source.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-2-2-rangebox-browser-and-source.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1607,7 +1607,7 @@ labs:
     review_hash: 11abba7a5449cfebf40c68e998b01750cdd1b4f9656577e53c5964c8c966eafc
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-10-3-email-metadata:
+  beginning-cybersecurity-2-3-email-metadata:
     competency_ids:
     - id: NET-001
       weight: 0.4
@@ -1624,7 +1624,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-10-3-email-metadata.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-2-3-email-metadata.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1651,7 +1651,7 @@ labs:
     review_hash: 30084ae14595b57db8c6334de813f382263b785f025ccbfdbc4cf7ddc55040b3
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-10-4-mfa-lost-phone:
+  beginning-cybersecurity-2-4-mfa-lost-phone:
     competency_ids:
     - id: WIN-012
       weight: 0.4
@@ -1668,7 +1668,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-10-4-mfa-lost-phone.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-2-4-mfa-lost-phone.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1695,7 +1695,7 @@ labs:
     review_hash: 9d09cadc916c814b80c9151da692c5422ea862c419e6e1bc68de719e317d1e71
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-10-5-rangebox-log-review:
+  beginning-cybersecurity-2-5-rangebox-log-review:
     competency_ids:
     - id: NET-001
       weight: 0.4
@@ -1712,7 +1712,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-10-5-rangebox-log-review.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-2-5-rangebox-log-review.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1739,7 +1739,7 @@ labs:
     review_hash: 603189fbab525fe9952c89ce8c4c5f56f8f1d80aeea247e647ff522ac020d523
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-10-6-rangebox-beginner-challenge:
+  beginning-cybersecurity-2-6-rangebox-beginner-challenge:
     competency_ids:
     - id: NET-001
       weight: 0.4
@@ -1756,7 +1756,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-10-6-rangebox-beginner-challenge.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-2-6-rangebox-beginner-challenge.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1782,7 +1782,7 @@ labs:
     review_hash: 0ff824002fb455f860c64d370a7370462f2222320ff04b354fcf121c2f88c258
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-11-1-rangebox-log-detective:
+  beginning-cybersecurity-3-1-rangebox-log-detective:
     competency_ids:
     - id: NET-001
       weight: 0.4
@@ -1799,7 +1799,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-11-1-rangebox-log-detective.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-3-1-rangebox-log-detective.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1826,7 +1826,7 @@ labs:
     review_hash: 15196784094801a20cd6280ce767b48e0577295ab8b8155ae956eeaae86fa445
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-11-2-media-provenance:
+  beginning-cybersecurity-3-2-media-provenance:
     competency_ids:
     - id: FOR-001
       weight: 0.4
@@ -1843,7 +1843,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-11-2-media-provenance.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-3-2-media-provenance.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1870,7 +1870,7 @@ labs:
     review_hash: 249de478bf2c0b7ba6ba137f131d5a652811f2754dee3a5f0012e7d69bab57d2
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-12-1-devfest-community-portal:
+  beginning-cybersecurity-4-1-devfest-community-portal:
     competency_ids:
     - id: PROF-001
       weight: 0.4
@@ -1885,7 +1885,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-12-1-devfest-community-portal.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-4-1-devfest-community-portal.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1912,7 +1912,7 @@ labs:
     review_hash: 01b54e29a89dc82520f00ef5a67aabd86e69e66e10144d93cf31f08cf5ba4d77
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-12-2-crypto-rug-pull:
+  beginning-cybersecurity-4-2-crypto-rug-pull:
     competency_ids:
     - id: OSINT-001
       weight: 0.4
@@ -1929,7 +1929,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-12-2-crypto-rug-pull.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-4-2-crypto-rug-pull.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1957,7 +1957,7 @@ labs:
     review_hash: 6b8d7d304b2bbf8cd61ef123ff323b6bca20191c0ffc678ce8e7341098ca1969
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-1-rangebox-first-steps:
+  beginning-cybersecurity-1-1-rangebox-first-steps:
     competency_ids:
     - id: PROF-001
       weight: 0.4
@@ -1972,7 +1972,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-1-rangebox-first-steps.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-1-rangebox-first-steps.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -1999,7 +1999,7 @@ labs:
     review_hash: b28012d056f5667593f422202d52cee3092942f41d49891cbf06ac876ca140f2
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-2-rangebox-file-hunt:
+  beginning-cybersecurity-1-2-rangebox-file-hunt:
     competency_ids:
     - id: PROF-001
       weight: 0.4
@@ -2014,7 +2014,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-2-rangebox-file-hunt.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-2-rangebox-file-hunt.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -2041,7 +2041,7 @@ labs:
     review_hash: fd324d8d5c94915b014f0892850c55ff5749a3eb5d7a40e3702484c57dc80d0a
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-3-cyberchef-base64-basics:
+  beginning-cybersecurity-1-3-cyberchef-base64-basics:
     competency_ids:
     - id: WEB-001
       weight: 0.4
@@ -2058,7 +2058,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-3-cyberchef-base64-basics.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-3-cyberchef-base64-basics.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -2085,7 +2085,7 @@ labs:
     review_hash: fbd699bb6e20c9ec4ae6d8e3ac4a3b90c531ec3bc18ed0932d302b28ae0b884c
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-4-cyberchef-caesar-shift:
+  beginning-cybersecurity-1-4-cyberchef-caesar-shift:
     competency_ids:
     - id: WEB-001
       weight: 0.4
@@ -2102,7 +2102,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-4-cyberchef-caesar-shift.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-4-cyberchef-caesar-shift.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -2129,7 +2129,7 @@ labs:
     review_hash: f692ed6f59e7e0cea22c243b38113e57c0b046e4a855d9a2127458cf63477dd0
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-5-cyberchef-layered-message:
+  beginning-cybersecurity-1-5-cyberchef-layered-message:
     competency_ids:
     - id: WEB-001
       weight: 0.4
@@ -2146,7 +2146,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-5-cyberchef-layered-message.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-5-cyberchef-layered-message.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -2172,7 +2172,7 @@ labs:
     review_hash: 950c08ca30d5e830aa1300d1de54745f6dd816b83a1f0f5309598eedd7395b8c
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-6-read-the-link:
+  beginning-cybersecurity-1-6-read-the-link:
     competency_ids:
     - id: PROF-001
       weight: 0.4
@@ -2187,7 +2187,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-6-read-the-link.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-6-read-the-link.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -2214,7 +2214,7 @@ labs:
     review_hash: 2221221e154a4e9fa2eeee695b8abf5a4f17cb2a9a13ac0b0ab1ed050e235547
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-7-know-the-file:
+  beginning-cybersecurity-1-7-know-the-file:
     competency_ids:
     - id: PROF-001
       weight: 0.4
@@ -2229,7 +2229,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-7-know-the-file.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-7-know-the-file.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2
@@ -2256,7 +2256,7 @@ labs:
     review_hash: f9a834314432a37ee5137ee4ef7ea79001f876780b5010f74aa3954900dcf805
     reviewer_ref: sha256:daf67663faa4c143606bef0d364642d8
     reviewer_role: instructor
-  high-school-9-8-forwarded-message:
+  beginning-cybersecurity-1-8-forwarded-message:
     competency_ids:
     - id: PROF-001
       weight: 0.4
@@ -2271,7 +2271,7 @@ labs:
       validation: exact_match
     - type: validation_step
       weight: 0.35
-      source: platform/tester/manifests/high-school-9-8-forwarded-message.yaml
+      source: platform/tester/manifests/beginning-cybersecurity-1-8-forwarded-message.yaml
       validation: all_steps_pass
     - type: analyst_answer
       weight: 0.2

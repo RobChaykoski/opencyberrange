@@ -41,7 +41,7 @@ Status: **released and deployed** to development and production on 26 November
 |---|---|
 | Penetration Tester | `web`, `linux`, `windows`, `network` |
 | SOC Analyst | `network`, `windows`, `linux`, `forensics`, `identity` |
-| Cybersecurity Foundations | `high-school`, `network`, `linux`, `identity`, `osint`, `ai` |
+| Cybersecurity Foundations | `beginning-cybersecurity`, `network`, `linux`, `identity`, `osint`, `ai` |
 
 The mapping is a name translation, not an access rule. The backend still
 intersects the pathway set with the tracks the learner is allowed to see.

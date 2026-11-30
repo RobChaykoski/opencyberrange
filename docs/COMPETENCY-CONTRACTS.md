@@ -60,29 +60,29 @@ Ranked by recorded completions in the production database on 2026-11-16.
 | - | - | `ai-1-3-indirect-prompt-injection` | AI | beginner | 40 | `AI-001` 0.40, `AI-002` 0.30, `AI-003` 0.20, `AI-004` 0.10 | medium (0.65) |
 | - | - | `ai-2-1-agent-hijacking` | AI | intermediate | 55 | `AI-001` 0.40, `AI-005` 0.30, `AI-006` 0.20, `AI-008` 0.10 | medium (0.65) |
 | - | - | `ai-2-2-multi-agent-privilege-escalation` | AI | expert | 90 | `AI-001` 0.40, `AI-005` 0.30, `AI-006` 0.20, `AI-008` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-3-cyberchef-base64-basics` | Beginning Cybersecurity | beginner | 15 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-4-cyberchef-caesar-shift` | Beginning Cybersecurity | beginner | 15 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-5-cyberchef-layered-message` | Beginning Cybersecurity | beginner | 20 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-6-read-the-link` | Beginning Cybersecurity | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-7-know-the-file` | Beginning Cybersecurity | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `beginning-cybersecurity-1-8-forwarded-message` | Beginning Cybersecurity | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `beginning-cybersecurity-2-1-rangebox-network-basics` | Beginning Cybersecurity | beginner | 25 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-2-2-rangebox-browser-and-source` | Beginning Cybersecurity | beginner | 20 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-2-3-email-metadata` | Beginning Cybersecurity | beginner | 25 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-2-4-mfa-lost-phone` | Beginning Cybersecurity | beginner | 25 | `WIN-012` 0.40, `WEB-007` 0.30, `WEB-010` 0.20, `CLD-002` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-2-5-rangebox-log-review` | Beginning Cybersecurity | intermediate | 20 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-2-6-rangebox-beginner-challenge` | Beginning Cybersecurity | intermediate | 30 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-3-1-rangebox-log-detective` | Beginning Cybersecurity | intermediate | 20 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-3-2-media-provenance` | Beginning Cybersecurity | intermediate | 35 | `FOR-001` 0.40, `FOR-005` 0.30, `FOR-006` 0.20, `FOR-007` 0.10 | medium (0.65) |
+| - | - | `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | intermediate | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
+| - | - | `beginning-cybersecurity-4-2-crypto-rug-pull` | Beginning Cybersecurity | intermediate | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-004` 0.10 | medium (0.65) |
 | - | - | `forensics-1-1-windows-memory-volatility` | Forensics | intermediate | 50 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-012` 0.20, `FOR-013` 0.10 | medium (0.65) |
 | - | - | `forensics-2-1-voip-call-reconstruction` | Forensics | intermediate | 45 | `FOR-001` 0.40, `FOR-005` 0.30, `FOR-006` 0.20, `FOR-009` 0.10 | medium (0.65) |
 | - | - | `forensics-2-2-topology-forensics-guided` | Forensics | beginner | 25 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-005` 0.20, `FOR-011` 0.10 | medium (0.65) |
 | - | - | `forensics-2-3-topology-forensics-independent` | Forensics | intermediate | 35 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-005` 0.20, `FOR-011` 0.10 | medium (0.65) |
 | - | - | `forensics-3-1-live-linux-memory` | Forensics | intermediate | 120 | `FOR-001` 0.40, `FOR-002` 0.30, `FOR-005` 0.20, `FOR-011` 0.10 | medium (0.65) |
-| - | - | `high-school-10-1-rangebox-network-basics` | High School | beginner | 25 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
-| - | - | `high-school-10-2-rangebox-browser-and-source` | High School | beginner | 20 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
-| - | - | `high-school-10-3-email-metadata` | High School | beginner | 25 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
-| - | - | `high-school-10-4-mfa-lost-phone` | High School | beginner | 25 | `WIN-012` 0.40, `WEB-007` 0.30, `WEB-010` 0.20, `CLD-002` 0.10 | medium (0.65) |
-| - | - | `high-school-10-5-rangebox-log-review` | High School | beginner | 20 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
-| - | - | `high-school-10-6-rangebox-beginner-challenge` | High School | beginner | 30 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
-| - | - | `high-school-11-1-rangebox-log-detective` | High School | beginner | 20 | `NET-001` 0.40, `NET-011` 0.30, `NET-021` 0.20, `NET-033` 0.10 | medium (0.65) |
-| - | - | `high-school-11-2-media-provenance` | High School | intermediate | 35 | `FOR-001` 0.40, `FOR-005` 0.30, `FOR-006` 0.20, `FOR-007` 0.10 | medium (0.65) |
-| - | - | `high-school-12-1-devfest-community-portal` | High School | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
-| - | - | `high-school-12-2-crypto-rug-pull` | High School | intermediate | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-004` 0.10 | medium (0.65) |
-| - | - | `high-school-9-1-rangebox-first-steps` | High School | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
-| - | - | `high-school-9-2-rangebox-file-hunt` | High School | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
-| - | - | `high-school-9-3-cyberchef-base64-basics` | High School | beginner | 15 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
-| - | - | `high-school-9-4-cyberchef-caesar-shift` | High School | beginner | 15 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
-| - | - | `high-school-9-5-cyberchef-layered-message` | High School | beginner | 20 | `WEB-001` 0.40, `WEB-002` 0.30, `WEB-003` 0.20, `WEB-004` 0.10 | medium (0.65) |
-| - | - | `high-school-9-6-read-the-link` | High School | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
-| - | - | `high-school-9-7-know-the-file` | High School | beginner | 20 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
-| - | - | `high-school-9-8-forwarded-message` | High School | beginner | 25 | `PROF-001` 0.40, `PROF-004` 0.35, `PROF-007` 0.25 | medium (0.65) |
 | - | - | `identity-1-1-secure-authentication` | Identity | beginner | 45 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
 | - | - | `identity-1-2-oauth-oidc-sso` | Identity | intermediate | 50 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
 | - | - | `identity-1-3-nhi-oauth-abuse` | Identity | intermediate | 55 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |

@@ -19,7 +19,7 @@
       "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "02e736f0be54f354f14ae4e667ef0154b156e92470f82f7fe295c0eb9d568297"
+      "sha256": "a06eb4974143d6d763c2cc75561eb8e06a0a03741bd6523fdadb1f4c994eae1a"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -88,7 +88,7 @@
       "sha256": "05c902b2b3eb641955bc7a760b5f8c975b9187ae94bcf6b94dd3fb4a34b5bc9f"
     },
     "docs/LAB-TOOL-AUDIT.md": {
-      "sha256": "a454525261673a19492364ade4f945174d33266d3309e81f76321cd45b17ca6f"
+      "sha256": "9f97b92ab7ffe4cbb5fae4ded9338f77bc09ff446b280ec5591b2cec688b667f"
     },
     "docs/LANGUAGE-FOR-LEARNING.md": {
       "sha256": "4bafd3133d338dec643e92315ae6ac0e300a9c4b665494af660d5977b1e51dc7"
@@ -139,16 +139,16 @@
       "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
     },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
-      "sha256": "61c3577c30ae111b572e2593b691e7aed32c05f327eeda0cd44c76dd60c27c23"
+      "sha256": "9e7bd0b159e2e82305640239aa7b6a08e8c1fddaefb05ada58eb3643247de396"
     },
     "platform/backend/app/data/competency-contract.schema.json": {
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "042da0f647ff964326dbf46ab9c5649a595c1120a76a89e2f26bf0ccb1abdccf"
+      "sha256": "b7b2bdce2b53239b46b0c67a278ed35ce9d489df50a05e9ad076086c969710cd"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
-      "sha256": "23cd82a50b8c2c23970cdc5a9eb77afcc0e5a96b018bcd5fa791e5b306fc0c32"
+      "sha256": "d5bb6961a92c60de5a7806ff2f29506a3f7db2d25c9a04d85f93aa96dc1299e5"
     },
     "platform/backend/app/data/competency-taxonomy.yaml": {
       "sha256": "c8b608b0ef494aca07395987421de15ea873947ec05ce31d81ea4df0e0418fd7"
@@ -253,7 +253,7 @@
       "sha256": "0662aa837c3f744b56d79a8e735520414d4a37fe0f23bf8b1f61cbab073f8a6d"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "b1350326dc3b3553aa3988eef2349abe22246f332cf25e0f2b181ca2d9d0f5d1"
+      "sha256": "80073d712d2551158404dcab0024dbabd4b80741e585cd495150b1fa6721786a"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "62fc963dab4ffcb46539fcc797db263091f9ece00ea23931f2039249d372daa7"
@@ -271,7 +271,7 @@
       "sha256": "877500e2e2d33af4263cae4b4b208166f4c500c8e4648d6b5b8d24ac122829c1"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "bc3f128d32f4e25a9c44c953e0c73930a376226f14d9089ec630eb89f95977fd"
+      "sha256": "e45bd42e81987fdc6635a4d7e54058bcbb6cb41b31fa2f9e35a44dbf25ece328"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -367,10 +367,10 @@
       "sha256": "0b34089ba36a15e2d34d984a7667cf5d9655bfb0c1097c1a9552d7da1d40292c"
     },
     "platform/backend/app/version.py": {
-      "sha256": "51e67cc12a473fe7b2172473531931d71caacf315de31db2e912609498f367bf"
+      "sha256": "69e5e196dbea59664ea818069493e4ca556f857b092b2e49274d63f4f2bd4dfd"
     },
     "platform/backend/lab_metadata.schema.json": {
-      "sha256": "91f15cd7ab773117fc3f9a13a7de8c735248b14e2bffd11ec3863b611f5c577e"
+      "sha256": "1dfaac21babb9aeaabb2c29830aab16c91031d20a0af141bd51eed6dfc7216a8"
     },
     "platform/backend/pyproject.toml": {
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
@@ -406,10 +406,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "b09d16f47395c7745e5d2c7acb2664ac89773dd89285a47ae61389482b9ae5d4"
+      "sha256": "42ba1a75fa8d2087db2230e1d4fb11c00acf2e64911122aeb0e576436de6618d"
     },
     "platform/frontend/package.json": {
-      "sha256": "8888263edd2216482cf947835358fb341e7a0960e177f9eb6fdfbe631498fe13"
+      "sha256": "2565e2353a4bb5e7c99dd84f38b1ca7b0ad17a2109c4f20dc286446708829648"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
@@ -423,8 +423,8 @@
     "platform/labd/ocr_labd.py": {
       "sha256": "87ed73e6ed9543ec90f27541ec7c3d964e2614d60eb1e3febf828d5a373c3fe1"
     },
-    "platform/labs/High School/_shared/app.py": {
-      "sha256": "e379a1840c4f522e34ba54d72b409ae8464b5babb10e08a409dbedd267b9dfd8"
+    "platform/labs/Beginning Cybersecurity/_shared/app.py": {
+      "sha256": "3a5c63762c544a5053b5679e644a669196abf40a33a68e6e5bfa0b5dea863966"
     },
     "platform/labs/OSINT/_shared/app.py": {
       "sha256": "9ef061c04e0bb1b1304516c6d428ff995dfc95c27df09f7cf8ae5318573f22b1"
@@ -480,6 +480,9 @@
     "scripts/build-rangebox-branding.sh": {
       "sha256": "28127c612cbf6e2ad0887f8cd733d9f9adca5688231a9863aabbfc326594f194"
     },
+    "scripts/check-age-inclusive.py": {
+      "sha256": "f48551ed79b58cdfa8c9bb3c6ce82d4cac86e26a4a3086d0e634afb5fe606e6f"
+    },
     "scripts/check-alembic-safety.py": {
       "sha256": "66358759b53ebf52b79c3f09821048794182bcebcc857754e0b16277778685a1"
     },
@@ -523,7 +526,7 @@
       "sha256": "0cda2659d14548bf73d4b9238e8d591008a86b9f62990a7dbd0baf28efcb4934"
     },
     "scripts/check-minor-safe.py": {
-      "sha256": "59be07a3a748ecc99b2e7bd1216d2c6e3ea62209c4abe800500c3c2c176ba3e3"
+      "sha256": "3ee669a4e8cbdfe2cdb1eac724d234473d90be2a3d1e62f9589db7c4efa9a7b4"
     },
     "scripts/check-onboarding.py": {
       "sha256": "6aad239fc756e733248b197583f687bdcff991a33a27b0d88fe91fcf6fe62876"
@@ -544,7 +547,7 @@
       "sha256": "a188534ab5135c289a572edb7982b38e11d27deea8da9c421ed21af5ffada74b"
     },
     "scripts/create-lab.py": {
-      "sha256": "2002b63a342ca1634295cd4ea79c73268893968fe51baaca86ceca3110b1fcf0"
+      "sha256": "eadc1a47ec3f8d3a8d710dc960255204fdb8fbe4eb73068f848f563950560356"
     },
     "scripts/database_integrity.py": {
       "sha256": "5a7d3481a544fdf68dffbcac7dc8d166a882a046c295cc87af3b3e1065868967"
@@ -553,7 +556,7 @@
       "sha256": "107c6c242335d422fa18289528403446f46107397eaf810f9127a38357a49afe"
     },
     "scripts/deploy-updates.sh": {
-      "sha256": "5218370e25658fefbdc2d4848c62c31bbc7f306bb2e4ad4a7cc44c75390665a3"
+      "sha256": "d5270fc6612fd9076bae504ccbf51d1b9edce46e6872a2fbb1b98385d01bc59f"
     },
     "scripts/export-contract-reviews.py": {
       "sha256": "5deba7f753f1b503ecafa0ad263e93a6b129a775afa02bf6f9a102a9492db32d"
@@ -604,13 +607,13 @@
       "sha256": "fd91d9945cbe434c054844dad21fe326d5d42ca4a8122e31c741fbc3edaca169"
     },
     "scripts/security-delta-review.py": {
-      "sha256": "7b8aec23115ee6c6a17f20bbf0c8576153d716535656c0ae1281757b5399b3e8"
+      "sha256": "b3eac9c03ef2ea57f60fb19ee4ecc145ceae1538c11c4daa011fa7a00edb90b0"
     },
     "scripts/status-dashboard.py": {
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "d5746a33bec12039a289a1de948710044826921b5e3135976ef95cdfe50a3102"
+      "sha256": "d2350f6e7912b579c858467a42fd4562bae769e2ba77ae7ba0693b1f6349addd"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -625,7 +628,7 @@
       "sha256": "a88dd5173306d5bf8b340995f81a5ea4cce79eecf63b2c8830c65e6bab98873f"
     },
     "scripts/validate-lab.py": {
-      "sha256": "4a6a2c19c76fb68aa48f278b9d391b2f5ac1b0a3431755b23e86ef6280c063e1"
+      "sha256": "51cb470ee28b811b58f501fa7e032598e9bfadaa19850f6be5f4653492431c2e"
     },
     "scripts/validate_lab_metadata.py": {
       "sha256": "6d0cad12c5c6277a02a512b7ee6703def024aa1008a5621a38b2203cd2f3cd20"
@@ -634,7 +637,7 @@
       "sha256": "f08f563a56860357a3c246993e4fd3da16cf1df35cce49f9890c0b09eb1ab769"
     },
     "versions.yaml": {
-      "sha256": "09dbecf99a8a4b0abfd6e629489de3740143a988fd851415e66a75c4cb5d94c2"
+      "sha256": "d74bc439137bacc3fae0d30b103f1e973060653ec7ce2409f6500dde0b804872"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -670,6 +673,114 @@
         "vault"
       ]
     },
+    "beginning-cybersecurity-1-1-rangebox-first-steps": {
+      "content_hash": "ce843493e307984666ba7dbb838aa8d8c12e1df22988fa17f2baca9e5e41e67b",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-1-2-rangebox-file-hunt": {
+      "content_hash": "773edbd3f4cc586749f87bbe6215fef8937f40658d5bf9d6ee804051596d6318",
+      "services": [
+        "files"
+      ]
+    },
+    "beginning-cybersecurity-1-3-cyberchef-base64-basics": {
+      "content_hash": "ee43287f913fe3d639d1eb8ef30481134b8158a9dc773a55d73bddee6235ed5b",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-1-4-cyberchef-caesar-shift": {
+      "content_hash": "01e5e1514a31ed0c93e8206ab82803dc80b25ed940e5185d8244f320a2616dd0",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-1-5-cyberchef-layered-message": {
+      "content_hash": "bde1a800420930658a35c015d387d34462f2e74527c148bbbd1fa0f7934084c7",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-1-6-read-the-link": {
+      "content_hash": "a6d30bc08b80133a4155ff4a98fa2518462bcbd61afb17790d235f86d8a8d3c4",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-1-7-know-the-file": {
+      "content_hash": "2016a877dddcff7fd3372bdf2be95718c15eae348e8f2528ad430826b90e91bb",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-1-8-forwarded-message": {
+      "content_hash": "b062bc80ce7c56f55f01a344fd5f13c2cb032534b438e4a620255e09133d3075",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-2-1-rangebox-network-basics": {
+      "content_hash": "7009b09421f5b399911d8368371dd41f2402104521a66a92747d508ccea057a0",
+      "services": [
+        "network"
+      ]
+    },
+    "beginning-cybersecurity-2-2-rangebox-browser-and-source": {
+      "content_hash": "aada3ce509f78f7c79af505050983a1673a4c7bbbc17e3ee12238ca017cd9009",
+      "services": [
+        "web"
+      ]
+    },
+    "beginning-cybersecurity-2-3-email-metadata": {
+      "content_hash": "7f00cda027ec45b945fba356945731c1c09f72e522c1d6b12f47495a999aa358",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-2-4-mfa-lost-phone": {
+      "content_hash": "40b9910507791ee406b84b7455815ba6edc12ab8eed227a1e7d9a1a0199217e6",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-2-5-rangebox-log-review": {
+      "content_hash": "c36107f98ea9ca1334d8fa1ff965454ad2a13563a0aaed2dc8e7c85a1024a689",
+      "services": [
+        "events"
+      ]
+    },
+    "beginning-cybersecurity-2-6-rangebox-beginner-challenge": {
+      "content_hash": "6ab6e3628aa56dd01288a91cdeb1daa4c5549e00a235575b90dacf787156009f",
+      "services": [
+        "challenge"
+      ]
+    },
+    "beginning-cybersecurity-3-1-rangebox-log-detective": {
+      "content_hash": "944d148f23f26ab26389adb3a2209d9c3086a62fcb92de4d24cd39e394bae743",
+      "services": [
+        "logs"
+      ]
+    },
+    "beginning-cybersecurity-3-2-media-provenance": {
+      "content_hash": "458e06f9b1938d4a5217df56dfc5dde7cceb3741329f5cd194af71e11ac78bf2",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-4-1-devfest-community-portal": {
+      "content_hash": "691c2912ef761511ba78aa75a520866a24e83e87a5ab953695fbc1468e0c473e",
+      "services": [
+        "portal"
+      ]
+    },
+    "beginning-cybersecurity-4-2-crypto-rug-pull": {
+      "content_hash": "a56f8fd129f719659216aaeaaf5a7fc331e5a3a10ef5c9c7b1c71b6b550029d9",
+      "services": [
+        "portal"
+      ]
+    },
     "forensics-1-1-windows-memory-volatility": {
       "content_hash": "70482b829eef3083f8813bf5d388e0f0e0f1121d6c5a20091eef728d2e66d41f",
       "services": [
@@ -693,114 +804,6 @@
     "forensics-3-1-live-linux-memory": {
       "content_hash": "100bb5fed10e396981c0d5c574fb4d6080707a199314646b5b27503363f33664",
       "services": []
-    },
-    "high-school-10-1-rangebox-network-basics": {
-      "content_hash": "23934e6445016b96c6be9ee64b7c8262e05b03eafb3c66455c3aa03043f3992e",
-      "services": [
-        "network"
-      ]
-    },
-    "high-school-10-2-rangebox-browser-and-source": {
-      "content_hash": "96c8b70a187100953091cae233d6a6acb09b71263d1d2af1dc7b9c6aeb9c2e05",
-      "services": [
-        "web"
-      ]
-    },
-    "high-school-10-3-email-metadata": {
-      "content_hash": "dc9706731a3d71f8cf41b7fd7e80070ce9ba59d67885e4176f53ca2e80c371fb",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-10-4-mfa-lost-phone": {
-      "content_hash": "602d725af4852ed0f3469d3c153df8c399fba6cc17a9afebbf273bb6fafab422",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-10-5-rangebox-log-review": {
-      "content_hash": "b6734998055ec5cf7fd340938d7ad4acc856d74707ff7e6d9a0a9cb8416087ca",
-      "services": [
-        "events"
-      ]
-    },
-    "high-school-10-6-rangebox-beginner-challenge": {
-      "content_hash": "1fde11f041450705b789818779d7e837449052b3bf23290164108b0d0c67c0af",
-      "services": [
-        "challenge"
-      ]
-    },
-    "high-school-11-1-rangebox-log-detective": {
-      "content_hash": "b6656f9debfca6b795764884f6b26f9caac90057f2f992bee9c3d6e9ef368950",
-      "services": [
-        "logs"
-      ]
-    },
-    "high-school-11-2-media-provenance": {
-      "content_hash": "6a655ccd6b67f94500fb3abde3f4c1af0458e3788021fb052ab2fcf6bfdd1706",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-12-1-devfest-community-portal": {
-      "content_hash": "a60430970e14c2df5a55e2ce16624f1b849b2c7f2ee908cb10e578a0c3ee1477",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-12-2-crypto-rug-pull": {
-      "content_hash": "6053fc0a248fdfec2dd4d02c35a63a1cca309105cacbb06d9f2d6c326aa18c96",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-1-rangebox-first-steps": {
-      "content_hash": "112e85903e68e59024b683451f836ec02d2df70afc7d8ed26fdc0e917b86f361",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-2-rangebox-file-hunt": {
-      "content_hash": "80adf612d9700cfa632aeba0d6f28862d2eb794f52984237bf1133a05715820b",
-      "services": [
-        "files"
-      ]
-    },
-    "high-school-9-3-cyberchef-base64-basics": {
-      "content_hash": "d10bee6ed39a7ad6055a039a4992146bd2aef529e5220399a62423e08948b9d8",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-4-cyberchef-caesar-shift": {
-      "content_hash": "1b09ead534b7e929ed6ae1141214b81315b13d0f5b23a2a0f3016ef3772a6179",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-5-cyberchef-layered-message": {
-      "content_hash": "30cae9acc6386d16a838e845f379ade1731fd48d2b492e6c6667438436b40ce3",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-6-read-the-link": {
-      "content_hash": "aedf799569a1149c9e49454318f3d2b922318c4019143886e8296c4e47a62840",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-7-know-the-file": {
-      "content_hash": "978f0a52169ce32db88ce189241520d4f6de7c34d9679985f4012a91ac896cfe",
-      "services": [
-        "portal"
-      ]
-    },
-    "high-school-9-8-forwarded-message": {
-      "content_hash": "1ed3053367deeea5fdaee1de858a35c7e7d7c2c581fdf4bfde78ff22223ff5e0",
-      "services": [
-        "portal"
-      ]
     },
     "identity-1-1-secure-authentication": {
       "content_hash": "3901bffc940c65cdbfd303db0c024c48069f651dc227d2a72d036aa74a7c036e",
@@ -1997,6 +2000,6 @@
       ]
     }
   },
-  "release": "5.63.11",
+  "release": "5.63.12",
   "schema": 1
 }

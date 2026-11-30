@@ -21,12 +21,19 @@
         id="target-role-select"
         v-model="selectedRole"
         class="target-role__select"
+        title="Flagship marks the five anchor roles with the deepest curriculum coverage. It is not a ranking; every role is selectable."
+        aria-describedby="target-role-flagship-note"
         @change="setGoal(selectedRole)"
       >
         <option v-for="role in roles" :key="role.id" :value="role.id">
           {{ role.title }}{{ role.flagship ? ' (flagship)' : '' }}
         </option>
       </select>
+      <span id="target-role-flagship-note" class="sr-only">
+        Flagship marks the five anchor roles with the deepest curriculum
+        coverage. It is not a ranking; every role is selectable and scored the
+        same way.
+      </span>
       <router-link v-if="variant === 'band'" to="/profile?tab=careers" class="target-role__link">
         Open readiness &rarr;
       </router-link>

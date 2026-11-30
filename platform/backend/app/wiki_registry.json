@@ -12,9 +12,9 @@
       "docs_dir": "Workbook",
       "theme": "teal"
     },
-    "high-school": {
+    "beginning-cybersecurity": {
       "auth": "student",
-      "config": "mkdocs-highschool.yml",
+      "config": "mkdocs-beginning.yml",
       "docs_dir": "Workbook",
       "theme": "deep purple"
     },

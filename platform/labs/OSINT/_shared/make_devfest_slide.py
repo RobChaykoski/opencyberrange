@@ -2,7 +2,7 @@
 """Generate the fictional Community Dev Day speaker slide export.
 
 The slide is visually a normal conference export. The flag lives in the PNG
-text metadata (the speaker notes), which is the lesson for the high-school
+text metadata (the speaker notes), which is the lesson for the beginning-cybersecurity
 exercise. All speaker details are fictional.
 """
 from pathlib import Path

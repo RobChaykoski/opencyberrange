@@ -216,14 +216,14 @@ only for this chmod; it does not mount anything else.
 
 ### Rebuild the workbooks after content changes
 
-The High School wiki must not ship OSINT or malware chapters. After pulling
-content or changing `mkdocs-highschool.yml`, rebuild the wiki volume:
+The Beginning Cybersecurity wiki must not ship OSINT or malware chapters. After pulling
+content or changing `mkdocs-beginning.yml`, rebuild the wiki volume:
 
 ```bash
 bash scripts/build-wiki.sh
 ```
 
-Then confirm the High School tree contains no `CH_OSINT*`, `instructor-owned`,
+Then confirm the Beginning Cybersecurity tree contains no `CH_OSINT*`, `instructor-owned`,
 `linkedin.com/in/`, or `profile-qr.png` text. The repository check is:
 
 ```bash

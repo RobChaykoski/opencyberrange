@@ -287,6 +287,1016 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-1-rangebox-first-steps:
+    lab_id: beginning-cybersecurity-1-1-rangebox-first-steps
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    prerequisites: []
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/01_First_Steps/
+    competency_ids:
+    - id: PROF-001
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.35
+    - id: PROF-007
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-1-rangebox-first-steps.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Record the commands you ran, what each returned, and one thing you learned about the desktop.
+    test_steps: 3
+    flag_required: true
+    content_version: 2.5.3
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-2-rangebox-file-hunt:
+    lab_id: beginning-cybersecurity-1-2-rangebox-file-hunt
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    prerequisites:
+    - beginning-cybersecurity-1-1-rangebox-first-steps
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/02_File_Hunt/
+    competency_ids:
+    - id: PROF-001
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.35
+    - id: PROF-007
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-2-rangebox-file-hunt.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Record the file inventory, the search command, and the path to the real token.
+    test_steps: 3
+    flag_required: true
+    content_version: 2.5.3
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-3-cyberchef-base64-basics:
+    lab_id: beginning-cybersecurity-1-3-cyberchef-base64-basics
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 15
+    prerequisites:
+    - beginning-cybersecurity-1-2-rangebox-file-hunt
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/03_CyberChef_Base64/
+    competency_ids:
+    - id: WEB-001
+      weight: 0.4
+    - id: WEB-002
+      weight: 0.3
+    - id: WEB-003
+      weight: 0.2
+    - id: WEB-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-3-cyberchef-base64-basics.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Answer the concept check that separates encoding from encryption.
+    test_steps: 3
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-4-cyberchef-caesar-shift:
+    lab_id: beginning-cybersecurity-1-4-cyberchef-caesar-shift
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 15
+    prerequisites:
+    - beginning-cybersecurity-1-3-cyberchef-base64-basics
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/04_CyberChef_Caesar/
+    competency_ids:
+    - id: WEB-001
+      weight: 0.4
+    - id: WEB-002
+      weight: 0.3
+    - id: WEB-003
+      weight: 0.2
+    - id: WEB-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-4-cyberchef-caesar-shift.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Answer the concept check that explains why ROT13 is not secure.
+    test_steps: 3
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-5-cyberchef-layered-message:
+    lab_id: beginning-cybersecurity-1-5-cyberchef-layered-message
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    prerequisites:
+    - beginning-cybersecurity-1-4-cyberchef-caesar-shift
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/05_CyberChef_Layers/
+    competency_ids:
+    - id: WEB-001
+      weight: 0.4
+    - id: WEB-002
+      weight: 0.3
+    - id: WEB-003
+      weight: 0.2
+    - id: WEB-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-5-cyberchef-layered-message.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    test_steps: 3
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-6-read-the-link:
+    lab_id: beginning-cybersecurity-1-6-read-the-link
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    prerequisites:
+    - beginning-cybersecurity-1-5-cyberchef-layered-message
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/06_Read_The_Link/
+    competency_ids:
+    - id: PROF-001
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.35
+    - id: PROF-007
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-6-read-the-link.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Explain why the safe action is to navigate to the known site instead of clicking or replying.
+    test_steps: 5
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-7-know-the-file:
+    lab_id: beginning-cybersecurity-1-7-know-the-file
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    prerequisites:
+    - beginning-cybersecurity-1-6-read-the-link
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/07_Know_The_File/
+    competency_ids:
+    - id: PROF-001
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.35
+    - id: PROF-007
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-7-know-the-file.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Explain why the extension alone is not evidence of a file's type.
+    test_steps: 5
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-1-8-forwarded-message:
+    lab_id: beginning-cybersecurity-1-8-forwarded-message
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    prerequisites:
+    - beginning-cybersecurity-1-7-know-the-file
+    workbook: wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/08_Forwarded_Message/
+    competency_ids:
+    - id: PROF-001
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.35
+    - id: PROF-007
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-1-8-forwarded-message.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - 'Record two independent pieces of evidence: the lookalike URL that uses the userinfo trick, and the file extension that did not match the real file type.'
+    test_steps: 7
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-1-rangebox-network-basics:
+    lab_id: beginning-cybersecurity-2-1-rangebox-network-basics
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    prerequisites:
+    - beginning-cybersecurity-1-8-forwarded-message
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/05_Network_Communication_and_Ports/
+    competency_ids:
+    - id: NET-001
+      weight: 0.4
+    - id: NET-011
+      weight: 0.3
+    - id: NET-021
+      weight: 0.2
+    - id: NET-033
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-2-1-rangebox-network-basics.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    test_steps: 2
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-2-rangebox-browser-and-source:
+    lab_id: beginning-cybersecurity-2-2-rangebox-browser-and-source
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 20
+    prerequisites:
+    - beginning-cybersecurity-2-1-rangebox-network-basics
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/02_Browser_and_Source/
+    competency_ids:
+    - id: WEB-001
+      weight: 0.4
+    - id: WEB-005
+      weight: 0.3
+    - id: WEB-009
+      weight: 0.2
+    - id: WEB-019
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-2-2-rangebox-browser-and-source.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    test_steps: 2
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-3-email-metadata:
+    lab_id: beginning-cybersecurity-2-3-email-metadata
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    prerequisites:
+    - beginning-cybersecurity-2-2-rangebox-browser-and-source
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/03_Email_Metadata/
+    competency_ids:
+    - id: NET-001
+      weight: 0.4
+    - id: NET-011
+      weight: 0.3
+    - id: NET-021
+      weight: 0.2
+    - id: NET-033
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-2-3-email-metadata.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Name one header that influenced the verdict, and explain why it did.
+    test_steps: 7
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-4-mfa-lost-phone:
+    lab_id: beginning-cybersecurity-2-4-mfa-lost-phone
+    track: Beginning Cybersecurity
+    difficulty: beginner
+    expected_duration_minutes: 25
+    prerequisites:
+    - beginning-cybersecurity-2-3-email-metadata
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/04_MFA_Lost_Phone/
+    competency_ids:
+    - id: WIN-012
+      weight: 0.4
+    - id: WEB-007
+      weight: 0.3
+    - id: WEB-010
+      weight: 0.2
+    - id: CLD-002
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-2-4-mfa-lost-phone.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Name the recovery weakness and rank at least two stronger recovery options.
+    test_steps: 4
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-5-rangebox-log-review:
+    lab_id: beginning-cybersecurity-2-5-rangebox-log-review
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 20
+    prerequisites:
+    - beginning-cybersecurity-2-4-mfa-lost-phone
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/07_Logs_and_Event_Review/
+    competency_ids:
+    - id: NET-001
+      weight: 0.4
+    - id: NET-011
+      weight: 0.3
+    - id: NET-021
+      weight: 0.2
+    - id: NET-033
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-2-5-rangebox-log-review.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Document the collect, analyze, interpret, and document workflow with one observation, one interpretation, and one alternative explanation.
+    test_steps: 2
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-2-6-rangebox-beginner-challenge:
+    lab_id: beginning-cybersecurity-2-6-rangebox-beginner-challenge
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 30
+    prerequisites:
+    - beginning-cybersecurity-2-5-rangebox-log-review
+    workbook: wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/09_Guided_Cybersecurity_Challenge/
+    competency_ids:
+    - id: NET-001
+      weight: 0.4
+    - id: NET-011
+      weight: 0.3
+    - id: NET-021
+      weight: 0.2
+    - id: NET-033
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-2-6-rangebox-beginner-challenge.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    test_steps: 2
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-3-1-rangebox-log-detective:
+    lab_id: beginning-cybersecurity-3-1-rangebox-log-detective
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 20
+    prerequisites:
+    - beginning-cybersecurity-2-6-rangebox-beginner-challenge
+    workbook: wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/01_Log_Detective/
+    competency_ids:
+    - id: NET-001
+      weight: 0.4
+    - id: NET-011
+      weight: 0.3
+    - id: NET-021
+      weight: 0.2
+    - id: NET-033
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-3-1-rangebox-log-detective.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Record the observation, interpretation, confidence, and one alternative explanation.
+    test_steps: 2
+    flag_required: true
+    content_version: 2.5.3
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-3-2-media-provenance:
+    lab_id: beginning-cybersecurity-3-2-media-provenance
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 35
+    prerequisites:
+    - beginning-cybersecurity-3-1-rangebox-log-detective
+    workbook: wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/02_Media_Provenance/
+    competency_ids:
+    - id: FOR-001
+      weight: 0.4
+    - id: FOR-005
+      weight: 0.3
+    - id: FOR-006
+      weight: 0.2
+    - id: FOR-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-3-2-media-provenance.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - State one supported statement and one statement the evidence does not support.
+    test_steps: 5
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-4-1-devfest-community-portal:
+    lab_id: beginning-cybersecurity-4-1-devfest-community-portal
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 25
+    prerequisites:
+    - beginning-cybersecurity-3-2-media-provenance
+    workbook: wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/01_DevFest_Community_Portal/
+    competency_ids:
+    - id: PROF-001
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.35
+    - id: PROF-007
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-4-1-devfest-community-portal.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Name the metadata field that leaked context and one step to remove it before publishing.
+    test_steps: 4
+    flag_required: true
+    content_version: 2.5.3
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
+  beginning-cybersecurity-4-2-crypto-rug-pull:
+    lab_id: beginning-cybersecurity-4-2-crypto-rug-pull
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 35
+    prerequisites:
+    - beginning-cybersecurity-4-1-devfest-community-portal
+    workbook: wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/02_Crypto_Rug_Pull/
+    competency_ids:
+    - id: OSINT-001
+      weight: 0.4
+    - id: OSINT-002
+      weight: 0.3
+    - id: OSINT-003
+      weight: 0.2
+    - id: OSINT-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/beginning-cybersecurity-4-2-crypto-rug-pull.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Name two red flags and the drained wallet.
+    - State which evidence most strongly supported your conclusion, and why.
+    test_steps: 5
+    flag_required: true
+    content_version: 2.6.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: reviewed
+    reviewed_at: '2026-11-28'
   forensics-1-1-windows-memory-volatility:
     lab_id: forensics-1-1-windows-memory-volatility
     track: Forensics
@@ -577,1019 +1587,6 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-29'
-  high-school-10-1-rangebox-network-basics:
-    lab_id: high-school-10-1-rangebox-network-basics
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    prerequisites:
-    - high-school-9-1-rangebox-first-steps
-    - high-school-9-2-rangebox-file-hunt
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/05_Network_Communication_and_Ports/
-    competency_ids:
-    - id: NET-001
-      weight: 0.4
-    - id: NET-011
-      weight: 0.3
-    - id: NET-021
-      weight: 0.2
-    - id: NET-033
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-10-1-rangebox-network-basics.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    test_steps: 2
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-2-rangebox-browser-and-source:
-    lab_id: high-school-10-2-rangebox-browser-and-source
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites:
-    - high-school-10-1-rangebox-network-basics
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/02_Browser_and_Source/
-    competency_ids:
-    - id: WEB-001
-      weight: 0.4
-    - id: WEB-005
-      weight: 0.3
-    - id: WEB-009
-      weight: 0.2
-    - id: WEB-019
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-10-2-rangebox-browser-and-source.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    test_steps: 2
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-3-email-metadata:
-    lab_id: high-school-10-3-email-metadata
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    prerequisites:
-    - high-school-10-2-rangebox-browser-and-source
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/03_Email_Metadata/
-    competency_ids:
-    - id: NET-001
-      weight: 0.4
-    - id: NET-011
-      weight: 0.3
-    - id: NET-021
-      weight: 0.2
-    - id: NET-033
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-10-3-email-metadata.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Name one header that influenced the verdict, and explain why it did.
-    test_steps: 7
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-4-mfa-lost-phone:
-    lab_id: high-school-10-4-mfa-lost-phone
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    prerequisites:
-    - high-school-10-3-email-metadata
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/04_MFA_Lost_Phone/
-    competency_ids:
-    - id: WIN-012
-      weight: 0.4
-    - id: WEB-007
-      weight: 0.3
-    - id: WEB-010
-      weight: 0.2
-    - id: CLD-002
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-10-4-mfa-lost-phone.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Name the recovery weakness and rank at least two stronger recovery options.
-    test_steps: 4
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-5-rangebox-log-review:
-    lab_id: high-school-10-5-rangebox-log-review
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites:
-    - high-school-10-1-rangebox-network-basics
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/07_Logs_and_Event_Review/
-    competency_ids:
-    - id: NET-001
-      weight: 0.4
-    - id: NET-011
-      weight: 0.3
-    - id: NET-021
-      weight: 0.2
-    - id: NET-033
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-10-5-rangebox-log-review.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Document the collect, analyze, interpret, and document workflow with one observation, one interpretation, and one alternative explanation.
-    test_steps: 2
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-10-6-rangebox-beginner-challenge:
-    lab_id: high-school-10-6-rangebox-beginner-challenge
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 30
-    prerequisites:
-    - high-school-10-1-rangebox-network-basics
-    - high-school-10-5-rangebox-log-review
-    workbook: wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/09_Guided_Cybersecurity_Challenge/
-    competency_ids:
-    - id: NET-001
-      weight: 0.4
-    - id: NET-011
-      weight: 0.3
-    - id: NET-021
-      weight: 0.2
-    - id: NET-033
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-10-6-rangebox-beginner-challenge.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    test_steps: 2
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-11-1-rangebox-log-detective:
-    lab_id: high-school-11-1-rangebox-log-detective
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites:
-    - high-school-10-1-rangebox-network-basics
-    - high-school-10-2-rangebox-browser-and-source
-    workbook: wiki/range/high-school/CH_HS11_Grade_11_Defensive_Security/01_Log_Detective/
-    competency_ids:
-    - id: NET-001
-      weight: 0.4
-    - id: NET-011
-      weight: 0.3
-    - id: NET-021
-      weight: 0.2
-    - id: NET-033
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-11-1-rangebox-log-detective.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Record the observation, interpretation, confidence, and one alternative explanation.
-    test_steps: 2
-    flag_required: true
-    content_version: 2.5.3
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-11-2-media-provenance:
-    lab_id: high-school-11-2-media-provenance
-    track: High School
-    difficulty: intermediate
-    expected_duration_minutes: 35
-    prerequisites:
-    - high-school-10-4-mfa-lost-phone
-    workbook: wiki/range/high-school/CH_HS11_Grade_11_Defensive_Security/02_Media_Provenance/
-    competency_ids:
-    - id: FOR-001
-      weight: 0.4
-    - id: FOR-005
-      weight: 0.3
-    - id: FOR-006
-      weight: 0.2
-    - id: FOR-007
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-11-2-media-provenance.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - State one supported statement and one statement the evidence does not support.
-    test_steps: 5
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-12-1-devfest-community-portal:
-    lab_id: high-school-12-1-devfest-community-portal
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    prerequisites:
-    - high-school-11-1-rangebox-log-detective
-    workbook: wiki/range/high-school/CH_HS12_Grade_12_Applied_Cybersecurity/01_DevFest_Community_Portal/
-    competency_ids:
-    - id: PROF-001
-      weight: 0.4
-    - id: PROF-004
-      weight: 0.35
-    - id: PROF-007
-      weight: 0.25
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-12-1-devfest-community-portal.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Name the metadata field that leaked context and one step to remove it before publishing.
-    test_steps: 4
-    flag_required: true
-    content_version: 2.5.3
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-12-2-crypto-rug-pull:
-    lab_id: high-school-12-2-crypto-rug-pull
-    track: High School
-    difficulty: intermediate
-    expected_duration_minutes: 35
-    prerequisites:
-    - high-school-11-2-media-provenance
-    workbook: wiki/range/high-school/CH_HS12_Grade_12_Applied_Cybersecurity/02_Crypto_Rug_Pull/
-    competency_ids:
-    - id: OSINT-001
-      weight: 0.4
-    - id: OSINT-002
-      weight: 0.3
-    - id: OSINT-003
-      weight: 0.2
-    - id: OSINT-004
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-12-2-crypto-rug-pull.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Name two red flags and the drained wallet.
-    - State which evidence most strongly supported your conclusion, and why.
-    test_steps: 5
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-1-rangebox-first-steps:
-    lab_id: high-school-9-1-rangebox-first-steps
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites: []
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/01_First_Steps/
-    competency_ids:
-    - id: PROF-001
-      weight: 0.4
-    - id: PROF-004
-      weight: 0.35
-    - id: PROF-007
-      weight: 0.25
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-1-rangebox-first-steps.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Record the commands you ran, what each returned, and one thing you learned about the desktop.
-    test_steps: 3
-    flag_required: true
-    content_version: 2.5.3
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-2-rangebox-file-hunt:
-    lab_id: high-school-9-2-rangebox-file-hunt
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    prerequisites:
-    - high-school-9-1-rangebox-first-steps
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/02_File_Hunt/
-    competency_ids:
-    - id: PROF-001
-      weight: 0.4
-    - id: PROF-004
-      weight: 0.35
-    - id: PROF-007
-      weight: 0.25
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-2-rangebox-file-hunt.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Record the file inventory, the search command, and the path to the real token.
-    test_steps: 3
-    flag_required: true
-    content_version: 2.5.3
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-3-cyberchef-base64-basics:
-    lab_id: high-school-9-3-cyberchef-base64-basics
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 15
-    prerequisites:
-    - high-school-9-2-rangebox-file-hunt
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/03_CyberChef_Base64/
-    competency_ids:
-    - id: WEB-001
-      weight: 0.4
-    - id: WEB-002
-      weight: 0.3
-    - id: WEB-003
-      weight: 0.2
-    - id: WEB-004
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-3-cyberchef-base64-basics.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Answer the concept check that separates encoding from encryption.
-    test_steps: 3
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-4-cyberchef-caesar-shift:
-    lab_id: high-school-9-4-cyberchef-caesar-shift
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 15
-    prerequisites:
-    - high-school-9-3-cyberchef-base64-basics
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/04_CyberChef_Caesar/
-    competency_ids:
-    - id: WEB-001
-      weight: 0.4
-    - id: WEB-002
-      weight: 0.3
-    - id: WEB-003
-      weight: 0.2
-    - id: WEB-004
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-4-cyberchef-caesar-shift.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Answer the concept check that explains why ROT13 is not secure.
-    test_steps: 3
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-5-cyberchef-layered-message:
-    lab_id: high-school-9-5-cyberchef-layered-message
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites:
-    - high-school-9-4-cyberchef-caesar-shift
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/05_CyberChef_Layers/
-    competency_ids:
-    - id: WEB-001
-      weight: 0.4
-    - id: WEB-002
-      weight: 0.3
-    - id: WEB-003
-      weight: 0.2
-    - id: WEB-004
-      weight: 0.1
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-5-cyberchef-layered-message.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    test_steps: 3
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-6-read-the-link:
-    lab_id: high-school-9-6-read-the-link
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites:
-    - high-school-9-5-cyberchef-layered-message
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/06_Read_The_Link/
-    competency_ids:
-    - id: PROF-001
-      weight: 0.4
-    - id: PROF-004
-      weight: 0.35
-    - id: PROF-007
-      weight: 0.25
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-6-read-the-link.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Explain why the safe action is to navigate to the known site instead of clicking or replying.
-    test_steps: 5
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-7-know-the-file:
-    lab_id: high-school-9-7-know-the-file
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 20
-    prerequisites:
-    - high-school-9-6-read-the-link
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/07_Know_The_File/
-    competency_ids:
-    - id: PROF-001
-      weight: 0.4
-    - id: PROF-004
-      weight: 0.35
-    - id: PROF-007
-      weight: 0.25
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-7-know-the-file.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - Explain why the extension alone is not evidence of a file's type.
-    test_steps: 5
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
-  high-school-9-8-forwarded-message:
-    lab_id: high-school-9-8-forwarded-message
-    track: High School
-    difficulty: beginner
-    expected_duration_minutes: 25
-    prerequisites:
-    - high-school-9-7-know-the-file
-    workbook: wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/08_Forwarded_Message/
-    competency_ids:
-    - id: PROF-001
-      weight: 0.4
-    - id: PROF-004
-      weight: 0.35
-    - id: PROF-007
-      weight: 0.25
-    evidence:
-    - type: flag
-      weight: 0.35
-      source: lab.flag
-      validation: exact_match
-    - type: validation_step
-      weight: 0.35
-      source: platform/tester/manifests/high-school-9-8-forwarded-message.yaml
-      validation: all_steps_pass
-    - type: analyst_answer
-      weight: 0.2
-      source: workbook.analysis_questions
-      validation: rubric
-    - type: artifact
-      weight: 0.1
-      source: submitted_artifact
-      validation: rubric
-    prohibited_collection:
-    - keystrokes
-    - mouse_movement
-    - exhaustive_terminal_history
-    assessment_reliability:
-      level: medium
-      score: 0.65
-      evidence_completeness: medium
-      determinism: deterministic
-      independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
-    assessment_criteria:
-    - Submit the correct flag.
-    - Pass every automated test step in the lab manifest.
-    - 'Record two independent pieces of evidence: the lookalike URL that uses the userinfo trick, and the file extension that did not match the real file type.'
-    test_steps: 7
-    flag_required: true
-    content_version: 2.6.0
-    usage_rank: null
-    usage_completions: null
-    usage_source: null
-    review_status: reviewed
-    reviewed_at: '2026-11-28'
   identity-1-1-secure-authentication:
     lab_id: identity-1-1-secure-authentication
     track: Identity

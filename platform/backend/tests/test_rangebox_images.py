@@ -73,7 +73,7 @@ def test_rangebox_proxy_ip_is_not_the_docker_gateway():
 
     # Docker reserves .1 as the gateway on the proxy subnet. The desktop must
     # be reachable at a real container address, not the gateway.
-    proxy_ip = manager.get_rangebox_ip(214, "high-school-9-1-rangebox-first-steps")
+    proxy_ip = manager.get_rangebox_ip(214, "beginning-cybersecurity-1-1-rangebox-first-steps")
 
     assert proxy_ip == "10.200.214.2"
     assert not proxy_ip.endswith(".1")
@@ -84,6 +84,6 @@ def test_rangebox_proxy_ip_is_none_without_a_client():
     manager.client = None
 
     assert (
-        manager.get_rangebox_ip(214, "high-school-9-1-rangebox-first-steps")
+        manager.get_rangebox_ip(214, "beginning-cybersecurity-1-1-rangebox-first-steps")
         is None
     )

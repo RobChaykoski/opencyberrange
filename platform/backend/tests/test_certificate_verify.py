@@ -119,12 +119,12 @@ def test_public_certificate_verification(client, auth_headers, test_user, test_l
 def test_public_verification_accepts_compound_track_slug(
     client, auth_headers, test_user, test_lab, test_flag, db_session
 ):
-    """high-school-... certificates carry a hyphen in the track prefix."""
+    """beginning-cybersecurity-... certificates carry a hyphen in the track prefix."""
     test_user.certificates_public = True
     db_session.commit()
     track = Track(
-        name="High School Verification Test",
-        slug="high-school",
+        name="Beginning Cybersecurity Verification Test",
+        slug="beginning-cybersecurity",
         description="Test-only track",
         icon="brain",
         color="#8B5CF6",
@@ -137,8 +137,8 @@ def test_public_verification_accepts_compound_track_slug(
 
     level = Level(
         track_id=track.id,
-        level_number=12,
-        name="Compound Prefix Level",
+        level_number=1,
+        name="Beginning Level",
         description="Test-only level",
         sort_order=1,
     )
@@ -165,7 +165,7 @@ def test_public_verification_accepts_compound_track_slug(
         )
         assert issued.status_code == 200, issued.text
         certificate = issued.json()
-        assert certificate["certificate_id"].startswith("OCR-HIGH-SCH-")
+        assert certificate["certificate_id"].startswith("OCR-BEG-L01-")
 
         verified = client.get(
             f"/api/exercises/verify/certificate/{certificate['certificate_id']}"

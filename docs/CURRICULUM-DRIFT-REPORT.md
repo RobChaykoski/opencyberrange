@@ -22,7 +22,7 @@ The canonical definitions are in [Lab and content counts](COUNTS.md).
 |---|---:|---|---:|
 | AI | 3 | 1 | 3 |
 | Forensics | 5 | 1, 2, 3 | 5 |
-| High School | 18 | 9, 10, 11, 12 | 18 |
+| Beginning Cybersecurity | 18 | 9, 10, 11, 12 | 18 |
 | Identity | 3 | 1, 2 | 3 |
 | Linux | 37 | 1, 2, 3, 4, 5, 9 | 30 |
 | Malware | 10 | 1, 2 | 10 |

@@ -25,7 +25,7 @@ Declared tools by frequency: `browser` 42, `terminal` 37, `curl` 28,
 `phone` 3, `mbpoll` 3, then single-lab tools including `volatility3`,
 `clamscan`, `ghidra`, `oletools`, `exiv2`, `snap7`, `zsteg`, `arkime`, `zap`.
 
-Coverage by track: High School 18/46, OSINT 10/30, Malware 8/40,
+Coverage by track: Beginning Cybersecurity 18/46, OSINT 10/30, Malware 8/40,
 Metasploit 8/8, Software Security 6/14, AI 5/11, OT 5/17, Identity 4/12,
 Forensics 3/12, Network 2/10, Web 2/7.
 
@@ -65,7 +65,7 @@ They are reported but not checked against the image.
 
 The Windows and Linux tracks were backfilled from the commands in their
 workbook pages, so coverage is now **154 of 223 labs**. The remaining 69 are
-mostly High School, OSINT, Malware, and AI pages that do not yet list enough
+mostly Beginning Cybersecurity, OSINT, Malware, and AI pages that do not yet list enough
 command evidence for an automatic proposal; they are recorded in
 `docs/lab-tools-baseline.txt`.
 

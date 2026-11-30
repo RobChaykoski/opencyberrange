@@ -1,0 +1,173 @@
+site_name: "SWOCTS Cyber Range - Beginning Cybersecurity"
+site_description: "A beginner-only cybersecurity pathway with staged RangeBox, command-line, network, and defensive-evidence skills in the SWOCTS Cyber Range"
+site_url: ""
+docs_dir: Workbook
+exclude_docs: |
+  IOT-SECURITY-REFERENCES.md
+  CH01_Enumeration/**
+  CH02_SMB_Reconnaissance/**
+  CH03_SMB_Credential_Attacks/**
+  CH04_RDP_Exploitation/**
+  CH05_WinRM_Exploitation/**
+  CH06_MSSQL_Exploitation/**
+  CH07_LDAP_Enumeration/**
+  CH08_Credential_Reuse/**
+  CH09_Assessment/**
+  CH_AI01_AI_Foundations/**
+  CH_FOR01_Memory_Forensics/**
+  CH_FOR02_Network_Forensics/**
+  CH_FOR03_Live_Memory/**
+  CH_FOR03_Topology_Forensics/**
+  CH_IAM01_Identity_And_Access/**
+  CH_LIN01B_Network_Discovery/**
+  CH_LIN01_Linux_Service_Enumeration/**
+  CH_LIN02B_SMB_SNMP/**
+  CH_LIN02_SSH_Authentication/**
+  CH_LIN03B_Privilege_Hashes/**
+  CH_LIN03_SSH_Post_Exploitation/**
+  CH_LIN04_Lateral_Movement/**
+  CH_LIN05_Detection/**
+  CH_LIN09_Assessments/**
+  CH_MAL01_Malware_Fundamentals/**
+  CH_MAL02_Executable_Analysis/**
+  CH_MAL03_Detection_And_Triage/**
+  CH_MSF00_Track_Introduction/**
+  CH_MSF01_Framework_Fundamentals/**
+  CH_MSF02_Exploitation_and_Post_Exploitation/**
+  CH_N0_Network_Foundations/**
+  CH_NET01B_Traffic_And_Logs/**
+  CH_NET01_Log_Analysis/**
+  CH_NET02_PCAP_Forensics/**
+  CH_NET12_Device_Topology/**
+  CH_NETSY12_Firewalls/**
+  CH_OSINT01_OSINT_Foundations/**
+  CH_OSINT02_Mobile_OSINT/**
+  CH_OT01_Modbus_Fundamentals/**
+  CH_OT02_S7comm_Data_Blocks/**
+  CH_SWSEC_Software_Security/**
+  CH_WEB01B_Advanced_Recon/**
+  CH_WEB01_Web_Reconnaissance/**
+  CH_WEB02B_API_And_Injection/**
+  CH_WEB02_Web_Exploitation/**
+  CH_WEB03_Advanced_Exploitation/**
+  CH_WIN10_AD_Authentication/**
+  CH_AI02_Agentic_AI_Security/**
+  CH_OSINT03_Canary_And_Deception/**
+  CH_SWSEC_Karate_API_Testing/**
+  CH_WEB11_AppSec_Pathway/**
+  CH_WIN11_AD_Pathway/**
+site_dir: _site_beginning
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted styles.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "BEG01 -- RangeBox Foundations":
+    - Introduction: CH_BC01_RangeBox_Foundations/00_Introduction.md
+    - "Exercise 1.1 -- Signing In and Opening RangeBox": CH_BC01_RangeBox_Foundations/01_First_Steps.md
+    - "Exercise 1.2 -- File Hunt": CH_BC01_RangeBox_Foundations/02_File_Hunt.md
+    - "Exercise 1.3 -- CyberChef: Base64": CH_BC01_RangeBox_Foundations/03_CyberChef_Base64.md
+    - "Exercise 1.4 -- CyberChef: Caesar Shift": CH_BC01_RangeBox_Foundations/04_CyberChef_Caesar.md
+    - "Exercise 1.5 -- CyberChef: Two Layers": CH_BC01_RangeBox_Foundations/05_CyberChef_Layers.md
+    - "Exercise 1.6 -- Read the Link": CH_BC01_RangeBox_Foundations/06_Read_The_Link.md
+    - "Exercise 1.7 -- Know the File": CH_BC01_RangeBox_Foundations/07_Know_The_File.md
+    - "Exercise 1.8 -- Capstone: The Forwarded Message": CH_BC01_RangeBox_Foundations/08_Forwarded_Message.md
+    - "Extra Practice":
+      - "Desktop and Window Basics": CH_BC01_RangeBox_Foundations/02_RangeBox_Desktop_and_Window_Basics.md
+      - "Terminal Foundations": CH_BC01_RangeBox_Foundations/03_Terminal_Foundations.md
+      - "Files, Folders, and Paths": CH_BC01_RangeBox_Foundations/04_Files_Folders_and_Paths.md
+      - "Internet and Network Basics": CH_BC01_RangeBox_Foundations/05_Internet_and_Network_Basics.md
+      - "Target and Connectivity Check": CH_BC01_RangeBox_Foundations/06_Target_and_Connectivity_Check.md
+      - "Basic Command Practice": CH_BC01_RangeBox_Foundations/07_Basic_Command_Practice.md
+      - "Cyber Ethics, Privacy, and Digital Citizenship": CH_BC01_RangeBox_Foundations/08_Cyber_Ethics_Privacy_and_Digital_Citizenship.md
+    - "Reference":
+      - "Troubleshooting and Safe Exit": CH_BC01_RangeBox_Foundations/09_RangeBox_Troubleshooting_and_Safe_Exit.md
+    - "Chapter Review": CH_BC01_RangeBox_Foundations/10_Chapter_Review.md
+  - "BEG02 -- Command Line, Files, and Networks":
+    - Introduction: CH_BC02_Command_Line_Files_Networks/00_Introduction.md
+    - "Exercise 2.1 -- Network Communication and Ports": CH_BC02_Command_Line_Files_Networks/05_Network_Communication_and_Ports.md
+    - "Exercise 2.2 -- Browser and Source": CH_BC02_Command_Line_Files_Networks/02_Browser_and_Source.md
+    - "Exercise 2.3 -- Dissect an Email": CH_BC02_Command_Line_Files_Networks/03_Email_Metadata.md
+    - "Exercise 2.4 -- MFA and the Lost Phone": CH_BC02_Command_Line_Files_Networks/04_MFA_Lost_Phone.md
+    - "Exercise 2.5 -- Logs and Event Review": CH_BC02_Command_Line_Files_Networks/07_Logs_and_Event_Review.md
+    - "Exercise 2.6 -- Guided Cybersecurity Challenge": CH_BC02_Command_Line_Files_Networks/09_Guided_Cybersecurity_Challenge.md
+    - "Extra Practice":
+      - "RangeBox Review and Preflight": CH_BC02_Command_Line_Files_Networks/01_RangeBox_Review_and_Preflight.md
+      - "Command Line Fluency": CH_BC02_Command_Line_Files_Networks/02_Command_Line_Fluency.md
+      - "Files, Permissions, and Ownership": CH_BC02_Command_Line_Files_Networks/03_Files_Permissions_and_Ownership.md
+      - "Processes, Services, and Applications": CH_BC02_Command_Line_Files_Networks/04_Processes_Services_and_Applications.md
+      - "Introductory Service Enumeration": CH_BC02_Command_Line_Files_Networks/06_Introductory_Service_Enumeration.md
+      - "Evidence Notes and Technical Communication": CH_BC02_Command_Line_Files_Networks/08_Evidence_Notes_and_Technical_Communication.md
+    - "Reference":
+      - "Troubleshooting, Reset, and Safe Exit": CH_BC02_Command_Line_Files_Networks/10_Troubleshooting_Reset_and_Safe_Exit.md
+    - "Chapter Review": CH_BC02_Command_Line_Files_Networks/11_Chapter_Review.md
+  - "BEG03 -- Defensive Evidence":
+    - Introduction: CH_BC03_Defensive_Evidence/00_Introduction.md
+    - "Exercise 3.1 -- Log Detective": CH_BC03_Defensive_Evidence/01_Log_Detective.md
+    - "Exercise 3.2 -- Media Provenance": CH_BC03_Defensive_Evidence/02_Media_Provenance.md
+    - "Chapter Review": CH_BC03_Defensive_Evidence/03_Chapter_Review.md
+  - "BEG04 -- Applied Challenges":
+    - Introduction: CH_BC04_Applied_Challenges/00_Introduction.md
+    - "Exercise 4.1 -- DevFest Community Portal": CH_BC04_Applied_Challenges/01_DevFest_Community_Portal.md
+    - "Exercise 4.2 -- Crypto Rug Pull": CH_BC04_Applied_Challenges/02_Crypto_Rug_Pull.md
+    - "Chapter Review": CH_BC04_Applied_Challenges/03_Chapter_Review.md

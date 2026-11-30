@@ -210,7 +210,7 @@ Production also runs Release 5 (`v5.17.2`); see the deployment record in
 - `/api/version` = **5**, release name **Release 5 (Powered by OpenCyberRange)**.
 - Platform initialization imported **179 labs** and **12 tracks**.
 - Ten randomly selected labs passed validation and API discoverability:
-  High School, AI, Windows, Malware, Web, Identity, OSINT, Linux, Forensics,
+  Beginning Cybersecurity, AI, Windows, Malware, Web, Identity, OSINT, Linux, Forensics,
   and OT.
 - Authenticated page pass: dashboard, exercises, workbooks, courses, profile,
   admin users, admin settings, and the Wiki settings tab.
@@ -237,7 +237,7 @@ Production also runs Release 5 (`v5.17.2`); see the deployment record in
   and admin settings review.
 - `opencyberrange-software-security` — safe-URL bindings and the security delta
   review.
-- `opencyberrange-inclusive-curriculum` — minor-account and high-school framing.
+- `opencyberrange-inclusive-curriculum` — minor-account and beginning-cybersecurity framing.
 - `opencyberrange-learning-impact` — analytics and retention planning.
 - `opencyberrange-course-content-management` — course/lab relationship checks.
 - `opencyberrange-ha-architecture` and `opencyberrange-program-management` —

@@ -15,7 +15,7 @@ counts are from the contract overrides.
 | Linux | 37 | 6 | 31 |
 | Web | 26 | 1 | 25 |
 | Network | 22 | 2 | 20 |
-| High School | 18 | 0 | 18 |
+| Beginning Cybersecurity | 18 | 0 | 18 |
 | Malware | 10 | 0 | 10 |
 | OSINT | 9 | 0 | 9 |
 | Metasploit | 8 | 0 | 8 |
@@ -74,7 +74,7 @@ Ranked by `3 x completions + 2 x assignments + sessions` on production.
 |---:|---|---|---:|---:|---:|
 | 1 | `software-security-1-1-hidden-export-route` | Software Security | 3 | 1 | 7 |
 | 2 | `ai-1-1-prompt-injection-basics` | AI | 2 | 1 | 6 |
-| 3 | `high-school-9-1-rangebox-first-steps` | High School | 1 | 1 | 5 |
+| 3 | `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | 1 | 1 | 5 |
 | 4 | `linux-2-1-ssh-basic-login` | Linux | 1 | 1 | 5 |
 | 5 | `web-1-2-technology-identification` | Web | 2 | 1 | 1 |
 | 6 | `windows-3-4-smb-username-enumeration-and-brute-force` | Windows | 2 | 1 | 1 |
@@ -84,7 +84,7 @@ Ranked by `3 x completions + 2 x assignments + sessions` on production.
 | 10 | `malware-1-1-eicar-triage` | Malware | 1 | 1 | 2 |
 | 11 | `osint-1-1-public-footprint` | OSINT | 1 | 1 | 2 |
 | 12 | `web-1-4-header-analysis` | Web | 1 | 1 | 2 |
-| 13 | `high-school-12-1-devfest-community-portal` | High School | 1 | 1 | 1 |
+| 13 | `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | 1 | 1 | 1 |
 | 14 | `osint-2-1-source-code-intelligence` | OSINT | 1 | 1 | 1 |
 | 15 | `windows-6-2-mssql-version-and-instance-enumeration` | Windows | 1 | 1 | 1 |
 | 16 | `forensics-1-1-windows-memory-volatility` | Forensics | 0 | 1 | 3 |
@@ -127,7 +127,7 @@ Ranked by `3 x completions + 2 x assignments + sessions` on production.
 | 2-3 | Top 30 pending by usage | Clear the highest-use labs |
 | 4-6 | Windows remainder (48 pending) | Track complete |
 | 7-8 | Linux (31) and Network (20) | Track complete |
-| 9-10 | Web (25), High School (18) | Track complete |
+| 9-10 | Web (25), Beginning Cybersecurity (18) | Track complete |
 | 11-12 | Malware, OSINT, Metasploit, AI, Forensics, OT, Identity, Software Security | Track complete |
 
 ## Progress record

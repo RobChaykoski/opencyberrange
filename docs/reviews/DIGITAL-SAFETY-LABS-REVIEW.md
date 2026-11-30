@@ -1,17 +1,17 @@
 # Digital-safety and email labs: design, student-tester, and curriculum review
 
 Date: **2026-11-10**
-Scope: four new High School labs, their workbook pages, and the shared target
+Scope: four new Beginning Cybersecurity labs, their workbook pages, and the shared target
 changes that support them.
 
 ## Sample
 
 | Lab | Track / level | Difficulty | Estimated time | Target mode |
 |---|---|---|---|---|
-| `high-school-9-6-read-the-link` | High School / Grade 9 | beginner | 20 min | Lookalike link and encoded path |
-| `high-school-9-7-know-the-file` | High School / Grade 9 | beginner | 20 min | Disguised ZIP archive |
-| `high-school-9-8-forwarded-message` | High School / Grade 9 | beginner | 25 min | Link + file capstone |
-| `high-school-10-3-email-metadata` | High School / Grade 10 | beginner | 25 min | Raw email headers |
+| `beginning-cybersecurity-1-6-read-the-link` | Beginning Cybersecurity / Level 1 | beginner | 20 min | Lookalike link and encoded path |
+| `beginning-cybersecurity-1-7-know-the-file` | Beginning Cybersecurity / Level 1 | beginner | 20 min | Disguised ZIP archive |
+| `beginning-cybersecurity-1-8-forwarded-message` | Beginning Cybersecurity / Level 1 | beginner | 25 min | Link + file capstone |
+| `beginning-cybersecurity-2-3-email-metadata` | Beginning Cybersecurity / Level 2 | beginner | 25 min | Raw email headers |
 
 Environment: static lab validation, in-process target smoke tests, workbook
 review, and documentation checks. No live RangeBox desktop session or live
@@ -31,9 +31,9 @@ live learner walkthrough is recorded.
 
 ## Design decisions
 
-- **A coherent unit, not four unrelated topics.** Grade 9 moves from decoding
+- **A coherent unit, not four unrelated topics.** Level 1 moves from decoding
   data (CyberChef) to making a decision about a link, then a file, then a
-  capstone that combines both. Grade 10 moves from HTTP headers and page source
+  capstone that combines both. Level 2 moves from HTTP headers and page source
   to message headers.
 - **Scaffolding fades.** The link and file labs teach one habit each. The
   capstone does not introduce a new tool; it asks the learner to choose and
@@ -102,7 +102,7 @@ live learner walkthrough is recorded.
   workbook links agree across `lab.yaml`, the workbook pages, and
   `Workbook/COVERAGE.md`.
 - Hints scaffold concept, observation, and answer; none contains the real flag.
-- `Workbook/COVERAGE.md` regenerated: High School now reports **13** labs with
+- `Workbook/COVERAGE.md` regenerated: Beginning Cybersecurity now reports **18** labs with
   workbooks and the total is **147**.
 
 ## Findings
@@ -118,7 +118,7 @@ None.
    desktop, and real learner completion were not exercised in a browser
    session. Record a live walkthrough before calling the timings final.
 2. **CyberChef remains an external dependency for two browser-only paths.**
-   The Grade 9 link and capstone labs use CyberChef's URL Decode operation. If a
+   The Level 1 link and capstone labs use CyberChef's URL Decode operation. If a
    deployment blocks the public CyberChef site, the learner needs an approved
    local copy or the Python fallback in the workbook.
 3. **Synthetic email headers are simplified.** Real messages vary in header
@@ -146,7 +146,7 @@ None.
 
 ## Not verified
 
-- Live browser rendering of the Grade 9 and Grade 10 lab cards and workbook
+- Live browser rendering of the Level 1 and Level 2 lab cards and workbook
   navigation.
 - RangeBox access to the public CyberChef site on a restricted network.
 - Actual learner completion time and the capstone verdict quality with a real

@@ -26,12 +26,12 @@ user.
 - Watch for: password rules, approval wait, not knowing what a flag is.
 - Lab: `linux-1-1-ssh-service-detection`.
 
-## High school student
+## Minor participant
 
-- Grades 9-12; minor-safe stream; guardian consent and facilitator present.
+- Beginners; minor-safe stream; guardian consent and facilitator present.
 - Expected friction: account rules, browser lab, reading the brief.
 - Watch for: age gate, privacy acknowledgment, no live target.
-- Lab: a High School lab from the minor-safe stream. Do not use a live OSINT
+- Lab: a Beginning Cybersecurity lab from the minor-safe stream. Do not use a live OSINT
   extension or a real person.
 
 ## Security professional

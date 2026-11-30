@@ -12,6 +12,7 @@ evidence notes, analytics, assessment reports, and PDF output.
 | **Lab** | A self-contained practice environment with one or more targets, services, and exercises. A lab is launched from the exercise panel. |
 | **Chapter** | A curated group of exercises and labs around one topic. A chapter has a stable display identifier such as WIN01 or NET02. |
 | **Track** | A themed pathway made of chapters, levels, exercises, and labs, such as Windows Penetration Testing or OSINT. |
+| **Flagship role** | One of five anchor roles with the deepest curriculum coverage. Flagship is a content label, not a ranking; every role is selectable and scored the same way. |
 | **RangeBox** | The browser-delivered Linux practice desktop provided by the platform. It is the workstation where terminal and browser activities run. |
 | **Target** | The specific host, service, or asset assigned to an exercise. Only the target shown in that exercise is authorized. |
 | **Host** | A device, container, or virtual machine on a network with an address. |

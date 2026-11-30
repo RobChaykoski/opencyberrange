@@ -43,7 +43,7 @@ credible simulation, a rubric, and evidence.
 
 ```text
 Year 1 foundations
-  network, Linux, Windows, web, high-school, digital safety
+  network, Linux, Windows, web, beginning-cybersecurity, digital safety
       |
 Year 2 pathways
   detection, IR, identity, cloud, automation, GRC, architecture

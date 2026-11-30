@@ -95,7 +95,7 @@ show the evidence, not only the pathway name.
 
 ```text
 Foundations
-  network, Linux, Windows, web, high-school
+  network, Linux, Windows, web, beginning-cybersecurity
       |
 Pathways
   detection, IR, identity, cloud, AI governance, supply chain, GRC, architecture

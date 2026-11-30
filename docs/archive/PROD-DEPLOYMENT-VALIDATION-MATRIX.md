@@ -49,7 +49,7 @@ notes.
 | P5 | Production-shaped host rehearsal | Yes | PASS | Production `<prod-host-ip>`: migrations `0008 -> 0014`, 169 labs, healthy containers, backup, integrity, and profile checks |
 | P6 | Email delivery | Yes | PASS | Mailpit sink on the compose network; `/api/settings/mail/test` delivered "SWOCTS Cyber Range mail test" to admin@example.com |
 | P7 | WireGuard / Peer Manager | Yes | PASS | Hardened build on `172.17.0.1:5000`; `/peers` returns 401 without a key and 200 with the backend key; `preshared_key` nulled |
-| P8 | RangeBox desktop launch | Yes | PASS | Spawned session 497 (`high-school-9-1-rangebox-first-steps`): running in 15s, RangeBox and portal containers up, stop initiated |
+| P8 | RangeBox desktop launch | Yes | PASS | Spawned session 497 (`beginning-cybersecurity-1-1-rangebox-first-steps`): running in 15s, RangeBox and portal containers up, stop initiated |
 | P9 | Exhaustive button/flow E2E | No | PARTIAL | Route-level Playwright smoke passed; not every button |
 | P10 | Dependency/image digest pinning | No | PARTIAL | Base images remain tag-pinned; digests reported at runtime |
 

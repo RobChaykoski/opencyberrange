@@ -31,7 +31,7 @@ tracks:
     domains: [LIN, NET, TH, IR, SOC]
   software-security:
     domains: [WEB, PROF]
-  high-school:
+  beginning-cybersecurity:
     domains: [NET, LIN, WIN, WEB, OSINT, PROF]
 
 # Chapter-level mapping. IDs follow the workbook chapter display IDs.

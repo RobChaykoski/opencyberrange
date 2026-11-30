@@ -110,7 +110,7 @@ Current mappings:
 | web, software-security | OWASP Top 10 |
 | ai | OWASP Top 10 for LLM Applications |
 | identity, windows | Microsoft SC-900 |
-| high-school | ISC2 Certified in Cybersecurity |
+| beginning-cybersecurity | ISC2 Certified in Cybersecurity |
 | forensics, malware, osint, ot | CompTIA CySA+ |
 
 Broad Security+ items remain available to pathways that list the track when a

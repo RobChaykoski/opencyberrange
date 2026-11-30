@@ -244,7 +244,7 @@ def test_hidden_source_whisperer_awarded(
 def test_hidden_devfest_ghost_custom_trigger(
     client, auth_headers, test_user, test_lab, test_flag, osint_course, db_session
 ):
-    test_lab.slug = "high-school-12-1-devfest-community-portal"
+    test_lab.slug = "beginning-cybersecurity-4-1-devfest-community-portal"
     db_session.commit()
 
     definition = CustomAchievement(
@@ -384,13 +384,13 @@ def test_global_achievement_without_course(
             "forensics-2-1-voip-call-reconstruction",
             {"voice_from_the_wire", "sip_whisperer"},
         ),
-        ("high-school-9-1-rangebox-first-steps", {"rangebox_rookie"}),
-        ("high-school-9-2-rangebox-file-hunt", {"file_hunter"}),
-        ("high-school-10-1-rangebox-network-basics", {"header_hunter"}),
-        ("high-school-10-2-rangebox-browser-and-source", {"source_sleuth"}),
-        ("high-school-10-5-rangebox-log-review", {"log_reviewer"}),
-        ("high-school-10-6-rangebox-beginner-challenge", {"evidence_explorer"}),
-        ("high-school-11-1-rangebox-log-detective", {"log_detective"}),
+        ("beginning-cybersecurity-1-1-rangebox-first-steps", {"rangebox_rookie"}),
+        ("beginning-cybersecurity-1-2-rangebox-file-hunt", {"file_hunter"}),
+        ("beginning-cybersecurity-2-1-rangebox-network-basics", {"header_hunter"}),
+        ("beginning-cybersecurity-2-2-rangebox-browser-and-source", {"source_sleuth"}),
+        ("beginning-cybersecurity-2-5-rangebox-log-review", {"log_reviewer"}),
+        ("beginning-cybersecurity-2-6-rangebox-beginner-challenge", {"evidence_explorer"}),
+        ("beginning-cybersecurity-3-1-rangebox-log-detective", {"log_detective"}),
     ],
 )
 def test_new_lab_badges_awarded(
@@ -428,22 +428,22 @@ def test_collection_badges_for_new_tracks(
     from app.models import FlagAttempt, LabCompletion
 
     rangebox_slugs = (
-        "high-school-9-1-rangebox-first-steps",
-        "high-school-9-2-rangebox-file-hunt",
-        "high-school-10-1-rangebox-network-basics",
-        "high-school-10-2-rangebox-browser-and-source",
+        "beginning-cybersecurity-1-1-rangebox-first-steps",
+        "beginning-cybersecurity-1-2-rangebox-file-hunt",
+        "beginning-cybersecurity-2-1-rangebox-network-basics",
+        "beginning-cybersecurity-2-2-rangebox-browser-and-source",
     )
     forensics_slugs = (
         "forensics-1-1-windows-memory-volatility",
         "forensics-2-1-voip-call-reconstruction",
     )
     stage2_slugs = (
-        "high-school-10-1-rangebox-network-basics",
-        "high-school-10-2-rangebox-browser-and-source",
-        "high-school-10-3-email-metadata",
-        "high-school-10-4-mfa-lost-phone",
-        "high-school-10-5-rangebox-log-review",
-        "high-school-10-6-rangebox-beginner-challenge",
+        "beginning-cybersecurity-2-1-rangebox-network-basics",
+        "beginning-cybersecurity-2-2-rangebox-browser-and-source",
+        "beginning-cybersecurity-2-3-email-metadata",
+        "beginning-cybersecurity-2-4-mfa-lost-phone",
+        "beginning-cybersecurity-2-5-rangebox-log-review",
+        "beginning-cybersecurity-2-6-rangebox-beginner-challenge",
     )
     extra_slugs = list(dict.fromkeys(
         rangebox_slugs[1:] + forensics_slugs + stage2_slugs

@@ -1,15 +1,15 @@
 # CyberChef labs: student-tester and curriculum review
 
 Date: **2026-11-10**
-Scope: three new High School / Grade 9 CyberChef labs and their workbook pages.
+Scope: three new Beginning Cybersecurity / Level 1 CyberChef labs and their workbook pages.
 
 ## Sample
 
 | Lab | Difficulty | Estimated time | Target mode |
 |---|---|---|---|
-| `high-school-9-3-cyberchef-base64-basics` | beginner | 15 min | Base64 message |
-| `high-school-9-4-cyberchef-caesar-shift` | beginner | 15 min | ROT13 message |
-| `high-school-9-5-cyberchef-layered-message` | beginner | 20 min | Base64 + ROT13 |
+| `beginning-cybersecurity-1-3-cyberchef-base64-basics` | beginner | 15 min | Base64 message |
+| `beginning-cybersecurity-1-4-cyberchef-caesar-shift` | beginner | 15 min | ROT13 message |
+| `beginning-cybersecurity-1-5-cyberchef-layered-message` | beginner | 20 min | Base64 + ROT13 |
 
 Environment: static lab validation, local target smoke test, workbook review, and
 platform UI review. No live RangeBox desktop session was recorded.
@@ -60,8 +60,8 @@ None.
 ### Suggestions
 
 - Record a short live walkthrough for each lab to confirm the estimated times.
-- If the programme is not high-school-based, assign these labs through a course
-  rather than relying on the High School track label.
+- If the programme is not beginning-cybersecurity-based, assign these labs through a course
+  rather than relying on the Beginning Cybersecurity track label.
 
 ## Cross-lab themes
 

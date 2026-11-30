@@ -3462,7 +3462,7 @@ def discover_labs(
                 continue
 
             # Parse the same way the discovery script does, so compound track
-            # slugs such as high-school and software-security resolve correctly.
+            # slugs such as beginning-cybersecurity and software-security resolve correctly.
             track_slug, level_num, lab_num = parse_lab_slug(lab_dirname)
             if not track_slug:
                 errors.append(f"Cannot parse: {lab_dirname}")

@@ -35,8 +35,8 @@ LAB_SLUGS = (
     "ai-1-1-prompt-injection-basics",
     "ai-1-3-indirect-prompt-injection",
     # Afternoon pathway labs
-    "high-school-10-1-rangebox-network-basics",
-    "high-school-11-1-rangebox-log-detective",
+    "beginning-cybersecurity-2-1-rangebox-network-basics",
+    "beginning-cybersecurity-3-1-rangebox-log-detective",
     "ot-1-1-modbus-register-analysis",
 )
 SPONSORS = (

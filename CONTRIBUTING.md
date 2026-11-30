@@ -106,7 +106,7 @@ To contribute an exercise:
 5. Submit a pull request or upload the ZIP via the Instructor Panel.
 
 Available track slugs include `windows`, `linux`, `web`, `network`, `malware`,
-`ot`, `ai`, `osint`, `high-school`, and `software-security`. AI labs use
+`ot`, `ai`, `osint`, `beginning-cybersecurity`, and `software-security`. AI labs use
 `category: ai` and must follow the safety rules in the AI Hacking workbook:
 deterministic mock targets, no real model keys, no external network dependency
 for the core solve path, and no real personal data, credentials, or malware.

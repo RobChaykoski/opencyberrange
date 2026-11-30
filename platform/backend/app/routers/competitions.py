@@ -258,7 +258,7 @@ def _lab_payload(row: CompetitionLab) -> dict:
     # High-school content is one track of lessons, not a numbered level ladder.
     # Grade 12 material is a special lesson inside it. Neither should read as
     # "Level 12" anywhere a student sees it.
-    is_high_school = bool(track and track.slug == "high-school")
+    is_high_school = bool(track and track.slug == "beginning-cybersecurity")
     special = bool(level and "grade 12" in (level.name or "").lower())
     if is_high_school:
         level_label = None

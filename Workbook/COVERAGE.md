@@ -7,8 +7,8 @@ links.
 | Track | Labs with workbook |
 |---|---:|
 | AI | 5 |
+| Beginning Cybersecurity | 18 |
 | Forensics | 5 |
-| High School | 18 |
 | Identity | 4 |
 | Linux | 30 |
 | Malware | 10 |
@@ -30,29 +30,29 @@ links.
 | AI | Poisoned Vendor Report and TrailGuard AI Agent Hijacking (`ai-2-1-agent-hijacking`) | `wiki/range/ai/CH_AI02_Agentic_AI_Security/01_Agent_Hijacking/` |
 | AI | Prompt Injection Basics (`ai-1-1-prompt-injection-basics`) | `wiki/range/ai/CH_AI01_AI_Foundations/01_Prompt_Injection_Basics/` |
 | AI | Shadow Deputy: Multi-Agent Privilege Escalation Capstone (`ai-2-2-multi-agent-privilege-escalation`) | `wiki/range/ai/CH_AI02_Agentic_AI_Security/03_Shadow_Deputy_Capstone/` |
+| Beginning Cybersecurity | Capstone: The Forwarded Message (`beginning-cybersecurity-1-8-forwarded-message`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/08_Forwarded_Message/` |
+| Beginning Cybersecurity | Community Dev Day Portal (`beginning-cybersecurity-4-1-devfest-community-portal`) | `wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/01_DevFest_Community_Portal/` |
+| Beginning Cybersecurity | Crypto Rug Pull: Follow the Liquidity (`beginning-cybersecurity-4-2-crypto-rug-pull`) | `wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/02_Crypto_Rug_Pull/` |
+| Beginning Cybersecurity | CyberChef: Decode a Base64 Message (`beginning-cybersecurity-1-3-cyberchef-base64-basics`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/03_CyberChef_Base64/` |
+| Beginning Cybersecurity | CyberChef: Peel Back Two Layers (`beginning-cybersecurity-1-5-cyberchef-layered-message`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/05_CyberChef_Layers/` |
+| Beginning Cybersecurity | CyberChef: Read a Caesar Shift (`beginning-cybersecurity-1-4-cyberchef-caesar-shift`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/04_CyberChef_Caesar/` |
+| Beginning Cybersecurity | Dissect an Email (`beginning-cybersecurity-2-3-email-metadata`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/03_Email_Metadata/` |
+| Beginning Cybersecurity | Know the File Before You Open It (`beginning-cybersecurity-1-7-know-the-file`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/07_Know_The_File/` |
+| Beginning Cybersecurity | MFA and the Lost Phone (`beginning-cybersecurity-2-4-mfa-lost-phone`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/04_MFA_Lost_Phone/` |
+| Beginning Cybersecurity | Media Provenance: Is It Real? (`beginning-cybersecurity-3-2-media-provenance`) | `wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/02_Media_Provenance/` |
+| Beginning Cybersecurity | RangeBox Beginner Challenge (`beginning-cybersecurity-2-6-rangebox-beginner-challenge`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/09_Guided_Cybersecurity_Challenge/` |
+| Beginning Cybersecurity | RangeBox Browser and Source (`beginning-cybersecurity-2-2-rangebox-browser-and-source`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/02_Browser_and_Source/` |
+| Beginning Cybersecurity | RangeBox File Hunt (`beginning-cybersecurity-1-2-rangebox-file-hunt`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/02_File_Hunt/` |
+| Beginning Cybersecurity | RangeBox First Steps (`beginning-cybersecurity-1-1-rangebox-first-steps`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/01_First_Steps/` |
+| Beginning Cybersecurity | RangeBox Log Detective (`beginning-cybersecurity-3-1-rangebox-log-detective`) | `wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/01_Log_Detective/` |
+| Beginning Cybersecurity | RangeBox Log Review (`beginning-cybersecurity-2-5-rangebox-log-review`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/07_Logs_and_Event_Review/` |
+| Beginning Cybersecurity | RangeBox Network Basics (`beginning-cybersecurity-2-1-rangebox-network-basics`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/05_Network_Communication_and_Ports/` |
+| Beginning Cybersecurity | Read the Link Before You Click (`beginning-cybersecurity-1-6-read-the-link`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/06_Read_The_Link/` |
 | Forensics | Live Linux Memory Acquisition (`forensics-3-1-live-linux-memory`) | `wiki/range/forensics/CH_FOR03_Live_Memory/01_Live_Linux_Memory/` |
 | Forensics | Topology Forensics - Guided Path Reconstruction (`forensics-2-2-topology-forensics-guided`) | `wiki/range/forensics/CH_FOR03_Topology_Forensics/01_Guided_Path/` |
 | Forensics | Topology Forensics - Independent Path Reconstruction (`forensics-2-3-topology-forensics-independent`) | `wiki/range/forensics/CH_FOR03_Topology_Forensics/02_Independent_Path/` |
 | Forensics | VoIP Call Reconstruction (`forensics-2-1-voip-call-reconstruction`) | `wiki/range/forensics/CH_FOR02_Network_Forensics/01_VoIP_Call_Reconstruction/` |
 | Forensics | Windows Memory Analysis with Volatility (`forensics-1-1-windows-memory-volatility`) | `wiki/range/forensics/CH_FOR01_Memory_Forensics/01_Windows_Memory_Volatility/` |
-| High School | Capstone: The Forwarded Message (`high-school-9-8-forwarded-message`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/08_Forwarded_Message/` |
-| High School | Community Dev Day Portal (`high-school-12-1-devfest-community-portal`) | `wiki/range/high-school/CH_HS12_Grade_12_Applied_Cybersecurity/01_DevFest_Community_Portal/` |
-| High School | Crypto Rug Pull: Follow the Liquidity (`high-school-12-2-crypto-rug-pull`) | `wiki/range/high-school/CH_HS12_Grade_12_Applied_Cybersecurity/02_Crypto_Rug_Pull/` |
-| High School | CyberChef: Decode a Base64 Message (`high-school-9-3-cyberchef-base64-basics`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/03_CyberChef_Base64/` |
-| High School | CyberChef: Peel Back Two Layers (`high-school-9-5-cyberchef-layered-message`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/05_CyberChef_Layers/` |
-| High School | CyberChef: Read a Caesar Shift (`high-school-9-4-cyberchef-caesar-shift`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/04_CyberChef_Caesar/` |
-| High School | Dissect an Email (`high-school-10-3-email-metadata`) | `wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/03_Email_Metadata/` |
-| High School | Know the File Before You Open It (`high-school-9-7-know-the-file`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/07_Know_The_File/` |
-| High School | MFA and the Lost Phone (`high-school-10-4-mfa-lost-phone`) | `wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/04_MFA_Lost_Phone/` |
-| High School | Media Provenance: Is It Real? (`high-school-11-2-media-provenance`) | `wiki/range/high-school/CH_HS11_Grade_11_Defensive_Security/02_Media_Provenance/` |
-| High School | RangeBox Beginner Challenge (`high-school-10-6-rangebox-beginner-challenge`) | `wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/09_Guided_Cybersecurity_Challenge/` |
-| High School | RangeBox Browser and Source (`high-school-10-2-rangebox-browser-and-source`) | `wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/02_Browser_and_Source/` |
-| High School | RangeBox File Hunt (`high-school-9-2-rangebox-file-hunt`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/02_File_Hunt/` |
-| High School | RangeBox First Steps (`high-school-9-1-rangebox-first-steps`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/01_First_Steps/` |
-| High School | RangeBox Log Detective (`high-school-11-1-rangebox-log-detective`) | `wiki/range/high-school/CH_HS11_Grade_11_Defensive_Security/01_Log_Detective/` |
-| High School | RangeBox Log Review (`high-school-10-5-rangebox-log-review`) | `wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/07_Logs_and_Event_Review/` |
-| High School | RangeBox Network Basics (`high-school-10-1-rangebox-network-basics`) | `wiki/range/high-school/CH_HS10_Grade_10_RangeBox_Basics/05_Network_Communication_and_Ports/` |
-| High School | Read the Link Before You Click (`high-school-9-6-read-the-link`) | `wiki/range/high-school/CH_HS09_Grade_9_RangeBox_Basics/06_Read_The_Link/` |
 | Identity | Identity Lifecycle: Joiners, Movers, and Leavers (`identity-2-1-identity-lifecycle`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/03_Identity_Lifecycle/` |
 | Identity | Non-Human Identity: Leaked TrailGuard Service Token (`identity-1-3-nhi-oauth-abuse`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/04_NHI_Token_Leak/` |
 | Identity | OAuth/OIDC: Redirects, State, and Token Trust (`identity-1-2-oauth-oidc-sso`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/02_OAuth_OIDC/` |

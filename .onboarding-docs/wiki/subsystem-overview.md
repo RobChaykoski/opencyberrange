@@ -60,7 +60,7 @@ flowchart LR
 - The wiki is a build artifact; do not edit it in place.
 - Keep the manual and workbook origins separate.
 - A navigation change requires a link check.
-- The high-school config keeps its minor-safe exclusions.
+- The beginning-cybersecurity config keeps its minor-safe exclusions.
 - Do not put learner rows, secrets, or live addresses in a page.
 - Generated pages are regenerated, never hand-edited.
 

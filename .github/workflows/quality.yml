@@ -82,6 +82,9 @@ jobs:
       - name: Check learner-facing content for exclusionary language
         run: python scripts/check-inclusive-language.py --summary
 
+      - name: Check the beginning pathway for age-coded language
+        run: python scripts/check-age-inclusive.py
+
       - name: Validate the connected-journey contract
         run: python scripts/validate-journeys.py --check
 

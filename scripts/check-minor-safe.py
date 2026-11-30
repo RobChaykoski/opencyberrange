@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Validate minor-safe defaults for the Grades 9-12 stream.
+"""Validate minor-safe defaults for the Beginners stream.
 
 The repository cannot infer a learner's age. It can, however, keep the
 minor-facing content offline, fictional, and free of live targets, and fail the
 build if an adult OSINT lab or an unlabelled external target leaks into the
-High School tree.
+Beginning Cybersecurity tree.
 """
 
 from __future__ import annotations
@@ -15,13 +15,13 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-HS_LABS = ROOT / "platform/labs/High School"
+HS_LABS = ROOT / "platform/labs/Beginning Cybersecurity"
 OSINT_LABS = ROOT / "platform/labs/OSINT"
-HS_WIKI = ROOT / "platform/frontend/wiki/range/high-school"
-MKDOCS = ROOT / "mkdocs-highschool.yml"
+HS_WIKI = ROOT / "platform/frontend/wiki/range/beginning-cybersecurity"
+MKDOCS = ROOT / "mkdocs-beginning.yml"
 
 REQUIRED_HS = {
-    "audience": "grades_9_12",
+    "audience": "beginners",
     "offline_only": True,
     "personal_data": "none",
     "free_text": False,
@@ -58,7 +58,7 @@ def main() -> int:
     errors: list[str] = []
     hs_paths = sorted(HS_LABS.glob("*/lab.yaml"))
     if len(hs_paths) < 6:
-        errors.append("expected at least six High School labs")
+        errors.append("expected at least six Beginning Cybersecurity labs")
     for path in hs_paths:
         lab = _lab_yaml(path)
         slug = path.parent.name
@@ -92,21 +92,21 @@ def main() -> int:
             errors.append(f"{slug}: public profiles are not allowed in this track")
 
     if not MKDOCS.is_file():
-        errors.append("mkdocs-highschool.yml is missing")
+        errors.append("mkdocs-beginning.yml is missing")
     else:
         text = MKDOCS.read_text(encoding="utf-8")
         if "exclude_docs:" not in text:
-            errors.append("High School wiki must use exclude_docs")
+            errors.append("Beginning Cybersecurity wiki must use exclude_docs")
         for required in ("CH_OSINT01_OSINT_Foundations/**", "CH_OSINT02_Mobile_OSINT/**", "CH_MAL01_Malware_Fundamentals/**"):
             if required not in text:
-                errors.append(f"High School wiki must exclude {required}")
+                errors.append(f"Beginning Cybersecurity wiki must exclude {required}")
 
     if HS_WIKI.is_dir():
         for path in HS_WIKI.rglob("*"):
             if path.is_dir() and path.name.startswith("CH_OSINT"):
-                errors.append(f"stale OSINT directory in High School wiki: {path.relative_to(ROOT)}")
+                errors.append(f"stale OSINT directory in Beginning Cybersecurity wiki: {path.relative_to(ROOT)}")
             if path.name == "profile-qr.png":
-                errors.append(f"stale profile QR in High School wiki: {path.relative_to(ROOT)}")
+                errors.append(f"stale profile QR in Beginning Cybersecurity wiki: {path.relative_to(ROOT)}")
             if path.suffix in {".html", ".json", ".md"}:
                 try:
                     text = path.read_text(encoding="utf-8", errors="replace").lower()
@@ -115,7 +115,7 @@ def main() -> int:
                 for term in FORBIDDEN_WIKI_TEXT:
                     if term in text:
                         errors.append(
-                            f"forbidden term {term!r} in High School wiki: {path.relative_to(ROOT)}"
+                            f"forbidden term {term!r} in Beginning Cybersecurity wiki: {path.relative_to(ROOT)}"
                         )
                         break
 
@@ -141,12 +141,12 @@ def main() -> int:
 
     print("Minor-safe lab check")
     print("=" * 40)
-    print(f"High School labs: {len(hs_paths)}")
+    print(f"Beginning Cybersecurity labs: {len(hs_paths)}")
     if errors:
         for error in errors:
             print(f"FAIL: {error}")
         return 1
-    print("PASS: offline, fictional, no live targets, and High School wiki scope")
+    print("PASS: offline, fictional, no live targets, and Beginning Cybersecurity wiki scope")
     return 0
 
 
