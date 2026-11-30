@@ -31,6 +31,25 @@ You edit an exercise's metadata to fix its name, set the run duration, set diffi
 
 The Compose tab holds the Docker Compose definition and is a separate concern from metadata.
 
+## Tool requirements
+
+A lab row can name up to three tools the exercise expects (for example `nmap`,
+`wireshark`, `ghidra`). Learners see these chips before launching, so they can
+match an exercise to the tools they have.
+
+The list is not edited in this form. It comes from the lab's own `lab.yaml`
+`tools:` block, or from the central requirement file
+`platform/backend/app/data/lab-tools.yaml` when the lab does not declare its own.
+A deploy runs `python -m app.scripts.sync_lab_tools`, which refreshes only the
+`labs.tools` column from those sources; it does not rescan or change any other
+metadata. The audit in `docs/LAB-TOOL-AUDIT.md` lists the labs still without a
+declared tool set.
+
+!!! note "Tool metadata does not change the lab hash"
+    The central file lives outside the signed `lab_hash`, so adding or correcting
+    a tool requirement does not invalidate competency reviews or the lab's
+    attested contract.
+
 ## Save the change
 
 1. Edit the fields you need.

@@ -27,9 +27,9 @@ Cyber DNA formula**.
 
 | Layer | Version | What it answers | Changes trait scores? |
 |---|---|---|---|
-| Cyber DNA | `2026.14` | What have I practised? | Yes, by design |
+| Cyber DNA | `2026.15` | What have I practised? | Yes, by design |
 | Momentum | `2026.1` | Where is practice gaining or under friction? | No |
-| Career Atlas | `2026.1` | Which career families and roles does that practice resemble? | No |
+| Career Atlas | `2026.2` | Which career families and roles does that practice resemble? | No |
 
 ## Development-only gate
 
@@ -132,16 +132,24 @@ examples, not a job ontology.
 
 ```text
 match = min(100,
-    60 × min(recency_weighted_affinity_count, 6) / 6
+    60 × min(recency_weighted_domain_labs, 6) / 6
   + 40 × average(dimension scores for the family) / 100
 )
 ```
 
-- `recency_weighted_affinity_count` is `recent_count + 0.5 × older_count` from
-  the affinity model. Recent practice moves a family; older practice still
-  contributes at half weight.
+- `recency_weighted_domain_labs` counts completed labs in the family's own
+  tracks or specific categories, with recent work at full weight and older work
+  at half weight. The OSINT family counts OSINT, forensics, malware, and
+  network-analysis work; it does not count a Linux discovery lab or a ping lab.
 - `dimension scores` are the existing 0–100 Cyber DNA branch scores.
-- A family with no affinity uses the dimension term only.
+- A family with no evidence in its own tracks or categories scores **0** and
+  stays locked. Generic branch scores cannot unlock it. The leadership family is
+  the exception: it is supported by teaching and event evidence rather than a
+  lab track.
+
+This is deliberate. Version `2026.2` replaced an earlier rule that added the
+dimension average even when the family had no matching evidence; that rule let a
+few Linux discovery labs present as an OSINT or AppSec direction.
 
 Unlock states:
 

@@ -16,7 +16,7 @@ Related: [role readiness scoring](ROLE-READINESS-SCORING.md),
 3. **Where could I go?** An optional Cybersecurity GPS built from evidence,
    recent growth, and answers the learner can skip.
 
-It sits on top of Cyber DNA. The Cyber DNA formula stays **2026.14**. Readiness
+It sits on top of Cyber DNA. The Cyber DNA formula stays **2026.15**. Readiness
 and GPS are separate, versioned reporting layers, so a change here cannot move a
 trait score.
 

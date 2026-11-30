@@ -12,9 +12,14 @@ positive. They are not grades, rankings, job predictions, or salary promises.
     is not enabled on your deployment. Ask an administrator.
 
 The Cyber DNA formula itself does not change. The six traits still use formula
-**2026.14**. Momentum uses its own version (`2026.1`) and the Career Atlas uses
-its own version (`2026.1`), so a change to the reporting layer cannot silently
+**2026.15**. Momentum uses its own version (`2026.1`) and the Career Atlas uses
+its own version (`2026.2`), so a change to the reporting layer cannot silently
 change your trait scores.
+
+A Career Atlas direction opens only from practice in that family's own tracks or
+categories. A few Linux discovery labs no longer unlock the OSINT, DFIR, or
+AppSec direction; the family stays locked until you complete work in that area.
+The same rule drives the **Career alignment** card in your Cyber DNA.
 
 ## Open the surfaces
 

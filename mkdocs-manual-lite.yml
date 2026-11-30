@@ -79,6 +79,7 @@ nav:
     - "Working Inside a Lab": 02_Student_Guide/06_Working_Inside_a_Lab.md
     - "Submitting Flags": 02_Student_Guide/07_Submitting_Flags.md
     - "Using Hints": 02_Student_Guide/08_Using_Hints.md
+    - "Getting Help When You Are Stuck": 02_Student_Guide/34_Getting_Help_When_Stuck.md
     - "Extending a Lab Session": 02_Student_Guide/09_Extending_a_Lab_Session.md
     - "Stopping a Lab": 02_Student_Guide/10_Stopping_a_Lab.md
     - "Tracking Your Progress": 02_Student_Guide/11_Tracking_Your_Progress.md
@@ -184,6 +185,7 @@ nav:
     - "Managing Tracks and Levels": 04_Admin_Guide/18_Managing_Tracks_and_Levels.md
     - "Reordering Tracks and Levels": 04_Admin_Guide/19_Reordering_Tracks_and_Levels.md
     - "Platform Settings": 04_Admin_Guide/20_Platform_Settings.md
+    - "Learner Support Queue": 04_Admin_Guide/31_Learner_Support_Queue.md
     - "Identity Providers (SSO)": 04_Admin_Guide/30_Identity_Providers.md
     - "Viewing Activity Audit Logs": 04_Admin_Guide/21_Viewing_Activity_Audit_Logs.md
     - "Reporting and Analytics": 04_Admin_Guide/28_Reporting_And_Analytics.md

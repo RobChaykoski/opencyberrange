@@ -47,29 +47,32 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
-## What's new in Release 5.38
+## What's new in Release 5.63
 
-- **215 lab definitions.** The catalogue now includes the OSINT03
-  **Canary Tokens and Deception** chapter and the lab **Noise in the Nest**.
-  The Active Directory, modern application-security, Metasploit, and network
-  engineering pathways remain in the catalogue.
-- **Evidence ledger.** A correct flag, a passed exercise knowledge check, and a
-  saved workbook answer each create a structured evidence record. The record
-  keeps the rubric version, competencies, provenance, and artifact hash.
-- **Instructor evidence review.** Instructors and administrators can open
-  **Evidence review** to see the queue, the learner's answer, the rubric
-  criteria, prior decisions, and the accept / request-more / reject form.
-- **Analyst answers.** Learners can open **Analyst answers** to write a short
-  analyst answer for any workbook exercise. Each distinct version is snapshotted
-  into the evidence ledger for review; editing does not rewrite the old version.
-- **Multi-path career affinity.** The profile can show more than one strong
-  practice direction. Recent work counts more than old work, so a learner can
-  change direction without losing their history.
-- **Authentik SSO.** Production sign-in uses the TrailGuard Authentik OIDC
-  provider. The local login remains available as the break-glass path.
-- **Tenant isolation.** Forced PostgreSQL row-level security covers 32
-  learner-owned tables. The Community / Academic deployment runs one `default`
-  institution, so the backstop is transparent in normal use.
+- **223 lab definitions, 211 with workbooks.** Of those, 176 are in the public
+  catalogue and 47 are scoped to an assigned course. The current edition and the
+  content enabled on your server decide what you see.
+- **Stuck? Ask for help.** Every running exercise now carries a help control that
+  opens a support ticket for a person without stopping the lab. See
+  [Getting Help When You Are Stuck](02_Student_Guide/34_Getting_Help_When_Stuck.md).
+- **Learner support queue.** Administrators work those tickets in
+  **Admin → Platform settings → Support**: claim, resolve, and keep a resolution
+  note. See [Learner Support Queue](04_Admin_Guide/31_Learner_Support_Queue.md).
+- **Tool requirements on each lab.** A lab row names up to three tools the
+  exercise expects, so you can pick an exercise that matches the tools you have
+  before you launch it.
+- **Shuffled answer options.** Knowledge checks and level quizzes present answer
+  options in a different order each attempt. Answer by content, not position;
+  scoring still uses the authored answer.
+- **Safer flags.** Per-session flag rotation is verified end to end, and every lab
+  submission path has a regression test. A correct flag is never refused because
+  of rotation.
+- **Workbook fixes.** The workbook renders styled inside the workspace, and a
+  pasted command reaches the terminal without the unsafe-paste dialog.
+
+Earlier releases added the evidence ledger, instructor evidence review, analyst
+answers, multi-path career affinity, Authentik SSO, and forced row-level tenant
+isolation.
 
 See the
 [release tags](https://github.com/RobChaykoski/opencyberrange/blob/main/docs/RELEASES.md)
@@ -116,6 +119,8 @@ for the deployment record.
   [Glossary](08_Glossary/01_Glossary.md).
 - Want to understand how the platform relates to NICE, CS2023, CAE-CD, and
   SFIA 9? See [External Skills Frameworks](02_Student_Guide/25_External_Skills_Frameworks.md).
+- Stuck partway through an exercise? See
+  [Getting Help When You Are Stuck](02_Student_Guide/34_Getting_Help_When_Stuck.md).
 - Something not working? See [Troubleshooting](07_Troubleshooting/01_Login_Issues.md).
 - Teaching a course? See the [Instructor Guide](03_Instructor_Guide/01_Instructor_Dashboard.md).
 - Running the server? See [Server Deployment](00_Server_Deployment/01_Prerequisites.md)

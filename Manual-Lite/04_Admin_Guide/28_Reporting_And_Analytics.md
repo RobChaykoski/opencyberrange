@@ -6,7 +6,7 @@ that are causing friction, review learner feedback, and export evidence for a
 teaching review or accreditation file.
 
 !!! note "Cyber DNA reporting"
-    Learner Cyber DNA uses formula **2026.14**. The profile caps every branch and
+    Learner Cyber DNA uses formula **2026.15**. The profile caps every branch and
     the overall score at 99, decays each branch from its own last practice date,
     and reports a 30-day trend and a 40-hour continuing-education target. Quote
     the formula version when a report quotes a Cyber DNA score. See
@@ -162,6 +162,32 @@ reuse another person's reason; the audit entry is tied to the signed-in account.
   psychological measure.
 - If you enable Privacy Mode in the sidebar, names in rosters and activity views
   are masked; report exports still follow the reason and audit rules above.
+
+## Pilot funnel and support signal
+
+During a pilot, the cross-course page answers "is the teaching working?" The
+pilot funnel answers a narrower question: "can a first-time learner finish
+exercise one without help?" Both are useful and they are not the same.
+
+`scripts/pilot-metrics.py` in the repository prints the funnel for one lab and
+the fresh-eyes ledger tally:
+
+- new student accounts, lab launches, and first flag attempts;
+- completions, completions inside 15 minutes, and average time on task;
+- learners who returned for a second lab;
+- survey responses, lab issues, and support tickets;
+- the gate: fresh-eyes passes out of ten.
+
+Run it inside the backend container or against the production database, and read
+the gate, not the launch count. The support queue is the qualitative half: each
+resolved ticket records the step that stopped a learner. A queue where the same
+step repeats is a content or onboarding defect, not a support load problem. See
+[Learner Support Queue](31_Learner_Support_Queue.md).
+
+!!! note "Account counts include seeded data"
+    The new-account figure counts every student account created in the window,
+    including seeded and test accounts. Reconcile it with the enrolment list
+    before quoting it as a participant count.
 
 ## Related pages
 

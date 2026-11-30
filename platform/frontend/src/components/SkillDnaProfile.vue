@@ -335,12 +335,13 @@
       </div>
     </div>
 
-    <div class="dna-alignment">
+    <div v-if="dna.career_alignment && certificationPath" class="dna-alignment">
       <div class="dna-alignment__head">
         <div>
           <p class="dna-section__eyebrow">Career alignment</p>
-          <h3 class="dna-alignment__title">{{ dna.class.certification_focus }}</h3>
+          <h3 class="dna-alignment__title">{{ dna.career_alignment.label }}</h3>
           <p class="dna-alignment__summary">{{ certificationPath.summary }}</p>
+          <p class="dna-alignment__basis">{{ dna.career_alignment.basis }}</p>
         </div>
         <a
           class="dna-alignment__link"
@@ -368,6 +369,14 @@
       </div>
       <p class="dna-alignment__roles">
         <strong>Roles:</strong> {{ certificationPath.roles.join(' · ') }}
+      </p>
+    </div>
+    <div v-else class="dna-alignment dna-alignment--empty">
+      <p class="dna-section__eyebrow">Career alignment</p>
+      <h3 class="dna-alignment__title">No aligned path yet</h3>
+      <p class="dna-alignment__summary">
+        Complete a lab in a track and the certification roadmap appears here.
+        Nothing is inferred from activity outside your completed labs.
       </p>
     </div>
 
@@ -507,7 +516,6 @@ import { computed, ref } from 'vue'
 import {
   CERTIFICATION_PATHS,
   CERTIFICATION_ROADMAP_URL,
-  DEFAULT_CERTIFICATION_PATH,
 } from '../data/certificationPaths'
 
 const props = defineProps({
@@ -640,8 +648,8 @@ const treeAriaLabel = computed(() => {
 })
 
 const certificationPath = computed(() => {
-  const key = props.dna?.class?.certification_key
-  return CERTIFICATION_PATHS[key] || DEFAULT_CERTIFICATION_PATH
+  const key = props.dna?.career_alignment?.key
+  return key ? CERTIFICATION_PATHS[key] || null : null
 })
 
 const sortedTitles = computed(() => {
@@ -1332,6 +1340,16 @@ const titleDescription = (title) => {
   margin: 0.3rem 0 0;
   color: var(--text-secondary);
   font-size: 0.8125rem;
+}
+
+.dna-alignment__basis {
+  margin: 0.25rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.dna-alignment--empty .dna-alignment__summary {
+  max-width: 46rem;
 }
 
 .dna-alignment__link {

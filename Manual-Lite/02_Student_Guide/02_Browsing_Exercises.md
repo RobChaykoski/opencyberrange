@@ -47,8 +47,8 @@ attack-and-remediation pathway), Linux Fundamentals, Web Application Security
 (with the modern application-security pathway: API, GraphQL, JWT, OAuth,
 DevSecOps, containers, Kubernetes, and supply chain), Network Security, Malware
 Analysis, OT/ICS Security, OSINT, Digital Forensics, Identity and Access, and AI
-Security. Release 5.38 ships **215 lab definitions**; **170** are in the public
-catalogue and **45** are scoped to an assigned course. The available set also
+Security. Release 5.63.10 ships **223 lab definitions**; **176** are in the public
+catalogue and **47** are scoped to an assigned course. The available set also
 depends on the edition and content enabled on your server.
 
 1. Open `/exercises` from the sidebar.
@@ -56,7 +56,7 @@ depends on the edition and content enabled on your server.
 3. Scan the track cards and read the descriptions to pick a path.
 4. Click a track card. The platform opens that track at `/exercises/<slug>`, where the levels and labs appear.
 
-**What you should see:** the track page loads with its levels listed as an accordion and the labs inside each level. See [Understanding Tracks, Levels, and Labs](03_Understanding_Tracks_Levels_and_Labs.md).
+**What you should see:** the track page loads with its levels listed as an accordion and the labs inside each level. Each lab row names up to three tools the exercise expects, so you can tell whether it needs a packet analyser, a disassembler, or only a terminal before you launch it. See [Understanding Tracks, Levels, and Labs](03_Understanding_Tracks_Levels_and_Labs.md).
 
 ## When the hub looks empty or different
 

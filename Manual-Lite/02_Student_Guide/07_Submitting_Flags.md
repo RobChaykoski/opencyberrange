@@ -78,4 +78,4 @@ stateDiagram-v2
 !!! note "Stopping is not completing"
     Only a correct flag marks a lab complete and unlocks the next one. Stopping a lab ends the session without credit. See [Stopping a Lab](10_Stopping_a_Lab.md).
 
-If a flag you believe is correct is rejected, check the format and case first, then see [Flag Not Accepted](../07_Troubleshooting/06_Flag_Not_Accepted.md). For the full rules, see [Flag Format and Submission Rules](../06_Lab_Workflow_Reference/03_Flag_Format_and_Submission_Rules.md).
+If a flag you believe is correct is rejected, check the format and case first, then use **Request human review** in the flag form. A refused correct flag is a defect, not a learner error: the review request keeps the attempt evidence so an operator can check the stored answer. If you also need to keep working, send **Stuck? Ask for help** from the same panel. See [Getting Help When You Are Stuck](34_Getting_Help_When_Stuck.md). For the full rules, see [Flag Format and Submission Rules](../06_Lab_Workflow_Reference/03_Flag_Format_and_Submission_Rules.md).

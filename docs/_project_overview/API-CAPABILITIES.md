@@ -1,17 +1,17 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-11-29T12:13:48+00:00.
+Generated from the live FastAPI application on 2026-11-30T21:04:46+00:00.
 
 | Item | Value |
 |---|---|
-| Product | SWOCTS Cyber Range Release 5.62.0 (Powered by OpenCyberRange) |
-| Platform version | `5.62.0` |
+| Product | SWOCTS Cyber Range Release 5.63.10 (Powered by OpenCyberRange) |
+| Platform version | `5.63.10` |
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
-| API version | `5.62.0` |
-| Paths | 504 |
-| Operations | 565 |
-| Methods | DELETE 36, GET 299, PATCH 6, POST 191, PUT 33 |
+| API version | `5.63.10` |
+| Paths | 540 |
+| Operations | 604 |
+| Methods | DELETE 36, GET 316, PATCH 7, POST 211, PUT 34 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -203,6 +203,7 @@ share with an integrator.
 | GET | `/api/analytics/surveys` | List Surveys | OAuth2PasswordBearer |
 | POST | `/api/analytics/surveys` | Create Survey | OAuth2PasswordBearer |
 | GET | `/api/analytics/surveys/available` | Available Surveys | OAuth2PasswordBearer |
+| GET | `/api/analytics/surveys/templates` | Survey Template Bank | OAuth2PasswordBearer |
 | DELETE | `/api/analytics/surveys/{survey_id}` | Delete Survey | OAuth2PasswordBearer |
 | GET | `/api/analytics/surveys/{survey_id}/responses` | Survey Responses | OAuth2PasswordBearer |
 | POST | `/api/analytics/surveys/{survey_id}/responses` | Submit Survey Response | OAuth2PasswordBearer |
@@ -260,6 +261,33 @@ share with an integrator.
 | DELETE | `/api/auth/wiki-cookie` | Clear Wiki Cookie | public / none |
 | POST | `/api/auth/wiki-cookie` | Issue Wiki Cookie | OAuth2PasswordBearer |
 | GET | `/api/auth/wiki-released` | Wiki Released Chapters | public / none |
+
+### Campaign tickets
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/campaigns/{campaign_id}/capacity` | Get Capacity | OAuth2PasswordBearer |
+| GET | `/api/campaigns/{campaign_id}/tickets` | Board | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/abandon` | Abandon Ticket | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/accept` | Accept Ticket | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/complete` | Complete Ticket | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/tickets/{ticket_key}/fail` | Fail Ticket | OAuth2PasswordBearer |
+
+### Campaigns
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/campaigns` | List Campaigns | OAuth2PasswordBearer |
+| GET | `/api/campaigns/{campaign_id}` | Get Campaign | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/artifacts` | Record Artifact | OAuth2PasswordBearer |
+| GET | `/api/campaigns/{campaign_id}/cohort` | Campaign Cohort | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/complete` | Complete Campaign | OAuth2PasswordBearer |
+| GET | `/api/campaigns/{campaign_id}/instance` | Get Instance | OAuth2PasswordBearer |
+| GET | `/api/campaigns/{campaign_id}/labs/{slug}/access` | Lab Access | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/questions` | Create Question | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/questions/{question_id}/resolve` | Resolve Campaign Question | OAuth2PasswordBearer |
+| POST | `/api/campaigns/{campaign_id}/start` | Start Campaign | OAuth2PasswordBearer |
+| PUT | `/api/campaigns/{campaign_id}/state` | Put State | OAuth2PasswordBearer |
 
 ### Capstones
 
@@ -326,6 +354,13 @@ share with an integrator.
 | GET | `/api/consent/types` | Available consent types | OAuth2PasswordBearer |
 | POST | `/api/consent/{consent_type}/grant` | Grant Consent | OAuth2PasswordBearer |
 | POST | `/api/consent/{consent_type}/revoke` | Revoke Consent | OAuth2PasswordBearer |
+
+### Consent statements
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/consent/statements` | List Statements | OAuth2PasswordBearer |
+| POST | `/api/consent/statements/{statement_id}/render` | Render Statement | OAuth2PasswordBearer |
 
 ### Course data
 
@@ -455,6 +490,7 @@ share with an integrator.
 | GET | `/api/evidence/analytics` | Evidence Analytics Overview | OAuth2PasswordBearer |
 | GET | `/api/evidence/appeals/queue` | Appeal Queue | OAuth2PasswordBearer |
 | POST | `/api/evidence/appeals/{appeal_id}/decision` | Decide Appeal | OAuth2PasswordBearer |
+| GET | `/api/evidence/export` | Export Evidence | OAuth2PasswordBearer |
 | GET | `/api/evidence/queue` | Review Queue | OAuth2PasswordBearer |
 | GET | `/api/evidence/rubrics` | List Evidence Rubrics | OAuth2PasswordBearer |
 | GET | `/api/evidence/{evidence_id}` | Get Evidence | OAuth2PasswordBearer |
@@ -615,6 +651,15 @@ share with an integrator.
 | GET | `/api/lti/login` | Lti Login Get | public / none |
 | POST | `/api/lti/login` | Lti Login Post | public / none |
 
+### Lab issues
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/issues` | List Issues | OAuth2PasswordBearer |
+| POST | `/api/issues` | Report Issue | OAuth2PasswordBearer |
+| GET | `/api/issues/mine` | My Issues | OAuth2PasswordBearer |
+| PATCH | `/api/issues/{issue_id}` | Set Status | OAuth2PasswordBearer |
+
 ### Lab submissions
 
 | Method | Path | Summary | Security |
@@ -747,6 +792,8 @@ share with an integrator.
 | Method | Path | Summary | Security |
 |---|---|---|---|
 | GET | `/api/admin/question-banks` | List certification question banks | OAuth2PasswordBearer |
+| GET | `/api/admin/question-banks/all` | Read every question from every bank, with review state | OAuth2PasswordBearer |
+| POST | `/api/admin/question-banks/reviews` | Record a human review for one question | OAuth2PasswordBearer |
 | POST | `/api/admin/question-banks/validate` | Validate the question banks | OAuth2PasswordBearer |
 | GET | `/api/admin/question-banks/{pathway_id}` | Read one certification question bank | OAuth2PasswordBearer |
 
@@ -793,6 +840,18 @@ share with an integrator.
 | GET | `/api/courses/{course_id}/reports/lab-friction.csv` | Lab Friction Csv | OAuth2PasswordBearer |
 | GET | `/api/courses/{course_id}/reports/lms-gradebook.csv` | Lms Gradebook Csv | OAuth2PasswordBearer |
 | POST | `/api/reports/verify` | Verify Report File | public / none |
+
+### Research clean room
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/research/requests` | List Requests | OAuth2PasswordBearer |
+| POST | `/api/research/requests` | Create Request | OAuth2PasswordBearer |
+| POST | `/api/research/requests/{request_id}/approvals` | Decide Approval | OAuth2PasswordBearer |
+| GET | `/api/research/requests/{request_id}/cleanroom` | Cleanroom Status | OAuth2PasswordBearer |
+| POST | `/api/research/requests/{request_id}/cleanroom` | Open Cleanroom | OAuth2PasswordBearer |
+| POST | `/api/research/requests/{request_id}/cleanroom/close` | Close Cleanroom | OAuth2PasswordBearer |
+| POST | `/api/research/requests/{request_id}/cleanroom/share` | Share Cleanroom | OAuth2PasswordBearer |
 
 ### Security administration
 
@@ -860,6 +919,21 @@ share with an integrator.
 | GET | `/api/auth/sso/providers` | List Sso Providers | public / none |
 | POST | `/api/auth/sso/saml/{provider_id}/acs` | Saml Acs | public / none |
 | GET | `/api/auth/sso/saml/{provider_id}/login` | Saml Login | public / none |
+
+### Support
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| POST | `/api/support/requests` | Create Support Request | OAuth2PasswordBearer |
+| GET | `/api/support/requests/mine` | My Support Requests | OAuth2PasswordBearer |
+
+### Support admin
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/admin/support/requests` | Support Queue | OAuth2PasswordBearer |
+| POST | `/api/admin/support/requests/{ticket_id}/claim` | Claim Support Request | OAuth2PasswordBearer |
+| POST | `/api/admin/support/requests/{ticket_id}/resolve` | Resolve Support Request | OAuth2PasswordBearer |
 
 ### Threat awareness
 
@@ -978,6 +1052,8 @@ the application and are documented here for completeness.
 | GET | /api/admin/labs/{lab_id}/submissions | List Lab Submissions | OAuth2PasswordBearer |
 | POST | /api/admin/labs/{lab_id}/toggle | Toggle Lab | OAuth2PasswordBearer |
 | GET | /api/admin/question-banks | List certification question banks | OAuth2PasswordBearer |
+| GET | /api/admin/question-banks/all | Read every question from every bank, with review state | OAuth2PasswordBearer |
+| POST | /api/admin/question-banks/reviews | Record a human review for one question | OAuth2PasswordBearer |
 | POST | /api/admin/question-banks/validate | Validate the question banks | OAuth2PasswordBearer |
 | GET | /api/admin/question-banks/{pathway_id} | Read one certification question bank | OAuth2PasswordBearer |
 | GET | /api/admin/rangebox-capacity | Get Rangebox Capacity | OAuth2PasswordBearer |
@@ -1025,6 +1101,9 @@ the application and are documented here for completeness.
 | GET | /api/admin/stress-test/last-result | Get Last Stress Result | OAuth2PasswordBearer |
 | POST | /api/admin/stress-test/report | Generate Stress Report Pdf | OAuth2PasswordBearer |
 | POST | /api/admin/submissions/{submission_id}/grade | Grade Submission | OAuth2PasswordBearer |
+| GET | /api/admin/support/requests | Support Queue | OAuth2PasswordBearer |
+| POST | /api/admin/support/requests/{ticket_id}/claim | Claim Support Request | OAuth2PasswordBearer |
+| POST | /api/admin/support/requests/{ticket_id}/resolve | Resolve Support Request | OAuth2PasswordBearer |
 | GET | /api/admin/system/activity-calendar | Activity Calendar | OAuth2PasswordBearer |
 | POST | /api/admin/system/backup | Create Backup | OAuth2PasswordBearer |
 | GET | /api/admin/system/backups | List Backups | OAuth2PasswordBearer |
@@ -1093,6 +1172,7 @@ the application and are documented here for completeness.
 | GET | /api/analytics/surveys | List Surveys | OAuth2PasswordBearer |
 | POST | /api/analytics/surveys | Create Survey | OAuth2PasswordBearer |
 | GET | /api/analytics/surveys/available | Available Surveys | OAuth2PasswordBearer |
+| GET | /api/analytics/surveys/templates | Survey Template Bank | OAuth2PasswordBearer |
 | DELETE | /api/analytics/surveys/{survey_id} | Delete Survey | OAuth2PasswordBearer |
 | GET | /api/analytics/surveys/{survey_id}/responses | Survey Responses | OAuth2PasswordBearer |
 | POST | /api/analytics/surveys/{survey_id}/responses | Submit Survey Response | OAuth2PasswordBearer |
@@ -1149,6 +1229,23 @@ the application and are documented here for completeness.
 | GET | /api/badges/issuer/jwks | Issuer Jwks | public / none |
 | GET | /api/badges/mine | My Badges | OAuth2PasswordBearer |
 | POST | /api/badges/{badge_id}/consent | Badge Consent | OAuth2PasswordBearer |
+| GET | /api/campaigns | List Campaigns | OAuth2PasswordBearer |
+| GET | /api/campaigns/{campaign_id} | Get Campaign | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/artifacts | Record Artifact | OAuth2PasswordBearer |
+| GET | /api/campaigns/{campaign_id}/capacity | Get Capacity | OAuth2PasswordBearer |
+| GET | /api/campaigns/{campaign_id}/cohort | Campaign Cohort | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/complete | Complete Campaign | OAuth2PasswordBearer |
+| GET | /api/campaigns/{campaign_id}/instance | Get Instance | OAuth2PasswordBearer |
+| GET | /api/campaigns/{campaign_id}/labs/{slug}/access | Lab Access | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/questions | Create Question | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/questions/{question_id}/resolve | Resolve Campaign Question | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/start | Start Campaign | OAuth2PasswordBearer |
+| PUT | /api/campaigns/{campaign_id}/state | Put State | OAuth2PasswordBearer |
+| GET | /api/campaigns/{campaign_id}/tickets | Board | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/tickets/{ticket_key}/abandon | Abandon Ticket | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/tickets/{ticket_key}/accept | Accept Ticket | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/tickets/{ticket_key}/complete | Complete Ticket | OAuth2PasswordBearer |
+| POST | /api/campaigns/{campaign_id}/tickets/{ticket_key}/fail | Fail Ticket | OAuth2PasswordBearer |
 | POST | /api/capstones/plan | Capstone Plan | OAuth2PasswordBearer |
 | GET | /api/capstones/plans | List Capstone Plans | OAuth2PasswordBearer |
 | POST | /api/capstones/plans | Save Capstone Plan | OAuth2PasswordBearer |
@@ -1188,6 +1285,8 @@ the application and are documented here for completeness.
 | GET | /api/consent/admin/revocations | All revocation workflows | OAuth2PasswordBearer |
 | POST | /api/consent/admin/run-jobs | Run due purge and verification jobs | OAuth2PasswordBearer |
 | GET | /api/consent/revocations | The learner's own revocation history | OAuth2PasswordBearer |
+| GET | /api/consent/statements | List Statements | OAuth2PasswordBearer |
+| POST | /api/consent/statements/{statement_id}/render | Render Statement | OAuth2PasswordBearer |
 | GET | /api/consent/types | Available consent types | OAuth2PasswordBearer |
 | POST | /api/consent/{consent_type}/grant | Grant Consent | OAuth2PasswordBearer |
 | POST | /api/consent/{consent_type}/revoke | Revoke Consent | OAuth2PasswordBearer |
@@ -1289,6 +1388,7 @@ the application and are documented here for completeness.
 | GET | /api/evidence/analytics | Evidence Analytics Overview | OAuth2PasswordBearer |
 | GET | /api/evidence/appeals/queue | Appeal Queue | OAuth2PasswordBearer |
 | POST | /api/evidence/appeals/{appeal_id}/decision | Decide Appeal | OAuth2PasswordBearer |
+| GET | /api/evidence/export | Export Evidence | OAuth2PasswordBearer |
 | GET | /api/evidence/queue | Review Queue | OAuth2PasswordBearer |
 | GET | /api/evidence/rubrics | List Evidence Rubrics | OAuth2PasswordBearer |
 | GET | /api/evidence/{evidence_id} | Get Evidence | OAuth2PasswordBearer |
@@ -1353,6 +1453,10 @@ the application and are documented here for completeness.
 | GET | /api/instructor/overview | Instructor Overview | OAuth2PasswordBearer |
 | GET | /api/instructor/stats | Instructor Stats | OAuth2PasswordBearer |
 | GET | /api/instructor/tracks-and-levels | List Tracks And Levels | OAuth2PasswordBearer |
+| GET | /api/issues | List Issues | OAuth2PasswordBearer |
+| POST | /api/issues | Report Issue | OAuth2PasswordBearer |
+| GET | /api/issues/mine | My Issues | OAuth2PasswordBearer |
+| PATCH | /api/issues/{issue_id} | Set Status | OAuth2PasswordBearer |
 | GET | /api/journeys | List Journeys | OAuth2PasswordBearer |
 | GET | /api/journeys/mine | My Journey | OAuth2PasswordBearer |
 | PUT | /api/journeys/mine | Choose Journey | OAuth2PasswordBearer |
@@ -1447,6 +1551,13 @@ the application and are documented here for completeness.
 | POST | /api/recognition/seen | Mark Seen | OAuth2PasswordBearer |
 | POST | /api/recognition/{learner_id}/award | Manual Award | OAuth2PasswordBearer |
 | POST | /api/reports/verify | Verify Report File | public / none |
+| GET | /api/research/requests | List Requests | OAuth2PasswordBearer |
+| POST | /api/research/requests | Create Request | OAuth2PasswordBearer |
+| POST | /api/research/requests/{request_id}/approvals | Decide Approval | OAuth2PasswordBearer |
+| GET | /api/research/requests/{request_id}/cleanroom | Cleanroom Status | OAuth2PasswordBearer |
+| POST | /api/research/requests/{request_id}/cleanroom | Open Cleanroom | OAuth2PasswordBearer |
+| POST | /api/research/requests/{request_id}/cleanroom/close | Close Cleanroom | OAuth2PasswordBearer |
+| POST | /api/research/requests/{request_id}/cleanroom/share | Share Cleanroom | OAuth2PasswordBearer |
 | POST | /api/reviews | Request Review | OAuth2PasswordBearer |
 | GET | /api/reviews/mine | List My Reviews | OAuth2PasswordBearer |
 | PUT | /api/reviews/{review_id}/decision | Decide Review | OAuth2PasswordBearer |
@@ -1466,6 +1577,8 @@ the application and are documented here for completeness.
 | POST | /api/setup/complete | Complete Setup | public / none |
 | GET | /api/setup/config | Public Config | public / none |
 | GET | /api/setup/status | Setup Status | public / none |
+| POST | /api/support/requests | Create Support Request | OAuth2PasswordBearer |
+| GET | /api/support/requests/mine | My Support Requests | OAuth2PasswordBearer |
 | GET | /api/threat-awareness | Get Threat Awareness | OAuth2PasswordBearer |
 | GET | /api/usage/admin | Admin Usage | OAuth2PasswordBearer |
 | GET | /api/usage/admin.csv | Admin Usage Csv | OAuth2PasswordBearer |

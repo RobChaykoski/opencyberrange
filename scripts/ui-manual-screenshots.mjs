@@ -44,6 +44,12 @@ const BASE = (process.env.UI_BASE_URL || '').replace(/\/$/, '')
 const ROOT = process.cwd()
 const ACTIVE_LAB = process.env.UI_MANUAL_ACTIVE_LAB === '1'
 const SKIP_ADMIN = process.env.UI_MANUAL_SKIP_ADMIN === '1'
+// Targeted refresh: capture only the named images instead of the full set.
+// Supported: stuck-help, support-queue.
+const ONLY = (process.env.UI_MANUAL_ONLY || '')
+  .split(',')
+  .map((value) => value.trim())
+  .filter(Boolean)
 // Keep Privacy Mode on when the target database may contain real users. Use
 // this for any shared development host that mirrors production accounts.
 const KEEP_PRIVACY = process.env.UI_MANUAL_PRIVACY === '1'
@@ -132,6 +138,18 @@ async function contextFor(session, viewport = { width: 1440, height: 1100 }) {
 async function go(page, route, wait = 1300) {
   await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle', timeout: 60000 })
   await page.waitForTimeout(wait)
+  await dismissPrivacy(page)
+}
+
+// The privacy acknowledgement is a one-time modal for unacknowledged demo
+// accounts. Acknowledge it so the capture is not blocked; the account choice is
+// stored for that demo user only.
+async function dismissPrivacy(page) {
+  const ack = page.getByRole('button', { name: /I understand/i }).first()
+  if (await ack.count()) {
+    await ack.click().catch(() => {})
+    await page.waitForTimeout(700)
+  }
 }
 
 async function shot(page, selector, target, label) {
@@ -158,6 +176,119 @@ async function closeOverlay(page) {
     await overlay.click({ position: { x: 4, y: 4 } }).catch(() => {})
     await page.waitForTimeout(400)
   }
+}
+
+const SUPPORT_MESSAGE =
+  'Step 3: the workbook says to copy the flag, but the terminal shows permission denied when I open the file. I ran the command twice and checked the path.'
+
+async function seedTicket(api, headers) {
+  const queue = await api.get('/api/admin/support/requests', {
+    headers,
+    params: { status: 'open' },
+  })
+  const existing = queue.ok() ? (await queue.json()).tickets || [] : []
+  if (existing.some((ticket) => ticket.message === SUPPORT_MESSAGE)) return
+  await api.post('/api/support/requests', {
+    headers,
+    data: {
+      lab_slug: 'linux-1-1-ssh-service-detection',
+      step: 'step 3, opening the flag file',
+      message: SUPPORT_MESSAGE,
+      journey_stage: 'first-lab',
+    },
+  })
+}
+
+// ---------- Targeted refresh ----------
+if (ONLY.length) {
+  if (ONLY.includes('stuck-help')) {
+    const student = await login('student')
+    if (!student) {
+      report.push('SKIP stuck help: no student credentials')
+    } else {
+      const { context, page } = await contextFor(student)
+      const api = await request.newContext({ baseURL: BASE, ignoreHTTPSErrors: true })
+      const headers = { Authorization: `Bearer ${student.token}` }
+      let sessionId = null
+      const active = await api.get('/api/labs/active', { headers })
+      const activeSession = active.ok() ? (await active.json()).active_session : null
+      if (activeSession?.lab_slug === 'linux-1-1-ssh-service-detection') {
+        sessionId = activeSession.id
+      } else {
+        const spawn = await api.post('/api/labs/spawn/linux-1-1-ssh-service-detection', {
+          headers,
+          data: { rangebox: false },
+        })
+        if (!spawn.ok()) {
+          report.push(`SKIP stuck help: spawn returned ${spawn.status()}`)
+        } else {
+          ;({ session_id: sessionId } = await spawn.json())
+          for (let i = 0; i < 60; i++) {
+            const status = await api.get(`/api/labs/spawn-status/${sessionId}`, { headers })
+            const data = status.ok() ? await status.json() : {}
+            if (['running', 'error', 'failed'].includes(data.status)) break
+            await new Promise((resolve) => setTimeout(resolve, 3000))
+          }
+        }
+      }
+      if (sessionId) {
+        await go(page, '/exercises/linux', 1800)
+        const stuck = page.locator('.stuck-help').first()
+        if (await stuck.count()) {
+          await stuck.locator('summary').click()
+          await page.waitForTimeout(500)
+          await page
+            .locator('.stuck-help input[type="text"]')
+            .fill('step 3, opening the flag file')
+            .catch(() => {})
+          await page
+            .locator('.stuck-help textarea')
+            .fill(SUPPORT_MESSAGE)
+            .catch(() => {})
+          await shot(page, '.stuck-help', path.join(IMG.student, 'stuck-help.png'), 'stuck help')
+        } else {
+          report.push('SKIP stuck help: control not visible')
+        }
+        await seedTicket(api, headers)
+        await api.post('/api/labs/stop', { headers, data: { session_id: sessionId } })
+      }
+      await api.dispose()
+      await context.close()
+    }
+  }
+
+  if (ONLY.includes('support-queue')) {
+    const admin = await login('admin')
+    if (!admin) {
+      report.push('SKIP support queue: no admin credentials')
+    } else {
+      const { context, page } = await contextFor(admin)
+      // Seed one learner ticket so the queue is not an empty state.
+      if (CREDS.student.username || CREDS.student.password) {
+        const student = await login('student')
+        if (student) {
+          const api = await request.newContext({ baseURL: BASE, ignoreHTTPSErrors: true })
+          const headers = { Authorization: `Bearer ${student.token}` }
+          await seedTicket(api, headers)
+          await api.dispose()
+        }
+      }
+      await go(page, '/admin?tab=settings', 1500)
+      const tab = page.getByRole('tab', { name: /^Support$/ }).first()
+      if (await tab.count()) {
+        await tab.click()
+        await page.waitForTimeout(1200)
+        await shot(page, '.support-queue', path.join(IMG.admin, 'admin-support-queue.png'), 'support queue')
+      } else {
+        report.push('SKIP support queue: tab not found')
+      }
+      await context.close()
+    }
+  }
+
+  await browser.close()
+  console.log(report.join('\n'))
+  process.exit(0)
 }
 
 for (const dir of Object.values(IMG)) fs.mkdirSync(dir, { recursive: true })

@@ -103,6 +103,24 @@ but an operator must never set them on a production host:
 | `ALLOW_UNSIGNED_ZIP=1` | Accepts a ZIP without a signed tag | Controlled offline update only |
 | `SUPPLY_CHAIN_STRICT=0` | Allows a missing lock to pass | Never in production |
 
+## Pilot 2 review findings, 30 November 2026
+
+Source: [Code review](CODE-REVIEW-2026-11-30.md) and
+[services audit](SERVICES-AUDIT-2026-11-30.md).
+
+| ID | Item | Severity | Status | Evidence / next action |
+|---|---|---|---|---|
+| CR-01 | Support claim could be overwritten by a second admin | Medium | **Closed** | 5.63.10 returns `409` to a different admin; the holder can re-claim. `tests/test_journey_tickets.py` covers it. |
+| CR-02 | `journey_tickets` has service-level tenant filtering only | Medium | Open | Every query filters by institution, as with `lab_issues`. Add it to `TENANT_TABLES` or record the exemption beside `lab_issues` in `TENANT-ISOLATION-STATUS.md`. |
+| CR-03 | Tool metadata synced on install but not upgrade | Medium | **Closed** | 5.63.10 adds `app.scripts.sync_lab_tools`; the deploy runs it after the backend is healthy. |
+| CR-04 | A support ticket can name any lab or session | Low | Open | Impact is noise, not disclosure; rate-limited. Decide between visible-lab validation and an explicit access-help exception, then document the choice. |
+| CR-05 | Prebuild lock only covered deploy-started builds | Medium | **Closed** | The lock moved into `prebuild-labs.sh`, shared by manual and deploy runs. |
+| CR-06 | Quiz result `id` used the authored key, not the served key | Low | **Closed** | 5.63.10 uses the served question key in `exercise_quiz.py`. |
+| OPS-11 | NAS export is read-only, so the workbook has no off-host copy | High | Open | Server-side NFS export. Database backups still reach `ocr-offsite`; the workbook does not. Fix the export and verify `synced workbook`. |
+| OPS-12 | Weekly restore drill fails on append-only counts | Medium | Open | Compare `restored <= live` for `activity_events`; keep exact equality for mutable tables. Restore itself succeeded on 2026-11-29. |
+| OPS-13 | Containers run without memory limits | Medium | Open | Set backend 2 GB, DB 8 GB, frontend 256 MB, Valkey 512 MB at the next maintenance window. |
+| OPS-14 | DB pool can reach 160 connections before 20 concurrent learners | Medium | Open | Reduce to `DB_POOL_SIZE=10`/`DB_MAX_OVERFLOW=10` or add PgBouncer. |
+
 Key rotation has a bootstrap caveat: the updater reads the public key from the
 **current** tree, so a tag signed with a brand-new key cannot be verified until
 the new public key is placed on the host. Rotate the key file first, then tag.

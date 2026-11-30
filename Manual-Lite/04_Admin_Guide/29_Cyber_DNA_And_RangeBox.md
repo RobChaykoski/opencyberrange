@@ -8,7 +8,7 @@ describes the current development build. The learner-facing walkthrough is
 ## Cyber DNA model
 
 The Cyber DNA model is formula-based and versioned. The current formula is
-**2026.14**. The formula lives in
+**2026.15**. The formula lives in
 `platform/backend/app/services/skill_dna.py`; scores are not stored as editable
 columns.
 
@@ -23,6 +23,15 @@ columns.
 | Repair | A new completion in the branch restores the factor |
 | Continuing education | Hands-on minutes in the trailing 12 months against 40 hours |
 | Trend window | 30 days, rebuilt from completion and quiz timestamps |
+
+Investigative practice is evidence handling, not general reconnaissance. A Linux
+service-discovery lab and a connectivity test count for Explorer, Builder, and
+the defensive view, but not for the Investigator branch or the DFIR affinity.
+Only OSINT, forensics, malware, and network-analysis work qualifies.
+
+The **Career alignment** card names the certification path supported by the
+tracks you have completed. It shows the count it used, and it shows no path at
+all when no completed lab maps to one.
 | Point size | Grows with the strength of the work behind the branch |
 
 ### Decay schedule

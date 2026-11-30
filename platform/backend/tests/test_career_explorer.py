@@ -51,7 +51,44 @@ def _dna(offensive_evidence=6, defensive_evidence=1, **scores):
             "recommended": False,
         },
     ]
-    return {"dimensions": dimensions, "affinities": affinities}
+    return {
+        "dimensions": dimensions,
+        "affinities": affinities,
+        "track_evidence": [
+            row
+            for row in (
+                {"track": "web", "count": offensive_evidence}
+                if offensive_evidence
+                else None,
+                {"track": "network", "count": defensive_evidence}
+                if defensive_evidence
+                else None,
+            )
+            if row
+        ],
+        "track_recent": [
+            row
+            for row in (
+                {"track": "web", "count": offensive_evidence}
+                if offensive_evidence
+                else None,
+                {"track": "network", "count": defensive_evidence}
+                if defensive_evidence
+                else None,
+            )
+            if row
+        ],
+        "category_evidence": (
+            [{"category": "web", "count": offensive_evidence}]
+            if offensive_evidence
+            else []
+        ),
+        "category_recent": (
+            [{"category": "web", "count": offensive_evidence}]
+            if offensive_evidence
+            else []
+        ),
+    }
 
 
 def test_empty_atlas_keeps_families_visible_and_locked():
@@ -65,6 +102,17 @@ def test_empty_atlas_keeps_families_visible_and_locked():
     assert atlas["recommended_family_key"] is None
     assert all(row["unlock_state"] == "locked" for row in atlas["families"])
     assert all(row["roles"] for row in atlas["families"])
+
+
+def test_atlas_does_not_unlock_a_family_without_its_affinity_evidence():
+    # High generic dimension scores must not substitute for domain evidence.
+    atlas = build_career_atlas(_dna(offensive_evidence=0, builder=90, tester=90, explorer=90, investigator=90))
+
+    for key in ("appsec", "intel"):
+        family = next(row for row in atlas["families"] if row["key"] == key)
+        assert family["match_score"] == 0
+        assert family["unlock_state"] == "locked"
+        assert family["evidence_count"] == 0
 
 
 def test_atlas_unlocks_offensive_family_and_returns_salary_bands():

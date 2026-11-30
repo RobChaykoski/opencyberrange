@@ -37,6 +37,9 @@ capacity and do not write the ledger.
   `Support ticket SUP-000123 created. A person has been notified.`
 - Admin → **Support** lists the queue. Claim before working it; resolve with a
   note. The queue is the durable record even when mail is not configured.
+- A claim by a different administrator returns `409` and names the holder; the
+  same administrator can re-claim. A resolved ticket cannot be claimed again.
+  The resolution note is optional but recorded when present.
 
 ## API
 
@@ -45,7 +48,7 @@ capacity and do not write the ledger.
 | `POST` | `/api/support/requests` | Learner |
 | `GET` | `/api/support/requests/mine` | Learner |
 | `GET` | `/api/admin/support/requests?status=open` | Admin |
-| `POST` | `/api/admin/support/requests/{id}/claim` | Admin |
+| `POST` | `/api/admin/support/requests/{id}/claim` | Admin (`409` if another admin holds it) |
 | `POST` | `/api/admin/support/requests/{id}/resolve` | Admin |
 
 ## Why not lab issues

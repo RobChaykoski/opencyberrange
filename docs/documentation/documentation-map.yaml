@@ -6391,6 +6391,56 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/RELEASE-5.63.10-DELIVERABLES.md
+  title: Release 5.63.10 deliverables
+  group: product
+  doc_type: release
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/RELEASE-5.63.11-DELIVERABLES.md
+  title: Release 5.63.11 deliverables
+  group: product
+  doc_type: release
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/RELEASE-6-SCOPE.md
   title: 'Release 6 scope: competency, evidence, scale, and federation'
   group: product
@@ -6744,6 +6794,31 @@ documents:
 - path: docs/SECURITY-SCANNING.md
   title: 'Security scanning: Syft, Grype, and Lynis'
   group: security
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/SERVICES-AUDIT-2026-11-30.md
+  title: Services audit — 2026-11-30
+  group: product
   doc_type: reference
   audience:
   - developer

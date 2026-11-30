@@ -13,13 +13,14 @@ images do not drift when the interface changes.
   career data consent panel), community events, change password, the mobile
   shell, and a workbook in its own tab.
 - Lab workspace (opt-in): the active-lab panel, timer controls, flag form, hints,
-  and the workbook pane, including the resizable desktop/details/workbook split.
+  the workbook pane, including the resizable desktop/details/workbook split, and
+  the **Stuck? Ask for help** form.
 - Instructor pages: panel overview, course cards, and every course-management
   sub-tab.
 - Admin pages: overview, pending approvals, create-user form, locked users,
   exercises, import-exercise modal, tracks, edit-lab and compose modals,
   create-lab, disk management, sessions, VPN peers, activity log, settings,
-  features, and the system tab.
+  features, the system tab, and the learner support queue.
 
 ## Run it
 
@@ -43,6 +44,12 @@ Optional flags:
 - `UI_MANUAL_PRIVACY=1` leaves Privacy Mode on, which masks usernames, emails,
   and display names. Use it whenever the capture host mirrors production users;
   the current development host does.
+- `UI_MANUAL_ONLY=stuck-help,support-queue` refreshes only the named images
+  instead of the full set. Use it when one screen changed: it avoids replacing
+  every student screenshot with a thin test account. Supported names are
+  `stuck-help` (spawns or reuses `linux-1-1`, captures the help form, and seeds
+  one demo ticket) and `support-queue` (captures Admin → Platform settings →
+  Support, seeding a ticket if the queue is empty).
 
 Install the browser once per machine with `npx playwright install chromium`
 from `platform/frontend/`.
@@ -67,9 +74,12 @@ That is expected on a deployment without demo data.
   `example.edu` / `example.invalid` addresses.
 - Confirm the served release and catalogue before capturing:
   `curl -k -s "$UI_BASE_URL/api/version"` must return the current version, and
-  the student dashboard must show the current **public** exercise total (**175**;
-  production registers 218 labs, of which 47 are course-scoped). A footer
+  the student dashboard must show the current **public** exercise total (**176**;
+  production registers 223 labs, of which 47 are course-scoped). A footer
   that shows only `v5`, or an old total such as 149, means the capture is stale.
+- The first capture on a fresh demo account may hit the privacy acknowledgement
+  modal. The script clicks **I understand** for that demo account; the choice is
+  stored per user, not globally.
 - The script turns **Privacy Mode** off by default so names are readable. On a
   host that mirrors production users, set `UI_MANUAL_PRIVACY=1` and keep it on;
   the masks make a mistaken real account safe to publish. Do not publish

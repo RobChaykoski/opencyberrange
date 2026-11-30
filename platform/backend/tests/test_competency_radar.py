@@ -11,6 +11,8 @@ from app.models import (
     Course,
     CourseEnrollment,
     CourseFeedback,
+    EvidenceCompetency,
+    EvidenceRecord,
     ExercisePulseSurvey,
     ExerciseQuizAttempt,
     Lab,
@@ -23,7 +25,7 @@ from app.services.competency_model import AXIS_KEYS, mapping_for_lab
 from app.services.competency_radar import build_cohort_radar, build_individual_radar
 
 pytestmark = pytest.mark.db
-PASSWORD = "Radar#Pass123"
+PASSWORD = f"Radar-{uuid.uuid4().hex}"
 
 
 def _user(db, prefix, role="student"):
@@ -138,6 +140,50 @@ def _seed_student(db, course, lab, index):
         learning=4,
     ))
     return student
+
+
+def test_accepted_submission_evidence_increases_portfolio(db_session):
+    student = _user(db_session, "radar_verified")
+    suffix = uuid.uuid4().hex[:8]
+    now = datetime.now(timezone.utc)
+
+    def record(status, label):
+        row = EvidenceRecord(
+            learner_id=student.id,
+            source_type="artifact",
+            source_id=f"{label}:{suffix}",
+            rubric_id="analyst-answer",
+            rubric_version="1.0",
+            confidence="high",
+            collected_at=now,
+            provenance="test",
+            formula_version="competency-v1",
+            source_fingerprint=f"{label}-{suffix}",
+            status=status,
+        )
+        db_session.add(row)
+        db_session.flush()
+        db_session.add(
+            EvidenceCompetency(
+                evidence_id=row.id,
+                competency_id="WEB-001",
+                criteria="[]",
+                weight=1.0,
+            )
+        )
+        return row
+
+    record("accepted", "accepted")
+    record("collected", "pending")
+    db_session.commit()
+
+    radar = build_individual_radar(db_session, student.id)
+    web = next(axis for axis in radar["axes"] if axis["key"] == "web_api")
+
+    assert web["accepted_evidence"] == 1
+    assert web["evidence_count"] == 1
+    assert web["sources"]["verified"] == 1
+    assert web["latest_evidence_at"] is not None
 
 
 def test_individual_radar_has_eight_axes_and_evidence_drilldown(db_session):

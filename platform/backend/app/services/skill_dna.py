@@ -40,7 +40,7 @@ from app.models import (
 )
 from app.services.titles import resolve_titles
 
-FORMULA_VERSION = "2026.14"
+FORMULA_VERSION = "2026.15"
 
 # Published factor weights. They live in the payload and in every persisted
 # report snapshot so a later formula change cannot silently rewrite an old
@@ -128,8 +128,51 @@ BUILDER_CATEGORIES = {
 }
 DEFENDER_CATEGORIES = {"forensics", "network-analysis", "ot"}
 DEFENDER_TRACKS = {"forensics", "malware", "ot", "network"}
-INVESTIGATOR_CATEGORIES = {"osint", "reconnaissance", "network-analysis", "forensics"}
-INVESTIGATOR_TRACKS = {"osint", "forensics", "malware", "network"}
+# Investigative practice is evidence handling and analysis, not general
+# reconnaissance or connectivity testing. A Linux discovery lab and a ping lab
+# are Explorer/Builder work; counting them here told beginners they had DFIR
+# evidence they never did. Only the subject tracks and the analysis categories
+# qualify.
+INVESTIGATOR_CATEGORIES = {"osint", "forensics", "network-analysis"}
+INVESTIGATOR_TRACKS = {"osint", "forensics", "malware"}
+
+# Career alignment is evidence-led: a completed lab's track is the strongest
+# signal of the certification path it supports. Only tracks with a distinct
+# path map; the beginner and Metasploit tracks deliberately do not. Categories
+# are the fallback when a lab has no mapped track.
+ALIGNMENT_TRACK_KEYS = {
+    "ai": "ai",
+    "forensics": "forensics",
+    "identity": "identity",
+    "linux": "linux",
+    "malware": "malware",
+    "network": "network",
+    "osint": "osint",
+    "ot": "ot",
+    "software-security": "web",
+    "web": "web",
+    "windows": "windows",
+}
+ALIGNMENT_CATEGORY_KEYS = {
+    "ai": "ai",
+    "forensics": "forensics",
+    "osint": "osint",
+    "ot": "ot",
+    "web": "web",
+    "network-analysis": "network",
+}
+ALIGNMENT_LABELS = {
+    "ai": "AI security",
+    "forensics": "Digital forensics",
+    "identity": "Identity and access",
+    "linux": "Linux fundamentals",
+    "malware": "Malware analysis",
+    "network": "Network security",
+    "osint": "OSINT",
+    "ot": "OT/ICS security",
+    "web": "Application security",
+    "windows": "Windows security",
+}
 
 # Offensive practice is counted separately from the five trait scores. A
 # learner can be a strong Builder without ever touching exploitation content;
@@ -320,6 +363,10 @@ def _signals(db: Session, user_id: int, before: datetime | None = None) -> dict:
     completions = _completion_rows(db, user_id, before=before)
     tracks: set[str] = set()
     categories: set[str] = set()
+    track_counts: Counter[str] = Counter()
+    category_counts: Counter[str] = Counter()
+    track_recent: Counter[str] = Counter()
+    category_recent: Counter[str] = Counter()
     defender_labs = 0
     investigator_labs = 0
     builder_labs = 0
@@ -355,7 +402,14 @@ def _signals(db: Session, user_id: int, before: datetime | None = None) -> dict:
 
         if track_slug or track is not None:
             tracks.add(track_slug or (track.name or "").strip().lower())
+        if track_slug:
+            track_counts[track_slug] += 1
+            if is_recent:
+                track_recent[track_slug] += 1
         categories.add(category)
+        category_counts[category] += 1
+        if is_recent:
+            category_recent[category] += 1
 
         if category in DEFENDER_CATEGORIES or track_slug in DEFENDER_TRACKS:
             defender_labs += 1
@@ -617,11 +671,22 @@ def _signals(db: Session, user_id: int, before: datetime | None = None) -> dict:
         if row.completed_at and row.completed_at >= now - timedelta(days=365)
     )
 
+    # Keep every affinity key present even when its count is zero. An empty
+    # Counter is falsy, and treating it as "missing" made old-only practice look
+    # recent. Explicit zeroes are the honest value.
+    for key in AFFINITY_BY_KEY:
+        affinity_totals.setdefault(key, 0)
+        affinity_recent.setdefault(key, 0)
+
     return {
         "completed_labs": len(completions),
         "started_labs": int(started_labs),
         "tracks": sorted(tracks),
+        "track_counts": dict(track_counts),
+        "track_recent": dict(track_recent),
         "categories": sorted(categories),
+        "category_counts": dict(category_counts),
+        "category_recent": dict(category_recent),
         "defender_labs": defender_labs,
         "defender_tracks": sorted(defender_tracks),
         "investigator_labs": investigator_labs,
@@ -772,7 +837,7 @@ def _affinity_level(count: int) -> str:
 
 def _affinity_counts(signals: dict) -> dict[str, int]:
     totals = signals.get("affinity_totals")
-    if totals:
+    if totals is not None:
         return {
             key: int(totals.get(key, 0))
             for key in ("offensive", "defensive", "investigative", "leadership")
@@ -791,7 +856,7 @@ def _affinity_counts(signals: dict) -> dict[str, int]:
 
 def _affinity_recent_counts(signals: dict) -> dict[str, int]:
     recent = signals.get("affinity_recent")
-    if recent:
+    if recent is not None:
         return {
             key: int(recent.get(key, 0))
             for key in ("offensive", "defensive", "investigative", "leadership")
@@ -814,6 +879,8 @@ def _affinity_evidence(
         total = int(signals.get("affinity_totals", {}).get("offensive", 0)) or (
             signals["offensive_core_labs"] + signals["assessment_labs"]
         )
+        if total <= 0:
+            return ""
         parts = [
             f"{signals['offensive_core_labs']} core offensive labs",
             f"{signals['offensive_labs']} offensive labs total",
@@ -829,6 +896,8 @@ def _affinity_evidence(
         return " · ".join(parts) + _affinity_recent_note(total, recent)
     if spec.key == "defensive":
         total = signals["defender_labs"]
+        if total <= 0:
+            return ""
         return (
             f"{total} defensive labs · "
             f"{len(signals['defender_tracks'])} tracks"
@@ -836,17 +905,61 @@ def _affinity_evidence(
         )
     if spec.key == "investigative":
         total = signals["investigator_labs"]
+        if total <= 0:
+            return ""
         return (
             f"{total} analysis labs · "
             f"{len(signals['investigator_tracks'])} tracks"
             + _affinity_recent_note(total, recent)
         )
     total = int(signals.get("affinity_totals", {}).get("leadership", 0))
+    if total <= 0:
+        return ""
     return (
         f"{signals['instructed_courses']} courses taught · "
         f"{signals['event_achievements']} event awards"
         + _affinity_recent_note(total, recent)
     )
+
+
+def _career_alignment(signals: dict) -> dict | None:
+    """Return the certification path supported by completed labs, or None.
+
+    The old card used the highest-scoring DNA dimension, and Builder hard-codes
+    the web/AppSec path. Any learner with enough completed labs therefore looked
+    like an AppSec candidate. Alignment now comes from the tracks (then the
+    specific categories) of the labs actually completed. Tracks with no distinct
+    certification path, such as the beginner or Metasploit tracks, contribute
+    nothing rather than being guessed into a neighbouring path.
+    """
+    track_counts = signals.get("track_counts") or {}
+    category_counts = signals.get("category_counts") or {}
+
+    def pick(counts: dict[str, int], mapping: dict[str, str]) -> Counter[str]:
+        totals: Counter[str] = Counter()
+        for name, count in counts.items():
+            key = mapping.get((name or "").strip().lower())
+            if key and count:
+                totals[key] += int(count)
+        return totals
+
+    totals = pick(track_counts, ALIGNMENT_TRACK_KEYS)
+    used_track = bool(totals)
+    if not totals:
+        totals = pick(category_counts, ALIGNMENT_CATEGORY_KEYS)
+    if not totals:
+        return None
+
+    key, count = sorted(totals.items(), key=lambda item: (-item[1], item[0]))[0]
+    label = ALIGNMENT_LABELS.get(key, key)
+    plural = "" if count == 1 else "s"
+    return {
+        "key": key,
+        "label": label,
+        "evidence_count": count,
+        "basis": f"{count} completed lab{plural} in {label}",
+        "source": "track" if used_track else "category",
+    }
 
 
 def _affinities(signals: dict) -> list[dict]:
@@ -1043,6 +1156,23 @@ def build_skill_dna(db: Session, user: User) -> dict:
         "class": top_class,
         "dimensions": dimensions,
         "affinities": _affinities(signals),
+        "career_alignment": _career_alignment(signals),
+        "track_evidence": [
+            {"track": key, "count": int(value)}
+            for key, value in sorted((signals.get("track_counts") or {}).items())
+        ],
+        "track_recent": [
+            {"track": key, "count": int(value)}
+            for key, value in sorted((signals.get("track_recent") or {}).items())
+        ],
+        "category_evidence": [
+            {"category": key, "count": int(value)}
+            for key, value in sorted((signals.get("category_counts") or {}).items())
+        ],
+        "category_recent": [
+            {"category": key, "count": int(value)}
+            for key, value in sorted((signals.get("category_recent") or {}).items())
+        ],
         "titles": titles,
         "trend_window_days": trend_days,
         "ceiling_note": "No branch reaches 100: there is always a next skill to develop.",

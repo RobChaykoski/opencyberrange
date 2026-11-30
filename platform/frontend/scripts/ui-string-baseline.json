@@ -1,5 +1,5 @@
 {
-  "total": 5841,
+  "total": 5848,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -58,7 +58,7 @@
     "src/components/ReportIssue.vue": 9,
     "src/components/RoleReadinessPanel.vue": 36,
     "src/components/SecurityCenter.vue": 193,
-    "src/components/SkillDnaProfile.vue": 63,
+    "src/components/SkillDnaProfile.vue": 66,
     "src/components/SponsorShowcase.vue": 4,
     "src/components/StuckHelp.vue": 8,
     "src/components/SupportQueue.vue": 21,
@@ -101,7 +101,7 @@
     "src/views/Login.vue": 100,
     "src/views/MyEvidence.vue": 13,
     "src/views/Practice.vue": 34,
-    "src/views/Privacy.vue": 126,
+    "src/views/Privacy.vue": 128,
     "src/views/Profile.vue": 190,
     "src/views/PublicAbout.vue": 52,
     "src/views/RangeBoxHome.vue": 17,
@@ -120,6 +120,6 @@
     "src/views/VerifyCertificate.vue": 63,
     "src/views/WorkbookAnswers.vue": 27,
     "src/views/WorkbooksLanding.vue": 6,
-    "src/views/YouthPrivacy.vue": 51
+    "src/views/YouthPrivacy.vue": 53
   }
 }
