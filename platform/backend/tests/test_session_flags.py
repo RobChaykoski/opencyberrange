@@ -147,6 +147,25 @@ def test_flag_render_override_writes_then_execs_the_original_command():
     assert "mkdir -p /root" in script
     assert "exec python3 -u /opt/server.py" in script
     assert override["environment"]["LAB_FLAG"] == session_flag
+    assert "$$LAB_FLAG" in script
+
+
+def test_flag_render_replace_escapes_compose_interpolation():
+    session_flag = _session_flag_value(STATIC_FLAG)
+    override = DockerManager._flag_render_override(
+        {
+            "service": "target",
+            "path": "/etc/dnsmasq.conf",
+            "command": ["/entrypoint.sh"],
+            "owner": "",
+            "mode": "replace",
+            "static_flag": STATIC_FLAG,
+            "flag": session_flag,
+        }
+    )
+    script = override["command"][0]
+    assert f's#{STATIC_FLAG}#$$LAB_FLAG#g' in script
+    assert "exec /entrypoint.sh" in script
 
 
 @pytest.mark.db
@@ -209,7 +228,7 @@ def test_flag_render_override_replaces_the_static_flag_in_place():
         }
     )
     script = override["command"][0]
-    assert 'sed -i "s#OCR{static_value}#$LAB_FLAG#g" /samples/report.txt' in script
+    assert 'sed -i "s#OCR{static_value}#$$LAB_FLAG#g" /samples/report.txt' in script
     assert "chown analyst /samples/report.txt" in script
     assert script.endswith("exec /usr/sbin/sshd -D")
 

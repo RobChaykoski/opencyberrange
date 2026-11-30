@@ -73,6 +73,7 @@ group, a label set, a review cadence, and a storage/retention class.
 - [Tracked exceptions and open findings](TRACKED-EXCEPTIONS.md)
 - [Governance](../GOVERNANCE.md) and [citation](../CITATION.cff)
 - [Beginning Cybersecurity pathway rename](BEGINNING-PATHWAY-RENAME.md)
+- [Future labs: DMARC, DKIM, and DNSSEC](FUTURE-LABS-DNS-EMAIL.md)
 - [Age inclusivity](AGE-INCLUSIVITY.md) and [privacy exclusion audit](PRIVACY-AUDIT.md)
 - [Wiki CSP hardening design](WIKI-CSP-HARDENING.md)
 - [TLS renewal runbook](TLS-RENEWAL.md)
@@ -101,7 +102,7 @@ scale, federation, then the AI mentor.
 
 - [Release 6 scope](RELEASE-6-SCOPE.md)
 - [Next steps](NEXT-STEPS.md) — the open work and the blockers
-- [Release 5.63.12 deliverables](RELEASE-5.63.12-DELIVERABLES.md) — current signed release
+- [Release 5.63.13 deliverables](RELEASE-5.63.13-DELIVERABLES.md) — current signed release
 - [Journey tickets: support as the first ticket type](JOURNEY-TICKETS.md)
 - [Pilot 2 readiness](PILOT-2-READINESS.md), [operations](PILOT-2-OPERATIONS.md), and [checklist](PILOT-2-CHECKLIST.md)
 - [Lab tool coverage and audit](LAB-TOOL-AUDIT.md)

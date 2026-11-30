@@ -1,4 +1,4 @@
-﻿"""Alembic baseline and revision graph checks."""
+"""Alembic baseline and revision graph checks."""
 
 from __future__ import annotations
 
@@ -19,7 +19,7 @@ def _script() -> ScriptDirectory:
 def test_alembic_head_is_the_metadata_revision():
     script = _script()
     heads = script.get_heads()
-    assert heads == ["0079_beginning_cybersecurity"]
+    assert heads == ["0080_beginning_level_names"]
 
 
 def test_revision_graph_is_linear():

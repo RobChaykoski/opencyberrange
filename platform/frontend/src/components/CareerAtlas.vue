@@ -165,7 +165,7 @@
       </div>
     </div>
 
-    <div v-if="selectedFamily" class="atlas-detail">
+    <div v-if="selectedFamily" ref="detailEl" class="atlas-detail" tabindex="-1">
       <header class="atlas-detail__head">
         <div>
           <p class="atlas-detail__eyebrow">
@@ -343,7 +343,7 @@
 </template>
 
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import InfoTip from './InfoTip.vue'
 
 const props = defineProps({
@@ -359,6 +359,7 @@ const selectedFamilyKey = ref(
     null
 )
 const selectedRoleIndex = ref(0)
+const detailEl = ref(null)
 
 const classInitial = computed(() => (props.dna?.class?.class_name || 'R').charAt(0))
 
@@ -426,6 +427,16 @@ function unlockLabel(state) {
 
 function selectFamily(family) {
   selectedFamilyKey.value = family.key
+  openDetail()
+}
+
+async function openDetail() {
+  await nextTick()
+  const detail = detailEl.value
+  if (!detail) return
+  const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  detail.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
+  detail.focus({ preventScroll: true })
 }
 
 function nodeAria(family) {
@@ -1013,6 +1024,7 @@ function formatMoney(value, currency = null) {
   padding: 1rem;
   border: 1px solid var(--border-color);
   border-radius: 12px;
+  scroll-margin-top: 1rem;
   background: var(--bg-primary);
 }
 

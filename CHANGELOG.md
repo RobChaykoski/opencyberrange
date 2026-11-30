@@ -2,6 +2,32 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.13] - 2026-11-30
+
+### Fixed
+
+- **Session flags no longer disappear in `flag_mode: replace` labs.** Docker
+  Compose was interpolating `$LAB_FLAG` while parsing the generated override, so
+  the command became `s#OCR{…}##g` and erased the flag. The override now escapes
+  it as `$$LAB_FLAG`, and the container shell writes the real session flag.
+  This affected 17 labs, including the DNS TXT note in
+  `network-0-2-dns-basics`. A regression test covers the replace path.
+- **Career Atlas “Open path”** now scrolls to and focuses the opened family
+  detail. Before, it selected the family far below the fold, so the button
+  looked inert.
+- **Beginning level names** are now age-neutral: RangeBox Foundations, Command
+  Line Files and Networks, Defensive Evidence, Applied Challenges
+  (migration `0080_beginning_level_names`).
+
+### Added
+
+- **Quick problem options** in the exercise issue form: **No flag found**,
+  **Flag rejected**, **Target unreachable**, and **Workbook problem**. Selecting
+  one sets the category and a useful message, so a learner can report in one
+  click.
+- **Future lab plan** for DMARC, DKIM, and DNSSEC after the DNS basics labs:
+  `docs/FUTURE-LABS-DNS-EMAIL.md`.
+
 ## [5.63.12] - 2026-11-30
 
 ### Changed

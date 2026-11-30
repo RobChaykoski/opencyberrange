@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-112 document(s) in this group.
+114 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -28,6 +28,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Federation](../../FEDERATION.md) | `design` | internal | unreviewed |  | unset |
 | [First 15 minutes](../../FIRST-15-MINUTES.md) | `reference` | internal | unreviewed |  | unset |
 | [Flag exposure](../../FLAG-EXPOSURE.md) | `reference` | internal | unreviewed |  | unset |
+| [Future labs: DMARC, DKIM, and DNSSEC](../../FUTURE-LABS-DNS-EMAIL.md) | `reference` | internal | unreviewed |  | unset |
 | [Graduate journey: from learner to community builder](../../GRADUATION-AND-CONTRIBUTION.md) | `reference` | internal | unreviewed |  | unset |
 | [Session handoff — 26 November 2026](../../HANDOFF-2026-11-26.md) | `reference` | internal | unreviewed |  | unset |
 | [Human verification](../../HUMAN-VERIFICATION.md) | `reference` | internal | unreviewed |  | unset |
@@ -103,6 +104,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5.63.10 deliverables](../../RELEASE-5.63.10-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.63.11 deliverables](../../RELEASE-5.63.11-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.63.12 deliverables](../../RELEASE-5.63.12-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
+| [Release 5.63.13 deliverables](../../RELEASE-5.63.13-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6 scope: competency, evidence, scale, and federation](../../RELEASE-6-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6.5 - long-term evidence retention](../../RELEASE-6.5-EVIDENCE-RETENTION.md) | `release` | internal | unreviewed |  | unset |
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |

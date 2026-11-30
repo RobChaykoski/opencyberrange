@@ -466,9 +466,13 @@ class DockerManager:
             and all(ch.isalnum() or ch in "{}_-" for ch in static_flag)
         )
         if safe_replace:
-            write = f'sed -i "s#{static_flag}#$LAB_FLAG#g" {path}'
+            # Compose interpolates $VAR in the generated override before the
+            # container starts. Escape it as $$LAB_FLAG so the shell inside the
+            # container expands the session flag instead of Compose replacing it
+            # with the host's empty value.
+            write = f'sed -i "s#{static_flag}#$$LAB_FLAG#g" {path}'
         else:
-            write = f"printf '%s\\n' \"$LAB_FLAG\" > {path}"
+            write = f"printf '%s\\n' \"$$LAB_FLAG\" > {path}"
             parent = os.path.dirname(path_value)
             if parent and parent != "/":
                 write = f"mkdir -p {shlex.quote(parent)} && {write}"
