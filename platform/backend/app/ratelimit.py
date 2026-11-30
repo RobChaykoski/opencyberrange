@@ -18,6 +18,31 @@ def rate_limit_storage_uri() -> str:
     return os.environ.get("RATELIMIT_STORAGE_URI", "memory://") or "memory://"
 
 
+def _trusted_proxies() -> set[str]:
+    raw = os.environ.get("OCR_TRUSTED_PROXIES", "")
+    return {item.strip() for item in raw.split(",") if item.strip()}
+
+
+def client_address(request: Request) -> str:
+    """The client address, honouring X-Forwarded-For only from a trusted proxy.
+
+    Behind the deployment proxy every request arrives from the proxy's address;
+    without this the login and spawn limits would apply one shared bucket to
+    every learner. Only a peer named in ``OCR_TRUSTED_PROXIES`` may supply the
+    header, and the rightmost untrusted hop wins.
+    """
+    peer = get_remote_address(request)
+    trusted = _trusted_proxies()
+    if trusted and peer in trusted:
+        forwarded = request.headers.get("x-forwarded-for") or ""
+        for candidate in reversed(
+            [part.strip() for part in forwarded.split(",") if part.strip()]
+        ):
+            if candidate not in trusted:
+                return candidate
+    return peer
+
+
 def user_or_ip_key(request: Request) -> str:
     """Key authenticated limits by user, falling back to the client address.
 
@@ -28,12 +53,12 @@ def user_or_ip_key(request: Request) -> str:
     user = getattr(request.state, "user", None)
     if user is not None:
         return f"user:{getattr(user, 'id', 'unknown')}"
-    return get_remote_address(request)
+    return client_address(request)
 
 
 def create_limiter(**kwargs) -> Limiter:
     """Build a Limiter that honours RATELIMIT_STORAGE_URI."""
-    kwargs.setdefault("key_func", get_remote_address)
+    kwargs.setdefault("key_func", client_address)
     kwargs.setdefault("storage_uri", rate_limit_storage_uri())
     # A Redis outage must degrade rate limiting, not take authentication down.
     # Slowapi logs the storage error and falls back to in-process limits.
