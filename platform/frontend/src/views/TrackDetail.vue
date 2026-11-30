@@ -89,7 +89,7 @@
           </section>
         </div>
         <p class="cert-pathways__roles">
-          <strong>Roles this can lead to:</strong> {{ certificationPath.roles.join(' Â· ') }}
+          <strong>Roles this can lead to:</strong> {{ certificationPath.roles.join(' · ') }}
         </p>
         <div class="cert-pathways__footer">
           <div class="cert-pathways__links">
@@ -1366,7 +1366,7 @@ import { useMobileView } from '../composables/useMobileView'
 import { useToolPanel } from '../composables/useToolPanel'
 import { setWikiAuthCookie } from '../utils/wikiAuth'
 import { renderLabMarkdown } from '../utils/markdown'
-import { resolveWorkbookUrl } from '../utils/workbook'
+import { resolveWorkbookUrl, workbookSandbox as workbookSandboxFor } from '../utils/workbook'
 import axios from '../api/axios'
 import ExerciseBrief from '../components/ExerciseBrief.vue'
 import ReportIssue from '../components/ReportIssue.vue'
@@ -1485,7 +1485,7 @@ const hintMessage = ref('')
 const hintUnlockSeconds = ref(0)
 let hintTimerInterval = null
 
-// Drill detection â€” drill slugs contain an uppercase D followed by a digit (e.g. pentest-D5-02-*)
+// Drill detection — drill slugs contain an uppercase D followed by a digit (e.g. pentest-D5-02-*)
 function isDrill(lab) {
   return lab.slug && /-D\d+-/.test(lab.slug)
 }
@@ -2034,17 +2034,9 @@ const activeWorkbookUrl = computed(() =>
   workbookUrl(activeLab.value?.lab?.workbook, true)
 )
 
-const workbookSandbox = computed(() => {
-  const url = activeWorkbookUrl.value
-  const base = 'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
-  if (!url) return base
-  try {
-    const sameOrigin = new URL(url, window.location.origin).origin === window.location.origin
-    return sameOrigin ? base : `${base} allow-same-origin`
-  } catch {
-    return base
-  }
-})
+// The workbook frame must keep the wiki cookie on every subresource. The
+// reasoning lives with workbookSandbox in utils/workbook.js.
+const workbookSandbox = computed(() => workbookSandboxFor(activeWorkbookUrl.value))
 
 // Opening the workbook must stay synchronous: an await before window.open is
 // treated as a popup by browsers and blocked. The wiki cookie is refreshed on
@@ -3299,7 +3291,7 @@ watch(timeRemaining, (val) => {
 }
 
 .cert-pathways__grid li::before {
-  content: 'Â·';
+  content: '·';
   margin-right: 0.35rem;
   color: var(--accent);
   font-weight: 800;
@@ -5452,7 +5444,7 @@ watch(timeRemaining, (val) => {
   font-size: 0.875rem;
 }
 
-/* VM Card â€” Student Target Machine */
+/* VM Card — Student Target Machine */
 .vm-card {
   padding: 0.875rem 1rem;
   background: var(--bg-secondary);

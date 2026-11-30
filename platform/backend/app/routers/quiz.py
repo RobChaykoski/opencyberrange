@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, joinedload
 from app.database import get_db
 from app.auth import get_current_active_user
 from app.models import User, Track, LevelQuiz, QuizAttempt, LabCompletion
+from app.services import quiz_order
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -65,6 +66,11 @@ async def get_level_quiz(
     questions = []
     for q in quiz.questions:
         options = _json.loads(q.options)
+        # Banks are authored with the correct option first. Serve a per-learner
+        # order so position never reveals the answer; submit recomputes it.
+        options, _order = quiz_order.shuffled(
+            options, "level", current_user.id, level.id, q.id
+        )
         questions.append({
             "id": q.id,
             "sort_order": q.sort_order,
@@ -109,10 +115,26 @@ async def submit_level_quiz(
         raise HTTPException(status_code=400, detail="Answer count does not match question count")
 
     correct = 0
+    authored_answers = []
+    explanations = []
     for idx, q in enumerate(quiz.questions):
-        selected = answers[idx]
-        if selected == q.correct_index:
+        options = _json.loads(q.options)
+        indices = quiz_order.order(
+            "level", current_user.id, level.id, q.id, count=len(options)
+        )
+        try:
+            displayed = int(answers[idx])
+        except (TypeError, ValueError):
+            displayed = None
+        authored = quiz_order.authored_index(displayed, indices)
+        authored_answers.append(authored)
+        if authored is not None and authored == q.correct_index:
             correct += 1
+        explanations.append({
+            "question_id": q.id,
+            "correct_index": quiz_order.displayed_index(q.correct_index, indices),
+            "explanation": q.explanation,
+        })
 
     total = len(quiz.questions)
     score = round(correct / total * 100) if total else 0
@@ -125,7 +147,7 @@ async def submit_level_quiz(
         total=total,
         correct=correct,
         passed=passed,
-        answers=_json.dumps(answers),
+        answers=_json.dumps(authored_answers),
         taken_at=datetime.now(timezone.utc),
     )
     db.add(attempt)
@@ -141,10 +163,7 @@ async def submit_level_quiz(
         "total": total,
         "passed": passed,
         "passing_score": quiz.passing_score,
-        "explanations": [
-            {"question_id": q.id, "correct_index": q.correct_index, "explanation": q.explanation}
-            for q in quiz.questions
-        ],
+        "explanations": explanations,
     }
 
 

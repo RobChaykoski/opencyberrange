@@ -17,3 +17,17 @@ export function resolveWorkbookUrl(workbook, wikiSlug) {
   }
   return ''
 }
+
+// Sandbox flags for the framed workbook.
+//
+// allow-same-origin is required, not optional: without it the frame has an
+// opaque origin and the browser treats its CSS, scripts, and images as
+// third-party requests. The wiki authorises those with the wiki_session
+// cookie, so they redirect to /login and the workbook renders unstyled with no
+// images. The trade-off is that a same-origin workbook can reach the SPA's
+// localStorage; the separate wiki origin (decision 0011) removes that.
+export function workbookSandbox(url) {
+  const base =
+    'allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
+  return url ? `${base} allow-same-origin` : base
+}

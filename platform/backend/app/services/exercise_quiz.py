@@ -32,7 +32,7 @@ from app.models import (
     User,
 )
 from app.services.achievements import check_quiz_achievements
-from app.services import certification_quiz
+from app.services import certification_quiz, quiz_order
 
 LABS_ROOT = Path(os.environ.get("LABS_DIR", "/labs"))
 PASSING_SCORE = 70
@@ -354,20 +354,24 @@ def start_attempt(db: Session, user: User, lab: Lab) -> dict:
     db.add(attempt)
     db.commit()
     db.refresh(attempt)
+    questions = []
+    for question in selected:
+        key = question.get("key") or question["id"]
+        options, _order = quiz_order.shuffled(
+            question["options"], "exercise", attempt.id, key
+        )
+        questions.append({
+            "id": key,
+            "prompt": question["prompt"],
+            "options": options,
+            "difficulty": question["difficulty"],
+        })
     return {
         "attempt_id": attempt.id,
         "source": source,
         "question_count": len(selected),
         "passing_score": PASSING_SCORE,
-        "questions": [
-            {
-                "id": question.get("key") or question["id"],
-                "prompt": question["prompt"],
-                "options": question["options"],
-                "difficulty": question["difficulty"],
-            }
-            for question in selected
-        ],
+        "questions": questions,
     }
 
 
@@ -423,16 +427,22 @@ def submit_attempt(
             selected = int(selected) if selected is not None else None
         except (TypeError, ValueError):
             selected = None
-        stored_answers[question_id] = selected
-        is_correct = selected == question["correct"]
+        # The browser saw a shuffled order. Map its choice back to the authored
+        # index before grading; the same seed reproduces that order here.
+        indices = quiz_order.order(
+            "exercise", attempt.id, question_id, count=len(question["options"])
+        )
+        authored = quiz_order.authored_index(selected, indices)
+        stored_answers[question_id] = authored
+        is_correct = authored is not None and authored == question["correct"]
         if is_correct:
             correct_count += 1
         results.append({
             "id": question["id"],
             "prompt": question["prompt"],
-            "options": question["options"],
+            "options": [question["options"][index] for index in indices],
             "selected": selected,
-            "correct_index": question["correct"],
+            "correct_index": quiz_order.displayed_index(question["correct"], indices),
             "correct_option": question["options"][question["correct"]],
             "correct": is_correct,
             "explanation": question["explanation"],

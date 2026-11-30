@@ -56,6 +56,29 @@ services:
     assert "OTHER" not in env["helper"]
 
 
+def test_session_flag_env_rotates_a_topology_node_flag():
+    """The topology engine injects OCR_FLAG, not the compose FLAG entry.
+
+    Returning an OCR_FLAG override here is what makes the node serve the session
+    value; without it the node serves the static flag and the learner is denied.
+    """
+    compose = """
+x-ocr-topology:
+  nodes:
+    svc:
+      service: case-svc
+      role: service
+      flag: "OCR{static_flag}"
+services:
+  case-svc:
+    image: ocr-lab/topology-node:latest
+"""
+    env, session_flag = _session_flag_env(compose, _hash(STATIC_FLAG))
+    assert session_flag is not None
+    assert session_flag.startswith("OCR{static_flag_")
+    assert env == {"case-svc": {"OCR_FLAG": session_flag}}
+
+
 def test_session_flag_env_rotates_matching_list_environment():
     compose = """
 services:
@@ -91,15 +114,20 @@ def test_session_flag_env_without_shared_hash_is_noop():
 
 
 def test_flag_render_plan_reads_the_lab_contract():
-    plan = _flag_render_plan("linux-1-1-ssh-service-detection")
+    plan = _flag_render_plan("linux-1-4-non-standard-port-discovery")
     assert plan is not None
-    assert plan["path"] == "/root/flag.txt"
+    assert plan["path"] == "/home/techstart/flag.txt"
     assert plan["service"] == "target"
-    assert plan["command"] == [
-        "python3",
-        "-u",
-        "/opt/ssh-server/ssh_server.py",
-    ]
+    assert plan["command"] == ["/start.sh"]
+
+
+def test_flag_render_plan_refuses_a_lab_whose_flag_is_discoverable_elsewhere():
+    """linux-1-1 bakes the flag into the SSH banner as well as /root/flag.txt.
+
+    Seeding would grade a value the workbook cannot produce, so the launcher
+    must fall back to static grading.
+    """
+    assert _flag_render_plan("linux-1-1-ssh-service-detection") is None
 
 
 def test_flag_render_override_writes_then_execs_the_original_command():

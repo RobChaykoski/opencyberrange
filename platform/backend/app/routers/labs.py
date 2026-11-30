@@ -18,6 +18,8 @@ import yaml
 from functools import lru_cache
 from pathlib import Path
 
+from app.services import flag_rotation
+
 
 def _prebuild_progress():
     """Read the background lab-prebuild progress file (written by
@@ -102,6 +104,13 @@ def _flag_render_plan(lab_slug: str) -> dict | None:
         command = [str(part) for part in (data.get("flag_command") or [])]
         if not path.startswith("/") or not service or not command:
             continue
+        if not flag_rotation.allows_rotation(candidate.parent):
+            logger.warning(
+                "Lab %s declares a flag render contract but the static value is "
+                "still discoverable; refusing to rotate and grading the static "
+                "flag.", lab_slug
+            )
+            return None
         return {
             "service": service,
             "path": path,
@@ -114,15 +123,24 @@ def _flag_render_plan(lab_slug: str) -> dict | None:
 
 
 def _session_flag_env(
-    compose_content: str | None, flag_hash: str | None
+    compose_content: str | None, flag_hash: str | None, lab_slug: str | None = None
 ) -> tuple[dict[str, dict[str, str]], str | None]:
     """Return per-service FLAG env overrides and the generated session flag.
 
     Only environment variables whose value already hashes to the graded lab
     flag are rotated. Labs that bake the flag into an image or a static file are
     left alone and continue to grade against the shared hash.
+
+    Rotation is refused when the base value also survives somewhere the learner
+    can read, because a learner would then find the static value and be denied.
     """
     if not compose_content or not flag_hash:
+        return {}, None
+    if lab_slug and not flag_rotation.allows_rotation_for_slug(lab_slug):
+        logger.info(
+            "Lab %s declares a rotating flag but the static value is still "
+            "discoverable; grading the static flag instead.", lab_slug
+        )
         return {}, None
     try:
         data = yaml.safe_load(compose_content) or {}
@@ -149,6 +167,20 @@ def _session_flag_env(
                 continue
             if hashlib.sha256(value.encode()).hexdigest() == flag_hash:
                 matches.append((service_name, key, value))
+
+    # A topology node gets OCR_FLAG from the engine, not from compose. The
+    # override is applied last, so returning it here makes the node serve the
+    # session value instead of the static one.
+    topology = data.get("x-ocr-topology")
+    if isinstance(topology, dict):
+        for node_name, node in (topology.get("nodes") or {}).items():
+            if not isinstance(node, dict) or not node.get("flag"):
+                continue
+            value = str(node["flag"])
+            if hashlib.sha256(value.encode()).hexdigest() == flag_hash:
+                matches.append(
+                    (str(node.get("service") or node_name), "OCR_FLAG", value)
+                )
 
     if not matches:
         return {}, None
@@ -500,7 +532,7 @@ async def spawn_lab(
     diagnostic = bool(is_diagnostic)
     req_client_ip = _client_ip(request)
     session_flag_env, session_flag = _session_flag_env(
-        compose_content, getattr(lab, "flag_hash", None)
+        compose_content, getattr(lab, "flag_hash", None), lab_slug
     )
     render_plan = _flag_render_plan(lab_slug)
     flag_render = None

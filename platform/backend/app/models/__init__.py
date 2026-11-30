@@ -127,6 +127,7 @@ from app.models.campaign import (
     CampaignState,
 )
 from app.models.lab_issue import LabIssue
+from app.models.question_review import QuestionReview
 from app.models.ticket import CampaignTicket, CapacityLedger
 from app.models.workbook import WorkbookAnswer
 from app.models.journey import LearnerJourney
@@ -222,6 +223,7 @@ __all__ = [
     "CampaignTicket",
     "CapacityLedger",
     "LabIssue",
+    "QuestionReview",
     "ResearchApproval",
     "ResearchRequest",
     "CleanroomSession",
