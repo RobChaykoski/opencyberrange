@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.63.12 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.63.12` on production and development |
+| Alembic | **`0079_beginning_cybersecurity` (head)** |
+| Track | `beginning-cybersecurity`, "Beginning Cybersecurity"; 18 labs; 0 `high-school` labs |
+| Levels | 1-4 (renumbered from 9-12 by migration `0079`) |
+| Workbook | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/...` present; old `high-school` wiki directory gone |
+| Lab images | 18/18 rebuilt; 48 GB free after prune |
+| Health | `/api/version` 200; track route 200; workbook 302 to sign-in without a session |
+| Watch | `OK version=5.63.12 idle_tx=0 5xx_5m=0 disk_free_gb=48` |
+| Rollback | `opencyberrange-backend:pre-v5.63.12`, `ocr-frontend:pre-v5.63.12` on production |
+
+The level display names still read "Beginner Stage 1-4" in the database; the
+chapter display names are the age-neutral titles. Renaming those rows is the
+next small patch.
+
 ## 5.63.11 deployment verification
 
 | Check | Result |
