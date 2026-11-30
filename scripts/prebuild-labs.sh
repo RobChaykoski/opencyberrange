@@ -116,6 +116,17 @@ if ! docker compose version &> /dev/null; then
     exit 1
 fi
 
+# Serialise manual and deploy-started builds. A second run exits instead of
+# competing for the same image tags and disk. The deploy script relies on this
+# lock rather than wrapping the call, so a manual `--all` is protected too.
+if [ "$DRY_RUN" = false ] && command -v flock >/dev/null 2>&1; then
+    exec 9>/tmp/ocr-lab-prebuild.lock
+    if ! flock -n 9; then
+        echo "Another lab prebuild is running; exiting."
+        exit 0
+    fi
+fi
+
 # The reviewed topology node image backs every x-ocr-topology lab. Build it
 # once, before the lab loop, so a topology spawn never builds on demand.
 if [ "$DRY_RUN" = false ] && [ -d "$PROJECT_ROOT/platform/topology-node" ]; then

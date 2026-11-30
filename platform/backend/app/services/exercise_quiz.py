@@ -438,7 +438,7 @@ def submit_attempt(
         if is_correct:
             correct_count += 1
         results.append({
-            "id": question["id"],
+            "id": question_id,
             "prompt": question["prompt"],
             "options": [question["options"][index] for index in indices],
             "selected": selected,

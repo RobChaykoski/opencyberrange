@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-106 document(s) in this group.
+107 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -17,6 +17,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [AI Mentor](../../AI-MENTOR.md) | `design` | internal | unreviewed |  | unset |
 | [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Clean room (Release 6.6)](../../CLEAN-ROOM.md) | `reference` | internal | unreviewed |  | unset |
+| [Code review — Pilot 2 (5.63.2–5.63.9)](../../CODE-REVIEW-2026-11-30.md) | `reference` | internal | unreviewed |  | unset |
 | [Connected journeys (Release 7)](../../CONNECTED-JOURNEYS.md) | `reference` | internal | unreviewed |  | unset |
 | [Lab and content counts](../../COUNTS.md) | `generated` | internal | unreviewed |  | unset |
 | [Course data contract and consent](../../COURSE-DATA-CONTRACT.md) | `reference` | internal | unreviewed |  | unset |
