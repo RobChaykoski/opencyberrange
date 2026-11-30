@@ -2,6 +2,25 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.6] - 2026-11-30
+
+### Fixed
+
+- **Backend restart after a busy period.** The metrics sampler counted active
+  sessions and then called the Docker API while its database transaction was
+  still open. On a busy host that left the connection `idle in transaction`,
+  holding an `ACCESS SHARE` lock on `lab_sessions`. The next backend start
+  could not drop and recreate the integrity triggers: the exclusive lock waited
+  thirty seconds, the startup step failed closed, and every API call returned
+  502 until the leaked session was cleared. The sampler now ends its read
+  transaction before touching Docker.
+- **Expired-session cleanup** now reads the expired and stale session ids,
+  closes the session, performs the Docker teardown, and updates each row in a
+  short transaction. It no longer holds row locks across container removal.
+- Connections now set `idle_in_transaction_session_timeout` (default 120 s) as
+  a backstop, so no future code path can pin locks indefinitely. Override with
+  `DB_IDLE_TX_TIMEOUT_MS`.
+
 ## [5.63.5] - 2026-11-30
 
 ### Fixed

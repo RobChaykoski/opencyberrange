@@ -36,105 +36,124 @@ def _cleanup_expired_sessions_once() -> None:
     try:
         now = datetime.now(timezone.utc)
 
-        # Find all running sessions that have expired
-        sessions = db.query(LabSession).filter(
-            LabSession.status == "running",
-            LabSession.paused_at.is_(None),
-            LabSession.expires_at < now
-        ).all()
-
-        stopped_count = 0
-
-        for session in sessions:
-            try:
-                # Get the lab slug
-                lab = session.lab
-                if lab:
-                    # Stop the full lab environment
-                    docker_manager.destroy_lab_environment(session.user_id, lab.slug)
-                    logger.info(f"Stopped expired lab environment for user {session.user_id}, lab {lab.slug}")
-
-                # Update session status
-                session.status = "expired"
-                session.stopped_at = now
-                db.commit()
-                stopped_count += 1
-
-            except Exception as e:
-                logger.error(f"Failed to stop expired session {session.id}: {e}")
-                db.rollback()
-                # Still mark as expired even if cleanup failed
-                try:
-                    session.status = "expired"
-                    session.stopped_at = now
-                    db.commit()
-                except Exception:
-                    db.rollback()
-
-        if stopped_count > 0:
-            logger.info(f"Cleanup: Stopped {stopped_count} expired lab sessions")
-
-        # --- Cleanup stale 'starting' sessions (stuck > 5 min) ---
-        stale_cutoff = now - timedelta(minutes=5)
-        stale_sessions = db.query(LabSession).filter(
-            LabSession.status == "starting",
-            LabSession.started_at < stale_cutoff
-        ).all()
-
-        for session in stale_sessions:
-            try:
-                lab = session.lab
-                if lab:
-                    try:
-                        docker_manager.destroy_lab_environment(session.user_id, lab.slug)
-                    except Exception:
-                        pass
-                session.status = "error"
-                session.stopped_at = now
-                db.commit()
-                logger.warning(f"Cleanup: Marked stale starting session {session.id} (user {session.user_id}) as error")
-            except Exception as e:
-                logger.error(f"Failed to clean up stale session {session.id}: {e}")
-                db.rollback()
-
-        # --- Cleanup expired standalone RangeBox containers ---
-        try:
-            standalone_stopped = 0
-            containers = docker_manager.client.containers.list(
-                filters={"label": "ocr.role=rangebox-standalone"}
-            ) if docker_manager.client else []
-
-            for c in containers:
-                expires_str = c.labels.get("ocr.expires_at", "")
-                if not expires_str:
-                    continue
-                try:
-                    expires_at = datetime.fromisoformat(expires_str)
-                    if expires_at.tzinfo is None:
-                        expires_at = expires_at.replace(tzinfo=timezone.utc)
-                    if expires_at < now:
-                        user_id_str = c.labels.get("ocr.user_id", "?")
-                        logger.info(f"Destroying expired standalone RangeBox for user {user_id_str}")
-                        c.remove(force=True)
-                        standalone_stopped += 1
-                        # Clean up the per-user standalone network
-                        try:
-                            uid = int(user_id_str)
-                            docker_manager.destroy_standalone_rangebox(uid)
-                        except (ValueError, Exception) as ne:
-                            logger.debug(f"Could not clean up standalone network for user {user_id_str}: {ne}")
-                except Exception as e:
-                    logger.warning(f"Error parsing expiry for standalone RangeBox {c.name}: {e}")
-
-            if standalone_stopped > 0:
-                logger.info(f"Cleanup: Removed {standalone_stopped} expired standalone RangeBox containers")
-        except Exception as e:
-            logger.warning(f"Error cleaning up standalone RangeBoxes: {e}")
-
-    except Exception as e:
-        logger.error(f"Error in session cleanup task: {e}")
+        # Find all running sessions that have expired. Keep only plain values:
+        # the Docker teardown below can take seconds, and holding the database
+        # transaction open across it blocks startup DDL and other writers.
+        expired = [
+            (row.id, row.user_id, row.lab.slug if row.lab else None)
+            for row in db.query(LabSession).filter(
+                LabSession.status == "running",
+                LabSession.paused_at.is_(None),
+                LabSession.expires_at < now
+            ).all()
+        ]
     finally:
         db.close()
+
+    stopped_count = 0
+    for session_id, user_id, lab_slug in expired:
+        try:
+            if lab_slug:
+                docker_manager.destroy_lab_environment(user_id, lab_slug)
+                logger.info(
+                    f"Stopped expired lab environment for user {user_id}, lab {lab_slug}"
+                )
+        except Exception as e:
+            logger.error(f"Failed to stop expired session {session_id}: {e}")
+
+        # Mark expired even when teardown failed, so a broken container cannot
+        # pin the row forever.
+        update_db: Session = SessionLocal()
+        try:
+            session = update_db.query(LabSession).filter(
+                LabSession.id == session_id
+            ).first()
+            if session:
+                session.status = "expired"
+                session.stopped_at = now
+                update_db.commit()
+                stopped_count += 1
+        except Exception as e:
+            update_db.rollback()
+            logger.error(f"Failed to mark expired session {session_id}: {e}")
+        finally:
+            update_db.close()
+
+    if stopped_count > 0:
+        logger.info(f"Cleanup: Stopped {stopped_count} expired lab sessions")
+
+    # --- Cleanup stale 'starting' sessions (stuck > 5 min) ---
+    stale_cutoff = now - timedelta(minutes=5)
+    db = SessionLocal()
+    try:
+        stale = [
+            (row.id, row.user_id, row.lab.slug if row.lab else None)
+            for row in db.query(LabSession).filter(
+                LabSession.status == "starting",
+                LabSession.started_at < stale_cutoff
+            ).all()
+        ]
+    finally:
+        db.close()
+
+    for session_id, user_id, lab_slug in stale:
+        if lab_slug:
+            try:
+                docker_manager.destroy_lab_environment(user_id, lab_slug)
+            except Exception:
+                pass
+        update_db = SessionLocal()
+        try:
+            session = update_db.query(LabSession).filter(
+                LabSession.id == session_id
+            ).first()
+            if session:
+                session.status = "error"
+                session.stopped_at = now
+                update_db.commit()
+                logger.warning(
+                    f"Cleanup: Marked stale starting session {session_id} "
+                    f"(user {user_id}) as error"
+                )
+        except Exception as e:
+            update_db.rollback()
+            logger.error(f"Failed to clean up stale session {session_id}: {e}")
+        finally:
+            update_db.close()
+
+    # --- Cleanup expired standalone RangeBox containers ---
+    try:
+        standalone_stopped = 0
+        containers = docker_manager.client.containers.list(
+            filters={"label": "ocr.role=rangebox-standalone"}
+        ) if docker_manager.client else []
+
+        for c in containers:
+            expires_str = c.labels.get("ocr.expires_at", "")
+            if not expires_str:
+                continue
+            try:
+                expires_at = datetime.fromisoformat(expires_str)
+                if expires_at.tzinfo is None:
+                    expires_at = expires_at.replace(tzinfo=timezone.utc)
+                if expires_at < now:
+                    user_id_str = c.labels.get("ocr.user_id", "?")
+                    logger.info(f"Destroying expired standalone RangeBox for user {user_id_str}")
+                    c.remove(force=True)
+                    standalone_stopped += 1
+                    # Clean up the per-user standalone network
+                    try:
+                        uid = int(user_id_str)
+                        docker_manager.destroy_standalone_rangebox(uid)
+                    except (ValueError, Exception) as ne:
+                        logger.debug(f"Could not clean up standalone network for user {user_id_str}: {ne}")
+            except Exception as e:
+                logger.warning(f"Error parsing expiry for standalone RangeBox {c.name}: {e}")
+
+        if standalone_stopped > 0:
+            logger.info(f"Cleanup: Removed {standalone_stopped} expired standalone RangeBox containers")
+    except Exception as e:
+        logger.warning(f"Error cleaning up standalone RangeBoxes: {e}")
 
 
 async def cleanup_expired_sessions():
