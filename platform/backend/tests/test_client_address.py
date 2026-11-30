@@ -1,4 +1,4 @@
-"""Client address resolution behind the deployment proxy."""
+﻿"""Client address resolution behind the deployment proxy."""
 
 from __future__ import annotations
 
@@ -29,23 +29,24 @@ def _request(client: str, headers: dict[str, str] | None = None) -> Request:
 
 
 def test_trusted_proxy_uses_the_forwarded_client(monkeypatch):
-    monkeypatch.setenv("OCR_TRUSTED_PROXIES", "172.16.16.11")
-    request = _request("172.16.16.11", {"x-forwarded-for": "203.0.113.9, 172.16.16.11"})
+    monkeypatch.setenv("OCR_TRUSTED_PROXIES", "192.0.2.10")
+    request = _request("192.0.2.10", {"x-forwarded-for": "203.0.113.9, 192.0.2.10"})
     assert ratelimit.client_address(request) == "203.0.113.9"
 
 
 def test_untrusted_peer_ignores_the_header(monkeypatch):
-    monkeypatch.setenv("OCR_TRUSTED_PROXIES", "172.16.16.11")
+    monkeypatch.setenv("OCR_TRUSTED_PROXIES", "192.0.2.10")
     request = _request("198.51.100.7", {"x-forwarded-for": "203.0.113.9"})
     assert ratelimit.client_address(request) == "198.51.100.7"
 
 
 def test_no_header_returns_the_peer(monkeypatch):
-    monkeypatch.setenv("OCR_TRUSTED_PROXIES", "172.16.16.11")
-    assert ratelimit.client_address(_request("172.16.16.11")) == "172.16.16.11"
+    monkeypatch.setenv("OCR_TRUSTED_PROXIES", "192.0.2.10")
+    assert ratelimit.client_address(_request("192.0.2.10")) == "192.0.2.10"
 
 
 def test_no_trusted_proxies_configured_uses_the_peer(monkeypatch):
     monkeypatch.delenv("OCR_TRUSTED_PROXIES", raising=False)
-    request = _request("172.16.16.11", {"x-forwarded-for": "203.0.113.9"})
-    assert ratelimit.client_address(request) == "172.16.16.11"
+    request = _request("192.0.2.10", {"x-forwarded-for": "203.0.113.9"})
+    assert ratelimit.client_address(request) == "192.0.2.10"
+
