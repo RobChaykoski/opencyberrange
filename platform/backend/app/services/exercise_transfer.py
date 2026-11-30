@@ -28,6 +28,7 @@ from sqlalchemy.orm import Session
 
 from app.models import Lab, Level, Track
 from app.services import lab_upload
+from app.services import lab_tools
 from app.services.curriculum_manifest import chapter_id_for_workbook
 from app.services.docker_manager import get_track_directory_name
 from app.services.framework_map import resolve as resolve_framework
@@ -407,7 +408,7 @@ def _build_lab(
         mapped_skills=_json_dump(lab_data.get("mapped_skills", [])),
         assessment_criteria=_json_dump(lab_data.get("assessment_criteria", [])),
         hints=_json_dump(lab_data.get("hints", [])),
-        tools=_json_dump(lab_data.get("tools", [])),
+        tools=_json_dump(lab_tools.tools_for_slug(slug, lab_data)),
         hostnames=_json_dump(lab_data.get("hostnames", [])),
         flag_hash=hashlib.sha256(flag.encode("utf-8")).hexdigest() if flag else None,
         visibility="draft",

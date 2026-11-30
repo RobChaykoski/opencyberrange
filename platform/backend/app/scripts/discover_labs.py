@@ -53,6 +53,7 @@ LABS_DIR = os.environ.get('LABS_DIR', '/labs')
 
 
 from app.services.lab_naming import parse_lab_slug
+from app.services import lab_tools
 
 
 def hash_flag(flag):
@@ -360,7 +361,9 @@ def discover_labs():
                 assessment_criteria = json.dumps(lab_data.get('assessment_criteria', []) or [])
                 hints_raw = lab_data.get('hints', [])
                 hints = json.dumps(hints_raw)
-                tools = json.dumps(lab_data.get('tools', []))
+                tools = json.dumps(
+                    lab_tools.tools_for_slug(lab_dirname, lab_data)
+                )
                 hostnames = json.dumps(lab_data.get('hostnames', []))
                 workbook = lab_data.get('workbook', None)
                 from app.services.curriculum_manifest import chapter_id_for_workbook

@@ -13,9 +13,11 @@ two and records what was fixed.
 | Measure | Value |
 |---|---|
 | Labs | 223 |
-| Labs declaring `tools:` | 71 |
-| Labs with no `tools:` metadata | 152 |
-| Unique declared tools | 35 |
+| Labs with tools (lab.yaml or central file) | 154 |
+| Labs with no tools metadata | 69 |
+| Declared in `lab.yaml` | 71 |
+| Backfilled in `lab-tools.yaml` | 83 |
+| Unique declared tools | 46 |
 
 Declared tools by frequency: `browser` 42, `terminal` 37, `curl` 28,
 `rangebox` 20, `python3` 14, `kali` 9, `strings` 8, `msfconsole` 8, `tshark` 6,
@@ -61,10 +63,20 @@ They are reported but not checked against the image.
 
 ### 4. Metadata is incomplete
 
-152 labs declare no tools. They still run, but learners cannot see the
-requirement list and analytics cannot count tool demand. This is the next
-content task; the audit script now measures it, and `--check` can gate new
-declarations once the backfill is done.
+The Windows and Linux tracks were backfilled from the commands in their
+workbook pages, so coverage is now **154 of 223 labs**. The remaining 69 are
+mostly High School, OSINT, Malware, and AI pages that do not yet list enough
+command evidence for an automatic proposal; they are recorded in
+`docs/lab-tools-baseline.txt`.
+
+`audit-lab-tools.py --check-metadata` fails when a lab has neither a
+`lab.yaml` list nor a central entry, and reports baseline entries that have been
+retired. CI runs it, so the number can only move down.
+
+The central file exists because `lab.yaml` is covered by the signed
+`lab_hash`: writing metadata there would stale every competency review on the
+edited labs. `lab_tools.tools_for_slug()` prefers the lab's own list and falls
+back to the central file.
 
 ## Using the metadata for analytics
 

@@ -114,6 +114,9 @@ jobs:
       - name: Audit flag rotation against what a learner can find
         run: python scripts/audit-flag-rotation.py --check
 
+      - name: Check lab tool metadata coverage
+        run: python scripts/audit-lab-tools.py --check-metadata
+
       - name: Validate human verification ledger
         run: python scripts/human-verification.py --check
 

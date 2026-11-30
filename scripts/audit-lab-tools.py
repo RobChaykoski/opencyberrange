@@ -31,6 +31,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 LABS = ROOT / "platform" / "labs"
+CENTRAL_TOOLS = ROOT / "platform" / "backend" / "app" / "data" / "lab-tools.yaml"
+BASELINE = ROOT / "docs" / "lab-tools-baseline.txt"
 
 # Surfaces and concepts, not binaries in the desktop image.
 NON_IMAGE = {
@@ -54,12 +56,28 @@ CHECKS = {
 }
 
 
+def _central_tools() -> dict[str, list[str]]:
+    try:
+        raw = yaml.safe_load(CENTRAL_TOOLS.read_text(encoding="utf-8")) or {}
+    except (OSError, yaml.YAMLError):
+        return {}
+    labs = raw.get("labs") or {}
+    if not isinstance(labs, dict):
+        return {}
+    return {
+        str(slug): [str(tool).strip() for tool in (tools or []) if str(tool).strip()]
+        for slug, tools in labs.items()
+    }
+
+
 def inventory() -> dict:
+    central = _central_tools()
     counts: Counter[str] = Counter()
     by_track: Counter[str] = Counter()
     labs_by_tool: dict[str, list[str]] = defaultdict(list)
     labs: list[str] = []
     missing_metadata: list[str] = []
+    sources: Counter[str] = Counter()
     tracks: Counter[str] = Counter()
     for path in sorted(LABS.rglob("lab.yaml")):
         try:
@@ -72,14 +90,16 @@ def inventory() -> dict:
         track = path.parent.parent.name
         labs.append(slug)
         tracks[track] += 1
-        tools = [
+        declared = [
             str(item).strip()
             for item in (data.get("tools") or [])
             if str(item).strip()
         ]
+        tools = declared or central.get(slug, [])
         if not tools:
             missing_metadata.append(slug)
             continue
+        sources["lab.yaml" if declared else "lab-tools.yaml"] += 1
         by_track[track] += 1
         for tool in tools:
             counts[tool] += 1
@@ -88,6 +108,7 @@ def inventory() -> dict:
         "labs": len(labs),
         "labs_with_tools": len(labs) - len(missing_metadata),
         "labs_without_tools": len(missing_metadata),
+        "sources": dict(sources),
         "unique_tools": len(counts),
         "tools": counts.most_common(),
         "by_track": by_track.most_common(),
@@ -135,9 +156,44 @@ def main() -> int:
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--image", default="")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--check-metadata", action="store_true")
+    parser.add_argument("--update-baseline", action="store_true")
     args = parser.parse_args()
 
     data = inventory()
+    metadata_missing = set(data["missing_metadata"])
+
+    if args.update_baseline:
+        BASELINE.write_text(
+            "\n".join(sorted(metadata_missing)) + "\n", encoding="utf-8"
+        )
+        print(f"wrote {BASELINE} ({len(metadata_missing)} labs without tools)")
+        return 0
+
+    if args.check_metadata:
+        try:
+            baseline = {
+                line.strip()
+                for line in BASELINE.read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            }
+        except OSError:
+            baseline = set()
+        new = sorted(metadata_missing - baseline)
+        retired = sorted(baseline - metadata_missing)
+        print(
+            f"labs without tools: {len(metadata_missing)} "
+            f"(baseline {len(baseline)}, new {len(new)})"
+        )
+        if retired:
+            print("retired from the baseline: " + ", ".join(retired))
+        for slug in new:
+            print(f"  NEW lab without tools metadata: {slug}")
+        if new:
+            return 1
+        if not args.image:
+            return 0
+
     status = image_check(args.image, [tool for tool, _ in data["tools"]]) if args.image else {}
     missing = sorted(tool for tool, present in status.items() if not present)
 
@@ -150,6 +206,10 @@ def main() -> int:
             f"labs {data['labs']} · declare tools {data['labs_with_tools']} · "
             f"no tools metadata {data['labs_without_tools']} · "
             f"unique tools {data['unique_tools']}"
+        )
+        print(
+            "metadata source: "
+            + ", ".join(f"{source} {count}" for source, count in data["sources"].items())
         )
         print("labs with tools by track: " + ", ".join(
             f"{track} {count}" for track, count in data["by_track"]
