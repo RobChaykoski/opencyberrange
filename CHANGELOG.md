@@ -2,6 +2,22 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.9] - 2026-11-30
+
+### Added
+
+- **Stuck? Ask for help** in the exercise workspace. It files a journey ticket
+  (`SUP-000123`) with the lab, step, message, and contact, emails the operator,
+  and appears in **Admin → Support**. Claim before working it, resolve with a
+  note. Flags are redacted before storage.
+- **Journey tickets** share the ticket contract (key, type, priority,
+  `open → claimed → resolved`, assignment, journey stage) with the campaign
+  tickets, so later journey work reuses the same queue. Migration `0078`.
+- **Pilot 2 metrics report.** `scripts/pilot-metrics.py` prints the funnel for
+  exercise one (registrations, launches, first flags, completions, under-15
+  completions, return, surveys, issues, support tickets) and the fresh-eyes gate
+  from the verification ledger.
+
 ## [5.63.8] - 2026-11-30
 
 ### Added

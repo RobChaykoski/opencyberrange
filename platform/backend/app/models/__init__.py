@@ -1,4 +1,4 @@
-"""Package re-exports all ORM models; import models from ``app.models`` as before."""
+﻿"""Package re-exports all ORM models; import models from ``app.models`` as before."""
 
 from app.database import Base
 from app.models.auth import (
@@ -128,6 +128,7 @@ from app.models.campaign import (
 )
 from app.models.lab_issue import LabIssue
 from app.models.question_review import QuestionReview
+from app.models.journey_ticket import JourneyTicket
 from app.models.ticket import CampaignTicket, CapacityLedger
 from app.models.workbook import WorkbookAnswer
 from app.models.journey import LearnerJourney
@@ -224,6 +225,7 @@ __all__ = [
     "CapacityLedger",
     "LabIssue",
     "QuestionReview",
+    "JourneyTicket",
     "ResearchApproval",
     "ResearchRequest",
     "CleanroomSession",
@@ -282,3 +284,4 @@ __all__ = [
     "StewardshipEvent",
     "WorkbookAnswer",
 ]
+
