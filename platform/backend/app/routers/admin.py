@@ -61,6 +61,7 @@ from app.auth import (
     verify_password,
 )
 from app import entitlement
+from app.services import lab_tools
 from app.security.dependencies import require_permission
 from app.security.permissions import PolicyDecision
 from app.services import auth_sessions
@@ -3176,7 +3177,8 @@ def create_lab(
         if lab_data.get('mitre_attack') else None
     )
     hints = payload.hints or (json.dumps(lab_data['hints']) if lab_data.get('hints') else None)
-    tools = payload.tools or (json.dumps(lab_data['tools']) if lab_data.get('tools') else None)
+    merged_tools = lab_tools.tools_for_slug(slug, lab_data)
+    tools = payload.tools or (json.dumps(merged_tools) if merged_tools else None)
     hostnames_val = payload.hostnames or (json.dumps(lab_data['hostnames']) if lab_data.get('hostnames') else None)
 
     # Hash flag
@@ -3534,7 +3536,9 @@ def discover_labs(
                     lab_data.get('mitre_attack', []) or []
                 )
                 existing.hints = json.dumps(lab_data.get('hints', []))
-                existing.tools = json.dumps(lab_data.get('tools', []))
+                existing.tools = json.dumps(
+                    lab_tools.tools_for_slug(lab_dirname, lab_data)
+                )
                 existing.hostnames = json.dumps(lab_data.get('hostnames', []))
                 existing.compose_file = compose_content
                 existing.level_id = level_id
@@ -3575,7 +3579,9 @@ def discover_labs(
                         lab_data.get('mitre_attack', []) or []
                     ),
                     hints=json.dumps(lab_data.get('hints', [])),
-                    tools=json.dumps(lab_data.get('tools', [])),
+                    tools=json.dumps(
+            lab_tools.tools_for_slug(lab_dirname, lab_data)
+        ),
                     hostnames=json.dumps(lab_data.get('hostnames', [])),
                     flag_hash=flag_hash,
                     compose_file=compose_content,

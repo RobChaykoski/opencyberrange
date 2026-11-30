@@ -2,6 +2,21 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.8] - 2026-11-30
+
+### Added
+
+- **Tool requirements for 83 more labs.** The Windows and Linux tracks now
+  declare the tools their workbooks actually use, derived from the commands in
+  each page. Coverage rises from 71 to **154 of 223 labs**.
+- The requirements live in `platform/backend/app/data/lab-tools.yaml`, not in
+  `lab.yaml`. The signed `lab_hash` covers `lab.yaml`, so a metadata backfill
+  there would invalidate every competency review on the edited labs. A lab's
+  own `tools:` still wins; the file is the fallback.
+- **CI ratchet:** a new lab with no tools in either place fails
+  `audit-lab-tools.py --check-metadata`. The 69 labs still without metadata are
+  recorded in `docs/lab-tools-baseline.txt` and retire one batch at a time.
+
 ## [5.63.7] - 2026-11-30
 
 ### Fixed
