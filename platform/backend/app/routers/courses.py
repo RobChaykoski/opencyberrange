@@ -2070,7 +2070,6 @@ async def list_course_staff_candidates(
         db.query(User)
         .filter(
             User.is_active.is_(True),
-            User.role.in_(("instructor", "mentor", "teaching_assistant")),
             User.institution_id == course.institution_id,
             User.id != course.instructor_id,
         )

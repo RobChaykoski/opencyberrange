@@ -1996,7 +1996,7 @@
               </div>
               <p v-if="staffError" class="retention-panel__message" role="alert">{{ staffError }}</p>
               <p v-if="!staffCandidates.length" class="retention-panel__lead">
-                No mentor or teaching-assistant accounts are available in this institution yet.
+                No other active accounts are available in this institution yet.
               </p>
               <ul v-if="courseStaff.length" class="retention-panel__runs">
                 <li v-for="member in courseStaff" :key="member.id">
@@ -9749,12 +9749,8 @@ const instructorUsers = computed(() => {
 })
 
 const staffCandidateOptions = computed(() => {
-  const expected = {
-    co_instructor: 'instructor',
-    mentor: 'mentor',
-    teaching_assistant: 'teaching_assistant',
-  }[staffForm.value.staff_role]
-  return staffCandidates.value.filter((candidate) => candidate.role === expected)
+  const assigned = new Set(courseStaff.value.map((member) => member.user_id))
+  return staffCandidates.value.filter((candidate) => !assigned.has(candidate.id))
 })
 
 const enrollableUsers = computed(() => {
