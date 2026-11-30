@@ -16,6 +16,10 @@ Pilot lead: ____________________
 - [ ] Invitation email and support contact prepared
 - [ ] First lab independently verified: flags, hints, workbook, screenshots,
       timings
+- [ ] Lab images rebuilt for every lab changed in this release; the workbook
+      renders styled and pasted commands are not blocked
+- [ ] Every manual run recorded in `docs/human-verification.yaml`; a refused
+      correct flag treated as a defect, not a pass
 - [ ] Onboarding instructions, consent, observer form, and issue form ready
 - [ ] Registration, launch, flag, completion, and survey timestamps captured
 - [ ] No open critical defects; accessibility, inclusivity, and security reviews

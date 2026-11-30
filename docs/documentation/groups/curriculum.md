@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-95 document(s) in this group.
+96 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -87,6 +87,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Certification practice](../../PRACTICE-EXAMS.md) | `reference` | internal | unreviewed |  | unset |
 | [Program layer: organizations, scenarios, transcript, and analytics](../../PROGRAM-LAYER.md) | `reference` | internal | unreviewed |  | unset |
 | [Programme reports](../../PROGRAMME-REPORTS.md) | `reference` | internal | unreviewed |  | unset |
+| [Question bank and human review](../../QUESTION-BANK-REVIEW.md) | `reference` | internal | unreviewed |  | unset |
 | [Certification question-bank sources and career mapping](../../QUESTION-BANK-SOURCES.md) | `reference` | internal | unreviewed |  | unset |
 | [Role capability and reporting model](../../ROLE-CAPABILITY-MODEL.md) | `reference` | internal | unreviewed |  | unset |
 | [Role readiness scoring](../../ROLE-READINESS-SCORING.md) | `reference` | internal | unreviewed |  | unset |

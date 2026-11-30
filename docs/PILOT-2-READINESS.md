@@ -12,6 +12,12 @@ is answered.
 experience complete exercise one within 15 minutes without instructor
 intervention.** If the gate fails, onboarding work outranks new features.
 
+Evidence is recorded per run in `docs/human-verification.yaml` and tallied with
+`python scripts/human-verification.py`. Only `fresh_eyes` runs count toward the
+gate; author and staff runs show the lab works, not that it teaches. A run where
+the workbook produced the correct flag and the platform refused it is recorded
+as a defect, not a pass.
+
 ## Participants
 
 10–20 people; at least half with no cybersecurity experience; at least a few who

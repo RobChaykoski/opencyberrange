@@ -111,6 +111,12 @@ jobs:
       - name: Audit flag exposure
         run: python scripts/audit_flag_exposure.py --fail-on-leaks
 
+      - name: Audit flag rotation against what a learner can find
+        run: python scripts/audit-flag-rotation.py --check
+
+      - name: Validate human verification ledger
+        run: python scripts/human-verification.py --check
+
       - name: Verify runtime integrity manifest is current
         run: |
           python scripts/generate-integrity-manifest.py

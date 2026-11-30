@@ -22,6 +22,7 @@
 #   bash scripts/deploy-inplace.sh
 #   bash scripts/deploy-inplace.sh --tag v5.36.0
 #   bash scripts/deploy-inplace.sh --skip-wiki --skip-backup
+#   bash scripts/deploy-inplace.sh --skip-labs     # do not refresh lab images
 #
 # ==============================================================================
 
@@ -37,6 +38,7 @@ TAG=""
 DRY_RUN=0
 SKIP_WIKI=0
 SKIP_BACKUP=0
+SKIP_LABS=0
 CANARY=0
 FORCE=0
 
@@ -46,6 +48,7 @@ while [[ $# -gt 0 ]]; do
         --dry-run) DRY_RUN=1; shift ;;
         --skip-wiki) SKIP_WIKI=1; shift ;;
         --skip-backup) SKIP_BACKUP=1; shift ;;
+        --skip-labs) SKIP_LABS=1; shift ;;
         --canary) CANARY=1; shift ;;
         --force) FORCE=1; shift ;;
         *) echo "Unknown option: $1" >&2; exit 2 ;;
@@ -140,6 +143,7 @@ if [[ "$DRY_RUN" == "1" ]]; then
     log "Would back up the database"
     log "Would build and recreate backend and frontend from $PLATFORM_DIR"
     [[ "$SKIP_WIKI" == "1" ]] || log "Would rebuild the wiki volume"
+    [[ "$SKIP_LABS" == "1" ]] || log "Would refresh changed lab images in the background"
     exit 0
 fi
 
@@ -207,3 +211,23 @@ fi
 
 log "Deployment complete: $VERSION"
 log "Rollback: retag pre-$TAG images to latest and run: ${COMPOSE[*]} up -d --force-recreate backend frontend"
+
+# Lab images are built from the repository, not from the platform image, and
+# they persist across deploys. Without this refresh a lab code change keeps
+# running the previous image until someone rebuilds by hand: that is how an AI
+# lab shipped a stale prompt path while its workbook and test expected the new
+# one. `--changed` compares each lab's content hash (lab dir plus every build
+# context) with the last build manifest and skips unchanged labs. Building an
+# image does not touch running containers, so this is safe during a session.
+if [[ "$SKIP_LABS" != "1" ]]; then
+    LAB_LOG="${OCR_LAB_PREBUILD_LOG:-/tmp/ocr-lab-prebuild.log}"
+    if command -v flock >/dev/null 2>&1; then
+        nohup flock -n /tmp/ocr-lab-prebuild.lock \
+            bash "$REPO_DIR/scripts/prebuild-labs.sh" --changed --parallel 2 \
+            >"$LAB_LOG" 2>&1 &
+    else
+        nohup bash "$REPO_DIR/scripts/prebuild-labs.sh" --changed --parallel 2 \
+            >"$LAB_LOG" 2>&1 &
+    fi
+    log "Refreshing changed lab images in the background (log: $LAB_LOG)"
+fi

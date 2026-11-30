@@ -103,12 +103,22 @@ function formatShare(value) {
   return `${Math.round((value || 0) * 1000) / 10}%`
 }
 
+function makeRandom(seedValue) {
+  let state = (seedValue >>> 0) || 1
+  return function random() {
+    state = (state + 0x6d2b79f5) >>> 0
+    let t = state
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
 function shuffle(items, salt) {
   const result = [...items]
-  let state = salt + 1
+  const random = makeRandom(salt)
   for (let i = result.length - 1; i > 0; i -= 1) {
-    state = (state * 1103515245 + 12345) % 2147483648
-    const j = state % (i + 1)
+    const j = Math.floor(random() * (i + 1))
     ;[result[i], result[j]] = [result[j], result[i]]
   }
   return result

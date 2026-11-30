@@ -65,6 +65,23 @@ launch → find workbook → first action → first flag → submit → badge �
 updated → survey shown. This is the release's most important regression test and
 belongs in the release checklist.
 
+Also check the two surfaces that fail silently: the workbook must render
+styled with its images (not raw text), and a pasted command must reach the
+terminal without an "unsafe paste" dialog.
+
+## 5a. Lab image freshness
+
+Lab images are built from the repository, not from the platform image, and they
+persist across deploys. A lab code change therefore keeps running the previous
+image until someone rebuilds it. That is how `ai-1-2` served a target that
+refused the workbook's own prompt while its test expected it to pass.
+
+`deploy-inplace.sh` now runs `prebuild-labs.sh --changed --parallel 2` in the
+background after a deploy. Check `/tmp/ocr-lab-prebuild.log` for the result.
+Before teaching a lab, confirm its image was rebuilt after the last change to
+the lab directory or any shared build context. Building an image does not touch
+running containers; relaunch the lab to pick it up.
+
 ## 6. Day 2 validation
 
 First-lab completion is necessary but not sufficient. Track:

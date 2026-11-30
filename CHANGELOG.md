@@ -2,6 +2,46 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.5] - 2026-11-30
+
+### Fixed
+
+- **A correct flag is never refused.** The launcher seeds a per-session flag
+  only when the learner can actually obtain it. It now inspects the lab's build
+  context first: if the static value survives in a banner, a generated log, a
+  pcap, a split flag, or anywhere other than the rotation point, the lab grades
+  the static value instead. `scripts/audit-flag-rotation.py` reports the 18
+  labs whose artifacts still need session-aware rendering; the runtime falls
+  back safely for all of them.
+- **Topology node flags rotate.** `OCR_FLAG` is injected by the topology engine,
+  not the compose environment, so it previously kept the static value while the
+  session graded a different one.
+- **The framed workbook renders styled.** The iframe was an opaque origin, so
+  its CSS, scripts, and images were third-party requests and the wiki cookie
+  was withheld; every asset redirected to `/login`. `allow-same-origin` restores
+  the cookie. The separate wiki origin remains the long-term isolation fix.
+- **Quiz answers are no longer always first.** Exercise checks, level quizzes,
+  and the threat-map round shuffle options per learner and grade against the
+  authored index. Practice sessions already did.
+- **Deploys refresh changed lab images.** Lab images are built from the
+  repository and persist across releases, so a lab code change kept running the
+  previous image. `deploy-inplace.sh` now runs `prebuild-labs.sh --changed` in
+  the background after a deploy (`--skip-labs` opts out).
+- Desktop images disable xfce4-terminal's unsafe-paste dialog; pasting a
+  workbook command is the intended workflow. Fixed double-encoded bullets in
+  the exercise header.
+
+### Added
+
+- **Unified question bank with human review.** Administration → Question banks
+  → All questions reads every certification, lab, track, and level question,
+  shows every option and the correct answer, and records a review against the
+  question's content hash. Editing a question returns it to unreviewed; a
+  malformed bank is reported rather than hidden. Migration `0077`.
+- **Human verification ledger.** `docs/human-verification.yaml` records each
+  real run; `scripts/human-verification.py` tallies coverage, defects, and the
+  Pilot 2 fresh-eyes gate.
+
 ## [5.63.4] - 2026-11-30
 
 ### Fixed

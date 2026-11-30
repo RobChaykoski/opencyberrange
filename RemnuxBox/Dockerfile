@@ -98,6 +98,11 @@ RUN mkdir -p /home/remnux/.config/xfce4 && \
     echo "FileManager=thunar"             >> /home/remnux/.config/xfce4/helpers.rc && \
     chown -R remnux:remnux /home/remnux
 
+# Pasting a workbook command is the normal workflow; disable the unsafe-paste dialog.
+RUN mkdir -p /etc/xdg/xfce4/terminal && \
+    printf '[Configuration]\nMiscShowUnsafePasteDialog=FALSE\n' \
+      > /etc/xdg/xfce4/terminal/terminalrc
+
 EXPOSE 6080
 
 HEALTHCHECK --interval=10s --timeout=3s --retries=5 \

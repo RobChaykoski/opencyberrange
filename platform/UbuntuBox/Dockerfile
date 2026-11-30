@@ -91,6 +91,11 @@ RUN mkdir -p /home/student/.config/xfce4 && \
     echo "WebBrowser=firefox"             >> /home/student/.config/xfce4/helpers.rc && \
     echo "FileManager=thunar"             >> /home/student/.config/xfce4/helpers.rc
 
+# Pasting a workbook command is the normal workflow; disable the unsafe-paste dialog.
+RUN mkdir -p /etc/xdg/xfce4/terminal && \
+    printf '[Configuration]\nMiscShowUnsafePasteDialog=FALSE\n' \
+      > /etc/xdg/xfce4/terminal/terminalrc
+
 # OCR desktop wallpaper
 COPY ocr-wallpaper-ubuntu.png /usr/share/backgrounds/ocr-wallpaper.png
 RUN mkdir -p /home/student/.config/xfce4/xfconf/xfce-perchannel-xml && \

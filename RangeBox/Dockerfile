@@ -152,6 +152,13 @@ RUN mkdir -p /home/kali/.config/xfce4 && \
     echo "WebBrowser=firefox-esr"        >> /home/kali/.config/xfce4/helpers.rc && \
     echo "FileManager=thunar"            >> /home/kali/.config/xfce4/helpers.rc
 
+# Pasting a command from the workbook is the normal workflow. xfce4-terminal's
+# unsafe-paste dialog interrupts every multi-line command, so disable it
+# system-wide; the clipboard is already bridged and reviewed by the platform.
+RUN mkdir -p /etc/xdg/xfce4/terminal && \
+    printf '[Configuration]\nMiscShowUnsafePasteDialog=FALSE\n' \
+      > /etc/xdg/xfce4/terminal/terminalrc
+
 # OCR desktop wallpaper
 COPY ocr-wallpaper.png /usr/share/backgrounds/ocr-wallpaper.png
 # xfdesktop falls back to the desktop-base default when the per-monitor

@@ -163,6 +163,8 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/admin/labs/{lab_id}/submissions` | List Lab Submissions | OAuth2PasswordBearer |
 | `POST` | `/api/admin/labs/{lab_id}/toggle` | Toggle Lab | OAuth2PasswordBearer |
 | `GET` | `/api/admin/question-banks` | List certification question banks | OAuth2PasswordBearer |
+| `GET` | `/api/admin/question-banks/all` | Read every question from every bank, with review state | OAuth2PasswordBearer |
+| `POST` | `/api/admin/question-banks/reviews` | Record a human review for one question | OAuth2PasswordBearer |
 | `POST` | `/api/admin/question-banks/validate` | Validate the question banks | OAuth2PasswordBearer |
 | `GET` | `/api/admin/question-banks/{pathway_id}` | Read one certification question bank | OAuth2PasswordBearer |
 | `GET` | `/api/admin/rangebox-capacity` | Get Rangebox Capacity | OAuth2PasswordBearer |
@@ -10181,6 +10183,51 @@ Return bank summaries and validation counts. Admin only.
 **Responses**
 
 - `200`: Successful Response
+
+### `GET /api/admin/question-banks/all`
+
+**Read every question from every bank, with review state**
+
+Admin view over certification, lab, track, and level questions.  Unlike the learner endpoints, this returns every option plus the correct answer and explanation. It is the review surface.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `source` | query | string | no |  |
+| `status` | query | string | no |  |
+| `q` | query | string | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/admin/question-banks/reviews`
+
+**Record a human review for one question**
+
+Mark a question reviewed, flagged, or reset, stamped with its content.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Request body** (`application/json`)
+
+**Schema:** `QuestionReviewRequest`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `key` | string | yes |  |
+| `status` | string | yes |  |
+| `note` | string | no |  |
+| `content_hash` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ### `POST /api/admin/question-banks/validate`
 
