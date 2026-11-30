@@ -9,6 +9,25 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.63.11 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.63.11` on production and development |
+| Alembic | **`0078_journey_tickets` (head)**; no new migration |
+| Health | `/api/version` 200 through nginx; backend container healthy |
+| Endpoints | `/api/support/requests` returns 401 unauthenticated |
+| Tool sync | `python -m app.scripts.sync_lab_tools` reports `updated 0 lab(s)` |
+| Wiki | 14 sites rebuilt; the grade 9 high-school workbook returns 200 to an enrolled learner |
+| Supply chain | Signed tag `v5.63.11` verified; lock 212 files / 223 labs |
+| Watch | `OK version=5.63.11 idle_tx=0 5xx_5m=0 disk_free_gb=46` |
+| Rollback | `opencyberrange-backend:pre-v5.63.11`, `ocr-frontend:pre-v5.63.11` on production |
+
+Practice-evidence spot check on the pilot learner `kokofan`: formula `2026.15`,
+investigative evidence 0, career alignment `linux` (3 completed labs), Atlas
+recommendation `defensive`; the OSINT and AppSec families are locked with 0
+domain evidence.
+
 ## 5.63.10 deployment verification
 
 | Check | Result |
