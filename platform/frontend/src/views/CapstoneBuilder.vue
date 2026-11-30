@@ -146,7 +146,8 @@
             </p>
           </section>
 
-          <section class="capstone__block" aria-labelledby="capstone-objectives">
+          <div class="capstone__plan-body">
+            <section class="capstone__block" aria-labelledby="capstone-objectives">
             <h3 id="capstone-objectives">Objectives</h3>
             <ol class="capstone__objectives">
               <li v-for="objective in plan.objectives" :key="objective.number">
@@ -224,15 +225,16 @@
             </table>
           </section>
 
-          <section class="capstone__block" aria-labelledby="capstone-evidence">
-            <h3 id="capstone-evidence">Evidence map</h3>
-            <ul class="capstone__evidence">
-              <li v-for="row in plan.evidence_map" :key="row.competency_id">
-                <strong>{{ row.competency_id }}</strong> {{ row.name }}
-                <span class="capstone__muted">via {{ row.labs.join(', ') }}</span>
-              </li>
-            </ul>
-          </section>
+            <section class="capstone__block" aria-labelledby="capstone-evidence">
+              <h3 id="capstone-evidence">Evidence map</h3>
+              <ul class="capstone__evidence">
+                <li v-for="row in plan.evidence_map" :key="row.competency_id">
+                  <strong>{{ row.competency_id }}</strong> {{ row.name }}
+                  <span class="capstone__muted">via {{ row.labs.join(', ') }}</span>
+                </li>
+              </ul>
+            </section>
+          </div>
 
           <section class="capstone__actions" aria-label="Save, approve, or archive the plan">
             <label class="capstone__field">
@@ -550,270 +552,520 @@ onMounted(async () => {
 .capstone {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1rem;
   padding: 1.5rem;
+  color: var(--text-primary);
 }
+
 .capstone__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
   flex-wrap: wrap;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-color);
 }
+
 .capstone__head h1 {
   margin: 0.15rem 0 0.35rem;
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
 }
+
 .capstone__eyebrow {
   margin: 0;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--text-muted, #64748b);
 }
+
 .capstone__intro {
-  max-width: 60ch;
+  max-width: 64ch;
   margin: 0;
-  color: var(--text-muted, #475569);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
+
 .capstone__message {
   margin: 0;
-  color: var(--success, #15803d);
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--success);
+  border-radius: 8px;
+  background: var(--success-bg);
+  color: var(--text-primary);
+  font-size: 0.85rem;
 }
+
 .capstone__layout {
   display: grid;
-  grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(13rem, 16rem) minmax(0, 1fr);
+  gap: 1rem;
   align-items: start;
 }
+
+/* One surface per job: the saved list, the setup bar, the gate, the plan body,
+   and the action footer. Sections inside the plan body are divided by rules, not
+   wrapped in their own boxes. */
 .capstone__plans,
+.capstone__form,
 .capstone__validation,
-.capstone__block,
-.capstone__actions,
-.capstone__form {
-  border: 1px solid var(--border, #e2e8f0);
-  border-radius: 0.75rem;
-  background: var(--surface, #fff);
-  padding: 1rem;
+.capstone__plan-body,
+.capstone__actions {
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-secondary);
 }
+
+.capstone__plans {
+  position: sticky;
+  top: 1rem;
+  padding: 0.8rem;
+}
+
 .capstone__plans-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
 }
+
 .capstone__plans-head h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: 0.95rem;
 }
+
 .capstone__plan-list {
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: 0.65rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.4rem;
 }
+
 .capstone__plan {
   width: 100%;
-  text-align: left;
-  border: 1px solid transparent;
-  border-radius: 0.5rem;
-  background: var(--surface-alt, #f8fafc);
   padding: 0.5rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  text-align: left;
+  font: inherit;
   cursor: pointer;
 }
-.capstone__plan--active {
-  border-color: var(--accent, #2563eb);
+
+.capstone__plan:hover {
+  border-color: var(--border-color);
 }
+
+.capstone__plan:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.capstone__plan--active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
 .capstone__plan-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
+  font-size: 0.85rem;
 }
+
 .capstone__plan-meta {
   display: block;
-  margin-top: 0.2rem;
-  font-size: 0.8rem;
-  color: var(--text-muted, #64748b);
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
 }
+
 .capstone__status {
-  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-muted, #64748b);
 }
+
 .capstone__status--approved {
-  color: var(--success, #15803d);
+  color: var(--success);
 }
+
 .capstone__form {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.7rem;
   align-items: flex-end;
+  padding: 0.85rem;
 }
+
 .capstone__field {
   display: flex;
+  flex: 1 1 14rem;
   flex-direction: column;
   gap: 0.25rem;
-  flex: 1 1 14rem;
 }
+
 .capstone__field--narrow {
   flex: 0 1 8rem;
 }
-.capstone__field span {
-  font-size: 0.8rem;
-  color: var(--text-muted, #475569);
+
+.capstone__field > span {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
+
 .capstone__check {
   display: flex;
+  flex: 1 1 100%;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.9rem;
-  flex: 1 1 100%;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
 }
+
 .capstone__main {
   display: flex;
   flex-direction: column;
   gap: 1rem;
   min-width: 0;
 }
+
+.capstone__validation {
+  position: relative;
+  overflow: hidden;
+  padding: 0.9rem 1rem 1rem 1.15rem;
+}
+
+.capstone__validation::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: linear-gradient(var(--accent), var(--accent-text));
+  content: "";
+}
+
 .capstone__validation-head {
   display: flex;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  align-items: flex-start;
 }
+
 .capstone__validation-head h2 {
-  margin: 0.15rem 0 0.25rem;
-  font-size: 1.1rem;
+  margin: 0.15rem 0 0.3rem;
+  font-size: 1.05rem;
 }
+
 .capstone__gate {
+  flex: none;
+  padding: 0.22rem 0.65rem;
+  border: 1px solid transparent;
   border-radius: 999px;
-  padding: 0.2rem 0.65rem;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
   white-space: nowrap;
 }
+
 .capstone__gate--pass {
-  background: #dcfce7;
-  color: #166534;
+  border-color: var(--success);
+  background: var(--success-bg);
+  color: var(--success);
 }
+
 .capstone__gate--fail {
-  background: #fef3c7;
-  color: #92400e;
+  border-color: var(--warning);
+  background: var(--warning-bg);
+  color: var(--warning-text);
 }
+
 .capstone__metrics {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-  gap: 0.75rem;
-  margin: 1rem 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0.85rem 0 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+  overflow: hidden;
 }
+
+.capstone__metrics > div {
+  padding: 0.55rem 0.65rem;
+  border-right: 1px solid var(--border-color);
+}
+
+.capstone__metrics > div:last-child {
+  border-right: 0;
+}
+
 .capstone__metrics dt {
-  font-size: 0.75rem;
-  color: var(--text-muted, #64748b);
+  color: var(--text-muted);
+  font-size: 0.64rem;
+  font-weight: 650;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
+
 .capstone__metrics dd {
   margin: 0.15rem 0 0;
-  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 650;
 }
+
 .capstone__gaps {
-  border-top: 1px solid var(--border, #e2e8f0);
-  padding-top: 0.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border-color);
 }
+
 .capstone__gaps h3 {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
 }
+
 .capstone__gap-list {
-  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  max-height: 15rem;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  max-height: 16rem;
   overflow: auto;
+  list-style: none;
 }
+
 .capstone__muted {
-  color: var(--text-muted, #64748b);
-  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
 }
+
+.capstone__plan-body {
+  overflow: hidden;
+}
+
+.capstone__block {
+  padding: 0.95rem 1rem;
+}
+
+.capstone__block + .capstone__block {
+  border-top: 1px solid var(--border-color);
+}
+
 .capstone__block h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.65rem;
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
+
+.capstone__block h3::before {
+  width: 3px;
+  height: 0.95rem;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
 .capstone__objectives {
-  margin: 0;
-  padding-left: 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  margin: 0;
+  padding-left: 1.35rem;
 }
+
+.capstone__objectives li::marker {
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
 .capstone__objectives p {
-  margin: 0.15rem 0;
+  margin: 0.1rem 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
 }
+
 .capstone__chips {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
 }
+
 .capstone__chip {
-  background: var(--surface-alt, #f1f5f9);
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--border-color);
   border-radius: 999px;
-  padding: 0.1rem 0.5rem;
-  font-size: 0.75rem;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font-size: 0.68rem;
 }
+
 .capstone__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
 }
+
 .capstone__table th,
 .capstone__table td {
+  padding: 0.45rem 0.5rem;
+  border-bottom: 1px solid var(--border-color);
   text-align: left;
-  padding: 0.4rem 0.5rem;
-  border-bottom: 1px solid var(--border, #e2e8f0);
   vertical-align: top;
 }
+
 .capstone__table th {
-  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-muted, #64748b);
 }
+
+.capstone__table tbody tr:hover {
+  background: var(--bg-primary);
+}
+
+.capstone__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.capstone__table td strong {
+  display: block;
+  color: var(--text-primary);
+  font-weight: 650;
+}
+
 .capstone__table td .capstone__muted {
   display: block;
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
 }
+
 .capstone__evidence {
-  list-style: none;
-  margin: 0;
-  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  max-height: 18rem;
+  max-height: 17rem;
+  margin: 0;
+  padding: 0;
   overflow: auto;
+  list-style: none;
+  font-size: 0.8rem;
 }
+
+.capstone__evidence li {
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.capstone__evidence li:last-child {
+  border-bottom: 0;
+}
+
 .capstone__actions {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.55rem;
+  padding: 0.85rem;
 }
+
 .capstone__buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
+
 .capstone__empty {
-  color: var(--text-muted, #64748b);
+  margin: 0;
+  padding: 1rem;
+  border: 1px dashed var(--border-color);
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
 }
-@media (max-width: 900px) {
+
+@media (max-width: 980px) {
+  .capstone {
+    padding: 1rem;
+  }
+
   .capstone__layout {
     grid-template-columns: 1fr;
   }
+
+  .capstone__plans {
+    position: static;
+  }
+
+  .capstone__metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .capstone__metrics > div:nth-child(2) {
+    border-right: 0;
+  }
+
+  .capstone__metrics > div:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border-color);
+  }
+}
+
+@media (max-width: 560px) {
+  .capstone__form,
+  .capstone__validation,
+  .capstone__block,
+  .capstone__actions {
+    padding: 0.75rem;
+  }
+
+  .capstone__field,
+  .capstone__field--narrow {
+    flex: 1 1 100%;
+  }
+
+  .capstone__validation-head {
+    flex-direction: column;
+  }
+
+  .capstone__plan-body {
+    overflow-x: auto;
+  }
+
+  .capstone__table {
+    min-width: 34rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capstone * {
+    transition: none !important;
+  }
 }
 </style>
+

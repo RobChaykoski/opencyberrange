@@ -1,5 +1,16 @@
 <template>
   <div class="privacy-page">
+    <button
+      type="button"
+      class="privacy-card__close"
+      aria-label="Close the privacy notice"
+      @click="closeNotice"
+    >
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+      <span>Close</span>
+    </button>
     <main class="privacy-card" aria-labelledby="privacy-title">
       <header class="privacy-card__header">
         <p class="privacy-card__eyebrow">SWOCTS Cyber Range</p>
@@ -376,6 +387,23 @@
   </div>
 </template>
 
+<script setup>
+import { useRouter } from 'vue-router'
+
+const router = useRouter()
+
+// The notice usually opens in its own tab. Close that tab when the browser
+// allows it; otherwise return to the previous page or the platform home.
+function closeNotice() {
+  window.close()
+  window.setTimeout(() => {
+    if (window.closed) return
+    if (window.history.length > 1) router.back()
+    else router.push('/')
+  }, 80)
+}
+</script>
+
 <style scoped>
 .privacy-page {
   min-height: 100vh;
@@ -385,6 +413,36 @@
   background:
     radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 32rem),
     var(--bg-primary);
+}
+
+.privacy-card__close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.privacy-card__close:hover {
+  border-color: var(--accent);
+  color: var(--accent-text);
+}
+
+.privacy-card__close:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .privacy-card {

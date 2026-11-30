@@ -1,5 +1,5 @@
 {
-  "total": 5844,
+  "total": 5848,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -101,7 +101,7 @@
     "src/views/Login.vue": 100,
     "src/views/MyEvidence.vue": 13,
     "src/views/Practice.vue": 34,
-    "src/views/Privacy.vue": 126,
+    "src/views/Privacy.vue": 128,
     "src/views/Profile.vue": 190,
     "src/views/PublicAbout.vue": 52,
     "src/views/RangeBoxHome.vue": 17,
@@ -120,6 +120,6 @@
     "src/views/VerifyCertificate.vue": 63,
     "src/views/WorkbookAnswers.vue": 27,
     "src/views/WorkbooksLanding.vue": 6,
-    "src/views/YouthPrivacy.vue": 51
+    "src/views/YouthPrivacy.vue": 53
   }
 }

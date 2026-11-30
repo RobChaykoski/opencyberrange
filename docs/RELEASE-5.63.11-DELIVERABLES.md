@@ -33,6 +33,13 @@ from the work a learner actually completed.
   the radar and portfolio. Flag and quiz evidence is not double counted.
 - An adapter failure is logged and cannot undo the grade.
 
+## Interface
+
+- Capstone Builder uses the platform surface tokens and one divided plan body
+  instead of white fallback panels and stacked boxes.
+- The privacy notice and youth summary have a fixed **Close** control that
+  closes the tab or returns to the previous page.
+
 ## Verification
 
 - Backend suite 820 passed; frontend 119 passed and the production build

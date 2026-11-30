@@ -29,6 +29,14 @@ All notable changes to OpenCyberRange are recorded here.
 
 - The profile's Career alignment card hides the certification roadmap when no
   completed lab supports a path.
+- **Capstone Builder visual treatment.** The instructor view now uses the
+  platform surface tokens instead of white fallback panels, and the five plan
+  sections share one divided surface rather than five separate boxes. The gate,
+  metrics, tables, chips, and action footer follow the same hierarchy in dark,
+  light, and high-contrast themes.
+- **Privacy notice close control.** The full notice and the youth summary have a
+  fixed **Close** button: it closes the tab when the browser allows it, and
+  otherwise returns to the previous page or the platform home.
 
 ## [5.63.10] - 2026-11-30
 
