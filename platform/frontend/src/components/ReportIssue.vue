@@ -8,6 +8,18 @@
         Tell us what happened. This goes to the course team; it does not change
         your result.
       </p>
+      <div class="report-issue__quick" role="group" aria-label="Quick problem type">
+        <button
+          v-for="option in quickOptions"
+          :key="option.key"
+          type="button"
+          class="report-issue__quick-btn"
+          :class="{ 'report-issue__quick-btn--active': quick === option.key }"
+          @click="chooseQuick(option)"
+        >
+          {{ option.label }}
+        </button>
+      </div>
       <label class="report-issue__field">
         <span>What kind of problem is it?</span>
         <select v-model="category">
@@ -60,6 +72,44 @@ const anonymous = ref(false)
 const busy = ref(false)
 const status = ref('')
 const error = ref('')
+const quick = ref('')
+
+const quickOptions = [
+  {
+    key: 'no-flag',
+    label: 'No flag found',
+    category: 'bug',
+    message:
+      'I completed the exercise steps but no OCR{...} flag was present in the expected file, output, or service.',
+  },
+  {
+    key: 'flag-rejected',
+    label: 'Flag rejected',
+    category: 'bug',
+    message:
+      'I submitted the flag exactly as I found it and the platform rejected it. Please check the stored answer for this lab.',
+  },
+  {
+    key: 'unreachable',
+    label: 'Target unreachable',
+    category: 'bug',
+    message:
+      'The lab target did not respond at the address shown in the brief. I confirmed the address and tried again.',
+  },
+  {
+    key: 'workbook',
+    label: 'Workbook problem',
+    category: 'content',
+    message:
+      'A workbook step or screenshot does not match what I see in the lab. The step is: ',
+  },
+]
+
+function chooseQuick(option) {
+  quick.value = option.key
+  category.value = option.category
+  message.value = option.message
+}
 
 async function submit() {
   busy.value = true
@@ -109,6 +159,40 @@ async function submit() {
   margin: 0;
   font-size: 0.82rem;
   color: var(--text-muted);
+}
+
+.report-issue__quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.report-issue__quick-btn {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--bg-primary);
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.report-issue__quick-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.report-issue__quick-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.report-issue__quick-btn--active {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
 }
 
 .report-issue__field {

@@ -95,6 +95,11 @@ firewall pair). Add:
 
 ## Smaller gaps
 
+- Email authentication and DNS integrity: DMARC, DKIM, and DNSSEC labs after
+  `network-0-2-dns-basics` and `network-0-3-name-or-network`. The proposed
+  objectives, prerequisites, and evidence are in
+  [Future labs: DMARC, DKIM, and DNSSEC](FUTURE-LABS-DNS-EMAIL.md).
+
 - Applied cryptography for adults: hashing, password storage, TLS interception,
   and certificate pinning. The beginning-cybersecurity track has Caesar/Base64 only.
 - Windows privilege escalation: service misconfiguration, UAC, and token
