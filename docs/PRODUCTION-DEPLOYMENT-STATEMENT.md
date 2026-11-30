@@ -9,6 +9,21 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.63.13 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.63.13` on production and development |
+| Alembic | **`0080_beginning_level_names` (head)** |
+| Levels | RangeBox Foundations, Command Line Files and Networks, Defensive Evidence, Applied Challenges |
+| Session flags | `network-0-2-dns-basics` harness: TXT record contains the flag; 1/1 pass |
+| Issue form | Quick No flag found / Flag rejected / Target unreachable / Workbook problem options deployed |
+| Watch | `OK version=5.63.13 idle_tx=0 5xx_5m=0 disk_free_gb=46 track=200 workbook=302` |
+| Rollback | `opencyberrange-backend:pre-v5.63.13`, `ocr-frontend:pre-v5.63.13` on production |
+
+The learner session with the empty TXT record was stopped cleanly before the
+deploy. The next launch of that lab receives the corrected session flag.
+
 ## 5.63.12 deployment verification
 
 | Check | Result |
