@@ -2,6 +2,29 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.7] - 2026-11-30
+
+### Fixed
+
+- **The evidence notebook has a way out.** The page opened from the exercise
+  workspace had no back or close control. It now has **Back to exercise**, and
+  Escape returns to the workspace.
+- **The default desktop now has the tools the labs declare.** `msfconsole` was
+  missing from the default `rangebox:lite` image, so all eight Metasploit labs
+  opened a desktop without Metasploit. The default is now
+  `opencyberrange/rangebox:full` (Kali + Metasploit); `lite` remains available
+  for constrained hosts.
+- The shared desktop image gained `mbpoll` (OT Modbus), `default-jre-headless`
+  (Karate), `clamav` (malware triage), `exiv2` (EXIF), `ghidra` (static
+  reversing), `python3-snap7` (S7comm), and `oletools` (malicious documents).
+
+### Added
+
+- `scripts/audit-lab-tools.py` inventories every lab's declared tools, reports
+  per-track coverage, and checks an image for missing binaries.
+  `docs/LAB-TOOL-AUDIT.md` records the findings: 71 of 223 labs declare tools,
+  and the metadata backfill is the next content task.
+
 ## [5.63.6] - 2026-11-30
 
 ### Fixed

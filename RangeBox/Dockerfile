@@ -69,6 +69,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     snmp onesixtyone \
     # Forensics & analysis
     binwalk foremost libimage-exiftool-perl sleuthkit \
+    # OT/ICS Modbus client used by the OT track
+    mbpoll \
+    # Java runtime for Karate and Ghidra-based labs
+    default-jre-headless \
+    # Malware triage and image metadata used by declared lab tools
+    clamav exiv2 \
+    # Static reversing and S7comm
+    ghidra python3-snap7 \
     # OSINT, image analysis & steganography
     steghide pngcheck imagemagick ruby ruby-dev zlib1g-dev python3-pil \
     # Network defense
@@ -97,6 +105,7 @@ RUN if command -v nxc >/dev/null 2>&1 && [ ! -e /usr/bin/crackmapexec ]; then ln
 RUN pip3 install --no-cache-dir --break-system-packages \
     impacket \
     volatility3 \
+    oletools \
     requests \
     beautifulsoup4 \
     && gem install --no-document zsteg \

@@ -29,7 +29,7 @@ def _manager(installed):
 
 def test_availability_reports_missing_remnux_without_failing_others():
     manager = _manager({
-        "opencyberrange/rangebox:lite",
+        "opencyberrange/rangebox:full",
         "opencyberrange/ubuntubox:latest",
     })
 

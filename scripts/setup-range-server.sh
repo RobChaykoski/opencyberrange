@@ -1600,7 +1600,7 @@ phase_8_verification() {
 
         # RangeBox images
         check "RangeBox image built" \
-            "docker images -q opencyberrange/rangebox:lite 2>/dev/null | grep -q ."
+            "docker images -q opencyberrange/rangebox:full 2>/dev/null | grep -q ."
     fi
 
     # ── Environment variable checks ──

@@ -879,7 +879,7 @@ build_and_start() {
     # the build was skipped silently, leaving students a dead "Launch RangeBox".
     if [ -d "$REPO_DIR/RangeBox" ]; then
         log "Building RangeBox image (Kali desktop)..."
-        if docker build -t opencyberrange/rangebox:lite --target lite "$REPO_DIR/RangeBox/"; then
+        if docker build -t opencyberrange/rangebox:full "$REPO_DIR/RangeBox/"; then
             log "${GREEN}[ok] RangeBox image built${NC}"
         else
             warn "RangeBox build FAILED — the in-browser attack desktop will not start. Students without a VPN cannot reach labs until this is rebuilt."

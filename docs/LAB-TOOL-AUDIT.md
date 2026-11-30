@@ -1,0 +1,88 @@
+# Lab tool audit
+
+A lab's `tools:` list is a contract with the learner: the workbook may use
+those tools, and the desktop image must provide them. This audit compares the
+two and records what was fixed.
+
+- Inventory: `python scripts/audit-lab-tools.py`
+- Image check: `python scripts/audit-lab-tools.py --image opencyberrange/rangebox:full`
+- CI-safe check: add `--check` (fails on a declared binary the image lacks)
+
+## Inventory (2026-11-30)
+
+| Measure | Value |
+|---|---|
+| Labs | 223 |
+| Labs declaring `tools:` | 71 |
+| Labs with no `tools:` metadata | 152 |
+| Unique declared tools | 35 |
+
+Declared tools by frequency: `browser` 42, `terminal` 37, `curl` 28,
+`rangebox` 20, `python3` 14, `kali` 9, `strings` 8, `msfconsole` 8, `tshark` 6,
+`cyberchef` 6, `wireshark` 5, `nmap` 5, `file` 5, `grep` 4, `java` 4, `nc` 3,
+`phone` 3, `mbpoll` 3, then single-lab tools including `volatility3`,
+`clamscan`, `ghidra`, `oletools`, `exiv2`, `snap7`, `zsteg`, `arkime`, `zap`.
+
+Coverage by track: High School 18/46, OSINT 10/30, Malware 8/40,
+Metasploit 8/8, Software Security 6/14, AI 5/11, OT 5/17, Identity 4/12,
+Forensics 3/12, Network 2/10, Web 2/7.
+
+## What the audit found
+
+### 1. Metasploit labs had no Metasploit
+
+All eight Metasploit labs declare `msfconsole`. The default desktop image was
+`opencyberrange/rangebox:lite`, which does not contain it; the `full` stage did,
+but nothing selected it. The default is now `opencyberrange/rangebox:full`
+(Kali + Metasploit), the install, upgrade, and verification scripts build and
+check it, and `lite` remains available for constrained hosts via
+`RANGEBOX_IMAGE`.
+
+### 2. Declared tools missing from the image
+
+| Tool | Labs | Fix |
+|---|---|---|
+| `mbpoll` | 3 (OT Modbus) | installed |
+| `java` | 4 (Karate) | `default-jre-headless` installed |
+| `clamscan` | 1 (malware triage) | `clamav` installed |
+| `ghidra` | 1 (static reversing) | `ghidra` installed |
+| `exiv2` | 1 (EXIF metadata) | `exiv2` installed |
+| `snap7` | 1 (S7comm) | `python3-snap7` installed |
+| `oletools` | 1 (malicious document) | installed from PyPI |
+
+These additions are in the shared `lite` layer, so `full` inherits them.
+
+### 3. Surfaces, not binaries
+
+`browser`, `terminal`, `rangebox`, `kali`, `phone`, and `cyberchef` describe the
+desktop or a platform surface. `zap` is the platform scan planner
+(`/tools/zap-scan/`), and `arkime` is a target service opened in the browser.
+They are reported but not checked against the image.
+
+### 4. Metadata is incomplete
+
+152 labs declare no tools. They still run, but learners cannot see the
+requirement list and analytics cannot count tool demand. This is the next
+content task; the audit script now measures it, and `--check` can gate new
+declarations once the backfill is done.
+
+## Using the metadata for analytics
+
+The script exposes the inventory as JSON, including `labs_by_tool`, so tool
+demand can be joined to lab sessions, completions, and support reports:
+
+```bash
+python scripts/audit-lab-tools.py --json > /tmp/lab-tools.json
+```
+
+Useful measures: labs per tool, tool demand per track, tracks with thin
+metadata coverage, and declared tools the image does not provide. Those four
+answer "what must the desktop carry?" and "where is the metadata lying?".
+
+## Release 5.63.7 changes
+
+- RangeBox default is `full`; `lite` stays for constrained hosts.
+- `mbpoll`, `default-jre-headless`, `clamav`, `exiv2`, `ghidra`,
+  `python3-snap7`, and `oletools` added to the shared image layer.
+- Evidence notebook gained a visible **Back to exercise** control and Esc.
+- `scripts/audit-lab-tools.py` and this report added.

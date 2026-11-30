@@ -113,7 +113,7 @@ re-checking the `/kasm/` CSP.
 ## Rollout
 
 1. Build the image on the host:
-   `docker build -t opencyberrange/rangebox:lite --target lite RangeBox/`
+   `docker build -t opencyberrange/rangebox:full RangeBox/`
 2. Existing sessions keep their container; new sessions detect the new image.
 3. No platform environment flag is required. The transport probe selects the
    viewer per container.

@@ -10,7 +10,7 @@
 #   --audit     report missing or unexpected rules without changing anything
 set -euo pipefail
 
-IMAGE="${IMAGE:-opencyberrange/rangebox:lite}"
+IMAGE="${IMAGE:-opencyberrange/rangebox:full}"
 MGMT_PORTS="${QEMU_MGMT_PORTS:-5700,5900,7100,8006,8004}"
 SOURCES=(
   10.50.0.0/16

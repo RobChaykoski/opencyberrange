@@ -12,7 +12,7 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-IMAGE="${RANGEBOX_IMAGE:-opencyberrange/rangebox:lite}"
+IMAGE="${RANGEBOX_IMAGE:-opencyberrange/rangebox:full}"
 
 if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "error: base image $IMAGE is not present; build RangeBox/Dockerfile first" >&2

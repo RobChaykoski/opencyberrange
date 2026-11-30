@@ -10,6 +10,9 @@
         </p>
       </div>
       <div class="submission-page__meta">
+        <button type="button" class="btn btn--secondary btn--sm" @click="goBack">
+          ← Back to exercise
+        </button>
         <span class="submission-page__status" :class="`submission-page__status--${status}`">
           {{ statusLabel }}
         </span>
@@ -438,8 +441,8 @@
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import axios from '../api/axios'
 import { useToolPanel } from '../composables/useToolPanel'
 
@@ -448,7 +451,23 @@ const FINDING_FIELDS = ['finding', 'severity', 'evidence']
 const MAPPING_FIELDS = ['tactic', 'technique', 'objective', 'impact']
 
 const route = useRoute()
+const router = useRouter()
 const labId = computed(() => Number(route.params.labId || 0))
+
+function goBack() {
+  // The notebook opens from the exercise workspace, so history is the exact
+  // place to return to. A direct link has no workspace behind it; fall back to
+  // the exercise catalogue rather than leaving the platform.
+  if (typeof window !== 'undefined' && window.history.length > 1) {
+    router.back()
+  } else {
+    router.push('/exercises')
+  }
+}
+
+function onKeydown(event) {
+  if (event.key === 'Escape') goBack()
+}
 
 const state = ref('loading')
 const error = ref('')
@@ -704,7 +723,14 @@ async function submitForGrading() {
   }
 }
 
-onMounted(load)
+onMounted(() => {
+  window.addEventListener('keydown', onKeydown)
+  load()
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('keydown', onKeydown)
+})
 </script>
 
 <style scoped>
@@ -746,9 +772,11 @@ onMounted(load)
 }
 
 .submission-page__meta {
-  display: grid;
-  justify-items: end;
-  gap: 0.35rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
 .submission-page__status {

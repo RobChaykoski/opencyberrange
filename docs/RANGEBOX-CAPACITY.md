@@ -17,7 +17,7 @@ not measure capacity.
 | RangeBox memory limit | 2 GiB per container |
 | Platform reserve | 8 GiB |
 | Computed hard maximum | 27 RangeBoxes |
-| Container image | `opencyberrange/rangebox:lite` (Kali) |
+| Container image | `opencyberrange/rangebox:full` (Kali + Metasploit) |
 
 ## Results
 
