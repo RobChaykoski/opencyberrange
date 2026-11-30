@@ -2,6 +2,16 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.4] - 2026-11-30
+
+### Fixed
+
+- **Course staff assignment.** The person list only offered accounts whose
+  global role was already instructor, mentor, or teaching assistant, so a
+  student could never be selected as a mentor or TA. The list now offers the
+  institution's active accounts (minus the course owner and anyone already
+  assigned); the chosen course role is what makes them staff.
+
 ## [5.63.3] - 2026-11-30
 
 ### Fixed
