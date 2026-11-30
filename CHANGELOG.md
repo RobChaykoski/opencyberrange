@@ -12,6 +12,9 @@ All notable changes to OpenCyberRange are recorded here.
   it as `$$LAB_FLAG`, and the container shell writes the real session flag.
   This affected 17 labs, including the DNS TXT note in
   `network-0-2-dns-basics`. A regression test covers the replace path.
+- **Career Atlas “Open path”** now scrolls to and focuses the opened family
+  detail. Before, it selected the family far below the fold, so the button
+  looked inert.
 - **Beginning level names** are now age-neutral: RangeBox Foundations, Command
   Line Files and Networks, Defensive Evidence, Applied Challenges
   (migration `0080_beginning_level_names`).
@@ -22,6 +25,8 @@ All notable changes to OpenCyberRange are recorded here.
   **Flag rejected**, **Target unreachable**, and **Workbook problem**. Selecting
   one sets the category and a useful message, so a learner can report in one
   click.
+- **Future lab plan** for DMARC, DKIM, and DNSSEC after the DNS basics labs:
+  `docs/FUTURE-LABS-DNS-EMAIL.md`.
 
 ## [5.63.12] - 2026-11-30
 
