@@ -182,6 +182,7 @@ COVERED_FILES = [
     "docs/lab-tools-baseline.txt",
     "platform/backend/app/data/lab-tools.yaml",
     "platform/backend/app/services/lab_tools.py",
+    "platform/backend/app/scripts/sync_lab_tools.py",
     "platform/backend/app/models/journey_ticket.py",
     "platform/backend/app/services/journey_tickets.py",
     "platform/backend/app/routers/support.py",

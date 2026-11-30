@@ -2,6 +2,26 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.10] - 2026-11-30
+
+### Fixed
+
+- **Support claim conflict.** A ticket already claimed by another admin now
+  returns `409` instead of letting a second admin silently take it; the holder
+  can still re-claim.
+- **Tool metadata syncs on deploy.** `app.scripts.sync_lab_tools` updates only
+  `labs.tools` from `lab.yaml` and the central requirement file, and the deploy
+  runs it after the backend is healthy. A central change no longer needs a full
+  `discover_labs` or a manual step.
+- **Prebuilds are serialised.** The lock moved into `prebuild-labs.sh`, so a
+  manual `--all` and a deploy-started `--changed` cannot race the same image
+  tags. The deploy relies on that lock instead of wrapping the call.
+
+### Changed
+
+- Exercise quiz results use the served question key, matching the key the
+  learner answered.
+
 ## [5.63.9] - 2026-11-30
 
 ### Added

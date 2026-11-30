@@ -74,9 +74,17 @@ def test_support_ticket_is_a_journey_ticket_and_redacts_flags(db_session):
         assert any(item.id == row.id for item in queue)
 
         admin = _user(db_session, "admin")
+        other = _user(db_session, "admin")
         claimed = journey_tickets.claim(db_session, admin, row.id, "default")
         assert claimed.status == "claimed"
         assert claimed.assigned_to == admin.id
+
+        with pytest.raises(journey_tickets.JourneyTicketError) as exc:
+            journey_tickets.claim(db_session, other, row.id, "default")
+        assert exc.value.status == 409
+
+        # The holder may re-claim; another admin may not steal it.
+        journey_tickets.claim(db_session, admin, row.id, "default")
 
         resolved = journey_tickets.resolve(
             db_session, admin, row.id, "default", note="Sent the workbook link."
@@ -87,7 +95,9 @@ def test_support_ticket_is_a_journey_ticket_and_redacts_flags(db_session):
     finally:
         db_session.query(JourneyTicket).filter(JourneyTicket.lab_slug == lab.slug).delete()
         db_session.query(Lab).filter(Lab.id == lab.id).delete()
-        db_session.query(User).filter(User.id == learner.id).delete()
+        db_session.query(User).filter(
+            User.id.in_([learner.id, admin.id, other.id])
+        ).delete(synchronize_session=False)
         db_session.commit()
 
 

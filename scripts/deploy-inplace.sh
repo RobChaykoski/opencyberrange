@@ -209,6 +209,15 @@ if [[ "$CANARY" == "1" ]]; then
     fi
 fi
 
+# Tool requirements can change without any lab.yaml changing (the central
+# lab-tools file), and a full discover_labs sync is heavier than a deploy needs.
+log "Syncing lab tool metadata"
+if docker exec ocr-backend python -m app.scripts.sync_lab_tools; then
+    log "Lab tool metadata current"
+else
+    log "WARNING: lab tool metadata sync failed; new tool requirements may not appear in the UI"
+fi
+
 log "Deployment complete: $VERSION"
 log "Rollback: retag pre-$TAG images to latest and run: ${COMPOSE[*]} up -d --force-recreate backend frontend"
 
@@ -221,13 +230,7 @@ log "Rollback: retag pre-$TAG images to latest and run: ${COMPOSE[*]} up -d --fo
 # image does not touch running containers, so this is safe during a session.
 if [[ "$SKIP_LABS" != "1" ]]; then
     LAB_LOG="${OCR_LAB_PREBUILD_LOG:-/tmp/ocr-lab-prebuild.log}"
-    if command -v flock >/dev/null 2>&1; then
-        nohup flock -n /tmp/ocr-lab-prebuild.lock \
-            bash "$REPO_DIR/scripts/prebuild-labs.sh" --changed --parallel 2 \
-            >"$LAB_LOG" 2>&1 &
-    else
-        nohup bash "$REPO_DIR/scripts/prebuild-labs.sh" --changed --parallel 2 \
-            >"$LAB_LOG" 2>&1 &
-    fi
+    nohup bash "$REPO_DIR/scripts/prebuild-labs.sh" --changed --parallel 2 \
+        >"$LAB_LOG" 2>&1 &
     log "Refreshing changed lab images in the background (log: $LAB_LOG)"
 fi

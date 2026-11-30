@@ -124,6 +124,17 @@ def claim(db: Session, admin: User, ticket_id: int, institution_id: str) -> Jour
     row = _ticket(db, ticket_id, institution_id)
     if row.status == "resolved":
         raise JourneyTicketError("support_ticket_closed", "This ticket is already resolved.")
+    if (
+        row.status == "claimed"
+        and row.assigned_to is not None
+        and row.assigned_to != admin.id
+    ):
+        holder = row.assignee.username if row.assignee else "another admin"
+        raise JourneyTicketError(
+            "support_ticket_claimed",
+            f"This ticket is already claimed by {holder}.",
+            409,
+        )
     row.status = "claimed"
     row.assigned_to = admin.id
     db.commit()
