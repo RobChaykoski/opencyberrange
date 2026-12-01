@@ -30,6 +30,9 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 Deliverables: [Release 5.63.14 deliverables](RELEASE-5.63.14-DELIVERABLES.md).
 
+Deployed to development and production on 30 November 2026. No database
+migration; Alembic remains `0080_beginning_level_names`.
+
 ## Release 5.62.0
 
 | Tag | Release | Status |
@@ -598,6 +601,19 @@ Deliverables: [Release 5.39.0 deliverables](RELEASE-5.39.0-DELIVERABLES.md).
 `v5.14.0` and later releases are signed with the current release key
 `68A817762C831475F00DB54E775050A4C4921814`. The public key is
 `docs/release-signing-key.asc`.
+
+## Release 5.63.14 tag record
+
+| Item | Value |
+|---|---|
+| Tag | `v5.63.14` (signed annotated tag) |
+| Commit | `4e6e8c56` |
+| Signature | **Good**, key `68A817762C831475F00DB54E775050A4C4921814` |
+| Released | 30 November 2026 |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Security delta review, and OpenSSF Scorecard passed |
+| Deployed | Development and production on `5.63.14`, Alembic `0080_beginning_level_names` |
+| Rollback | `opencyberrange-backend:pre-v5.63.14`, `ocr-frontend:pre-v5.63.14` on production |
+| Note | Frontend-only patch: recover a tab left open across a deploy instead of returning 404 for its replaced lazy chunks. |
 
 ## Release 5.30.2 tag record
 

@@ -9,6 +9,22 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.63.14 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.63.14` on production and development |
+| Alembic | **`0080_beginning_level_names` (head)** |
+| Stale-tab recovery | `ocr_stale_chunk_reload` and `vite:preloadError` present in `index-CimQBvyA.js` on both hosts |
+| Assets | all 20 files referenced by `index.html` return `200` on production |
+| Routes | `/login`, `/discover`, `/exercises/web`, and `/dashboard` return `200` |
+| Watch | `OK version=5.63.14 health=healthy assets=20/20 routes=4/4 disk_free_gb=45` |
+| Rollback | `opencyberrange-backend:pre-v5.63.14`, `ocr-frontend:pre-v5.63.14` on production |
+
+No migration ran. The production wiki rebuilt all 14 sites, and the lab-image
+refresh found no changed labs. Tabs still holding the `5.63.13` bundle must
+refresh once; from `5.63.14` onward a deploy recovers an open tab itself.
+
 ## 5.63.13 deployment verification
 
 | Check | Result |
