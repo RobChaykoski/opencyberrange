@@ -2,6 +2,12 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import router from './router'
 import modalDialog from './directives/modalDialog'
+import { installChunkReloadRecovery } from './utils/chunkReload'
+
+// A tab that stays open across a deploy keeps the old entry bundle and asks for
+// lazy chunks that the new image no longer contains. Reload once so the learner
+// lands on the current build instead of a page where every route fails.
+installChunkReloadRecovery(router)
 
 const app = createApp(App)
 app.use(router)

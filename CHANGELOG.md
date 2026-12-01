@@ -2,6 +2,20 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.63.14] - 2026-11-30
+
+### Fixed
+
+- **A tab left open across a deploy no longer breaks every route.** Vite gives
+  each lazy route chunk a content hash, and a new frontend image replaces the
+  old files. A tab still running the previous entry bundle therefore asked for
+  `/assets/TrackDetail-B1ryCQHs.js` and `/assets/DashboardRouter-BVSXd6-X.js`
+  after the `5.63.13` deploy, received `404`, and made the Cyber DNA first-run
+  page look like it had no working buttons. The app now listens for Vite
+  `preloadError` and router chunk-load failures and reloads once, with a
+  60-second guard, so the tab picks up the current build. This affected any tab
+  open before a deploy, not only new learners.
+
 ## [5.63.13] - 2026-11-30
 
 ### Fixed
