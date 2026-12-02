@@ -406,10 +406,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "d4deac08a900e25728dd1664d8df8c6256dcad2a8125ec73aeb5162623a2f536"
+      "sha256": "339bb4c15a34bd10d02b0c9a1fb74d1d6f6159805caf81a6a0331f30117116d8"
     },
     "platform/frontend/package.json": {
-      "sha256": "e40322f40ef16097b175684b92d4eb73da76552463434fb901c81fd10678a4b9"
+      "sha256": "05cba384492d16c366a3728d4ab0002f877c754440b2b13262eb0cdbd3e867e7"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
