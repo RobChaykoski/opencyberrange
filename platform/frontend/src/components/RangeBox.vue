@@ -208,10 +208,16 @@
         <router-link
           v-if="labContext.lab_id"
           :to="`/labs/${labContext.lab_id}/submission`"
-          class="rangebox__btn"
+          class="rangebox__icon-btn"
           title="Open the evidence notebook for this exercise"
+          aria-label="Open the evidence notebook for this exercise"
         >
-          Notebook
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2Z"/>
+            <path d="M8 7h7"/>
+            <path d="M8 11h7"/>
+            <path d="M8 15h4"/>
+          </svg>
         </router-link>
         <span v-if="flagMessage" class="rangebox__flag-message" :class="{ 'rangebox__flag-message--error': flagError }">
           {{ flagMessage }}
@@ -1361,6 +1367,52 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   outline-offset: 1px;
 }
 
+/* Icon-only actions in the dock: compact, still labelled for assistive tech
+   through title/aria-label on the control itself. */
+.rangebox__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--border-color, #2a2a3e);
+  border-radius: 4px;
+  background: transparent;
+  color: #8f8fb0;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.rangebox__icon-btn svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.rangebox__icon-btn:hover {
+  border-color: rgba(100, 100, 255, 0.5);
+  background: rgba(100, 100, 255, 0.12);
+  color: #c7d2fe;
+}
+
+.rangebox__icon-btn:focus-visible {
+  outline: 2px solid rgba(100, 100, 255, 0.55);
+  outline-offset: 1px;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .rangebox__icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .rangebox__icon-btn svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}
+
 .rangebox__flag-message {
   flex-basis: 100%;
   color: #5cb85c;
@@ -1449,7 +1501,8 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   .rangebox__timer--warning {
     animation: none;
   }
-  .rangebox__btn {
+  .rangebox__btn,
+  .rangebox__icon-btn {
     transition: none;
   }
 }
