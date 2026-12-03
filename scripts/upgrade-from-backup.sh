@@ -6,16 +6,23 @@
 #
 # The script:
 #   1. backs up the database, users, .env, compose files, and certificates
-#   2. fast-forwards the checkout from the selected remote/branch
-#   3. rebuilds and recreates the backend and frontend
-#   4. seeds the curriculum and discovers new labs
-#   5. merges the backed-up users into the upgraded database
-#   6. verifies the backend and frontend health
+#   2. fetches the newest stable release tag, proves the signing key is the
+#      pinned release key, verifies the tag, and checks out that exact commit
+#   3. proves the checked-out tree matches the signed supply-chain lock
+#   4. rebuilds and recreates the backend and frontend
+#   5. seeds the curriculum and discovers new labs
+#   6. merges the backed-up users into the upgraded database
+#   7. verifies the backend and frontend health
 #
 # Usage:
 #   sudo bash scripts/upgrade-from-backup.sh
+#   sudo bash scripts/upgrade-from-backup.sh --tag v5.64.0
 #   sudo bash scripts/upgrade-from-backup.sh --remote origin --update-users
 #   sudo bash scripts/upgrade-from-backup.sh --help
+#
+# The checkout moves to a detached HEAD at the verified tag, matching
+# deploy-updates.sh. ALLOW_UNSIGNED_MAIN=1 is the only bypass and is intended
+# for a controlled development update, never a production recovery.
 #
 # The user export contains password hashes. The backup directory is created
 # with mode 700 and should be deleted after a successful upgrade.
@@ -33,6 +40,9 @@ BACKUP_RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-30}"
 ERASURE_LEDGER_PATH="${ERASURE_LEDGER_PATH:-/workbook/erasure-ledger.jsonl}"
 REMOTE="${GIT_REMOTE:-origin}"
 BRANCH="${GIT_BRANCH:-main}"
+DEPLOY_TAG="${DEPLOY_TAG:-}"
+RELEASE_GPG_FINGERPRINT="${RELEASE_GPG_FINGERPRINT:-68A817762C831475F00DB54E775050A4C4921814}"
+OCR_RELEASE_GNUPGHOME=""
 DB_USER="${DB_USER:-}"
 DB_NAME="${DB_NAME:-}"
 RANGEBOX_IMAGE="${RANGEBOX_IMAGE:-opencyberrange/rangebox:full}"
@@ -58,7 +68,11 @@ Options:
                         or platform/.env for the development layout)
   --remote NAME         Git remote to upgrade from (default: origin, then the
                         legacy backup remote)
-  --branch NAME         Git branch to upgrade to (default: main)
+  --branch NAME         Git branch to fall back to when ALLOW_UNSIGNED_MAIN=1
+                        (default: main)
+  --tag TAG             Release tag to verify and deploy (default: newest
+                        stable vX.Y.Z tag). Pass this explicitly if the new tag
+                        was pushed in the last few minutes.
   --backup-root DIR     Where to create the timestamped backup
   --db-user USER        PostgreSQL user (default: POSTGRES_USER from platform/.env)
   --db-name NAME        PostgreSQL database (default: POSTGRES_DB from platform/.env)
@@ -81,7 +95,8 @@ or --skip-rangebox for a code-only upgrade.
 
 Environment overrides:
   BACKUP_ROOT, BACKUP_RETENTION_DAYS, ERASURE_LEDGER_PATH, GIT_REMOTE,
-  GIT_BRANCH, DB_USER, DB_NAME, PREBUILD_PARALLEL
+  GIT_BRANCH, DEPLOY_TAG, RELEASE_GPG_FINGERPRINT, DB_USER, DB_NAME,
+  PREBUILD_PARALLEL, ALLOW_UNSIGNED_MAIN
 EOF
 }
 
@@ -90,6 +105,7 @@ while [[ $# -gt 0 ]]; do
     --repo) TARGET_REPO="${2:?--repo requires a value}"; shift 2 ;;
     --remote) REMOTE="${2:?--remote requires a value}"; shift 2 ;;
     --branch) BRANCH="${2:?--branch requires a value}"; shift 2 ;;
+    --tag) DEPLOY_TAG="${2:?--tag requires a value}"; shift 2 ;;
     --backup-root) BACKUP_ROOT="${2:?--backup-root requires a value}"; shift 2 ;;
     --db-user) DB_USER="${2:?--db-user requires a value}"; shift 2 ;;
     --db-name) DB_NAME="${2:?--db-name requires a value}"; shift 2 ;;
@@ -108,7 +124,17 @@ done
 
 log() { printf '\n[*] %s\n' "$*"; }
 warn() { printf '[!] %s\n' "$*" >&2; }
-fail() { printf '[x] %s\n' "$*" >&2; exit 1; }
+cleanup_release_key() {
+  if [[ -n "${OCR_RELEASE_GNUPGHOME:-}" && -d "$OCR_RELEASE_GNUPGHOME" ]]; then
+    rm -rf "$OCR_RELEASE_GNUPGHOME"
+    OCR_RELEASE_GNUPGHOME=""
+  fi
+}
+fail() {
+  cleanup_release_key
+  printf '[x] %s\n' "$*" >&2
+  exit 1
+}
 
 on_error() {
   local code=$?
@@ -193,6 +219,121 @@ else
   PLATFORM_DIR="$REPO_DIR/platform"
   INSTALLER_LAYOUT=false
 fi
+
+# ---------------------------------------------------------------------------
+# Release trust chain
+# ---------------------------------------------------------------------------
+# The disaster-recovery path must be at least as strict as the normal deploy.
+# Fetch the tag, prove the public key is the pinned release key, verify the tag
+# signature, and only then check out the commit it points at. The supply-chain
+# check runs on that tree before anything is built.
+
+select_release_tag() {
+  local tag="${DEPLOY_TAG:-}"
+  if [[ -z "$tag" ]]; then
+    tag="$(repo_git tag --list 'v*' --sort=-v:refname \
+      | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' \
+      | head -n 1 || true)"
+  fi
+  printf '%s' "$tag"
+}
+
+load_release_key() {
+  command -v gpg >/dev/null 2>&1 || fail "gpg is required to verify the release tag"
+  local key_file="$REPO_DIR/docs/release-signing-key.asc"
+  [[ -f "$key_file" ]] || fail "Release public key missing: $key_file"
+
+  local key_home
+  key_home="$(mktemp -d)"
+  chmod 700 "$key_home"
+  OCR_RELEASE_GNUPGHOME="$key_home"
+
+  local fingerprint
+  fingerprint="$(GNUPGHOME="$key_home" gpg --batch --with-colons \
+    --import-options show-only --import "$key_file" 2>/dev/null \
+    | awk -F: '/^fpr:/ {print $10; exit}')"
+  if [[ -z "$fingerprint" ]]; then
+    fingerprint="$(GNUPGHOME="$key_home" gpg --batch --show-keys --with-colons \
+      "$key_file" 2>/dev/null | awk -F: '/^fpr:/ {print $10; exit}')"
+  fi
+  if [[ "${fingerprint^^}" != "${RELEASE_GPG_FINGERPRINT^^}" ]]; then
+    rm -rf "$key_home"
+    OCR_RELEASE_GNUPGHOME=""
+    fail "Release key fingerprint mismatch: got ${fingerprint:-none}, expected $RELEASE_GPG_FINGERPRINT"
+  fi
+  if ! GNUPGHOME="$key_home" gpg --batch --import "$key_file" >/dev/null 2>&1; then
+    rm -rf "$key_home"
+    OCR_RELEASE_GNUPGHOME=""
+    fail "Could not import the release public key"
+  fi
+}
+
+verify_release_tag() {
+  local tag="$1" output signer
+  if ! output="$(GNUPGHOME="$OCR_RELEASE_GNUPGHOME" \
+      git -c safe.directory="$REPO_DIR" -C "$REPO_DIR" verify-tag "$tag" 2>&1)"; then
+    fail "Release tag $tag is not signed or its signature is invalid:"$'\n'"$output"
+  fi
+  # Parse the signer from the "using ... key <fpr>" line. Do not substring
+  # match the whole output: an attacker key whose UID embeds the release
+  # fingerprint would otherwise pass.
+  signer="$(printf '%s\n' "$output" \
+    | sed -n 's/.*using .* key \([0-9A-Fa-f]\{40\}\).*/\1/p' \
+    | head -n 1)"
+  if [[ -z "$signer" || "${signer^^}" != "${RELEASE_GPG_FINGERPRINT^^}" ]]; then
+    fail "Release tag $tag was signed by ${signer:-an unknown key}, not $RELEASE_GPG_FINGERPRINT"
+  fi
+}
+
+verify_supply_chain() {
+  command -v python3 >/dev/null 2>&1 || fail "python3 is required to verify the supply-chain lock"
+  [[ -f "$REPO_DIR/supply-chain.lock.json" ]] \
+    || fail "supply-chain.lock.json is missing from the checkout"
+  [[ -f "$REPO_DIR/supply-chain.lock.json.asc" ]] \
+    || fail "supply-chain.lock.json.asc is missing; the release was not signed"
+  if ! (cd "$REPO_DIR" && python3 scripts/supply_chain.py --check \
+      --signature supply-chain.lock.json.asc \
+      --gpg-public-key docs/release-signing-key.asc \
+      --gpg-fingerprint "$RELEASE_GPG_FINGERPRINT"); then
+    fail "Supply-chain verification failed. Review the drift; run scripts/supply_chain.py --update only for an intentional change."
+  fi
+}
+
+checkout_release() {
+  CURRENT_STEP="release verification"
+  log "Fetching release tags from $REMOTE"
+  repo_git fetch --tags --prune "$REMOTE" \
+    || fail "could not fetch tags from $REMOTE"
+
+  local tag
+  tag="$(select_release_tag)"
+  if [[ -z "$tag" ]]; then
+    if [[ "${ALLOW_UNSIGNED_MAIN:-0}" == "1" ]]; then
+      warn "No signed release tag found; ALLOW_UNSIGNED_MAIN=1 permits an unsigned $REMOTE/$BRANCH update"
+      CURRENT_STEP="git pull"
+      repo_git pull --ff-only "$REMOTE" "$BRANCH"
+      return 0
+    fi
+    fail "No stable release tag found. Pass --tag vX.Y.Z, or set ALLOW_UNSIGNED_MAIN=1 for a controlled development update."
+  fi
+
+  log "Verifying release tag $tag"
+  load_release_key
+  verify_release_tag "$tag"
+
+  local commit
+  commit="$(repo_git rev-parse "$tag^{commit}")"
+  CURRENT_STEP="checkout $tag"
+  log "Checking out $tag ($commit)"
+  repo_git checkout --detach "$commit"
+
+  cleanup_release_key
+
+  CURRENT_STEP="supply-chain verification"
+  log "Verifying supply-chain hashes and signature"
+  verify_supply_chain
+  log "Supply-chain hashes and signature match"
+}
 
 # ---------------------------------------------------------------------------
 # Preflight
@@ -386,16 +527,15 @@ log "Backup complete: $BACKUP_DIR"
 # Pull and deploy
 # ---------------------------------------------------------------------------
 
-CURRENT_STEP="git fetch/merge"
+CURRENT_STEP="release fetch and verification"
 OLD_COMMIT="$(repo_git rev-parse HEAD)"
-log "Fetching $REMOTE/$BRANCH"
-if ! repo_git fetch "$REMOTE" \
-    "+refs/heads/$BRANCH:refs/remotes/$REMOTE/$BRANCH"; then
-  fail "could not fetch $REMOTE/$BRANCH; try: git -C $REPO_DIR fetch $REMOTE $BRANCH"
-fi
-log "Fast-forwarding to $REMOTE/$BRANCH"
-repo_git merge --ff-only "$REMOTE/$BRANCH"
+checkout_release
 NEW_COMMIT="$(repo_git rev-parse HEAD)"
+if [[ "$OLD_COMMIT" == "$NEW_COMMIT" ]]; then
+  log "Already at $NEW_COMMIT"
+else
+  log "Upgrading $OLD_COMMIT -> $NEW_COMMIT"
+fi
 
 if [[ "$INSTALLER_LAYOUT" == true ]]; then
   CURRENT_STEP="platform sync"

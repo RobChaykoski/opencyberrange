@@ -19,6 +19,7 @@ from app.database import get_db, SessionLocal
 from app.auth import get_current_active_user, create_ws_ticket, validate_ws_ticket
 from app.models import User, Lab, LabSession, LabCompletion, CourseEnrollment, CourseLabAssignment
 from app.services.docker_manager import DockerManager, RangeBoxCapacityError, RangeBoxImageUnavailableError, rangebox_spawn_lock
+from app.services.network_validation import require_ip_literal
 from app.ratelimit import create_limiter, user_or_ip_key
 
 logger = logging.getLogger(__name__)
@@ -95,6 +96,14 @@ def _detect_rangebox_transport(rangebox_ip: str | None) -> str | None:
     should retry rather than guess a client that may not accept input.
     """
     if not rangebox_ip:
+        return None
+    # The address comes from container attributes and is placed in a URL, so a
+    # corrupt value could steer the request at an arbitrary host. Accept only a
+    # bare IP literal; anything else is reported as "not reachable yet".
+    try:
+        rangebox_ip = require_ip_literal(rangebox_ip, label="RangeBox address")
+    except ValueError as exc:
+        logger.warning("Refusing RangeBox transport probe: %s", exc)
         return None
     url = f"http://{rangebox_ip}:{docker_manager.RANGEBOX_NOVNC_PORT}/vnc.html"
     try:

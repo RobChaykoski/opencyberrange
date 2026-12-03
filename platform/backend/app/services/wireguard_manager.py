@@ -11,6 +11,7 @@ import requests
 from typing import Optional, List, Dict
 
 from app.config import settings
+from app.services.network_validation import require_ip_literal
 
 logger = logging.getLogger(__name__)
 
@@ -104,6 +105,13 @@ class WireGuardManager:
                                Used as the primary download source for wstunnel binaries.
                                Falls back to GitHub releases if not set or unreachable.
         """
+        # The PostUp hooks below run as root on the client and embed these
+        # addresses in a shell command. Accept only bare IP literals.
+        client_ip = require_ip_literal(client_ip, label="WireGuard client IP")
+        server_address = require_ip_literal(
+            settings.WG_SERVER_ADDRESS, label="WireGuard server address"
+        )
+
         if wstunnel_url:
             # Tunnel mode: WireGuard -> local wstunnel client -> WebSocket -> server
             ver = self.WSTUNNEL_VERSION
@@ -149,7 +157,7 @@ class WireGuardManager:
             gretap_postup = (
                 f"/bin/bash -c '"
                 f"ip link del lab0 2>/dev/null; "
-                f"ip link add lab0 type gretap remote {settings.WG_SERVER_ADDRESS} local {client_ip}; "
+                f"ip link add lab0 type gretap remote {server_address} local {client_ip}; "
                 f"ip link set lab0 up"
                 f"'"
             )
@@ -177,7 +185,7 @@ PersistentKeepalive = 25
             gretap_postup = (
                 f"/bin/bash -c '"
                 f"ip link del lab0 2>/dev/null; "
-                f"ip link add lab0 type gretap remote {settings.WG_SERVER_ADDRESS} local {client_ip}; "
+                f"ip link add lab0 type gretap remote {server_address} local {client_ip}; "
                 f"ip link set lab0 up"
                 f"'"
             )

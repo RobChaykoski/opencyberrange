@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 from datetime import datetime, timedelta, timezone
 
+from app.services.network_validation import require_ip_literal
 from app.services.topology_engine import TopologyError, expand as expand_topology
 
 try:
@@ -2480,6 +2481,11 @@ fi
                     logger.warning(f"No WireGuard config in DB for user {user_id}, using calculated IP {client_ip}")
             finally:
                 db.close()
+            # Both addresses are interpolated into a privileged `sh -c` script
+            # below. Refuse anything that is not a bare IP literal so a corrupt
+            # or hand-edited WireGuard row cannot become host command execution.
+            client_ip = require_ip_literal(client_ip, label="WireGuard client IP")
+            server_ip = require_ip_literal(server_ip, label="WireGuard server address")
             # Find the Docker bridge interface for this lab network
             network = self.client.networks.get(network_name)
             bridge_name = f"br-{network.id[:12]}"

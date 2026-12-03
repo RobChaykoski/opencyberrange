@@ -247,6 +247,13 @@ COVERED_FILES = [
     "docker-compose.prod.yml",
     "scripts/install-platform.sh",
     "scripts/deploy-updates.sh",
+    "scripts/deploy-inplace.sh",
+    "scripts/upgrade-from-backup.sh",
+    "scripts/verify-upgrade.sh",
+    "scripts/setup-range-server.sh",
+    "scripts/setup-wstunnel.sh",
+    "scripts/harden-lab-egress.sh",
+    "platform/scripts/manage-users.sh",
     "scripts/bootstrap-db-roles.sh",
     "db/bootstrap-db-roles.sql",
     "scripts/GDG-Deploy.sh",
@@ -281,6 +288,26 @@ COVERED_FILES = [
     ".github/workflows/docs-publish.yml",
     ".trivyignore.yaml",
 ]
+
+# Directories shipped to production that must match the reviewed lock. The
+# hand-maintained COVERED_FILES list names specific inputs; these trees catch a
+# new module, router, migration, or component that nobody added to the list.
+COVERED_DIRS = [
+    "platform/backend/app",
+    "platform/backend/alembic",
+    "platform/frontend/src",
+]
+COVERED_DIR_EXCLUDE_DIRS = {
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "node_modules",
+    "dist",
+    "coverage",
+}
+COVERED_DIR_EXCLUDE_SUFFIXES = (".pyc", ".pyo")
+COVERED_DIR_EXCLUDE_FILES = {".DS_Store"}
 
 LAB_EXCLUDE_DIRS = {
     ".git",
@@ -405,6 +432,25 @@ def read_release(root: Path) -> str:
     return ""
 
 
+def covered_dir_files(root: Path, rel_dir: str) -> list[str]:
+    """Every reviewable file under a covered directory, relative to ``root``."""
+    base = root / rel_dir
+    if not base.is_dir():
+        return []
+    found: list[str] = []
+    for dirpath, dirnames, filenames in os.walk(base):
+        dirnames[:] = sorted(
+            name for name in dirnames if name not in COVERED_DIR_EXCLUDE_DIRS
+        )
+        for name in sorted(filenames):
+            if name in COVERED_DIR_EXCLUDE_FILES:
+                continue
+            if name.endswith(COVERED_DIR_EXCLUDE_SUFFIXES):
+                continue
+            found.append((Path(dirpath) / name).relative_to(root).as_posix())
+    return found
+
+
 def build_lock(root: Path, labs_root: Path | None = None, include_images: bool = False) -> dict:
     labs_root = labs_root or (root / "platform/labs")
     files: dict[str, dict] = {}
@@ -412,6 +458,9 @@ def build_lock(root: Path, labs_root: Path | None = None, include_images: bool =
         path = root / rel
         if path.is_file():
             files[rel] = {"sha256": sha256_file(path)}
+    for rel_dir in COVERED_DIRS:
+        for rel in covered_dir_files(root, rel_dir):
+            files[rel] = {"sha256": sha256_file(root / rel)}
 
     lock = {
         "schema": SCHEMA,
@@ -525,6 +574,17 @@ def verify_data(
                 errors.append(
                     f"MISMATCH file: {rel} (locked {entry.get('sha256')[:12]}, current {current[:12]})"
                 )
+
+        # Directory coverage must catch a NEW file, not only changes to files
+        # already in the lock. Without this, dropping a module into app/ would
+        # go unverified until the next --update.
+        locked_files = lock.get("files") or {}
+        for rel_dir in COVERED_DIRS:
+            for rel in covered_dir_files(root, rel_dir):
+                if rel not in locked_files:
+                    errors.append(
+                        f"NEW covered file: {rel} (not in lock; run --update)"
+                    )
 
         if lock.get("images"):
             for ref, entry in sorted(lock["images"].items()):

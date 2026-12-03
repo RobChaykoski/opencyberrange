@@ -1231,15 +1231,26 @@ async def get_vpn_config(
     platform_host = request.headers.get("x-forwarded-host") or request.headers.get("host", "")
     platform_base_url = f"https://{platform_host}" if platform_host else None
 
-    config_content = wireguard_manager.generate_client_config(
-        private_key=private_key_for_config,
-        client_ip=wg_config.client_ip,
-        server_public_key=vpn_pubkey,
-        server_endpoint=vpn_endpoint,
-        allowed_ips=vpn_allowed_ips(current_user.id),
-        wstunnel_url=wstunnel_url if wstunnel_url else None,
-        platform_base_url=platform_base_url
-    )
+    try:
+        config_content = wireguard_manager.generate_client_config(
+            private_key=private_key_for_config,
+            client_ip=wg_config.client_ip,
+            server_public_key=vpn_pubkey,
+            server_endpoint=vpn_endpoint,
+            allowed_ips=vpn_allowed_ips(current_user.id),
+            wstunnel_url=wstunnel_url if wstunnel_url else None,
+            platform_base_url=platform_base_url
+        )
+    except ValueError as exc:
+        logger.error(
+            "Refusing to generate a WireGuard config for user %s: %s",
+            current_user.id,
+            exc,
+        )
+        raise HTTPException(
+            status_code=500,
+            detail="VPN configuration is invalid. Contact an administrator.",
+        ) from exc
 
     log_activity(db, EventTypes.VPN_DOWNLOADED,
                   actor_id=current_user.id, target_type="user",

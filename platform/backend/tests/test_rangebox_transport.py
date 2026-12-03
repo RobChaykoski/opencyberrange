@@ -50,3 +50,14 @@ def test_detect_without_container_or_on_error(monkeypatch):
 
     monkeypatch.setattr("app.routers.rangebox.urllib.request.urlopen", fail)
     assert _detect_rangebox_transport("10.0.0.5") is None
+
+
+def test_detect_refuses_a_non_literal_address(monkeypatch):
+    def must_not_run(*_args, **_kwargs):
+        raise AssertionError("invalid address must not be probed")
+
+    monkeypatch.setattr("app.routers.rangebox.urllib.request.urlopen", must_not_run)
+    assert _detect_rangebox_transport("169.254.169.254.example.com") is None
+    assert _detect_rangebox_transport("10.0.0.5; id") is None
+    assert _detect_rangebox_transport("http://169.254.169.254/") is None
+
