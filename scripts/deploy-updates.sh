@@ -28,7 +28,7 @@ NC='\033[0m' # No Color
 
 # Configuration
 # Detect actual user's home directory even when running with sudo
-if [ -n "$SUDO_USER" ]; then
+if [ -n "${SUDO_USER:-}" ]; then
     ACTUAL_HOME=$(getent passwd "$SUDO_USER" | cut -d: -f6)
 else
     ACTUAL_HOME="$HOME"
@@ -505,7 +505,7 @@ apply_platform_update() {
                 -name backups -prune -o \
                 -exec cp -r {} "$PLATFORM_DIR/backend/" \;
         fi
-        if [ "$EUID" -eq 0 ] && [ -n "$SUDO_USER" ]; then
+        if [ "$EUID" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
             chown -R "$SUDO_USER:$SUDO_USER" "$PLATFORM_DIR/backend/"
         fi
     else
@@ -531,7 +531,7 @@ apply_platform_update() {
             find "$REPO_DIR/platform/frontend" -mindepth 1 -maxdepth 1 \
                 -name wiki -prune -o -exec cp -r {} "$PLATFORM_DIR/frontend/" \;
         fi
-        if [ "$EUID" -eq 0 ] && [ -n "$SUDO_USER" ]; then
+        if [ "$EUID" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
             chown -R "$SUDO_USER:$SUDO_USER" "$PLATFORM_DIR/frontend/"
         fi
     else
@@ -548,7 +548,7 @@ apply_platform_update() {
             cp -r "$REPO_DIR/platform/db/"* "$PLATFORM_DIR/db/" 2>/dev/null || true
         fi
         chmod +x "$PLATFORM_DIR/db/"*.sh 2>/dev/null || true
-        if [ "$EUID" -eq 0 ] && [ -n "$SUDO_USER" ]; then
+        if [ "$EUID" -eq 0 ] && [ -n "${SUDO_USER:-}" ]; then
             chown -R "$SUDO_USER:$SUDO_USER" "$PLATFORM_DIR/db/"
         fi
     fi
@@ -562,7 +562,7 @@ apply_platform_update() {
     fi
     
     # Fix ownership if scripts were previously created by root/Docker
-    if [ -d "$PLATFORM_DIR/backend/app/scripts" ] && [ -n "$SUDO_USER" ]; then
+    if [ -d "$PLATFORM_DIR/backend/app/scripts" ] && [ -n "${SUDO_USER:-}" ]; then
         chown -R "$SUDO_USER:$SUDO_USER" "$PLATFORM_DIR/backend/app/scripts" 2>/dev/null || true
     fi
     

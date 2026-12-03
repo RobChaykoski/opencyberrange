@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "53fdc62f12355cd31dc34b71d55b9b51030b806a773f71f2b5d853a11fa5c44e"
+      "sha256": "8873b6ac262a4771c44d05d3f6bcbdd2613d01eac2291abd08b0c3c846143776"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1085,6 +1085,9 @@
     },
     "platform/backend/app/scripts/init_platform.py": {
       "sha256": "2597fa38653a7344f5f1c1df97ca30f4234f3fd80361d04dacbbb42423704247"
+    },
+    "platform/backend/app/scripts/manage_users.py": {
+      "sha256": "a8cf22a563b65769b2f2de03cd428e02fb5b859cb780c8dd8d905560c19f31e8"
     },
     "platform/backend/app/scripts/reallocate_vpn_ips.py": {
       "sha256": "94baeedce2609141368a29ca630f52c5a592965e7f2d7df611aab6f793f6636f"
@@ -1558,7 +1561,7 @@
       "sha256": "4d89fade8976ebcd38d1292a8eb2ea9a861bce72609b2587003dbbe2961d6ed0"
     },
     "platform/backend/app/services/security_events.py": {
-      "sha256": "ffef8b1e5c5ad72ae29d24cd5620d4a802d4d54c757e1a04ae1fe7502d9d3fd0"
+      "sha256": "78a4a12bcb91e1fbdf005fc1991d06a8b6665b3270a57e003e22ffae214d23eb"
     },
     "platform/backend/app/services/service_identities.py": {
       "sha256": "6549ee0794cc304adc74b3347e64e1df76a3170928ce493acde7502d89717c3f"
@@ -1645,7 +1648,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "d2067d6481dbbf649c3c80a89ab6bf5e7308e0ae0af730a74d92e23b2f8f7193"
+      "sha256": "cd7a4710f5dace31e67baed4d6b6904aa27ad70dd7db82d85f5a23337a715299"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1687,10 +1690,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "a36c1f217db68168aefccef5237b0d3c2d96891480324af46134dac40c3e4720"
+      "sha256": "1539a4bed882d6f5c9e08511f15b53b6d79283388979dd0f5d4ca3e5cf21d519"
     },
     "platform/frontend/package.json": {
-      "sha256": "1eada7539c72f9a25f47d2617096487b1e2946aea1c25483dc22d7a1013c271d"
+      "sha256": "7ab0d6403c0b8ab4b6c2067348d0fb336a69cf044e86b1771fcb2d6d508fdae0"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
@@ -2461,7 +2464,7 @@
       "sha256": "e59c6b99a674a5eb7eceb2561b8b5a8e390e19a859536b8977d06f298d68c3d1"
     },
     "platform/scripts/manage-users.sh": {
-      "sha256": "1801bc81fef20d19aa06d7c9aff7151f4e1a21f5d074e5bc735cdab35e11be63"
+      "sha256": "a9123d61c5d889c15841c0fcd5baa9349e496ddb296c0d6067a52788cda06ea4"
     },
     "platform/tester/Dockerfile": {
       "sha256": "23134cc924f0db11c9fdfd3fa876f09ba5425df670ecfd34238c4cac2e78233f"
@@ -2578,7 +2581,7 @@
       "sha256": "5330fe82540a3fd44357317934c5e42940d77d10ce179cc10981bc6715c45437"
     },
     "scripts/deploy-updates.sh": {
-      "sha256": "d5270fc6612fd9076bae504ccbf51d1b9edce46e6872a2fbb1b98385d01bc59f"
+      "sha256": "0b70f064bc6e7f081a6460edd4756ca52a9536eeeaf54068922a3dc37fcba1cc"
     },
     "scripts/export-contract-reviews.py": {
       "sha256": "5deba7f753f1b503ecafa0ad263e93a6b129a775afa02bf6f9a102a9492db32d"
@@ -2674,7 +2677,7 @@
       "sha256": "7a823b69ef80ee86be67b08d85390ed6cf80514d7ead31ea87aaa7003254ad97"
     },
     "versions.yaml": {
-      "sha256": "1a3a0ea13dd92ca6de314e420b58ffba3bd0f62413282f33b3266653ae7fbf72"
+      "sha256": "6385be82da5985195543bc9616af169c4655ef86f66454c7ee2eeb4a6019607e"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4037,6 +4040,6 @@
       ]
     }
   },
-  "release": "5.64.1",
+  "release": "5.65.0",
   "schema": 1
 }
