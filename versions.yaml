@@ -9,9 +9,9 @@
 # docs/decisions/0004-single-platform-release-version.md.
 platform:
   name: "SWOCTS Cyber Range"
-  version: "5.63.14"
+  version: "5.64.0"
   status: "release"
-  date: "2026-11-30"
+  date: "2026-12-03"
 
 editions:
   community_academic:
@@ -41,13 +41,13 @@ maintenance_lines:
     note: "Existing single-host teaching installs; new installs use the Release 5 tree with the Community / Academic profile."
 
 release:
-  version: "5.63.14"
+  version: "5.64.0"
   status: "release"
-  date: "2026-11-30"
+  date: "2026-12-03"
 
 development:
-  version: "5.63.14"
-  focus: "Capstone publication, competency review, and the remaining static-flag rotation"
+  version: "5.64.0"
+  focus: "Manage-users replacement, wiki split-origin default, and the learner-home affordance review"
 
 policy:
   name: latest-supported-ga

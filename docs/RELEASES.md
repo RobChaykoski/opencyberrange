@@ -22,6 +22,17 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.64.0
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.64.0` | SWOCTS Cyber Range Release 5.64.0 | Signed annotated tag: closes the disaster-recovery trust-chain bypass, hashes the backend and frontend source shipped to production, and puts one next action at the top of the learner home page. |
+
+Deliverables: [Release 5.64.0 deliverables](RELEASE-5.64.0-DELIVERABLES.md).
+
+Deployed to development and production on 3 December 2026. No database
+migration; Alembic remains `0080_beginning_level_names`.
+
 ## Release 5.63.14
 
 | Tag | Release | Status |
