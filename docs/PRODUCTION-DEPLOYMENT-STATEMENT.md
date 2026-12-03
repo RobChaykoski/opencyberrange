@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 30 November 2026
+**Statement date:** 3 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,24 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.64.1 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.64.1` on production and development |
+| Alembic | **`0080_beginning_level_names` (head)** |
+| Routes | `/`, `/login`, `/discover`, `/exercises/web`, and `/dashboard` return `200` |
+| Learner hero | deployed `StudentDashboard-BSEaC2P8.js` contains `hero__objective` and both first-run labels |
+| Assets | production serves `index-DBM0ra3r.js` and the matching `StudentDashboard` chunk |
+| Rollback | `opencyberrange-backend:pre-v5.64.1`, `ocr-frontend:pre-v5.64.1` on production |
+| CI | CI, Quality, CodeQL, and Image scan all passed on `v5.64.1` |
+
+No migration ran. Both hosts rebuilt the 14 wiki sites and found no changed lab
+images. `v5.64.0` was deployed for a short window and superseded the same day:
+it passed the runtime checks but failed the onboarding phrase gate and the i18n
+string budget, which `v5.64.1` fixes. The `v5.64.0` tag remains signed and is not
+moved.
 
 ## 5.63.14 deployment verification
 
