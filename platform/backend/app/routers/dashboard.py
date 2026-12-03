@@ -1442,6 +1442,10 @@ async def student_dashboard(
                         "track_name": track.name,
                         "track_slug": track.slug,
                         "level_name": level.name,
+                        # Launch confidence: how hard and how long, so the
+                        # learner can decide before starting.
+                        "difficulty": lab.difficulty,
+                        "duration_minutes": lab.duration_minutes,
                     }
                 # Quizzes are optional and sparse (about 13 of 210 labs), so
                 # offer the nearest visible, unfinished lab that actually has a

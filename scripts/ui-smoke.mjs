@@ -137,6 +137,19 @@ check('mobile sidebar off-canvas', await mobile.page.evaluate(() => {
 check('mobile no horizontal overflow', await mobile.page.evaluate(() =>
   document.documentElement.scrollWidth - window.innerWidth <= 1
 ))
+// The learner home page must answer "what next?" in one place. One objective
+// block and at most one primary action inside the hero; everything else is
+// context below the fold.
+const heroObjectives = await mobile.page.locator('header.hero .hero__objective').count()
+const heroPrimaryActions = await mobile.page
+  .locator('header.hero .hero__objective .btn--primary')
+  .count()
+check('dashboard hero has one next step', heroObjectives === 1, `${heroObjectives} objective blocks`)
+check(
+  'dashboard hero has at most one primary action',
+  heroPrimaryActions <= 1,
+  `${heroPrimaryActions} primary actions`
+)
 const isStudent = me.role === 'student'
 check('student bottom tabs', !isStudent || await mobile.page.locator('.mobile-tabbar').isVisible())
 await mobile.page.screenshot({ path: path.join(OUT, 'mobile-dashboard.png') })

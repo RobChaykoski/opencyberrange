@@ -44,68 +44,57 @@
           <p class="hero__eyebrow">{{ greeting }}, welcome back</p>
           <h1 class="hero__title">{{ displayName }}</h1>
           <p class="hero__subtitle">{{ heroMessage }}</p>
-          <div class="hero__pills">
-            <span class="hero-pill">
-              <TrophyIcon />
-              {{ achievements.length }} {{ achievements.length === 1 ? 'badge' : 'badges' }}
-            </span>
-            <span class="hero-pill">
-              <FlagIcon />
-              {{ completedLabs }} {{ completedLabs === 1 ? 'lab' : 'labs' }} cleared
-            </span>
-            <span v-if="data.scoreboard_rank" class="hero-pill hero-pill--rank">
-              <TrophyIcon />
-              #{{ data.scoreboard_rank }}<template v-if="data.course_name"> in {{ data.course_name }}</template>
-            </span>
-            <span v-if="streak.current > 0" class="hero-pill hero-pill--streak">
-              <FlameIcon />
-              {{ streak.current }}-day streak
-            </span>
-            <span v-if="certificateCount > 0" class="hero-pill">
-              <ShieldCheckIcon />
-              {{ certificateCount }} {{ certificateCount === 1 ? 'certificate' : 'certificates' }}
-            </span>
-          </div>
-          <div v-if="quizLink && completedLabs > 0" class="hero__actions">
-            <router-link :to="quizLink" class="btn btn--primary btn--sm">
-              <BrainIcon class="btn-icon" />
-              Take a quiz
-            </router-link>
-            <span v-if="data.next_quiz?.lab_name" class="hero__action-note">
-              Knowledge check for {{ data.next_quiz.lab_name }}
-            </span>
-          </div>
-          <div v-if="completedLabs === 0" class="hero__actions">
-            <router-link to="/exercises" class="btn btn--primary btn--sm">
-              Take me to my first exercise
-            </router-link>
-            <span class="hero__action-note">
+
+          <div v-if="data.next_objective" class="hero__objective">
+            <p class="hero__objective-kicker">
+              Next up · {{ data.next_objective.track_name }} · {{ data.next_objective.level_name }}
+            </p>
+            <h2 class="hero__objective-name">{{ data.next_objective.lab_name }}</h2>
+            <p v-if="nextObjectiveMeta" class="hero__objective-meta">{{ nextObjectiveMeta }}</p>
+            <div class="hero__actions">
+              <router-link :to="resumeLink" class="btn btn--primary">
+                Continue
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </router-link>
+              <router-link
+                v-if="quizLink && completedLabs > 0"
+                :to="quizLink"
+                class="btn btn--outline btn--sm"
+              >
+                <BrainIcon class="btn-icon" />
+                Knowledge check
+              </router-link>
+            </div>
+            <p v-if="completedLabs === 0" class="hero__objective-note">
               About 15 minutes. Work in the browser desktop; the guide answers
               the first-time questions.
-            </span>
+            </p>
           </div>
-        </div>
-      </div>
 
-      <div
-        class="hero__ring"
-        role="img"
-        :aria-label="`${progressPercent} percent complete: ${completedLabs} of ${totalLabs} exercises`"
-      >
-        <svg viewBox="0 0 120 120" class="hero__ring-svg" aria-hidden="true">
-          <circle class="hero__ring-track" cx="60" cy="60" r="52" />
-          <circle
-            class="hero__ring-fill"
-            cx="60"
-            cy="60"
-            r="52"
-            :stroke-dasharray="ringCircumference"
-            :stroke-dashoffset="ringOffset"
-          />
-        </svg>
-        <div class="hero__ring-label">
-          <strong>{{ progressPercent }}%</strong>
-          <span>{{ completedLabs }}/{{ totalLabs }} exercises</span>
+          <div v-else-if="totalLabs > 0" class="hero__objective">
+            <p class="hero__objective-kicker">All caught up</p>
+            <h2 class="hero__objective-name">Every available exercise is complete</h2>
+            <p class="hero__objective-meta">New exercises appear as your instructor assigns them.</p>
+            <div class="hero__actions">
+              <router-link to="/exercises" class="btn btn--outline">Browse the catalogue</router-link>
+            </div>
+          </div>
+
+          <div v-else class="hero__objective">
+            <p class="hero__objective-kicker">Nothing assigned yet</p>
+            <h2 class="hero__objective-name">No exercises are available for your account</h2>
+            <p class="hero__objective-meta">
+              Your instructor assigns exercises, or you can explore the public catalogue.
+            </p>
+            <div class="hero__actions">
+              <router-link to="/exercises" class="btn btn--outline">Browse the catalogue</router-link>
+            </div>
+          </div>
+
+          <p v-if="heroMeta" class="hero__meta">{{ heroMeta }}</p>
         </div>
       </div>
     </header>
@@ -113,30 +102,8 @@
     <CyberDnaBand v-if="profile" :profile="profile" :settings="settings" />
     <TargetRoleSwitcher variant="band" />
 
-    <!-- Next objective, VPN, rank / milestone -->
+    <!-- VPN and milestone sit below the single next action -->
     <div class="dashboard-grid">
-      <div class="card card--objective">
-        <div class="card__header">
-          <span class="card__icon card__icon--blue"><TargetIcon /></span>
-          <h2 class="card__title">Next objective</h2>
-        </div>
-        <div v-if="data.next_objective" class="objective-info">
-          <span class="objective-track">{{ data.next_objective.track_name }} · {{ data.next_objective.level_name }}</span>
-          <h3 class="objective-name">{{ data.next_objective.lab_name }}</h3>
-          <router-link :to="resumeLink" class="btn btn--primary">
-            Resume training
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
-              <line x1="5" y1="12" x2="19" y2="12" />
-              <polyline points="12 5 19 12 12 19" />
-            </svg>
-          </router-link>
-        </div>
-        <div v-else class="objective-complete">
-          <span class="complete-bar"></span>
-          <p>Every available exercise is complete. Nice work.</p>
-        </div>
-      </div>
-
       <div class="card card--vpn">
         <div class="card__header">
           <span class="card__icon card__icon--cyan"><ServerIcon /></span>
@@ -404,7 +371,6 @@ import {
 import TargetIcon from '../components/icons/TargetIcon.vue'
 import TrophyIcon from '../components/icons/TrophyIcon.vue'
 import FlameIcon from '../components/icons/FlameIcon.vue'
-import FlagIcon from '../components/icons/FlagIcon.vue'
 import CheckCircleIcon from '../components/icons/CheckCircleIcon.vue'
 import ShieldCheckIcon from '../components/icons/ShieldCheckIcon.vue'
 import BrainIcon from '../components/icons/BrainIcon.vue'
@@ -480,9 +446,19 @@ const totalLabs = computed(
   () => data.value.total_labs ?? totals.value.labs_total ?? 0
 )
 
-const progressPercent = computed(() => {
-  const raw = data.value.progress_percent ?? totals.value.progress_percent ?? 0
-  return Math.max(0, Math.min(100, Number(raw) || 0))
+const nextObjectiveMeta = computed(() => {
+  const objective = data.value.next_objective
+  if (!objective) return ''
+  const parts = []
+  const difficulty = objective.difficulty
+  if (difficulty) {
+    parts.push(difficulty.charAt(0).toUpperCase() + difficulty.slice(1))
+  }
+  const minutes = Number(objective.duration_minutes)
+  if (Number.isFinite(minutes) && minutes > 0) {
+    parts.push(`${minutes} min`)
+  }
+  return parts.join(' · ')
 })
 
 const { selectedRole } = useCareerGoal()
@@ -675,11 +651,30 @@ const heroMessage = computed(() => {
   return 'Your first flag is the start of the story.'
 })
 
-const ringCircumference = 2 * Math.PI * 52
-
-const ringOffset = computed(
-  () => ringCircumference * (1 - progressPercent.value / 100)
-)
+const heroMeta = computed(() => {
+  const parts = []
+  if (totalLabs.value > 0) {
+    parts.push(`${completedLabs.value} of ${totalLabs.value} exercises complete`)
+  }
+  if (achievements.value.length) {
+    parts.push(
+      `${achievements.value.length} ${achievements.value.length === 1 ? 'badge' : 'badges'}`
+    )
+  }
+  if (certificateCount.value > 0) {
+    parts.push(
+      `${certificateCount.value} ${certificateCount.value === 1 ? 'certificate' : 'certificates'}`
+    )
+  }
+  if (streak.value.current > 0) {
+    parts.push(`${streak.value.current}-day streak`)
+  }
+  if (data.value.scoreboard_rank) {
+    const course = data.value.course_name ? ` in ${data.value.course_name}` : ''
+    parts.push(`#${data.value.scoreboard_rank}${course}`)
+  }
+  return parts.join(' · ')
+})
 
 const resumeLink = computed(() => {
   const objective = data.value.next_objective
@@ -973,7 +968,7 @@ onMounted(async () => {
 /* Hero */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   align-items: center;
   margin-bottom: 1.25rem;
@@ -988,7 +983,7 @@ onMounted(async () => {
 
 .hero__main {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 1.15rem;
   min-width: 0;
 }
@@ -1031,10 +1026,46 @@ onMounted(async () => {
   color: var(--text-secondary);
 }
 
-.hero__pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
+.hero__objective {
+  margin-top: 0.35rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--bg-primary);
+}
+
+.hero__objective-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__objective-name {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.hero__objective-meta {
+  margin: 0 0 0.65rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.hero__objective-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.hero__meta {
+  margin: 0.85rem 0 0;
+  font-size: 0.72rem;
+  color: var(--text-muted);
 }
 
 .hero__actions {
@@ -1042,90 +1073,11 @@ onMounted(async () => {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.6rem;
-  margin-top: 1rem;
+  margin-top: 0.35rem;
 }
 
 .hero__action-note {
   font-size: 0.75rem;
-  color: var(--text-muted);
-}
-
-.hero-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid var(--border-color);
-  border-radius: 999px;
-  background: var(--bg-primary);
-  color: var(--text-secondary);
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
-.hero-pill :deep(svg) {
-  width: 14px;
-  height: 14px;
-  color: var(--accent);
-}
-
-.hero-pill--streak :deep(svg) {
-  color: var(--warning);
-}
-
-.hero-pill--rank :deep(svg) {
-  color: var(--warning);
-}
-
-.hero__ring {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 150px;
-  height: 150px;
-  flex-shrink: 0;
-}
-
-.hero__ring-svg {
-  width: 150px;
-  height: 150px;
-  transform: rotate(-90deg);
-}
-
-.hero__ring-track,
-.hero__ring-fill {
-  fill: none;
-  stroke-width: 9;
-}
-
-.hero__ring-track {
-  stroke: var(--bg-tertiary);
-}
-
-.hero__ring-fill {
-  stroke: var(--accent);
-  stroke-linecap: round;
-  transition: stroke-dashoffset 0.8s ease;
-  filter: drop-shadow(0 0 6px rgba(59, 130, 246, 0.45));
-}
-
-.hero__ring-label {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.1rem;
-  text-align: center;
-}
-
-.hero__ring-label strong {
-  font-size: 1.7rem;
-  line-height: 1;
-  color: var(--text-primary);
-}
-
-.hero__ring-label span {
-  font-size: 0.66rem;
   color: var(--text-muted);
 }
 
@@ -1148,9 +1100,6 @@ onMounted(async () => {
   padding: 1.35rem;
 }
 
-.card--objective {
-  grid-column: span 2;
-}
 
 .card__header {
   display: flex;
@@ -1207,38 +1156,6 @@ onMounted(async () => {
 }
 
 /* Objective */
-.objective-track {
-  display: block;
-  margin-bottom: 0.25rem;
-  font-size: 0.72rem;
-  color: var(--text-muted);
-}
-
-.objective-name {
-  margin: 0 0 1rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.objective-complete {
-  padding: 0.75rem 0;
-  text-align: center;
-}
-
-.complete-bar {
-  display: inline-block;
-  width: 40px;
-  height: 4px;
-  margin-bottom: 0.5rem;
-  border-radius: 2px;
-  background: var(--success);
-}
-
-.objective-complete p {
-  margin: 0;
-  color: var(--text-secondary);
-}
 
 .btn-icon {
   width: 16px;
@@ -1964,16 +1881,8 @@ onMounted(async () => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .card--objective {
-    grid-column: span 2;
-  }
-
   .hero {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero__ring {
-    justify-self: center;
   }
 }
 
@@ -1985,10 +1894,6 @@ onMounted(async () => {
   .dashboard-grid,
   .dashboard-grid--two {
     grid-template-columns: 1fr;
-  }
-
-  .card--objective {
-    grid-column: span 1;
   }
 
   .celebration {
@@ -2010,20 +1915,6 @@ onMounted(async () => {
   .hero {
     padding: 1.1rem;
   }
-
-  .hero__ring {
-    width: 120px;
-    height: 120px;
-  }
-
-  .hero__ring-svg {
-    width: 120px;
-    height: 120px;
-  }
-
-  .hero__ring-label strong {
-    font-size: 1.3rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2031,7 +1922,6 @@ onMounted(async () => {
     display: none;
   }
 
-  .hero__ring-fill,
   .milestone-bar span,
   .next-badge__bar span,
   .skeleton-medallion {
