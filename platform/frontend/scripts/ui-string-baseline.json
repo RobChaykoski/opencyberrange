@@ -1,5 +1,5 @@
 {
-  "total": 5853,
+  "total": 5851,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -111,7 +111,7 @@
     "src/views/ResetPassword.vue": 12,
     "src/views/Setup.vue": 36,
     "src/views/SsoCallback.vue": 4,
-    "src/views/StudentDashboard.vue": 42,
+    "src/views/StudentDashboard.vue": 40,
     "src/views/SubmissionQueue.vue": 48,
     "src/views/Surveys.vue": 38,
     "src/views/ThreatAwareness.vue": 37,

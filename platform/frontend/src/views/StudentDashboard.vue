@@ -53,7 +53,7 @@
             <p v-if="nextObjectiveMeta" class="hero__objective-meta">{{ nextObjectiveMeta }}</p>
             <div class="hero__actions">
               <router-link :to="resumeLink" class="btn btn--primary">
-                Continue
+                {{ completedLabs === 0 ? 'Take me to my first exercise' : 'Continue' }}
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="btn-icon">
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
@@ -75,7 +75,6 @@
           </div>
 
           <div v-else-if="totalLabs > 0" class="hero__objective">
-            <p class="hero__objective-kicker">All caught up</p>
             <h2 class="hero__objective-name">Every available exercise is complete</h2>
             <p class="hero__objective-meta">New exercises appear as your instructor assigns them.</p>
             <div class="hero__actions">
@@ -84,7 +83,6 @@
           </div>
 
           <div v-else class="hero__objective">
-            <p class="hero__objective-kicker">Nothing assigned yet</p>
             <h2 class="hero__objective-name">No exercises are available for your account</h2>
             <p class="hero__objective-meta">
               Your instructor assigns exercises, or you can explore the public catalogue.
