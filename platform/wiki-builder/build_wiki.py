@@ -23,6 +23,7 @@ import subprocess
 import sys
 import tempfile
 
+import nh3
 import yaml
 
 SRC = os.environ.get("WIKI_SOURCE_DIR", "/repo")
@@ -55,6 +56,31 @@ def copy_source(work: str) -> None:
         for path in glob.glob(os.path.join(SRC, pattern)):
             if os.path.isfile(path):
                 shutil.copy2(path, os.path.join(work, os.path.basename(path)))
+
+
+def sanitize_markdown_sources(work: str) -> int:
+    """Strip unsafe HTML from Markdown before MkDocs renders it.
+
+    Instructor workbooks are uploaded as Markdown. MkDocs passes raw HTML
+    through, and the wiki is served same-origin, so a <script> in a chapter
+    would run with the platform's origin. nh3 keeps ordinary formatting markup
+    (tables, links, emphasis) and removes script/iframe/object, event handlers,
+    and javascript: URLs.
+    """
+    changed = 0
+    for root, _dirs, files in os.walk(work):
+        for name in files:
+            if not name.lower().endswith(".md"):
+                continue
+            path = os.path.join(root, name)
+            with open(path, encoding="utf-8") as handle:
+                text = handle.read()
+            cleaned = nh3.clean(text)
+            if cleaned != text:
+                with open(path, "w", encoding="utf-8", newline="\n") as handle:
+                    handle.write(cleaned)
+                changed += 1
+    return changed
 
 
 def planned_sites(work: str) -> list[tuple[str, str, str]]:
@@ -128,6 +154,8 @@ def main() -> int:
     try:
         log(f"copying source from {SRC}")
         copy_source(work)
+        sanitized = sanitize_markdown_sources(work)
+        log(f"sanitized {sanitized} Markdown source file(s)")
         log("generating wiki routing metadata")
         subprocess.run(
             [

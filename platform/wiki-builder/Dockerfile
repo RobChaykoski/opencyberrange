@@ -9,6 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 RUN pip install --no-cache-dir \
     mkdocs==1.6.1 \
     mkdocs-material==9.8.0 \
+    nh3==0.3.8 \
     PyYAML==6.0.3
 
 WORKDIR /builder
