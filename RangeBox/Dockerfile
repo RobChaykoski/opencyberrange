@@ -242,8 +242,8 @@ RUN sed -i "s/prompt_symbol=㉿/prompt_symbol='@'/" /home/kali/.zshrc
 # Login banner: warn that external internet is not available
 RUN { echo ''; \
       echo '# ── RangeBox login banner ──'; \
-      echo 'if [ -z "$_RANGEBOX_BANNER_SHOWN" ]; then'; \
-      echo '  export _RANGEBOX_BANNER_SHOWN=1'; \
+      echo 'if [ ! -f /tmp/.rangebox_banner_seen ]; then'; \
+      echo '  touch /tmp/.rangebox_banner_seen'; \
       echo '  echo ""'; \
       echo '  echo "  ========================================"'; \
       echo '  echo "  OpenCyberRange RangeBox"'; \
@@ -256,6 +256,13 @@ RUN { echo ''; \
       echo '  echo ""'; \
       echo 'fi'; \
     } | tee -a /home/kali/.bashrc >> /home/kali/.zshrc
+
+# clear(1) that also drops the scrollback buffer. Stock ncurses clear emits
+# only ED2, so the previous screen survives a scroll up and xfce4-terminal
+# keeps that history. This wrapper adds ED3 (erase saved lines) and installs
+# in /usr/local/bin so it wins on PATH for bash and zsh without aliases.
+RUN printf '#!/bin/sh\nprintf "\\033[H\\033[2J\\033[3J"\n' \
+      > /usr/local/bin/clear && chmod 0755 /usr/local/bin/clear
 
 # Set ownership
 RUN chown -R kali:kali /home/kali
