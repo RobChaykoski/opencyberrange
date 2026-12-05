@@ -42,7 +42,7 @@ records. OpenIAM is fetched separately as its own compose stack.
 |---|---|---|---|---|---|
 | Identity and SSO | Authentik, Keycloak, OpenIAM | Authentik for operational SSO; Keycloak and OpenIAM as IAM labs | Authentik SSO; OpenIAM access reviews and certification evidence | Authentik SSO; OpenIAM role/lifecycle evidence | Authentik SSO; OpenIAM access reviews for clinical roles |
 | Network source of truth | NetBox | NENG01 lab; topology/inventory exercises | Asset and control scope references | Data-source network context | Clinical network and device inventory reference |
-| DNS services and filtering | Technitium DNS | DNS target for `network-0-2-dns-basics` and zone/record exercises; optional blocklist demonstration | DNS-layer control evidence (availability, filtering, exception) | DNS sinkhole and resolver telemetry for test traffic | DNS filtering evidence for clinical networks |
+| DNS services and filtering | Technitium DNS | **Lab target only** for `network-0-2-dns-basics` and zone/record exercises; optional blocklist demonstration | Evidence produced by a learner in a lab, not a platform dependency | DNS sinkhole and resolver telemetry for test traffic | DNS filtering evidence from a lab exercise |
 | Network monitoring | LibreNMS | NENG02 lab | Availability control evidence | Sensor/source health | Clinical network availability evidence |
 | Config backup/drift | Oxidized, NAPALM | NENG03/NENG07 labs | Change-management evidence | Collector configuration evidence | Network device change evidence |
 | Firewall/segmentation | OPNsense, pfSense | NENG04 lab | Network control evidence | Sensor segmentation evidence | Clinical segmentation and PHI boundary evidence |
@@ -71,12 +71,15 @@ records. OpenIAM is fetched separately as its own compose stack.
 | Privacy and reporting | Shared role model | Privacy office and auditor dashboards | Evidence requests and audit packs | Classification and discovery reports | PHI access and retention evidence |
 | Graph and topology visualization | Cytoscape, Cytoscape.js, Gephi | Lab and network topology maps; OSINT link analysis | Data and metadata connection maps; AI call graphs | Source and traffic context | Clinical data-flow maps |
 
-Technitium DNS is GPL-3.0. Run the official image as a **lab-scoped container**:
-it must never become the platform resolver, because it would see every egress
-lookup and sit in front of the egress controls. The web console ships with
-auto-login `admin`/`admin` on port 5380 — set a real password, bind the console
-to the lab network only, and export aggregate query counts rather than
-per-learner lookups.
+Technitium DNS is **only for labs**. It is not part of the platform stack: no
+compose service, no shared resolver, no dependency of the backend, frontend, or
+OpenGRC. A lab may launch it as a scoped container target. It must never become
+the platform resolver, because it would see every egress lookup and sit in front
+of the egress controls. The web console ships with auto-login `admin`/`admin` on
+port 5380 — set a real password, bind the console to the lab network only, and
+export aggregate query counts rather than per-learner lookups. It is GPL-3.0, so
+the official image is pulled at build time with its source offer, never linked
+into our code.
 
 Arkime is a full-packet store, not an IDS. In OCR it runs as a lab-scoped
 viewer over OpenSearch with a synthetic capture; the analyst role cannot
