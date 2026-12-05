@@ -14,6 +14,7 @@
     <!-- Description (briefing) - collapsible -->
     <details class="ticket-description" open>
       <summary>Incident Description</summary>
+      <!-- security-delta: allow Vue v-html - renderMarkdown sanitizes with DOMPurify -->
       <div class="ticket-description-body" v-html="renderedDescription"></div>
     </details>
 
@@ -79,8 +80,7 @@
 
 <script setup>
 import { ref, computed } from 'vue'
-import { marked } from 'marked'
-import DOMPurify from 'dompurify'
+import { renderMarkdown } from '../utils/markdown'
 
 const props = defineProps({
   ticket: { type: Object, required: true },
@@ -153,8 +153,7 @@ const activeAttachmentLabel = computed(() => {
 
 const renderedDescription = computed(() => {
   if (!props.ticket.description) return ''
-  const raw = marked.parse(props.ticket.description)
-  return DOMPurify.sanitize(raw)
+  return renderMarkdown(props.ticket.description)
 })
 
 // Methods

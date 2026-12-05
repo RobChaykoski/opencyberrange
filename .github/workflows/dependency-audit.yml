@@ -10,11 +10,8 @@ permissions:
 
 jobs:
   audit:
-    name: dependency audit (baseline, non-blocking)
+    name: dependency audit (npm blocking, Python baseline)
     runs-on: ubuntu-latest
-    # Wave 0 records the findings. Flip to blocking after the relevant
-    # dependency wave has removed the known exceptions.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
@@ -25,6 +22,9 @@ jobs:
           cache-dependency-path: platform/backend/requirements*.txt
 
       - name: Python audit
+        # Baseline: records findings without blocking. Flip to blocking once the
+        # known exceptions are cleared; npm audit is already blocking.
+        continue-on-error: true
         working-directory: platform/backend
         run: |
           python -m pip install pip-audit

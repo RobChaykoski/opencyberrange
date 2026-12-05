@@ -175,7 +175,7 @@ import { useMobileView } from './composables/useMobileView'
 import { setWikiAuthCookie } from './utils/wikiAuth'
 import { setWikiBaseUrl } from './utils/wikiUrl'
 import { useImpersonation } from './composables/useImpersonation'
-import api from './api/axios'
+import api, { clearSession } from './api/axios'
 
 const router = useRouter()
 const route = useRoute()
@@ -489,8 +489,7 @@ const logout = async () => {
   } catch {
     // Token may already be expired; continue with the local logout.
   }
-  localStorage.removeItem('token')
-  localStorage.removeItem('user')
+  clearSession()
   if (postLogoutUrl) {
     // Navigate to the IdP before any in-app request can hit a revoked token and
     // win the race with the 401 interceptor's /login redirect.

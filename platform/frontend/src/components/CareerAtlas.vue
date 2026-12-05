@@ -333,7 +333,7 @@
         <strong>Salary sources</strong>
         <ul>
           <li v-for="source in atlas.sources" :key="source.key">
-            <a :href="source.url" target="_blank" rel="noopener noreferrer">{{ source.label }}</a>
+            <a :href="safeHttpUrl(source.url)" target="_blank" rel="noopener noreferrer">{{ source.label }}</a>
             <span>{{ source.detail }} {{ source.basis }}</span>
           </li>
         </ul>
@@ -344,6 +344,7 @@
 
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import { safeHttpUrl } from '../utils/url'
 import InfoTip from './InfoTip.vue'
 
 const props = defineProps({

@@ -42,10 +42,11 @@ async function refreshAccessToken() {
   return refreshInFlight
 }
 
-function clearSession() {
-  localStorage.removeItem('token')
-  localStorage.removeItem('refresh_token')
-  localStorage.removeItem('user')
+export function clearSession() {
+  ;['token', 'refresh_token', 'user'].forEach((key) => localStorage.removeItem(key))
+  ;['ocr_impersonating', 'ocr_original_session', 'ocr_imp_meta'].forEach((key) =>
+    sessionStorage.removeItem(key)
+  )
 }
 
 // Response interceptor to handle auth errors

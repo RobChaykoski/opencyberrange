@@ -243,7 +243,7 @@
         <div class="release-banner__actions">
           <a
             v-if="releaseCheck.release_url"
-            :href="releaseCheck.release_url"
+            :href="safeHttpUrl(releaseCheck.release_url)"
             target="_blank"
             rel="noopener noreferrer"
             class="btn btn--secondary btn--sm"
@@ -2651,7 +2651,7 @@
                 <div class="release-panel__actions">
                   <a
                     v-if="releaseCheck.release_url"
-                    :href="releaseCheck.release_url"
+                    :href="safeHttpUrl(releaseCheck.release_url)"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn--secondary btn--sm"
@@ -4883,6 +4883,7 @@ import PrivacyText from '../components/PrivacyText.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'
 import { getUserTimeZone } from '../utils/timezone'
+import { safeHttpUrl } from '../utils/url'
 import { requireExportReason } from '../utils/exportReason'
 import { downloadBlob, filenameFromDisposition } from '../utils/download'
 import { ref, reactive, onMounted, onUnmounted, computed, watch, nextTick, defineAsyncComponent } from 'vue'

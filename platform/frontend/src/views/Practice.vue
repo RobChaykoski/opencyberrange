@@ -137,7 +137,7 @@
             </p>
             <p v-if="question.reference" class="practice__muted">
               Reference:
-              <a :href="question.reference.url" target="_blank" rel="noopener noreferrer">
+              <a :href="safeHttpUrl(question.reference.url)" target="_blank" rel="noopener noreferrer">
                 {{ question.reference.label || question.reference.url }}
               </a>
             </p>
@@ -252,6 +252,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
+import { safeHttpUrl } from '../utils/url'
 import QuizNavigation from '../components/QuizNavigation.vue'
 import QuizQuestionDots from '../components/QuizQuestionDots.vue'
 import QuizSubmitPanel from '../components/QuizSubmitPanel.vue'

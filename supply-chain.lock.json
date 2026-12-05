@@ -10,7 +10,7 @@
       "sha256": "6164f8001e6787c9f6401bb35ae931f97f01794fa2e1cb93bf9160755b03d6c0"
     },
     ".github/workflows/dependency-audit.yml": {
-      "sha256": "fc49b4fb6ed3ab62365d4025705274ad40c4763f51220595ae7b4a306044607d"
+      "sha256": "b9d0d621359370a6ee3ab8dbf50b58db412469bec05108426e8c354c4dd8721d"
     },
     ".github/workflows/docs-publish.yml": {
       "sha256": "20a58d0bbdab29da2491f4292c34be847cfed57631e0cc75c233d658009ef912"
@@ -1684,7 +1684,7 @@
       "sha256": "5e773728234f776d387017e7fe46368a308fc80167c64ffdd6d2a46e86cf4b9e"
     },
     "platform/frontend/nginx-ssl.conf": {
-      "sha256": "95ee27f4e79cc525812e9df218a9508d35658f5efd161eae89541b0052c46181"
+      "sha256": "f6b9ed848d8f38a0bd58f248ebf5d3808f4b4e612128d8c3a05b92c9d946f671"
     },
     "platform/frontend/nginx.conf": {
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
@@ -1696,13 +1696,13 @@
       "sha256": "d5501282a2ae05c342b5057efe6e5a9f8acab8788b30ccb55930c3cbd56285e1"
     },
     "platform/frontend/security-headers.conf": {
-      "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
+      "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "c10f21a4ddb5c88a063692f4c5c820eec4c56e2421492b6876a444ea23c823ff"
+      "sha256": "6d2542ed82882c2412e427e3aaf26e7b7632e8086823abb0bb6c59aa7438d193"
     },
     "platform/frontend/src/api/axios.js": {
-      "sha256": "f94b2b623d6e656c1228ed83fa9f0a3650c69610450c3cad3f5da4e0adf281bd"
+      "sha256": "145f11e57df65c0c9799ce856248eb85729bf19f1fcdd44e28546bfb1ee06694"
     },
     "platform/frontend/src/components/AchievementMedallion.vue": {
       "sha256": "f4744215dec5e850dd1710028cd92d37fa85bc270c48229969f6b1cb21beec0d"
@@ -1726,7 +1726,7 @@
       "sha256": "0680550e37f76276d2c75a342cd197c023b1ab596d454c2fd03077ee4ad6a786"
     },
     "platform/frontend/src/components/CareerAtlas.vue": {
-      "sha256": "972047a47894d79d09439d80a8f2b34911d98c357397bddf27223977558116d0"
+      "sha256": "f0de4ff65c48f6edc9065ec08460fb2dce840afefa698caa4d095a0f032cce77"
     },
     "platform/frontend/src/components/CareerGps.vue": {
       "sha256": "edd72ef0f5533699fdaf2b6dafd3e2f4aa23c543a16fb3efee47f567c6fdb607"
@@ -1921,7 +1921,7 @@
       "sha256": "67c9e3bb0d35918be4439b4f2935ffb757e1904a2522b9f1817a7ef253c66c0f"
     },
     "platform/frontend/src/components/TicketPanel.vue": {
-      "sha256": "702c2ff0480e7c1068f5679d043cfbc86fd31a63f0cc9f10056531e09356674a"
+      "sha256": "329f7e47487b28b63e7c27b52c16caf6ae5a665c229f089ac43e1387c2dcd8b3"
     },
     "platform/frontend/src/components/Toast.vue": {
       "sha256": "8be3fe84e8c4f65d627b7ceac16551b21b65e285661ac35a8c549f8ba9c258ae"
@@ -2113,7 +2113,7 @@
       "sha256": "b0640ca871c92def53f69cf234602736e17b91491e30a30433932b4cac60f4f8"
     },
     "platform/frontend/src/composables/__tests__/useKasmClipboard.test.js": {
-      "sha256": "fca55fb32af562291370ba616dfb6454d73393824af758f6cb773bb52057c131"
+      "sha256": "b514e081c63856e9697d01a9e3f6dc93af742d62e6634d0da01f56f8e3166bbc"
     },
     "platform/frontend/src/composables/__tests__/usePrivacy.test.js": {
       "sha256": "6816d2de15eca3cad272395bb5eeb1a126486bb577d97d751236a274f98b426c"
@@ -2134,10 +2134,10 @@
       "sha256": "84ab81cc447195fdacb9e182ad087d4c65163093e0cafe78c41d97d0f4ac17be"
     },
     "platform/frontend/src/composables/useImpersonation.js": {
-      "sha256": "3b247159510a8f84369d667d4dbf0e40f7aa053ab2f9f16ba73aad0e816a36f7"
+      "sha256": "16e5ced9f3d5fa06fa284c8bdb19f3c01bb64761dde4018e6d7b554d2e3a3b59"
     },
     "platform/frontend/src/composables/useKasmClipboard.js": {
-      "sha256": "dfc5b3e46d6ea7fda0f15bed70b990c3d107c91755592ef86beca5aca248590d"
+      "sha256": "36bd8c6a9a9ccb23d1d1c3b644c80bd6410f31af836e03e183f16fc6685901d5"
     },
     "platform/frontend/src/composables/useMobileView.js": {
       "sha256": "fd476f5da2bed1c31a7dc4bd70c44393a8babbc19a4b7f5663a712e6ab08fdfb"
@@ -2269,7 +2269,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "fa72ed740a15d7bc89f787105c0373149c3d1d0aad24b416736203392503a5cd"
+      "sha256": "0bf30508f96e1810dabb4c00ae52551fbeea9e60dd1b29bdf0eb947042c9b839"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2356,7 +2356,7 @@
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"
     },
     "platform/frontend/src/views/Practice.vue": {
-      "sha256": "4598d9fe73566dd372be3d144d65704af726b9cc525f5ad26021ee8220bffa31"
+      "sha256": "bac6ba26e20e24d98054f53da9a879b1bf1f502f7711921796f10dcb5ade0b77"
     },
     "platform/frontend/src/views/Privacy.vue": {
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
@@ -2398,7 +2398,7 @@
       "sha256": "4314c9e771d6207a40c624bf4cf8dbcdc2f8a1191be57f5700f110f92c3e1db1"
     },
     "platform/frontend/src/views/ThreatAwareness.vue": {
-      "sha256": "55ff5bca5430d35a45a5c03b9715e8375ba1874ff5395d2444dc880f909f21fc"
+      "sha256": "07d524b17f052bf6cf1744692f57e7483b0c30732c43b92e512a1783031f405b"
     },
     "platform/frontend/src/views/Tools.vue": {
       "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"

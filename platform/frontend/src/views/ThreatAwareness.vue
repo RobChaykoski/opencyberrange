@@ -155,7 +155,7 @@
 
         <p class="threat__attribution">
           {{ ransom.source.attribution }}
-          <a :href="ransom.source.url" target="_blank" rel="noopener noreferrer">
+          <a :href="safeHttpUrl(ransom.source.url)" target="_blank" rel="noopener noreferrer">
             {{ ransom.source.licence }}
           </a>
         </p>
@@ -184,7 +184,7 @@
         </ul>
         <p class="threat__attribution">
           {{ data.source.attribution }}
-          <a v-if="data.source.url" :href="data.source.url" target="_blank" rel="noopener noreferrer">
+          <a v-if="safeHttpUrl(data.source.url)" :href="safeHttpUrl(data.source.url)" target="_blank" rel="noopener noreferrer">
             Source
           </a>
         </p>
@@ -198,6 +198,7 @@ import { computed, onMounted, ref } from 'vue'
 
 import api from '../api/axios'
 import ThreatMap from '../components/ThreatMap.vue'
+import { safeHttpUrl } from '../utils/url'
 
 const data = ref(null)
 const ransom = ref(null)

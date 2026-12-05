@@ -35,7 +35,6 @@ export function useImpersonation() {
     // Save current real session
     const original = {
       token: localStorage.getItem('token'),
-      refresh_token: localStorage.getItem('refresh_token'),
       user: localStorage.getItem('user'),
       returnPath: window.location.pathname + window.location.search,
     }
@@ -71,6 +70,7 @@ export function useImpersonation() {
    */
   async function exitImpersonation(router) {
     const currentToken = localStorage.getItem('token')
+    let exitFailed = false
 
     // Call exit endpoint to get a fresh token for original user
     try {
@@ -89,12 +89,10 @@ export function useImpersonation() {
         localStorage.setItem('user', JSON.stringify(data.user))
         applyPrivacyDefaultForRole(data.user?.role)
       } else {
-        // Fallback: restore from saved session
-        _restoreFromSaved()
+        exitFailed = true
       }
     } catch {
-      // Fallback: restore from saved session
-      _restoreFromSaved()
+      exitFailed = true
     }
 
     // Get the return path before clearing
@@ -109,26 +107,23 @@ export function useImpersonation() {
     impersonating.value = false
     impersonationMeta.value = null
 
+    if (exitFailed) {
+      // A failed exit must not quietly restore the admin session: that hides a
+      // broken logout and leaves credentials in storage. Force a clean sign-in.
+      localStorage.removeItem('token')
+      localStorage.removeItem('refresh_token')
+      localStorage.removeItem('user')
+      if (window.__updateAuthState) window.__updateAuthState()
+      if (router) router.push('/login')
+      return
+    }
+
     // Trigger App.vue reactivity
     if (window.__updateAuthState) window.__updateAuthState()
 
     // Navigate back
     if (router) {
       router.push(returnPath)
-    }
-  }
-
-  function _restoreFromSaved() {
-    const saved = JSON.parse(sessionStorage.getItem(ORIGINAL_SESSION_KEY) || '{}')
-    if (saved.token) {
-      localStorage.setItem('token', saved.token)
-      if (saved.refresh_token) localStorage.setItem('refresh_token', saved.refresh_token)
-    }
-    if (saved.user) {
-      localStorage.setItem('user', saved.user)
-      try {
-        applyPrivacyDefaultForRole(JSON.parse(saved.user).role)
-      } catch { /* keep the existing preference */ }
     }
   }
 

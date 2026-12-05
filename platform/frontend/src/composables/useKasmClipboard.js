@@ -14,6 +14,9 @@
 export function useKasmClipboard({ clipboardText, clipboardNotice }) {
   function handleMessage(event, frameWindow) {
     if (!frameWindow || event.source !== frameWindow) return false
+    // The KasmVNC frame is same-origin; refuse anything else even if the
+    // source check were bypassed by a proxy or extension.
+    if (event.origin !== window.location.origin) return false
     const data = event.data || {}
     if (data.action !== "clipboardrx") return false
     const value = typeof data.value === "string" ? data.value : ""
@@ -25,7 +28,7 @@ export function useKasmClipboard({ clipboardText, clipboardNotice }) {
 
   function send(frameWindow, value) {
     if (!frameWindow || !value) return false
-    frameWindow.postMessage({ action: "clipboardsnd", value }, "*")
+    frameWindow.postMessage({ action: "clipboardsnd", value }, window.location.origin)
     return true
   }
 

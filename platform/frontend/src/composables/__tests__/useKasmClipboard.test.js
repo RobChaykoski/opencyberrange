@@ -25,7 +25,15 @@ describe("useKasmClipboard", () => {
 
     expect(
       clipboard.handleMessage(
-        { source: frame, data: { action: "clipboardrx", value: "OCR{from_desktop}" } },
+        { source: frame, origin: "https://evil.example", data: { action: "clipboardrx", value: "spoofed origin" } },
+        frame,
+      ),
+    ).toBe(false);
+    expect(clipboardText.value).toBe("");
+
+    expect(
+      clipboard.handleMessage(
+        { source: frame, origin: window.location.origin, data: { action: "clipboardrx", value: "OCR{from_desktop}" } },
         frame,
       ),
     ).toBe(true);
@@ -56,7 +64,7 @@ describe("useKasmClipboard", () => {
     expect(clipboard.send(frame, "echo hello")).toBe(true);
     expect(frame.postMessage).toHaveBeenCalledWith(
       { action: "clipboardsnd", value: "echo hello" },
-      "*",
+      window.location.origin,
     );
     expect(clipboard.send(null, "x")).toBe(false);
     expect(clipboard.send(frame, "")).toBe(false);
