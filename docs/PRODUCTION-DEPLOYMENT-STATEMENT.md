@@ -9,6 +9,21 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.3 deployment verification
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.3` on development and production |
+| `/health` | `healthy`, database up on both hosts |
+| Alembic | **`0080_beginning_level_names`** (no migration ran) |
+| Wikis | 14 sites rebuilt |
+| Dimensions and ledger | `PASS`; chain breaks 0 |
+| Rollback | `opencyberrange-backend:pre-v5.65.3`, `ocr-frontend:pre-v5.65.3` on production |
+| CI | CI, Quality, CodeQL, Trivy, Image scan, Scorecard, and Security delta review passed on `02b98036` |
+| Deployment | 5 December 2026; development `deploy-updates.sh`, production `deploy-inplace.sh` |
+
+`v5.65.2` was tagged and signed but never deployed; its content is included here.
+
 ## 5.65.0 deployment verification
 
 Backfilled on 5 December 2026 from the live host and the release record; it was
