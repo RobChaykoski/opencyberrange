@@ -1486,7 +1486,7 @@
       "sha256": "f4e51acb67c40ea8df0406fe35e601dd34cb4f750ff4801741897ab6fec62543"
     },
     "platform/backend/app/services/portfolio.py": {
-      "sha256": "932cfc74ed294f9b71ad96af27f976c47ab8ec008d96d8f0a414b3a5cd88f5ee"
+      "sha256": "d9501fd8cfde8d112befd15eb12b84b86facf4993b08d3f538f181ba8e9103f6"
     },
     "platform/backend/app/services/portfolio_shares.py": {
       "sha256": "1e746556f85b62a7cdcf3ffc647f1a6f8cea6e9e18828bb54efe3674de1e9206"
@@ -1537,7 +1537,7 @@
       "sha256": "0a9be8f7dc0f8f98004fe8498c861fb490b6881e02d782fcd152dc1c4396bece"
     },
     "platform/backend/app/services/report_pdf.py": {
-      "sha256": "97f930ff8ba51d7bfcd9b3dca86badef5f15bade7783aa5c6cfcb1351b8d9700"
+      "sha256": "f6b68f1cac9623c2838bfd6316db4d5dfd7228e23b44daca5eb550d39bcb5d90"
     },
     "platform/backend/app/services/research_requests.py": {
       "sha256": "78896995fec9fadf5a5f3bf0a3ceafc249f957b733939a238d794ededafa89ae"
