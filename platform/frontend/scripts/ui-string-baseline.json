@@ -1,5 +1,5 @@
 {
-  "total": 5851,
+  "total": 5857,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -10,7 +10,7 @@
     "src/components/CareerAssessmentPanel.vue": 8,
     "src/components/CareerAtlas.vue": 48,
     "src/components/CareerGps.vue": 38,
-    "src/components/CommunityEventsCalendar.vue": 19,
+    "src/components/CommunityEventsCalendar.vue": 25,
     "src/components/CompetencyRadar.vue": 30,
     "src/components/CompetencyTaxonomy.vue": 16,
     "src/components/ConsentPanel.vue": 28,

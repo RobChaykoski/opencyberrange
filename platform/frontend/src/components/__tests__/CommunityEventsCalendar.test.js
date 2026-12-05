@@ -86,4 +86,89 @@ describe('CommunityEventsCalendar', () => {
     expect(wrapper.find('a[href="javascript:alert(1)"]').exists()).toBe(false)
     expect(wrapper.text()).toContain('External link unavailable')
   })
+
+  it('highlights the next upcoming event', () => {
+    const soon = inDays(2)
+    const later = inDays(9)
+    const wrapper = mount(CommunityEventsCalendar, {
+      props: {
+        communityEvents: [
+          {
+            id: 'later',
+            title: 'Later meetup',
+            start: later,
+            end: later,
+            location: 'London, ON',
+            description: 'Second event.',
+            url: 'https://www.swocts.com/calendar',
+            source: 'SWOCTS Hub',
+          },
+          {
+            id: 'soon',
+            title: 'Sooner meetup',
+            start: soon,
+            end: soon,
+            location: 'London, ON',
+            description: 'First event.',
+            url: 'https://www.swocts.com/calendar',
+            source: 'SWOCTS Hub',
+          },
+        ],
+        sources: [],
+      },
+      global: {
+        stubs: { RouterLink: { template: '<a><slot /></a>' } },
+      },
+    })
+
+    const featured = wrapper.findAll('.community-event--next')
+    expect(featured).toHaveLength(1)
+    expect(featured[0].text()).toContain('Sooner meetup')
+    expect(featured[0].text()).toContain('Next up')
+    expect(wrapper.findAll('.community-event--next')[0].text()).not.toContain('Later meetup')
+  })
+
+  it('archives past events at the bottom', () => {
+    const upcoming = inDays(5)
+    const past = inDays(-20)
+    const wrapper = mount(CommunityEventsCalendar, {
+      props: {
+        communityEvents: [
+          {
+            id: 'upcoming',
+            title: 'Upcoming meetup',
+            start: upcoming,
+            end: upcoming,
+            location: 'London, ON',
+            description: 'Still ahead.',
+            url: 'https://www.swocts.com/calendar',
+            source: 'SWOCTS Hub',
+          },
+          {
+            id: 'past',
+            title: 'Past meetup',
+            start: past,
+            end: past,
+            location: 'London, ON',
+            description: 'Already happened.',
+            url: 'https://www.swocts.com/calendar',
+            source: 'SWOCTS Hub',
+          },
+        ],
+        sources: [],
+      },
+      global: {
+        stubs: { RouterLink: { template: '<a><slot /></a>' } },
+      },
+    })
+
+    const archive = wrapper.find('details.community-events__archive')
+    expect(archive.exists()).toBe(true)
+    expect(archive.find('summary').text()).toContain('Past events (1)')
+    expect(archive.text()).toContain('Past meetup')
+
+    const html = wrapper.html()
+    expect(html.indexOf('Upcoming meetup')).toBeLessThan(html.indexOf('Past meetup'))
+    expect(wrapper.find('.community-events__archive .community-event--past').exists()).toBe(true)
+  })
 })

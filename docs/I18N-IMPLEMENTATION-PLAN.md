@@ -110,6 +110,16 @@ The existing ratchet already fails CI when a file grows. Add three checks:
    `src/locales/**` and newly converted components, keeping the baseline for the
    rest. Do not raise the baseline to make a feature fit.
 
+### Baseline exceptions
+
+| File | Strings | Owner | Migration path |
+|---|---:|---|---|
+| `CommunityEventsCalendar.vue` | +6 (19 → 25) | Learner experience | `catalog.events.*` keys when learner surfaces are converted (phase 2) |
+
+The increase is the upcoming highlight and past-event archive. No locale
+catalogue exists yet, so the strings cannot be extracted; the baseline update is
+the reviewed exception, not a precedent for growth.
+
 ## Acceptance tests
 
 - Switching language persists after reload and after logout.

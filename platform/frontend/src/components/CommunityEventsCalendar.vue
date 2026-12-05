@@ -61,12 +61,17 @@
       </div>
 
       <div class="community-events__list">
-        <h3>Upcoming</h3>
+        <h3>Upcoming events</h3>
         <p v-if="!upcomingEvents.length" class="community-events__empty">
           No upcoming events in the calendar. Check the community sources below
           for the latest dates.
         </p>
-        <article v-for="event in upcomingEvents" :key="event.id" class="community-event">
+        <article
+          v-for="event in upcomingEvents"
+          :key="event.id"
+          class="community-event"
+          :class="{ 'community-event--next': event.id === nextUpcomingId }"
+        >
           <div class="community-event__date">
             <strong>{{ event.start.getDate() }}</strong>
             <span>{{ event.start.toLocaleDateString(undefined, { month: 'short' }) }}</span>
@@ -74,8 +79,11 @@
           <div class="community-event__body">
             <div class="community-event__head">
               <h4>{{ event.title }}</h4>
-              <span class="community-event__badge" :class="`community-event__badge--${event.kind}`">
-                {{ event.kind === 'internal' ? 'Our event' : event.source || 'Community' }}
+              <span class="community-event__badges">
+                <span v-if="event.id === nextUpcomingId" class="community-event__flag">Next up</span>
+                <span class="community-event__badge" :class="`community-event__badge--${event.kind}`">
+                  {{ event.kind === 'internal' ? 'Our event' : event.source || 'Community' }}
+                </span>
               </span>
             </div>
             <p class="community-event__meta">{{ formatEventDate(event) }} &middot; {{ event.location }}</p>
@@ -102,6 +110,53 @@
             </span>
           </div>
         </article>
+
+        <details v-if="pastEvents.length" class="community-events__archive">
+          <summary>Past events ({{ pastEvents.length }})</summary>
+          <article
+            v-for="event in pastEvents"
+            :key="event.id"
+            class="community-event community-event--past"
+          >
+            <div class="community-event__date">
+              <strong>{{ event.start.getDate() }}</strong>
+              <span>{{ event.start.toLocaleDateString(undefined, { month: 'short' }) }}</span>
+            </div>
+            <div class="community-event__body">
+              <div class="community-event__head">
+                <h4>{{ event.title }}</h4>
+                <span class="community-event__badge" :class="`community-event__badge--${event.kind}`">
+                  {{ event.kind === 'internal' ? 'Our event' : event.source || 'Community' }}
+                </span>
+              </div>
+              <p class="community-event__meta">{{ formatEventDate(event) }} &middot; {{ event.location }}</p>
+              <p class="community-event__description">{{ event.description }}</p>
+              <router-link v-if="event.kind === 'internal'" :to="event.to" class="community-event__link">
+                Open event &rarr;
+              </router-link>
+              <a
+                v-else-if="safeHttpUrl(event.url)"
+                :href="safeHttpUrl(event.url)"
+                target="_blank"
+                rel="noopener noreferrer nofollow external"
+                referrerpolicy="no-referrer"
+                :title="externalHost(event.url) ? `Opens ${externalHost(event.url)} in a new tab` : 'Opens in a new tab'"
+                :aria-label="externalHost(event.url) ? `Past event details on ${externalHost(event.url)} (opens in a new tab)` : 'Past event details (opens in a new tab)'"
+                class="community-event__link"
+              >
+                Event details
+                <span v-if="externalHost(event.url)" class="community-event__host">({{ externalHost(event.url) }})</span>
+                &rarr;
+              </a>
+              <span v-else class="community-event__link community-event__link--unavailable">
+                External link unavailable
+              </span>
+            </div>
+          </article>
+          <p v-if="pastOverflow" class="community-events__empty">
+            {{ pastOverflow }} earlier events are still on the calendar.
+          </p>
+        </details>
 
         <div class="community-events__sources">
           <h3>Community sources</h3>
@@ -159,6 +214,7 @@ const toDate = (value) => (value ? new Date(value) : null)
 const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate())
 const startOfMonth = (date) => new Date(date.getFullYear(), date.getMonth(), 1)
 const sameDay = (a, b) => startOfDay(a).getTime() === startOfDay(b).getTime()
+const isPast = (event) => (event.end || event.start) < startOfDay(today)
 
 const normalizedEvents = computed(() => {
   const internal = props.internalEvents
@@ -185,7 +241,7 @@ const normalizedEvents = computed(() => {
 })
 
 const nextEvent = computed(() =>
-  normalizedEvents.value.find((event) => event.start >= startOfDay(today)),
+  normalizedEvents.value.find((event) => !isPast(event)),
 )
 const viewMonth = ref(startOfMonth(nextEvent.value?.start || today))
 let positionedFromSource = false
@@ -240,10 +296,21 @@ const calendarDays = computed(() => {
 })
 
 const upcomingEvents = computed(() =>
-  normalizedEvents.value
-    .filter((event) => event.start >= startOfDay(today))
-    .slice(0, 8),
+  normalizedEvents.value.filter((event) => !isPast(event)).slice(0, 8),
 )
+
+const nextUpcomingId = computed(() => upcomingEvents.value[0]?.id || '')
+
+const ARCHIVE_LIMIT = 12
+
+const pastEventsAll = computed(() =>
+  normalizedEvents.value
+    .filter((event) => isPast(event))
+    .sort((a, b) => (b.end || b.start) - (a.end || a.start)),
+)
+
+const pastEvents = computed(() => pastEventsAll.value.slice(0, ARCHIVE_LIMIT))
+const pastOverflow = computed(() => Math.max(0, pastEventsAll.value.length - ARCHIVE_LIMIT))
 
 const changeMonth = (delta) => {
   viewMonth.value = new Date(viewMonth.value.getFullYear(), viewMonth.value.getMonth() + delta, 1)
@@ -564,6 +631,62 @@ const externalHost = (value) => {
   overflow-wrap: anywhere;
 }
 
+.community-event--next {
+  margin: 0 -0.5rem;
+  padding: 0.7rem 0.5rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent-bg);
+}
+
+.community-event--next .community-event__date {
+  border-color: var(--accent);
+}
+
+.community-event__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+}
+
+.community-event__flag {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.community-events__archive {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.community-events__archive summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.community-events__archive summary:hover {
+  color: var(--accent);
+}
+
+.community-event--past {
+  opacity: 0.7;
+}
+
+.community-event--past h4 {
+  color: var(--text-secondary);
+}
+
 .community-events__sources {
   margin-top: 1rem;
   padding-top: 0.8rem;
@@ -618,6 +741,10 @@ const externalHost = (value) => {
 @media (max-width: 520px) {
   .community-source {
     flex-direction: column;
+  }
+
+  .community-event--next {
+    margin: 0;
   }
 
   .calendar-day {
