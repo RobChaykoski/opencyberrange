@@ -20,30 +20,42 @@ Production only. This release also moved the database from PostgreSQL 15.19 to
 | `/health` | `healthy`, database up |
 | PostgreSQL | **17.12** |
 | Alembic | **`0080_beginning_level_names`** |
-| Restored data | 73 users, 13 tracks, 81 DNA evidence rows, 13,180 change-ledger rows from `pre-pg17-final.dump` |
-| Labs | **222** registered by `app.scripts.discover_labs` after the restore |
+| Restored data | 145 completions, 1,720 activity events, 113 lab sessions, 223 labs, 98 platform settings, 4 learner journeys, 73 users |
+| Labs | **223** |
 | Tenant isolation | `PASSED`, 47 tenant tables, 0 leaked |
 | Rollback | `opencyberrange-backend:pre-v5.65.4`, `ocr-frontend:pre-v5.65.4`, plus the dump |
 
-### What the upgrade required beyond the deploy script
+### Restore incident and recovery
 
-- The new cluster had no `ocr_migrator`; startup failed with "password
-  authentication failed". `scripts/bootstrap-db-roles.sh` recreated all five
-  roles from `.env`.
-- The dump was restored as `ocr_migrator` with `--no-owner` after recreating
-  `labdb`. PostgreSQL reported 1,110 `constraint already exists` warnings; row
-  counts and the Alembic version confirm the data loaded.
-- `deploy-inplace.sh` expects a running database for its backup step and a
-  running backend to tag rollback images. A cold start needs the database and
-  previous stack started first.
+The first restore ran as `ocr_migrator` into a database whose schema the backend
+had already migrated. That role cannot create objects in a fresh `public` schema
+or own the `pgcrypto` extension, so many `COPY` steps failed while the operation
+reported success. Learners lost completions, journey selections, and profile
+settings even though `/health` was green.
 
-### Pre-existing gap found during the upgrade
+Recovery, completed the same day:
 
-The pre-upgrade dump contained **zero labs**. The catalogue was repopulated with
-`discover_labs` (222 created), so the platform now serves content, but the
-deployment had no lab rows before the migration — this was not caused by the
-upgrade. `lab_nice_metadata` is also empty and needs the NICE mapping
-regeneration.
+1. Stop the backend and frontend.
+2. Drop and recreate `labdb` owned by `labuser`.
+3. `pg_restore --no-owner` as `labuser` — exit 0, no errors.
+4. `bootstrap-db-roles.sh` to move object ownership to `ocr_migrator` and
+   re-grant runtime access.
+5. Start the app and compare row counts with the dump.
+
+Counts now match the dump: 145 completions, 1,720 activity events, 113 sessions,
+4 journeys, 98 platform settings. The dump was never at fault.
+
+Rules this adds:
+
+- **Restore as the object owner, then re-apply role separation.** Restoring as
+  the migrator into a migrated schema silently drops data.
+- **A restore that prints errors is a failed restore.** `pg_restore` exits 0
+  with `errors ignored`; the operator must check the error count and row counts.
+- **`/health` does not prove data is present.** Verify catalogue and activity
+  counts after any restore.
+
+The `ocr_migrator` role also had to be recreated on the new cluster
+(`bootstrap-db-roles.sh`) before the backend could start.
 
 ## 5.65.3 deployment verification
 

@@ -564,7 +564,7 @@ def main() -> int:
         return 0
 
     for path, content in outputs.items():
-        path.write_text(content, encoding="utf-8")
+        path.write_text(content, encoding="utf-8", newline="\n")
     print(
         f"wrote {CURRICULUM.relative_to(ROOT)}, {TERMINOLOGY.relative_to(ROOT)}, "
         f"README inventory, workbook index, glossary terms, and "

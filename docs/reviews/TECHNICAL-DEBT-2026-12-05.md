@@ -35,7 +35,7 @@ previous review.
 | Retention growth | `retention-dispose.py` and `purge_erased_accounts.py` exist | Add a prune for `activity_events` and flag attempts, or document why they are kept |
 | ESLint/bare-string growth | 5,857 strings across 120 files, reviewed exceptions only | Extract on touch; never raise the baseline without an entry |
 | Repo sprawl on the workstation | Four trees plus backups | Archive the non-active trees; they cause wrong-tree edits |
-| Lab registration is not part of deploy | The pre-upgrade production dump had **0 labs**; `discover_labs` had to be run by hand, and `lab_nice_metadata` is still empty | Run discovery in the deploy health step; fail the deploy when the catalogue is empty |
+| Restore verification | The PostgreSQL 17 restore reported success while dropping completions and settings; `/health` stayed green | Add a post-restore count check to the deploy script and fail on `pg_restore` errors |
 
 ## New debt from the last month
 

@@ -75,6 +75,35 @@ runtime DML plus default privileges for future objects, and grants read access
 to the reporting, backup, and audit roles.
 
 
+## Restoring from a dump
+
+Restore as the **object owner**, then re-apply role separation. Restoring as
+`ocr_migrator` into a database whose schema already exists silently drops data:
+the role cannot create objects in a fresh `public` schema or own `pgcrypto`, so
+`COPY` steps fail while `pg_restore` still exits 0.
+
+```bash
+# 1. Stop writers
+docker compose ... stop backend frontend
+# 2. Recreate the database, owned by the superuser role
+docker exec ocr-db psql -U "$POSTGRES_USER" -d postgres \
+  -c "DROP DATABASE $POSTGRES_DB WITH (FORCE);" \
+  -c "CREATE DATABASE $POSTGRES_DB OWNER $POSTGRES_USER;"
+docker exec ocr-db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+  -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
+# 3. Restore with the owner
+docker exec -i ocr-db pg_restore -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
+  --no-owner < backup.dump
+# 4. Move ownership to the migrator and re-grant
+cd platform && set -a && . ./.env && set +a
+COMPOSE_PROJECT_NAME=opencyberrange bash ../scripts/bootstrap-db-roles.sh -f docker-compose.prod.yml
+# 5. Start and verify counts, not just /health
+```
+
+`pg_restore` prints `errors ignored on restore` and exits 0. Treat any error line
+as a failed restore and check row counts against the dump before starting the
+application.
+
 ## What happens at backend startup
 
 The backend uses a hybrid schema step. The order is deliberate:
