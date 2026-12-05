@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.0 deployment verification
+
+Backfilled on 5 December 2026 from the live host and the release record; it was
+deployed on 3 December 2026 and had no verification section at the time.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.0` on production |
+| `/health` | `healthy`, database up |
+| Alembic | **`0080_beginning_level_names` (head)** |
+| Rollback | `opencyberrange-backend:pre-v5.65.0`, `ocr-frontend:pre-v5.65.0` present on the host |
+| CI | CI, Quality, CodeQL, Trivy, Image scan, Scorecard, and Security delta review passed on `v5.65.0` |
+| Migration | none |
+
+Route and asset spot checks were not recorded at deploy time and are not
+reconstructed here. The signed tag and this row set are the record.
+
 ## Development ahead of production (5.65.1)
 
 A documentation-only patch. **Production remains `5.65.0`**; only development
