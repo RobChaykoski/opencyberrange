@@ -9,6 +9,31 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## Development ahead of production (5.65.1)
+
+A documentation-only patch. **Production remains `5.65.0`**; only development
+was promoted.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.1` on development; production still `5.65.0` |
+| `/health` | `healthy`, database up |
+| Alembic | **`0080_beginning_level_names`** (no migration ran) |
+| Checkout on host | tag `v5.65.1` |
+| Wikis | 14 sites rebuilt |
+| Dimensions and ledger | `PASS`; chain breaks 0 |
+| Warnings | 21 labs missing chapter/workbook and 9 missing skills/MITRE — the nine development-only test rows, not a production gap |
+| Service unit | not written (no root); the running platform is unaffected |
+| Rollback | rebuild `v5.65.0`; no data rollback required |
+| Deployment | 5 December 2026, `deploy-updates.sh`, backup `.backups/20261205_195201` |
+
+Production promotion is a separate decision and has not happened.
+
+> Record gap: the 5.65.0 production deployment is recorded in
+> [RELEASES.md](RELEASES.md) but has no verification section on this page. Fill
+> it from the 3 December deploy log before the next production promotion, so
+> the statement never lags the tag again.
+
 ## 5.64.1 deployment verification
 
 | Check | Result |
