@@ -3016,6 +3016,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/INSTRUCTOR-WORKFLOW-GUIDE.md
+  title: Instructor workflow guide
+  group: curriculum
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/INTERFACE-DESIGN-DECISIONS.md
   title: Interface and experience decisions
   group: product
@@ -4216,6 +4241,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/OPENGRC-EVIDENCE-EXAMPLES.md
+  title: OpenGRC evidence integration examples
+  group: integrations
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/OPENIAM-TEST-STACK.md
   title: OpenIAM test stack (dedicated dev lab host)
   group: integrations
@@ -4693,6 +4743,31 @@ documents:
     retention: R2
 - path: docs/PRIVACY-AUDIT.md
   title: Privacy exclusion audit
+  group: governance
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/PRIVACY-DATA-FLOW.md
+  title: Privacy and data flow
   group: governance
   doc_type: reference
   audience:
@@ -6893,6 +6968,31 @@ documents:
     retention: R0
 - path: docs/RELEASE-5.65.6-DELIVERABLES.md
   title: Release 5.65.6 deliverables
+  group: product
+  doc_type: release
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/RELEASE-5.65.7-DELIVERABLES.md
+  title: Release 5.65.7 deliverables
   group: product
   doc_type: release
   audience:

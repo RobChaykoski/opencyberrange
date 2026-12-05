@@ -181,6 +181,9 @@ check_active_sessions
 
 if [[ "$SKIP_WIKI" == "0" ]]; then
     log "Rebuilding the wiki volume"
+    # Build first: `compose run` would otherwise reuse a stale image and the
+    # workbooks would be published without the current sanitizer.
+    "${COMPOSE[@]}" --profile tools build wiki-builder
     "${COMPOSE[@]}" --profile tools run --rm wiki-builder
 fi
 

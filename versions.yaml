@@ -9,7 +9,7 @@
 # docs/decisions/0004-single-platform-release-version.md.
 platform:
   name: "SWOCTS Cyber Range"
-  version: "5.65.6"
+  version: "5.65.7"
   status: "release"
   date: "2026-12-05"
 
@@ -41,12 +41,12 @@ maintenance_lines:
     note: "Existing single-host teaching installs; new installs use the Release 5 tree with the Community / Academic profile."
 
 release:
-  version: "5.65.6"
+  version: "5.65.7"
   status: "release"
   date: "2026-12-05"
 
 development:
-  version: "5.65.6"
+  version: "5.65.7"
   focus: "SSO local-MFA decision, wiki split-origin for internet installs, and shared-computer session controls"
 
 policy:
