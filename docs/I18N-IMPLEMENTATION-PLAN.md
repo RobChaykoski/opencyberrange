@@ -42,7 +42,26 @@ grown; use the file, not the prose, as the source of truth.
 5. **Formatting through `Intl`**, not string templates: `Intl.DateTimeFormat`,
    `Intl.NumberFormat`, `Intl.RelativeTimeFormat`, `Intl.ListFormat`.
 6. **Glossary before strings.** `curriculum-glossary.yaml` is the term authority;
-   a translator who disagrees with it changes the glossary first.
+   a translator who disagrees with it changes the glossary first. Imported
+   security vocabulary lives in `glossary/`.
+
+## Second target language: Spanish
+
+Spanish is **not scoped** for the same wave. The glossary already carries neutral
+Spanish labels for the 33 platform terms, which keeps the option open, but three
+questions must be answered before any Spanish UI string is authored:
+
+1. **Which locale ships first — `es-419` (neutral Latin American) or `es-US`?**
+   They differ in address form and vocabulary. Picking neither is a decision to
+   stay English, not neutrality.
+2. **Which source wins on conflict?** Microsoft es-US style guide for UI,
+   Digital.gov for government conventions, FundéuRAE for new technology terms.
+3. **Does course prose get a Spanish edition at all?** The French plan already
+   separates chrome from content; Spanish must inherit that split, not blend it.
+
+Do not start Spanish UI translation before question 1 is settled. A mixed
+`es-419`/`es-US` interface reads as machine translation even when every term is
+correct.
 
 ## Key naming
 

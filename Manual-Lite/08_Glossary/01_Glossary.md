@@ -47,6 +47,14 @@ sections below may add context but must not contradict these meanings.
 | **Rollback** | Reversing a change to restore the previous state. A rollback is used when a change is unsafe, ineffective, or no longer needed. |
 | **Cleanup** | Removing disposable files, credentials, sessions, and other artifacts after an activity so the next learner starts clean. |
 | **Flag** | A training completion token in OCR{...} format. A flag confirms completion; it is not an IOC, a vulnerability, or proof of impact. |
+| **Challenge** | A scenario goal that requires a decision or an artefact, not only a flag. A challenge may be scored on method as well as result. |
+| **Hint** | A staged clue that names the phase and the evidence to record without revealing the answer. |
+| **Achievement** | A recorded milestone awarded for completing a defined objective. An achievement is evidence of progress, not a rank. |
+| **Course** | A scoped offering that groups tracks, labs, assessments, and a cohort for a term. |
+| **Certificate** | A verifiable credential issued when a defined set of requirements is met. It states what was assessed, not a hiring prediction. |
+| **Transcript** | The learner-facing record of completed work, competencies, and evidence. It is not a public profile and is not shared with employers. |
+| **Sandbox** | An isolated environment where code or commands run without affecting the host or other learners. |
+| **Docker Container** | A packaged instance of a container image used to host a lab service. Each learner session gets its own isolated set. |
 
 ### Evidence ladder
 

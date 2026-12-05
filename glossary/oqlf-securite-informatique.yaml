@@ -1,0 +1,1373 @@
+schema_version: 1
+scope: Cybersecurity terminology for learner-facing content and UI strings.
+source:
+  title: Vocabulaire de la sécurité informatique
+  publisher: Office québécois de la langue française (OQLF)
+  url: https://www.oqlf.gouv.qc.ca/ressources/bibliotheque/dictionnaires/vocabulaire-securite-informatique.aspx
+  pdf_url: https://www.oqlf.gouv.qc.ca/ressources/bibliotheque/dictionnaires/VocabulairesPDF/vocabulaire-securite-informatique.pdf
+  pdf_version: '2026-11-30'
+  retrieved: '2026-12-05'
+  licence: OQLF terminology, reproduced for translation reference with attribution.
+usage: Use fr as the preferred term. fr_variants are OQLF 'termes utilisés dans certains contextes'. en_note is the OQLF 'anglais' line kept verbatim because the PDF does not delimit alternatives; match source strings by eye, never print it as UI text.
+count: 188
+terms:
+- id: 1
+  fr: activité virale
+  fr_variants: []
+  en_note: virus activity
+  definition_fr: Comportement anormal d'un système informatique causé par la présence d'un virus informatique.
+  notes_fr: Une activité virale, bien que détectable par l'utilisateur, est le plus souvent repérée par un logiciel antivirus ou un logiciel de détection de virus. Il arrive qu'une requête d'écriture suspecte dans le secteur d'amorçage puisse être perçue comme une activité virale par un logiciel antivirus, sans qu'il s'agisse nécessairement d'un virus informatique.
+- id: 2
+  fr: algorithme à clé publique
+  fr_variants:
+  - algorithme asymétrique
+  en_note: public key algorithm
+  definition_fr: Algorithme de chiffrement pour lequel deux clés différentes sont nécessaires, soit une clé privée et une clé publique.
+  notes_fr: Un algorithme à clé publique est une fonction cryptographique dont la clé de chiffrement est différente de la clé de déchiffrement. Lorsque la clé servant au chiffrement d'un message est la clé publique, seul le propriétaire de la clé de déchiffrement correspondante (clé privée) peut le déchiffrer.
+- id: 3
+  fr: algorithme à clé secrète
+  fr_variants:
+  - algorithme à clé symétrique
+  - algorithme symétrique
+  en_note: secret key algorithm
+  definition_fr: Algorithme de chiffrement pour lequel le chiffrement et le déchiffrement se font à partir d'une même clé cryptographique.
+  notes_fr: Avec les algorithmes à clé secrète, l'expéditeur et le destinataire d'un message partagent une même clé secrète, leur permettant à la fois de le chiffrer et de le déchiffrer.
+- id: 4
+  fr: algorithme de chiffrement
+  fr_variants:
+  - algorithme de cryptage
+  - algorithme cryptographique
+  en_note: cryptographic algorithm
+  definition_fr: Algorithme basé sur l'association entre une fonction mathématique et une clé de chiffrement, dont la séquence d'opérations conduit au chiffrement ou au déchiffrement de données.
+  notes_fr: Les algorithmes de chiffrement peuvent par exemple être utilisés afin de garantir l'intégrité des données, de confirmer l'identité d'un expéditeur ou d'assurer la confidentialité des éléments d'information transmis.
+- id: 5
+  fr: algorithme de hachage
+  fr_variants: []
+  en_note: hash algorithm
+  definition_fr: Fonction mathématique qui permet la création d'une empreinte numérique en transformant un groupe de données de taille variable en un code unique de taille fixe.
+  notes_fr: ''
+- id: 6
+  fr: analyse de sécurité informatique
+  fr_variants:
+  - analyse de sécurité
+  en_note: computer security analysis
+  definition_fr: Examen exhaustif des risques informatiques, des mesures de sécurité existantes et des nouveaux moyens à mettre en place à l'intérieur d'une organisation compte tenu de sa politique de sécurité informatique et des contraintes auxquelles elle est assujettie.
+  notes_fr: Lors d'une analyse de sécurité informatique, les contraintes de nature technique, juridique, humaine, administrative, financière ou même géographique d'une organisation doivent être prises en compte.
+- id: 7
+  fr: analyse des risques informatiques
+  fr_variants:
+  - analyse de risques informatiques
+  - étude des risques informatiques
+  en_note: computer risk analysis
+  definition_fr: Étape de l' analyse de sécurité informatique qui consiste à établir les risques auxquels est exposé l'actif informationnel d'une organisation, à les quantifier et à en évaluer l'importance relative.
+  notes_fr: L'analyse des risques informatiques peut survenir lors de la planification d'un projet, avant même la création du système informatique et l'existence d'un actif informationnel. Elle est généralement suivie de l'étape de la maîtrise des risques informatiques.
+- id: 8
+  fr: anti-logiciel espion
+  fr_variants:
+  - antiespiogiciel
+  - logiciel antiespion
+  en_note: anti-spyware
+  definition_fr: Logiciel servant à détecter et à éliminer les logiciels espions.
+  notes_fr: Les anti-logiciels espions, les logiciels antivirus et les pare-feu font généralement partie des solutions informatiques de sécurité.
+- id: 9
+  fr: anti-logiciel malveillant
+  fr_variants:
+  - anti-programme malveillant
+  - antimaliciel
+  en_note: antimalware
+  definition_fr: Logiciel de sécurité informatique dont le but est de détecter les logiciels malveillants afin de bloquer leurs actions malintentionnées et de les supprimer d'un système infecté.
+  notes_fr: ''
+- id: 10
+  fr: attaque par bourrage d'identifiants
+  fr_variants: []
+  en_note: credential stuffing attack
+  definition_fr: Cyberattaque qui consiste à accéder de manière frauduleuse à un compte utilisateur d'une application Web à la suite de tentatives de connexion automatisées à partir d'une liste de données d'accès, généralement volée auprès d'une autre application Web.
+  notes_fr: Ce type de cyberattaque repose sur la présomption qu'un grand nombre d'utilisateurs et d'utilisatrices emploient les mêmes identifiants et authentifiants pour plusieurs applications Web.
+- id: 11
+  fr: attaque par déni de service
+  fr_variants:
+  - attaque par saturation
+  en_note: denial of service attack
+  definition_fr: Cyberattaque qui consiste à submerger de requêtes le système informatique d'une organisation afin de le rendre inopérant et d'en bloquer l'accès aux utilisateurs légitimes.
+  notes_fr: ''
+- id: 12
+  fr: attaque par déni de service distribué
+  fr_variants: []
+  en_note: distributed denial of service attack
+  definition_fr: Attaque par déni de service dont les requêtes proviennent simultanément de multiples ordinateurs.
+  notes_fr: Une attaque par déni de service distribué est souvent menée au moyen d'ordinateurs zombies.
+- id: 13
+  fr: attaque par embuscade
+  fr_variants: []
+  en_note: watering hole attack
+  definition_fr: Cyberattaque qui vise à compromettre de manière indirecte les ressources informatiques d'une organisation en piégeant un site Web légitime fréquemment consulté par ses membres afin d'en infecter le plus grand nombre. attaque par embuscade n. f. recommandé par l'OQLF Le terme attaque par embuscade a été proposé par l'Office québécois de la langue française en décembre 2020 pour désigner ce concept. attaque de point d'eau Le terme attaque de point d'eau, calqué sur l'anglais watering hole attack, est déconseillé. Ce terme fait allusion aux attaques embusquées réalisées par les prédateurs au détriment des animaux venus s'abreuver dans un point d'eau. Dans cette analogie, le point d'eau représente les sites Web fréquemment consultés qui sont piratés. Or, le terme attaque de point d'eau donne à penser que le piratage de ces sites constitue une fin en soi alors qu'il constitue plutôt le tremplin permettant de perpétrer la véritable cyberattaque.
+  notes_fr: ''
+- id: 14
+  fr: attaque par épuisement de ressources
+  fr_variants:
+  - épuisement de ressources
+  - épuisement des ressources
+  en_note: resource exhaustion attack
+  definition_fr: Attaque par déni de service qui consiste à consommer l'entièreté de la puissance de calcul des processeurs, à occuper tout l'espace disque ou mémoire d'un système informatique afin de le rendre inutilisable.
+  notes_fr: ''
+- id: 15
+  fr: attaque par force brute
+  fr_variants:
+  - attaque en force
+  en_note: brute force attack
+  definition_fr: Cyberattaque qui consiste à trouver un mot de passe ou une clé cryptographique en essayant systématiquement et successivement toutes les combinaisons possibles.
+  notes_fr: ''
+- id: 16
+  fr: attaque par injection SQL
+  fr_variants:
+  - injection SQL
+  en_note: SQL injection attack
+  definition_fr: Cyberattaque qui consiste à saisir une requête en SQL dans un champ de saisie afin de communiquer directement avec le serveur et d'accéder frauduleusement à l'information contenue dans les bases de données du site Web.
+  notes_fr: Dans les cas où une base de données ne serait pas protégée contre ce type d'attaque, il serait par exemple possible pour un pirate informatique d'entrer un nom d'utilisateur dans le champ de saisie correspondant, et, dans le champ de saisie du mot de passe, d'inscrire une requête en langage SQL demandant au serveur de lui retourner le mot de passe associé à ce même utilisateur.
+- id: 17
+  fr: attaque par interception
+  fr_variants:
+  - attaque par interposition
+  - attaque de l'intercepteur
+  en_note: man-in-the-middle attack
+  definition_fr: Cyberattaque au cours de laquelle une personne intercepte les communications entre deux parties, notamment à l'aide d'une clé cryptographique obtenue frauduleusement, ce qui lui permet de se faire passer pour l'une des parties, ou les deux, ou encore de récupérer de l' information sensible.
+  notes_fr: ''
+- id: 18
+  fr: attaque par usurpation d'adresse IP
+  fr_variants: []
+  en_note: IP spoofing attack
+  definition_fr: Cyberattaque par laquelle une personne recourt à l'usurpation d'adresse IP afin d'accéder frauduleusement à un réseau informatique ou de dissimuler son identité.
+  notes_fr: ''
+- id: 19
+  fr: attribut biométrique
+  fr_variants:
+  - modalité biométrique
+  en_note: biometric modality
+  definition_fr: Caractéristique physique ou trait comportemental que l'on peut mesurer et analyser pour déterminer ou prouver l'identité des personnes.
+  notes_fr: Les empreintes digitales ou la structure de l'iris, par exemple, sont associées à la biométrie morphologique. L'analyse de la démarche d'une personne ou de sa vitesse de frappe sur un clavier relève, quant à elle, de la biométrie comportementale.
+- id: 20
+  fr: audit de sécurité informatique
+  fr_variants:
+  - audit de sécurité
+  - audit sécurité
+  en_note: information security audit
+  definition_fr: Audit des moyens mis en œuvre afin d'assurer la sécurité informatique dans une organisation, qui permet de déterminer le niveau de sécurité global de son système d'information.
+  notes_fr: L'audit de sécurité informatique permet de passer en revue toutes les activités informatiques afin de produire une analyse indépendante de l'efficacité et de la qualité des mesures de sécurité informatiques mises en place.
+- id: 21
+  fr: audit informatique
+  fr_variants:
+  - audit des systèmes d'information
+  en_note: information system audit
+  definition_fr: Audit visant à établir et à analyser les risques associés aux activités informatiques d'une organisation.
+  notes_fr: ''
+- id: 22
+  fr: authentifiant
+  fr_variants:
+  - donnée d'authentification
+  en_note: authenticator
+  definition_fr: Information fournie par une entité, au cours d'une procédure d' authentification, afin de démontrer qu'elle est bien la propriétaire légitime de l' identifiant présenté.
+  notes_fr: 'Les authentifiants sont souvent divisés en trois grandes catégories: « ce que je sais » (un mot de passe, un numéro d''identification personnel, une réponse à une question de sécurité), « ce que je suis » (une donnée biométrique comme une empreinte digitale) et « ce que je possède » (un jeton d''authentification, par exemple).'
+- id: 23
+  fr: authentification
+  fr_variants: []
+  en_note: authentication
+  definition_fr: Procédure de contrôle consistant à vérifier et à valider l'identité d'une entité qui fait une demande d'accès à un réseau, à un système informatique ou à un logiciel.
+  notes_fr: Une entité peut être, par exemple, une personne, une organisation, un autre système informatique ou un appareil. L'authentification fait généralement suite à l'étape d'identification. Pour une personne, l'authentification consiste le plus souvent à fournir une information qu'elle seule connaît (mot de passe, réponse à une question de sécurité, etc.) ou à utiliser un dispositif qu'elle seule possède (carte à puce, jeton, etc.).
+- id: 24
+  fr: authentification à deux facteurs
+  fr_variants:
+  - A2F
+  - authentification à double facteur
+  en_note: two-factor authentication
+  definition_fr: Authentification par laquelle l'utilisateur doit fournir deux éléments appartenant à deux facteurs d'authentification distincts.
+  notes_fr: Généralement, l'authentification à deux facteurs constitue une méthode d' authentification forte.
+- id: 25
+  fr: authentification biométrique
+  fr_variants: []
+  en_note: biometric authentication
+  definition_fr: Authentification d'une personne par la captation d'une donnée biométrique.
+  notes_fr: 'Il peut s''agir par exemple d''authentifier une personne par l''analyse de ses empreintes digitales, de la physionomie de son visage, de sa voix ou de sa démarche. Il arrive que l''identification biométrique et l''authentification biométrique se confondent: une personne décline son identité en présentant un caractère biométrique qui lui est unique, et donc qui l''authentifie en même temps qu''il l''identifie.'
+- id: 26
+  fr: authentification forte
+  fr_variants: []
+  en_note: strong authentication
+  definition_fr: Authentification dont les procédés de vérification permettent d'authentifier l'identité des personnes ou des systèmes avec un niveau de fiabilité très élevé.
+  notes_fr: 'Souvent, l''authentification forte fait appel à plusieurs facteurs d''authentification. On parle alors d'' authentification multifacteur. Parmi les principaux facteurs d''authentification, on trouve: « ce que l''on sait » (par exemple, un mot de passe), « ce que l''on possède » (par exemple, un appareil mobile) et « ce que l''on est » (par exemple, une empreinte digitale).'
+- id: 27
+  fr: authentification multifacteur
+  fr_variants:
+  - authentification multifactorielle
+  - AMF
+  en_note: multi-factor authentication
+  definition_fr: Authentification qui met en œuvre, de façon concomitante, des procédés de vérification faisant appel à au moins deux facteurs d'authentification différents.
+  notes_fr: 'Généralement, l''authentification multifacteur constitue une méthode d'' authentification forte. Parmi les principaux facteurs d''authentification, on trouve: « ce que l''on sait » (par exemple, un mot de passe), « ce que l''on possède » (par exemple, un appareil mobile), « ce que l''on est » (par exemple, une empreinte digitale).'
+- id: 28
+  fr: autorité d'horodatage
+  fr_variants: []
+  en_note: timestamping authority
+  definition_fr: Entité prestataire d'un service consistant à attribuer une marque temporelle précise à un document, à une donnée ou à une intervention, selon un protocole reconnu.
+  notes_fr: ''
+- id: 29
+  fr: balayage de ports
+  fr_variants: []
+  en_note: port scanning
+  definition_fr: Technique consistant à vérifier automatiquement, à l'aide d'un balayeur de ports, une série d'adresses IP spécifiques afin de trouver les ports ouverts sur un ou plusieurs ordinateurs cibles accessibles via un réseau local ou Internet.
+  notes_fr: Le balayage de ports est utilisé autant par les administrateurs de système, afin de repérer les vulnérabilités informatiques pour éventuellement les corriger, que par les pirates informatiques, afin d'exploiter les ports ouverts pour une éventuelle intrusion informatique.
+- id: 30
+  fr: balayeur de ports
+  fr_variants: []
+  en_note: port scanner
+  definition_fr: Programme qui tente de se connecter successivement à tous les ports d'un ou de plusieurs ordinateurs cibles afin de dresser une liste des ports ouverts ou des services actifs, et qui est utilisé à la fois par les administrateurs de système pour repérer les vulnérabilités informatiques et par les pirates en vue d'une intrusion informatique.
+  notes_fr: ''
+- id: 31
+  fr: base de données
+  fr_variants:
+  - BD
+  en_note: database
+  definition_fr: Ensemble structuré d'éléments d'information, généralement sous forme de tables, dans lequel les données sont organisées de manière à permettre leur exploitation.
+  notes_fr: Une base de données peut être composée d'un seul fichier, contenant lui-même plusieurs tables. Bien que certaines sources emploient les termes base de données et banque de données de façon interchangeable, ce dernier terme est généralement employé pour désigner un ensemble comprenant plusieurs bases de données ou encore une base de données accessible à un grand nombre d'usagers.
+- id: 32
+  fr: biclé
+  fr_variants:
+  - paire de clés
+  - paire de clés publique et privée
+  en_note: key pair
+  definition_fr: Paire unique formée d'une clé publique et d'une clé privée, nécessaire au fonctionnement d'un algorithme à clé publique.
+  notes_fr: ''
+- id: 33
+  fr: biométrie
+  fr_variants: []
+  en_note: biometrics
+  definition_fr: Analyse mathématique des caractéristiques uniques d'une personne, afin de déterminer ou de prouver son identité.
+  notes_fr: Dans les domaines judiciaire et médical, la biométrie repose souvent sur la reconnaissance de caractéristiques biologiques comme l'ADN, tandis que, dans le domaine de la sécurité, elle repose sur la reconnaissance de caractéristiques morphologiques (empreinte digitale, reconnaissance faciale) ou de caractéristiques comportementales (démarche, voix, écriture). On parle alors plus précisément de biométrie morphologique et de biométrie comportementale.
+- id: 34
+  fr: biométrie comportementale
+  fr_variants: []
+  en_note: behavioral biometrics
+  definition_fr: Biométrie basée sur des données relatives à des mesures de caractéristiques dynamiques du corps à travers des actions.
+  notes_fr: Il peut s'agir par exemple d'identifier une personne par l'analyse de sa démarche, de sa voix ou de son rythme de frappe au clavier. La biométrie comportementale s'oppose à la biométrie morphologique.
+- id: 35
+  fr: biométrie morphologique
+  fr_variants:
+  - biométrie physique
+  en_note: physical biometrics
+  definition_fr: Biométrie basée sur des données relatives à des mesures de caractéristiques fixes d'une partie du corps.
+  notes_fr: Il peut s'agir par exemple de la reconnaissance faciale ou de l'analyse des empreintes digitales, de l'iris et de la rétine. La biométrie morphologique s'oppose à la biométrie comportementale.
+- id: 36
+  fr: bombe à retardement
+  fr_variants:
+  - bombe temporelle
+  en_note: time bomb
+  definition_fr: Bombe logique qui s'active automatiquement à une date déterminée par son concepteur.
+  notes_fr: ''
+- id: 37
+  fr: bombe logique
+  fr_variants:
+  - bombe programmée
+  en_note: logic bomb
+  definition_fr: Logiciel malveillant à déclenchement différé qui entre en action dès lors qu'un ensemble de conditions sont réunies.
+  notes_fr: La bombe logique peut par exemple s'attaquer à l'intégrité du disque dur si une rançon n'est pas versée dans un compte bancaire. Lorsque la bombe logique est prévue pour s'activer à une date précise, on parle plus spécifiquement de bombe à retardement.
+- id: 38
+  fr: brèche de sécurité informatique
+  fr_variants:
+  - brèche de sécurité
+  - brèche informatique
+  en_note: computer security breach
+  definition_fr: Vulnérabilité informatique ayant permis une intrusion illicite dans un système informatique, et pouvant entraîner le vol, la divulgation ou la destruction de données importantes pour une organisation.
+  notes_fr: ''
+- id: 39
+  fr: canular
+  fr_variants:
+  - canular informatique
+  en_note: hoax
+  definition_fr: Fausse information propagée dans un but malveillant, généralement par courrier électronique ou réseau social, qui incite les destinataires à la partager et à effectuer des opérations informatiques.
+  notes_fr: L'objet d'un canular peut notamment être une alerte au virus, une chaîne de solidarité ou une pétition, une promesse de récompense ou une occasion d'affaires en or. Il incite le plus souvent à la suppression d'un fichier indispensable au bon fonctionnement d'un système informatique ou au téléchargement d'un fichier contenant un logiciel malveillant.
+- id: 40
+  fr: centre de distribution de clés
+  fr_variants:
+  - CDC
+  - centre de distribution des clés
+  en_note: key distribution centre
+  definition_fr: Composant de logiciel permettant de produire, de chiffrer et de distribuer des clés de session dans un réseau de partage de données utilisant un système cryptographique à clé secrète, afin de créer un environnement sécuritaire pour l'échange d'informations confidentielles.
+  notes_fr: ''
+- id: 41
+  fr: certificat numérique
+  fr_variants:
+  - certificat électronique
+  - certificat de clé publique
+  en_note: digital certificate
+  definition_fr: Certificat délivré par une autorité de certification, accompagnant la transmission d'un document électronique pour attester l'identité de l'expéditeur et l'authenticité de sa clé publique, dans un système cryptographique à clé publique.
+  notes_fr: Un certificat numérique contient notamment les informations sur l'identité du détenteur de la clé publique, la clé publique elle-même ainsi que sa date d'expiration. Avec ces informations, le destinataire sera en mesure de confirmer la validité du certificat et de répondre à l'expéditeur de manière sécurisée.
+- id: 42
+  fr: chaîne cybercriminelle
+  fr_variants:
+  - chaîne de frappe
+  en_note: kill chain
+  definition_fr: Représentation schématique des différentes étapes nécessaires à l'infiltration et à l'exploitation d'un système ou d'un réseau informatique par un pirate informatique.
+  notes_fr: En fonction des modèles de chaînes cybercriminelles, les étapes et leurs dénominations peuvent différer. Plusieurs modèles intègrent notamment les étapes de reconnaissance, d'armement et d'exploitation.
+- id: 43
+  fr: chapeau blanc
+  fr_variants: []
+  en_note: white hat hacker
+  definition_fr: Personne qui utilise ses compétences en informatique afin de détecter, dans un cadre légal, des vulnérabilités dans les systèmes de sécurité informatique d'une organisation.
+  notes_fr: Un chapeau blanc opère avec l'approbation des organisations ciblées, ou du moins, dans le but d'aider une organisation. Entre autres choses, il peut réaliser des tests d'intrusion ou mener des audits de vulnérabilité. En ce sens, il accomplit des tâches analogues à celles d'un analyste en menaces informatiques, mais en demeurant extérieur à une organisation. Le chapeau blanc s'oppose au chapeau noir, qui opère dans l'illégalité. chapeau blanc n. m. ou f. Le terme chapeau blanc, calque de l'anglais white hat hacker, est acceptable parce qu'il est intégrable au système linguistique du français. En effet, chapeau blanc fait ici référence aux clichés de certains films.
+- id: 44
+  fr: chapeau gris
+  fr_variants: []
+  en_note: grey hat hacker
+  definition_fr: Personne qui utilise ses compétences en informatique afin de détecter, généralement dans un cadre légal, les vulnérabilités des systèmes de sécurité informatique d'une organisation et de les lui signaler.
+  notes_fr: Le terme chapeau gris sert également à désigner les référenceuses ou référenceurs Web recourant à des pratiques qui sont considérées aux limites de l'acceptable par les moteurs de recherche. chapeau gris n. m. ou f. Le terme chapeau gris, calque de l'anglais grey hat hacker, est acceptable parce qu'il est intégrable au système linguistique du français. En effet, chapeau gris renvoie à une personne qui emprunte à la fois aux pratiques des chapeaux blancs et des chapeaux noirs.
+- id: 45
+  fr: chasse aux menaces informatiques
+  fr_variants:
+  - chasse aux cybermenaces
+  en_note: cyber threat hunting
+  definition_fr: Recherche proactive et en continu, au sein d'une organisation, de codes d'exploitation ayant déjoué les mécanismes de sécurité en place, d'intrusions informatiques en cours ou encore de vulnérabilités informatiques susceptibles d'être exploitées.
+  notes_fr: La chasse aux menaces informatiques vise notamment la neutralisation de cyberattaques persistantes basées sur des méthodes perfectionnées qui complexifient grandement leur détection par les logiciels de sécurité informatique habituels. La mise en œuvre d'un programme de chasse aux menaces informatiques dans une organisation passe généralement par l'ajout dans la structure organisationnelle d'une équipe d'analystes en menaces informatiques.
+- id: 46
+  fr: cheval de Troie
+  fr_variants: []
+  en_note: Trojan horse
+  definition_fr: Logiciel malveillant dissimulé à l'intérieur d'un programme en apparence inoffensif, qui exécute des opérations nuisibles à l'insu de l'utilisateur.
+  notes_fr: Généralement, le cheval de Troie donne un accès à l'ordinateur sur lequel il est exécuté en ouvrant une porte dérobée. cheval de Troie n. m. En France, le terme cheval de Troie est recommandé officiellement par la Commission d'enrichissement de la langue française (Journal officiel du 20 mai 2005).
+- id: 47
+  fr: chiffrement
+  fr_variants:
+  - cryptage
+  en_note: encryption
+  definition_fr: Opération par laquelle des données sont transformées à l'aide d'un algorithme de chiffrement de manière à les rendre inexploitables par quiconque ne possède pas la clé cryptographique permettant de les ramener à leur forme initiale.
+  notes_fr: ''
+- id: 48
+  fr: clé cryptographique
+  fr_variants:
+  - clé de données
+  en_note: cryptographic key
+  definition_fr: Clé utilisée dans un algorithme de chiffrement pour authentifier, chiffrer ou déchiffrer des données ou encore pour créer ou valider une signature numérique.
+  notes_fr: Il existe plusieurs types de clés cryptographiques, notamment la clé secrète, la clé publique, la clé de chiffrement et la clé de déchiffrement. Bien que le terme clé de chiffrement soit parfois utilisé dans le sens de « clé cryptographique », il désigne plus spécifiquement la clé servant à chiffrer des données.
+- id: 49
+  fr: clé de chiffrement
+  fr_variants:
+  - clé de cryptage
+  en_note: encryption key
+  definition_fr: Clé cryptographique utilisée dans un algorithme de chiffrement pour chiffrer des données, les rendant ainsi inaccessibles sans une clé de déchiffrement.
+  notes_fr: ''
+- id: 50
+  fr: clé de déchiffrement
+  fr_variants: []
+  en_note: decryption key
+  definition_fr: Clé cryptographique utilisée dans un algorithme de chiffrement pour déchiffrer des données afin de les rendre exploitables. clé de déchiffrement n. f. L'emploi de la graphie clef est en régression. De ce fait, les termes construits avec clef sont beaucoup moins répandus en cryptographie que ceux construits avec clé. clé de décryptage n. f. Comme le terme décryptage désigne une opération de décodage sans connaissance préalable de la clé de chiffrement, il serait illogique de parler d'une clé de décryptage.
+  notes_fr: ''
+- id: 51
+  fr: clé de session
+  fr_variants: []
+  en_note: session key
+  definition_fr: Clé cryptographique à usage unique, le plus souvent générée de manière aléatoire, qui est utilisée dans un système cryptographique à clé secrète afin de sécuriser les échanges lors d'une session. clé de session n. f. L'emploi de la graphie clef est en régression. De ce fait, les termes construits avec clef sont beaucoup moins répandus en cryptographie que ceux construits avec clé.
+  notes_fr: ''
+- id: 52
+  fr: clé privée
+  fr_variants: []
+  en_note: private key
+  definition_fr: Clé cryptographique utilisée dans un système cryptographique à clé publique pour apposer la signature numérique d'un expéditeur ou pour déchiffrer des données qui ont été chiffrées à l'aide de la clé publique correspondante.
+  notes_fr: La clé publique et la clé privée sont les deux composantes d'une biclé. On distingue la clé privée de la clé secrète, qui est une clé cryptographique connue exclusivement de l'expéditeur et du destinataire d'un message. clé privée n. f. L'emploi de la graphie clef est en régression. De ce fait, les termes construits avec clef sont beaucoup moins répandus en cryptographie que ceux construits avec clé.
+- id: 53
+  fr: clé publique
+  fr_variants:
+  - clé révélée
+  en_note: public key
+  definition_fr: Clé cryptographique utilisée dans un système cryptographique à clé publique pour authentifier la signature numérique d'un expéditeur ou pour chiffrer des données qui ne pourront être déchiffrées que par le détenteur de la clé privée correspondante.
+  notes_fr: La clé publique et la clé privée sont les deux composantes de la biclé.
+- id: 54
+  fr: clé secrète
+  fr_variants: []
+  en_note: secret key
+  definition_fr: Clé cryptographique utilisée dans un système cryptographique à clé secrète pour procéder au chiffrement et au déchiffrement de données, connue exclusivement de l'expéditeur et du destinataire de celles-ci.
+  notes_fr: On distingue la clé secrète de la clé privée, qui est une clé cryptographique utilisée pour déchiffrer des données chiffrées à l'aide de la clé publique correspondante. clé secrète n. f. En français, l'emploi de la graphie clef est en régression. De ce fait, les termes construits avec clef sont beaucoup moins répandus en cryptographie que ceux construits avec clé.
+- id: 55
+  fr: code de hachage
+  fr_variants:
+  - code haché
+  en_note: hash code
+  definition_fr: Code qui résulte de la transformation, au moyen d'une fonction de hachage cryptographique, d'un ensemble de données en une séquence alphanumérique de taille réduite, et qui permet d'identifier les données de départ sans y accéder.
+  notes_fr: La longueur du code de hachage dépend de l' algorithme de hachage utilisé. Dans le domaine de la cryptomonnaie, le code de hachage permettant la validation d'un bloc est généralement désigné par le terme empreinte numérique.
+- id: 56
+  fr: confidentialité des données
+  fr_variants:
+  - confidentialité des renseignements
+  - personnels
+  en_note: data privacy
+  definition_fr: Caractère des données dont l'accès et la diffusion doivent être limités, par des mesures de protection des données, aux seules personnes ou autres entités autorisées.
+  notes_fr: ''
+- id: 57
+  fr: contrôle d'accès
+  fr_variants:
+  - contrôle de l'accès
+  en_note: access control
+  definition_fr: Processus par lequel un système informatique analyse le droit d'accès d'une entité afin de déterminer si elle est autorisée à consulter ou à exploiter des données.
+  notes_fr: ''
+- id: 58
+  fr: copie de sauvegarde
+  fr_variants:
+  - copie de sécurité
+  - copie de secours
+  en_note: backup copy
+  definition_fr: Copie d'un ou plusieurs fichiers ou programmes, le plus souvent mise à jour à intervalles réguliers, et qui permet la restauration des données en cas de perte.
+  notes_fr: Les copies de sauvegarde peuvent être effectuées sur un support amovible tel qu'un disque dur ou une clé USB, ou encore dans le nuage informatique, généralement de manière automatisée.
+- id: 59
+  fr: correctif
+  fr_variants:
+  - correctif logiciel
+  - retouche
+  - pièce
+  en_note: patch
+  definition_fr: Portion de code qui modifie un programme de façon sommaire, dans le but de corriger un bogue ou un dysfonctionnement, ou encore d'améliorer ce programme par l'addition d'une fonction, d'une caractéristique, ou par une mise à jour.
+  notes_fr: ''
+- id: 60
+  fr: correctif d'urgence
+  fr_variants:
+  - correctif à chaud
+  - correctif provisoire
+  en_note: hotfix
+  definition_fr: Correctif publié en urgence et mis à la disposition des utilisateurs d'un logiciel afin de réparer rapidement un bogue ou d'éliminer une vulnérabilité informatique.
+  notes_fr: Un correctif d'urgence vise à colmater en vitesse une vulnérabilité décelée, souvent sans que des tests exhaustifs aient pu être menés en vue d'évaluer les répercussions globales du correctif sur le système.
+- id: 61
+  fr: cryptanalyse
+  fr_variants:
+  - cryptoanalyse
+  - analyse cryptographique
+  en_note: cryptanalysis
+  definition_fr: Ensemble des méthodes et procédés de décodage visant à rétablir en clair un cryptogramme, sans connaissance préalable de la clé de chiffrement.
+  notes_fr: On utilise la cryptanalyse pour mettre à l'épreuve les procédés de chiffrement utilisés en cryptographie. La cryptanalyse emploie des méthodes telles que l' attaque par force brute et l'analyse de trafic.
+- id: 62
+  fr: cryptogramme
+  fr_variants:
+  - message chiffré
+  - texte chiffré
+  en_note: cryptogram
+  definition_fr: Données textuelles rendues inintelligibles à l'aide d'un algorithme de chiffrement et d'une clé de chiffrement, déchiffrables uniquement par la clé de déchiffrement correspondante.
+  notes_fr: ''
+- id: 63
+  fr: cryptographie
+  fr_variants: []
+  en_note: cryptography
+  definition_fr: Ensemble des principes et techniques permettant le chiffrement et le déchiffrement des données, le plus souvent dans le but d'en préserver la confidentialité et l'intégrité.
+  notes_fr: La cryptographie est notamment utilisée afin d'assurer l'intégrité des transactions commerciales ou bancaires ainsi que la confidentialité des messages transmis.
+- id: 64
+  fr: cyberactivisme
+  fr_variants:
+  - cybermilitantisme
+  en_note: hacktivism
+  definition_fr: Ensemble des actions visant à perturber des sites Web ou des réseaux informatiques de gouvernements ou de grandes entreprises dans le but de défendre une cause politique ou sociale.
+  notes_fr: Le cyberactivisme se manifeste notamment par des attaques par déni de service, par le vol et la divulgation de renseignements personnels ou confidentiels, par l'envoi massif de courriers électroniques, par la parodie ou par la modification de sites Web. En principe, les opérations menées à l'encontre des sites Web et des réseaux informatiques ne visent pas à causer de dégâts sérieux.
+- id: 65
+  fr: cyberattaque
+  fr_variants: []
+  en_note: cyberattack
+  definition_fr: Ensemble coordonné d'actions malveillantes conduites par l'intermédiaire du cyberespace, qui visent à endommager, à forcer ou à détourner un réseau ou un système informatique afin de commettre un acte préjudiciable.
+  notes_fr: Une cyberattaque peut notamment avoir comme objectif de voler des informations sensibles, d'espionner une personne ou une organisation ou encore d'endommager un système ou d'en altérer le fonctionnement normal. Une cyberattaque peut notamment cibler des ordinateurs ou des serveurs, isolés ou en réseau, des équipements périphériques et des appareils mobiles. cyberattaque n. f. Les mots formés avec cyber- ne prennent généralement pas de trait d'union. En France, le terme cyberattaque est recommandé officiellement par la Commission d'enrichissement de la langue française (Journal officiel du 19 septembre 2017).
+- id: 66
+  fr: déchiffrement
+  fr_variants: []
+  en_note: decryption
+  definition_fr: Opération par laquelle un cryptogramme est rétabli en clair à l'aide de la clé cryptographique correspondante.
+  notes_fr: Le déchiffrement est l'opération inverse du chiffrement. On distingue le déchiffrement du décryptage, qui désigne plutôt le fait de rétablir en clair un cryptogramme dont on ne connaît pas la clé de chiffrement.
+- id: 67
+  fr: décryptage
+  fr_variants:
+  - décryptement
+  en_note: decryption
+  definition_fr: Opération de décodage d'un cryptogramme, effectuée par cryptanalyse.
+  notes_fr: Si le décryptage d'un texte ancien est tout à fait légitime, le décryptage en informatique est parfois illégal. Dans ce cas, on parle alors de piratage informatique.
+- id: 68
+  fr: déni de service
+  fr_variants: []
+  en_note: denial of service
+  definition_fr: Impossibilité, pour un usager, d'accéder à un service en ligne en raison d'une augmentation soudaine du nombre de requêtes effectuées auprès du serveur hébergeant ce service.
+  notes_fr: Le déni de service est généralement provoqué par une attaque par déni de service ou par un problème de programmation logicielle.
+- id: 69
+  fr: destructeur de fichiers
+  fr_variants:
+  - destructeur de données
+  - broyeur de fichiers
+  en_note: data shredder
+  definition_fr: Logiciel ayant comme fonction de supprimer définitivement des données de manière sécurisée.
+  notes_fr: Contrairement à la suppression par le biais de la corbeille, la suppression à l'aide d'un destructeur de fichiers élimine toute possibilité de restauration de données.
+- id: 70
+  fr: détournement de domaine
+  fr_variants:
+  - détournement de nom de domaine
+  en_note: pharming
+  definition_fr: Cyberattaque qui consiste à rediriger une adresse URL ou un nom de domaine vers une adresse IP illégitime afin d'induire les utilisateurs en erreur et, ainsi, de collecter leurs informations personnelles.
+  notes_fr: Le site d'arrivée illégitime revêt le plus souvent exactement la même apparence que celle du site qu'il reproduit, dans le but de convaincre les utilisateurs de son authenticité présumée.
+- id: 71
+  fr: données d'accès
+  fr_variants:
+  - clé d'accès
+  en_note: login credentials
+  definition_fr: Données de connexion que l'utilisateur doit fournir pour avoir accès à un système informatique, à une application ou à un service Web.
+  notes_fr: Les données d'accès comportent un identifiant, comme un nom d'utilisateur, et au moins un authentifiant, comme un mot de passe, un numéro d'identification personnel (NIP) ou la réponse à une question de sécurité prédéterminée. données d'accès n. f. pl. données d'ouverture de session n. f. pl.
+- id: 72
+  fr: données résiduelles
+  fr_variants: []
+  en_note: residual data
+  definition_fr: Données restées en mémoire après suppression d'un fichier et avant nettoyage du support.
+  notes_fr: Les données résiduelles sont susceptibles de faire l'objet d'une exploitation non autorisée jusqu'à leur suppression définitive par écrasement. données résiduelles n. f. pl. résidus n. m. pl. Les termes données résiduelles et résidus sont généralement employés au pluriel.
+- id: 73
+  fr: double chiffrement
+  fr_variants:
+  - double cryptage
+  en_note: double encryption
+  definition_fr: Procédé cryptographique qui consiste à chiffrer une donnée qui a déjà été chiffrée une fois, généralement en utilisant une clé cryptographique ou un algorithme de chiffrement différents.
+  notes_fr: Le double chiffrement est une approche spécifique de surchiffrement.
+- id: 74
+  fr: droit d'accès
+  fr_variants: []
+  en_note: access right
+  definition_fr: Droit accordé à une entité, lui permettant d'accéder à des données afin de les consulter ou de les exploiter.
+  notes_fr: Il ne faut pas confondre le droit d'accès et le privilège d'accès, qui est un droit d'accès particulier utilisé pour assurer la protection des systèmes d'information.
+- id: 75
+  fr: empreinte numérique
+  fr_variants:
+  - empreinte de hachage
+  - valeur de hachage
+  - condensé
+  - condensat
+  - somme de contrôle
+  en_note: message digest
+  definition_fr: Séquence de caractères alphanumériques de longueur fixe, qui représente le contenu d'un message ou d'un fichier sans le révéler, dont la valeur unique est produite par un algorithme de hachage.
+  notes_fr: L'empreinte numérique est notamment utilisée pour valider l'intégrité d'un fichier téléchargé sur Internet, l'expéditeur d'un message ou les transactions de cryptomonnaies, ou encore pour le stockage des mots de passe par les fureteurs. Par exemple, le destinataire valide le contenu d'un message reçu en calculant son empreinte numérique puis en la comparant à celle calculée par le destinateur avant l'envoi du message. Si les deux empreintes numériques sont identiques, le destinataire est assuré de son intégrité.
+- id: 76
+  fr: enregistrement de frappe
+  fr_variants: []
+  en_note: keylogging
+  definition_fr: Fonction d'un logiciel malveillant qui enregistre chacune des touches utilisées sur le clavier d'ordinateur afin de récupérer des informations confidentielles. enregistrement de frappe n. m. Par métonymie, le terme enregistrement de frappe désigne aussi le résultat de l'opération, soit le fichier comportant les informations, ou chacune des informations saisies.
+  notes_fr: ''
+- id: 77
+  fr: enregistreur de frappe
+  fr_variants:
+  - espion de clavier
+  en_note: keylogger
+  definition_fr: Logiciel malveillant qui enregistre chacune des touches utilisées sur le clavier d'un ordinateur.
+  notes_fr: L'enregistreur de frappe peut être installé de façon logicielle (à distance ou non), ou de façon matérielle (à l'aide d'un dispositif comme une clé USB, par exemple). Il permet à une personne malveillante de récupérer les renseignements personnels de l'utilisateur, comme des mots de passe, des informations bancaires, des données de navigation sur Internet, etc.
+- id: 78
+  fr: facteur d'authentification
+  fr_variants: []
+  en_note: authentication factor
+  definition_fr: Catégorie d'éléments de même nature servant à l' authentification d'un utilisateur.
+  notes_fr: 'Parmi les principaux facteurs d''authentification, on trouve: « ce que l''on sait » (par exemple, un mot de passe), « ce que l''on possède » (par exemple, un appareil mobile), « ce que l''on est » (par exemple, une empreinte digitale). Lorsqu''un système d''authentification nécessite l''utilisation de plus d''un facteur d''authentification, on parle alors d'' authentification à deux facteurs ou d'' authentification multifacteur.'
+- id: 79
+  fr: falsification de requête intersites
+  fr_variants: []
+  en_note: cross-site request forgery
+  definition_fr: Cyberattaque visant à exploiter de manière malveillante un site Web en lui transmettant des commandes non autorisées à partir du compte d'un utilisateur connecté, authentifié et qui dispose des privilèges requis, et ce, sans son consentement.
+  notes_fr: L'utilisateur est généralement piégé lors d'une visite sur un site malveillant contenant un script invisible qui s'exécute automatiquement au chargement de la page. Cet utilisateur s'étant récemment connecté au site Web cible, le script peut transmettre les commandes à son insu puisque les informations d'authentification ont préalablement été saisies et sont envoyées automatiquement au serveur. Une falsification de requête intersites peut notamment être utilisée pour publier des données non autorisées, obtenir des numéros de cartes de crédit ou effectuer des transactions financières frauduleuses. falsification de requête intersites n. f. Le préfixe inter-, dans intersites, se soude à l'élément qui suit. Lorsqu'un adjectif est formé du préfixe inter- et d'un nom, cet adjectif se met au pluriel quand il renvoie à plusieurs entités, même si le nom auquel il se rapporte est singulier.
+- id: 80
+  fr: fermeture de session
+  fr_variants:
+  - déconnexion
+  en_note: logout
+  definition_fr: Opération que doit effectuer un utilisateur pour mettre fin de façon sécuritaire à une session de connexion à un système informatique, à une application ou à un service Web, de sorte qu'un utilisateur non autorisé ne puisse y accéder.
+  notes_fr: ''
+- id: 81
+  fr: fonction de hachage cryptographique
+  fr_variants:
+  - fonction de hachage
+  - fonction de condensation
+  en_note: cryptographic hash function
+  definition_fr: Fonction mathématique qui, appliquée à un ensemble de données de départ, génère un code de hachage.
+  notes_fr: 'La fonction de hachage cryptographique implique que le moindre changement dans les données de départ entraîne une modification importante du code d''arrivée. La longueur du code de hachage obtenu varie selon l'' algorithme de hachage utilisé. Dans le domaine de la cryptomonnaie, la fonction de hachage cryptographique est une fonction intégrale appliquée à divers composants du système: signature de transaction, preuve de travail, arbre de Merkle, etc.'
+- id: 82
+  fr: fuite d'information
+  fr_variants:
+  - fuite de données
+  en_note: information leakage
+  definition_fr: Transmission non autorisée d'informations sensibles à l'insu et au préjudice de l'organisation qui les détient, et qui constitue une atteinte à la confidentialité.
+  notes_fr: Une fuite d'information peut être intentionnelle ou accidentelle.
+- id: 83
+  fr: gestion des privilèges
+  fr_variants:
+  - gestion de privilèges
+  en_note: privilege management
+  definition_fr: Gestion de la création et de la distribution des droits d'accès aux divers comptes utilisateur d'une organisation.
+  notes_fr: L'administrateur responsable de la gestion des privilèges doit également établir les contrôles d'accès qui déterminent les ressources auxquelles peut accéder un compte utilisateur.
+- id: 84
+  fr: hachage
+  fr_variants: []
+  en_note: hashing
+  definition_fr: Opération qui consiste à appliquer une fonction mathématique à un groupe de données de taille variable afin de générer un code unique de taille fixe, que l'on utilisera pour l'authentification et le stockage d'information.
+  notes_fr: Le hachage est notamment utilisé dans le domaine de la cryptomonnaie pour la compression de données relatives aux blocs de transactions à enregistrer sur une chaîne de blocs.
+- id: 85
+  fr: hameçonnage
+  fr_variants:
+  - filoutage
+  - escroquerie par courriel
+  en_note: phishing
+  definition_fr: Technique de fraude fondée sur l'usurpation de l'identité d'une entité légitime et visant à amener une personne à révéler des informations sensibles ou à télécharger un logiciel malveillant à son insu, notamment par l'envoi de messages électroniques ou la diffusion de contenus numériques imitant l'apparence et les signes distinctifs de cette entité.
+  notes_fr: Les moyens employés pour commettre un hameçonnage comprennent notamment le courriel, le texto, la messagerie instantanée, les sites Web contrefaits, les applications frauduleuses ainsi que les codes-barres bidimensionnels redirigeant vers des interfaces trompeuses. Par exemple, un courriel semblant provenir d'une banque connue pourrait inviter le destinataire à mettre à jour son compte en cliquant sur un hyperlien qui le redirige vers une copie conforme du site Web de cette banque, où l'hameçonneur peut récupérer des renseignements susceptibles de servir à détourner des fonds (mot de passe, numéro de carte de crédit, etc.). hameçonnage n. m. Le terme hameçonnage a été proposé par l'Office québécois de la langue française en avril 2004 pour désigner ce concept. Il s'appuie sur une métaphore analogue à celle du terme anglais phishing, qui repose sur l'idée d'utiliser un appât pour attirer des victimes potentielles dans la vaste étendue constituée par Internet. Tout comme pour hameçon,
+    dont le h initial n'est pas un h aspiré, on écrira l'hameçonnage, et non le hameçonnage. En effet, devant un mot commençant par un h muet, on fait l'élision, qui est marquée à l'écrit par l'apostrophe, qui remplace la lettre élidée e. De plus, à l'oral, avec un, des, cet, ces, etc., on fera la liaison. En France, le terme hameçonnage est recommandé officiellement par la Commission d'enrichissement de la langue française (Journal officiel du 14 septembre 2021).
+- id: 86
+  fr: harponnage
+  fr_variants:
+  - hameçonnage ciblé
+  en_note: spear phishing
+  definition_fr: Hameçonnage par lequel sont visés de façon plus précise un nombre très restreint d'internautes, le plus souvent des employés d'une grande société ou d'un organisme gouvernemental, afin de leur soutirer des informations sensibles, ce qui permet ensuite de pénétrer les systèmes informatiques.
+  notes_fr: Les harponneurs peuvent augmenter la vraisemblance du message à l'aide de données spécifiques, comme le nom, le prénom et l'adresse postale de l'internaute. Les messages de harponnage peuvent notamment prendre la forme d'un courrier ou d'une note interne émanant d'un service de l'entreprise ou de l'organisme, et ce, afin d'obtenir des renseignements sur son réseau informatique, à des fins de vol de propriété intellectuelle et d'autres informations sensibles (commerciales ou gouvernementales).
+- id: 87
+  fr: horodatage
+  fr_variants:
+  - horodatation
+  en_note: timestamping
+  definition_fr: Opération consistant à attribuer une marque temporelle précise, incluant la date et l'heure, à un document, à une donnée ou à une intervention.
+  notes_fr: Lorsqu'il est nécessaire que l'horodatage soit certifié, il est généralement fait par un tiers appelé autorité d'horodatage.
+- id: 88
+  fr: identifiant
+  fr_variants: []
+  en_note: identifier
+  definition_fr: Information fournie par une entité, au cours d'une procédure d'identification, pour décliner son identité en tant qu'utilisateur afin d'accéder à un réseau, à un système ou à une application.
+  notes_fr: Pour un système donné, chaque identifiant doit être unique. Il peut s'agir, par exemple, d'une carte bancaire, d'un nom d'utilisateur, d'une adresse de courrier électronique ou d'un numéro de compte. L'identifiant se distingue de l' authentifiant, qui, lui, est fourni pour prouver que l'utilisateur est bien le propriétaire de l'identifiant déclaré.
+- id: 89
+  fr: information confidentielle
+  fr_variants:
+  - donnée confidentielle
+  en_note: confidential information
+  definition_fr: Information qui ne doit être communiquée ou rendue accessible qu'aux personnes et aux entités autorisées.
+  notes_fr: ''
+- id: 90
+  fr: information sensible
+  fr_variants:
+  - donnée sensible
+  - information critique
+  - donnée critique
+  en_note: sensitive information
+  definition_fr: Information confidentielle dont la divulgation, l'altération, la perte ou la destruction sont susceptibles de porter préjudice à la personne ou à l'organisation qu'elle concerne.
+  notes_fr: Les informations sensibles peuvent notamment être de nature nominative, professionnelle, économique, financière, stratégique ou organisationnelle.
+- id: 91
+  fr: installation furtive
+  fr_variants: []
+  en_note: drive-by install
+  definition_fr: Installation de logiciels malveillants qui s'effectue à l'insu d'un internaute lorsqu'il installe un programme, souvent gratuit, qui semble digne de confiance, mais qui est en réalité corrompu.
+  notes_fr: ''
+- id: 92
+  fr: intégrité des données
+  fr_variants:
+  - intégrité
+  en_note: data integrity
+  definition_fr: Propriété des données qui ne subissent aucune altération accidentelle ou non autorisée lors de leur traitement, de leur transmission ou de leur conservation.
+  notes_fr: ''
+- id: 93
+  fr: interface truquée
+  fr_variants:
+  - interface trompeuse
+  en_note: dark pattern
+  definition_fr: Interface d'un site Web ou d'une application mobile conçue pour tromper ou manipuler les utilisateurs, les incitant à prendre des décisions peu éclairées, voire impulsives et contraires à leur intérêt.
+  notes_fr: Par exemple, des options sont présélectionnées; certaines informations sont dissimulées, de sorte qu'elles sont difficilement repérables; lors de l'achat d'un produit ou d'un service, des produits complémentaires comme une garantie ou une assurance sont ajoutés par défaut; des astuces amènent de façon subtile l'utilisateur à souscrire un abonnement sans qu'il l'ait souhaité, etc.
+- id: 94
+  fr: intrusion informatique
+  fr_variants:
+  - cyberintrusion
+  - intrusion
+  - pénétration informatique
+  en_note: computer system intrusion
+  definition_fr: Accès non autorisé à un système informatique ou à un réseau, obtenu en contournant ou en désamorçant les dispositifs de sécurité en place.
+  notes_fr: Une intrusion informatique peut être perpétrée pour diverses raisons, notamment pour modifier ou voler de l'information confidentielle, fausser, contaminer ou détruire les données du système, ou encore exploiter les ressources matérielles. Par ailleurs, un test d'intrusion peut être réalisé afin de détecter les vulnérabilités informatiques d'un système.
+- id: 95
+  fr: jeton d'authentification
+  fr_variants:
+  - jeton de sécurité
+  en_note: authentication token
+  definition_fr: Authentifiant, généralement valide pour une durée limitée, qu'un utilisateur obtient par le biais d'un logiciel d'application ou d'un dispositif de sécurité qu'il a en sa possession.
+  notes_fr: 'Le jeton d''authentification est souvent couplé avec un autre facteur d''authentification: quelque chose que l''utilisateur sait (mot de passe, numéro d''identification personnel) ou quelque chose que l''utilisateur est (donnée biométrique). On parle alors d'' authentification multifacteur.'
+- id: 96
+  fr: jeton d'authentification matériel
+  fr_variants:
+  - jeton de sécurité matériel
+  - jeton matériel
+  - jeton d'authentification
+  - jeton de sécurité
+  en_note: authentication token device
+  definition_fr: Dispositif de sécurité conçu pour être transporté avec soi et qui sert à produire des authentifiants généralement valides pour une durée limitée.
+  notes_fr: 'Le dispositif peut se présenter sous différentes formes: carte, porte-clé, clé USB, etc.'
+- id: 97
+  fr: journalisation
+  fr_variants: []
+  en_note: logging
+  definition_fr: Enregistrement chronologique, dans un fichier ou une base de données, des opérations effectuées dans un système informatique, un programme ou un fichier.
+  notes_fr: La journalisation peut notamment permettre d'effectuer des analyses diverses, de garder des traces des différents utilisateurs et de faciliter le débogage. Elle peut également, dans certains cas, avoir une valeur juridique.
+- id: 98
+  fr: liste de droits d'accès
+  fr_variants:
+  - liste de contrôle d'accès
+  - LCA
+  - liste d'accès
+  - liste des autorisations
+  - table des droits d'accès
+  en_note: access control list
+  definition_fr: Liste des entités autorisées décrivant leur habilitation de sécurité respective.
+  notes_fr: La liste de droits d'accès est enregistrée dans un système informatique, de manière à ce que celui-ci puisse procéder aux vérifications nécessaires à chaque tentative d'accès aux données.
+- id: 99
+  fr: logiciel antivirus
+  fr_variants:
+  - antivirus
+  - logiciel AV
+  - logiciel de protection antivirus
+  en_note: antivirus software
+  definition_fr: Logiciel de sécurité informatique qui procède à l'analyse de données afin de détecter les virus, de bloquer leur intrusion ou de les supprimer d'un système infecté.
+  notes_fr: Les logiciels antivirus comprennent généralement un logiciel de détection de virus, un éradicateur de virus et un logiciel de prévention agissant en amont des tentatives d'infection.
+- id: 100
+  fr: logiciel de rançon
+  fr_variants:
+  - logiciel rançonneur
+  - logiciel d'extorsion
+  - rançongiciel
+  en_note: ransomware
+  definition_fr: Logiciel malveillant qui permet de verrouiller un ordinateur ou d'en chiffrer les données, dans le but d'extorquer de l'argent à l'utilisateur.
+  notes_fr: L'accès aux données ne sera pas nécessairement rendu à l'utilisateur après le versement d'une somme d'argent.
+- id: 101
+  fr: logiciel espion
+  fr_variants:
+  - logiciel-espion
+  - programme espion
+  - espiogiciel
+  - mouchard
+  en_note: spyware
+  definition_fr: Logiciel généralement indétectable qui s'infiltre dans un système informatique lors d'un téléchargement ou d'une installation dans le but d'employer la connexion Internet d'un utilisateur pour recueillir et transmettre ses renseignements personnels à son insu.
+  notes_fr: Les logiciels espions recueillent le plus souvent des renseignements personnels portant sur les intérêts et les habitudes de navigation à des fins commerciales. Les logiciels espions ne sont pas répertoriés dans le système comme des logiciels et ne peuvent donc pas être désinstallés. On peut cependant les repérer et les supprimer à l'aide d'un anti-logiciel espion.
+- id: 102
+  fr: logiciel hôte
+  fr_variants:
+  - programme hôte
+  en_note: host program
+  definition_fr: Logiciel infecté qui, une fois lancé, provoque l'activation et la reproduction d'un virus informatique, le plus souvent de manière indétectable.
+  notes_fr: Le logiciel hôte conserve généralement toutes ses fonctionnalités lorsqu'il est infecté, ce qui rend ardue la détection du virus informatique.
+- id: 103
+  fr: logiciel malveillant
+  fr_variants:
+  - programme malveillant
+  - logiciel pernicieux
+  - maliciel
+  - pourriciel
+  en_note: malicious software
+  definition_fr: Logiciel visant à voler, à altérer ou à détruire des données afin de porter préjudice à leur propriétaire ou de nuire au fonctionnement d'un système informatique.
+  notes_fr: On trouve, parmi les différents types de logiciels malveillants, les vers informatiques, les chevaux de Troie, les bombes logiques et les logiciels espions.
+- id: 104
+  fr: menace active
+  fr_variants: []
+  en_note: active threat
+  definition_fr: Menace informatique dont la réalisation entraîne une modification illicite de l'état du système.
+  notes_fr: La modification non autorisée d'un fichier et l'insertion de faux messages, par exemple, constituent des menaces actives. On oppose généralement les menaces actives aux menaces passives, qui n'ont trait qu'à la confidentialité.
+- id: 105
+  fr: menace informatique
+  fr_variants:
+  - cybermenace
+  - menace
+  en_note: information security threat
+  definition_fr: Événement potentiel ou appréhendé, susceptible de porter atteinte à un système informatique.
+  notes_fr: ''
+- id: 106
+  fr: menace passive
+  fr_variants: []
+  en_note: passive threat
+  definition_fr: Menace informatique dont la réalisation constitue une atteinte à la seule confidentialité, n'entraînant de ce fait aucune modification illicite du système.
+  notes_fr: À titre d'exemples, un coup d'œil indiscret sur un écran affichant des données pour lesquelles aucun droit de lecture n'a été accordé ou encore l'enregistrement non autorisé de données sont des menaces passives. On oppose généralement les menaces passives aux menaces actives, qui concernent plutôt l'intégrité des données.
+- id: 107
+  fr: modèle à vérification systématique
+  fr_variants: []
+  en_note: zero trust model
+  definition_fr: Modèle de sécurité par lequel tous les usagers, programmes ou systèmes qui tentent de se connecter au réseau d'une organisation doivent être systématiquement authentifiés et autorisés.
+  notes_fr: Le modèle à vérification systématique, en accordant aux utilisateurs uniquement l'accès aux ressources dont ils ont spécifiquement besoin, améliore la gestion des accès et la sécurisation des applications, de même qu'il offre une performance optimisée. modèle à vérification systématique n. m. Le terme modèle à vérification systématique a été proposé par l'Office québécois de la langue française en décembre 2019 pour désigner ce concept.
+- id: 108
+  fr: mot de passe
+  fr_variants: []
+  en_note: password
+  definition_fr: Chaîne de caractères associée à un compte, que le titulaire doit entrer lors de la procédure d'accès afin de s'authentifier.
+  notes_fr: 'Le mot de passe est le plus souvent couplé à un nom d''utilisateur ou à une carte informatique. Un mot de passe est réputé plus efficace lorsqu''il comporte des lettres majuscules et minuscules, des chiffres et des caractères spéciaux. On distingue deux types de mots de passe: le mot de passe statique et le mot de passe dynamique.'
+- id: 109
+  fr: mot de passe dynamique
+  fr_variants:
+  - mot de passe à usage unique
+  en_note: dynamic password
+  definition_fr: Mot de passe ne pouvant être utilisé qu'une seule fois, qui est généré par un algorithme sur un appareil informatique auquel seul l'utilisateur habilité a accès.
+  notes_fr: Le mot de passe dynamique est le plus souvent utilisé pour l' authentification à deux facteurs.
+- id: 110
+  fr: mot de passe dynamique fondé sur le temps
+  fr_variants:
+  - temps
+  - mot de passe dynamique temporel
+  en_note: time-based one-time password
+  definition_fr: Mot de passe dynamique temporaire obtenu à partir d'une fonction de hachage cryptographique combinant une clé unique ainsi qu'une estampille temporelle, et qui se renouvelle à intervalles réguliers.
+  notes_fr: Le mot de passe dynamique fondé sur le temps est généralement valide pendant une minute et peut être généré même en étant hors ligne. mot de passe dynamique fondé sur le
+- id: 111
+  fr: mot de passe statique
+  fr_variants: []
+  en_note: static password
+  definition_fr: Mot de passe qu'un utilisateur doit entrer lors de chaque procédure d'accès à son compte afin de s'authentifier.
+  notes_fr: Contrairement au mot de passe dynamique, le mot de passe statique associé à un compte est généralement valide pendant une certaine période ou jusqu'à ce que le titulaire le change.
+- id: 112
+  fr: mystification
+  fr_variants:
+  - incitation à la faute
+  en_note: spoofing
+  definition_fr: Technique de violation de la sécurité informatique, qui amène une entité à se livrer à un acte préjudiciable pour elle-même ou pour son organisation, en lui faisant croire qu'elle est en communication avec un système informatique légitime ou avec une personne autorisée.
+  notes_fr: La mystification vise, le plus souvent, à obtenir de l'information pour laquelle aucun accès n'a été accordé, en amenant un utilisateur légitime détenant un accès privilégié à fournir malgré lui son mot de passe. Cette technique frauduleuse recourt notamment à l'usurpation d'adresse IP ou à l'usurpation d'adresse électronique.
+- id: 113
+  fr: nom d'utilisateur
+  fr_variants:
+  - nom utilisateur
+  - ID utilisateur
+  en_note: username
+  definition_fr: Identifiant consistant en une chaîne de caractères, attribué à un utilisateur ou choisi par lui et permettant de le distinguer des autres utilisateurs d'un système.
+  notes_fr: Par exemple, dans une adresse de courrier électronique, la partie qui précède le a commercial constitue un nom d'utilisateur.
+- id: 114
+  fr: numéro d'identification personnel
+  fr_variants:
+  - NIP
+  en_note: personal identification number
+  definition_fr: Authentifiant prenant la forme d'un code numérique.
+  notes_fr: En Europe francophone, on emploie aussi le sigle anglais PIN, seul ou dans code PIN, pour désigner ce concept.
+- id: 115
+  fr: ordinateur zombie
+  fr_variants:
+  - machine zombie
+  - zombie
+  en_note: zombie computer
+  definition_fr: Ordinateur ayant été compromis par un logiciel malveillant, qui sert de relais pour l'envoi massif de pourriels ou qui participe à des cyberattaques à l'insu de son propriétaire.
+  notes_fr: Les ordinateurs zombies cherchent également à infecter d'autres ordinateurs, de manière à créer un réseau d'ordinateurs zombies aptes à lancer des cyberattaques d'envergure, par exemple des attaques par déni de service distribué.
+- id: 116
+  fr: ouverture de session
+  fr_variants:
+  - connexion
+  en_note: login
+  definition_fr: Procédure consistant à fournir ses données d'accès afin d'utiliser un système informatique, une application ou un service Web.
+  notes_fr: Les données d'accès à fournir sont un identifiant (par exemple, un nom d'utilisateur ) et un authentifiant (par exemple, un mot de passe ).
+- id: 117
+  fr: paiement sécurisé
+  fr_variants: []
+  en_note: secure payment
+  definition_fr: Paiement effectué en ligne sur un site sécurisé qui utilise un protocole de sécurité assurant le chiffrement des données afin de conserver leur confidentialité.
+  notes_fr: ''
+- id: 118
+  fr: pare-feu
+  fr_variants: []
+  en_note: firewall
+  definition_fr: Système de sécurité conçu pour filtrer les flux de données entre un réseau et un autre réseau de confiance moindre, le plus souvent Internet, selon une politique d'accès préétablie.
+  notes_fr: 'Les pare-feu peuvent prendre différentes formes selon les besoins de protection. En effet, ils peuvent notamment être constitués par un ou plusieurs logiciels de sécurité hébergés sur un ordinateur de bureau, par exemple, ou encore par un ensemble de matériels et de logiciels spécialement conçu pour la protection d''un réseau de grande envergure. pare-feu n. m. recommandé par l''OQLF coupe-feu n. m. recommandé par l''OQLF Au pluriel, on écrira: des pare-feu, des coupe-feu, selon la graphie traditionnelle, et des pare-feux, des coupe-feux, selon la graphie rectifiée. Voir, à ce sujet, l''article Rectifications liées au pluriel des mots composés de la Banque de dépannage linguistique. On trouve aussi, assez rarement, les termes barrière de sécurité et garde-barrière. En France, les termes pare-feu et barrière de sécurité sont recommandés officiellement par la Commission d''enrichissement de la langue française (Journal officiel du 30 avril 2022). firewall'
+- id: 119
+  fr: passerelle sécurisée d'accès au nuage
+  fr_variants: []
+  en_note: cloud access security broker
+  definition_fr: Logiciel agissant à titre d'intermédiaire entre l'utilisateur et le nuage informatique d'un service infonuagique, qui vérifie que chaque tentative d'accès à celui-ci est conforme aux politiques de sécurité du service.
+  notes_fr: La passerelle sécurisée d'accès au nuage est notamment utilisée pour appliquer automatiquement des règlements et des politiques de confidentialité des données; assurer une gestion et un contrôle des identifiants, des authentifiants et des fichiers partagés; prévenir les fuites d'information (à l'aide d'une méthode d'avertissement ou de chiffrement, par exemple). passerelle sécurisée d'accès au nuage n. f. Le terme passerelle sécurisée d'accès au nuage a été proposé en juillet 2021 par l'Office québécois de la langue française pour désigner ce concept.
+- id: 120
+  fr: pixel espion
+  fr_variants:
+  - pixel invisible
+  - image invisible
+  en_note: Web bug
+  definition_fr: Image le plus souvent transparente, de la taille d'un pixel et dont le chargement, lors de la visite d'un site Web ou de l'ouverture du courrier électronique, provoque une requête sur un serveur tiers visant à collecter des informations à l'insu de l'internaute.
+  notes_fr: Le pixel espion permet notamment de recueillir des données concernant le système d'exploitation utilisé, le temps de lecture, les actions réalisées sur un site Web, le fournisseur de services Internet et la localisation. Le pixel espion fonctionne en tandem avec les témoins. Le gestionnaire d'un site Web ou l'expéditeur d'un courrier électronique y intègre le pixel espion au moyen d'une chaîne de code HTML qui contient un lien externe vers un serveur.
+- id: 121
+  fr: placement de publicité malveillante
+  fr_variants: []
+  en_note: malicious advertising
+  definition_fr: Utilisation de l'espace publicitaire des sites Web afin de mettre en ligne des publicités malveillantes visant à propager un logiciel malveillant.
+  notes_fr: Le placement de publicité malveillante peut être conçu pour entrer en action dès le chargement de la publicité, ou encore seulement lorsqu'un utilisateur clique sur la publicité. placement de publicité malveillante n. m. Le terme placement de publicité malveillante a été proposé par l'Office québécois de la langue française en décembre 2020 pour désigner ce concept. malvertising
+- id: 122
+  fr: plan de continuité d'activité
+  fr_variants:
+  - PCA
+  - plan de continuité des activités
+  - plan de continuité des affaires
+  - plan de continuité d'exploitation
+  - PCE
+  en_note: business continuity plan
+  definition_fr: Ensemble des mesures visant à assurer le maintien des services essentiels selon les principaux scénarios d'indisponibilité des ressources informatiques.
+  notes_fr: Le plan de continuité d'activité doit permettre de prévoir la majorité des circonstances entraînant l'arrêt de l'exploitation des ressources informatiques lors de crises, de même que toutes les mesures palliatives et curatives applicables à chacune de celles-ci. Le plan de continuité d'activité est une composante essentielle du plan de sécurité informatique.
+- id: 123
+  fr: plan de reprise après sinistre
+  fr_variants:
+  - PRS
+  - plan antisinistre
+  - plan anticatastrophe
+  en_note: disaster recovery plan
+  definition_fr: Plan dans lequel sont prévues les différentes étapes nécessaires au transfert et à la reprise graduelle des activités d'une organisation en cas de sinistre informatique.
+  notes_fr: Un plan de reprise après sinistre prévoit généralement le transfert progressif, sur une période déterminée, de l'exploitation dans un centre de secours. En effet, le nombre d'applications devenant critiques augmente au fur et à mesure que passe le temps d'indisponibilité des ressources.
+- id: 124
+  fr: plan de sauvegarde des données
+  fr_variants:
+  - plan de sauvegarde
+  en_note: data backup plan
+  definition_fr: Ensemble de règles précises ayant trait à la sauvegarde informatique des fichiers, particulièrement en vue d'une restauration rapide après un sinistre informatique.
+  notes_fr: Le plan de sauvegarde présente l'ensemble des procédures de sauvegarde concernant les fichiers stratégiques de même que la périodicité, le lieu et la durée de stockage des copies de sauvegarde.
+- id: 125
+  fr: point de restauration
+  fr_variants:
+  - point de reprise
+  - point de contrôle
+  - point de rétablissement
+  - point de cohérence
+  en_note: restore point
+  definition_fr: Point d'un programme en cours d'exécution ou d'un système d'exploitation à partir duquel la restauration pourra être effectuée si une erreur humaine ou une défaillance du système entraîne l'interruption des opérations.
+  notes_fr: ''
+- id: 126
+  fr: politique de sécurité informatique
+  fr_variants:
+  - politique de sécurité
+  en_note: computer security policy
+  definition_fr: Énoncé général émanant de la direction d'une organisation, et indiquant la ligne de conduite adoptée relativement à la sécurité informatique, à sa mise en œuvre et à sa gestion.
+  notes_fr: ''
+- id: 127
+  fr: porte dérobée
+  fr_variants:
+  - trappe
+  - porte dissimulée
+  en_note: backdoor
+  definition_fr: Accès caché à un programme prévu pour les tests et la maintenance, ou ajouté de manière malveillante a posteriori, et qui permet le contournement des mécanismes de sécurité.
+  notes_fr: ''
+- id: 128
+  fr: posture en matière de sécurité
+  fr_variants:
+  - posture de sécurité
+  en_note: security posture
+  definition_fr: Situation générale d'une organisation en ce qui a trait à la sécurité, tant logicielle que physique, de ses systèmes d'information.
+  notes_fr: Une organisation sera en plus ou moins bonne posture pour assurer l'intégrité, la disponibilité et la confidentialité de ses systèmes d'information, selon qu'elle aura adopté une politique de sécurité, qu'elle aura élaboré une stratégie en matière de sécurité et qu'elle aura instauré un ensemble de mesures permettant d'atteindre le niveau de sécurité souhaité.
+- id: 129
+  fr: pot de miel
+  fr_variants:
+  - piège à pirates
+  - piège à pirate
+  en_note: honeypot
+  definition_fr: Système ou réseau informatique volontairement vulnérable et faisant office de leurre, destiné à attirer les pirates informatiques afin d'analyser leurs méthodes d'attaque, de les identifier ainsi que de les détourner des ressources informatiques réelles.
+  notes_fr: Les communications établies avec un pot de miel sont considérées comme suspectes puisque les utilisateurs légitimes n'ont aucune raison d'y accéder.
+- id: 130
+  fr: preuve à divulgation nulle de connaissance
+  fr_variants:
+  - connaissance
+  en_note: zero-knowledge proof
+  definition_fr: Protocole interactif permettant à une entité de prouver à un tiers qu'une proposition est vraie sans toutefois en révéler quoi que ce soit.
+  notes_fr: Par exemple, une entreprise d'audit pourrait avoir recours à la preuve à divulgation nulle de connaissance afin d'évaluer la santé financière d'une entreprise, lors d'une acquisition, sans que cette dernière ait à transmettre des informations sensibles. La preuve à divulgation nulle de connaissance est notamment utilisée en cryptographie, en assurance ainsi que pour la cryptomonnaie. preuve à divulgation nulle de
+- id: 131
+  fr: prime de bogues
+  fr_variants:
+  - prime aux bogues
+  en_note: bug bounty
+  definition_fr: Récompense, généralement pécuniaire, remise par une organisation à une personne qui détecte un bogue ou une vulnérabilité informatique dans l'un de ses produits.
+  notes_fr: L'offre de primes de bogues est une forme d'externalisation ouverte. Le montant de la prime est souvent fixé selon la gravité de la menace relevée.
+- id: 132
+  fr: principe de privilège minimal
+  fr_variants:
+  - principe de droit d'accès minimal
+  - principe de moindre privilège
+  - principe du moindre privilège
+  en_note: principle of least privilege
+  definition_fr: Principe selon lequel un compte utilisateur ne doit avoir que les droits d'accès nécessaires à la réalisation de ses tâches.
+  notes_fr: ''
+- id: 133
+  fr: privilège d'accès
+  fr_variants: []
+  en_note: access privilege
+  definition_fr: Droit d'accès particulier généralement réservé à des entités ayant la responsabilité de la protection et de la gestion des systèmes d'information.
+  notes_fr: Le privilège d'accès peut être accordé à une personne, comme l'administrateur de système, afin qu'elle travaille à maintenir la sécurité des données et la confidentialité des informations.
+- id: 134
+  fr: programme de correction
+  fr_variants:
+  - correcteur
+  en_note: patcher program
+  definition_fr: Programme qui applique un correctif à un logiciel afin d'y corriger une erreur, un dysfonctionnement, ou d'en effectuer une mise à jour.
+  notes_fr: ''
+- id: 135
+  fr: protection autonome d'application
+  fr_variants: []
+  en_note: application shielding
+  definition_fr: Ensemble des techniques visant à protéger un logiciel d'application contre les environnements d'exécution non sécurisés et les vulnérabilités logicielles en rendant le code plus résistant aux intrusions, aux altérations ainsi qu'à l'ingénierie inverse.
+  notes_fr: Le brouillage et le chiffrement sont des exemples de protection autonome d'application. protection autonome d'application n. f. Le terme protection autonome d'application a été proposé par l'Office québécois de la langue française en 2019 pour désigner ce concept.
+- id: 136
+  fr: protocole de sécurité
+  fr_variants: []
+  en_note: security protocol
+  definition_fr: Protocole de communication qui permet l'échange de données chiffrées au cours d'une liaison sécurisée.
+  notes_fr: Les protocoles TLS, HTTPS et WPA3 sont des exemples de protocoles de sécurité.
+- id: 137
+  fr: protocole TLS
+  fr_variants:
+  - transport
+  en_note: Transport Layer Security protocol
+  definition_fr: Protocole utilisant des algorithmes de chiffrement pour assurer l'authenticité et la confidentialité des échanges de données, le plus souvent sur le Web.
+  notes_fr: Le protocole TLS est une technologie qui a remplacé le protocole SSL dans les serveurs sécurisés. On constate cependant que le terme protocole SSL est parfois utilisé pour désigner la nouvelle technologie.
+- id: 138
+  fr: publicité malveillante
+  fr_variants: []
+  en_note: malicious advertisement
+  definition_fr: Publicité en ligne infectée par un logiciel malveillant.
+  notes_fr: Si certaines catégories de sites Web semblent plus propices à contenir des publicités malveillantes, ces dernières peuvent également se trouver sur des sites qui semblent dignes de confiance, ou encore dans les espaces publicitaires des moteurs de recherche.
+- id: 139
+  fr: reconnaissance faciale
+  fr_variants: []
+  en_note: facial recognition
+  definition_fr: Technique d'identification biométrique reposant sur l'analyse des principales caractéristiques physionomiques du visage à partir de photos ou de vidéos.
+  notes_fr: Les logiciels de reconnaissance faciale fonctionnent à partir de l'analyse de caractéristiques physionomiques telles que la distance entre les yeux, la taille de la bouche, la forme des oreilles, l'angle du menton et la longueur du nez. La reconnaissance faciale est le plus souvent utilisée pour déverrouiller un appareil informatique, mais elle a également plusieurs autres applications, notamment en vidéosurveillance, en domotique, en intelligence artificielle, en marketing ainsi que sur les réseaux sociaux.
+- id: 140
+  fr: redondance
+  fr_variants: []
+  en_note: redundancy
+  definition_fr: Duplication d'information ou de matériel essentiel en vue de pallier une éventuelle défaillance et d'assurer la continuité du fonctionnement d'un service ou d'un système.
+  notes_fr: La redondance en sécurité informatique peut s'appliquer aussi bien à un centre informatique qu'à des éléments d'information, à du matériel, à des installations de sécurité, à des procédures et aux éléments vitaux d'un système informatique.
+- id: 141
+  fr: refus d'accès
+  fr_variants: []
+  en_note: denial of access
+  definition_fr: Fait pour un système informatique de refuser à une entité l'accès à des données.
+  notes_fr: Généralement, une entité se voit refuser un accès lorsque la procédure d'authentification n'a pas été respectée (par exemple, champ de données resté vide, échec du test captcha ) ou lorsqu'un identifiant ou un authentifiant ne correspond pas à la valeur de référence dans le système.
+- id: 142
+  fr: renseignement personnel
+  fr_variants: []
+  en_note: personal information
+  definition_fr: Renseignement propre à une personne physique, qui permet de l'identifier directement ou indirectement.
+  notes_fr: Le renseignement personnel correspond par exemple à un nom, une adresse physique ou électronique, un numéro de téléphone, une date de naissance, un numéro d'assurance sociale, une plaque d'immatriculation, des photos, des empreintes digitales, un appel passé sur un téléphone intelligent, une connexion à Internet, un historique médical, des transactions financières, etc. Un individu peut être identifié directement, à l'aide d'un renseignement personnel concret comme son nom, ou indirectement en établissant son profil, à l'aide d'un renseignement personnel plus abstrait comme un critère socioéconomique, psychologique ou idéologique. renseignement personnel n. m. pl. donnée personnelle n. f. pl. donnée à caractère personnel n. f. pl. DCP n. f. pl. Les termes renseignement personnel, donnée personnelle, donnée à caractère personnel et information personnelle identifiable sont le plus souvent employés au pluriel. information personnelle identifiable n. f. pl. Certains pays ou organismes
+    internationaux établissent une distinction entre les termes renseignement personnel et information personnelle identifiable, dans laquelle le second renvoie spécifiquement à de l'information qui permet d'identifier directement un individu. Cette distinction ne se reflète cependant pas dans la législation canadienne où l'on n'emploie que renseignement personnel, que l'information permette d'identifier directement ou indirectement un individu.
+- id: 143
+  fr: reprise sur sinistre
+  fr_variants:
+  - reprise après sinistre
+  - RS
+  - rétablissement après catastrophe
+  - RC
+  - reprise après catastrophe
+  en_note: disaster recovery
+  definition_fr: Reprise des activités informatiques d'une organisation à la suite d'un sinistre informatique les ayant dégradées ou en ayant entraîné l'interruption.
+  notes_fr: ''
+- id: 144
+  fr: réseau d'ordinateurs zombies
+  fr_variants:
+  - réseau de zombies
+  - réseau zombie
+  en_note: botnet
+  definition_fr: Réseau d'ordinateurs infectés par un logiciel malveillant, qui est utilisé afin de mener des cyberattaques coordonnées et anonymes à l'insu des utilisateurs.
+  notes_fr: Contrôlés à distance, les ordinateurs zombies du réseau peuvent par exemple mener une attaque par déni de service distribué.
+- id: 145
+  fr: réseau privé virtuel
+  fr_variants:
+  - RPV
+  - réseau virtuel privé
+  - RVP
+  en_note: virtual private network
+  definition_fr: Canal de communication privé dont les extrémités sont mutuellement authentifiées, utilisant l'infrastructure d'un réseau public, le plus souvent Internet, afin de transmettre des données protégées grâce à l'utilisation de techniques de chiffrement.
+  notes_fr: Les réseaux privés virtuels sont par exemple utilisés pour le télétravail ou pour relier des bureaux distants par Internet afin de transmettre des informations confidentielles.
+- id: 146
+  fr: responsable de la sécurité de l'information
+  fr_variants:
+  - DSI
+  en_note: chief information security officer
+  definition_fr: Personne qui, dans une entreprise ou un organisme, est chargée de la gestion et de la coordination de tous les aspects de la sécurité de l'information, principalement numérique.
+  notes_fr: Dans la plupart des cas, le responsable de la sécurité de l'information fait partie de l'équipe de cadres supérieurs. Son rôle consiste notamment à mettre au point, à appliquer et à communiquer les politiques et directives concernant la sécurité de l'information, à assurer la sécurité de systèmes d'information et à gérer les éventuelles situations d'urgence. Souvent, il supervise une équipe d'experts et fournit des conseils, de l'aide, des renseignements et de la formation à toutes les personnes touchées par la sécurité de l'information. responsable de la sécurité de l'information n. m. ou f. RSI n. m. ou f. directeur de la sécurité de l'information
+- id: 147
+  fr: risque informatique
+  fr_variants:
+  - risque
+  en_note: information technology risk
+  definition_fr: Probabilité plus ou moins grande de voir une menace informatique se transformer en événement réel entraînant une perte.
+  notes_fr: Les risques informatiques peuvent être d'origine naturelle ou humaine, accidentelle ou intentionnelle.
+- id: 148
+  fr: sauvegarde de données
+  fr_variants:
+  - sauvegarde informatique
+  - sauvegarde
+  en_note: backup
+  definition_fr: Opération qui consiste à copier, généralement sur un support informatique externe, les données mises en mémoire afin de permettre leur restauration en cas de suppression ou de corruption.
+  notes_fr: La sauvegarde informatique s'effectue le plus souvent sur un support informatique tel qu'un disque optique, une clé USB ou un disque dur externe, et parfois sur une partition.
+- id: 149
+  fr: schéma de déverrouillage
+  fr_variants:
+  - motif de déverrouillage
+  - schéma de verrouillage
+  - motif de verrouillage
+  en_note: pattern lock
+  definition_fr: Authentifiant prenant la forme d'un schéma tracé à l'écran et permettant d'accéder au contenu et aux fonctions d'un appareil électronique.
+  notes_fr: L'authentification par un schéma de déverrouillage est souvent utilisée sur une tablette électronique ou sur un téléphone cellulaire, par exemple. Le schéma est généralement tracé en reliant entre eux des points disposés de la même façon que les chiffres d'un pavé numérique.
+- id: 150
+  fr: sécurisation des données
+  fr_variants: []
+  en_note: data securisation
+  definition_fr: Ensemble de méthodes et de techniques visant à améliorer la sécurité des données afin d'éviter leur manipulation par des personnes non autorisées, leur perte ou leur détérioration accidentelle ou intentionnelle.
+  notes_fr: L' authentification, le chiffrement, l'automatisation des sauvegardes de données et les signatures numériques font partie des méthodes et techniques de sécurisation des données, notamment dans le contexte du commerce électronique.
+- id: 151
+  fr: sécurisation dès la conception
+  fr_variants: []
+  en_note: security by design
+  definition_fr: Approche de la conception logicielle dans laquelle les questions relatives à la sécurité informatique sont abordées dès les premières étapes du cycle de vie du développement logiciel.
+  notes_fr: Dans cette approche, le recours au principe de privilège minimal ou à la revue de code est planifié en amont du processus de conception, plutôt qu'en aval.
+- id: 152
+  fr: sécurité de l'information
+  fr_variants: []
+  en_note: information security
+  definition_fr: Ensemble de mesures mises en place pour assurer la protection des informations selon le niveau de confidentialité, d'intégrité et de disponibilité jugé nécessaire.
+  notes_fr: La sécurité informatique constitue un aspect important de la sécurité de l'information.
+- id: 153
+  fr: sécurité des terminaux
+  fr_variants:
+  - protection des terminaux
+  en_note: endpoint security
+  definition_fr: Ensemble de solutions informatiques implanté sur les terminaux pouvant se connecter à un réseau local via Internet, afin de le protéger des intrusions.
+  notes_fr: Les logiciels antivirus, les anti-logiciels malveillants et les pare-feu font partie des solutions de sécurité des terminaux.
+- id: 154
+  fr: sécurité informatique
+  fr_variants:
+  - sécurité des systèmes d'information
+  - SSI
+  - sécurité des systèmes informatiques
+  en_note: information technology security
+  definition_fr: Ensemble de mesures de sécurité mises en place en vue d'assurer la protection des biens informatiques et des ressources informationnelles qu'ils contiennent.
+  notes_fr: Les mesures peuvent découler de la sécurité physique, de la sécurité logique ou de la sécurité administrative, par exemple.
+- id: 155
+  fr: sécurité Internet
+  fr_variants:
+  - cybersécurité
+  - sécurité en ligne
+  en_note: Internet security
+  definition_fr: Ensemble des mesures de sécurité informatique appliquées aux données qui passent par le réseau Internet.
+  notes_fr: ''
+- id: 156
+  fr: sécurité logique
+  fr_variants:
+  - sécurité logicielle
+  en_note: logical security
+  definition_fr: Ensemble des procédures et des moyens logiciels permettant d'assurer la confidentialité, la disponibilité et l'intégrité des données et des opérations informatiques.
+  notes_fr: ''
+- id: 157
+  fr: sécurité physique
+  fr_variants: []
+  en_note: physical security
+  definition_fr: Ensemble des procédures et des moyens physiques permettant d'assurer la protection du matériel informatique et de son environnement contre toute forme de menace, accidentelle ou volontaire.
+  notes_fr: La sécurité physique concerne aussi bien le centre informatique et son périmètre que le matériel de servitude (alimentation électrique, climatisation, aération, etc.) et l'équipement informatique (écrans, serveurs, ordinateurs, etc.).
+- id: 158
+  fr: serveur mandataire
+  fr_variants:
+  - mandataire
+  en_note: proxy server
+  definition_fr: Serveur faisant office d'intermédiaire entre un réseau local et d'autres serveurs, généralement des serveurs Web, permettant ainsi à des données de sortir du réseau local et d'y entrer, sans mettre en danger la sécurité du réseau.
+  notes_fr: Un serveur cache est un type de serveur mandataire. serveur mandataire n. m. recommandé par l'OQLF
+- id: 159
+  fr: serveur mandataire d'application
+  fr_variants:
+  - serveur mandataire applicatif
+  - mandataire d'application
+  - mandataire applicatif
+  en_note: application proxy server
+  definition_fr: Serveur mandataire destiné à servir d'intermédiaire pour une application en particulier, ou un ensemble d'applications, le plus souvent sur Internet.
+  notes_fr: ''
+- id: 160
+  fr: serveur sécurisé
+  fr_variants: []
+  en_note: secure server
+  definition_fr: Serveur qui permet, grâce au chiffrement, d'assurer la confidentialité et la sécurité des informations qui y transitent.
+  notes_fr: Les serveurs sécurisés s'appuient sur un protocole qui assure la sécurisation des échanges d'informations, tel le protocole TLS. Ils sont notamment utilisés pour les transactions financières et commerciales sur le Web. serveur sécurisé n. m. S'il est utile de préciser qu'il s'agit d'un serveur Web ou d'un serveur Internet, on emploiera les termes serveur Web sécurisé ou serveur Internet sécurisé.
+- id: 161
+  fr: service de non-répudiation
+  fr_variants:
+  - non-répudiation
+  en_note: non-repudiation service
+  definition_fr: Service fournissant la preuve qu'une personne ou une entité a reçu ou émis un message, ou qu'une action ou une transaction a eu lieu.
+  notes_fr: La preuve, généralement basée sur une signature unique ainsi que sur l' horodatage, permet notamment à une organisation de se prémunir contre les utilisateurs de mauvaise foi qui auraient envoyé ou reçu un message et affirmeraient le contraire, ou de déterminer la cause d'un évènement néfaste.
+- id: 162
+  fr: signature électronique
+  fr_variants: []
+  en_note: electronic signature
+  definition_fr: Acte par lequel une personne exprime son consentement à l'égard d'un document à l'aide d'un moyen électronique.
+  notes_fr: 'Par extension, le terme signature électronique désigne également la preuve numérique de ce consentement. Les moyens utilisés pour une signature électronique peuvent notamment être: une signature manuscrite numérisée, une case à cocher dans un courriel sécurisé ou un numéro d''identification personnel. Au Québec, tout moyen établissant un lien entre un individu et un document a la même valeur juridique qu''une signature manuscrite sur un document papier; ainsi une signature électronique satisfait aux exigences du Code civil du Québec. On distingue la signature électronique de la signature numérique, qui correspond plutôt à un procédé cryptographique de vérification de l''identité de l''expéditeur et d''assurance de l''intégrité des données d''un document. signature électronique n. f. recommandé par l''OQLF e-signature L''emprunt à l''anglais e-signature ne convient pas. En effet, en français, électronique ne peut être abrégé en e-, comme c''est le cas pour l''anglais electronic.
+    En outre, en français, les éléments qui caractérisent un nom sont le plus souvent postposés à celui-ci. Voir, à ce sujet, la recommandation générale d''usage Équivalents français à donner au préfixe anglais e-.'
+- id: 163
+  fr: signature numérique (1)
+  fr_variants: []
+  en_note: digital signature
+  definition_fr: Procédé cryptographique par lequel un bloc de données généralement chiffrées à l'aide d'un algorithme à clé publique est joint à un document électronique afin d'identifier son expéditeur, d'assurer l'intégrité des données et d'en garantir la non- répudiation.
+  notes_fr: On distingue la signature numérique de la signature électronique, qui est l'acte par lequel une personne exprime son consentement à l'aide d'un moyen électronique. signature numérique n. f. recommandé par l'OQLF signature digitale Le terme signature digitale est un calque de l'anglais. En français, l'adjectif digital signifie « relatif aux doigts », alors que l'anglais digital vient de digit, qui veut dire « nombre », et se traduit en français par numérique. Voir, à ce sujet, l'article Emploi déconseillé de l'emprunt digital de la Banque de dépannage linguistique.
+- id: 164
+  fr: signature numérique (2)
+  fr_variants:
+  - signature électronique cryptée
+  - signature cryptographique
+  en_note: digital signature
+  definition_fr: Résultat du procédé cryptographique de vérification de l'authenticité du signataire et d'assurance de l'intégrité et de la non- répudiation des données d'un document, qui constitue une preuve de consentement. signature numérique n. f. recommandé par l'OQLF
+  notes_fr: ''
+- id: 165
+  fr: sinistre informatique
+  fr_variants: []
+  en_note: computer disaster
+  definition_fr: Événement grave d'origine naturelle ou humaine, accidentelle ou intentionnelle, occasionnant des pertes et des dommages importants aux systèmes informatiques d'une organisation ou d'un individu.
+  notes_fr: Les sinistres informatiques se déclinent en sinistre matériel et sinistre immatériel. sinistre informatique n. m. Le terme sinistre, dans sinistre informatique, revêt un sens technique. Il réfère à un événement catastrophique pouvant être couvert par une assurance. désastre informatique Le terme désastre informatique, calqué sur l'anglais computer disaster, est déconseillé parce que son sens ne correspond pas à celui du concept à l'étude. En effet, un désastre informatique est généralement entendu comme un raté lié à la mise sur pied d'un système informatique ou à l'implantation d'un programme.
+- id: 166
+  fr: site sécurisé
+  fr_variants:
+  - site Web sécurisé
+  en_note: secure site
+  definition_fr: Site Web doté d'un protocole de sécurité, qui permet, grâce au chiffrement des données, d'assurer la confidentialité des informations qui y transitent.
+  notes_fr: On reconnaît souvent un site sécurisé à la présence d'une image de cadenas fermé près de la barre d'adresse. De plus, l'adresse URL d'un site sécurisé commence habituellement par https au lieu de http. Les sites Web permettant d'effectuer des transactions commerciales ou financières sont généralement des sites sécurisés.
+- id: 167
+  fr: surchiffrement
+  fr_variants:
+  - chiffrement multiple
+  en_note: multiple encryption
+  definition_fr: Procédé cryptographique qui consiste à chiffrer une donnée à plusieurs reprises, généralement en utilisant différentes clés cryptographiques ou différents algorithmes de chiffrement.
+  notes_fr: Lorsqu'une donnée est chiffrée à deux reprises, on parle plus précisément de double chiffrement.
+- id: 168
+  fr: système cryptographique
+  fr_variants:
+  - système de cryptographie
+  - cryptosystème
+  - système de chiffrement
+  - système de cryptage
+  en_note: cryptography system
+  definition_fr: Ensemble d'instruments, de documents et de techniques associées permettant le chiffrement et le déchiffrement des données selon un algorithme de chiffrement particulier.
+  notes_fr: 'De façon générale, un système cryptographique est satisfaisant, pour une application donnée, s''il répond à trois conditions fondamentales: la simplicité du chiffrement et du déchiffrement; la difficulté d''utilisation des clés de chiffrement pour les non-initiés; l''absence de liens entre la confidentialité de l''algorithme de chiffrement et le chiffrement lui-même.'
+- id: 169
+  fr: système cryptographique à clé publique
+  fr_variants:
+  - cryptosystème à clé publique
+  - cryptosystème asymétrique
+  - système à clé publique
+  - système asymétrique
+  en_note: public-key cryptographic system
+  definition_fr: Système cryptographique faisant appel à une biclé pour le chiffrement et le déchiffrement d'un message. système cryptographique à clé publique
+  notes_fr: ''
+- id: 170
+  fr: système cryptographique à clé secrète
+  fr_variants:
+  - cryptosystème à clé secrète
+  - cryptosystème symétrique
+  - cryptosystème à clé unique
+  en_note: secret-key cryptographic system
+  definition_fr: Système cryptographique qui fait appel à une clé secrète pour le chiffrement et le déchiffrement d'un message. système cryptographique à clé secrète
+  notes_fr: ''
+- id: 171
+  fr: système d'authentification biométrique
+  fr_variants:
+  - système d'identification biométrique
+  en_note: biometric authentication system
+  definition_fr: Système permettant de vérifier, par la captation d'une donnée biométrique, l'identité d'une personne.
+  notes_fr: Les systèmes d'authentification biométrique comportent notamment un dispositif servant à mesurer un attribut biométrique (par exemple l'empreinte digitale, l'iris ou la voix) et une base de données de référence. système d'authentification biométrique
+- id: 172
+  fr: système de détection d'intrusion
+  fr_variants:
+  - SDI
+  - système de détection d'intrusions
+  - système de détection des intrusions
+  - système IDS
+  - IDS
+  en_note: intrusion detection system
+  definition_fr: Système combinant logiciel et matériel, qui permet de détecter en temps réel les tentatives d'intrusion sur un réseau interne ou sur un ordinateur hôte afin d'en alerter les administrateurs.
+  notes_fr: 'Deux méthodes sont principalement utilisées par les systèmes de détection d''intrusion: la reconnaissance de signatures et la détection d''anomalies. La reconnaissance de signatures est une approche consistant à rechercher dans l''activité de l''élément surveillé les signatures (ou empreintes) d''attaques connues. Pour sa part, la détection d''anomalies se fait grâce à l''analyse de statistiques du système: changement de mémoire, utilisation excessive de l''unité centrale, etc.'
+- id: 173
+  fr: tatouage numérique (1)
+  fr_variants:
+  - tatouage numérique
+  - marquage numérique
+  - filigranage numérique
+  en_note: digital watermarking
+  definition_fr: Technique de marquage qui consiste à insérer une signature permanente à l'intérieur de documents numériques, généralement des fichiers audiovisuels, afin de lutter contre la fraude et le piratage et d'assurer la protection des droits de propriété intellectuelle.
+  notes_fr: Le tatouage numérique permet notamment de garantir la preuve de paternité d'une œuvre numérique et de dissuader les pirates dans la mesure où la signature peut être retrouvée dans chaque copie de l'image originellement marquée. Le tatouage numérique est parfois visible (un logo, par exemple) et parfois invisible (ou inaudible, dans le cas des fichiers audio).
+- id: 174
+  fr: tatouage numérique (2)
+  fr_variants:
+  - tatouage numérique
+  - filigrane numérique
+  - marque numérique
+  en_note: digital watermark
+  definition_fr: Données constituant une marque permanente insérée par tatouage numérique dans un document, permettant notamment d'en garantir la paternité et de lutter contre le piratage.
+  notes_fr: Le tatouage numérique peut être perceptible ou non, en fonction de la nature et de l'intention du détenteur des droits de propriété intellectuelle d'un document électronique. Le tatouage numérique est conçu de manière à ce qu'une modification au document n'altère pas sa fonction.
+- id: 175
+  fr: test à données aléatoires
+  fr_variants: []
+  en_note: fuzzing
+  definition_fr: Test fonctionnel qui a pour objectif de déceler d'éventuelles défaillances informatiques, en entrant aléatoirement des données, notamment à l'intérieur d'un champ.
+  notes_fr: On utilise le test à données aléatoires pour, par exemple, repérer des bogues simples ou des vulnérabilités informatiques. Par ailleurs, on peut faire passer ce test manuellement ou automatiquement à l'aide d'un logiciel.
+- id: 176
+  fr: test captcha
+  fr_variants:
+  - captcha
+  en_note: captcha test
+  definition_fr: Programme qui protège les sites Web et les applications contre les robots logiciels en générant des tests qui ne peuvent être accomplis que par des humains.
+  notes_fr: Un test captcha consiste notamment dans l'identification de lettres et de chiffres visibles sur une image distordue ou dans la sélection, dans une série de photos, de celles sur lesquelles figure un objet donné.
+- id: 177
+  fr: test d'intrusion
+  fr_variants:
+  - test de pénétration
+  - essai de pénétration
+  en_note: intrusion test
+  definition_fr: Test visant à reproduire de manière contrôlée les conditions réelles d'une attaque sur un réseau ou un système d'information afin de détecter les failles de sécurité et d'évaluer leur exploitabilité en vue de les corriger.
+  notes_fr: Les tests d'intrusion peuvent être effectués depuis l'intérieur du système d'information ou du réseau testé, ou depuis l'extérieur.
+- id: 178
+  fr: texte en clair
+  fr_variants:
+  - texte clair
+  en_note: cleartext Bien que le terme plaintext soit parfois employé pour désigner le
+  definition_fr: Données textuelles intelligibles pouvant être exploitées sans recours au déchiffrement, généralement destinées à être expédiées ou stockées.
+  notes_fr: ''
+- id: 179
+  fr: tunnellisation partagée
+  fr_variants:
+  - tunnellisation fractionnée
+  en_note: split tunneling
+  definition_fr: Tunnellisation permettant l'utilisation de deux tunnels, l'un à destination d'un réseau privé, sécurisé grâce au chiffrement des données, et l'autre, sans protection particulière, généralement destiné au réseau Internet.
+  notes_fr: La tunnellisation partagée permet de réduire la quantité des données transmises par le biais du réseau privé, en améliorant ainsi les performances, mais peut par ailleurs augmenter les risques de cyberattaque.
+- id: 180
+  fr: usurpation d'adresse IP
+  fr_variants: []
+  en_note: IP spoofing
+  definition_fr: Fraude par laquelle un pirate informatique remplace son adresse IP par celle d'un tiers, à des fins malveillantes.
+  notes_fr: L'usurpation d'adresse IP est notamment utilisée afin de garder l'anonymat lors d'une action malveillante, d'accéder frauduleusement à un réseau informatique ou de perpétrer une attaque par déni de service distribué.
+- id: 181
+  fr: usurpation de carte SIM
+  fr_variants: []
+  en_note: SIM swapping
+  definition_fr: Fraude par laquelle une personne se fait passer pour le titulaire d'une ligne de téléphonie mobile auprès de son opérateur dans le but de s'approprier son numéro de téléphone en se faisant remettre une nouvelle carte SIM.
+  notes_fr: L'usurpation de carte SIM permet aux fraudeurs de contourner l' authentification à deux facteurs reposant sur la messagerie texto et de prendre le contrôle de comptes en ligne, ouvrant ainsi la porte à plusieurs types d'escroqueries telles que l'usurpation d'identité, le chantage et le vol d'argent.
+- id: 182
+  fr: usurpation d'identité
+  fr_variants:
+  - mascarade
+  en_note: identity theft
+  definition_fr: Fraude qui consiste à usurper l'identité d'un utilisateur en s'appropriant son identifiant ainsi que les authentifiants qui y sont associés, généralement dans le but d'obtenir des informations sensibles ou de se livrer à des opérations non autorisées.
+  notes_fr: ''
+- id: 183
+  fr: ver informatique
+  fr_variants:
+  - ver
+  en_note: worm
+  definition_fr: Logiciel malveillant, autonome et parasite, capable de se reproduire par lui-même.
+  notes_fr: À la différence des virus informatiques, les vers informatiques n'ont pas besoin d'un programme hôte pour se reproduire. Autonomes, ils se déplacent dans la mémoire d'ordinateur, qu'ils surchargent et minent progressivement, consommant, parfois jusqu'à la paralysie, les ressources du système informatique. Les vers informatiques se déclinent notamment en ver de station de travail et en ver de réseau.
+- id: 184
+  fr: virus informatique
+  fr_variants:
+  - virus
+  en_note: computer virus
+  definition_fr: Logiciel malveillant le plus souvent transmis par un réseau ou un support de stockage externe, ayant pour but d'infecter un fichier qui, lorsqu'il est exécuté, lui permettra de se propager et de produire les effets pour lesquels il a été conçu.
+  notes_fr: Un virus informatique peut comporter, par exemple, une bombe logique.
+- id: 185
+  fr: virus polymorphe
+  fr_variants:
+  - virus polymorphique
+  en_note: polymorphic virus
+  definition_fr: Virus informatique capable de se modifier lui-même, au fur et à mesure qu'il se propage, afin d'éviter la détection en présentant une apparence différente après chaque reproduction.
+  notes_fr: Il est possible de détecter les virus polymorphes grâce à l'analyse heuristique.
+- id: 186
+  fr: vulnérabilité informatique
+  fr_variants:
+  - vulnérabilité
+  - défaut de sécurité
+  - faille de sécurité informatique
+  - faille
+  en_note: security vulnerability
+  definition_fr: Faiblesse d'un système informatique se traduisant par une incapacité partielle de celui-ci à faire face aux attaques ou aux intrusions informatiques.
+  notes_fr: Les systèmes informatiques sont tous, à des degrés divers, vulnérables aux événements, accidentels ou frauduleux, qui peuvent nuire à leur fonctionnement, provoquer leur détérioration ou leur destruction, ou permettre la violation des données qui s'y trouvent stockées. L'évaluation de la vulnérabilité d'un système, l'analyse des causes de menaces informatiques et la mise en place des contre- mesures de sécurité informatique appropriées permettent d'atteindre un seuil minimal de vulnérabilité, désigné habituellement par le terme vulnérabilité résiduelle. Il est courant, pour le propriétaire d'un système informatique, de concevoir et de publier un programme de correction permettant d'empêcher l'exploitation du système, dès lors qu'une vulnérabilité est décelée.
+- id: 187
+  fr: vulnérabilité logicielle
+  fr_variants:
+  - faille logicielle
+  en_note: software vulnerability
+  definition_fr: Vulnérabilité informatique causée par une défaillance dans la conception ou le fonctionnement d'un logiciel.
+  notes_fr: En règle générale, les développeurs de logiciels proposent rapidement un programme de correction sous forme de mise à jour après la découverte d'une vulnérabilité logicielle.
+- id: 188
+  fr: vulnérabilité matérielle
+  fr_variants:
+  - faille matérielle
+  en_note: hardware vulnerability
+  definition_fr: Vulnérabilité informatique causée par une défaillance dans la conception ou le fonctionnement d'un composant matériel.
+  notes_fr: Les solutions aux vulnérabilités matérielles sont généralement difficiles à trouver et à mettre en œuvre, et influencent négativement les performances du système.
