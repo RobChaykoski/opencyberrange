@@ -14,7 +14,7 @@
 
 services:
   db:
-    image: postgres:15-alpine
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     container_name: ocr-db
     entrypoint: ["/usr/local/bin/ensure-db-password.sh"]
     # Overriding entrypoint clears the image CMD, so the server argument must
