@@ -296,7 +296,7 @@ def build_portfolio(db: Session, user: User, summary: dict) -> dict:
 
 
 def _money_none(value) -> str:
-    return "—" if value is None else str(value)
+    return "Not measured" if value is None else str(value)
 
 
 def render_markdown(portfolio: dict) -> str:
@@ -339,6 +339,13 @@ def render_markdown(portfolio: dict) -> str:
             f"{skill['evidence_label']} ({skill['evidence_count']}) | "
             f"{', '.join(skill['career_families']) or '—'} |"
         )
+    lines.extend(
+        [
+            "",
+            "Not measured means there is no evidence yet; it is not a zero.",
+            "",
+        ]
+    )
     if portfolio.get("career_pathway"):
         family = portfolio["career_pathway"]["recommended_family"]
         lines.extend([
@@ -534,6 +541,7 @@ def render_html(portfolio: dict) -> str:
 
   <h2>Skills catalogue</h2>
   <div class="skills">{skill_cards}</div>
+  <p class="muted">Not measured means there is no evidence yet; it is not a zero.</p>
 
   {career_html}
 

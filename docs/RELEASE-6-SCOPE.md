@@ -78,7 +78,7 @@ Release 6 builds on shipped pieces; it is not a blank page.
 
 | Foundation | Current state |
 |---|---|
-| Competency taxonomy | 212 competencies in domains and categories (`app/data/competency-taxonomy.yaml`) |
+| Competency taxonomy | 241 competencies in 16 domains (`app/data/competency-taxonomy.yaml`) |
 | Lab contracts | 223 labs mapped; **223 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
 | Scoring model | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Rubric registry | Three versioned rubrics: blue-team timeline, vulnerability report, capstone brief (`app/data/rubrics/`) |
@@ -109,19 +109,21 @@ reauthentication on high-impact actions. Release 6 adds:
 - **No SMS or email OTP.** They lower assurance and reintroduce phishing; TOTP
   remains the floor, passkeys the target.
 
-## Status at 24 November 2026
+## Status at 5 December 2026
 
-The foundation is ahead of the original plan; the review campaign is the
-critical path.
+The review campaign is closed. The remaining work to 6.0 is the learner-visible
+rule, an explicit coverage decision for capstones and badges, the cohort-scale
+proof, authentication hardening, and the release rehearsal.
 
 | Area | State | What remains |
 |---|---|---|
 | Evidence Engine (6.0) | **Shipped** | Records, competency links, rubrics, reviews, appeals, flag/quiz adapters, workbook answers, replay-safe provenance |
 | Rubric registry | **Shipped** | Five versioned rubrics, including the capstone brief |
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
-| Competency contracts | **Partial** | 25 of 223 reviewed; 198 baseline-derived contracts await subject-matter review |
-| Coverage gate for every object | **Partial** | Labs and all 9 quiz pathways are mapped; the CI gate exists as `scripts/audit-release6-coverage.py --fail-on-gaps`; capstones are not implemented and badges are derived |
-| Learner-visible score gate | **Partial** | DNA, portfolio, readiness, and competency views now show an unmeasured state with a regression test; the transcript PDF and exported reports still need the same audit |
+| Competency contracts | **Complete** | 223 of 223 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
+| Coverage gate for every object | **Partial** | Labs and all 9 quiz pathways map cleanly; audit result is `Foundation (6.0): READY`. Capstones are `not_implemented` and badges are `derived`; decide whether 6.0 ships with those labelled gaps or adds per-badge competency lists |
+| Learner-visible score gate | **Partial** | DNA, portfolio, readiness, competency views, and the portfolio export show unmeasured rather than zero; analytics PDFs print a dash for a zero denominator with a legend. The transcript PDF carries no competency score, so it has nothing to gate |
+| Authentication hardening (6.0) | **Not started** | Passkeys/WebAuthn, mandatory MFA for privileged roles, and recovery-code delivery |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
 | Six instructor dashboards (6.1) | **Not started** | Definitions exist; the evidence operations summary is not the class-competency dashboard |
 | HA and Kubernetes (6.2) | **Not started** | Single-host Compose remains the reference; no HA control plane or lab node pool |
@@ -132,17 +134,17 @@ critical path.
 
 ### Critical path to 6.0
 
-1. **Review the 197 baseline contracts.** This is the hard blocker. It needs
-   subject-matter time, not more code. Work in track-sized batches; the generated
-   review queue is the source of truth. The exact workflow is in the
+1. **Keep the contracts current.** All 223 are reviewed; the campaign is closed.
+   When a lab changes, re-attest rather than re-run the campaign. Workflow:
    [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
-2. **Enforce object coverage.** Run
-   `python scripts/audit-release6-coverage.py --fail-on-gaps` in CI. Labs and
-   all 9 quiz pathways are mapped; capstones and per-badge competency lists are
-   still open and are reported honestly rather than assumed.
-3. **Finish the learner-visible rule.** DNA, portfolio, readiness, and the
-   competency views now show **unmeasured** rather than zero. Apply the same rule
-   to the transcript PDF and exported reports, then keep the regression test.
+2. **Decide the coverage shape.** `python scripts/audit-release6-coverage.py
+   --fail-on-gaps` reports `Foundation (6.0): READY`. Capstones are
+   `not_implemented` and badges are `derived`; either label those gaps in the
+   release notes or add per-badge competency lists.
+3. **Close the learner-visible rule.** The portfolio export now says *Not
+   measured* and analytics PDFs print a dash for a zero denominator with a
+   legend. The transcript PDF carries no competency score. Keep the regression
+   test (`tests/test_unmeasured_exports.py`) as exports change.
 4. **Prove analytics at cohort scale.** Load and suppress at 200 learners, with
    the same denominators the dashboards publish.
 5. **Rehearse the 6.0 migration and release.** Signed tag, supply-chain lock,

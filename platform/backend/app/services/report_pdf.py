@@ -15,7 +15,7 @@ from app.services.pdf_report import _configure_pdf, _sanitize_for_pdf
 
 
 def _pct(value, n=None) -> str:
-    if value is None:
+    if value is None or (n is not None and n == 0):
         return "—"
     text = f"{float(value):.1f}%"
     if n is not None:
@@ -144,6 +144,7 @@ def _limitations(pdf: FPDF) -> None:
             "Pulse and survey responses are optional. Respondents may differ from non-respondents.",
             "Completion can exist without a matching session on some deployments, so start rates may understate activity.",
             "Cohorts below the configured minimum are suppressed rather than reported as zero.",
+            "A dash (\u2014) means there is no evidence yet, not a zero score.",
             "RAG is a teaching signal, not a learner label or a prediction.",
             "Very fast, hint-free completions may reflect prior knowledge, accessibility needs, outside help, or low interest. Use them to start a supportive conversation, never as punishment or proof of AI use.",
         ],
