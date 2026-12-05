@@ -22,3 +22,15 @@ export function safeHttpUrl(value) {
     return ''
   }
 }
+
+// The host a learner is about to visit, without the www prefix. Returned only
+// for URLs that already passed safeHttpUrl.
+export function externalHost(value) {
+  const safe = safeHttpUrl(value)
+  if (!safe) return ''
+  try {
+    return new URL(safe).hostname.replace(/^www\./i, '')
+  } catch {
+    return ''
+  }
+}

@@ -1732,7 +1732,7 @@
       "sha256": "edd72ef0f5533699fdaf2b6dafd3e2f4aa23c543a16fb3efee47f567c6fdb607"
     },
     "platform/frontend/src/components/CommunityEventsCalendar.vue": {
-      "sha256": "c4f9fd930cd5e365254a3c2f90a370b31dc5a43165ec7c6fbb48219982f76ab1"
+      "sha256": "6ce665137148faec5bab09d2d69ace90e935e5e073955bc6695b4fb2477269da"
     },
     "platform/frontend/src/components/CompetencyRadar.vue": {
       "sha256": "4ac9736c4327ebad35e6e7d54a4c318ec4341288400771e2e3fac1738f6a8ac2"
@@ -1781,6 +1781,9 @@
     },
     "platform/frontend/src/components/EChart.vue": {
       "sha256": "e61e57c890a45005805d7f67dc70f70201c850ce75af3434417de83d4b9132ac"
+    },
+    "platform/frontend/src/components/EventCard.vue": {
+      "sha256": "a4d1378ac5a96ea439d6622ccec288bddeee8bcc323ad7817c8ab6ab6bdf735c"
     },
     "platform/frontend/src/components/ExerciseBrief.vue": {
       "sha256": "f1070d0e4be2eeb2ab5a288978d37670679251326d78bea4342c29501f680311"
@@ -2251,7 +2254,7 @@
       "sha256": "683f9561039570a9fca063aa6c6de2ba9f499b1535172685f5860ea3b20fec30"
     },
     "platform/frontend/src/utils/url.js": {
-      "sha256": "1567ae38e09738b433e4dd972b80d3e61e23eea15625c0a4ac35f4022e69e961"
+      "sha256": "65afac7a54baa399fda155c54a9732c8c74691f1ee4e13ce6b381b343a7c4046"
     },
     "platform/frontend/src/utils/wikiAuth.js": {
       "sha256": "030cb58a31752ed3e0ecd4c150861050feb00658d982a75754c4a2a954119e98"

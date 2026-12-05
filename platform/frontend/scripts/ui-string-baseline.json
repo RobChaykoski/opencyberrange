@@ -1,5 +1,5 @@
 {
-  "total": 5857,
+  "total": 5853,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -10,7 +10,7 @@
     "src/components/CareerAssessmentPanel.vue": 8,
     "src/components/CareerAtlas.vue": 48,
     "src/components/CareerGps.vue": 38,
-    "src/components/CommunityEventsCalendar.vue": 25,
+    "src/components/CommunityEventsCalendar.vue": 18,
     "src/components/CompetencyRadar.vue": 30,
     "src/components/CompetencyTaxonomy.vue": 16,
     "src/components/ConsentPanel.vue": 28,
@@ -23,6 +23,7 @@
     "src/components/CyberDiscoveryPanel.vue": 38,
     "src/components/CyberDnaBand.vue": 15,
     "src/components/CyberDnaV3Panel.vue": 46,
+    "src/components/EventCard.vue": 3,
     "src/components/ExerciseBrief.vue": 14,
     "src/components/ExerciseHeatmap.vue": 20,
     "src/components/FlagCelebration.vue": 4,
