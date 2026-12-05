@@ -26,6 +26,29 @@ explaining the platform to colleagues or learners.
 | Threat feeds are snapshots, not live data | Map freshness is a reviewed release, not a runtime fetch. |
 | The VPN is per learner and revocable | Access can be withdrawn without touching anyone else's session. |
 
+## The instructor journey in one page
+
+```mermaid
+flowchart LR
+    A[Create course] --> B[Assign labs]
+    B --> C[Teach and monitor]
+    C --> D[Review evidence]
+    D --> E[Give feedback]
+    E --> F[Close the term]
+    C -.stuck cohort.-> G[Exercise diagnostics]
+    D -.backlog.-> H[Coaching queue]
+    C -.learner issue.-> I[Support ticket]
+```
+
+| Stage | What you do | What you look at |
+|---|---|---|
+| Create course | Name, term dates, cohort | Course settings |
+| Assign labs | Pick 8–12 for the term, set order | Course → Labs |
+| Teach | Launch the session, watch the room | Exercise diagnostics |
+| Review | Accept, return, or request more | Evidence view and rubric |
+| Feedback | One specific gap, one example | Rubric dimensions |
+| Close | Export grades, archive the course | Course report |
+
 ## Before the term
 
 | Step | Where | Notes |

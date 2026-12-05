@@ -8,7 +8,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 - **NIST SP 800-53 Rev. 5:** CM-6, CP-10, IR-4, SI-2, SI-4, AU-2, AU-6
 - **Owner:** Platform operator
 
-36 document(s) in this group.
+37 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -45,6 +45,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 | [Professional 2.1.4 Ubuntu 24.04 Build-Out Plan](../../V2-24.04-BUILD-OUT.md) | `reference` | internal | unreviewed |  | unset |
 | [V2 Ubuntu 24.04 Migration Plan](../../V2-UBUNTU-24.04-MIGRATION.md) | `reference` | internal | unreviewed |  | unset |
 | [Enterprise preview multi-host lab pool and HA deployment plan](../../V3-HA-LAB-POOL.md) | `reference` | internal | unreviewed |  | unset |
+| [Why RangeBox exists](../../WHY-RANGEBOX.md) | `reference` | internal | unreviewed |  | unset |
 | [Wiki origin split](../../WIKI-ORIGIN-SPLIT.md) | `reference` | internal | unreviewed |  | unset |
 | [Operations](../../operations/index.md) | `reference` | internal | unreviewed |  | unset |
 | [Deployment status](../../status-dashboard.md) | `generated` | internal | unreviewed |  | unset |
