@@ -7,6 +7,10 @@ represent. It exists because the history contains several naming eras.
 
 Run from the repository root before tagging:
 
+0. `python scripts/release-preflight.py` — fails unless the tree is clean, the
+   version strings agree, the lock names the release and verifies against the
+   pinned key, the integrity manifest is current, and CI for HEAD is green.
+   `--skip-ci` is for a dry run, never for a real tag.
 1. Bump the version in `versions.yaml`, `platform/backend/app/version.py`,
    `platform/frontend/package.json`, and the manual pages.
 2. `python scripts/supply_chain.py --update`
