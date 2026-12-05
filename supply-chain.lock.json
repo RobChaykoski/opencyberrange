@@ -4,7 +4,7 @@
       "sha256": "ff442fa83f123d460e1116ed4ddc1b79bd7ff1f739e3cd18cd3c431a0435cb7f"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "fcfbc8b78f30a30deb7f26ab86007b7c54e27eab47cbff2cc7fd7aa6b9b8f263"
+      "sha256": "d583cfb6dd2a76fd44f9c90a088dcdf6d8a8af910558e8109eb05275fcc3d54a"
     },
     ".github/workflows/codeql.yml": {
       "sha256": "6164f8001e6787c9f6401bb35ae931f97f01794fa2e1cb93bf9160755b03d6c0"
@@ -16,10 +16,10 @@
       "sha256": "20a58d0bbdab29da2491f4292c34be847cfed57631e0cc75c233d658009ef912"
     },
     ".github/workflows/image-scan.yml": {
-      "sha256": "7a947d8837619bf3ae69b9a20745d561be5c835f796f338e0195789d44f32127"
+      "sha256": "8d522de85e90558736466641b7db443b495b391360ba0a3a25524bef02be205c"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "a06eb4974143d6d763c2cc75561eb8e06a0a03741bd6523fdadb1f4c994eae1a"
+      "sha256": "4f01d7dbb1e9e9ad0ed2cb7249cb5531e5b2be293ea37b30bfcfe6a0dec09d79"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"

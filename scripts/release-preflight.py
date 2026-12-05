@@ -118,21 +118,35 @@ def check_manifest() -> None:
 
 
 def check_ci() -> None:
-    gh = run("gh", "run", "list", "--branch", "main", "--limit", "30",
+    gh = run("gh", "run", "list", "--branch", "main", "--limit", "40",
              "--json", "databaseId,name,workflowName,headSha,status,conclusion")
     if gh.returncode != 0:
         fail(f"could not read CI status:\n{gh.stderr.strip()}")
     head = run("git", "rev-parse", "HEAD").stdout.strip()
-    runs = [r for r in json.loads(gh.stdout) if r["headSha"] == head and r["workflowName"] == "CI"]
+    # Every gate that triggered for this commit must be green, not just CI.
+    ignored = {"Dependabot Updates", "Publish documentation"}
+    runs = [
+        r
+        for r in json.loads(gh.stdout)
+        if r["headSha"] == head and r["workflowName"] not in ignored
+    ]
     if not runs:
-        fail("no CI run found for HEAD; push the commit first")
-    latest = runs[0]
-    if latest["status"] != "completed" or latest["conclusion"] != "success":
-        fail(
-            f"CI for HEAD is {latest['status']}/{latest['conclusion'] or 'pending'}; "
-            "tag only after it is green"
+        fail("no workflow run found for HEAD; push the commit first")
+
+    bad = [
+        r
+        for r in runs
+        if r["status"] != "completed" or r["conclusion"] != "success"
+    ]
+    if bad:
+        listing = "\n".join(
+            f"  {r['workflowName']}: {r['status']}/{r['conclusion'] or 'pending'}"
+            for r in bad
         )
-    print(f"ok: CI for HEAD is green (run {latest['databaseId']})")
+        fail(f"gates are not green for HEAD:\n{listing}")
+
+    names = ", ".join(sorted({r["workflowName"] for r in runs}))
+    print(f"ok: all {len(runs)} triggered gate(s) are green ({names})")
 
 
 def main() -> int:
