@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Fail when reviewed URL bindings stop using safeHttpUrl.
 
-The security review named three components whose records can carry an
+The security review named the components whose records can carry an
 administrator- or content-supplied URL: the tool panel, the question-bank admin
-view, and the community-events calendar. This guard keeps that decision from
-silently regressing in a later template edit.
+view, and the community-events calendar (now split into the calendar and its
+event card). This guard keeps that decision from silently regressing in a later
+template edit.
+
+Run: python scripts/check-safe-links.py
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -24,9 +28,11 @@ CHECKS = {
         "safeHttpUrl(question.reference.url)",
     ],
     "platform/frontend/src/components/CommunityEventsCalendar.vue": [
-        "safeHttpUrl(event.url)",
         "safeHttpUrl(source.url)",
         "safeHttpUrl(source.calendarUrl)",
+    ],
+    "platform/frontend/src/components/EventCard.vue": [
+        "safeHttpUrl(event.url)",
     ],
 }
 
@@ -40,11 +46,15 @@ FORBIDDEN = {
         ':href="question.reference.url"',
     ],
     "platform/frontend/src/components/CommunityEventsCalendar.vue": [
-        ':href="event.url"',
         ':href="source.url"',
         ':href="source.calendarUrl"',
     ],
+    "platform/frontend/src/components/EventCard.vue": [
+        ':href="event.url"',
+    ],
 }
+
+IMPORT_RE = re.compile(r"import\s*\{[^}]*\bsafeHttpUrl\b[^}]*\}\s*from\s*['\"][^'\"]*url['\"]")
 
 
 def main() -> int:
@@ -55,8 +65,8 @@ def main() -> int:
             failures.append(f"missing: {name}")
             continue
         text = path.read_text(encoding="utf-8")
-        if "import { safeHttpUrl }" not in text:
-            failures.append(f"{name}: safeHttpUrl is not imported")
+        if not IMPORT_RE.search(text):
+            failures.append(f"{name}: safeHttpUrl is not imported from the URL utility")
         for needle in required:
             if needle not in text:
                 failures.append(f"{name}: missing {needle}")
@@ -68,7 +78,7 @@ def main() -> int:
         for line in failures:
             print(f"  - {line}")
         return 1
-    print("safe URL guard: OK (tool panel, question banks, community events)")
+    print("safe URL guard: OK (tool panel, question banks, community events, event card)")
     return 0
 
 
