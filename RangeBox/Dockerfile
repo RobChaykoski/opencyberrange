@@ -244,16 +244,7 @@ RUN { echo ''; \
       echo '# ── RangeBox login banner ──'; \
       echo 'if [ ! -f /tmp/.rangebox_banner_seen ]; then'; \
       echo '  touch /tmp/.rangebox_banner_seen'; \
-      echo '  echo ""'; \
-      echo '  echo "  ========================================"'; \
-      echo '  echo "  OpenCyberRange RangeBox"'; \
-      echo '  echo "  ========================================"'; \
-      echo '  echo "  NOTE: External internet is DISABLED."'; \
-      echo '  echo "  All required tools are pre-installed."'; \
-      echo '  echo "  Type \"which <tool>\" to verify a tool"'; \
-      echo '  echo "  is available."'; \
-      echo '  echo "  ========================================"'; \
-      echo '  echo ""'; \
+      echo '  echo "RangeBox ready. External internet is disabled. Type clear to reset the screen."'; \
       echo 'fi'; \
     } | tee -a /home/kali/.bashrc >> /home/kali/.zshrc
 
