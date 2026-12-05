@@ -20,8 +20,9 @@ permissions:
   security-events: write
 
 concurrency:
-  group: image-scan-${{ github.ref }}
-  cancel-in-progress: true
+  # Image scans are per-commit; never cancel a scheduled or tag run.
+  group: image-scan-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   scan:

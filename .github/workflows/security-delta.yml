@@ -10,8 +10,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: security-delta-${{ github.ref }}
-  cancel-in-progress: true
+  # Same rule as CI: supersede pull-request runs, never a main or tag run.
+  group: security-delta-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   review:
