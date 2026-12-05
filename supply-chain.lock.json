@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "fd99165a11da36f4db928588f3d61b4576ff896f87ac7567fa0c6d60fdd8a1b2"
+      "sha256": "cf3a6eb21931860feba0dcbdbf315b0ee5e829ffe9d1f4de5bfe170ee86d93a0"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1648,7 +1648,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "f7fccd77deb6ae7d3ac8d234ac797905c802de61de130119d5f61ed8265114e8"
+      "sha256": "e80112d86296104365fd69764bd8f7e8db6895f34c4ce37af28dc46a47a1ded6"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1690,10 +1690,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "8f8bd801ecd802bc046cf0d65fcc3a9997672b2f1f4db49377dd26735ffae559"
+      "sha256": "2c88e12ebec599855cf9cc1dbd58dbcf971c8c758600bfc38f29bf45c863ba37"
     },
     "platform/frontend/package.json": {
-      "sha256": "f0e31e954f5cd3794cce5f12937fc7e3d53afabb6ad766ed7a9fe27a1cc98dbb"
+      "sha256": "c4983eac3e28142d08db46d495bbac60461b8470875663e46dad019944fa332c"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "7972b027cf38eeb08e9e36018d3cbadc6a35f0888e0cdba251ed85c575633830"
@@ -1732,7 +1732,7 @@
       "sha256": "edd72ef0f5533699fdaf2b6dafd3e2f4aa23c543a16fb3efee47f567c6fdb607"
     },
     "platform/frontend/src/components/CommunityEventsCalendar.vue": {
-      "sha256": "543cbc81fede817e64fb31aee574ae8c7f31e5a225f77763617109e6b0f380ee"
+      "sha256": "c4f9fd930cd5e365254a3c2f90a370b31dc5a43165ec7c6fbb48219982f76ab1"
     },
     "platform/frontend/src/components/CompetencyRadar.vue": {
       "sha256": "4ac9736c4327ebad35e6e7d54a4c318ec4341288400771e2e3fac1738f6a8ac2"
@@ -1942,7 +1942,7 @@
       "sha256": "c83ac62de367eba7432bcef954ad0d8989f79b9ee12cbd371c00a28124688c82"
     },
     "platform/frontend/src/components/__tests__/CommunityEventsCalendar.test.js": {
-      "sha256": "940ca5f3af3cd4a9a80292b86a8d6dbd1641c43dcd425b716886e77e733ddcf4"
+      "sha256": "0e0943204ea8f9b642bfae62a407fbf1409b5c16ffc37a56254dcf865efe3f1b"
     },
     "platform/frontend/src/components/__tests__/ConsentPanel.test.js": {
       "sha256": "1bce806d60e60da82fae82e34764c35540a16b7049274ce245d5310f3c94a326"
@@ -2677,7 +2677,7 @@
       "sha256": "7a823b69ef80ee86be67b08d85390ed6cf80514d7ead31ea87aaa7003254ad97"
     },
     "versions.yaml": {
-      "sha256": "4d9976c0538494d1c7b20375f0868ad770d6b4927ceab3253d8a96db28c9e6c8"
+      "sha256": "cf13af1840545f969106cadb145d9a187b1de0d5e6186bae31f95d4a9e88c98f"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4040,6 +4040,6 @@
       ]
     }
   },
-  "release": "5.65.1",
+  "release": "5.65.2",
   "schema": 1
 }
