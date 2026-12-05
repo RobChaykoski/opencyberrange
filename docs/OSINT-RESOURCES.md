@@ -18,6 +18,25 @@ The licence, attribution, and redistribution record lives in
 `platform/backend/app/data/external-datasets.yaml`; the handling rules are in
 [External open datasets](SECURITY-DATASETS.md).
 
+## External indexes
+
+Reference directories an instructor can browse while preparing a lab. Nothing
+from them is vendored, and none is assigned to a learner.
+
+| Index | Licence | Use | Caveat |
+|---|---|---|---|
+| [OSINT Framework](https://osintframework.com/) | MIT (code and data, Justin Nordine) | Category tree for username, email, domain, image, and geolocation tooling; its `T`/`D`/`R`/`M` legend (local install, Google dork, registration, manual URL edit) teaches tool selection | Hundreds of external targets, each with its own terms and paywall; verify before use |
+
+Rules for using an index:
+
+- **Link, do not mirror.** These change continuously; a copy is stale immediately.
+- **Verify the target, not just the index.** MIT covers the framework, not the
+  tools it points at.
+- **Keep the lab synthetic.** Never substitute a real person, domain, or
+  organisation for a lab target, even for a demonstration.
+- **Prefer evidence-producing tools.** A dated screenshot, hash, or archive is
+  worth more than a live query that cannot be reproduced.
+
 ## ArchiveBox
 
 A self-hosted web archiver. It saves a page, its media, and a timestamp so a
