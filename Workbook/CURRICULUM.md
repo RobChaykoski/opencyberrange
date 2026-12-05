@@ -37,8 +37,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 |---|---|---|---|---|---:|---|---|---|
 | `BEG01` | RangeBox Foundations | `CH_BC01_RangeBox_Foundations` | beginner | None | 8 | 2h 40m | `BEG02` | published |
 | `BEG02` | Command Line, Files, and Networks | `CH_BC02_Command_Line_Files_Networks` | beginner | BEG01 | 6 | 2h 25m | `BEG03` | published |
-| `BEG03` | Defensive Evidence | `CH_BC03_Defensive_Evidence` | beginner | BEG02 | 2 | 55m | `BEG04` | published |
-| `BEG04` | Applied Challenges | `CH_BC04_Applied_Challenges` | beginner | BEG03 | 2 | 1h 00m | `NET00` | published |
+| `BEG03` | Defensive Evidence | `CH_BC03_Defensive_Evidence` | intermediate | BEG02 | 2 | 55m | `BEG04` | published |
+| `BEG04` | Applied Challenges | `CH_BC04_Applied_Challenges` | intermediate | BEG03 | 2 | 1h 00m | `NET00` | published |
 | `NET00` | Network Foundations | `CH_N0_Network_Foundations` | beginner | None | 3 | 1h 15m | `NET01` | published |
 | `NET01` | Log Analysis | `CH_NET01_Log_Analysis` | beginner | NET00 | 4 | 3h 00m | `NET01B` | published |
 | `NET01B` | Traffic and Log Correlation | `CH_NET01B_Traffic_And_Logs` | beginner | NET01 | 2 | 2h 00m | `NET02` | published |
