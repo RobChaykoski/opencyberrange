@@ -30,8 +30,8 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 Deliverables: [Release 5.65.1 deliverables](RELEASE-5.65.1-DELIVERABLES.md).
 
-Deployed to development on 5 December 2026; production remains on 5.65.0.
-No database migration; Alembic remains `0080_beginning_level_names`.
+Deployed to development and production on 5 December 2026. No database
+migration; Alembic remains `0080_beginning_level_names`.
 
 ## Release 5.65.0
 
