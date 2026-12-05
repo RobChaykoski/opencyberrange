@@ -4,10 +4,10 @@
 
 Students open a web portal, launch isolated Docker labs (including an in-browser Linux desktop called RangeBox), follow built-in workbooks, and submit flags for automated scoring. Instructors assign tracks, watch progress, and export verifiable transcripts. One Ubuntu server runs the whole platform, with WireGuard-isolated sessions and signed, reproducible releases.
 
-Current release: **5.62.0** · Edition: **Community / Academic**, single host
+Current release: see [Release tags](docs/RELEASES.md); the signed tag and [`versions.yaml`](versions.yaml) are authoritative. Edition: **Community / Academic**, single host
 
 [![Platform](https://img.shields.io/badge/platform-Release%205-8b5cf6)](docs/RELEASES.md)
-[![Labs](https://img.shields.io/badge/labs-222-blue)](platform/labs/)
+[![Labs](https://img.shields.io/badge/labs-223-blue)](platform/labs/)
 [![Tracks](https://img.shields.io/badge/tracks-13-green)](platform/labs/)
 [![Platform](https://img.shields.io/badge/platform-Docker%20%2B%20WireGuard-orange)](Manual-Lite/00_Server_Deployment/06_Architecture.md)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
@@ -89,7 +89,7 @@ merge forward. See [Editions](docs/EDITIONS.md) and
 ## Tracks at a glance
 
 The table counts every declared chapter, **including planned tracks**. The
-published catalogue is **222 lab definitions**; see [COUNTS.md](docs/COUNTS.md).
+published catalogue is **223 lab definitions**; see [COUNTS.md](docs/COUNTS.md).
 
 <!-- BEGIN GENERATED CURRICULUM INVENTORY -->
 The curriculum is generated from `curriculum-manifest.yaml`. The table
@@ -135,8 +135,8 @@ Recommended pathway:
 
 ## What is in the box
 
-**222 lab definitions**, **211 workbook-mapped labs**, **13 published tracks**,
-and **175 public catalogue exercises** (47 more are course-scoped). Every lab has
+**223 lab definitions**, **211 workbook-mapped labs**, **13 published tracks**,
+and **176 public catalogue exercises** (47 more are course-scoped). Every lab has
 a competency contract, defensive takeaways, and automated flag checks. The
 exact definitions are in [COUNTS.md](docs/COUNTS.md).
 
@@ -151,6 +151,7 @@ exact definitions are in [COUNTS.md](docs/COUNTS.md).
 - **One-way passwords.** Argon2id for new and changed passwords; legacy bcrypt hashes upgrade on successful sign-in.
 - **Database integrity.** SHA-256 checksums plus an append-only PostgreSQL change ledger with broken-chain detection.
 - **Session isolation.** A separate `/24` per session over WireGuard; the backend, PostgreSQL, Valkey, and Docker proxy stay on private interfaces.
+- **Desktop isolation is the container.** RangeBox's Firefox runs without its own content sandbox because Docker blocks the user namespaces it needs; the container is the boundary, and the desktop has no host filesystem or host network. The trade-off is documented in [the RangeBox security model](RangeBox/SECURITY-MODEL.md).
 - **Privacy by design.** Consent domains, export, erasure, and a suppression ledger that stops a restore from resurrecting deleted data.
 
 Security reporting: [SECURITY.md](SECURITY.md) · privacy: [PRIVACY.md](PRIVACY.md) ·

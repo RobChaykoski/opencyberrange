@@ -30,6 +30,17 @@ Community / Academic guidance, reproducible defects, documentation gaps, and
 lab-content corrections. Deployment-specific consulting, custom integrations,
 and commercial support require a separate agreement.
 
+## Known expected behaviour
+
+These look like faults but are not; report them only if the behaviour differs.
+
+| What you see | Why |
+|---|---|
+| RangeBox shows no "security sandbox is disabled" bar | The browser sandbox is deliberately off because Docker blocks the user namespaces it needs; the container is the boundary. See [the RangeBox security model](RangeBox/SECURITY-MODEL.md). |
+| A deploy refuses with "Active lab sessions detected" | A lab network still has a running container. Finish or stop the session; error and expired sessions no longer block a deploy. |
+| A cohort panel says "not enough evidence" | Small cohorts are suppressed by policy, not reported as zero. |
+| The wiki asks you to sign in again | The wiki session cookie is short and path-scoped; the platform session is separate. |
+
 ## Response expectations
 
 Security reports are acknowledged within five business days and updated within

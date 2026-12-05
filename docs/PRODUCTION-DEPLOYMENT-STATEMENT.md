@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.6 deployment verification
+
+Production only. The frontend audit fixes, the RangeBox `clear` wrapper and
+one-time banner, and the refreshed threat snapshot.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.6` on production |
+| `/health` | `healthy`, database up |
+| PostgreSQL | **17.12** |
+| Alembic | **`0080_beginning_level_names`** |
+| Data | 146 completions, 73 users, 223 labs, 1,720 activity events, 4 learner journeys |
+| Threat snapshot | `generated_at 2026-12-05T22:13:30Z`, 151 countries, 517,795 observations |
+| Rollback | `opencyberrange-backend:pre-v5.65.6`, `ocr-frontend:pre-v5.65.6`, plus `pre-pg17-final.dump` |
+| Superseded by | `v5.65.8` |
+
+The PostgreSQL 17.12 move was completed after a full restore from
+`pre-pg17-final.dump`; the restore-as-owner procedure is in
+[DATABASE-MIGRATIONS.md](DATABASE-MIGRATIONS.md).
+
 ## 5.65.4 deployment verification
 
 Production only. This release also moved the database from PostgreSQL 15.19 to

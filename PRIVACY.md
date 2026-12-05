@@ -22,6 +22,8 @@ notice and the technical controls govern; this page only orients you.
 
 The platform does not collect keystrokes, mouse movement, or exhaustive terminal
 history. It does not ship default third-party analytics or advertising trackers.
+The RangeBox desktop's Firefox profile disables browser telemetry, so the
+browser does not send usage data to Mozilla either.
 
 ## Consent and control
 

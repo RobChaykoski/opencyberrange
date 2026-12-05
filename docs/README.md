@@ -11,13 +11,15 @@ The signed tag and [`versions.yaml`](../versions.yaml) win over any page.
 | [Production deployment statement](PRODUCTION-DEPLOYMENT-STATEMENT.md) | The deployed release, cutover state, and evidence |
 | [Deployment runbook](DEPLOYMENT-RUNBOOK.md) | Operating the development and production hosts |
 | [Validation report](VALIDATION-REPORT.md) | Historical 5.17.7 validation snapshot; current evidence is CI and the deployment statement |
-| [Lab and content counts](COUNTS.md) | The canonical 222-lab definitions and counts |
+| [Lab and content counts](COUNTS.md) | The canonical 223-lab definitions and counts |
 | [Deployment topology and sizing](DEPLOYMENT-TOPOLOGY-AND-SIZING.md) | Supported shape, ports, and database budget |
 
 ## Browse by intent
 
 | I want to… | Start with |
 |---|---|
+| Teach a course | [Pilot 2 instructor pack](PILOT-2-INSTRUCTOR-PACK.md), [Instructor workflow guide](INSTRUCTOR-WORKFLOW-GUIDE.md), [A learner's day](LEARNER-JOURNEY.md) |
+| Check sector coverage | [Catalogue coverage](CATALOGUE-COVERAGE.md) and [counts](COUNTS.md) |
 | Install the platform | [Server deployment](../Manual-Lite/00_Server_Deployment/), [prerequisites](../Manual-Lite/00_Server_Deployment/01_Prerequisites.md), [local deployment](../Manual-Lite/00_Server_Deployment/02_Local_Deployment.md) |
 | Operate or upgrade a host | [Deployment runbook](DEPLOYMENT-RUNBOOK.md), [upgrade guide](../Manual-Lite/00_Server_Deployment/07_Upgrade_And_Verify.md), [backup and restore](BACKUP-RESTORE-TEST.md) |
 | Understand the design | [Architecture](ARCHITECTURE.md), [architecture hub](architecture/index.md) |

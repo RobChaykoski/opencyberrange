@@ -4,11 +4,14 @@ This file records the platform baseline, the target for the latest-supported-GA
 upgrade, and the reason for every exception. It is the human-readable companion
 to `versions.yaml`.
 
-Last reviewed: **2026-11-29**. Current **platform release: 5.62.0**. Development and production are on the signed `v5.62.0` tag. **Community /
-Academic**, **Professional**, and **Enterprise** are edition profiles on that
-release, not separate platform version lines. **Community / Academic 1.1.3**
-remains a supported maintenance line for existing single-host installations. See
-[Editions](EDITIONS.md), [Release tags](RELEASES.md), and
+Last reviewed: **2026-12-05**. Current **platform release: 5.65.8**;
+[`versions.yaml`](../versions.yaml) is authoritative and the
+[production deployment statement](PRODUCTION-DEPLOYMENT-STATEMENT.md) records
+what each host actually runs. **Community / Academic**, **Professional**, and
+**Enterprise** are edition profiles on that release, not separate platform
+version lines. **Community / Academic 1.1.3** remains a supported maintenance
+line for existing single-host installations. See [Editions](EDITIONS.md),
+[Release tags](RELEASES.md), and
 [ADR 0004](decisions/0004-single-platform-release-version.md). The execution
 order for majors is in [Upgrade waves](UPGRADE-WAVES.md).
 
@@ -26,16 +29,16 @@ Valkey **9.1.3** is the current rate-limit store for both deployments. Ubuntu
 production remains Ubuntu 24.04 LTS. See the
 [Ubuntu 26.04 Valkey vs Redis test plan](UBUNTU-26.04-VALKEY-REDIS-TEST-PLAN.md).
 
-Dependency audit on **2026-11-13**: `npm audit` reported **0 vulnerabilities**
-and `pip-audit -r platform/backend/requirements.txt` reported **no known
-vulnerabilities**. The Release 4 dependency pass updated pytest 9.2.0, httpx
-0.28.1, pymdown-extensions 13.0, matplotlib >=3.11.2, pywinrm >=0.5.0,
-upload-artifact v7, build-push-action v7, and setup-buildx-action v4. Earlier
-safe updates included FastAPI 0.162.2, SQLAlchemy 2.1.8, Pydantic 2.14.3, and
-psycopg 3.3.8. The frontend majors were then upgraded: Vue Router 5.4.0,
-ESLint 10.14.0, `@eslint/js` 10.0.1, `eslint-plugin-vue` 10.12.0, and
-`vue-eslint-parser` 10.4.2. Release 4 adds `ldap3==2.9.1` and
-`python3-saml==1.16.0`. The optional SSO test stack adds
+Dependency audit on **2026-12-05**: `npm audit --omit=dev` reported **0
+vulnerabilities**, and the dependency workflow now fails on npm findings while
+keeping the Python audit as a labelled baseline. Earlier the Release 4 pass
+updated pytest 9.2.0, httpx 0.28.1, pymdown-extensions 13.0, matplotlib
+>=3.11.2, pywinrm >=0.5.0, upload-artifact v7, build-push-action v7, and
+setup-buildx-action v4. Earlier safe updates included FastAPI 0.162.2,
+SQLAlchemy 2.1.8, Pydantic 2.14.3, and psycopg 3.3.8. The frontend majors were
+then upgraded: Vue Router 5.4.0, ESLint 10.14.0, `@eslint/js` 10.0.1,
+`eslint-plugin-vue` 10.12.0, and `vue-eslint-parser` 10.4.2. Release 4 adds
+`ldap3==2.9.1` and `python3-saml==1.16.0`. The optional SSO test stack adds
 Dex v2.42.0 and osixia/openldap 1.5.0; both are profile-gated and are not
 started unless `--profile sso` is requested.
 

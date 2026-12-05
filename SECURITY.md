@@ -18,18 +18,18 @@ in [Reporting a vulnerability](#reporting-a-vulnerability).
 ## Supported versions
 
 Security fixes land on the current supported release. The current platform
-release is **5.62.0** (`v5.62.0`, signed annotated tag), with security fixes
-also maintained on the **1.1.3** Community / Academic maintenance line where
-the same defect applies.
+release is **5.65.8** (signed annotated tag; `versions.yaml` is authoritative),
+with security fixes also maintained on the **1.1.3** Community / Academic
+maintenance line where the same defect applies.
 
 | Version | Supported |
 |---|---|
-| `v5.61.x` | Yes - current Community / Academic release |
-| `v5.60.x` | Security fixes only - upgrade to `v5.61` |
-| `v5.59.x` | Security fixes only - upgrade to `v5.61` |
-| `v5.58.x` | Security fixes only - upgrade to `v5.61` |
-| `v5.57.x` | Security fixes only - upgrade to `v5.61` |
-| `v5.56.x` | Security fixes only - upgrade to `v5.61` |
+| `v5.65.x` | Yes - current Community / Academic release |
+| `v5.64.x` | Security fixes only - upgrade to `v5.65` |
+| `v5.63.x` | Security fixes only - upgrade to `v5.65` |
+| `v5.62.x` | Security fixes only - upgrade to `v5.65` |
+| `v5.61.x` | Security fixes only - upgrade to `v5.65` |
+| `v5.60.x` | Security fixes only - upgrade to `v5.65` |
 | `v5` / `main` | Yes |
 | `v4` | Security fixes only - upgrade to `v5` |
 | `v2.7.0` | Security fixes only - upgrade to `v5` |
@@ -42,13 +42,29 @@ the same defect applies.
 | `v1.1.x` | Maintenance fixes only - upgrade to `v4` for the current feature line |
 | Pre-1.0 builds | No - upgrade to a supported release |
 
+## Accepted design, not a vulnerability
+
+Report these only if the implementation differs from the description:
+
+- **RangeBox's Firefox content sandbox is disabled.** Docker's default seccomp
+  profile blocks `clone(CLONE_NEWUSER)`, and granting user namespaces to a
+  container where the learner is already root would widen the kernel attack
+  surface without protecting host data. The container is the isolation
+  boundary. The image hides the browser's warning bar; see
+  `RangeBox/SECURITY-MODEL.md`.
+- **Access and refresh tokens live in `localStorage`.** The rationale, the
+  residual risk, and the migration path are in
+  [`docs/TOKEN-STORAGE-RATIONALE.md`](docs/TOKEN-STORAGE-RATIONALE.md).
+- **The wiki allows inline script in its CSP.** Workbook Markdown is sanitized
+  before the build; the durable fix is the split-origin layout in ADR 0011.
+
 ## Release signing key
 
 Releases and the supply-chain lock are signed with the OCR release key.
 
 - Public key: `docs/release-signing-key.asc`
 - Fingerprint: `68A817762C831475F00DB54E775050A4C4921814`
-- Verify a tag: `git verify-tag v5.62.0`
+- Verify a tag: `git verify-tag v5.65.8`
 - Verify the lock: `python scripts/supply_chain.py --check --signature supply-chain.lock.json.asc --gpg-public-key docs/release-signing-key.asc --gpg-fingerprint 68A817762C831475F00DB54E775050A4C4921814`
 
 The private key is held offline by the maintainer and is never stored in the

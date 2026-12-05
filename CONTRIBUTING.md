@@ -57,6 +57,7 @@ a pull request that changes a version, count, route, setting, or screenshot,
 run:
 
 ```bash
+python scripts/documentation_map.py --check
 python scripts/check-links.py Manual-Lite docs Workbook --mkdocs
 python scripts/check-doc-assets.py
 python scripts/generate-api-manual.py --check
@@ -68,7 +69,10 @@ python -m mkdocs build -f mkdocs-manual-lite.yml --strict
 The build must be warning-free. Screenshots must use synthetic demo data on the
 development host, must show the current release, and must be reviewed for
 personal data before commit. See
-[Refreshing the manual screenshots](docs/MANUAL-SCREENSHOTS.md).
+[Refreshing the manual screenshots](docs/MANUAL-SCREENSHOTS.md). Desktop
+behaviour that is a deliberate trade-off belongs in
+[`RangeBox/SECURITY-MODEL.md`](RangeBox/SECURITY-MODEL.md), not only in a code
+comment.
 
 ### Reporting Bugs
 
