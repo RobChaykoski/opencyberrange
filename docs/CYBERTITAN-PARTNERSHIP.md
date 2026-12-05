@@ -10,10 +10,11 @@
 
 ## The ask
 
-Use OpenCyberRange as the **practice and assessment layer** for CyberTitan
-teams, starting with one season and one cohort, under ICTC's existing program
-umbrella. ICTC stays the program owner and the applicant of record for any
-federal funding; OCR supplies the range, the lab content, and the reporting.
+Use SWOCTS Cyber Range (powered by OpenCyberRange) as the **practice and
+assessment layer** for CyberTitan teams, starting with one season and one
+cohort, under ICTC's existing program umbrella. ICTC stays the program owner and
+the applicant of record for any federal funding; the platform supplies the range,
+the lab content, and the reporting.
 
 This complements CyberPatriot, it does not replace it: CyberTitan teams must
 still register and compete in CyberPatriot to reach the National Finals.

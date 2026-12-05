@@ -299,6 +299,21 @@ From the operator workstation, refresh the documented status page:
 python scripts/status-dashboard.py --config docs/status-hosts.json
 ```
 
+## Preflight and first-run checks
+
+`scripts/doctor.py` reads the host and the running platform, then prints pass or
+fail lines. It never reads learner data and never prints a secret.
+
+```bash
+python3 scripts/doctor.py --mode host       # before install: Docker, memory, disk, ports, time sync
+python3 scripts/doctor.py --mode platform   # after install: API, database, version, containers, TLS
+python3 scripts/doctor.py --mode teaching   # before class: entry page, login, catalogue
+```
+
+The exit code is `1` when a required check fails, so a deploy script can gate on
+it. Warnings do not fail the run. Set `OCR_URL` for a target other than
+`http://127.0.0.1:8000`.
+
 ## Lab egress isolation
 
 `scripts/harden-lab-egress.sh` applies the host firewall policy that keeps lab

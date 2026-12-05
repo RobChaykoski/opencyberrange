@@ -80,6 +80,42 @@ OWASP ZAP is a desktop scanner. OCR exposes a first-party scan planner in the
 Tools panel and uses ZAP in the `web-11-11-zap-baseline-triage` Web lab; the
 planner does not bundle or run ZAP. See `docs/ZAP-SCAN-PLANNER.md`.
 
+### Localization, scenario, and content tooling
+
+These are supporting tools, not runtime dependencies. Each feeds the others by
+file or template, never by a shared database.
+
+| Capability | Tools | OCR | OpenGRC | Boundary |
+|---|---|---|---|---|
+| Translation management | Weblate (GPL-3.0) | UI and workbook translation workflow; glossary sync | Policy and UI strings in French and Spanish | Separate host, Authentik SSO, no learner text |
+| Machine-translation drafts | LibreTranslate (AGPL-3.0), Argos (MIT) | Draft strings for human review only | Draft policy text | Self-hosted, no egress, human approval before publication |
+| Terminology | OQLF, TERMIUM Plus, FundéuRAE, IATE | Glossary authority | Control and policy wording in both languages | Attribution per source |
+| Tabletop runner | OpenAEV Community (Apache-2.0) | Facilitated leadership sessions | Receives the after-action report and remediation tasks | Export-only interop; no embedding, no shared identity |
+| Risk method | Cyber Centre ITSP.10.033, TRA-1 (GoC) | Leadership modules and the risk register | Risk register schema and control mapping | Cite; commercial reproduction needs permission |
+| Scenario content | CISA CTEP (public domain), NCSC Exercise in a Box (OGL v3), B.C. TTX (Crown) | Leadership and awareness exercises | Templates for incident and risk records | Licence per source; B.C. reference only |
+| Shared object catalogue | MOSP model (AGPL-3.0) | Scenario, inject, and control objects | Control library | In-repo YAML with licence metadata, validated in CI; no MOSP service |
+| Threat modelling | OWASP pytm (MIT; CAPEC under MITRE terms) | Technical lab plus leadership injects | Threat models linked to controls | Outputs only |
+| Localization QA | `vue-i18n`, ICU formatting, `check-ui-strings.mjs` | UI catalogue gate | Translated policy pages | No curriculum prose in UI catalogues |
+
+Two rules keep this sane:
+
+1. **Every shared object carries `source` and `licence`.** A commercial edition
+   filters on that field rather than on a reviewer's memory.
+2. **AGPL tools stay on their own host.** Weblate, LibreTranslate, and OpenAEV
+   are useful; none belongs inside the range host or the OpenGRC database.
+
+### Awareness, patching, and the identity bus
+
+| Capability | Tool | OpenGRC | OCR | Boundary |
+|---|---|---|---|---|
+| Phishing and awareness campaigns | Gophish | Campaign templates, aggregate click/report rates as awareness evidence | Phishing-recognition labs and leadership injects | Fictional recipients only; no real staff addresses; consent and allowlist before any send |
+| Patch and version compliance | PatchMon | Patch status, exceptions, and SLA evidence | Patch-management labs and the "cost of delay" scenario | Read-only evidence; no agent on learner devices |
+| Identity bus | Authentik | SSO for OpenGRC and its tools | SSO for the platform | One IdP for Gophish, PatchMon, Weblate, and OpenAEV too; no second password store |
+
+Gophish and PatchMon produce **aggregates and status**, never recipient-level rows,
+when their output crosses into OpenGRC or a leadership report. A campaign that
+names an employee is an HR record, not training evidence.
+
 ### Proposed: graph visualization across the ecosystem
 
 **Status: proposal, not built.** Cytoscape is the general graph platform;

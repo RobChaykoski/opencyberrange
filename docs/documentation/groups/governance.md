@@ -8,7 +8,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 - **NIST SP 800-53 Rev. 5:** PM-1, PM-4, PM-9, CA-2, CA-5, CA-7, RA-3, SI-12
 - **Owner:** Platform lead with the privacy officer
 
-60 document(s) in this group.
+61 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -52,6 +52,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [Identity & Access labs: design, student-tester, and curriculum review](../../reviews/IAM-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Lab container isolation audit](../../reviews/LAB-ISOLATION-AUDIT.md) | `assessment` | internal | unreviewed |  | unset |
 | [Lab release proof](../../reviews/LAB-RELEASE-PROOF.md) | `assessment` | internal | unreviewed |  | unset |
+| [Technical debt review — December 2026](../../reviews/TECHNICAL-DEBT-2026-12-05.md) | `assessment` | internal | unreviewed |  | unset |
 | [Technical debt review and recommendations](../../reviews/TECHNICAL-DEBT-REVIEW-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
 | [v2.5.2 release evidence pack](../../reviews/V2.5.2-RELEASE-EVIDENCE.md) | `assessment` | internal | unreviewed |  | unset |
 | [OpenCyberRange v2.5.2 Tag-Level Review Record](../../reviews/V2.5.2-TAG-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
