@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-99 document(s) in this group.
+100 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -42,6 +42,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Curriculum revision plan](../../CURRICULUM-REVISION-PLAN.md) | `reference` | internal | unreviewed |  | unset |
 | [2027 curriculum tracks: IAM, vulnerability management, SOC, platform engineering](../../CURRICULUM-TRACKS-2027.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber DNA v3 — talent discovery graph](../../CYBER-DNA-V3.md) | `reference` | internal | unreviewed |  | unset |
+| [Cyber Leadership Pathway](../../CYBER-LEADERSHIP-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber-physical CTF pack](../../CYBER-PHYSICAL-CTF-PACK.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber Workforce Readiness Framework](../../CYBER-WORKFORCE-READINESS-FRAMEWORK.md) | `reference` | internal | unreviewed |  | unset |
 | [Cyber Workforce Risk Score (CWRS)](../../CYBER-WORKFORCE-RISK-SCORE.md) | `reference` | internal | unreviewed |  | unset |
