@@ -1087,7 +1087,7 @@
       "sha256": "2597fa38653a7344f5f1c1df97ca30f4234f3fd80361d04dacbbb42423704247"
     },
     "platform/backend/app/scripts/manage_users.py": {
-      "sha256": "a8cf22a563b65769b2f2de03cd428e02fb5b859cb780c8dd8d905560c19f31e8"
+      "sha256": "2134b4ea7b7384f66006f81d8141a15d6b4dcbff6f59fb779ba838fdf028101c"
     },
     "platform/backend/app/scripts/reallocate_vpn_ips.py": {
       "sha256": "94baeedce2609141368a29ca630f52c5a592965e7f2d7df611aab6f793f6636f"

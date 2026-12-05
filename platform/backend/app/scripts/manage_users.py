@@ -99,13 +99,7 @@ def _assert_not_last_admin(db, user: User) -> None:
         )
 
 
-def generate_password(length: int = 20) -> str:
-    """Return a random password that satisfies the application policy.
-
-    Guarantees at least one upper, lower, and digit character so the policy
-    check cannot reject a generated temporary password.
-    """
-    length = max(length, 12)
+def _random_password(length: int) -> str:
     required = [
         secrets.choice(string.ascii_uppercase),
         secrets.choice(string.ascii_lowercase),
@@ -115,6 +109,22 @@ def generate_password(length: int = 20) -> str:
     characters = required + rest
     secrets.SystemRandom().shuffle(characters)
     return "".join(characters)
+
+
+def generate_password(length: int = 20) -> str:
+    """Return a random password that satisfies the application policy.
+
+    Guarantees at least one upper, lower, and digit character, then retries if
+    the result happens to contain a simple sequence ("Qwer") that the policy
+    rejects. The retry is what makes the guarantee true; a random draw can
+    otherwise produce a keyboard run.
+    """
+    length = max(length, 12)
+    for _ in range(100):
+        candidate = _random_password(length)
+        if _password_policy_error(candidate) is None:
+            return candidate
+    raise RuntimeError("could not generate a policy-compliant password")
 
 
 def _check_policy(user: User, password: str) -> None:
