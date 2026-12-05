@@ -3491,6 +3491,56 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/LEARNER-LAUNCH-FLOW.md
+  title: Learner launch flow
+  group: product
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/LEARNER-RECOVERY-MODEL.md
+  title: Learner recovery model
+  group: product
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/LEARNER-VISIBLE-SCORES.md
   title: Learner-visible scores
   group: curriculum
@@ -4518,6 +4568,31 @@ documents:
     retention: R0
 - path: docs/PILOT-2-CHECKLIST.md
   title: Pilot 2 one-page readiness checklist
+  group: research
+  doc_type: report
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/PILOT-2-INSTRUCTOR-PACK.md
+  title: Pilot 2 instructor pack
   group: research
   doc_type: report
   audience:

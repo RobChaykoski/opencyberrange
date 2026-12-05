@@ -8,7 +8,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 - **NIST SP 800-53 Rev. 5:** PM-4, PM-9
 - **Owner:** Research lead
 
-24 document(s) in this group.
+25 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -21,6 +21,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 | [Employer capability gaps](../../EMPLOYER-CAPABILITY-GAPS.md) | `report` | internal | unreviewed |  | unset |
 | [Exercise and RangeBox design review](../../EXERCISE-AND-RANGEBOX-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Pilot 2 one-page readiness checklist](../../PILOT-2-CHECKLIST.md) | `report` | internal | unreviewed |  | unset |
+| [Pilot 2 instructor pack](../../PILOT-2-INSTRUCTOR-PACK.md) | `report` | internal | unreviewed |  | unset |
 | [Pilot 2 plan](../../PILOT-2-READINESS.md) | `report` | internal | unreviewed |  | unset |
 | [Profile and catalogue experience review](../../PROFILE-EXPERIENCE-REVIEW.md) | `report` | internal | unreviewed |  | unset |
 | [Two-tenant pilot](../../TWO-TENANT-PILOT.md) | `report` | internal | unreviewed |  | unset |

@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-127 document(s) in this group.
+129 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -38,6 +38,8 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Journey tickets](../../JOURNEY-TICKETS.md) | `reference` | internal | unreviewed |  | unset |
 | [Language and localization](../../LANGUAGE-AND-LOCALIZATION.md) | `standard` | internal | unreviewed |  | unset |
 | [OpenCyberRange learner course guide](../../LEARNER-COURSE-GUIDE.md) | `reference` | internal | unreviewed |  | unset |
+| [Learner launch flow](../../LEARNER-LAUNCH-FLOW.md) | `reference` | internal | unreviewed |  | unset |
+| [Learner recovery model](../../LEARNER-RECOVERY-MODEL.md) | `reference` | internal | unreviewed |  | unset |
 | [Localization pipeline](../../LOCALIZATION-PIPELINE.md) | `reference` | internal | unreviewed |  | unset |
 | [LTI 1.3 Advantage: design contract](../../LTI.md) | `reference` | internal | unreviewed |  | unset |
 | [Next steps](../../NEXT-STEPS.md) | `reference` | internal | unreviewed |  | unset |

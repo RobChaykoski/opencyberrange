@@ -6,7 +6,25 @@ role.
 
 Related: [Instructor analytics](INSTRUCTOR-ANALYTICS.md),
 [Instructor implementation kit](INSTRUCTOR-IMPLEMENTATION-KIT.md),
-[Training instructor guide](TRAINING-INSTRUCTOR-GUIDE.md).
+[Training instructor guide](TRAINING-INSTRUCTOR-GUIDE.md),
+[Learner launch flow](LEARNER-LAUNCH-FLOW.md),
+[Learner recovery model](LEARNER-RECOVERY-MODEL.md).
+
+## Technical facts in teaching terms
+
+What the platform does, and why it matters in a classroom. Use this when
+explaining the platform to colleagues or learners.
+
+| The platform does this | What it means in class |
+|---|---|
+| One Compose project and one bridge per session | Every learner gets an isolated environment. Breaking a machine, changing configuration, or attacking a target cannot affect another learner. |
+| Per-session flag rotation | A flag shared in a group chat stops working. Learners have to repeat the method, not paste the answer. |
+| Evidence is graded against a rubric | You assess method, documentation, and communication, not only the final flag. |
+| Small cohorts are suppressed | The dashboards say "not enough evidence" instead of showing a misleading zero. |
+| The wiki is authenticated per path | Workbook links cannot be shared outside the enrolled course. |
+| Minors are excluded from analytics exports by default | Gradebook exports are the documented exception; they are instructor-only and audited. |
+| Threat feeds are snapshots, not live data | Map freshness is a reviewed release, not a runtime fetch. |
+| The VPN is per learner and revocable | Access can be withdrawn without touching anyone else's session. |
 
 ## Before the term
 
