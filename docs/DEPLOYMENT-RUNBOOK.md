@@ -63,9 +63,18 @@ bash scripts/deploy-inplace.sh
 ```
 
 It verifies the signed tag and supply-chain lock, takes a backup, tags rollback
-images, rebuilds backend and frontend, rebuilds the wiki volume, and verifies
+images, rebuilds backend and frontend, rebuilds the wiki volume (including the
+wiki-builder image, so the Markdown sanitizer is current), and verifies
 `/api/version` and nginx. It does not need sudo when the deploy user owns the
 checkout and is in the `docker` group.
+
+The updater refuses while a lab network still has a running container. Error and
+expired sessions can leave a network behind with nothing attached; those no
+longer count. If it refuses, finish or stop the session rather than reaching for
+`--force`.
+
+A RangeBox change needs `docker build -t opencyberrange/rangebox:full RangeBox/`
+on the host after the checkout; the platform deploy does not rebuild that image.
 
 Manual fallback:
 
