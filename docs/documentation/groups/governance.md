@@ -8,7 +8,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 - **NIST SP 800-53 Rev. 5:** PM-1, PM-4, PM-9, CA-2, CA-5, CA-7, RA-3, SI-12
 - **Owner:** Platform lead with the privacy officer
 
-59 document(s) in this group.
+60 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -44,6 +44,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [System administrator review - server settings](../../reviews/ADMIN-SETTINGS-REVIEW-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
 | [Levels 2–4 Digital Frontier labs: design and student-tester review](../../reviews/BEGINNING-PATHWAY-LEVELS-2-4-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Competency review campaign](../../reviews/COMPETENCY-REVIEW-CAMPAIGN.md) | `assessment` | internal | unreviewed |  | unset |
+| [Consolidated Review — reconciliation at 5.65.0](../../reviews/CONSOLIDATED-REVIEW-2026-12-05.md) | `assessment` | internal | unreviewed |  | unset |
 | [CyberChef labs: student-tester and curriculum review](../../reviews/CYBERCHEF-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Data analyst review and sign-off - 2.7.x upgrade](../../reviews/DATA-ANALYST-SIGNOFF-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
 | [Demo feature-test data](../../reviews/DEMO-FEATURE-TEST-DATA.md) | `assessment` | internal | unreviewed |  | unset |

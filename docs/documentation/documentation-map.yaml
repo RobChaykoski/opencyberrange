@@ -1791,6 +1791,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/CYBERTITAN-PARTNERSHIP.md
+  title: CyberTitan partnership proposal
+  group: research
+  doc_type: report
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/DATA-CLASSIFICATION.md
   title: Data classification
   group: governance
@@ -9441,6 +9466,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/research/ICTC-SKILLS-TAXONOMY.md
+  title: 'ICTC skills taxonomy: extraction and crosswalk'
+  group: research
+  doc_type: report
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/research/REB-SURVEY-PACKAGE.md
   title: REB-ready survey package
   group: research
@@ -9718,6 +9768,31 @@ documents:
     retention: R0
 - path: docs/reviews/COMPETENCY-REVIEW-CAMPAIGN.md
   title: Competency review campaign
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/CONSOLIDATED-REVIEW-2026-12-05.md
+  title: Consolidated Review — reconciliation at 5.65.0
   group: governance
   doc_type: assessment
   audience:

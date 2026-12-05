@@ -8,7 +8,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 - **NIST SP 800-53 Rev. 5:** PM-4, PM-9
 - **Owner:** Research lead
 
-22 document(s) in this group.
+24 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -16,6 +16,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 | [Community events calendar](../../COMMUNITY-EVENTS-CALENDAR.md) | `report` | internal | unreviewed |  | unset |
 | [Content gap analysis — November 2026](../../CONTENT-GAP-ANALYSIS.md) | `report` | internal | unreviewed |  | unset |
 | [Curriculum drift report](../../CURRICULUM-DRIFT-REPORT.md) | `report` | internal | unreviewed |  | unset |
+| [CyberTitan partnership proposal](../../CYBERTITAN-PARTNERSHIP.md) | `report` | internal | unreviewed |  | unset |
 | [DevFest 2027 Cyber Discovery Experience](../../DEVFEST-2027-CYBER-DISCOVERY.md) | `report` | internal | unreviewed |  | unset |
 | [Employer capability gaps](../../EMPLOYER-CAPABILITY-GAPS.md) | `report` | internal | unreviewed |  | unset |
 | [Exercise and RangeBox design review](../../EXERCISE-AND-RANGEBOX-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
@@ -25,6 +26,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 | [Two-tenant pilot](../../TWO-TENANT-PILOT.md) | `report` | internal | unreviewed |  | unset |
 | [UI affordance and signifier review](../../UI-AFFORDANCE-REVIEW.md) | `report` | internal | unreviewed |  | unset |
 | [First-time user test](../../research/FIRST-TIME-USER-TEST.md) | `report` | internal | unreviewed |  | unset |
+| [ICTC skills taxonomy: extraction and crosswalk](../../research/ICTC-SKILLS-TAXONOMY.md) | `report` | internal | unreviewed |  | unset |
 | [REB-ready survey package](../../research/REB-SURVEY-PACKAGE.md) | `report` | internal | unreviewed |  | unset |
 | [First-time user test kit](../../research/first-time-user-test/README.md) | `report` | internal | unreviewed |  | unset |
 | [First-time user test analysis](../../research/first-time-user-test/analysis-template.md) | `report` | internal | unreviewed |  | unset |

@@ -1,0 +1,452 @@
+skill_id,label,category_id,category
+641,ADP,10,Business
+223,Accounting,10,Business
+62,AdWords,10,Business
+228,App Store (IOS),10,Business
+230,Auditing,10,Business
+236,Budgeting,10,Business
+237,Business Administration,10,Business
+238,Business Analysis,10,Business
+85,Business Development,10,Business
+240,Business Process Improvement,10,Business
+764,Business Systems Analysis,10,Business
+245,Change Management,10,Business
+258,Consulting,10,Business
+259,Contract Management,10,Business
+260,Corrective And Preventive Action (CAPA),10,Business
+104,Customer Service,10,Business
+266,Digital Marketing,10,Business
+661,Enterprise resource planning (ERP),10,Business
+273,Ethics And Compliance,10,Business
+662,Finance,10,Business
+663,Financial Planning,10,Business
+666,GST Processing,10,Business
+282,Good Manufacturing Practices,10,Business
+664,Google Ads,10,Business
+283,Governance,10,Business
+667,HubSpot,10,Business
+668,Human Capital Management,10,Business
+669,Human Resources Information System (HRIS),10,Business
+135,Inspect Equipment,10,Business
+291,International Ethics,10,Business
+760,Kanban,10,Business
+299,Management Consulting,10,Business
+300,Market Research,10,Business
+174,PPC,10,Business
+678,Pay per Click (PPC),10,Business
+681,Payroll Processing,10,Business
+683,Portfolio Management,10,Business
+685,Preventative Maintenance,10,Business
+317,Privacy Impact Assessments,10,Business
+319,Process Improvement,10,Business
+320,Procurement,10,Business
+321,Product Development,10,Business
+759,Product Management,10,Business
+322,Program Management,10,Business
+687,QuickBooks,10,Business
+330,Regulatory Requirements,10,Business
+332,Requirements Analysis,10,Business
+336,Risk Analysis,10,Business
+337,Risk Management,10,Business
+191,SEM,10,Business
+688,Sales,10,Business
+188,Security Clearance,10,Business
+691,Simply Accounting,10,Business
+692,Social Media,10,Business
+347,Software Development Life Cycle (SDLC),10,Business
+693,Tax Preparation,10,Business
+373,Vendor Management,10,Business
+695,Wealth Management Essentials (WME),10,Business
+699,Xero,10,Business
+88,CCA,12,Certification
+644,Canadian Securities Course (CSC),12,Certification
+645,Canadian Securities Institute Certification,12,Certification
+89,"Certifications (CEH, CISSP, Security+)",12,Certification
+648,Certified Financial Planner (CFP),12,Certification
+244,Certified Information Privacy Professional,12,Certification
+651,Certified Information Security Manager (CISM),12,Certification
+652,Certified Information Systems Auditor (CISA),12,Certification
+653,Certified Information Systems Security Professional (CISSP),12,Certification
+650,Certified in Risk and Information Systems Control (CRISC),12,Certification
+654,Chartered Life Underwriter (CLU) Designation,12,Certification
+649,Chartered Professional Accountant (CPA),12,Certification
+656,Conduct and Practices Handbook Course (CPH),12,Certification
+141,ISO,12,Certification
+142,ISO 9001,12,Certification
+58,ITIL Certification,12,Certification
+682,PCI Qualification,12,Certification
+679,Payroll Compliance Professional (PCP),12,Certification
+680,Payroll Leadership Professional (PLP),12,Certification
+14,Access,8,Data
+69,Analytics,8,Data
+82,Big Data,8,Data
+239,Business Intelligence (BI),8,Data
+241,Categorical Data,8,Data
+261,Data Governance,8,Data
+105,Data Management,8,Data
+262,Data Modelling,8,Data
+263,Data Security,8,Data
+264,Data Sharing,8,Data
+106,Data Visualization,8,Data
+107,Data Warehouse,8,Data
+118,ESRI,8,Data
+120,ETL,8,Data
+121,Excel,8,Data
+290,Information Privacy,8,Data
+134,Information Security,8,Data
+148,JSON,8,Data
+161,MySQL,8,Data
+162,Natural Language Processing,8,Data
+164,NoSQL,8,Data
+165,Oracle,8,Data
+171,PostgreSQL,8,Data
+172,Power BI,8,Data
+197,SQL,8,Data
+198,SQL Server,8,Data
+199,SQL Server Integration Services,8,Data
+200,Tableau,8,Data
+203,Text Mining,8,Data
+147,jQuery,8,Data
+48,Adobe,9,Design
+640,Adobe Creative Cloud,9,Design
+646,Canva,9,Design
+109,Design Thinking,9,Design
+115,Drafting,9,Design
+133,Illustrator,9,Design
+49,InVision,9,Design
+325,Prototyping,9,Design
+212,UX,9,Design
+371,UX Design,9,Design
+767,User Interface Design,9,Design
+377,ability to learn,61,Human
+726,attention to detail,61,Human
+378,autonomy,61,Human
+379,build relationships,61,Human
+380,conflict resolution,61,Human
+381,creative thinking,61,Human
+382,creativity,61,Human
+383,critical thinking,61,Human
+384,curiosity to learn,61,Human
+385,customer service,61,Human
+386,decision making,61,Human
+387,design,61,Human
+737,dexterity,61,Human
+388,empathy,61,Human
+389,flexibility,61,Human
+390,general communication,61,Human
+391,guide others,61,Human
+392,innovate,61,Human
+393,leadership,61,Human
+394,listening,61,Human
+733,multi-tasking,61,Human
+395,negotiation,61,Human
+396,oral communication,61,Human
+397,planning,61,Human
+398,positive attitude,61,Human
+756,presentation skills,61,Human
+399,problem solving,61,Human
+400,resilience,61,Human
+401,responsibility,61,Human
+402,share knowledge,61,Human
+403,strategic decisions,61,Human
+404,strategic thinking,61,Human
+405,team attitude,61,Human
+406,teamwork,61,Human
+407,time management,61,Human
+408,willingness to learn,61,Human
+409,work efficiently,61,Human
+410,work independently,61,Human
+411,written communication,61,Human
+731,ETAP,725,Industrial
+734,Electrical Repairs,725,Industrial
+740,Estimating,725,Industrial
+735,Installation of Electrical Systems/Components,725,Industrial
+738,Installation of Machinery/Equipment,725,Industrial
+739,Lean Manufacturing,725,Industrial
+745,Mine Planning Software,725,Industrial
+728,Occupational Health and Safety,725,Industrial
+729,Process Design,725,Industrial
+727,Quality Assurance,725,Industrial
+732,Supervisory control and data acquisition (SCADA) systems,725,Industrial
+730,Water Treatment Systems,725,Industrial
+741,Welding,725,Industrial
+80,AWS,6,Infrastructure
+15,Active Directory,6,Infrastructure
+70,Android,6,Infrastructure
+72,Ansible,6,Infrastructure
+227,Apache Subversion,6,Infrastructure
+81,Azure,6,Infrastructure
+84,Bitbucket,6,Infrastructure
+90,CI/CD,6,Infrastructure
+242,Category 5 Cabling,6,Infrastructure
+243,Category 6 Cabling,6,Infrastructure
+247,Circuit Switches,6,Infrastructure
+91,Cisco,6,Infrastructure
+94,Cloud,6,Infrastructure
+95,Cloud Security,6,Infrastructure
+256,Computer Networks,6,Infrastructure
+111,DHCP,6,Infrastructure
+113,DNS,6,Infrastructure
+657,Data Loss Prevention (DLP),6,Infrastructure
+110,DevOps,6,Infrastructure
+112,Diagnostics,6,Infrastructure
+114,Docker,6,Infrastructure
+659,EnCase Endpoint Security,6,Infrastructure
+660,Endpoint Detection and Response (EDR),6,Infrastructure
+122,Exchange,6,Infrastructure
+125,Git,6,Infrastructure
+126,GitHub,6,Infrastructure
+127,GitLab,6,Infrastructure
+665,Google Cloud Platform,6,Infrastructure
+131,HPC,6,Infrastructure
+140,IP,6,Infrastructure
+293,IT Operations,6,Infrastructure
+671,Identity Governance and Administration (IGA),6,Infrastructure
+137,Intrusion Detection,6,Infrastructure
+139,IoT,6,Infrastructure
+149,Kubernetes,6,Infrastructure
+150,LAN,6,Infrastructure
+52,Linux,6,Infrastructure
+674,MITRE ATT&CK,6,Infrastructure
+675,NIST Cybersecurity Framework,6,Infrastructure
+308,Network Installation Services,6,Infrastructure
+163,Network Security,6,Infrastructure
+309,Network Switches,6,Infrastructure
+166,Penetration Testing,6,Infrastructure
+686,Privileged access management (PAM),6,Infrastructure
+184,Routers,6,Infrastructure
+689,Security Information And Event Management (SIEM),6,Infrastructure
+690,Security Operations Center (SOC),6,Infrastructure
+189,Security Systems,6,Infrastructure
+350,Solution Architecture,6,Infrastructure
+359,Telecommunications,6,Infrastructure
+360,Telecommunications Networks,6,Infrastructure
+366,Trunking,6,Infrastructure
+368,Unix,6,Infrastructure
+214,VMWare,6,Infrastructure
+215,VPN,6,Infrastructure
+213,Version control,6,Infrastructure
+216,WAN,6,Infrastructure
+217,Windows,6,Infrastructure
+218,Wireless,6,Infrastructure
+138,iOS,6,Infrastructure
+221,3D Animation,13,Other
+222,3D Modelling,13,Other
+66,AgXplore,13,Other
+64,Agriculture,13,Other
+65,Agronomy,13,Other
+225,Alarm Devices,13,Other
+226,Anatomy,13,Other
+229,Art Direction,13,Other
+643,Assistive Technology,13,Other
+232,Automation,13,Other
+233,Biology,13,Other
+234,Biostatistics,13,Other
+246,Character Animation,13,Other
+92,Civil Engineering,13,Other
+248,Clinical Research,13,Other
+249,Clinical Study Reports,13,Other
+250,Clinical Trials,13,Other
+251,Compositing,13,Other
+252,Computer Animation,13,Other
+253,Computer Graphics,13,Other
+255,Computer Literacy,13,Other
+257,Construction,13,Other
+101,Crop Cultivation,13,Other
+102,Crop Input,13,Other
+658,Drivers License,13,Other
+267,Earth Science,13,Other
+117,Electrical,13,Other
+268,Electrical Wiring,13,Other
+412,Electronics,13,Other
+269,Engineering,13,Other
+270,Environmental Engineering,13,Other
+271,Environmental Impact Assessments,13,Other
+272,Environmental Science,13,Other
+274,Fall Protection,13,Other
+275,Field Research,13,Other
+276,Field Service Management,13,Other
+277,Food Safety,13,Other
+278,Food Science,13,Other
+279,Game Design,13,Other
+280,Game Engine,13,Other
+281,Geology,13,Other
+130,Greenhouse,13,Other
+284,Groundwater,13,Other
+670,HVAC,13,Other
+285,Hazard Analysis And Critical Control Points (HACCP),13,Other
+132,Heavy Equipment,13,Other
+286,Horticulture,13,Other
+288,Hydrogeology,13,Other
+289,Hydrology,13,Other
+413,Hydroponics,13,Other
+292,Irrigation (Landscaping And Agriculture),13,Other
+145,Journeyman,13,Other
+146,Journeyperson,13,Other
+295,Landscape Architecture,13,Other
+296,Legislation,13,Other
+297,Life Sciences,13,Other
+298,Linear Modelling,13,Other
+154,Maintain Equipment,13,Other
+155,Mathematics,13,Other
+302,Mechanics,13,Other
+303,Medical Records,13,Other
+304,Medical Statistics,13,Other
+673,Millwright,13,Other
+307,Motion Capture,13,Other
+310,Nonparametric Statistics,13,Other
+312,Optical Fiber,13,Other
+313,Personal Information Protection And Electronic Documents Act,13,Other
+314,Personal Protective Equipment,13,Other
+315,Physical Design,13,Other
+316,Physically Based Animation,13,Other
+169,Physics,13,Other
+170,Plant Science,13,Other
+175,Precision Ag,13,Other
+177,Quantum Fields and Strings,13,Other
+178,Quantum Foundations,13,Other
+179,Quantum Gravity,13,Other
+736,Records Management,13,Other
+180,Red Seal,13,Other
+331,Rendering,13,Other
+181,Repair Equipment,13,Other
+333,Research,13,Other
+335,Rigging,13,Other
+338,Roofing,13,Other
+339,Safety Assurance,13,Other
+342,Scripting,13,Other
+345,Site Planning,13,Other
+349,Soil Science,13,Other
+351,Staging,13,Other
+352,Statistical Sampling,13,Other
+353,Statistics,13,Other
+354,Storyboarding,13,Other
+355,Storytelling,13,Other
+356,Survival Analysis,13,Other
+357,Sustainability,13,Other
+694,Technical Support,13,Other
+361,Telemetry,13,Other
+362,Texturing,13,Other
+204,The Cannabis Act,13,Other
+205,Theoretical Physics,13,Other
+363,Toxicology,13,Other
+364,Traditional Animation,13,Other
+365,Trigonometry,13,Other
+206,Troubleshoot,13,Other
+369,Urban Design,13,Other
+370,Urban Sustainability,13,Other
+372,Variance Analysis,13,Other
+375,Visual Effects,13,Other
+376,Water Quality,13,Other
+67,AI,5,Programming
+35,API,5,Programming
+73,AR/VR,5,Programming
+68,Algorithms,5,Programming
+71,Angular,5,Programming
+39,AngularJS,5,Programming
+86,C (Programming language),5,Programming
+38,C#,5,Programming
+47,C++,5,Programming
+32,CSS,5,Programming
+98,Computer Vision,5,Programming
+265,Debugging,5,Programming
+108,Deep Learning,5,Programming
+44,Go,5,Programming
+40,HTML,5,Programming
+41,Java,5,Programming
+33,JavaScript,5,Programming
+294,Kotlin,5,Programming
+153,Lua,5,Programming
+156,MATLAB,5,Programming
+46,Machine Learning,5,Programming
+301,Maya Embedded Language,5,Programming
+306,Mobile Application Development,5,Programming
+45,Node.js,5,Programming
+311,Objective-C,5,Programming
+34,PHP,5,Programming
+167,Perl,5,Programming
+42,Python,5,Programming
+182,REST,5,Programming
+328,React Native,5,Programming
+329,React.js,5,Programming
+358,Swift,5,Programming
+201,Tensorflow,5,Programming
+367,Unit Testing,5,Programming
+374,Video Game Development,5,Programming
+755,Visual Basic,5,Programming
+766,Web Development,5,Programming
+63,Agile,7,Project
+99,Continuous Improvement,7,Project
+176,Project Management,7,Project
+324,Project Management Professional (PMP Certification),7,Project
+343,Scrum,7,Project
+348,Software Project Management,7,Project
+195,Software Testing,7,Project
+202,Test Automation,7,Project
+231,3DS Max,11,Tools
+75,ARCore,11,Tools
+76,ARFoundation,11,Tools
+77,ARKit,11,Tools
+642,Antivirus,11,Tools
+74,ArcGIS,11,Tools
+761,Atlassian Confluence,11,Tools
+78,AutoCAD,11,Tools
+79,Autodesk,11,Tools
+83,BIM,11,Tools
+235,Blueprint Reading,11,Tools
+87,CAD,11,Tools
+96,CMS,11,Tools
+97,CNC,11,Tools
+100,CRM,11,Tools
+647,Caseware,11,Tools
+93,Civil3D,11,Tools
+655,Computerized Maintenance Management System (CMMS),11,Tools
+103,CryEngine,11,Tools
+119,Ethereum,11,Tools
+123,Facebook,11,Tools
+124,GIS,11,Tools
+129,GPS,11,Tools
+128,Google Analytics,11,Tools
+287,Houdini,11,Tools
+224,InDesign,11,Tools
+136,Instagram,11,Tools
+143,Jenkins,11,Tools
+144,Jira,11,Tools
+151,LIDAR,11,Tools
+152,LinkedIn,11,Tools
+305,MS Project,11,Tools
+160,MS Word,11,Tools
+157,Maya,11,Tools
+159,MicroStation,11,Tools
+672,Microsoft Defender,11,Tools
+158,Microsoft Office,11,Tools
+676,Opentext,11,Tools
+677,Outlook,11,Tools
+168,Photoshop,11,Tools
+173,PowerPoint,11,Tools
+684,PowerShell,11,Tools
+323,Programmable Logic Controllers,11,Tools
+326,PyQt,11,Tools
+327,Quality Management Systems,11,Tools
+186,RT3D,11,Tools
+185,Revit,11,Tools
+334,Rhinoceros 3D,11,Tools
+187,SAP,11,Tools
+341,SAS (Software),11,Tools
+192,SEO,11,Tools
+340,Salesforce,11,Tools
+190,Selenium,11,Tools
+193,SharePoint,11,Tools
+344,Shotgrid Software,11,Tools
+194,Sketch,11,Tools
+346,SketchUp,11,Tools
+196,Solidworks,11,Tools
+208,Unity,11,Tools
+209,Unity Technologies,11,Tools
+210,Unreal,11,Tools
+754,Unreal Blueprint,11,Tools
+211,Unreal Engine,11,Tools
+696,Web Application Firewall (WAF),11,Tools
+219,WordPress,11,Tools
+207,X (formerly Twitter),11,Tools
+220,Zbrush,11,Tools

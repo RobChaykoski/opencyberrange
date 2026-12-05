@@ -1,0 +1,2764 @@
+{
+  "source": "https://etalentcanada.ca/skills-mapping-tool/selection",
+  "publisher": "Information and Communications Technology Council (ICTC)",
+  "retrieved": "2026-12-05",
+  "note": "Skill labels and numeric ids as rendered by the selection page. The ids are Drupal taxonomy term ids and are stable only while the site keeps its vocabulary.",
+  "totals": {
+    "categories": 11,
+    "skills": 451
+  },
+  "categories": [
+    {
+      "id": 5,
+      "name": "Programming"
+    },
+    {
+      "id": 6,
+      "name": "Infrastructure"
+    },
+    {
+      "id": 7,
+      "name": "Project"
+    },
+    {
+      "id": 8,
+      "name": "Data"
+    },
+    {
+      "id": 9,
+      "name": "Design"
+    },
+    {
+      "id": 10,
+      "name": "Business"
+    },
+    {
+      "id": 11,
+      "name": "Tools"
+    },
+    {
+      "id": 12,
+      "name": "Certification"
+    },
+    {
+      "id": 13,
+      "name": "Other"
+    },
+    {
+      "id": 61,
+      "name": "Human"
+    },
+    {
+      "id": 725,
+      "name": "Industrial"
+    }
+  ],
+  "skills": [
+    {
+      "skill_id": 641,
+      "label": "ADP",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 223,
+      "label": "Accounting",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 62,
+      "label": "AdWords",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 228,
+      "label": "App Store (IOS)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 230,
+      "label": "Auditing",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 236,
+      "label": "Budgeting",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 237,
+      "label": "Business Administration",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 238,
+      "label": "Business Analysis",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 85,
+      "label": "Business Development",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 240,
+      "label": "Business Process Improvement",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 764,
+      "label": "Business Systems Analysis",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 245,
+      "label": "Change Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 258,
+      "label": "Consulting",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 259,
+      "label": "Contract Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 260,
+      "label": "Corrective And Preventive Action (CAPA)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 104,
+      "label": "Customer Service",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 266,
+      "label": "Digital Marketing",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 661,
+      "label": "Enterprise resource planning (ERP)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 273,
+      "label": "Ethics And Compliance",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 662,
+      "label": "Finance",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 663,
+      "label": "Financial Planning",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 666,
+      "label": "GST Processing",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 282,
+      "label": "Good Manufacturing Practices",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 664,
+      "label": "Google Ads",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 283,
+      "label": "Governance",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 667,
+      "label": "HubSpot",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 668,
+      "label": "Human Capital Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 669,
+      "label": "Human Resources Information System (HRIS)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 135,
+      "label": "Inspect Equipment",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 291,
+      "label": "International Ethics",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 760,
+      "label": "Kanban",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 299,
+      "label": "Management Consulting",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 300,
+      "label": "Market Research",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 174,
+      "label": "PPC",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 678,
+      "label": "Pay per Click (PPC)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 681,
+      "label": "Payroll Processing",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 683,
+      "label": "Portfolio Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 685,
+      "label": "Preventative Maintenance",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 317,
+      "label": "Privacy Impact Assessments",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 319,
+      "label": "Process Improvement",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 320,
+      "label": "Procurement",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 321,
+      "label": "Product Development",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 759,
+      "label": "Product Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 322,
+      "label": "Program Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 687,
+      "label": "QuickBooks",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 330,
+      "label": "Regulatory Requirements",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 332,
+      "label": "Requirements Analysis",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 336,
+      "label": "Risk Analysis",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 337,
+      "label": "Risk Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 191,
+      "label": "SEM",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 688,
+      "label": "Sales",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 188,
+      "label": "Security Clearance",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 691,
+      "label": "Simply Accounting",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 692,
+      "label": "Social Media",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 347,
+      "label": "Software Development Life Cycle (SDLC)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 693,
+      "label": "Tax Preparation",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 373,
+      "label": "Vendor Management",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 695,
+      "label": "Wealth Management Essentials (WME)",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 699,
+      "label": "Xero",
+      "category_id": 10,
+      "category": "Business"
+    },
+    {
+      "skill_id": 88,
+      "label": "CCA",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 644,
+      "label": "Canadian Securities Course (CSC)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 645,
+      "label": "Canadian Securities Institute Certification",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 89,
+      "label": "Certifications (CEH, CISSP, Security+)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 648,
+      "label": "Certified Financial Planner (CFP)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 244,
+      "label": "Certified Information Privacy Professional",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 651,
+      "label": "Certified Information Security Manager (CISM)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 652,
+      "label": "Certified Information Systems Auditor (CISA)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 653,
+      "label": "Certified Information Systems Security Professional (CISSP)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 650,
+      "label": "Certified in Risk and Information Systems Control (CRISC)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 654,
+      "label": "Chartered Life Underwriter (CLU) Designation",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 649,
+      "label": "Chartered Professional Accountant (CPA)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 656,
+      "label": "Conduct and Practices Handbook Course (CPH)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 141,
+      "label": "ISO",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 142,
+      "label": "ISO 9001",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 58,
+      "label": "ITIL Certification",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 682,
+      "label": "PCI Qualification",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 679,
+      "label": "Payroll Compliance Professional (PCP)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 680,
+      "label": "Payroll Leadership Professional (PLP)",
+      "category_id": 12,
+      "category": "Certification"
+    },
+    {
+      "skill_id": 14,
+      "label": "Access",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 69,
+      "label": "Analytics",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 82,
+      "label": "Big Data",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 239,
+      "label": "Business Intelligence (BI)",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 241,
+      "label": "Categorical Data",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 261,
+      "label": "Data Governance",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 105,
+      "label": "Data Management",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 262,
+      "label": "Data Modelling",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 263,
+      "label": "Data Security",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 264,
+      "label": "Data Sharing",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 106,
+      "label": "Data Visualization",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 107,
+      "label": "Data Warehouse",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 118,
+      "label": "ESRI",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 120,
+      "label": "ETL",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 121,
+      "label": "Excel",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 290,
+      "label": "Information Privacy",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 134,
+      "label": "Information Security",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 148,
+      "label": "JSON",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 161,
+      "label": "MySQL",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 162,
+      "label": "Natural Language Processing",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 164,
+      "label": "NoSQL",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 165,
+      "label": "Oracle",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 171,
+      "label": "PostgreSQL",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 172,
+      "label": "Power BI",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 197,
+      "label": "SQL",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 198,
+      "label": "SQL Server",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 199,
+      "label": "SQL Server Integration Services",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 200,
+      "label": "Tableau",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 203,
+      "label": "Text Mining",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 147,
+      "label": "jQuery",
+      "category_id": 8,
+      "category": "Data"
+    },
+    {
+      "skill_id": 48,
+      "label": "Adobe",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 640,
+      "label": "Adobe Creative Cloud",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 646,
+      "label": "Canva",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 109,
+      "label": "Design Thinking",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 115,
+      "label": "Drafting",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 133,
+      "label": "Illustrator",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 49,
+      "label": "InVision",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 325,
+      "label": "Prototyping",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 212,
+      "label": "UX",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 371,
+      "label": "UX Design",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 767,
+      "label": "User Interface Design",
+      "category_id": 9,
+      "category": "Design"
+    },
+    {
+      "skill_id": 377,
+      "label": "ability to learn",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 726,
+      "label": "attention to detail",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 378,
+      "label": "autonomy",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 379,
+      "label": "build relationships",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 380,
+      "label": "conflict resolution",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 381,
+      "label": "creative thinking",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 382,
+      "label": "creativity",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 383,
+      "label": "critical thinking",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 384,
+      "label": "curiosity to learn",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 385,
+      "label": "customer service",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 386,
+      "label": "decision making",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 387,
+      "label": "design",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 737,
+      "label": "dexterity",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 388,
+      "label": "empathy",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 389,
+      "label": "flexibility",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 390,
+      "label": "general communication",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 391,
+      "label": "guide others",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 392,
+      "label": "innovate",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 393,
+      "label": "leadership",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 394,
+      "label": "listening",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 733,
+      "label": "multi-tasking",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 395,
+      "label": "negotiation",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 396,
+      "label": "oral communication",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 397,
+      "label": "planning",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 398,
+      "label": "positive attitude",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 756,
+      "label": "presentation skills",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 399,
+      "label": "problem solving",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 400,
+      "label": "resilience",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 401,
+      "label": "responsibility",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 402,
+      "label": "share knowledge",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 403,
+      "label": "strategic decisions",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 404,
+      "label": "strategic thinking",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 405,
+      "label": "team attitude",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 406,
+      "label": "teamwork",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 407,
+      "label": "time management",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 408,
+      "label": "willingness to learn",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 409,
+      "label": "work efficiently",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 410,
+      "label": "work independently",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 411,
+      "label": "written communication",
+      "category_id": 61,
+      "category": "Human"
+    },
+    {
+      "skill_id": 731,
+      "label": "ETAP",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 734,
+      "label": "Electrical Repairs",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 740,
+      "label": "Estimating",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 735,
+      "label": "Installation of Electrical Systems/Components",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 738,
+      "label": "Installation of Machinery/Equipment",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 739,
+      "label": "Lean Manufacturing",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 745,
+      "label": "Mine Planning Software",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 728,
+      "label": "Occupational Health and Safety",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 729,
+      "label": "Process Design",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 727,
+      "label": "Quality Assurance",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 732,
+      "label": "Supervisory control and data acquisition (SCADA) systems",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 730,
+      "label": "Water Treatment Systems",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 741,
+      "label": "Welding",
+      "category_id": 725,
+      "category": "Industrial"
+    },
+    {
+      "skill_id": 80,
+      "label": "AWS",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 15,
+      "label": "Active Directory",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 70,
+      "label": "Android",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 72,
+      "label": "Ansible",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 227,
+      "label": "Apache Subversion",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 81,
+      "label": "Azure",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 84,
+      "label": "Bitbucket",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 90,
+      "label": "CI/CD",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 242,
+      "label": "Category 5 Cabling",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 243,
+      "label": "Category 6 Cabling",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 247,
+      "label": "Circuit Switches",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 91,
+      "label": "Cisco",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 94,
+      "label": "Cloud",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 95,
+      "label": "Cloud Security",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 256,
+      "label": "Computer Networks",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 111,
+      "label": "DHCP",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 113,
+      "label": "DNS",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 657,
+      "label": "Data Loss Prevention (DLP)",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 110,
+      "label": "DevOps",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 112,
+      "label": "Diagnostics",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 114,
+      "label": "Docker",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 659,
+      "label": "EnCase Endpoint Security",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 660,
+      "label": "Endpoint Detection and Response (EDR)",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 122,
+      "label": "Exchange",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 125,
+      "label": "Git",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 126,
+      "label": "GitHub",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 127,
+      "label": "GitLab",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 665,
+      "label": "Google Cloud Platform",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 131,
+      "label": "HPC",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 140,
+      "label": "IP",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 293,
+      "label": "IT Operations",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 671,
+      "label": "Identity Governance and Administration (IGA)",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 137,
+      "label": "Intrusion Detection",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 139,
+      "label": "IoT",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 149,
+      "label": "Kubernetes",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 150,
+      "label": "LAN",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 52,
+      "label": "Linux",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 674,
+      "label": "MITRE ATT&CK",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 675,
+      "label": "NIST Cybersecurity Framework",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 308,
+      "label": "Network Installation Services",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 163,
+      "label": "Network Security",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 309,
+      "label": "Network Switches",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 166,
+      "label": "Penetration Testing",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 686,
+      "label": "Privileged access management (PAM)",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 184,
+      "label": "Routers",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 689,
+      "label": "Security Information And Event Management (SIEM)",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 690,
+      "label": "Security Operations Center (SOC)",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 189,
+      "label": "Security Systems",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 350,
+      "label": "Solution Architecture",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 359,
+      "label": "Telecommunications",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 360,
+      "label": "Telecommunications Networks",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 366,
+      "label": "Trunking",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 368,
+      "label": "Unix",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 214,
+      "label": "VMWare",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 215,
+      "label": "VPN",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 213,
+      "label": "Version control",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 216,
+      "label": "WAN",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 217,
+      "label": "Windows",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 218,
+      "label": "Wireless",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 138,
+      "label": "iOS",
+      "category_id": 6,
+      "category": "Infrastructure"
+    },
+    {
+      "skill_id": 221,
+      "label": "3D Animation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 222,
+      "label": "3D Modelling",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 66,
+      "label": "AgXplore",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 64,
+      "label": "Agriculture",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 65,
+      "label": "Agronomy",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 225,
+      "label": "Alarm Devices",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 226,
+      "label": "Anatomy",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 229,
+      "label": "Art Direction",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 643,
+      "label": "Assistive Technology",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 232,
+      "label": "Automation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 233,
+      "label": "Biology",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 234,
+      "label": "Biostatistics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 246,
+      "label": "Character Animation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 92,
+      "label": "Civil Engineering",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 248,
+      "label": "Clinical Research",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 249,
+      "label": "Clinical Study Reports",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 250,
+      "label": "Clinical Trials",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 251,
+      "label": "Compositing",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 252,
+      "label": "Computer Animation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 253,
+      "label": "Computer Graphics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 255,
+      "label": "Computer Literacy",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 257,
+      "label": "Construction",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 101,
+      "label": "Crop Cultivation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 102,
+      "label": "Crop Input",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 658,
+      "label": "Drivers License",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 267,
+      "label": "Earth Science",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 117,
+      "label": "Electrical",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 268,
+      "label": "Electrical Wiring",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 412,
+      "label": "Electronics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 269,
+      "label": "Engineering",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 270,
+      "label": "Environmental Engineering",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 271,
+      "label": "Environmental Impact Assessments",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 272,
+      "label": "Environmental Science",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 274,
+      "label": "Fall Protection",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 275,
+      "label": "Field Research",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 276,
+      "label": "Field Service Management",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 277,
+      "label": "Food Safety",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 278,
+      "label": "Food Science",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 279,
+      "label": "Game Design",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 280,
+      "label": "Game Engine",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 281,
+      "label": "Geology",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 130,
+      "label": "Greenhouse",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 284,
+      "label": "Groundwater",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 670,
+      "label": "HVAC",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 285,
+      "label": "Hazard Analysis And Critical Control Points (HACCP)",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 132,
+      "label": "Heavy Equipment",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 286,
+      "label": "Horticulture",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 288,
+      "label": "Hydrogeology",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 289,
+      "label": "Hydrology",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 413,
+      "label": "Hydroponics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 292,
+      "label": "Irrigation (Landscaping And Agriculture)",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 145,
+      "label": "Journeyman",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 146,
+      "label": "Journeyperson",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 295,
+      "label": "Landscape Architecture",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 296,
+      "label": "Legislation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 297,
+      "label": "Life Sciences",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 298,
+      "label": "Linear Modelling",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 154,
+      "label": "Maintain Equipment",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 155,
+      "label": "Mathematics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 302,
+      "label": "Mechanics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 303,
+      "label": "Medical Records",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 304,
+      "label": "Medical Statistics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 673,
+      "label": "Millwright",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 307,
+      "label": "Motion Capture",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 310,
+      "label": "Nonparametric Statistics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 312,
+      "label": "Optical Fiber",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 313,
+      "label": "Personal Information Protection And Electronic Documents Act",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 314,
+      "label": "Personal Protective Equipment",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 315,
+      "label": "Physical Design",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 316,
+      "label": "Physically Based Animation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 169,
+      "label": "Physics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 170,
+      "label": "Plant Science",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 175,
+      "label": "Precision Ag",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 177,
+      "label": "Quantum Fields and Strings",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 178,
+      "label": "Quantum Foundations",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 179,
+      "label": "Quantum Gravity",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 736,
+      "label": "Records Management",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 180,
+      "label": "Red Seal",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 331,
+      "label": "Rendering",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 181,
+      "label": "Repair Equipment",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 333,
+      "label": "Research",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 335,
+      "label": "Rigging",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 338,
+      "label": "Roofing",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 339,
+      "label": "Safety Assurance",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 342,
+      "label": "Scripting",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 345,
+      "label": "Site Planning",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 349,
+      "label": "Soil Science",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 351,
+      "label": "Staging",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 352,
+      "label": "Statistical Sampling",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 353,
+      "label": "Statistics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 354,
+      "label": "Storyboarding",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 355,
+      "label": "Storytelling",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 356,
+      "label": "Survival Analysis",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 357,
+      "label": "Sustainability",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 694,
+      "label": "Technical Support",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 361,
+      "label": "Telemetry",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 362,
+      "label": "Texturing",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 204,
+      "label": "The Cannabis Act",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 205,
+      "label": "Theoretical Physics",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 363,
+      "label": "Toxicology",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 364,
+      "label": "Traditional Animation",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 365,
+      "label": "Trigonometry",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 206,
+      "label": "Troubleshoot",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 369,
+      "label": "Urban Design",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 370,
+      "label": "Urban Sustainability",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 372,
+      "label": "Variance Analysis",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 375,
+      "label": "Visual Effects",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 376,
+      "label": "Water Quality",
+      "category_id": 13,
+      "category": "Other"
+    },
+    {
+      "skill_id": 67,
+      "label": "AI",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 35,
+      "label": "API",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 73,
+      "label": "AR/VR",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 68,
+      "label": "Algorithms",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 71,
+      "label": "Angular",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 39,
+      "label": "AngularJS",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 86,
+      "label": "C (Programming language)",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 38,
+      "label": "C#",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 47,
+      "label": "C++",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 32,
+      "label": "CSS",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 98,
+      "label": "Computer Vision",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 265,
+      "label": "Debugging",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 108,
+      "label": "Deep Learning",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 44,
+      "label": "Go",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 40,
+      "label": "HTML",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 41,
+      "label": "Java",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 33,
+      "label": "JavaScript",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 294,
+      "label": "Kotlin",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 153,
+      "label": "Lua",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 156,
+      "label": "MATLAB",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 46,
+      "label": "Machine Learning",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 301,
+      "label": "Maya Embedded Language",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 306,
+      "label": "Mobile Application Development",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 45,
+      "label": "Node.js",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 311,
+      "label": "Objective-C",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 34,
+      "label": "PHP",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 167,
+      "label": "Perl",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 42,
+      "label": "Python",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 182,
+      "label": "REST",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 328,
+      "label": "React Native",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 329,
+      "label": "React.js",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 358,
+      "label": "Swift",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 201,
+      "label": "Tensorflow",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 367,
+      "label": "Unit Testing",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 374,
+      "label": "Video Game Development",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 755,
+      "label": "Visual Basic",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 766,
+      "label": "Web Development",
+      "category_id": 5,
+      "category": "Programming"
+    },
+    {
+      "skill_id": 63,
+      "label": "Agile",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 99,
+      "label": "Continuous Improvement",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 176,
+      "label": "Project Management",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 324,
+      "label": "Project Management Professional (PMP Certification)",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 343,
+      "label": "Scrum",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 348,
+      "label": "Software Project Management",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 195,
+      "label": "Software Testing",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 202,
+      "label": "Test Automation",
+      "category_id": 7,
+      "category": "Project"
+    },
+    {
+      "skill_id": 231,
+      "label": "3DS Max",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 75,
+      "label": "ARCore",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 76,
+      "label": "ARFoundation",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 77,
+      "label": "ARKit",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 642,
+      "label": "Antivirus",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 74,
+      "label": "ArcGIS",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 761,
+      "label": "Atlassian Confluence",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 78,
+      "label": "AutoCAD",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 79,
+      "label": "Autodesk",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 83,
+      "label": "BIM",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 235,
+      "label": "Blueprint Reading",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 87,
+      "label": "CAD",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 96,
+      "label": "CMS",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 97,
+      "label": "CNC",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 100,
+      "label": "CRM",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 647,
+      "label": "Caseware",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 93,
+      "label": "Civil3D",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 655,
+      "label": "Computerized Maintenance Management System (CMMS)",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 103,
+      "label": "CryEngine",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 119,
+      "label": "Ethereum",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 123,
+      "label": "Facebook",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 124,
+      "label": "GIS",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 129,
+      "label": "GPS",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 128,
+      "label": "Google Analytics",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 287,
+      "label": "Houdini",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 224,
+      "label": "InDesign",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 136,
+      "label": "Instagram",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 143,
+      "label": "Jenkins",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 144,
+      "label": "Jira",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 151,
+      "label": "LIDAR",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 152,
+      "label": "LinkedIn",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 305,
+      "label": "MS Project",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 160,
+      "label": "MS Word",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 157,
+      "label": "Maya",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 159,
+      "label": "MicroStation",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 672,
+      "label": "Microsoft Defender",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 158,
+      "label": "Microsoft Office",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 676,
+      "label": "Opentext",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 677,
+      "label": "Outlook",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 168,
+      "label": "Photoshop",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 173,
+      "label": "PowerPoint",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 684,
+      "label": "PowerShell",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 323,
+      "label": "Programmable Logic Controllers",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 326,
+      "label": "PyQt",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 327,
+      "label": "Quality Management Systems",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 186,
+      "label": "RT3D",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 185,
+      "label": "Revit",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 334,
+      "label": "Rhinoceros 3D",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 187,
+      "label": "SAP",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 341,
+      "label": "SAS (Software)",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 192,
+      "label": "SEO",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 340,
+      "label": "Salesforce",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 190,
+      "label": "Selenium",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 193,
+      "label": "SharePoint",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 344,
+      "label": "Shotgrid Software",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 194,
+      "label": "Sketch",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 346,
+      "label": "SketchUp",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 196,
+      "label": "Solidworks",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 208,
+      "label": "Unity",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 209,
+      "label": "Unity Technologies",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 210,
+      "label": "Unreal",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 754,
+      "label": "Unreal Blueprint",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 211,
+      "label": "Unreal Engine",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 696,
+      "label": "Web Application Firewall (WAF)",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 219,
+      "label": "WordPress",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 207,
+      "label": "X (formerly Twitter)",
+      "category_id": 11,
+      "category": "Tools"
+    },
+    {
+      "skill_id": 220,
+      "label": "Zbrush",
+      "category_id": 11,
+      "category": "Tools"
+    }
+  ]
+}
