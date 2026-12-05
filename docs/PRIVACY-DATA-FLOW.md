@@ -4,7 +4,8 @@ What the platform records, where it goes, and what never leaves the host. This i
 an operational explanation; the legal texts are
 [Privacy notice](PRIVACY-NOTICE.md),
 [Privacy and data deletion](PRIVACY-AND-DATA-DELETION.md), and
-[Data classification](DATA-CLASSIFICATION.md).
+[Data classification](DATA-CLASSIFICATION.md) and the
+[conceptual data model](CONCEPTUAL-DATA-MODEL.md).
 
 ## Principles
 
