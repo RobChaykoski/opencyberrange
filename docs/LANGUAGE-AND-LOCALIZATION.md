@@ -2,7 +2,9 @@
 
 Status: **English-only UI for 5.36; French UI chrome and localized email/PDF
 are a Release 6 wave.** This page is the scope contract, not a promise that the
-current UI is translated.
+current UI is translated. The engineering plan is
+[I18N-IMPLEMENTATION-PLAN.md](I18N-IMPLEMENTATION-PLAN.md): current state, key
+naming, phase order, and acceptance tests.
 
 ## Three layers, three different answers
 
