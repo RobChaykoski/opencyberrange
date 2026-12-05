@@ -32,6 +32,18 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.4
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.4` | SWOCTS Cyber Range Release 5.65.4 | Signed annotated tag: PostgreSQL 17, event card extraction, doctor script, and the release-process fixes from the December debt review |
+
+Deliverables: [Release 5.65.4 deliverables](RELEASE-5.65.4-DELIVERABLES.md).
+
+Deployed to production on 5 December 2026; development remains on 5.65.3 with
+PostgreSQL 15 until it moves to the platform layout. No schema migration;
+Alembic remains `0080_beginning_level_names`.
+
 ## Release 5.65.3
 
 | Tag | Release | Status |

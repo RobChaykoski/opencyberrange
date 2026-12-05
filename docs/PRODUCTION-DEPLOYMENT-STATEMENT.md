@@ -9,6 +9,42 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.4 deployment verification
+
+Production only. This release also moved the database from PostgreSQL 15.19 to
+17.12.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.4` on production; development remains `5.65.3` |
+| `/health` | `healthy`, database up |
+| PostgreSQL | **17.12** |
+| Alembic | **`0080_beginning_level_names`** |
+| Restored data | 73 users, 13 tracks, 81 DNA evidence rows, 13,180 change-ledger rows from `pre-pg17-final.dump` |
+| Labs | **222** registered by `app.scripts.discover_labs` after the restore |
+| Tenant isolation | `PASSED`, 47 tenant tables, 0 leaked |
+| Rollback | `opencyberrange-backend:pre-v5.65.4`, `ocr-frontend:pre-v5.65.4`, plus the dump |
+
+### What the upgrade required beyond the deploy script
+
+- The new cluster had no `ocr_migrator`; startup failed with "password
+  authentication failed". `scripts/bootstrap-db-roles.sh` recreated all five
+  roles from `.env`.
+- The dump was restored as `ocr_migrator` with `--no-owner` after recreating
+  `labdb`. PostgreSQL reported 1,110 `constraint already exists` warnings; row
+  counts and the Alembic version confirm the data loaded.
+- `deploy-inplace.sh` expects a running database for its backup step and a
+  running backend to tag rollback images. A cold start needs the database and
+  previous stack started first.
+
+### Pre-existing gap found during the upgrade
+
+The pre-upgrade dump contained **zero labs**. The catalogue was repopulated with
+`discover_labs` (222 created), so the platform now serves content, but the
+deployment had no lab rows before the migration — this was not caused by the
+upgrade. `lab_nice_metadata` is also empty and needs the NICE mapping
+regeneration.
+
 ## 5.65.3 deployment verification
 
 | Check | Result |
