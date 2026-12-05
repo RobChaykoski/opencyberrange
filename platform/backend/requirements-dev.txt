@@ -3,7 +3,7 @@
 matplotlib>=3.11.2
 mkdocs==1.6.1
 mkdocs-material==9.8.2
-pymdown-extensions==13.0
+pymdown-extensions==13.1.2
 nh3==0.3.8
 
 # Lint tooling
