@@ -74,6 +74,7 @@ nav:
     - "Exercise 1.1 -- Prompt Injection Basics": CH_AI01_AI_Foundations/01_Prompt_Injection_Basics.md
     - "Exercise 1.2 -- Jailbreak Policy Bypass": CH_AI01_AI_Foundations/02_Jailbreak_Policy_Bypass.md
     - "Exercise 1.3 -- Indirect Prompt Injection": CH_AI01_AI_Foundations/03_Indirect_Prompt_Injection.md
+    - "Exercise 1.4 -- Responsible AI Practice": CH_AI01_AI_Foundations/05_Responsible_AI_Practice.md
     - Chapter Review: CH_AI01_AI_Foundations/04_Chapter_Review.md
   - "AI02: Agentic AI Security":
     - Introduction: CH_AI02_Agentic_AI_Security/00_Introduction.md
