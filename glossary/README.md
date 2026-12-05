@@ -1,6 +1,9 @@
 # Glossary: Québec French terminology
 
-Two files, two jobs. This page is the workflow, not a dictionary.
+Two files, two jobs. This page is the workflow, not a dictionary. The toolchain
+that consumes these files — Weblate, machine-translation policy, and the
+catalogue layout — is in the
+[localization pipeline](../docs/LOCALIZATION-PIPELINE.md).
 
 | File | What it is | Who owns it |
 |---|---|---|

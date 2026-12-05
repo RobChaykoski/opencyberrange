@@ -18,6 +18,7 @@
 - [ ] `pytest -q` (backend, PostgreSQL 17)
 - [ ] `npm run lint` and `npm run build` (frontend)
 - [ ] `python scripts/validate-lab.py <lab>` for changed labs
+- [ ] `python scripts/supply_chain.py --update` if any file under `platform/backend/app`, `platform/backend/alembic`, or `platform/frontend/src` changed — CI verifies the lock on every push
 - [ ] Manually exercised the affected screen or endpoint
 
 ## Contributor License Agreement

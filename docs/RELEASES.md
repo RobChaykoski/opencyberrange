@@ -18,6 +18,12 @@ Run from the repository root before tagging:
    and confirm `PASSED`.
 7. Sign the lock, verify it, then tag.
 
+Any commit — not only a release — that changes a file under
+`platform/backend/app`, `platform/backend/alembic`, or `platform/frontend/src`
+must run step 2 in the same commit. CI verifies the lock on every push; the
+first Quality run after 5.65.2 failed because an application change landed
+without it.
+
 Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.

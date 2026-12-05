@@ -4,6 +4,7 @@
 |---|---|
 | Status | **Draft plan** — agreed direction, no code changed |
 | Depends on | [Language and localization](LANGUAGE-AND-LOCALIZATION.md) (the scope contract) |
+| Toolchain | [Localization pipeline](LOCALIZATION-PIPELINE.md) (Weblate, MT policy, layout) |
 | Verified against | `5.65.0` / `4b65dd83` on 5 December 2026 |
 | Target | Release 6 localization wave |
 

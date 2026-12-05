@@ -3616,6 +3616,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/LOCALIZATION-PIPELINE.md
+  title: Localization pipeline
+  group: product
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/LTI.md
   title: 'LTI 1.3 Advantage: design contract'
   group: product
@@ -6743,6 +6768,31 @@ documents:
     retention: R0
 - path: docs/RELEASE-5.65.2-DELIVERABLES.md
   title: Release 5.65.2 deliverables
+  group: product
+  doc_type: release
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/RELEASE-5.65.3-DELIVERABLES.md
+  title: Release 5.65.3 deliverables
   group: product
   doc_type: release
   audience:
