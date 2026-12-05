@@ -7,3 +7,6 @@
 # staged delta and prints the manual checklist for the rest.
 set -e
 python scripts/security-delta-review.py --staged
+# A staged change under a covered directory must match the signed lock. This
+# caught the 5.65.2 failure after the fact; now it catches it before the commit.
+python scripts/check-lock-staged.py

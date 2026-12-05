@@ -1,6 +1,6 @@
 """Exports must show unmeasured evidence as a dash or a label, never as zero."""
 
-from app.services.portfolio import _money_none
+from app.services.portfolio import _score_label
 from app.services.report_pdf import _pct
 
 
@@ -20,6 +20,6 @@ def test_pct_still_formats_measured_values():
 
 
 def test_portfolio_labels_a_missing_score_as_not_measured():
-    assert _money_none(None) == "Not measured"
-    assert _money_none(0) == "0"
-    assert _money_none(42) == "42"
+    assert _score_label(None) == "Not measured"
+    assert _score_label(0) == "0"
+    assert _score_label(42) == "42"

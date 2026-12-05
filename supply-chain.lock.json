@@ -1486,7 +1486,7 @@
       "sha256": "f4e51acb67c40ea8df0406fe35e601dd34cb4f750ff4801741897ab6fec62543"
     },
     "platform/backend/app/services/portfolio.py": {
-      "sha256": "d9501fd8cfde8d112befd15eb12b84b86facf4993b08d3f538f181ba8e9103f6"
+      "sha256": "1297e66a63cb8ef75994ce39f534140ff4141345dfc42ade879d3b2c4d093463"
     },
     "platform/backend/app/services/portfolio_shares.py": {
       "sha256": "1e746556f85b62a7cdcf3ffc647f1a6f8cea6e9e18828bb54efe3674de1e9206"

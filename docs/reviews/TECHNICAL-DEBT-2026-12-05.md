@@ -21,6 +21,7 @@ previous review.
 | Backup encryption fail-open (RB-08) | Fail-closed; round-trip verified |
 | Release tags unverifiable | Preflight pins the key, verifies the lock, and requires every triggered gate green |
 | Event card markup duplicated | Extracted to `EventCard.vue`; 4 component tests pass |
+| Unmeasured contract ambiguous | `_score_label` names the display helper; `_rate` documents that the API keeps numbers; tests cover both |
 
 ## Still open
 
@@ -39,8 +40,6 @@ previous review.
 
 | Item | Why it matters | Retire by |
 |---|---|---|
-| Two meanings of "unmeasured" | Exports print `—` for a zero denominator, while `_rate()` returns `0.0` to the API | Decide one contract; document it next to `_rate` |
-| Lock refresh is manual | Any change under `app/`, `alembic/`, or `frontend/src` needs `supply_chain.py --update`; forgetting it fails Quality (5.65.2) | Pre-commit hook or a one-line CI hint |
 | `doctor.py` is unwired | Useful, but nothing runs it and no test covers the report/exit logic | Call it from `install-platform.sh` and add a unit test |
 | Release records drift | 5.65.0 shipped without a verification section; I backfilled it in December | Make the statement update part of the deploy step |
 | Generator writes CRLF on Windows | Every generation shows modified-but-unchanged files | Write LF explicitly in the generators |
@@ -48,13 +47,9 @@ previous review.
 
 ## Retire first
 
-1. **Settle the unmeasured contract** - rename `_money_none` and make `_rate`
-   return `None` where callers can tolerate it; one test each.
-2. **Pre-commit lock refresh** - the single most expensive process failure this
-   month.
-3. **Postgres major upgrade** - schedule it; the longer it waits, the larger the
+1. **Postgres major upgrade** - schedule it; the longer it waits, the larger the
    restore risk.
-4. **`Admin.vue` tab extraction** - the largest, but it grows every release; the
+2. **`Admin.vue` tab extraction** - the largest, but it grows every release; the
    quality tab is the natural first cut.
 
 ## Deliberately not debt

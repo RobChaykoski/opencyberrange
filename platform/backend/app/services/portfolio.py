@@ -52,6 +52,11 @@ def _iso(value) -> str | None:
 
 
 def _rate(part: int, total: int) -> float:
+    """Return a percentage for the API payload, or 0.0 when there is no sample.
+
+    The API keeps numbers; the export layer is what prints "Not measured" for a
+    missing score. Do not use this helper for display text.
+    """
     return round(part / total * 100, 1) if total else 0.0
 
 
@@ -295,7 +300,7 @@ def build_portfolio(db: Session, user: User, summary: dict) -> dict:
     return payload
 
 
-def _money_none(value) -> str:
+def _score_label(value) -> str:
     return "Not measured" if value is None else str(value)
 
 
@@ -335,7 +340,7 @@ def render_markdown(portfolio: dict) -> str:
     lines.extend(["", "## Skills catalogue", "", "| Skill | Score | Evidence | Career families |", "|---|---:|---|---|"])
     for skill in skills:
         lines.append(
-            f"| {skill['label']} | {_money_none(skill['score'])} | "
+            f"| {skill['label']} | {_score_label(skill['score'])} | "
             f"{skill['evidence_label']} ({skill['evidence_count']}) | "
             f"{', '.join(skill['career_families']) or '—'} |"
         )
@@ -428,7 +433,7 @@ def render_html(portfolio: dict) -> str:
         f"<span>{esc(skill['evidence_label'])}</span></div>"
         f"<p>{esc(skill['description'])}</p>"
         f"<div class=\"bar\"><span style=\"width:{max(0, min(100, skill['score'] or 0))}%\"></span></div>"
-        f"<p class=\"muted\">Score: {esc(_money_none(skill['score']))} · "
+        f"<p class=\"muted\">Score: {esc(_score_label(skill['score']))} · "
         f"Evidence: {skill['evidence_count']} · "
         f"Career families: {esc(', '.join(skill['career_families']) or '—')}</p>"
         f"</article>"
