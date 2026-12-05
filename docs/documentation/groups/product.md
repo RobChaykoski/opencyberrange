@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-133 document(s) in this group.
+135 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -17,6 +17,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Age inclusivity](../../AGE-INCLUSIVITY.md) | `reference` | internal | unreviewed |  | unset |
 | [AI Mentor](../../AI-MENTOR.md) | `design` | internal | unreviewed |  | unset |
 | [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
+| [Catalogue coverage against critical infrastructure](../../CATALOGUE-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Clean room (Release 6.6)](../../CLEAN-ROOM.md) | `reference` | internal | unreviewed |  | unset |
 | [Code review — Pilot 2 (5.63.2–5.63.9)](../../CODE-REVIEW-2026-11-30.md) | `reference` | internal | unreviewed |  | unset |
 | [Conceptual data model](../../CONCEPTUAL-DATA-MODEL.md) | `reference` | internal | unreviewed |  | unset |
@@ -123,6 +124,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5.65.5 deliverables](../../RELEASE-5.65.5-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.6 deliverables](../../RELEASE-5.65.6-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.7 deliverables](../../RELEASE-5.65.7-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
+| [Release 5.65.8 deliverables](../../RELEASE-5.65.8-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6 scope: competency, evidence, scale, and federation](../../RELEASE-6-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6.5 - long-term evidence retention](../../RELEASE-6.5-EVIDENCE-RETENTION.md) | `release` | internal | unreviewed |  | unset |
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |

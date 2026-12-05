@@ -2,6 +2,33 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.8] - 2026-12-05
+
+### Fixed
+
+- **The RangeBox sandbox warning no longer covers every lab.** Firefox showed a
+  non-dismissible "The security sandbox is disabled" bar because the image
+  disables the content sandbox (`MOZ_DISABLE_CONTENT_SANDBOX=1`), and Docker's
+  seccomp profile blocks the user namespaces the sandbox needs. The image now
+  seeds a Firefox profile with `user.js` and `chrome/userChrome.css` that hide
+  the sandbox infobars and the telemetry prompt. The trade-off is unchanged and
+  documented in `RangeBox/SECURITY-MODEL.md`.
+- **A stale lab network no longer blocks a deploy.** `deploy-inplace.sh` counted
+  every `lab_*` network, including the six left behind by error sessions with no
+  container attached. It now counts a network only when it still has a running
+  container. This is what refused `v5.65.7`.
+
+### Added
+
+- `docs/CATALOGUE-COVERAGE.md` maps the 223 labs to the ten critical
+  infrastructure sectors and NIST CSF 2.0 functions, names the gaps, and lists
+  twelve labs that would close the most important ones.
+
+### Changed
+
+- `v5.65.7` was tagged but never deployed; `v5.65.8` supersedes it and carries
+  the wiki-builder rebuild and Markdown sanitizer.
+
 ## [5.63.14] - 2026-11-30
 
 ### Fixed

@@ -56,6 +56,22 @@ support ticket before the first exercise.
 - Very large cohorts should be planned against capacity, not assumed: see
   [RangeBox capacity](RANGEBOX-CAPACITY.md).
 
+## Is the browser sandboxed?
+
+No, and the reason is deliberate. Firefox's content sandbox needs Linux user
+namespaces; Docker's default seccomp profile blocks them, and enabling them in a
+container where the learner is already root would widen the kernel attack surface
+without protecting anything the browser can reach. The isolation boundary is the
+container, not the browser's own sandbox: there is no host filesystem, no host
+network, and the desktop is destroyed at the end of the session.
+
+Because the sandbox is off, Firefox shows a "security sandbox is disabled" bar on
+every window. The RangeBox image hides that bar so it does not interrupt every
+lab, and [the RangeBox security model](https://github.com/RobChaykoski/opencyberrange/blob/main/RangeBox/SECURITY-MODEL.md)
+records the trade-off. If a deployment needs a sandboxed browser, the right fix
+is a separate browser container with user namespaces, not a different setting in
+this image.
+
 ## The one-sentence version
 
 RangeBox removes the workstation requirement, so the first lesson is the

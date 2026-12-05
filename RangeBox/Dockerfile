@@ -255,6 +255,27 @@ RUN { echo ''; \
 RUN printf '#!/bin/sh\nprintf "\\033[H\\033[2J\\033[3J"\n' \
       > /usr/local/bin/clear && chmod 0755 /usr/local/bin/clear
 
+# Firefox profile seed. Firefox reads user.js and chrome/userChrome.css from an
+# existing profile, and its profile database records the install hash of the
+# build path. Run it once here so the database is generated with the correct
+# hash, then add the OCR defaults to the profile it selected. The stylesheet
+# hides the "security sandbox is disabled" infobar; SECURITY-MODEL.md explains
+# why that is a documented trade-off rather than a bug.
+COPY firefox/user.js /tmp/ocr-user.js
+COPY firefox/chrome/userChrome.css /tmp/ocr-userChrome.css
+RUN export HOME=/home/kali; \
+    runuser -u kali -- env HOME=/home/kali timeout 90 firefox-esr --headless --new-instance \
+        --screenshot /tmp/ocr-firstrun.png "data:text/html,rangebox" \
+        >/tmp/ocr-firstrun.log 2>&1 || true; \
+    base=/home/kali/.config/mozilla/firefox; \
+    [ -f "$base/profiles.ini" ] || base=/home/kali/.mozilla/firefox; \
+    profile=$(awk -F= '/^\[Install/{i=1} i && $1=="Default"{print $2; exit}' "$base/profiles.ini"); \
+    [ -n "$profile" ] || profile=$(awk -F= '/^\[Profile0\]/{p=1} p && $1=="Path"{print $2; exit}' "$base/profiles.ini"); \
+    test -n "$profile"; \
+    mkdir -p "$base/$profile/chrome"; \
+    cp /tmp/ocr-user.js "$base/$profile/user.js"; \
+    cp /tmp/ocr-userChrome.css "$base/$profile/chrome/userChrome.css"
+
 # Set ownership
 RUN chown -R kali:kali /home/kali
 

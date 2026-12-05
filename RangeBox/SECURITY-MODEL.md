@@ -14,6 +14,14 @@ desktop.
   X server inside a container without the user-namespace support needed for the
   browser sandbox. The compensating control is that the browser has no host
   filesystem, no host network, and the container is destroyed after the session.
+  Docker's default seccomp profile blocks `clone(CLONE_NEWUSER)`, so enabling the
+  sandbox would mean granting user namespaces to a container where the learner
+  is already root; that widens the kernel attack surface for no gain, because
+  the browser has nothing on the host to protect. Firefox therefore shows a
+  "security sandbox is disabled" infobar on every window. The image ships a
+  seeded profile whose `chrome/userChrome.css` hides that infobar, and
+  `firefox/user.js` records the prefs behind that decision. The bar is hidden,
+  not fixed: this is a deliberate, documented trade-off.
 - The container is not privileged, does not use host networking, and has no
   access to the Docker socket. Lab networks are separate bridges with host
   firewall rules applied by the installer/Peer Manager.

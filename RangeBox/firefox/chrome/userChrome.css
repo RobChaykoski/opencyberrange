@@ -1,0 +1,18 @@
+/* RangeBox browser chrome.
+ *
+ * The container has no user namespaces (Docker's seccomp profile blocks
+ * clone(CLONE_NEWUSER)), so Firefox cannot start its content sandbox and the
+ * image sets MOZ_DISABLE_CONTENT_SANDBOX=1. Firefox then pins a
+ * non-dismissible "The security sandbox is disabled" infobar to every window.
+ *
+ * That trade-off is deliberate and documented in SECURITY-MODEL.md: the
+ * isolation boundary is the container, not the browser's own sandbox. Hiding
+ * the bar keeps the desktop usable; it does not claim the sandbox is on.
+ *
+ * The second selector covers the related unprivileged-namespaces notice, which
+ * can appear after an ESR update even with the pref set.
+ */
+notification-message[value="sandbox-content-disabled"],
+notification-message[value="sandbox-unprivileged-namespaces"] {
+  display: none !important;
+}

@@ -61,12 +61,21 @@ fail() { printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
 # Recreating the backend and frontend interrupts any running lab. Refuse
 # unless the operator forces it, so a deploy cannot silently end a class.
 check_active_sessions() {
-    local active
-    active=$(docker network ls --format '{{.Name}}' 2>/dev/null | grep -cE '^lab_' || true)
-    if [[ "${active:-0}" -eq 0 || "$FORCE" == "1" ]]; then
+    local active=0 net
+    # Count lab networks that still have a running container, not every network
+    # named lab_*: an error or expired session can leave a bridge behind with
+    # nothing attached, and treating those as active blocked deploys until
+    # someone deleted them by hand.
+    while read -r net; do
+        [[ -n "$net" ]] || continue
+        if [[ -n "$(docker ps -q --filter "network=${net}" 2>/dev/null)" ]]; then
+            active=$((active + 1))
+        fi
+    done < <(docker network ls --format '{{.Name}}' 2>/dev/null | grep -E '^lab_' || true)
+    if [[ "$active" -eq 0 || "$FORCE" == "1" ]]; then
         return 0
     fi
-    log "WARNING: ${active} active lab network(s); recreating the platform interrupts learners."
+    log "WARNING: ${active} lab session(s) still running; recreating the platform interrupts learners."
     if [[ -t 0 ]]; then
         local answer
         read -r -p "Continue the deployment? [y/N] " answer

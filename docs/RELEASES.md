@@ -32,6 +32,41 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.8
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.8` | SWOCTS Cyber Range Release 5.65.8 | Signed annotated tag: RangeBox Firefox profile seed, the deploy guard fix, and the critical-infrastructure catalogue map |
+
+Deliverables: [Release 5.65.7 deliverables](RELEASE-5.65.7-DELIVERABLES.md) plus
+[Release 5.65.8 deliverables](RELEASE-5.65.8-DELIVERABLES.md).
+
+Supersedes `v5.65.7`, which was tagged but never deployed because production had
+stale lab networks. The deploy guard now counts lab networks that still have a
+running container, so an error session cannot block a maintenance window again.
+
+## Release 5.65.7
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.7` | SWOCTS Cyber Range Release 5.65.7 | Signed annotated tag: workbook Markdown sanitisation before the wiki build, frontend hardening from the audit, and the pilot and learner documentation |
+
+Deliverables: [Release 5.65.7 deliverables](RELEASE-5.65.7-DELIVERABLES.md).
+
+Tagged 5 December 2026. Not deployed: the production release guard refused on
+active lab networks, and the sanitizer needs the wiki-builder image rebuilt on
+the host. Superseded by `v5.65.8`.
+
+## Release 5.65.6
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.6` | SWOCTS Cyber Range Release 5.65.6 | Signed annotated tag: RangeBox clear wrapper and one-time banner, PostgreSQL 17 upgrade, and the frontend audit fixes |
+
+Deployed to production on 5 December 2026 after a full restore into PostgreSQL
+17.12 (146 completions, 73 users, 223 labs). Rollback images `pre-v5.65.6`.
+Superseded by `v5.65.8`.
+
 ## Release 5.65.4
 
 | Tag | Release | Status |
