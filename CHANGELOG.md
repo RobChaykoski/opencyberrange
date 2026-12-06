@@ -2,6 +2,19 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.11] - 2026-12-06
+
+### Fixed
+
+- **An unmounted container no longer reports its container ID as the instance
+  name.** The instance identity falls back to `/host/hostname`, then
+  `/etc/hostname`, then the socket host name. Inside a container without an
+  explicit host name those values are the 12-character container ID, so the dev
+  instance card displayed `e3f37256047c`. Every candidate is now rejected when
+  it looks like a container ID; the host shows "Not recorded" and prompts the
+  operator instead of inventing a name. Set `OCR_INSTANCE_NODE` or record the
+  identity file on such a host.
+
 ## [5.65.10] - 2026-12-06
 
 ### Fixed

@@ -91,7 +91,7 @@ def _hostname() -> str | None:
             value = Path(path).read_text(encoding="utf-8").strip().split(".")[0]
         except OSError:
             continue
-        if value:
+        if value and not CONTAINER_ID.match(value):
             return value
     try:
         value = socket.gethostname().split(".")[0]
