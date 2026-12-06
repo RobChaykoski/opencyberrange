@@ -64,7 +64,11 @@ sanitizer ship with this release.
 
 ## Deployment
 
-Production runs the previous release when this patch is cut. Rollback images
-`pre-v5.65.8`. The wiki-builder image is rebuilt before the wiki volume, and the
-RangeBox image must be rebuilt on the host for the Firefox change to reach
-learners.
+Deployed to production on 5 December 2026: `/api/version` reports `5.65.8`,
+`/health` is green on PostgreSQL 17.12, the wiki build sanitized 389 Markdown
+sources, and both `opencyberrange/rangebox:lite` and `:full` were rebuilt on the
+host. Rollback images are `pre-v5.65.8`, alongside the release backup.
+
+The wiki-builder image is rebuilt before the wiki volume, so the sanitizer is
+active; the RangeBox image is rebuilt separately because the platform deploy does
+not own it.
