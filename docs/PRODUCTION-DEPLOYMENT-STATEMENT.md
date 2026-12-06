@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.8 deployment verification
+
+Production only. This release carries the wiki sanitizer that `v5.65.7` could
+not deploy, the RangeBox Firefox profile seed, and the deploy-guard fix.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.8` |
+| `/health` | `healthy`, database up |
+| PostgreSQL | **17.12** |
+| Alembic | **`0080_beginning_level_names`** |
+| Data | 146 completions, 73 users, 223 labs, 1,729 activity events, 4 learner journeys |
+| Wiki build | `sanitized 389 Markdown source file(s)` — the workbook sanitizer is live |
+| RangeBox | `opencyberrange/rangebox:lite` 7.39 GB and `:full` 9.97 GB rebuilt; seeded Firefox profile and sandbox stylesheet present |
+| Deploy guard | Passed with no running lab containers; six stale error-session networks had previously blocked `v5.65.7` |
+| Rollback | `opencyberrange-backend:pre-v5.65.8`, `ocr-frontend:pre-v5.65.8`, plus the release backup |
+| CI | CI, Quality checks, CodeQL, Trivy, image scan, Scorecard, and Security delta review passed on the tagged commit |
+
+`v5.65.7` was tagged and signed but never deployed: its deploy was refused by the
+old guard. Its content ships here.
+
 ## 5.65.6 deployment verification
 
 Production only. The frontend audit fixes, the RangeBox `clear` wrapper and

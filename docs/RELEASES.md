@@ -41,6 +41,9 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 Deliverables: [Release 5.65.7 deliverables](RELEASE-5.65.7-DELIVERABLES.md) plus
 [Release 5.65.8 deliverables](RELEASE-5.65.8-DELIVERABLES.md).
 
+Deployed to production on 5 December 2026; the wiki build sanitized 389 Markdown
+sources, and both RangeBox images were rebuilt on the host.
+
 Supersedes `v5.65.7`, which was tagged but never deployed because production had
 stale lab networks. The deploy guard now counts lab networks that still have a
 running container, so an error session cannot block a maintenance window again.
