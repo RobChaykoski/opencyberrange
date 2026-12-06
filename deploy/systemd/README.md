@@ -1,9 +1,78 @@
-# Scheduled database integrity checks
+# Host units
+
+## Boot units and the platform watchdog
+
+A cold boot can lose the containerd start race. When containerd times out,
+`docker.service` fails, and every unit with `Requires=docker.service` fails with
+it. `restart: unless-stopped` does not help when the containers do not exist,
+so the stack stays down until someone runs Compose by hand.
+
+The boot units make that recovery automatic and visible:
+
+| Unit | What it does |
+|---|---|
+| `ocr-platform.service` | Starts the stack once, waiting for `dockerd` instead of dependency-failing. |
+| `ocr-platform-watchdog.service` | Runs the same idempotent ensure script from the timer. |
+| `ocr-platform-watchdog.timer` | Every two minutes, including two minutes after boot. |
+| `containerd-timeout.conf` | Raises the containerd start timeout to 300 seconds. |
+
+Install on each application host from the release checkout:
+
+```bash
+sudo bash deploy/systemd/install-platform-units.sh \
+  --platform-dir /home/ocr/opencyberrange
+
+# Preview the rendered units without touching the host:
+bash deploy/systemd/install-platform-units.sh --dry-run
+```
+
+The units call `scripts/ensure-platform.sh`, which selects the `platform/`
+layout or the legacy split layout, waits for Docker, and only runs
+`docker compose up -d --wait` when the API or an expected container is missing.
+It never deletes a volume, restores a backup, or changes the release.
+
+Check it:
+
+```bash
+systemctl status ocr-platform.service ocr-platform-watchdog.timer
+journalctl -u ocr-platform-watchdog -n 20 --no-pager
+```
+
+## Record the deployment identity
+
+The admin UI shows which instance is serving traffic and raises a failover
+banner. Record the identity on each host:
+
+```bash
+# Normal primary:
+sudo bash scripts/record-instance-identity.sh \
+  --node prod --environment production --role primary
+
+# A host serving in place of the primary:
+sudo bash scripts/record-instance-identity.sh \
+  --node dev --environment production --role primary \
+  --expected-primary prod --mode failover \
+  --promoted-from prod --note "Promoted after the prod host failed to boot."
+```
+
+The file is `/etc/ocr-ha/identity.json`; `OCR_INSTANCE_FILE` overrides the path.
+Environment variables (`OCR_INSTANCE_NODE`, `OCR_INSTANCE_ROLE`,
+`OCR_INSTANCE_MODE`) are also read. Remove the failover record when the primary
+returns:
+
+```bash
+sudo bash scripts/record-instance-identity.sh --clear
+```
+
+The optional HA collector is separate. When it is not installed, the admin card
+still shows the local identity and says so.
+
+## Scheduled database integrity checks
 
 These units run the read-only OpenCyberRange integrity checks once a day and
 write the evidence outside the database.
 
-## Install
+### Install
 
 1. Put the signing key and any deployment overrides in a root-only env file:
 

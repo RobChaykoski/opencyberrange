@@ -2709,6 +2709,13 @@
               <p v-if="releaseCheckError" class="release-panel__error" role="alert">{{ releaseCheckError }}</p>
             </section>
 
+            <!-- This instance (always local; does not require the HA collector) -->
+            <InstanceStatusCard
+              :identity="instanceIdentity"
+              :ha-available="Boolean(haStatus?.available)"
+              :loading="instanceIdentityLoading"
+              @refresh="fetchInstanceIdentity"
+            />
             <!-- Minimal status (default; plain-language, install-aware, this-install only) -->
             <HaStatusCard
               :status="haStatus"
@@ -4882,6 +4889,7 @@ import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'
+import InstanceStatusCard from '../components/InstanceStatusCard.vue'
 import { getUserTimeZone } from '../utils/timezone'
 import { safeHttpUrl } from '../utils/url'
 import { requireExportReason } from '../utils/exportReason'
@@ -5215,6 +5223,7 @@ function selectAdminTab(tab) {
 function openHealth() {
   selectAdminTab('system')
   systemSubTab.value = 'health'
+  fetchInstanceIdentity()
   fetchHaStatus()
 }
 
@@ -6145,6 +6154,8 @@ const systemStatusLoading = ref(false)
 const haStatus = ref(null)
 const haStatusLoading = ref(false)
 const haStatusError = ref('')
+const instanceIdentity = ref(null)
+const instanceIdentityLoading = ref(false)
 const releaseCheck = ref(null)
 const releaseCheckLoading = ref(false)
 const releaseCheckError = ref('')
@@ -7003,6 +7014,19 @@ const fetchSystemStatus = async () => {
     showAlert('Failed to load status', 'error')
   } finally {
     systemStatusLoading.value = false
+  }
+}
+
+const fetchInstanceIdentity = async () => {
+  instanceIdentityLoading.value = true
+  try {
+    const { data } = await axios.get('/admin/system/identity')
+    instanceIdentity.value = data
+  } catch {
+    // Older backends may not expose the endpoint; the card stays hidden.
+    instanceIdentity.value = null
+  } finally {
+    instanceIdentityLoading.value = false
   }
 }
 
@@ -10344,6 +10368,7 @@ watch(activeTab, (tab) => {
   }
   if (tab === 'system') {
     fetchSystemStatus()
+    fetchInstanceIdentity()
     fetchHaStatus()
     fetchBackups()
     fetchActivityCalendar()

@@ -308,6 +308,50 @@ From the operator workstation, refresh the documented status page:
 python scripts/status-dashboard.py --config docs/status-hosts.json
 ```
 
+## After a reboot and failover identity
+
+A reboot must not leave the platform down because containerd lost a start race.
+Install the boot units once on each application host:
+
+```bash
+sudo bash deploy/systemd/install-platform-units.sh --platform-dir <checkout>
+systemctl status ocr-platform.service ocr-platform-watchdog.timer
+```
+
+If a host is still down after a reboot, the watchdog log says why:
+
+```bash
+journalctl -u ocr-platform-watchdog -n 50 --no-pager
+docker ps -a --format '{{.Names}}\t{{.Status}}'
+```
+
+The admin UI answers "which instance is this?" without the optional HA
+collector. Record the identity on each host:
+
+```bash
+sudo bash scripts/record-instance-identity.sh \
+  --node prod --environment production --role primary
+```
+
+When one host serves in place of another, record the failover explicitly. The
+admin UI then shows a red failover banner and an instance card in
+**Admin → System → Health**:
+
+```bash
+sudo bash scripts/record-instance-identity.sh \
+  --node dev --environment production --role primary \
+  --expected-primary prod --mode failover --promoted-from prod
+```
+
+Clear the record when the primary returns:
+
+```bash
+sudo bash scripts/record-instance-identity.sh --clear
+```
+
+The identity is local state at `/etc/ocr-ha/identity.json`. It does **not**
+promote a database, move traffic, or write replication state.
+
 ## Preflight and first-run checks
 
 `scripts/doctor.py` reads the host and the running platform, then prints pass or
@@ -483,7 +527,12 @@ script that would notice is on the same host. Production also needs:
 - an external dead-man switch that alerts when this local monitor stops pinging;
 - `HEARTBEAT_URL` (and optionally `HEARTBEAT_FAIL_URL`) in
   `~/.ocr-monitor.env` or `/etc/opencyberrange/monitor.env`;
-- the `ocr-monitor.timer` systemd unit (5 minutes) or the equivalent cron entry.
+- the `ocr-monitor.timer` systemd unit (5 minutes) or the equivalent cron entry;
+- `EXPECT_PRIMARY=1` on the host that should be primary, so a recorded
+  failover raises an alert while nobody is looking at the screen.
+
+Health is for the external probe and the dead-man switch. The on-screen
+instance card and failover banner are the at-the-screen signal.
 
 See [Operations monitoring](OPERATIONS-MONITORING.md). The release gate is not
 met until a stopped host produces an external alert.

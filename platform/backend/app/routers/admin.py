@@ -4430,6 +4430,17 @@ def system_status(
             item["commands"] = list(commands)
         items.append(item)
 
+    # 0. Deployment identity. On a failover instance this is the first thing an
+    #    operator must see: the data and release may not match the primary.
+    try:
+        from app.services import instance_identity
+
+        identity = instance_identity.snapshot()
+        identity_status = "warning" if identity["mode"] in {"failover", "unknown"} else "ok"
+        add("Instance", identity_status, identity["detail"])
+    except Exception:
+        add("Instance", "warning", "Could not read this host's deployment identity.")
+
     # 1. Platform + 2. Database (single DB round-trip)
     try:
         db.execute(text("SELECT 1"))
@@ -4539,6 +4550,22 @@ def system_status(
     statuses = [i["status"] for i in items]
     overall = "error" if "error" in statuses else ("warning" if "warning" in statuses else "ok")
     return {"items": items, "overall": overall, "edition": entitlement.edition_name()}
+
+
+@router.get("/system/identity", summary="Which instance is serving this request")
+def system_identity(
+    _admin: User = Depends(get_current_admin_user),
+):
+    """Return the local deployment identity.
+
+    This is deliberately local: it never probes a peer, never promotes a
+    database, and works when the optional HA collector is not installed. The
+    admin UI uses it to show the instance, its role, and an immediate failover
+    banner.
+    """
+    from app.services import instance_identity
+
+    return instance_identity.snapshot()
 
 
 @router.get("/system/ha", summary="Read-only HA status snapshot")

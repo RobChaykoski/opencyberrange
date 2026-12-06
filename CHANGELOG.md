@@ -2,6 +2,32 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.10] - 2026-12-06
+
+### Fixed
+
+- **A reboot can no longer leave the platform down.** On 6 December the
+  production host booted, containerd exceeded systemd's default start timeout,
+  and `docker.service` failed. Units with `Requires=docker.service`
+  dependency-failed with it, so `ocr-platform.service` never ran even though
+  Docker recovered moments later. `restart: unless-stopped` cannot help when
+  the containers do not exist. New `deploy/systemd/ocr-platform.service` and
+  `ocr-platform-watchdog.timer` wait for the daemon and reconcile the stack
+  every two minutes; `containerd-timeout.conf` raises the start timeout, and
+  `scripts/ensure-platform.sh` is idempotent and never touches volumes.
+
+### Added
+
+- **The admin UI now says which instance is serving traffic.** A local
+  deployment identity (`/etc/ocr-ha/identity.json`) works without the optional
+  HA collector. Admins get an always-visible instance card in
+  **Admin → System → Health** and a red failover banner on every page when a
+  host is recorded as serving in place of the primary. `scripts/record-instance-identity.sh`
+  records or clears the identity; `GET /api/admin/system/identity` exposes it.
+- `scripts/monitor-deployment.sh` reports the instance identity and can raise a
+  failover alert with `EXPECT_PRIMARY=1`, so off-screen monitoring catches a
+  promotion the UI already shows at the screen.
+
 ## [5.65.9] - 2026-12-05
 
 ### Fixed

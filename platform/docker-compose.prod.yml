@@ -117,6 +117,15 @@ services:
       # .env; startup fails if it is missing or equals JWT_SECRET.
       ENVIRONMENT: production
       OCR_DEPLOYMENT_MODE: production
+      # Deployment identity shown in the admin UI. Set these in .env. A
+      # failover must be recorded explicitly; an unset identity is inferred
+      # from the host name and is never reported as a failover.
+      OCR_INSTANCE_NODE: ${OCR_INSTANCE_NODE:-}
+      OCR_INSTANCE_ROLE: ${OCR_INSTANCE_ROLE:-}
+      OCR_INSTANCE_MODE: ${OCR_INSTANCE_MODE:-}
+      OCR_INSTANCE_EXPECTED_PRIMARY: ${OCR_INSTANCE_EXPECTED_PRIMARY:-}
+      OCR_INSTANCE_PROMOTED_AT: ${OCR_INSTANCE_PROMOTED_AT:-}
+      OCR_INSTANCE_PROMOTED_FROM: ${OCR_INSTANCE_PROMOTED_FROM:-}
       # Fail startup if a protected route lacks an auth/permission dependency.
       OCR_AUTHZ_STRICT: "1"
       # Keep (pool + overflow) x workers below PostgreSQL max_connections,
@@ -186,6 +195,9 @@ services:
       # Host-collected HA status snapshot. The directory may not exist on a
       # single-host install; the card stays hidden when the file is absent.
       - /var/lib/ocr-ha:/var/lib/ocr-ha:ro
+      # Host name for the admin instance card (a container otherwise reports
+      # its container ID). Read-only; never used for trust decisions.
+      - /etc/hostname:/host/hostname:ro
       # Exercise Studio template catalog lives outside the backend build context,
       # so it is mounted in read-only. The publish-gate linters are baked into
       # the backend image (app/services/workbook_linters), not mounted, so no

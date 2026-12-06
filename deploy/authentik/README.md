@@ -63,18 +63,52 @@ logs.
 4. Create groups:
    - `swocts-learners`
    - `swocts-instructors`
-   - `swocts-mentors`
-   - `swocts-platform-admins`
+   - `swocts-platform-admins` (Grafana/monitoring admin; see the role note)
 5. Create the OpenCyberRange OIDC provider and application. Use a confidential
    client, the redirect URI
    `https://<platform-host>/api/auth/sso/oidc/<provider_id>/callback`, and the
-   `openid email profile` scopes. Ensure the `groups` claim is included.
+   `openid email profile` scopes. The default `profile` scope already emits
+   `groups`; keep it attached.
 6. Record the client ID and client secret in the platform identity-provider
-   settings. Set `instructor_group` to `swocts-instructors`.
-7. Test with learner, instructor, and administrator identities while local
+   settings. Set `instructor_group` to `swocts-instructors` and keep
+   `default_role` as `student`.
+7. **Bind the application to `swocts-learners` and `swocts-instructors`.**
+   Without a binding, Authentik admits every authenticated user and the
+   platform auto-provisions them as a student. With `policy_engine_mode: any`
+   and one binding per group, a user in either group passes and everyone else
+   is refused.
+8. Test with learner, instructor, and administrator identities while local
    password login still works.
-8. Keep a break-glass local administrator. Do not lock every local account out
+9. Keep a break-glass local administrator. Do not lock every local account out
    before SSO is verified.
+
+## Role mapping
+
+| Authentik group | OpenCyberRange result |
+|---|---|
+| `swocts-learners` | `student` (also the default role) |
+| `swocts-instructors` | `instructor` |
+| `swocts-platform-admins` | **not** an OCR role; it maps to Grafana Admin in `deploy/monitoring` |
+
+Platform administrators are deliberately local-only: `role_for()` never grants
+`admin` from an IdP claim, and an existing administrator email is never
+auto-linked. Keep `swocts` (the break-glass admin) on password login. Changing
+this is a security decision, not a group rename.
+
+Verify the live binding and mapping:
+
+```bash
+# 0 bindings means the application is open to every Authentik user.
+curl -fsS -H "Authorization: Bearer $AUTHENTIK_BOOTSTRAP_TOKEN" \
+  "https://<auth-host>/api/v3/policies/bindings/?target=<application-uuid>"
+```
+
+```sql
+-- On the platform host: SSO-managed roles follow the groups on every login.
+select u.username, u.role, ei.last_login_at
+from external_identities ei join users u on u.id = ei.user_id
+where ei.provider_id = <oidc_provider_id>;
+```
 
 ## Backups
 

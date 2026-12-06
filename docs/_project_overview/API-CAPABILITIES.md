@@ -1,17 +1,17 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-03T23:10:17+00:00.
+Generated from the live FastAPI application on 2026-12-06T19:46:06+00:00.
 
 | Item | Value |
 |---|---|
-| Product | SWOCTS Cyber Range Release 5.64.0 (Powered by OpenCyberRange) |
-| Platform version | `5.64.0` |
+| Product | SWOCTS Cyber Range Release 5.65.10 (Powered by OpenCyberRange) |
+| Platform version | `5.65.10` |
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
-| API version | `5.64.0` |
-| Paths | 540 |
-| Operations | 604 |
-| Methods | DELETE 36, GET 316, PATCH 7, POST 211, PUT 34 |
+| API version | `5.65.10` |
+| Paths | 541 |
+| Operations | 605 |
+| Methods | DELETE 36, GET 317, PATCH 7, POST 211, PUT 34 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -143,6 +143,7 @@ share with an integrator.
 | GET | `/api/admin/system/data-integrity` | Get Data Integrity Status | OAuth2PasswordBearer |
 | POST | `/api/admin/system/data-integrity/review` | Review Data Integrity Write | OAuth2PasswordBearer |
 | GET | `/api/admin/system/ha` | Read-only HA status snapshot | OAuth2PasswordBearer |
+| GET | `/api/admin/system/identity` | Which instance is serving this request | OAuth2PasswordBearer |
 | GET | `/api/admin/system/metrics` | Get System Metrics | OAuth2PasswordBearer |
 | POST | `/api/admin/system/metrics/sample` | Sample System Metrics | OAuth2PasswordBearer |
 | GET | `/api/admin/system/release` | Compare this installation with the latest GitHub release | OAuth2PasswordBearer |
@@ -1112,6 +1113,7 @@ the application and are documented here for completeness.
 | GET | /api/admin/system/data-integrity | Get Data Integrity Status | OAuth2PasswordBearer |
 | POST | /api/admin/system/data-integrity/review | Review Data Integrity Write | OAuth2PasswordBearer |
 | GET | /api/admin/system/ha | Read-only HA status snapshot | OAuth2PasswordBearer |
+| GET | /api/admin/system/identity | Which instance is serving this request | OAuth2PasswordBearer |
 | GET | /api/admin/system/metrics | Get System Metrics | OAuth2PasswordBearer |
 | POST | /api/admin/system/metrics/sample | Sample System Metrics | OAuth2PasswordBearer |
 | GET | /api/admin/system/release | Compare this installation with the latest GitHub release | OAuth2PasswordBearer |

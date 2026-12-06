@@ -120,6 +120,53 @@ for an SSO-linked account never redirects to the IdP.
 Provider config can override the claim names with `username_claim`,
 `email_claim`, and `name_claim` if an IdP uses non-standard claims.
 
+### Groups and role mapping
+
+The `groups` claim drives the local role. Configure `groups_claim` (default
+`groups`), `instructor_group`, and `default_role` (`student` or `instructor`).
+
+| Directory group | Local role |
+|---|---|
+| The configured `instructor_group` | `instructor` |
+| Anything else, including no group | `default_role` (`student`) |
+
+Only `student` and `instructor` can be granted from an IdP claim. `admin` is
+local-only: an administrator email match is never auto-linked and an SSO login
+never creates an administrator. Keep a local break-glass administrator.
+
+Group changes apply to SSO-managed accounts on their next login. The role is
+not re-read from the directory for local password accounts, and an
+administrator is never demoted by a directory claim.
+
+### Authentik: gate the application, then map the group
+
+Mapping the group is not the same as admitting only group members. In
+Authentik, an application with **zero policy bindings** accepts every
+authenticated user, and the platform will auto-provision them as a student.
+Bind the application to the intended groups:
+
+1. Create `swocts-learners` and `swocts-instructors`.
+2. Create the OpenCyberRange OIDC provider/application with redirect
+   `https://<platform-host>/api/auth/sso/oidc/<provider_id>/callback` and the
+   `openid email profile` scopes. Authentik's default `profile` scope emits
+   `groups`.
+3. Add one **group policy binding** per group to the application. Keep
+   `policy_engine_mode: any` so membership in either group passes.
+4. Set `instructor_group` to `swocts-instructors` in the platform provider
+   settings.
+
+`swocts-platform-admins` is used by the monitoring stack (Grafana Admin), not
+by the platform; it does not grant an OpenCyberRange admin role.
+
+Verify with the live database: SSO-managed instructors should have
+`role = 'instructor'` and learners `role = 'student'`:
+
+```sql
+select u.username, u.role, ei.last_login_at
+from external_identities ei join users u on u.id = ei.user_id
+where ei.provider_id = <oidc_provider_id>;
+```
+
 ## Provisioning policy
 
 - New SSO accounts get `password_login_disabled=true` and a random unusable

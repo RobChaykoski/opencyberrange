@@ -1,0 +1,12 @@
+[Unit]
+Description=OpenCyberRange platform watchdog every two minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=2min
+RandomizedDelaySec=15s
+Persistent=true
+Unit=ocr-platform-watchdog.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenCyberRange platform stack
+Documentation=file:@PLATFORM_DIR@/docs/DEPLOYMENT-RUNBOOK.md
+After=docker.service network-online.target
+# Weak dependencies: a slow containerd or a one-off docker failure must not
+# dependency-fail this unit before it can wait for the daemon.
+Wants=docker.service network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+Environment=OCR_PLATFORM_DIR=@PLATFORM_DIR@
+ExecStart=/bin/bash @PLATFORM_DIR@/scripts/ensure-platform.sh
+TimeoutStartSec=900
+
+[Install]
+WantedBy=multi-user.target

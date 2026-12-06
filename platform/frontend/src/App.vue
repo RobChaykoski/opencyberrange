@@ -115,6 +115,7 @@
             </svg>
           </button>
         </header>
+        <FailoverBanner v-if="userRole === 'admin'" :identity="instanceIdentity" />
         <router-view :key="authState.token || 'guest'" />
         <MobileTabBar v-if="isMobile && isStudent" />
       </main>
@@ -162,6 +163,7 @@
 import { computed, ref, watch, onMounted, onUnmounted, provide, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import AppSidebar from './components/AppSidebar.vue'
+import FailoverBanner from './components/FailoverBanner.vue'
 import GuidedTour from './components/GuidedTour.vue'
 import ImpersonationBanner from './components/ImpersonationBanner.vue'
 import ReauthDialog from './components/ReauthDialog.vue'
@@ -191,6 +193,8 @@ const mobileNavOpen = ref(false)
 const mobileMenuButton = ref(null)
 const appVersion = ref('')
 const appRelease = ref('')
+const instanceIdentity = ref(null)
+let identityTimer = null
 const privacyAckRequired = ref(false)
 const privacyAckSaving = ref(false)
 const privacyAckError = ref('')
@@ -294,6 +298,23 @@ const loadPublicConfig = async () => {
   }
 }
 
+// Admins see an immediate failover banner and an instance card in Settings.
+// This is deliberately local to the instance: it does not depend on the
+// optional HA collector, and it refreshes while the page is open so a
+// promotion is visible without a reload.
+const loadInstanceIdentity = async () => {
+  if (!authState.value.token || userRole.value !== 'admin') {
+    instanceIdentity.value = null
+    return
+  }
+  try {
+    const { data } = await api.get('/admin/system/identity')
+    instanceIdentity.value = data
+  } catch {
+    // Identity is informational; a missing endpoint must not break the shell.
+  }
+}
+
 onMounted(async () => {
   storageListener = () => { updateAuthState(); refreshWikiAuthCookie() }
   window.addEventListener('storage', storageListener)
@@ -310,6 +331,8 @@ onMounted(async () => {
   // Fetch module status if authenticated
   if (authState.value.token) {
     fetchModules()
+    loadInstanceIdentity()
+    identityTimer = setInterval(loadInstanceIdentity, 60_000)
     await checkPrivacyAcknowledgement()
     if (!privacyAckRequired.value) maybeStartTour()
   }
@@ -320,6 +343,10 @@ onUnmounted(() => {
     window.removeEventListener('storage', storageListener)
   }
   window.removeEventListener('keydown', onGlobalKeydown)
+  if (identityTimer) {
+    clearInterval(identityTimer)
+    identityTimer = null
+  }
 })
 
 const isAuthenticated = computed(() => {
@@ -474,9 +501,14 @@ watch(() => authState.value.token, async (t, old) => {
     privacyAckRequired.value = false
     privacyAckError.value = ''
     privacyCheckedForToken = null
+    instanceIdentity.value = null
     return
   }
   if (old) return
+  loadInstanceIdentity()
+  if (!identityTimer) {
+    identityTimer = setInterval(loadInstanceIdentity, 60_000)
+  }
   await checkPrivacyAcknowledgement()
   if (!privacyAckRequired.value) maybeStartTour()
 })

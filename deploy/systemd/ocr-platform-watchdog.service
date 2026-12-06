@@ -1,0 +1,18 @@
+[Unit]
+Description=OpenCyberRange platform watchdog
+Documentation=file:@PLATFORM_DIR@/docs/DEPLOYMENT-RUNBOOK.md
+After=docker.service network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+Environment=OCR_PLATFORM_DIR=@PLATFORM_DIR@
+ExecStart=/bin/bash @PLATFORM_DIR@/scripts/ensure-platform.sh
+TimeoutStartSec=900
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+
+[Install]
+WantedBy=multi-user.target

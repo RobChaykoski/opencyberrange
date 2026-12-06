@@ -17,6 +17,11 @@ BACKUP_MAX_HOURS="${BACKUP_MAX_HOURS:-26}"
 CERT_FILE="${CERT_FILE:-$HOME/opencyberrange/platform/certs/selfsigned.crt}"
 HEARTBEAT_URL="${HEARTBEAT_URL:-}"
 HEARTBEAT_FAIL_URL="${HEARTBEAT_FAIL_URL:-}"
+# Deployment identity is local; the optional HA collector is not required.
+IDENTITY_FILE="${IDENTITY_FILE:-/etc/ocr-ha/identity.json}"
+# Set to 1 on a host that is expected to be the primary. A recorded failover
+# then raises an alert instead of passing silently.
+EXPECT_PRIMARY="${EXPECT_PRIMARY:-0}"
 
 # shellcheck disable=SC1090
 [ -f "$HOME/.ocr-monitor.env" ] && source "$HOME/.ocr-monitor.env"
@@ -24,6 +29,34 @@ HEARTBEAT_FAIL_URL="${HEARTBEAT_FAIL_URL:-}"
 mkdir -p "$STATE_DIR"
 issues=()
 now=$(date -u +%s)
+
+instance_node="${OCR_INSTANCE_NODE:-unknown}"
+instance_mode="${OCR_INSTANCE_MODE:-unknown}"
+
+read_instance_identity() {
+  if [ -f "$IDENTITY_FILE" ]; then
+    local parsed
+    parsed=$(python3 - "$IDENTITY_FILE" <<'PY' 2>/dev/null || true
+import json, sys
+try:
+    record = json.load(open(sys.argv[1], encoding="utf-8"))
+except (OSError, ValueError):
+    raise SystemExit(0)
+print(record.get("node") or "unknown", record.get("mode") or "unknown")
+PY
+)
+    if [ -n "$parsed" ]; then
+      read -r instance_node instance_mode <<<"$parsed"
+    fi
+  fi
+}
+
+check_instance() {
+  read_instance_identity
+  if [ "$EXPECT_PRIMARY" = "1" ] && [ "$instance_mode" = "failover" ]; then
+    issues+=("failover-instance=$instance_node")
+  fi
+}
 
 check_version() {
   curl -sk --max-time 10 https://127.0.0.1/api/version | grep -q '"version":"5' \
@@ -87,6 +120,7 @@ check_cert() {
     || issues+=("cert-expires-30d")
 }
 
+check_instance
 check_version
 check_health
 check_workbook
@@ -97,7 +131,7 @@ check_offsite
 check_cert
 
 if [ ${#issues[@]} -gt 0 ]; then
-  msg="OCR production check failed: ${issues[*]}"
+  msg="OCR deployment check failed on ${instance_node}/${instance_mode}: ${issues[*]}"
   echo "[$(date -u +%FT%TZ)] FAIL $msg"
   printf '%s\n' "$msg" > "$STATE_DIR/last-failure.txt"
   if [ -n "${ALERT_WEBHOOK_URL:-}" ]; then
