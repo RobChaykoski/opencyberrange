@@ -2,6 +2,15 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.9] - 2026-12-05
+
+### Fixed
+
+- **The About page called PostgreSQL 17 a planned upgrade.** 5.65.4 moved the
+  compose pin to 17, but the platform health row still hardcoded the 17 upgrade
+  and `versions.yaml` still recorded 15. The row now derives its status from the
+  live major version, and the recorded runtime matches the image.
+
 ## [5.65.8] - 2026-12-05
 
 ### Fixed
