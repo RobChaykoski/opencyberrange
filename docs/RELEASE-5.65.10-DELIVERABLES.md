@@ -121,3 +121,6 @@ The live integration was checked end to end:
 ## Supersedes
 
 `v5.65.9`.
+
+Superseded by `v5.65.11`, which rejects a container-ID host name. Everything else
+in this release remains current.

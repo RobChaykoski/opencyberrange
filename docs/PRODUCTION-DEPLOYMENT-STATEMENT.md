@@ -9,6 +9,22 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.11 deployment verification
+
+Production and development. A one-line identity guard: a container without an
+explicit host name no longer reports its 12-character container ID as the
+instance node. Production already showed `ocr`; development now shows `dev`
+from `OCR_INSTANCE_NODE`.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.11` on production and development |
+| `/health` | `healthy`, database up |
+| Instance identity | Production `ocr`, development `dev`; both `mode: primary` |
+| Rollback | `opencyberrange-backend:pre-v5.65.11`, `ocr-frontend:pre-v5.65.11` |
+| CI | CI, Quality checks, CodeQL, Trivy, Scorecard, and Security delta review passed on the tagged commit |
+| Boot units | **Not yet installed**; `deploy/systemd/install-platform-units.sh` needs one `sudo` run on each host |
+
 ## 5.65.10 deployment verification
 
 Production and development. A boot-recovery and instance-identity release. See

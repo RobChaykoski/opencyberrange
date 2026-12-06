@@ -38,6 +38,9 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 |---|---|---|
 | `v5.65.11` | SWOCTS Cyber Range Release 5.65.11 | Instance identity rejects a container-ID host name |
 
+Deployed to production and development on 6 December 2026. Supersedes `v5.65.10`
+for the identity guard only.
+
 ## Release 5.65.10
 
 | Tag | Release | Status |
