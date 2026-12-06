@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import os
 import platform as platform_module
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,6 +27,11 @@ from app.models import User
 from app.version import APP_VERSION, RELEASE_NAME
 
 router = APIRouter()
+
+# The PostgreSQL major line this release supports. Bump alongside versions.yaml
+# and the compose image pin; the About row reconciles the live server against it
+# so a completed upgrade cannot keep showing as planned.
+POSTGRES_SUPPORTED_MAJOR = 17
 
 ABOUT_DIR = Path(__file__).resolve().parent.parent / "data" / "about"
 LICENCES_DIR = ABOUT_DIR / "licenses"
@@ -190,8 +196,20 @@ def _host_health() -> dict:
     return data
 
 
+def _major_version(value: object) -> int | None:
+    """Return the leading integer of a version string, or None."""
+    match = re.match(r"\s*(\d+)", str(value or ""))
+    return int(match.group(1)) if match else None
+
+
 def _platform_health(runtime: dict, host_health: dict | None = None) -> list[dict]:
     """Current vs supported/target versions and the upgrade path for each."""
+    postgres_current = runtime.get("postgres") or "unknown"
+    postgres_major = _major_version(postgres_current)
+    postgres_on_line = (
+        postgres_major is not None and postgres_major >= POSTGRES_SUPPORTED_MAJOR
+    )
+
     components = [
         {
             "key": "platform",
@@ -241,10 +259,15 @@ def _platform_health(runtime: dict, host_health: dict | None = None) -> list[dic
         {
             "key": "postgres",
             "name": "PostgreSQL",
-            "current": runtime.get("postgres") or "unknown",
-            "target": "17 major upgrade",
-            "status": "upgrade-planned",
-            "note": "Dump/restore migration is required; plan a maintenance window.",
+            "current": postgres_current,
+            "target": f"{POSTGRES_SUPPORTED_MAJOR} supported line",
+            "status": "current" if postgres_on_line else "upgrade-planned",
+            "note": (
+                "Running the supported 17 line; the 15 to 17 dump/restore was "
+                "completed at 5.65.4."
+                if postgres_on_line
+                else "Dump/restore migration is required; plan a maintenance window."
+            ),
             "path": "docs/DEPLOYMENT-RUNBOOK.md",
         },
         {

@@ -88,9 +88,9 @@ runtime:
     target: "24"
     status: "compatibility-testing"
   postgres:
-    current: "15"
+    current: "17"
     target: "17"
-    status: "planned-major-upgrade"
+    status: "supported"
   valkey:
     current: "9.1.3"
     status: "supported"
@@ -163,7 +163,7 @@ infrastructure:
   backend_base: "python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90"
   frontend_builder: "node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a"
   frontend_server: "nginx:alpine@sha256:fed7e14be83cbd2661a75cdc5b872d936cf155d46c327084d30b8df19ae88d72"
-  postgres_image: "postgres:15-alpine"
+  postgres_image: "postgres:17-alpine"
   valkey_image: "valkey/valkey:9.1.3-alpine"
   dex_image: "ghcr.io/dexidp/dex:v2.42.0"
   ldap_image: "osixia/openldap:1.5.0"

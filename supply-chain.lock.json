@@ -883,7 +883,7 @@
       "sha256": "49db5ef1b7fbe5d0c7fa4ed7501270f7a1e82a44b03e88ad7dddcd2d590d9d5e"
     },
     "platform/backend/app/routers/about.py": {
-      "sha256": "a8a21cd948d59d53e6fa4ac5808da6437b1fefe4f6129bf48cefa59c507d9d38"
+      "sha256": "c11b7b97f1443b70fee903e0794210c464c024f65473eeb5e2ce63fc4faf56b8"
     },
     "platform/backend/app/routers/accommodations.py": {
       "sha256": "901b001f658a5331ef8e3bedc642fccdfd05b21841a7f0f38e15120132402f4b"
@@ -2599,7 +2599,7 @@
       "sha256": "f2bc4a4f9e2040c6e317a3c051b3f3d41e0a0d7ad7178609f3e2644d35b7e7eb"
     },
     "scripts/generate-about.py": {
-      "sha256": "c6d9a3bf22371e6cf824a7fb2115d7a8b1aca617182760dddbee88439fbbd0b1"
+      "sha256": "031fdb42a00580dbd2047d014628f43ea180d2ef6205ad3d3051d73cd8356117"
     },
     "scripts/generate-api-manual.py": {
       "sha256": "932569d5fecddfc6c62e665afb5abec732b734ccc635354084fea2f2c4e73066"
@@ -2680,7 +2680,7 @@
       "sha256": "7a823b69ef80ee86be67b08d85390ed6cf80514d7ead31ea87aaa7003254ad97"
     },
     "versions.yaml": {
-      "sha256": "e6ee1ff41d4a54277f0a16ef0a3e2af363f56aa5af54289544f9c7d3273cc909"
+      "sha256": "5c414d9d93719886733c2f0112857a9b68e0677fdec501d9b5a04ceb190e1196"
     }
   },
   "generator": "scripts/supply_chain.py",
