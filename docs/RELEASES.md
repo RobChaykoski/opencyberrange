@@ -36,7 +36,12 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.10` | SWOCTS Cyber Range Release 5.65.10 | Boot watchdog, failover identity in the admin UI, and instance-aware monitoring |
+| `v5.65.10` | SWOCTS Cyber Range Release 5.65.10 | Boot watchdog, failover identity in the admin UI, instance-aware monitoring, and the Authentik access gate |
+
+Deliverables: [Release 5.65.10 deliverables](RELEASE-5.65.10-DELIVERABLES.md).
+
+Deployed to production and development on 6 December 2026. The boot units still
+need one `sudo` install on each host.
 
 ## Release 5.65.9
 

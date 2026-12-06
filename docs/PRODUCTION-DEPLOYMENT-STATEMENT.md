@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 5 December 2026
+**Statement date:** 6 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,27 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.10 deployment verification
+
+Production and development. A boot-recovery and instance-identity release. See
+[Release 5.65.10 deliverables](RELEASE-5.65.10-DELIVERABLES.md).
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.10` on production and development |
+| `/health` | `healthy`, database up |
+| PostgreSQL | **17.12** |
+| Alembic | **`0080_beginning_level_names`** |
+| Data | 73 users, 223 labs, 146 completions, 1,731 activity events |
+| Instance identity | Production reports host `ocr`; the admin card and failover banner are live |
+| Rollback | `opencyberrange-backend:pre-v5.65.10`, `ocr-frontend:pre-v5.65.10` |
+| CI | CI, Quality checks, CodeQL, Trivy, Scorecard, and Security delta review passed on the tagged commit |
+| Boot units | **Not yet installed**; `deploy/systemd/install-platform-units.sh` needs one `sudo` run on each host |
+
+The release also records two HA findings: the PostgreSQL standby has no
+replication role or `pg_hba` entry, and the Valkey Sentinel was stopped after it
+promoted production and left both hosts as masters.
 
 ## 5.65.8 deployment verification
 
