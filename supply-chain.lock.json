@@ -48,6 +48,9 @@
     "deploy/systemd/README.md": {
       "sha256": "36d6ecde410500a77c4668deff0265f88c642eb6673260897420674eb9cd4cdb"
     },
+    "deploy/systemd/install-db-integrity.sh": {
+      "sha256": "1472c38d2fb0ac5fb3e28c517445dc97dd3953f925300bf13f59608f1861a7b2"
+    },
     "deploy/systemd/ocr-db-integrity-alert@.service": {
       "sha256": "07b3aae67642cd01ecd564228f41d2add157ceedae41cfcc19fef210aca73c58"
     },
@@ -763,7 +766,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "082c87870677392553cb34cb6931e348c0aecd904f9ebfa5ccd7a11423381bc7"
+      "sha256": "c8b0c4f8fce0ea39fc5aa2189790c2d4bcf6158e1bb16544c83472dd744e25a5"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -2535,8 +2538,14 @@
     "scripts/check-built-docs.py": {
       "sha256": "1669ff84cb7e69ec11f35e115c8e1c7ef51a32d3ea7302c46946e97db8a77fb9"
     },
+    "scripts/check-content-alignment.py": {
+      "sha256": "568c23adaa0ccc407ae9c1d6807a4a617446d70256ad96a94f5db94b674394ed"
+    },
     "scripts/check-data-dictionary.py": {
       "sha256": "c89d73e5f83b86e67e7c3cba2f1b9b7c3781bbbdbdec1096217bee5bc2318b5b"
+    },
+    "scripts/check-db-integrity-host.sh": {
+      "sha256": "a54a3813f2f674b899d5d55d8811d35333c58010871453a259a4960e125ea4be"
     },
     "scripts/check-dependency-currency.py": {
       "sha256": "62f7c1773a522f113cd70a067053e460b4df602abd48461a3376fb8773e88a9d"
@@ -2607,6 +2616,9 @@
     "scripts/export-contract-reviews.py": {
       "sha256": "5deba7f753f1b503ecafa0ad263e93a6b129a775afa02bf6f9a102a9492db32d"
     },
+    "scripts/export-opengrc-training-map.py": {
+      "sha256": "247e9d982959d18579d8bca862a9ce88d26beb3b0dfafb2ce20a698a17b1f351"
+    },
     "scripts/fetch-external-datasets.py": {
       "sha256": "8860a9a4742af0c4d0962b36c5b46ebfadc856a22ee1bc7a02c473005ce2f386"
     },
@@ -2668,7 +2680,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "3f01eb466fd02538a0c01963e035eb2691f0818de5b870e19a04ba46112aecc0"
+      "sha256": "93edd2e8397417b0f0e4ceda79a1b60b6df6947199d4c1731d801b9fccca5850"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -3200,11 +3212,11 @@
       "services": []
     },
     "metasploit-1-2-service-discovery": {
-      "content_hash": "7b2f4bce669b5c6f6854670f4b8db732fe095077a0600da3bbee2587a78b3a17",
+      "content_hash": "a381b9e3d109c62324709c432174db276c3aa04f2a84fcf87d4772587ec66102",
       "services": []
     },
     "metasploit-1-3-validate-before-exploit": {
-      "content_hash": "91683545bd4ea8770cb1ebd33678454df9cc0ec83454bd94b62a267cf2ac7580",
+      "content_hash": "b8c985400be313a96d93fedf3b24ab92204ec5fbc53073dbae079aaae94946e6",
       "services": []
     },
     "metasploit-1-4-first-shell": {
