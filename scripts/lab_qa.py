@@ -112,6 +112,10 @@ def is_placeholder_flag(flag: str) -> bool:
         return True
     if any(char in FLAG_REGEX_CHARS for char in inner):
         return True
+    # A printf/format template (`OCR{%s_%s}`) assembles the flag from parts; it
+    # is not a claim about a different flag.
+    if "%" in inner:
+        return True
     # All-underscore, all-x, all-dot, or all-space placeholders.
     return set(inner) <= set("_ -xX.*")
 

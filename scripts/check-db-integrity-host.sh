@@ -29,7 +29,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --quiet) QUIET=1; shift ;;
         --state-dir) STATE_DIR="${2:?--state-dir needs a path}"; shift 2 ;;
-        -h|--help) sed -n '2,16p' "$0"; exit 0 ;;
+        -h|--help) sed -n '2,18p' "$0"; exit 0 ;;
         *) echo "unknown option: $1" >&2; exit 2 ;;
     esac
 done
