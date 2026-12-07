@@ -93,6 +93,27 @@ Added `secplus-sqli-7` through `secplus-sqli-14` to
 - secure-development detection;
 - proof that a login bypass altered the query.
 
+## Week 11 pass
+
+The ten Week 11 labs still carried one generic takeaway ("Server-side
+authorization, strict token validation, least-privilege runtime, and artifact
+verification"). Each now names the controls for its own subject:
+
+| Lab | Takeaway focus |
+|---|---|
+| `web-11-1` | API inventory, documentation auth, shadow APIs |
+| `web-11-2` | Object- and function-level authorization, deny by default |
+| `web-11-3` | Introspection off, field authz, depth/cost limits |
+| `web-11-4` | Algorithm pinning, signature first, issuer/audience/expiry |
+| `web-11-5` | Exact redirect URIs, state, PKCE, nonce, code reuse |
+| `web-11-6` | Secret scanning, OIDC federation, workflow least privilege |
+| `web-11-7` | Non-root, read-only FS, capability drop, no host mounts |
+| `web-11-8` | RBAC, no privileged/hostPath, default-deny NetworkPolicy |
+| `web-11-9` | SBOM, signature, provenance, deployment gate |
+| `web-11-10` | Evidence-backed findings, control mapping, remediation |
+
+`web-11-11` already had a specific ZAP-triage takeaway and was left unchanged.
+
 ## Checked, no change
 
 - **`web-1-4` flag mismatch does not reproduce.** The lab definition and the

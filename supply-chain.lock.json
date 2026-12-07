@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "8ca5b38e198a46fe15d39426ccfb37bafee867812a782f18d1545736335c5a23"
+      "sha256": "9040fd2ed7115ff6c5e8cffde19118cc32331b386b690eb54632e176c1484b8f"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3537,13 +3537,13 @@
       ]
     },
     "web-11-1-api-inventory": {
-      "content_hash": "c65e288b935727b14d7b9997800a264a12db68cb22913959617f098cbba1c096",
+      "content_hash": "a02425a22db80bd37f025d84df43feecccae94983eaa53fd54c8480c8bac0013",
       "services": [
         "webapp"
       ]
     },
     "web-11-10-modern-appsec-capstone": {
-      "content_hash": "51d236b39c014cf4e5e29c636f9e106f3623ac9eaa06158714582578b2af07db",
+      "content_hash": "b92d8400fb210719ab251f075a3bead2585c9d99c7b250b6a6cd228519950aba",
       "services": [
         "webapp"
       ]
@@ -3555,49 +3555,49 @@
       ]
     },
     "web-11-2-api-bola-bfla": {
-      "content_hash": "2d20a5bcb53d495b29f0806829db279651b4c57d2290d537904f7e133e3fe1c1",
+      "content_hash": "ebb3d8237f2ef83e522f5eeb35e9d780484efebf1ba2b659b9fa2cc235b80f7b",
       "services": [
         "webapp"
       ]
     },
     "web-11-3-graphql-security": {
-      "content_hash": "80a349c013976aded15fea736fa0b2f999caaaecac4ee7e719f636e19506d62f",
+      "content_hash": "27bb4e023fd3a5b1dea02359a5938d95b0e89cf14bc4e5f20a410f9b77e3bb8c",
       "services": [
         "webapp"
       ]
     },
     "web-11-4-jwt-security": {
-      "content_hash": "6ab8c2cfe7211a0abccb31b69dbb70fef3865a94734e95cdf0a5e94534af6fc8",
+      "content_hash": "667dbe18885996f06e8d19f19ed7529ef92c7da73883d7dec92dae8a6cac8d8b",
       "services": [
         "webapp"
       ]
     },
     "web-11-5-oauth-abuse": {
-      "content_hash": "dc4c53bf947957361a604700367cf87592e9e4b5c66eccddcae77c98ea690d44",
+      "content_hash": "123fdc70678f176d599ce81d51568d8a38fc171b4430a17430062f8d0529a667",
       "services": [
         "webapp"
       ]
     },
     "web-11-6-devsecops-pipeline": {
-      "content_hash": "a3132dd41ac460f3d97696da7d5785131d6001dea54c68bcf916518b784b87bd",
+      "content_hash": "efeeac4a2d184e69678348247f327cfb26379d4bdd4e8ba361045c41faa38a1c",
       "services": [
         "webapp"
       ]
     },
     "web-11-7-container-security": {
-      "content_hash": "261f20863d31a778f6cf2122b7b8b8761bab2724d7bd884f8c7e850c486e466a",
+      "content_hash": "9b13993570397faba2a9f0a2a1404501cbeddacfa9f5003cae998c239683f533",
       "services": [
         "webapp"
       ]
     },
     "web-11-8-kubernetes-security": {
-      "content_hash": "105382ad09181da980aef833c4a39a2f618722423645ec83c73b6991b4204e01",
+      "content_hash": "4397c72ab51b0d4ac48a2e863fe25ec719a2ac8ce6b858fd222b57738990c1d1",
       "services": [
         "webapp"
       ]
     },
     "web-11-9-supply-chain-integrity": {
-      "content_hash": "541262d239166517514e4ea29a908ea18f4a17c9aaeb25f8fdca1233a2cbf900",
+      "content_hash": "81d3bbc2bb09eec7a33078a987c8cd1cf4bb46847595cf9c1c7c1883085a7cb5",
       "services": [
         "webapp"
       ]
