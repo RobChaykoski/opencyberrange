@@ -170,24 +170,26 @@ case "$PROFILE" in
         ;;
 esac
 
-# The profile's service can come up after sshd. Wait for it here so the
-# container healthcheck (which requires /tmp/ocr_target_ready) never reports
-# healthy before the lab is actually usable. A web lab that answers SSH but
-# not HTTP is the race that made solve steps fail intermittently.
-case "$PROFILE" in
-    web)
-        i=0
-        while [ "$i" -lt 60 ]; do
-            wget -qO- http://127.0.0.1/robots.txt >/dev/null 2>&1 && break
-            i=$((i + 1))
-            sleep 2
-        done
-        wget -qO- http://127.0.0.1/robots.txt >/dev/null 2>&1
-        ;;
-    mysql)
-        mysqladmin ping -u root >/dev/null 2>&1
-        ;;
-esac
+# The profile's service can come up after sshd. socat accepts a forwarded port
+# as soon as QEMU starts, so a port probe from the lab network is not a
+# readiness signal; this marker is. Wait for every fixed service the exercises
+# use, plus the default web page, before declaring the lab ready. The guest's
+# bash is built without /dev/tcp redirection, so the check uses nc.
+i=0
+ready=0
+while [ "$i" -lt 240 ]; do
+    ready=1
+    for port in 21 22 80 139 445 1099 3306; do
+        nc -z -w 2 127.0.0.1 "$port" >/dev/null 2>&1 || { ready=0; break; }
+    done
+    if [ "$ready" -eq 1 ]; then
+        wget -qO- http://127.0.0.1/ >/dev/null 2>&1 || ready=0
+    fi
+    [ "$ready" -eq 1 ] && break
+    i=$((i + 1))
+    sleep 2
+done
+[ "$ready" -eq 1 ]
 rm -f /tmp/msf_flag
 EOF
 

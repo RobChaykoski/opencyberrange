@@ -116,11 +116,14 @@ row, the loopback service, or the `scan-evidence` file) and exits non-zero if it
 is missing. A profile that silently fails now stops the container instead of
 starting a lab that cannot be solved.
 
-It also waits for the profile's service before reporting healthy, so a slow
-guest boot cannot race the first learner command. The image healthcheck
-requires that readiness marker, not just sshd. The harness budgets ten minutes
-for the boot and injection (`health_timeout_seconds: 600` in each lab's test
-block); the default 60 seconds is not enough for a software-emulated guest.
+It also waits for every fixed service the exercises use (FTP, SSH, HTTP, SMB,
+RMI, MySQL) before reporting healthy, so a slow guest boot cannot race the
+first learner command. A forwarded port accepts as soon as QEMU starts, so the
+marker checks the guest's own listeners and the default web page instead. The
+image healthcheck requires that readiness marker, not just sshd. The harness
+budgets ten minutes for the boot and injection (`health_timeout_seconds: 600`
+in each lab's test block); the default 60 seconds is not enough for a
+software-emulated guest.
 
 ## Safety
 
