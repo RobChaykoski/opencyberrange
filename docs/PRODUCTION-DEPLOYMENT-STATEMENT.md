@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.12 deployment verification
+
+Production and development. A security and content patch: lab compose
+allowlist, SSO link hardening, lab egress cleanup, RangeBox VNC restriction,
+and the Web lab content pass.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.12` on production and development |
+| `/health` | `healthy`, database up |
+| Signed tag | `v5.65.12`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.12`, `ocr-frontend:pre-v5.65.12` on production; development rolls back by rebuilding `v5.65.11` |
+| RangeBox image | **Rebuild pending**; the 6080 restriction is in `RangeBox/entrypoint.sh` and needs `opencyberrange/rangebox:full` rebuilt |
+| Host firewall | The removed lab-to-lab ACCEPTs take effect on the next platform start or an explicit `harden-lab-egress.sh` run |
+| Boot units | Still not installed (carried from 5.65.10); one `sudo` run per host |
+
 ## 5.65.11 deployment verification
 
 Production and development. A one-line identity guard: a container without an
