@@ -1681,7 +1681,7 @@
       "sha256": "b5fe895712c24da914c0f6130dd853f30f94a61d95e5b2939b6a46fe81547c50"
     },
     "platform/docker-compose.prod.yml": {
-      "sha256": "77600c9849f2acdd1dd47e2bab51c1cc0dc0bef90896540e71f158e765128756"
+      "sha256": "82a68f39d33e1a2608c2cf1da353332dabed32bcf379f46607c4e8db81fc23bf"
     },
     "platform/frontend/Dockerfile": {
       "sha256": "7e11f6f68c9a862aab162776cbc6f292a2e26d619d52abe9cc25a18b7f62722c"
@@ -2614,7 +2614,7 @@
       "sha256": "d4924b29efa7f71b0bb4a5d979062293d177fd32ec36a24127c8ddc52bdfab9c"
     },
     "scripts/deploy-inplace.sh": {
-      "sha256": "2766f8204f0e74d69f709ed7b5c4559857701a6ec081e85a2f6345d76ce4d757"
+      "sha256": "940177c0143f56c47a5042099a90caa7cfb80d4fad967d851fd2a116c5b678db"
     },
     "scripts/deploy-updates.sh": {
       "sha256": "0b70f064bc6e7f081a6460edd4756ca52a9536eeeaf54068922a3dc37fcba1cc"

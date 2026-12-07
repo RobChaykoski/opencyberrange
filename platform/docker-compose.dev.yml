@@ -2,6 +2,8 @@ services:
   db:
     image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     container_name: ocr-db
+    # Memory ceiling so one run-away query or restore cannot starve the host.
+    mem_limit: ${DB_MEM_LIMIT:-8g}
     entrypoint: ["/usr/local/bin/ensure-db-password.sh"]
     # Overriding entrypoint clears the image CMD, so the server argument
     # must come back explicitly or docker-entrypoint.sh starts nothing
@@ -42,6 +44,7 @@ services:
     # Valkey is the BSD-3-Clause fork of Redis 7.2 and is RESP-compatible.
     image: valkey/valkey:9.1.3-alpine
     container_name: ocr-valkey
+    mem_limit: ${VALKEY_MEM_LIMIT:-512m}
     command: ["valkey-server", "--save", "", "--appendonly", "no"]
     restart: unless-stopped
     healthcheck:
@@ -82,6 +85,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: ocr-backend
+    mem_limit: ${BACKEND_MEM_LIMIT:-2g}
     # The bind-mounted tree is owned by the host user; run as that user so
     # /app/backups and the workbook volume stay writable.
     user: "${OCR_UID:-1000}:${OCR_GID:-1000}"
@@ -177,6 +181,7 @@ services:
       args:
         WIKI_BASE_URL: ${WIKI_BASE_URL:-}
     container_name: ocr-frontend
+    mem_limit: ${FRONTEND_MEM_LIMIT:-256m}
     ports:
       - "80:80"
       - "443:443"

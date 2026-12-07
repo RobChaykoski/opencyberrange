@@ -84,3 +84,28 @@ def test_docker_socket_proxy_allows_disk_usage_accounting():
         assert environment["SYSTEM"] == 1, name
         # Disk accounting must not imply that image builds are allowed.
         assert environment["BUILD"] == 0, name
+
+
+def test_deploy_inplace_keeps_the_rollback_tag_and_backup_reachable():
+    """A retried deploy must not fail the tag guard, and a mode-664 checkout
+    must not silently skip the pre-deploy backup or the rollback tag: both
+    helpers are invoked through bash, so the guard is -f, not -x."""
+    text = (SCRIPTS / "deploy-inplace.sh").read_text(encoding="utf-8")
+    assert 'FORCE="$FORCE" bash "$REPO_DIR/scripts/tag-release-images.sh"' in text
+    assert '-x "$REPO_DIR/scripts/tag-release-images.sh"' not in text
+    assert '-x "$REPO_DIR/scripts/backup-production.sh"' not in text
+
+
+def test_platform_services_carry_memory_limits():
+    """An unbounded container can take the host down; every long-lived service
+    has a ceiling that an installer can override per host."""
+    expected = (
+        "DB_MEM_LIMIT:-8g",
+        "VALKEY_MEM_LIMIT:-512m",
+        "BACKEND_MEM_LIMIT:-2g",
+        "FRONTEND_MEM_LIMIT:-256m",
+    )
+    for name in ("docker-compose.prod.yml", "docker-compose.dev.yml"):
+        text = (ROOT / "platform" / name).read_text(encoding="utf-8")
+        for marker in expected:
+            assert marker in text, f"{name} is missing {marker}"

@@ -156,14 +156,20 @@ if [[ "$DRY_RUN" == "1" ]]; then
     exit 0
 fi
 
-if [[ "$SKIP_BACKUP" == "0" && -x "$REPO_DIR/scripts/backup-production.sh" ]]; then
+# Both helpers are invoked through bash, so test for readable rather than
+# executable: a checkout made with a restrictive umask has mode 664 files, and
+# an -x test would silently skip the pre-deploy backup and the rollback tag.
+if [[ "$SKIP_BACKUP" == "0" && -f "$REPO_DIR/scripts/backup-production.sh" ]]; then
     log "Backing up the database"
     bash "$REPO_DIR/scripts/backup-production.sh"
 fi
 
-if [[ -x "$REPO_DIR/scripts/tag-release-images.sh" ]]; then
+if [[ -f "$REPO_DIR/scripts/tag-release-images.sh" ]]; then
     log "Tagging rollback images pre-$TAG"
-    bash "$REPO_DIR/scripts/tag-release-images.sh" "pre-$TAG"
+    # Pass --force through: re-deploying the same tag replaces an existing
+    # rollback tag, and the helper reads FORCE from the environment. Without
+    # this, a retried deploy fails the guard and the tag must be moved by hand.
+    FORCE="$FORCE" bash "$REPO_DIR/scripts/tag-release-images.sh" "pre-$TAG"
 fi
 
 COMPOSE=(docker compose \
