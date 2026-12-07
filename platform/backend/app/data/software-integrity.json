@@ -156,7 +156,7 @@
     "web-2-2-insecure-api-endpoints": "f1bc3a30eec8984319c5b15082adeb44003e828cd0d18d9f9bae575cc3500018",
     "web-2-3-command-injection": "914f9e585e1d4536de44f145edc262108d904467ac10c17769558da8e65b8b3a",
     "web-2-4-api-enumeration-gauntlet": "b53085329eda70e6e8005ca0cf4a85309d90263728ededf4977e1d9b2b15a237",
-    "web-2-5-filtered-injection": "bf3d2cc5a0c230e67a815a02162512d1e0a771b2ca1f608a57ba5d92a338f42a",
+    "web-2-5-filtered-injection": "6bfa62ec94f898fee989e3e2a68e2597fa6a062da8e200e1528e5755c29e5ef2",
     "web-3-1-hidden-login-discovery": "4a0dba15a4d10ad36362a06cd1fc7d8dcbb3ab1a93c96d08be7c38df22d9b464",
     "web-3-2-sql-injection-to-shell": "8d606dd7976e773f39aebc87344f2110e011fb9c297f40cf69f8f39266e93053",
     "web-3-3-full-web-to-root": "2247995861dfd80a0396a10be466f2ecf3ca613d6e952f1604b46e168df4f785",

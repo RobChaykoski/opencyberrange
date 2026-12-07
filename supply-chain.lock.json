@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "17cd8d93544cc7de2ece7ebb3ae9f357ce826de1c98c0935658b37fa5221c4e0"
+      "sha256": "8ca5b38e198a46fe15d39426ccfb37bafee867812a782f18d1545736335c5a23"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3635,7 +3635,7 @@
       ]
     },
     "web-2-5-filtered-injection": {
-      "content_hash": "bf3d2cc5a0c230e67a815a02162512d1e0a771b2ca1f608a57ba5d92a338f42a",
+      "content_hash": "6bfa62ec94f898fee989e3e2a68e2597fa6a062da8e200e1528e5755c29e5ef2",
       "services": [
         "webapp"
       ]

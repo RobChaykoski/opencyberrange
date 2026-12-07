@@ -119,7 +119,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Blacklist filtering is not a reliable defence against command injection. Avoid invoking shell commands with user-controlled input; use native DNS or networking libraries instead. When execution is unavoidable, use parameterised process APIs, strict allow-lists, least-privilege execution, and test bypasses including encoded characters and alternate separators."
+defensive_takeaways: "Blocklist filtering is not a reliable defence against command injection. Avoid invoking shell commands with user-controlled input; use native DNS or networking libraries instead. When execution is unavoidable, use parameterised process APIs, strict allow-lists, least-privilege execution, and test bypasses including encoded characters and alternate separators."
 test:
   steps:
     - name: "Web application responds"
