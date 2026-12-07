@@ -8,12 +8,16 @@
 #   BACKUP_MAX_HOURS=26
 #   HEARTBEAT_URL=https://hc-ping.com/<uuid>        (external dead-man switch)
 #   HEARTBEAT_FAIL_URL=https://hc-ping.com/<uuid>/fail   (optional immediate fail)
+#   INTEGRITY_MAX_HOURS=36                          (max age of the last integrity run)
+#   INTEGRITY_TIMER_REQUIRED=1                      (fail when the timer is not installed)
 set -uo pipefail
 
 STATE_DIR="${STATE_DIR:-$HOME/.local/state/ocr-monitor}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="${BACKUP_DIR:-$HOME/backups}"
 DISK_MIN_GB="${DISK_MIN_GB:-10}"
 BACKUP_MAX_HOURS="${BACKUP_MAX_HOURS:-26}"
+INTEGRITY_MAX_HOURS="${INTEGRITY_MAX_HOURS:-36}"
 CERT_FILE="${CERT_FILE:-$HOME/opencyberrange/platform/certs/selfsigned.crt}"
 HEARTBEAT_URL="${HEARTBEAT_URL:-}"
 HEARTBEAT_FAIL_URL="${HEARTBEAT_FAIL_URL:-}"
@@ -120,6 +124,35 @@ check_cert() {
     || issues+=("cert-expires-30d")
 }
 
+check_integrity() {
+  local helper="$SCRIPT_DIR/check-db-integrity-host.sh" tokens rc
+  if [ ! -r "$helper" ]; then
+    [ "${INTEGRITY_TIMER_REQUIRED:-0}" = "1" ] && issues+=("integrity-checker-missing")
+    return
+  fi
+  tokens="$(bash "$helper" --quiet --state-dir "$STATE_DIR" 2>/dev/null)"
+  rc=$?
+  case "$rc" in
+    0) ;;
+    2) [ "${INTEGRITY_TIMER_REQUIRED:-0}" = "1" ] && issues+=("integrity-timer-missing") ;;
+    *) if [ -n "$tokens" ]; then
+         for token in $tokens; do issues+=("integrity:$token"); done
+       else
+         issues+=("integrity-check-failed")
+       fi ;;
+  esac
+}
+
+check_time() {
+  local sync
+  sync="$(timedatectl show -p NTPSynchronized --value 2>/dev/null || true)"
+  case "$sync" in
+    yes|1) ;;
+    "") ;;
+    *) issues+=("time-not-synchronized") ;;
+  esac
+}
+
 check_instance
 check_version
 check_health
@@ -129,6 +162,8 @@ check_disk
 check_backup
 check_offsite
 check_cert
+check_time
+check_integrity
 
 if [ ${#issues[@]} -gt 0 ]; then
   msg="OCR deployment check failed on ${instance_node}/${instance_mode}: ${issues[*]}"

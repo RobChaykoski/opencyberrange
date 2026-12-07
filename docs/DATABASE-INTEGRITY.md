@@ -274,14 +274,31 @@ The first three are implemented; the fourth is a documented residual risk.
 
 ## Scheduled verification
 
-The repository ships a host-side wrapper and systemd units:
+The repository ships a host-side wrapper, an installer, and systemd units:
 
 - `scripts/db-integrity-check.sh` runs quality, ledger, and checksum checks and
   writes JSON evidence under `/var/lib/ocr-integrity` by default.
+- `deploy/systemd/install-db-integrity.sh` installs a stable copy at
+  `/usr/local/lib/ocr/db-integrity-check.sh`, records the checkout path and lock
+  in `/etc/opencyberrange/integrity.env`, records installed hashes in
+  `/etc/opencyberrange/integrity.state`, and runs one check.
 - `deploy/systemd/ocr-db-integrity.service` and `.timer` run it daily at
   02:30 UTC with a randomized delay.
 - `deploy/systemd/ocr-db-integrity-alert@.service` records a failed run; point
   it at your monitoring webhook if you have one.
+- `scripts/check-db-integrity-host.sh` is the tamper and freshness check. It
+  compares the installed wrapper and units with the recorded hashes, compares
+  the wrapper with the checkout recorded at install time, checks the last run
+  age, the seven-day run count, evidence presence, and clock synchronisation.
+  `monitor-deployment.sh` and `verify-upgrade.sh` call it, so a disabled timer,
+  a replaced unit, a stale wrapper, or a missed run is reported instead of
+  passing silently. It exits `0` healthy, `1` on an issue, and `2` when the
+  timer is not installed.
+
+The unit runs the installed copy, never the checkout, so a redeploy cannot
+change or break the timer. A root attacker can still edit the state file; the
+check raises the bar and catches drift, and the external dead-man heartbeat
+remains the backstop for a host that stops reporting entirely.
 
 Install steps and overrides are in
 [`../deploy/systemd/README.md`](../deploy/systemd/README.md). The wrapper keeps a

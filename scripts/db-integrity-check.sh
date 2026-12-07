@@ -22,6 +22,17 @@ set -euo pipefail
 
 SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
 SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd)"
+
+# Optional deployment overrides. Read before the defaults are computed so the
+# unit's EnvironmentFile can set the platform path; keep this file root-only
+# (0600).
+if [ -r /etc/opencyberrange/integrity.env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . /etc/opencyberrange/integrity.env
+  set +a
+fi
+
 PLATFORM_DIR="${OCR_PLATFORM_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
 CONTAINER="${OCR_BACKEND_CONTAINER:-ocr-backend}"
 EVIDENCE_DIR="${OCR_INTEGRITY_EVIDENCE_DIR:-/var/lib/ocr-integrity}"
@@ -39,14 +50,6 @@ fail() { log "ERROR: $*" >&2; exit 1; }
 [ -r "$CHECK_SCRIPT" ] || fail "database_integrity.py not found at $CHECK_SCRIPT"
 command -v docker >/dev/null 2>&1 || fail "docker is required"
 command -v flock >/dev/null 2>&1 || fail "flock is required"
-
-# Optional key and deployment overrides. Keep this file root-only (0600).
-if [ -r /etc/opencyberrange/integrity.env ]; then
-  set -a
-  # shellcheck disable=SC1091
-  . /etc/opencyberrange/integrity.env
-  set +a
-fi
 
 mkdir -p "$EVIDENCE_DIR"
 chmod 700 "$EVIDENCE_DIR"

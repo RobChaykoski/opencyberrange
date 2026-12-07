@@ -74,35 +74,52 @@ write the evidence outside the database.
 
 ### Install
 
-1. Put the signing key and any deployment overrides in a root-only env file:
+Run the installer from the checkout. It copies a stable wrapper to
+`/usr/local/lib/ocr/db-integrity-check.sh`, writes the checkout path and lock
+into `/etc/opencyberrange/integrity.env`, installs the units, records hashes in
+`/etc/opencyberrange/integrity.state`, enables the timer, and runs one check:
 
-   ```bash
-   sudo install -d -m 700 /etc/opencyberrange
-   sudo sh -c 'umask 077; printf "DB_INTEGRITY_KEY=%s\n" "$(openssl rand -hex 32)" > /etc/opencyberrange/integrity.env'
-   ```
+```bash
+sudo bash deploy/systemd/install-db-integrity.sh --platform-dir /home/ocr/opencyberrange
+```
 
-2. Adjust the checkout path in `ocr-db-integrity.service` if it is not
-   `/home/ocr/opencyberrange`.
+Keep the signing key out of the checkout and set it before (or after) install:
 
-3. Install and enable the units:
+```bash
+sudo install -d -m 700 /etc/opencyberrange
+sudo sh -c 'umask 077; printf "DB_INTEGRITY_KEY=%s\n" "$(openssl rand -hex 32)" > /etc/opencyberrange/integrity.env'
+```
 
-   ```bash
-   sudo cp deploy/systemd/ocr-db-integrity.service \
-           deploy/systemd/ocr-db-integrity.timer \
-           deploy/systemd/ocr-db-integrity-alert@.service \
-           /etc/systemd/system/
-   sudo systemctl daemon-reload
-   sudo systemctl enable --now ocr-db-integrity.timer
-   systemctl list-timers ocr-db-integrity.timer
-   ```
+Preview with `--dry-run`. The unit never reads the checkout, so a redeploy that
+moves or removes the checkout does not change what runs, and `/etc` survives it.
+If an older host still has a cron entry for the wrapper, remove it in the same
+pass (a backup is written under `/root`):
 
-4. Run once immediately to validate the setup:
+```bash
+sudo bash deploy/systemd/install-db-integrity.sh \
+    --platform-dir /home/ocr/opencyberrange \
+    --remove-cron --cron-user ocr
+```
 
-   ```bash
-   sudo systemctl start ocr-db-integrity.service
-   sudo systemctl status ocr-db-integrity.service
-   ls -l /var/lib/ocr-integrity/
-   ```
+Verify the setup:
+
+```bash
+systemctl list-timers ocr-db-integrity.timer
+sudo systemctl status ocr-db-integrity.service
+ls -l /var/lib/ocr-integrity/
+bash scripts/check-db-integrity-host.sh
+```
+
+`scripts/check-db-integrity-host.sh` compares the installed wrapper and units
+against the recorded hashes, then checks the last run age, the seven-day run
+count, the evidence directory, and clock synchronisation. It also compares the
+installed wrapper with the checkout recorded at install time and reports
+`integrity-wrapper-stale` when a release changed the wrapper without
+reinstalling. It exits `0` healthy, `1` on an issue, and `2` when the timer is
+not installed. `monitor-deployment.sh` and `verify-upgrade.sh` call it, so a
+disabled timer, a replaced unit, a stale wrapper, or a missed run becomes an
+alert instead of silent drift. Set `INTEGRITY_TIMER_REQUIRED=1` where the timer
+is mandatory.
 
 ## What it runs
 
@@ -111,8 +128,9 @@ write the evidence outside the database.
 - `--checksum` — table checksums and database fingerprint.
 - On Sunday (ISO weekday 7): a signed manifest when `DB_INTEGRITY_KEY` is set.
 
-The wrapper is `scripts/db-integrity-check.sh`. It uses `flock`, so a manual run
-cannot overlap the timer.
+The wrapper is installed as `/usr/local/lib/ocr/db-integrity-check.sh` (source:
+`scripts/db-integrity-check.sh`). It uses `flock`, so a manual run cannot overlap
+the timer.
 
 ## Evidence retention
 

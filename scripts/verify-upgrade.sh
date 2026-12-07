@@ -291,6 +291,25 @@ if [[ ${#COMPOSE[@]} -gt 0 ]]; then
   fi
 fi
 
+# The daily database-integrity timer is part of host verification, not just an
+# optional host extra. The shared checker also detects a replaced unit, a stale
+# run, missing evidence, and an unsynchronised clock.
+integrity_helper="$(dirname "${BASH_SOURCE[0]}")/check-db-integrity-host.sh"
+if [[ -r "$integrity_helper" ]]; then
+  if integrity_out="$(bash "$integrity_helper" 2>&1)"; then
+    pass "database-integrity host state is intact"
+  else
+    integrity_rc=$?
+    if [[ "$integrity_rc" -eq 2 && "${INTEGRITY_TIMER_REQUIRED:-0}" != "1" ]]; then
+      warn "database-integrity timer is not installed (optional on this host)"
+    else
+      fail "database-integrity host state: $(printf '%s' "$integrity_out" | grep -E '^FAIL|^ERROR' | tr '\n' ' ')"
+    fi
+  fi
+else
+  warn "database-integrity host checker is missing"
+fi
+
 # ---------------------------------------------------------------------------
 # Git remote and upgrade path
 # ---------------------------------------------------------------------------

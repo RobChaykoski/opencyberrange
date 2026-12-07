@@ -1,6 +1,5 @@
 [Unit]
 Description=OpenCyberRange database integrity check
-Documentation=file:/home/ocr/opencyberrange/docs/DATABASE-INTEGRITY.md
 After=docker.service
 Requires=docker.service
 OnFailure=ocr-db-integrity-alert@%n.service
@@ -9,8 +8,8 @@ OnFailure=ocr-db-integrity-alert@%n.service
 Type=oneshot
 User=root
 EnvironmentFile=-/etc/opencyberrange/integrity.env
-# Change this path if the checkout is not /home/ocr/opencyberrange.
-ExecStart=/bin/bash /home/ocr/opencyberrange/scripts/db-integrity-check.sh
+# Stable installed copy, not the checkout. install-db-integrity.sh writes it.
+ExecStart=/usr/local/lib/ocr/db-integrity-check.sh
 Nice=10
 IOSchedulingClass=best-effort
 IOSchedulingPriority=7
