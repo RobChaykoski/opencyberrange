@@ -96,7 +96,10 @@ test:
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.target}/
     expect: '200'
   - name: FTP banner
-    command: nc -w 5 {target.target} 21 </dev/null | head -1
+    command: >-
+      for i in 1 2 3 4 5 6 7 8 9 10; do
+      banner=$(nc -w 5 {target.target} 21 </dev/null | head -1);
+      [ -n "$banner" ] && break; sleep 2; done; echo "$banner"
     expect: vsFTPd
   - name: Robots.txt discloses the assessment directory
     command: curl -s http://{target.target}/robots.txt
