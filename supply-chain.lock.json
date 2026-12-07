@@ -1612,7 +1612,7 @@
       "sha256": "4f507793d70043eb64bc21926b147a3ff4252886c4fd6b724434b9e10fff72f1"
     },
     "platform/backend/app/services/tenant_rls.py": {
-      "sha256": "a37b23841ec22c5c50a0f05eff9ca6f69e1302fd833a1341926d15bc9a0cc758"
+      "sha256": "ccb965941f5d90c0b640a823be2e9b77e458f06bb7a4ada9b2e86e7b8fc7f3bf"
     },
     "platform/backend/app/services/threat_awareness.py": {
       "sha256": "7b4a2b26fb0ff3b36ff758c35646a2295be03a21da98f3458571cb25e4462f5e"

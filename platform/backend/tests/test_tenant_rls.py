@@ -281,3 +281,44 @@ def test_new_learner_tables_are_tenant_isolated(db_session):
         )
         assert deleted.rowcount == 0
         trans.commit()
+
+
+@pytest.mark.skipif(
+    database.engine.dialect.name != "postgresql",
+    reason="PostgreSQL row-level security",
+)
+def test_journey_tickets_derive_tenant_from_the_learner(db_session):
+    from app.models import JourneyTicket
+
+    tenant_rls.apply(database.engine)
+
+    learner_a = _user(db_session, "tenant-a")
+    learner_b = _user(db_session, "tenant-b")
+    suffix = uuid.uuid4().hex[:8]
+    tickets = [
+        JourneyTicket(
+            user_id=learner_a.id,
+            title="Target unreachable",
+            lab_slug=f"linux-1-1-tenant-{suffix}",
+            message="A cannot reach the target",
+        ),
+        JourneyTicket(
+            user_id=learner_b.id,
+            title="Target unreachable",
+            lab_slug=f"linux-1-1-tenant-{suffix}",
+            message="B cannot reach the target",
+        ),
+    ]
+    db_session.add_all(tickets)
+    db_session.commit()
+    for row in tickets:
+        db_session.refresh(row)
+
+    assert tickets[0].institution_id == "tenant-a"
+    assert tickets[1].institution_id == "tenant-b"
+
+    # A caller cannot choose the tenant when the row is written.
+    tickets[0].institution_id = "tenant-b"
+    db_session.commit()
+    db_session.refresh(tickets[0])
+    assert tickets[0].institution_id == "tenant-a"
