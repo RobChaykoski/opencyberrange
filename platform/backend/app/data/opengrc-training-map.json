@@ -1,0 +1,1133 @@
+{
+  "schema": 1,
+  "source": "platform/backend/app/data/opengrc-control-map.yaml",
+  "status": "proposal",
+  "catalogue_owner": "OpenGRC",
+  "proposed_by": "OpenCyberRange",
+  "catalogue": {
+    "labs": 223
+  },
+  "controls": [
+    {
+      "id": "SMALLBIZ-01",
+      "name": "Account Security",
+      "goal": "Only the right people can access systems, data, and services.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "linux-2-2-ssh-user-discovery",
+            "title": "SSH User Discovery",
+            "track": "Linux",
+            "track_slug": "linux",
+            "difficulty": "beginner",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "LIN-005",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-006",
+                "weight": 0.3
+              },
+              {
+                "id": "LIN-011",
+                "weight": 0.2
+              },
+              {
+                "id": "LIN-021",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "configuration_review",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/linux"
+          }
+        ],
+        "intermediate": [
+          {
+            "slug": "identity-1-3-nhi-oauth-abuse",
+            "title": "Non-Human Identity: Leaked TrailGuard Service Token",
+            "track": "Identity",
+            "track_slug": "identity",
+            "difficulty": "intermediate",
+            "minutes": 55,
+            "competency_ids": [
+              {
+                "id": "WIN-009",
+                "weight": 0.4
+              },
+              {
+                "id": "WIN-012",
+                "weight": 0.3
+              },
+              {
+                "id": "WIN-013",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-007",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "leaked_token",
+              "rotation_steps",
+              "scope_reduction"
+            ],
+            "deep_link": "/exercises/identity"
+          }
+        ],
+        "advanced": [
+          {
+            "slug": "windows-11-4-acl-dacl-abuse",
+            "title": "Active Directory: ACL and DACL Abuse",
+            "track": "Windows",
+            "track_slug": "windows",
+            "difficulty": "advanced",
+            "minutes": 110,
+            "competency_ids": [
+              {
+                "id": "LIN-020",
+                "weight": 0.4
+              },
+              {
+                "id": "WIN-012",
+                "weight": 0.35
+              },
+              {
+                "id": "WIN-021",
+                "weight": 0.25
+              }
+            ],
+            "evidence_types": [
+              "command_output",
+              "privilege_evidence",
+              "interpretation",
+              "report"
+            ],
+            "deep_link": "/exercises/windows"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [],
+      "lab_count": 3
+    },
+    {
+      "id": "SMALLBIZ-02",
+      "name": "Multi-Factor Authentication",
+      "goal": "Reduce account compromise from stolen or guessed credentials.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "beginning-cybersecurity-2-4-mfa-lost-phone",
+            "title": "MFA and the Lost Phone",
+            "track": "Beginning Cybersecurity",
+            "track_slug": "beginning-cybersecurity",
+            "difficulty": "beginner",
+            "minutes": 25,
+            "competency_ids": [
+              {
+                "id": "WIN-012",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-007",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-010",
+                "weight": 0.2
+              },
+              {
+                "id": "CLD-002",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "recovery_weakness",
+              "recovery_option_ranking",
+              "lost_phone_plan"
+            ],
+            "deep_link": "/exercises/beginning-cybersecurity"
+          },
+          {
+            "slug": "identity-1-1-secure-authentication",
+            "title": "Secure Authentication: Sessions, MFA, and Password Storage",
+            "track": "Identity",
+            "track_slug": "identity",
+            "difficulty": "beginner",
+            "minutes": 45,
+            "competency_ids": [
+              {
+                "id": "WIN-009",
+                "weight": 0.4
+              },
+              {
+                "id": "WIN-012",
+                "weight": 0.3
+              },
+              {
+                "id": "WIN-013",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-007",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "decoded_cookie",
+              "session_problems",
+              "fixes"
+            ],
+            "deep_link": "/exercises/identity"
+          }
+        ],
+        "intermediate": [],
+        "advanced": [
+          {
+            "slug": "web-11-5-oauth-abuse",
+            "title": "API Security: OAuth and OIDC Abuse",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "advanced",
+            "minutes": 100,
+            "competency_ids": [
+              {
+                "id": "WEB-001",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-005",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-009",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-019",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation",
+              "report"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [
+        "intermediate"
+      ],
+      "lab_count": 3
+    },
+    {
+      "id": "SMALLBIZ-03",
+      "name": "Device Inventory",
+      "goal": "Know which systems, services, and cloud assets exist.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "linux-1-7-network-discovery",
+            "title": "Orion TechWorks - Network Discovery",
+            "track": "Linux",
+            "track_slug": "linux",
+            "difficulty": "beginner",
+            "minutes": 30,
+            "competency_ids": [
+              {
+                "id": "LIN-011",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-014",
+                "weight": 0.3
+              },
+              {
+                "id": "NET-011",
+                "weight": 0.2
+              },
+              {
+                "id": "NET-013",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "source_evidence",
+              "asset_inventory",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/linux"
+          },
+          {
+            "slug": "windows-1-5-comprehensive-windows-enumeration",
+            "title": "Comprehensive Windows Enumeration",
+            "track": "Windows",
+            "track_slug": "windows",
+            "difficulty": "beginner",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "WIN-020",
+                "weight": 0.35
+              },
+              {
+                "id": "NET-033",
+                "weight": 0.35
+              },
+              {
+                "id": "PROF-001",
+                "weight": 0.3
+              }
+            ],
+            "evidence_types": [
+              "source_evidence",
+              "asset_inventory",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/windows"
+          },
+          {
+            "slug": "web-11-1-api-inventory",
+            "title": "API Security: Inventory and Attack Surface Mapping",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "beginner",
+            "minutes": 60,
+            "competency_ids": [
+              {
+                "id": "WEB-001",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-005",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-009",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-019",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "intermediate": [],
+        "advanced": [
+          {
+            "slug": "windows-11-9-ad-capstone",
+            "title": "Active Directory: Attack Path and Remediation Capstone",
+            "track": "Windows",
+            "track_slug": "windows",
+            "difficulty": "advanced",
+            "minutes": 160,
+            "competency_ids": [
+              {
+                "id": "IR-008",
+                "weight": 0.4
+              },
+              {
+                "id": "IR-009",
+                "weight": 0.3
+              },
+              {
+                "id": "PROF-003",
+                "weight": 0.2
+              },
+              {
+                "id": "PROF-010",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "findings",
+              "evidence_index",
+              "report"
+            ],
+            "deep_link": "/exercises/windows"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [
+        "intermediate"
+      ],
+      "lab_count": 4
+    },
+    {
+      "id": "SMALLBIZ-04",
+      "name": "Security Updates",
+      "goal": "Reduce known vulnerabilities before they are exploited.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "web-1-2-technology-identification",
+            "title": "Technology Identification",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "beginner",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "WEB-001",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-003",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-004",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-005",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "intermediate": [
+          {
+            "slug": "linux-1-6-version-vulnerability-identification",
+            "title": "Version-Specific Vulnerability Identification",
+            "track": "Linux",
+            "track_slug": "linux",
+            "difficulty": "intermediate",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "NET-031",
+                "weight": 0.4
+              },
+              {
+                "id": "PROF-003",
+                "weight": 0.3
+              },
+              {
+                "id": "LIN-019",
+                "weight": 0.3
+              }
+            ],
+            "evidence_types": [
+              "source_evidence",
+              "asset_inventory",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/linux"
+          }
+        ],
+        "advanced": [
+          {
+            "slug": "web-3-3-full-web-to-root",
+            "title": "MedCore Health Systems: Full Web-to-Root Compromise",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "advanced",
+            "minutes": 90,
+            "competency_ids": [
+              {
+                "id": "WEB-009",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-013",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-014",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-017",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation",
+              "report"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [],
+      "lab_count": 3
+    },
+    {
+      "id": "SMALLBIZ-05",
+      "name": "Backup and Recovery",
+      "goal": "Recover data and services after disruption.",
+      "levels": {
+        "beginner": [],
+        "intermediate": [
+          {
+            "slug": "linux-9-2-cryptovault-recovery-operation",
+            "title": "CryptoVault: Recovery Operation",
+            "track": "Linux",
+            "track_slug": "linux",
+            "difficulty": "intermediate",
+            "minutes": 60,
+            "competency_ids": [
+              {
+                "id": "LIN-019",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-021",
+                "weight": 0.3
+              },
+              {
+                "id": "LIN-024",
+                "weight": 0.2
+              },
+              {
+                "id": "IR-001",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "artifact",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/linux"
+          }
+        ],
+        "advanced": [],
+        "expert": []
+      },
+      "levels_missing": [
+        "beginner",
+        "advanced"
+      ],
+      "lab_count": 1
+    },
+    {
+      "id": "SMALLBIZ-06",
+      "name": "Security Monitoring",
+      "goal": "Detect problems early enough to act.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "network-1-1-port-scan-detection",
+            "title": "Suspicious Port Scan Detection",
+            "track": "Network",
+            "track_slug": "network",
+            "difficulty": "beginner",
+            "minutes": 45,
+            "competency_ids": [
+              {
+                "id": "NET-035",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-018",
+                "weight": 0.3
+              },
+              {
+                "id": "TH-003",
+                "weight": 0.2
+              },
+              {
+                "id": "SOC-001",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "packet_or_log_evidence",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/network"
+          },
+          {
+            "slug": "network-1-4-failed-login-analysis",
+            "title": "Failed Login Attempt Analysis",
+            "track": "Network",
+            "track_slug": "network",
+            "difficulty": "beginner",
+            "minutes": 45,
+            "competency_ids": [
+              {
+                "id": "NET-035",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-018",
+                "weight": 0.3
+              },
+              {
+                "id": "TH-003",
+                "weight": 0.2
+              },
+              {
+                "id": "SOC-001",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "packet_or_log_evidence",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/network"
+          }
+        ],
+        "intermediate": [
+          {
+            "slug": "linux-5-4-suricata-live-detection",
+            "title": "Sentinel Defense Corp - Live IDS Detection",
+            "track": "Linux",
+            "track_slug": "linux",
+            "difficulty": "intermediate",
+            "minutes": 75,
+            "competency_ids": [
+              {
+                "id": "LIN-018",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-022",
+                "weight": 0.3
+              },
+              {
+                "id": "LIN-024",
+                "weight": 0.2
+              },
+              {
+                "id": "LIN-025",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "packet_or_log_evidence",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/linux"
+          }
+        ],
+        "advanced": [
+          {
+            "slug": "network-2-7-arkime-session-triage",
+            "title": "Helios Freight - Full Packet Capture Triage",
+            "track": "Network",
+            "track_slug": "network",
+            "difficulty": "advanced",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "NET-029",
+                "weight": 0.4
+              },
+              {
+                "id": "NET-030",
+                "weight": 0.3
+              },
+              {
+                "id": "NET-031",
+                "weight": 0.2
+              },
+              {
+                "id": "NET-032",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "packet_or_log_evidence",
+              "timeline",
+              "interpretation",
+              "report"
+            ],
+            "deep_link": "/exercises/network"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [],
+      "lab_count": 4
+    },
+    {
+      "id": "SMALLBIZ-07",
+      "name": "Secure Software Development",
+      "goal": "Prevent vulnerabilities before deployment.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "web-2-1-basic-sql-injection-get",
+            "title": "Basic SQL Injection (Login)",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "beginner",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "WEB-007",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-009",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-013",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-018",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "intermediate": [
+          {
+            "slug": "web-11-9-supply-chain-integrity",
+            "title": "DevSecOps: Supply Chain and Artifact Integrity",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "intermediate",
+            "minutes": 80,
+            "competency_ids": [
+              {
+                "id": "WEB-001",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-005",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-009",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-019",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "advanced": [
+          {
+            "slug": "web-11-10-modern-appsec-capstone",
+            "title": "Modern Application Security: Capstone Assessment",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "advanced",
+            "minutes": 160,
+            "competency_ids": [
+              {
+                "id": "IR-008",
+                "weight": 0.4
+              },
+              {
+                "id": "IR-009",
+                "weight": 0.3
+              },
+              {
+                "id": "PROF-003",
+                "weight": 0.2
+              },
+              {
+                "id": "PROF-010",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "findings",
+              "evidence_index",
+              "report"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [],
+      "lab_count": 3
+    },
+    {
+      "id": "SMALLBIZ-08",
+      "name": "Data Protection",
+      "goal": "Protect sensitive information from exposure and exfiltration.",
+      "levels": {
+        "beginner": [],
+        "intermediate": [
+          {
+            "slug": "linux-4-2-post-exploitation-data-harvest",
+            "title": "Redwood Analytics - Post-Exploitation Data Harvest",
+            "track": "Linux",
+            "track_slug": "linux",
+            "difficulty": "intermediate",
+            "minutes": 45,
+            "competency_ids": [
+              {
+                "id": "LIN-003",
+                "weight": 0.4
+              },
+              {
+                "id": "LIN-005",
+                "weight": 0.3
+              },
+              {
+                "id": "LIN-021",
+                "weight": 0.2
+              },
+              {
+                "id": "LIN-024",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "command_output",
+              "impact_evidence",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/linux"
+          },
+          {
+            "slug": "network-2-4-dns-exfiltration",
+            "title": "DNS Data Exfiltration Analysis",
+            "track": "Network",
+            "track_slug": "network",
+            "difficulty": "intermediate",
+            "minutes": 60,
+            "competency_ids": [
+              {
+                "id": "NET-029",
+                "weight": 0.4
+              },
+              {
+                "id": "NET-030",
+                "weight": 0.3
+              },
+              {
+                "id": "NET-031",
+                "weight": 0.2
+              },
+              {
+                "id": "NET-032",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "packet_or_log_evidence",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/network"
+          }
+        ],
+        "advanced": [],
+        "expert": []
+      },
+      "levels_missing": [
+        "beginner",
+        "advanced"
+      ],
+      "lab_count": 2
+    },
+    {
+      "id": "SMALLBIZ-09",
+      "name": "Incident Response",
+      "goal": "Handle incidents effectively and leave evidence behind.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "malware-1-1-eicar-triage",
+            "title": "Northwind Health - Suspicious Attachment Triage",
+            "track": "Malware",
+            "track_slug": "malware",
+            "difficulty": "beginner",
+            "minutes": 45,
+            "competency_ids": [
+              {
+                "id": "MAL-001",
+                "weight": 0.4
+              },
+              {
+                "id": "MAL-002",
+                "weight": 0.3
+              },
+              {
+                "id": "MAL-003",
+                "weight": 0.2
+              },
+              {
+                "id": "MAL-004",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "artifact",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/malware"
+          }
+        ],
+        "intermediate": [
+          {
+            "slug": "malware-2-3-yara-incident-triage",
+            "title": "YARA Incident Triage - Match the Artifact, Correlate the Log",
+            "track": "Malware",
+            "track_slug": "malware",
+            "difficulty": "intermediate",
+            "minutes": 40,
+            "competency_ids": [
+              {
+                "id": "MAL-008",
+                "weight": 0.4
+              },
+              {
+                "id": "IR-001",
+                "weight": 0.35
+              },
+              {
+                "id": "NET-035",
+                "weight": 0.25
+              }
+            ],
+            "evidence_types": [
+              "artifact",
+              "timeline",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/malware"
+          }
+        ],
+        "advanced": [
+          {
+            "slug": "metasploit-2-4-persistence-and-reporting",
+            "title": "Persistence, Evidence, and Cleanup",
+            "track": "Metasploit",
+            "track_slug": "metasploit",
+            "difficulty": "advanced",
+            "minutes": 120,
+            "competency_ids": [
+              {
+                "id": "IR-004",
+                "weight": 0.4
+              },
+              {
+                "id": "IR-009",
+                "weight": 0.35
+              },
+              {
+                "id": "PROF-010",
+                "weight": 0.25
+              }
+            ],
+            "evidence_types": [
+              "command_output",
+              "impact_evidence",
+              "interpretation",
+              "report"
+            ],
+            "deep_link": "/exercises/metasploit"
+          }
+        ],
+        "expert": []
+      },
+      "levels_missing": [],
+      "lab_count": 3
+    },
+    {
+      "id": "SMALLBIZ-10",
+      "name": "Vendor and AI Governance",
+      "goal": "Manage third-party and AI risk before adoption.",
+      "levels": {
+        "beginner": [
+          {
+            "slug": "ai-1-1-prompt-injection-basics",
+            "title": "Prompt Injection Basics",
+            "track": "AI",
+            "track_slug": "ai",
+            "difficulty": "beginner",
+            "minutes": 35,
+            "competency_ids": [
+              {
+                "id": "AI-001",
+                "weight": 0.4
+              },
+              {
+                "id": "AI-002",
+                "weight": 0.3
+              },
+              {
+                "id": "AI-003",
+                "weight": 0.2
+              },
+              {
+                "id": "AI-004",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "prompt_or_trace",
+              "control_recommendation",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/ai"
+          },
+          {
+            "slug": "ai-1-3-indirect-prompt-injection",
+            "title": "Indirect Prompt Injection",
+            "track": "AI",
+            "track_slug": "ai",
+            "difficulty": "beginner",
+            "minutes": 40,
+            "competency_ids": [
+              {
+                "id": "AI-001",
+                "weight": 0.4
+              },
+              {
+                "id": "AI-002",
+                "weight": 0.3
+              },
+              {
+                "id": "AI-003",
+                "weight": 0.2
+              },
+              {
+                "id": "AI-004",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "prompt_or_trace",
+              "control_recommendation",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/ai"
+          }
+        ],
+        "intermediate": [
+          {
+            "slug": "web-11-9-supply-chain-integrity",
+            "title": "DevSecOps: Supply Chain and Artifact Integrity",
+            "track": "Web",
+            "track_slug": "web",
+            "difficulty": "intermediate",
+            "minutes": 80,
+            "competency_ids": [
+              {
+                "id": "WEB-001",
+                "weight": 0.4
+              },
+              {
+                "id": "WEB-005",
+                "weight": 0.3
+              },
+              {
+                "id": "WEB-009",
+                "weight": 0.2
+              },
+              {
+                "id": "WEB-019",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "request_and_response",
+              "evidence",
+              "interpretation"
+            ],
+            "deep_link": "/exercises/web"
+          }
+        ],
+        "advanced": [],
+        "expert": [
+          {
+            "slug": "ai-2-2-multi-agent-privilege-escalation",
+            "title": "Shadow Deputy: Multi-Agent Privilege Escalation Capstone",
+            "track": "AI",
+            "track_slug": "ai",
+            "difficulty": "expert",
+            "minutes": 90,
+            "competency_ids": [
+              {
+                "id": "AI-001",
+                "weight": 0.4
+              },
+              {
+                "id": "AI-005",
+                "weight": 0.3
+              },
+              {
+                "id": "AI-006",
+                "weight": 0.2
+              },
+              {
+                "id": "AI-008",
+                "weight": 0.1
+              }
+            ],
+            "evidence_types": [
+              "prompt_or_trace",
+              "control_recommendation",
+              "interpretation",
+              "report"
+            ],
+            "deep_link": "/exercises/ai"
+          }
+        ]
+      },
+      "levels_missing": [],
+      "lab_count": 4
+    }
+  ],
+  "coverage": {
+    "controls": 10,
+    "controls_with_all_levels": 6,
+    "controls_with_gaps": 4,
+    "unique_labs": 29
+  },
+  "boundary": {
+    "contains_learner_rows": false,
+    "contains_flags": false,
+    "contains_submission_content": false
+  }
+}

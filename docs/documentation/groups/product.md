@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-138 document(s) in this group.
+139 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -39,6 +39,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Interface and experience decisions](../../INTERFACE-DESIGN-DECISIONS.md) | `reference` | internal | unreviewed |  | unset |
 | [Journey tickets](../../JOURNEY-TICKETS.md) | `reference` | internal | unreviewed |  | unset |
 | [Language and localization](../../LANGUAGE-AND-LOCALIZATION.md) | `standard` | internal | unreviewed |  | unset |
+| [Cyber Leadership Academy — pilot design record](../../LEADERSHIP-ACADEMY.md) | `reference` | internal | unreviewed |  | unset |
 | [OpenCyberRange learner course guide](../../LEARNER-COURSE-GUIDE.md) | `reference` | internal | unreviewed |  | unset |
 | [A learner's day](../../LEARNER-JOURNEY.md) | `reference` | internal | unreviewed |  | unset |
 | [Learner launch flow](../../LEARNER-LAUNCH-FLOW.md) | `reference` | internal | unreviewed |  | unset |

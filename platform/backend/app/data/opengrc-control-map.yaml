@@ -1,0 +1,99 @@
+# OpenGRC training-to-control mapping (proposal)
+#
+# OpenGRC owns the control catalogue. This file is OpenCyberRange's proposal for
+# how its training maps onto the Small Business Top 10, so the two systems can
+# be joined without OCR duplicating GRC content.
+#
+# The SMALLBIZ-* ids are provisional and deliberately use a distinct namespace:
+# "SMB" in this repository already means Server Message Block. OpenGRC assigns
+# the stable ids.
+#
+# Each control lists labs by slug. The exporter reads difficulty, minutes,
+# competency ids, and evidence types from the lab metadata; it does not accept
+# a level here, because the lab's own metadata is the source of truth.
+version: 1
+status: proposal
+catalogue_owner: OpenGRC
+proposed_by: OpenCyberRange
+schema: 1
+id_namespace: SMALLBIZ-
+controls:
+  - id: SMALLBIZ-01
+    name: Account Security
+    goal: Only the right people can access systems, data, and services.
+    labs:
+      - linux-2-2-ssh-user-discovery
+      - identity-1-3-nhi-oauth-abuse
+      - windows-11-4-acl-dacl-abuse
+
+  - id: SMALLBIZ-02
+    name: Multi-Factor Authentication
+    goal: Reduce account compromise from stolen or guessed credentials.
+    labs:
+      - beginning-cybersecurity-2-4-mfa-lost-phone
+      - identity-1-1-secure-authentication
+      - web-11-5-oauth-abuse
+
+  - id: SMALLBIZ-03
+    name: Device Inventory
+    goal: Know which systems, services, and cloud assets exist.
+    labs:
+      - linux-1-7-network-discovery
+      - windows-1-5-comprehensive-windows-enumeration
+      - web-11-1-api-inventory
+      - windows-11-9-ad-capstone
+
+  - id: SMALLBIZ-04
+    name: Security Updates
+    goal: Reduce known vulnerabilities before they are exploited.
+    labs:
+      - web-1-2-technology-identification
+      - linux-1-6-version-vulnerability-identification
+      - web-3-3-full-web-to-root
+
+  - id: SMALLBIZ-05
+    name: Backup and Recovery
+    goal: Recover data and services after disruption.
+    labs:
+      - linux-9-2-cryptovault-recovery-operation
+
+  - id: SMALLBIZ-06
+    name: Security Monitoring
+    goal: Detect problems early enough to act.
+    labs:
+      - network-1-1-port-scan-detection
+      - network-1-4-failed-login-analysis
+      - linux-5-4-suricata-live-detection
+      - network-2-7-arkime-session-triage
+
+  - id: SMALLBIZ-07
+    name: Secure Software Development
+    goal: Prevent vulnerabilities before deployment.
+    labs:
+      - web-2-1-basic-sql-injection-get
+      - web-11-9-supply-chain-integrity
+      - web-11-10-modern-appsec-capstone
+
+  - id: SMALLBIZ-08
+    name: Data Protection
+    goal: Protect sensitive information from exposure and exfiltration.
+    labs:
+      - linux-4-2-post-exploitation-data-harvest
+      - network-2-4-dns-exfiltration
+
+  - id: SMALLBIZ-09
+    name: Incident Response
+    goal: Handle incidents effectively and leave evidence behind.
+    labs:
+      - malware-1-1-eicar-triage
+      - malware-2-3-yara-incident-triage
+      - metasploit-2-4-persistence-and-reporting
+
+  - id: SMALLBIZ-10
+    name: Vendor and AI Governance
+    goal: Manage third-party and AI risk before adoption.
+    labs:
+      - ai-1-1-prompt-injection-basics
+      - ai-1-3-indirect-prompt-injection
+      - web-11-9-supply-chain-integrity
+      - ai-2-2-multi-agent-privilege-escalation

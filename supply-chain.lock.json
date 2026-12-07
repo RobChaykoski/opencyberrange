@@ -19,7 +19,7 @@
       "sha256": "8d522de85e90558736466641b7db443b495b391360ba0a3a25524bef02be205c"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "4f01d7dbb1e9e9ad0ed2cb7249cb5531e5b2be293ea37b30bfcfe6a0dec09d79"
+      "sha256": "78f39400b3b4d8f1799b173c02fc9e403f48bd1b3e1c25bb8aaf7400188dce76"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -734,6 +734,12 @@
     },
     "platform/backend/app/data/nice/nice-v2.2.0.json.gz": {
       "sha256": "462e45859d788197344f6321e9995a2c2e16508e7aa41f03ad26d262b388b41f"
+    },
+    "platform/backend/app/data/opengrc-control-map.yaml": {
+      "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
+    },
+    "platform/backend/app/data/opengrc-training-map.json": {
+      "sha256": "3dd00a645a476f519bd5df4ea03a4120e581e7b290c41f407e92c7192aa0865a"
     },
     "platform/backend/app/data/owasp-security-baseline.yaml": {
       "sha256": "a67628fe072235c02aeecb19b468f5c71fd4e5d66163f6a3a2c4c3c19caa3fc4"

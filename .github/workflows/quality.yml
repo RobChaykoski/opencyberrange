@@ -170,6 +170,12 @@ jobs:
       - name: Lint lab manifests, workbooks, and compose files
         run: python scripts/lint_labs.py --check
 
+      - name: Verify the OpenGRC training-to-control map
+        run: python scripts/export-opengrc-training-map.py --check
+
+      - name: Check content alignment
+        run: python scripts/check-content-alignment.py
+
       - name: Verify the documentation map and group pages
         run: python scripts/documentation_map.py --check
 

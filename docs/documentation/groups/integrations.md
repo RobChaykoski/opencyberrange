@@ -8,7 +8,7 @@ SSO and identity providers, LMS/LTI, OpenGRC and the wider ecosystem, reporting 
 - **NIST SP 800-53 Rev. 5:** SA-9, SR-3, PM-5
 - **Owner:** Integration lead
 
-9 document(s) in this group.
+10 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -16,6 +16,7 @@ SSO and identity providers, LMS/LTI, OpenGRC and the wider ecosystem, reporting 
 | [Moodle pilot: Authentik and secrets plan](../../MOODLE-AUTHENTIK-AND-SECRETS-PLAN.md) | `reference` | internal | unreviewed |  | unset |
 | [Moodle LTI 1.3 showcase](../../MOODLE-LTI-SHOWCASE.md) | `reference` | internal | unreviewed |  | unset |
 | [OpenGRC evidence integration examples](../../OPENGRC-EVIDENCE-EXAMPLES.md) | `reference` | internal | unreviewed |  | unset |
+| [OpenGRC training-to-control contract](../../OPENGRC-TRAINING-CONTROL-CONTRACT.md) | `reference` | internal | unreviewed |  | unset |
 | [OpenIAM test stack (dedicated dev lab host)](../../OPENIAM-TEST-STACK.md) | `reference` | internal | unreviewed |  | unset |
 | [Reporting roadmap by tier and role](../../REPORTING-ROADMAP.md) | `reference` | internal | unreviewed |  | unset |
 | [OIDC single sign-on](../../SSO-OIDC.md) | `reference` | internal | unreviewed |  | unset |
