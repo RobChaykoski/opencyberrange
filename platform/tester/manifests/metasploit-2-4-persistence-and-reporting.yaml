@@ -23,10 +23,10 @@ solver:
     command: nc -z -w 5 {target.target} 139 && nc -z -w 5 {target.target} 445 && echo smb_open
     expect: smb_open
   - name: Scheduled-task mechanism is available
-    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null msfadmin@{target.target} 'command -v crontab >/dev/null && echo cron_ready'
+    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa msfadmin@{target.target} 'command -v crontab >/dev/null && echo cron_ready'
     expect: cron_ready
   - name: Root flag is readable only with elevated privileges
-    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
+    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

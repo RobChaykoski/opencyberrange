@@ -19,7 +19,7 @@ solver:
     command: nc -z -w 3 {target.target} 9000 && echo open || echo closed
     expect: closed
   - name: Flag is served only on the target loopback
-    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null msfadmin@{target.target} 'wget -qO- http://127.0.0.1:9000/flag.txt' 2>&1 | tr -d '\r'
+    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa msfadmin@{target.target} 'wget -qO- http://127.0.0.1:9000/flag.txt' 2>&1 | tr -d '\r'
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

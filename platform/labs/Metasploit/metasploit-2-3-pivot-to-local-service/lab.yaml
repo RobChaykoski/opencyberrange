@@ -107,6 +107,6 @@ test:
     expect: closed
   - name: Flag is served only on the target loopback
     command: >-
-      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa
       msfadmin@{target.target} 'wget -qO- http://127.0.0.1:9000/flag.txt' 2>&1 | tr -d '\r'
     expect: OCR{msf_pivot_9d7a}

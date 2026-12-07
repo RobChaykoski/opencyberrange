@@ -102,6 +102,6 @@ test:
     expect: SSH
   - name: Root flag is readable only with elevated privileges
     command: >-
-      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o HostKeyAlgorithms=+ssh-rsa -o PubkeyAcceptedAlgorithms=+ssh-rsa
       msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
     expect: OCR{msf_samba_8f3c}

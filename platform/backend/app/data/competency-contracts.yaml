@@ -8972,7 +8972,7 @@ labs:
     assessment_criteria:
     - Submit the correct flag.
     - Pass every automated test step in the lab manifest.
-    test_steps: 9
+    test_steps: 10
     flag_required: true
     content_version: 2.6.0
     usage_rank: null
