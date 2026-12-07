@@ -32,9 +32,11 @@ export function useImpersonation() {
    * @param {string|null} courseName
    */
   function startImpersonation(token, impUser, originalUser, mode, courseId = null, courseName = null) {
-    // Save current real session
+    // Save current real session. The refresh token is part of it: without it a
+    // 401 during impersonation restores a token that cannot be refreshed.
     const original = {
       token: localStorage.getItem('token'),
+      refresh_token: localStorage.getItem('refresh_token'),
       user: localStorage.getItem('user'),
       returnPath: window.location.pathname + window.location.search,
     }

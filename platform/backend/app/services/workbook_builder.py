@@ -19,6 +19,16 @@ from pathlib import Path
 
 import yaml
 
+from app.services.upload_safety import (
+    MAX_ARCHIVE_ENTRIES,
+    MAX_MARKDOWN_BYTES,
+    MAX_MARKDOWN_TOTAL_BYTES,
+    MARKDOWN_SUFFIXES,
+    describe_findings,
+    safe_member_basename,
+    sanitize_markdown_bytes,
+)
+
 logger = logging.getLogger(__name__)
 
 # Paths inside the container — these match the volume mounts in docker-compose.
@@ -130,11 +140,12 @@ def list_chapters() -> list[dict]:
 
 
 def extract_upload(zip_bytes: bytes, chapter_dir: str) -> dict:
-    """Extract a ZIP archive of markdown files into a chapter directory.
+    """Extract a ZIP archive of markdown pages into a chapter directory.
 
-    Args:
-        zip_bytes: Raw bytes of the uploaded ZIP file.
-        chapter_dir: Target directory name under Workbook/ (e.g. CH_COURSE01_Weekly_Challenges).
+    The archive is limited to markdown pages, bounded in entry count and size,
+    and every page is sanitised before anything is written. A page that still
+    carries active content after sanitisation rejects the whole archive, so a
+    bad upload leaves the chapter exactly as it was.
 
     Returns:
         dict with keys: chapter_dir, files_extracted, warnings
@@ -149,20 +160,16 @@ def extract_upload(zip_bytes: bytes, chapter_dir: str) -> dict:
     docs_root = os.path.realpath(DOCS_DIR)
     if not target.startswith(docs_root + os.sep):
         raise ValueError("Invalid chapter directory name")
-    os.makedirs(target, exist_ok=True)
 
-    warnings = []
-    extracted = []
+    warnings: list[str] = []
+    extracted: list[str] = []
+    pending: list[tuple[str, bytes]] = []
 
     with tempfile.TemporaryDirectory() as tmp:
         zip_path = os.path.join(tmp, "upload.zip")
         with open(zip_path, "wb") as f:
             f.write(zip_bytes)
 
-        # Upload limits (defense against zip bombs / resource exhaustion).
-        MAX_ENTRIES = 500
-        MAX_MD_BYTES = 2 * 1024 * 1024        # 2 MB per markdown file
-        MAX_TOTAL_BYTES = 50 * 1024 * 1024    # 50 MB uncompressed total
         total_bytes = 0
 
         with zipfile.ZipFile(zip_path, "r") as zf:
@@ -170,34 +177,53 @@ def extract_upload(zip_bytes: bytes, chapter_dir: str) -> dict:
                 i for i in zf.infolist()
                 if not (i.is_dir() or i.filename.startswith("__MACOSX"))
             ]
-            if len(entries) > MAX_ENTRIES:
-                raise ValueError(f"Archive has too many files ({len(entries)} > {MAX_ENTRIES})")
+            if len(entries) > MAX_ARCHIVE_ENTRIES:
+                raise ValueError(
+                    f"Archive has too many files ({len(entries)} > {MAX_ARCHIVE_ENTRIES})"
+                )
             for info in entries:
                 basename = os.path.basename(info.filename)
-                if not basename.endswith(".md"):
+                if not basename.lower().endswith(MARKDOWN_SUFFIXES):
                     warnings.append(f"Skipped non-markdown file: {basename}")
                     continue
-                if info.file_size > MAX_MD_BYTES:
+                if info.file_size > MAX_MARKDOWN_BYTES:
                     warnings.append(f"Skipped oversized file: {basename} ({info.file_size} bytes)")
                     continue
-                # Sanitize filename
-                safe_name = re.sub(r"[^\w.\-]", "_", basename)
+                # Flattened to a single safe filename inside the chapter.
+                safe_name = safe_member_basename(info.filename)
                 dest = os.path.realpath(os.path.join(target, safe_name))
                 if not dest.startswith(os.path.realpath(target) + os.sep):
                     raise ValueError("Invalid markdown file name")
                 # Bounded read: defends against a zip entry whose header understates
                 # its real uncompressed size.
                 with zf.open(info) as src:
-                    data = src.read(MAX_MD_BYTES + 1)
-                if len(data) > MAX_MD_BYTES:
+                    data = src.read(MAX_MARKDOWN_BYTES + 1)
+                if len(data) > MAX_MARKDOWN_BYTES:
                     warnings.append(f"Skipped oversized file: {basename}")
                     continue
                 total_bytes += len(data)
-                if total_bytes > MAX_TOTAL_BYTES:
-                    raise ValueError(f"Archive uncompressed size exceeds {MAX_TOTAL_BYTES} bytes")
-                with open(dest, "wb") as dst:
-                    dst.write(data)
+                if total_bytes > MAX_MARKDOWN_TOTAL_BYTES:
+                    raise ValueError(
+                        f"Archive uncompressed size exceeds {MAX_MARKDOWN_TOTAL_BYTES} bytes"
+                    )
+                if not data.strip():
+                    warnings.append(f"Skipped empty file: {basename}")
+                    continue
+                cleaned, findings = sanitize_markdown_bytes(data, safe_name)
+                if findings:
+                    warnings.append(
+                        f"Sanitised {safe_name}: {describe_findings(findings)}"
+                    )
+                pending.append((dest, cleaned))
                 extracted.append(safe_name)
+
+    # Write only after every page passed the scan, so a rejected archive leaves
+    # the chapter exactly as it was.
+    if pending:
+        os.makedirs(target, exist_ok=True)
+        for dest, data in pending:
+            with open(dest, "wb") as dst:
+                dst.write(data)
 
     return {
         "chapter_dir": chapter_dir,

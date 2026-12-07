@@ -42,7 +42,9 @@ async def upload_chapter(
 ):
     """Upload a ZIP of markdown files for a workbook chapter.
 
-    - **file**: ZIP archive containing .md files
+    - **file**: ZIP archive containing .md files. Active content (script, style,
+      form, iframe, object, on* handlers, javascript:/data: links) is refused;
+      show those examples inside a fenced code block instead.
     - **chapter_dir**: Target directory name (e.g. CH_COURSE01_Weekly_Challenges)
     - **section_name**: Top-level nav section name (default: Course Weekly Challenges)
     - **auto_build**: Automatically rebuild the wiki after upload (default: true)
@@ -57,6 +59,11 @@ async def upload_chapter(
     # Extract files
     try:
         result = workbook_builder.extract_upload(contents, chapter_dir)
+    except ValueError as e:
+        # Validation failures explain what to fix (active content, bad chapter
+        # name, oversize). They contain no secrets and go back to the uploader.
+        logger.warning("Workbook upload rejected: %s", e)
+        raise HTTPException(status_code=400, detail=str(e))
     except Exception as e:
         logger.error("Upload extraction failed: %s", e)
         raise HTTPException(status_code=400, detail="The workbook archive could not be extracted.")

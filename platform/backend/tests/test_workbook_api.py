@@ -16,6 +16,7 @@ from app.auth import get_password_hash
 from app.models import Course, User
 from app.routers import workbook as workbook_router
 from app.services import workbook_builder
+from app.services.upload_safety import UnsafeUpload
 
 # Test-only login credential; security-delta: allow credential-like assignment
 PASSWORD = "Workbook#Pass123"
@@ -217,6 +218,27 @@ def test_workbook_upload_reporting(client, db_session, monkeypatch):
     )
     assert broken.status_code == 400
     assert "could not be extracted" in broken.json()["detail"]
+
+
+def test_workbook_upload_reports_why_a_page_was_refused(client, db_session, monkeypatch):
+    """A refused page explains itself; it is not a generic extraction error."""
+    instructor = _make_user(db_session, "instructor")
+    headers = _headers(client, instructor)
+
+    def refused(data, name):
+        raise UnsafeUpload("bad.md: binary content is not allowed in a workbook page")
+
+    monkeypatch.setattr(workbook_builder, "extract_upload", refused)
+    response = client.post(
+        "/api/admin/workbook/upload",
+        files={"file": ("chapter.zip", _zip_bytes(), "application/zip")},
+        data={"chapter_dir": "CH_UNSAFE"},
+        headers=headers,
+    )
+
+    assert response.status_code == 400
+    assert "binary content" in response.json()["detail"]
+    assert "bad.md" in response.json()["detail"]
 
 
 def test_workbook_delete_only_removes_listed_chapters(

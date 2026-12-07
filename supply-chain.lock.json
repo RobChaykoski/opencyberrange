@@ -964,7 +964,7 @@
       "sha256": "c3a54c46441b1b4c5f4401ce5da59f5eaaeb933f864d151d9a6611a01fc15403"
     },
     "platform/backend/app/routers/instructor.py": {
-      "sha256": "baad4e59bb1bb85771d05c29ae83500ca9b0c36dfe0cabd96abd1c65c55a433b"
+      "sha256": "7bbe69b20609ba0204f25b63287547221b7f8d3434f7247fc349b1ecf55a2176"
     },
     "platform/backend/app/routers/issues.py": {
       "sha256": "6b10147587e32a6792224cd14871a377626847adf07b3f4ca032825ee8f088ac"
@@ -1054,7 +1054,7 @@
       "sha256": "21ae12ec7b3fb6ba33b6f5c13e3445611f2a91146cf90bf8d01dd43e64cb3277"
     },
     "platform/backend/app/routers/workbook.py": {
-      "sha256": "f4dcfe6b0fc9282da34c9c70a012045f05e346f20352279116f6d4992d68ea05"
+      "sha256": "1837bc334c3e3cec5945631495d0a40461db6b4b6323be8d0de2cd9c54969318"
     },
     "platform/backend/app/routers/workbook_answers.py": {
       "sha256": "07c3e3dcfc52eb8c275ccc8e701e7fac98b94a2e7b7f85ad629157a51ced0114"
@@ -1632,6 +1632,9 @@
     "platform/backend/app/services/track_aliases.py": {
       "sha256": "922dde4eb2a81142bd4c7e21f0e1863f2b4b99205b85962e31c86649ac355334"
     },
+    "platform/backend/app/services/upload_safety.py": {
+      "sha256": "b34148ba7534d1184c2a0f805e89826c1847b7dfb97f7d07d9d6c055c25fa431"
+    },
     "platform/backend/app/services/usage.py": {
       "sha256": "de3340488015e36976e4be917c76ed47900051c6e05c35f4ff78074d07a4d6f0"
     },
@@ -1648,7 +1651,7 @@
       "sha256": "b96d9f5ff2e988eb6b4dc71e875507736c42aa0b4a729cac01442d6c4db909b1"
     },
     "platform/backend/app/services/workbook_builder.py": {
-      "sha256": "5dc748739e54df25848ceb5f3a30bf5ca6efe4e5be0c7ef53c73e2aa97e14acb"
+      "sha256": "b43564108b200b46be2aed3682a8d5391c63e10bf68958c9122489f27201a4ee"
     },
     "platform/backend/app/services/workbook_linters/check.py": {
       "sha256": "8e4d085b15f338acea134aa64627789c52be913cdaf66a9e1d81f7f222d6b582"
@@ -2133,6 +2136,9 @@
     "platform/frontend/src/components/icons/trackIcons.js": {
       "sha256": "b0640ca871c92def53f69cf234602736e17b91491e30a30433932b4cac60f4f8"
     },
+    "platform/frontend/src/composables/__tests__/useImpersonation.test.js": {
+      "sha256": "e31e802d010795819811d0b51e027396587c462710f424a6e4e6e3b713a05b0d"
+    },
     "platform/frontend/src/composables/__tests__/useKasmClipboard.test.js": {
       "sha256": "b514e081c63856e9697d01a9e3f6dc93af742d62e6634d0da01f56f8e3166bbc"
     },
@@ -2155,7 +2161,7 @@
       "sha256": "84ab81cc447195fdacb9e182ad087d4c65163093e0cafe78c41d97d0f4ac17be"
     },
     "platform/frontend/src/composables/useImpersonation.js": {
-      "sha256": "16e5ced9f3d5fa06fa284c8bdb19f3c01bb64761dde4018e6d7b554d2e3a3b59"
+      "sha256": "6cf263e01cec150419741b1bcf6242cba728c64f2ca4f95f509428ecfd49baa4"
     },
     "platform/frontend/src/composables/useKasmClipboard.js": {
       "sha256": "36bd8c6a9a9ccb23d1d1c3b644c80bd6410f31af836e03e183f16fc6685901d5"

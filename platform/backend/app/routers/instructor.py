@@ -50,6 +50,13 @@ from app.services.audit import log_admin_action, AuditActions
 from app.services.period import parse_window
 from app.services import exercise_transfer
 from app.services.docker_manager import get_track_directory_name
+from app.services.upload_safety import (
+    MAX_MARKDOWN_BYTES,
+    UnsafeUpload,
+    describe_findings,
+    safe_member_basename,
+    sanitize_markdown_bytes,
+)
 # Lab ZIP upload is an optional authoring capability; absent from editions
 # that do not ship it (the upload endpoint 404s when this import fails).
 try:
@@ -966,17 +973,28 @@ async def upload_lab_zip(
                 raise ValueError("Invalid workbook chapter path")
             os.makedirs(docs_target, exist_ok=True)
             wt_extracted = []
+            wt_skipped = []
+            wt_sanitised = []
             for wt_path in walkthrough_files:
-                basename = os.path.basename(wt_path)
-                if not basename:
+                try:
+                    safe_name = safe_member_basename(wt_path)
+                    with zf.open(wt_path) as src:
+                        raw = src.read(MAX_MARKDOWN_BYTES + 1)
+                    if len(raw) > MAX_MARKDOWN_BYTES:
+                        wt_skipped.append(f"{safe_name}: page is too large")
+                        continue
+                    cleaned, findings = sanitize_markdown_bytes(raw, safe_name)
+                except UnsafeUpload as exc:
+                    wt_skipped.append(str(exc))
                     continue
-                safe_name = re.sub(r"[^\w.\-]", "_", basename)
                 dest = os.path.realpath(os.path.join(docs_target, safe_name))
                 if not dest.startswith(os.path.realpath(docs_target) + os.sep):
+                    wt_skipped.append(f"{safe_name}: unsafe target path")
                     continue
-                with zf.open(wt_path) as src:
-                    with open(dest, "wb") as dst:
-                        dst.write(src.read())
+                with open(dest, "wb") as dst:
+                    dst.write(cleaned)
+                if findings:
+                    wt_sanitised.append(f"{safe_name}: {describe_findings(findings)}")
                 wt_extracted.append(safe_name)
 
             if wt_extracted:
@@ -988,10 +1006,21 @@ async def upload_lab_zip(
                     "files_extracted": sorted(wt_extracted),
                     "build": build_info,
                 }
+                if wt_sanitised:
+                    walkthrough_result["sanitised"] = wt_sanitised
+                if wt_skipped:
+                    walkthrough_result["skipped"] = wt_skipped
                 logger.info(
                     "Walkthrough bundled for '%s': %d files -> %s",
                     slug, len(wt_extracted), chapter_dir,
                 )
+            elif wt_skipped:
+                # Report refused pages instead of silently dropping them.
+                walkthrough_result = {
+                    "chapter_dir": chapter_dir,
+                    "files_extracted": [],
+                    "skipped": wt_skipped,
+                }
     except Exception as exc:
         logger.warning(
             "Walkthrough processing failed for '%s' (exercise uploaded OK): %s",
