@@ -22,7 +22,7 @@ and the Web lab content pass.
 | Signed tag | `v5.65.12`, verified against the release key |
 | CI | CI, Quality checks, CodeQL, Trivy, Scorecard, and Security delta review passed on the tagged commit |
 | Rollback | `opencyberrange-backend:pre-v5.65.12`, `ocr-frontend:pre-v5.65.12` on production; development rolls back by rebuilding `v5.65.11` |
-| RangeBox image | **Rebuild pending**; the 6080 restriction is in `RangeBox/entrypoint.sh` and needs `opencyberrange/rangebox:full` rebuilt |
+| RangeBox image | Rebuilt on production and development on 6 December. `6080` allows only loopback and `10.200.0.0/16`; the smoke container starts healthy and returns 200. Production rollback image: `opencyberrange/rangebox:pre-5.65.12` |
 | Host firewall | The removed lab-to-lab ACCEPTs take effect on the next platform start or an explicit `harden-lab-egress.sh` run |
 | Boot units | Still not installed (carried from 5.65.10); one `sudo` run per host |
 
