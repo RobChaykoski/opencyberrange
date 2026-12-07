@@ -102,19 +102,18 @@ hints:
       wanted to hide from search engines.
     unlock_after_minutes: 10
   - text: |
-      Run: gobuster dir -u http://<target_ip> -w /usr/share/wordlists/dirb/common.txt
-      You should find several paths including a staff portal. Check the HTML source
-      of the login page carefully - developers sometimes leave comments in the code.
-      The default credentials for the portal follow a common pattern: admin with a
-      company-themed password.
+      Run a directory enumeration tool with a common wordlist. One of the
+      discovered paths is an administrative interface. Read the page source before
+      you try to log in; developers sometimes leave build tags and comments in the
+      HTML.
     unlock_after_minutes: 20
   - text: |
-      The staff portal is at /staff-portal/. View the page source to find a build
-      tag comment (that's token 1). Login with admin / NovaTech2024# to access the
-      dashboard. The dashboard shows token 2 and leaks MySQL connection details.
-      Use those credentials to connect to the database server:
-      mysql -h <db_ip> -u novatech_app -p'Pr0d_DB_2024#' novatech -e "SELECT * FROM audit_tokens"
-    unlock_after_minutes: 30
+      The administrative interface is under a staff-only path. View the page
+      source for a build tag (token 1). Try the default administrative credentials
+      the scenario hints at, then review the dashboard for token 2 and the
+      database connection details. Use those details to query the backend for the
+      final token.
+    unlock_after_minutes: 45
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"

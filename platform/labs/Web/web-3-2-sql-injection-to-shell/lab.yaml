@@ -104,13 +104,11 @@ hints:
       id, username, password, and email. Your injected row must match this structure.
     unlock_after_minutes: 25
   - text: |
-      Use this UNION injection in the username field:
-      ' UNION SELECT 1,'admin','Adm1n_V3rt3x#','admin@vertex.com'-- -
-      with the same password (Adm1n_V3rt3x#) in the password field. After login,
-      the dashboard shows the first token and database connection details. Use the
-      DB credentials to connect:
-      mysql -h <db_ip> -u vtx_admin -p'Vtx_DB_R00t#' vertex_portal -e "SELECT * FROM audit_flags"
-    unlock_after_minutes: 35
+      Use a UNION-based injection in the username field. Match the number and
+      types of the columns the query returns, and make the injected row look like
+      a valid administrative account. After login, the dashboard shows the first
+      token and the database connection details.
+    unlock_after_minutes: 45
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"

@@ -112,16 +112,11 @@ hints:
       row. The password field can be anything.
     unlock_after_minutes: 45
   - text: |
-      UNION payload for the username field:
-      ' UNION SELECT 1,'admin','x','admin@medcore.com','admin'-- -
-      Put anything in the password field. The dashboard shows Token 1 and
-      database credentials. Use the DB credentials to query the audit_tokens
-      table for Token 2. Also query the system_config table. It contains SSH
-      credentials for the internal server. SSH in as svcproc, then enumerate
-      SUID binaries with: find / -perm -4000 -type f 2>/dev/null
-      Use the SUID find binary: find . -exec cat /root/flag.txt \; -quit
-      Tokens: dashboard=1nj3ct, DB=d4t4b4s3, SSH home=p1v0t, root=r00t3d
-    unlock_after_minutes: 60
+      Use a UNION injection in the username field and match the five columns the
+      query selects. The dashboard shows token 1 and the database credentials.
+      Query the audit token table for token 2, then use the SSH details for the
+      internal host and enumerate for the privilege-escalation path.
+    unlock_after_minutes: 70
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'advanced' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"

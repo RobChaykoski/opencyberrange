@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "9040fd2ed7115ff6c5e8cffde19118cc32331b386b690eb54632e176c1484b8f"
+      "sha256": "bead5d3d816dd9a2e8a24ac555fbea15f6a456891e459745a48314f45db28954"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3641,21 +3641,21 @@
       ]
     },
     "web-3-1-hidden-login-discovery": {
-      "content_hash": "4a0dba15a4d10ad36362a06cd1fc7d8dcbb3ab1a93c96d08be7c38df22d9b464",
+      "content_hash": "3b3f58af3a1aa453eb5292e6814ade661b4252f81d7391e42c5ccba20ff4c6ac",
       "services": [
         "dbserver",
         "webapp"
       ]
     },
     "web-3-2-sql-injection-to-shell": {
-      "content_hash": "8d606dd7976e773f39aebc87344f2110e011fb9c297f40cf69f8f39266e93053",
+      "content_hash": "9486963e65cd076c024bf840ffb4c6fc19918b0a275631093b4d6cec23d7d5f6",
       "services": [
         "dbserver",
         "webapp"
       ]
     },
     "web-3-3-full-web-to-root": {
-      "content_hash": "2247995861dfd80a0396a10be466f2ecf3ca613d6e952f1604b46e168df4f785",
+      "content_hash": "b5127ec108506b25584e22ffff90bf70419f3bd8f3f8642324e6fccbfaffb867",
       "services": [
         "dbserver",
         "internal",

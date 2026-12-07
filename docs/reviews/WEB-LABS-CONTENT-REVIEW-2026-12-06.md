@@ -78,6 +78,15 @@ working payload or exact path:
 - the filtered-injection hints describe an encoded newline and a raw query
   string, instead of printing `%0a` and `domain=example.com%0aid`.
 
+The Week 3 hints received the same treatment:
+
+| Lab | Hint | Change |
+|---|---|---|
+| `web-3-1` | 2 | describe an administrative path and page-source review; no tool command or portal name |
+| `web-3-1` | 3 | delay 30→45; describe a default-credential pattern and the dashboard rather than print the credentials |
+| `web-3-2` | 3 | delay 35→45; describe a UNION row that matches the column count, no payload |
+| `web-3-3` | 3 | delay 60→70; describe the five-column UNION and the pivot, no payload |
+
 ### SQLi quiz
 
 Added `secplus-sqli-7` through `secplus-sqli-14` to
@@ -141,6 +150,12 @@ verification"). Each now names the controls for its own subject:
 5. **CTF-style artifacts.** Token files such as `token1.txt` and
    `/root/flag.txt` could become realistic configuration, export, or key files
    without changing the learning objective.
+6. **`web-3-2` title.** The lab is called “SQL Injection to Shell” but the
+   documented path stops at database access. Either rename it or add a real
+   post-exploitation step; renaming changes the slug and pathway references.
+7. **`web-3-3` topology.** The scenario says the database and internal host are
+   unreachable from outside the application tier, but the topology allows direct
+   access. Enforcing the segmentation is a runtime change, not a copy edit.
 
 ## Validation
 
