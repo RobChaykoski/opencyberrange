@@ -81,15 +81,16 @@ hints:
       pipes, or backticks after the IP.
     unlock_after_minutes: 8
   - text: |
-      Try: 127.0.0.1; id  or  127.0.0.1 | id  or  127.0.0.1 && id
-      If you see the output of the "id" command, you have command injection.
-      Now use it to explore the filesystem and find the tokens.
-    unlock_after_minutes: 16
-  - text: |
-      Token 1: 127.0.0.1; cat /opt/cloudping/config/token.txt
-      Token 2: 127.0.0.1; cat /root/flag.txt
-      Assemble: OCR{token1_token2}
+      Try appending a second command after the address using shell separators. A
+      semicolon, pipe, or logical AND should work if the input reaches a shell.
+      Confirm with a harmless command such as `id` before exploring the
+      filesystem.
     unlock_after_minutes: 22
+  - text: |
+      Look in the application's configuration directory for the first fragment and
+      in the root user's home for the second. Read them through the same injection
+      point and assemble them in order.
+    unlock_after_minutes: 30
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
@@ -115,7 +116,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Validate and encode input at the server, enforce authorization on every object, and monitor unusual request patterns. In this lab, apply that to cloudping diagnostics - command injection and record the evidence before recommending the fix."
+defensive_takeaways: "Avoid calling operating-system commands when a native library can do the task. When shell execution is required, pass arguments as an array, allow-list the permitted values, run with least privilege, keep the service in a confined container with no host mounts, and monitor process creation for unexpected commands spawned by web services."
 test:
   steps:
     - name: "Web application responds"

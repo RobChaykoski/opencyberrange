@@ -16,6 +16,8 @@ from typing import Optional
 
 import yaml
 
+from app.services.docker_manager import validate_lab_compose
+
 
 MAX_ZIP_SIZE = 100 * 1024 * 1024       # 100 MB compressed
 MAX_EXTRACTED_SIZE = 500 * 1024 * 1024  # 500 MB uncompressed
@@ -416,11 +418,46 @@ def validate_and_extract_lab_zip(contents: bytes, target_dir: str) -> dict:
     except yaml.YAMLError as e:
         raise ZipValidationError(f"Invalid docker-compose.yml syntax: {e}")
 
+    if not isinstance(compose_data, dict):
+        raise ZipValidationError("docker-compose.yml must contain a mapping.")
     services = compose_data.get("services", {})
     if not services:
         raise ZipValidationError(
             "docker-compose.yml must define at least one service."
         )
+
+    # Reject boundary escapes at upload time, not only when an admin saves or a
+    # learner spawns the lab. A warning is not enough for a compose feature that
+    # can mount the host or share a host namespace.
+    try:
+        validate_lab_compose(
+            compose_data,
+            str(lab_data.get("slug") or lab_data.get("title") or "uploaded-lab"),
+        )
+    except ValueError as exc:
+        raise ZipValidationError(f"Unsafe docker-compose.yml: {exc}")
+
+    # Build contexts may traverse to a shared directory, but they must not
+    # resolve above the lab tree: the Docker daemon treats the context as a
+    # host directory and a Dockerfile can COPY out of it.
+    labs_root = os.path.realpath(LABS_ROOT)
+    for svc_name, svc_def in services.items():
+        if not isinstance(svc_def, dict):
+            continue
+        build = svc_def.get("build")
+        context = build.get("context") if isinstance(build, dict) else build
+        if not context:
+            continue
+        resolved = os.path.realpath(os.path.join(target_dir, str(context)))
+        try:
+            inside = os.path.commonpath([labs_root, resolved]) == labs_root
+        except ValueError:
+            inside = False
+        if not inside:
+            raise ZipValidationError(
+                f"Unsafe docker-compose.yml: service '{svc_name}' build context "
+                f"'{context}' resolves outside the lab tree."
+            )
 
     for svc_name, svc_def in services.items():
         labels = svc_def.get("labels", {})

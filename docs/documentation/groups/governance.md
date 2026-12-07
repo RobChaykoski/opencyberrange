@@ -8,7 +8,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 - **NIST SP 800-53 Rev. 5:** PM-1, PM-4, PM-9, CA-2, CA-5, CA-7, RA-3, SI-12
 - **Owner:** Platform lead with the privacy officer
 
-62 document(s) in this group.
+64 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -53,6 +53,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [Identity & Access labs: design, student-tester, and curriculum review](../../reviews/IAM-LABS-REVIEW.md) | `assessment` | internal | unreviewed |  | unset |
 | [Lab container isolation audit](../../reviews/LAB-ISOLATION-AUDIT.md) | `assessment` | internal | unreviewed |  | unset |
 | [Lab release proof](../../reviews/LAB-RELEASE-PROOF.md) | `assessment` | internal | unreviewed |  | unset |
+| [RangeBox feature family review — 6 December 2026](../../reviews/RANGEBOX-SERIES-REVIEW-2026-12-06.md) | `assessment` | internal | unreviewed |  | unset |
 | [Technical debt review — December 2026](../../reviews/TECHNICAL-DEBT-2026-12-05.md) | `assessment` | internal | unreviewed |  | unset |
 | [Technical debt review and recommendations](../../reviews/TECHNICAL-DEBT-REVIEW-2026-11.md) | `assessment` | internal | unreviewed |  | unset |
 | [v2.5.2 release evidence pack](../../reviews/V2.5.2-RELEASE-EVIDENCE.md) | `assessment` | internal | unreviewed |  | unset |
@@ -60,6 +61,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [v2.5.3 maintenance plan](../../reviews/V2.5.3-MAINTENANCE-PLAN.md) | `assessment` | internal | unreviewed |  | unset |
 | [v2.5.3 release evidence pack](../../reviews/V2.5.3-RELEASE-EVIDENCE.md) | `assessment` | internal | unreviewed |  | unset |
 | [v2.5.4 release evidence pack](../../reviews/V2.5.4-RELEASE-EVIDENCE.md) | `assessment` | internal | unreviewed |  | unset |
+| [Web labs content review — 6 December 2026](../../reviews/WEB-LABS-CONTENT-REVIEW-2026-12-06.md) | `assessment` | internal | unreviewed |  | unset |
 | [Competency review packets](../../reviews/competency/README.md) | `assessment` | internal | unreviewed |  | unset |
 | [AI competency review packet](../../reviews/competency/ai.md) | `assessment` | internal | unreviewed |  | unset |
 | [Beginning Cybersecurity competency review packet](../../reviews/competency/beginning-cybersecurity.md) | `assessment` | internal | unreviewed |  | unset |

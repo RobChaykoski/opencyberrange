@@ -179,7 +179,7 @@ topology:
       access: "internal"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Validate and encode input at the server, enforce authorization on every object, and monitor unusual request patterns. In this lab, apply that to medcore health systems: full web-to-root compromise and record the evidence before recommending the fix."
+defensive_takeaways: "Layer the controls: patch the stack, run each service with least privilege, segment the network, restrict egress, remove unnecessary build tools and credentials from production, and monitor for post-exploitation activity. A single web flaw must not become host root."
 test:
   steps:
     - name: "Web application responds on port 80"

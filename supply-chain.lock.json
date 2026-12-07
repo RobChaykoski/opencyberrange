@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "7c227789ccbe67baacfb5df61bae58c15599e7b2f0aea3077583226235be216a"
+      "sha256": "17cd8d93544cc7de2ece7ebb3ae9f357ce826de1c98c0935658b37fa5221c4e0"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1327,7 +1327,7 @@
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
     },
     "platform/backend/app/services/docker_manager.py": {
-      "sha256": "23f74f18579713d9e698774902ce748dfad96f0c2c86e4baa06a2839ebde8bf4"
+      "sha256": "a980483eac0b57fcf59a42992f8404a56512a876a64319dd5a98b60876570789"
     },
     "platform/backend/app/services/erasure.py": {
       "sha256": "2436962fd1bb645bcbeebd2c4df627797efbb235ff98981c08dcecb6739f53e1"
@@ -1369,7 +1369,7 @@
       "sha256": "f85d44559d6617d7f40c16c3f7b5ef81ce486e85f063c5c1710fe6f72f66533d"
     },
     "platform/backend/app/services/external_identity.py": {
-      "sha256": "5de63bff08c9c9f2ac936c462ec457ae11892e66cde84eced5c5067be91210a6"
+      "sha256": "9c6922518bd279eaf25de2174cd015eb1ee07a47f0ab8be667e9669ced4c60b0"
     },
     "platform/backend/app/services/feature_flags.py": {
       "sha256": "0b0059c19df7ee8b1bf877ea6c59e648f8df75dcd64e529f7306cf0e2453ff4f"
@@ -1429,7 +1429,7 @@
       "sha256": "bb0ce32af34ab4385854a8eaa7f1d59350af34535f8680d6aacda92ad21719af"
     },
     "platform/backend/app/services/lab_upload.py": {
-      "sha256": "20b7a005a55636cad376579cc7df5416cc9a825aa1915765bf269f3be3569710"
+      "sha256": "5932a861aef52b59b60d6d6c9bcbf79971da12998357d1c5f2d8e3ddabc42df2"
     },
     "platform/backend/app/services/ldap_auth.py": {
       "sha256": "40bd958f12e19e82d7839d79e3b7726e718c2b1637116777e8966f4b00ecb92a"
@@ -1651,7 +1651,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "aae5fbee2e672a61aa1271789b3ba44c31ac481be11eeebf17bb8b777e95ef83"
+      "sha256": "c46c12a65b10f2f61c88c82d50732ca93e45f557799e6466eeb540cb4d4ab7f7"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1693,10 +1693,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "9b3f8ff6711652b6c8ef9d88383547766b1fa0b070198ade577cae464c0dae40"
+      "sha256": "4484994faea40a5fc7e46e82501102f7849258c3dc67fb6416d05aae596bbf01"
     },
     "platform/frontend/package.json": {
-      "sha256": "4524a3e0599f07f9bb4e129c42d41d3005a68ae729ecb0f329e02df31edf9c0e"
+      "sha256": "30e2d3e1323118f264e04cfd467b817f4e0697488c80416d3c1b9b217de0cac6"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2629,7 +2629,7 @@
       "sha256": "e6c423a7bd77efce87b02511565d5db376ebc5427d9b9a1b071e44b139251521"
     },
     "scripts/harden-lab-egress.sh": {
-      "sha256": "59e43d6a0216fdc6774178c7e3557522a5b13247d82d834be7f932c2ec85c408"
+      "sha256": "a37e4567739160b8d1374bbadfc3f87d703a282a1afead1f780bd29a5a4bd94b"
     },
     "scripts/install-platform.sh": {
       "sha256": "c9572294a78c3fd6ed5473acd68bd4a4acb158ae65e0a01c5f2a02fa99b87226"
@@ -2692,7 +2692,7 @@
       "sha256": "7a823b69ef80ee86be67b08d85390ed6cf80514d7ead31ea87aaa7003254ad97"
     },
     "versions.yaml": {
-      "sha256": "ace67263c6e32f80f6b168166a034b948022dc12f8d6c97858fb938e0ba79511"
+      "sha256": "0eac6a82d249ade00302c20a354e6c65d7ab3c3aeb1d0ae4c5eb7aba5c41ac7f"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -3487,31 +3487,31 @@
       ]
     },
     "web-1-1-basic-directory-enumeration": {
-      "content_hash": "37e2610b1817c92beeb12b43c09c87cb5a89c26843d77a8cf8ca2da49e240824",
+      "content_hash": "f307b479b546f14f2deb4449fd88dcfd0a4f49e8ea6d8118ed3180a2b176b426",
       "services": [
         "webserver"
       ]
     },
     "web-1-2-technology-identification": {
-      "content_hash": "8d85b26515cac9e1761bc8dc2468482b3d577bece8eac00b68160139d9909e89",
+      "content_hash": "670de753e71d1bc6876f968c53f008e9f3cfa4bd3a728cbe5f6aa08e64eca3ae",
       "services": [
         "webserver"
       ]
     },
     "web-1-3-http-methods-enumeration": {
-      "content_hash": "993b72b9d16e2649b26246fa3e7d81b84fbd44865e51777d3486415dc7df73e7",
+      "content_hash": "5fb36a04807966ebe934494b6bafb9c54ca382f982fb28fd297839edc5e55f9d",
       "services": [
         "webserver"
       ]
     },
     "web-1-4-header-analysis": {
-      "content_hash": "277ccb5dfe5e7f731050dbac3a70cb4d012cbd8b11a77155912dbd05e65fda26",
+      "content_hash": "3611e5d2e760b13bc8e38ba70f54c917a526e8303f7020c28281533540e3ef56",
       "services": [
         "webserver"
       ]
     },
     "web-1-5-subdomain-discovery": {
-      "content_hash": "221f71841f51e32ffc3ce578cf1e78b8439e7ff2f3cf86ea3230a48b4d480bb5",
+      "content_hash": "0737c8442f787b7058ee1052cec9d91fb561780f68212272b6f7a8ece7f2f3c6",
       "services": [
         "admin",
         "api",
@@ -3519,19 +3519,19 @@
       ]
     },
     "web-1-6-comprehensive-web-reconnaissance": {
-      "content_hash": "66af73e1e67fa54044ac09ae43199794885df94ebbf73434ad7370a0a438ece6",
+      "content_hash": "76a82a74a778bbc1abcbd677b21b0f01d30f155f9084e000ae8dbf80640e8a7d",
       "services": [
         "webserver"
       ]
     },
     "web-1-7-directory-traversal": {
-      "content_hash": "b141396fed7b684a002ccbb3a977a245985427ef46a08a979977d24ad9a0a38f",
+      "content_hash": "3e864ce49c77ed2a1c32a58034aeacf4b4df85aa6a33c431e1e4c3a07e8c6b58",
       "services": [
         "webapp"
       ]
     },
     "web-1-8-traversal-scavenger-hunt": {
-      "content_hash": "b2ab4edeb63ac325aa1dc8e67cf415a40e6c04fb8f69b0664c51c0e9ea11b49a",
+      "content_hash": "108c193a0bd9595f86d39b47beb8c2acb09635bf4a82d52f29ed13c70754aaa2",
       "services": [
         "webapp"
       ]
@@ -3603,7 +3603,7 @@
       ]
     },
     "web-2-1-basic-sql-injection-get": {
-      "content_hash": "a5b6cb5741cee4b86ffc1d1182d8df486c9733aa5e113e0374e492c30e410dbd",
+      "content_hash": "b438f3c477c3d1a5dc5317813d17f494649f6f5bd7173155f6f404163783d93d",
       "services": [
         "database",
         "webserver"
@@ -3616,46 +3616,46 @@
       ]
     },
     "web-2-2-insecure-api-endpoints": {
-      "content_hash": "476759de3f72907468a4ddc3993cbadaa97e37cf6e2543776b80261d61898b71",
+      "content_hash": "f1bc3a30eec8984319c5b15082adeb44003e828cd0d18d9f9bae575cc3500018",
       "services": [
         "webapp"
       ]
     },
     "web-2-3-command-injection": {
-      "content_hash": "02a2c73df020e14a356d4ff37230f3e01cf17e640f489afa02de2fbcbc482367",
+      "content_hash": "914f9e585e1d4536de44f145edc262108d904467ac10c17769558da8e65b8b3a",
       "services": [
         "webapp"
       ]
     },
     "web-2-4-api-enumeration-gauntlet": {
-      "content_hash": "68688a3f99895f73bf89ea17bc1cbf3e0aea77b176f8bd210dc1d5bd0602cf4c",
+      "content_hash": "b53085329eda70e6e8005ca0cf4a85309d90263728ededf4977e1d9b2b15a237",
       "services": [
         "dbserver",
         "webapp"
       ]
     },
     "web-2-5-filtered-injection": {
-      "content_hash": "a33941a077dbf59083326ada2a14b1ba297386eed8eb53a8ae4a9c76c3dd518b",
+      "content_hash": "bf3d2cc5a0c230e67a815a02162512d1e0a771b2ca1f608a57ba5d92a338f42a",
       "services": [
         "webapp"
       ]
     },
     "web-3-1-hidden-login-discovery": {
-      "content_hash": "fd75ca41f744810be9e722c3852ab9aefb3524856a1b46f8f25b2f29f4ffbf58",
+      "content_hash": "4a0dba15a4d10ad36362a06cd1fc7d8dcbb3ab1a93c96d08be7c38df22d9b464",
       "services": [
         "dbserver",
         "webapp"
       ]
     },
     "web-3-2-sql-injection-to-shell": {
-      "content_hash": "3779cfe1eda9bd73bc3dfffaeaa4b0ef3f36d1fffe7b943a2818a1103e038912",
+      "content_hash": "8d606dd7976e773f39aebc87344f2110e011fb9c297f40cf69f8f39266e93053",
       "services": [
         "dbserver",
         "webapp"
       ]
     },
     "web-3-3-full-web-to-root": {
-      "content_hash": "8cd23c444d62f14c6e435e99af6a0b9d8227562d5d66a634eaca91495e93b0f4",
+      "content_hash": "2247995861dfd80a0396a10be466f2ecf3ca613d6e952f1604b46e168df4f785",
       "services": [
         "dbserver",
         "internal",
@@ -4055,6 +4055,6 @@
       ]
     }
   },
-  "release": "5.65.11",
+  "release": "5.65.12",
   "schema": 1
 }

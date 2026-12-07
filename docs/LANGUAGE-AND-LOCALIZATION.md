@@ -32,8 +32,10 @@ pipeline.
   `X-Error-Code` header alongside the existing human-readable `detail`. See
   [API error codes](API-ERROR-CODES.md).
 - **Terminology seed.** `curriculum-glossary.yaml` is the glossary translators
-  should use for cybersecurity terms. Machine translation without it will
-  produce confident nonsense.
+  should use for cybersecurity terms. For fr-CA spelling, punctuation, and
+  legal-term choices, the [fr-CA glossary](translation/fr-ca-glossary.md) is the
+  authority. Machine translation without either will produce confident
+  nonsense.
 - **Scope line.** Release 6 carries the localization wave; it is not an
   unstated assumption.
 
@@ -75,5 +77,6 @@ that file's baseline. Do not raise the baseline to make a feature fit.
 
 - [API error codes](API-ERROR-CODES.md)
 - [Release 6 scope](RELEASE-6-SCOPE.md)
+- [fr-CA terminology glossary](translation/fr-ca-glossary.md)
 - [`curriculum-glossary.yaml`](../curriculum-glossary.yaml)
 - [Design system](../.opencode/skills/opencyberrange-design/references/design-system.md)

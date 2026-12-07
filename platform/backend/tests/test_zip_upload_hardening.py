@@ -141,3 +141,42 @@ def test_metadata_file_size_limit(tmp_path, monkeypatch):
         lab_upload.validate_and_extract_lab_zip(
             _zip(_base_entries()), _target(tmp_path)
         )
+
+
+def test_upload_rejects_compose_boundary_escape(tmp_path, monkeypatch):
+    _prepare(tmp_path, monkeypatch)
+    entries = _base_entries()
+    entries["docker-compose.yml"] = (
+        "services:\n"
+        "  target:\n"
+        "    build: .\n"
+        "    privileged: true\n"
+    )
+    with pytest.raises(lab_upload.ZipValidationError, match="Unsafe docker-compose"):
+        lab_upload.validate_and_extract_lab_zip(
+            _zip(entries), _target(tmp_path)
+        )
+    assert not (tmp_path / "labs" / "Track" / "demo-1-1-test").exists()
+
+
+def test_upload_rejects_named_volume_host_bind(tmp_path, monkeypatch):
+    _prepare(tmp_path, monkeypatch)
+    entries = _base_entries()
+    entries["docker-compose.yml"] = (
+        "services:\n"
+        "  target:\n"
+        "    build: .\n"
+        "    volumes:\n"
+        "      - data:/data\n"
+        "volumes:\n"
+        "  data:\n"
+        "    driver_opts:\n"
+        "      type: none\n"
+        "      o: bind\n"
+        "      device: /\n"
+    )
+    with pytest.raises(lab_upload.ZipValidationError, match="Unsafe docker-compose"):
+        lab_upload.validate_and_extract_lab_zip(
+            _zip(entries), _target(tmp_path)
+        )
+    assert not (tmp_path / "labs" / "Track" / "demo-1-1-test").exists()

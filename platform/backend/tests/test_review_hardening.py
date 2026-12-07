@@ -14,7 +14,11 @@ from app.auth import (
 )
 from app.routers.labs import _client_ip
 from app.services.db_integrity import LEDGER_TABLES
-from app.services.docker_manager import DockerManager, validate_lab_compose
+from app.services.docker_manager import (
+    DockerManager,
+    lab_egress_rule_specs,
+    validate_lab_compose,
+)
 from app.services.erasure import _OPTIONAL_USER_REFERENCES
 
 
@@ -46,10 +50,21 @@ def test_auth_dependencies_run_in_the_threadpool():
         {"privileged": True},
         {"network_mode": "host"},
         {"pid": "host"},
+        {"ipc": "container:other"},
+        {"uts": "host"},
+        {"cgroup": "host"},
         {"volumes": ["/var/run/docker.sock:/var/run/docker.sock"]},
         {"volumes": ["../../etc:/etc"]},
+        {"volumes": [{"type": "bind", "source": "/", "target": "/host"}]},
         {"devices": ["/dev/sda:/dev/sda"]},
         {"cap_add": ["SYS_ADMIN"]},
+        {"security_opt": ["seccomp=unconfined"]},
+        {"security_opt": ["apparmor=unconfined"]},
+        {"sysctls": {"kernel.core_pattern": "|/bin/sh"}},
+        {"extends": {"file": "other.yml", "service": "target"}},
+        {"env_file": "/etc/passwd"},
+        {"env_file": {"path": "/etc/passwd"}},
+        {"build": {"context": "/"}},
     ],
 )
 def test_compose_guard_rejects_host_escape_features(service):
@@ -57,18 +72,70 @@ def test_compose_guard_rejects_host_escape_features(service):
         validate_lab_compose({"services": {"target": service}}, "test-lab")
 
 
+@pytest.mark.parametrize(
+    "compose",
+    [
+        {
+            "volumes": {
+                "data": {
+                    "driver": "local",
+                    "driver_opts": {"type": "none", "o": "bind", "device": "/"},
+                }
+            }
+        },
+        {"volumes": {"data": {"external": True}}},
+        {"networks": {"default": {"external": True}}},
+        {"include": ["other.yml"]},
+        {"secrets": {"host": {"file": "/etc/shadow"}}},
+    ],
+)
+def test_compose_guard_rejects_unsafe_top_level_blocks(compose):
+    with pytest.raises(ValueError):
+        validate_lab_compose(
+            {"services": {"target": {"image": "alpine"}}, **compose},
+            "test-lab",
+        )
+
+
 def test_compose_guard_allows_lab_relative_binds_and_net_admin():
     validate_lab_compose(
         {
+            "volumes": {"ldap_data": None},
+            "networks": {"control": {"internal": True}},
             "services": {
                 "target": {
                     "volumes": ["./containers/target/config:/config:ro"],
                     "cap_add": ["NET_ADMIN", "NET_RAW"],
+                    "security_opt": ["no-new-privileges:true"],
+                    "sysctls": {"net.ipv4.ip_forward": "1"},
                 }
-            }
+            },
         },
         "test-lab",
     )
+
+
+def test_lab_egress_has_no_cross_lab_accept():
+    sources = DockerManager._EGRESS_SOURCES
+    specs = lab_egress_rule_specs(sources, ["10.100.1.254"], "5700,5900")
+    for src in sources:
+        for dst in sources:
+            assert f"-s {src} -d {dst} -j ACCEPT" not in specs
+    for src in sources:
+        assert f"-s {src} -j DROP" in specs
+        assert f"-s {src} -d 10.150.0.0/24 -j ACCEPT" in specs
+    assert any("ESTABLISHED,RELATED" in spec for spec in specs)
+
+
+def test_rangebox_entrypoint_limits_vnc_to_proxy_network():
+    from pathlib import Path
+
+    text = (
+        Path(__file__).resolve().parents[3] / "RangeBox" / "entrypoint.sh"
+    ).read_text(encoding="utf-8")
+    assert "restrict_vnc" in text
+    assert "10.200.0.0/16" in text
+    assert '--dport "${NOVNC_PORT}" -j DROP' in text
 
 
 def test_sql_identifier_lists_are_fixed_constants():

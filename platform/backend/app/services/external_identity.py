@@ -10,7 +10,9 @@ Policy:
 * An existing link is reused; a disabled or unapproved local account stays
   blocked.
 * An existing local account is linked only by a verified email address, and
-  never if it is an administrator account.
+  never if it is an administrator account. Linking disables the local password
+  and revokes its sessions, so pre-registering the address does not survive the
+  link.
 * New accounts are provisioned as ``student`` or ``instructor``. They are never
   administrators, and they cannot use the local password form.
 """
@@ -225,7 +227,24 @@ def provision_or_link_external_user(
                 last_login_at=utcnow(),
             )
         )
-        db.commit()
+        # The local password must not survive the link: otherwise whoever
+        # registered this address first keeps a second way into the account
+        # after the real owner signs in through the IdP. The same applies to
+        # refresh sessions minted before the link.
+        from app.services import auth_sessions
+
+        existing.password_login_disabled = True
+        existing.hashed_password = get_password_hash(secrets.token_urlsafe(48))
+        existing.password_rehashed_at = datetime.now(timezone.utc)
+        existing.security_version = (existing.security_version or 1) + 1
+        db.flush()
+        auth_sessions.revoke_all_for_user(db, existing.id, reason="sso_link")
+        logger.info(
+            "Linked existing local account %s to SSO provider %s; "
+            "local password disabled and sessions revoked",
+            existing.username,
+            provider.name,
+        )
         return existing, False, True
 
     if not bool(config.get("auto_provision", True)):

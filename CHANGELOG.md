@@ -2,6 +2,44 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.12] - 2026-12-06
+
+### Security
+
+- **Lab compose validation is an allowlist.** `validate_lab_compose` now rejects
+  unknown top-level and service keys, host-backed named volumes
+  (`driver_opts`/`device`), `security_opt` other than `no-new-privileges`,
+  unapproved `sysctls`, host namespace sharing (`pid`, `ipc`, `uts`, `cgroup`,
+  `userns_mode`), absolute `env_file`/Dockerfile paths, and build contexts that
+  resolve outside the lab tree. Uploads run the same validator and fail instead
+  of only warning.
+- **SSO email linking no longer leaves a second way in.** Linking an existing
+  local account by verified email disables local password login, rotates the
+  password hash, bumps `security_version`, and revokes every session and refresh
+  family.
+- **Lab egress no longer emits lab-to-lab ACCEPTs.** The `DOCKER-USER` policy
+  keeps only the shared-target allows, and `harden-lab-egress.sh` removes rules
+  left by older releases and its audit fails on cross-lab ACCEPTs and duplicate
+  rules.
+- **RangeBox KasmVNC port 6080 is restricted to the proxy range.** The
+  entrypoint allows loopback and `OCR_PROXY_CIDR` and drops every other source.
+
+### Content
+
+- Replaced the copied defensive-takeaway text in 16 Web labs with guidance
+  specific to each vulnerability.
+- Delayed and rewrote the late hints that handed over a working payload or
+  exact path in `web-1-7`, `web-1-8`, `web-2-1`, `web-2-2`, `web-2-3`, and
+  `web-2-5`.
+- Extended the SQL injection quiz bank from 6 to 14 questions, adding
+  remediation, detection, business-impact, and secure-development coverage.
+
+### Documentation
+
+- Added the fr-CA terminology glossary as the Quebec French authority for UI,
+  email, and legal wording.
+- Added the RangeBox series review and the Web labs content review.
+
 ## [5.65.11] - 2026-12-06
 
 ### Fixed

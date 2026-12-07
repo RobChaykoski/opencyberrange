@@ -80,15 +80,17 @@ hints:
       passed as a parameter? What happens if you modify it?
     unlock_after_minutes: 8
   - text: |
-      The download endpoint uses a "file" parameter like /download?file=guide.pdf.
-      Try replacing the filename with a traversal sequence: /download?file=../../../etc/passwd
-      If you can read /etc/passwd, you have path traversal. Now look for the tokens.
-    unlock_after_minutes: 16
+      The download endpoint takes a `file` parameter. Start with a normal
+      filename, then try moving up one directory at a time. If you can read a
+      well-known system file outside the document root, the input is not being
+      normalised.
+    unlock_after_minutes: 20
   - text: |
-      Token 1: /download?file=../config/token.conf
-      Token 2: /download?file=../../../root/flag.txt
-      Assemble: OCR{token1_token2}
-    unlock_after_minutes: 22
+      Look for an application configuration file one level above the web root, and
+      a system file in the root user's home directory. Both are reachable through
+      the same parameter. Assemble the two fragments in the order the scenario
+      describes.
+    unlock_after_minutes: 30
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'beginner' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
@@ -114,7 +116,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Validate and encode input at the server, enforce authorization on every object, and monitor unusual request patterns. In this lab, apply that to pinnacle cloud - directory traversal and record the evidence before recommending the fix."
+defensive_takeaways: "Never concatenate user-supplied filenames into filesystem paths. Normalise and validate the resolved path, use an allow-list of approved files, run the service with least privilege, and keep sensitive files outside the document root."
 test:
   steps:
     - name: "Web application responds"

@@ -82,3 +82,107 @@ questions:
     reference:
       label: "sqlmap documentation"
       url: "https://sqlmap.org/"
+
+  - id: "secplus-sqli-7"
+    prompt: "Why are parameterized queries effective against SQL injection?"
+    options:
+      - "They encrypt all SQL statements before execution."
+      - "They separate SQL commands from user-supplied data."
+      - "They prevent users from accessing login pages."
+      - "They automatically hide database errors."
+    correct: 1
+    explanation: "Parameterized queries treat user input as data rather than executable SQL code, preventing attackers from changing query structure."
+    reference:
+      label: "OWASP SQL Injection Prevention Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+
+  - id: "secplus-sqli-8"
+    prompt: "Which coding practice is most likely to introduce a SQL injection vulnerability?"
+    options:
+      - "Using prepared statements"
+      - "Validating input length"
+      - "Building SQL queries through string concatenation"
+      - "Hashing passwords before storage"
+    correct: 2
+    explanation: "Directly concatenating user input into SQL queries allows attackers to manipulate query logic."
+    reference:
+      label: "OWASP SQL Injection Prevention"
+      url: "https://owasp.org/www-community/attacks/SQL_Injection"
+
+  - id: "secplus-sqli-9"
+    prompt: "Which log entry would most strongly indicate SQL injection activity against a login page?"
+    options:
+      - "A successful login from a new IP address"
+      - "A request containing ' OR '1'='1 in a username field"
+      - "A browser reporting a JavaScript error"
+      - "A user refreshing the login page repeatedly"
+    correct: 1
+    explanation: "Authentication fields containing SQL operators, comments, or Boolean expressions are classic SQL injection indicators."
+    reference:
+      label: "OWASP SQL Injection"
+      url: "https://owasp.org/www-community/attacks/SQL_Injection"
+
+  - id: "secplus-sqli-10"
+    prompt: "What is the most significant business risk of a successful SQL injection attack?"
+    options:
+      - "Increased website loading time"
+      - "Unauthorized access to sensitive data"
+      - "Loss of wireless connectivity"
+      - "Reduced password complexity"
+    correct: 1
+    explanation: "SQL injection frequently leads to unauthorized disclosure, modification, or destruction of sensitive information."
+    reference:
+      label: "OWASP Top 10 - Injection"
+      url: "https://owasp.org/Top10/A03_2021-Injection/"
+
+  - id: "secplus-sqli-11"
+    prompt: "Which database account practice reduces the impact of a successful SQL injection attack?"
+    options:
+      - "Using the database root account for all application access"
+      - "Sharing one account across all applications"
+      - "Applying the principle of least privilege"
+      - "Disabling database authentication"
+    correct: 2
+    explanation: "Least-privilege database accounts limit what an attacker can access or modify if SQL injection occurs."
+    reference:
+      label: "OWASP SQL Injection Prevention Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+
+  - id: "secplus-sqli-12"
+    prompt: "After discovering a SQL injection vulnerability during an authorized assessment, what should be the highest-priority remediation?"
+    options:
+      - "Block the tester's IP address"
+      - "Implement prepared statements and parameterized queries"
+      - "Rename the affected database tables"
+      - "Disable application logging"
+    correct: 1
+    explanation: "Prepared statements directly address the root cause by preventing user input from altering SQL query structure."
+    reference:
+      label: "OWASP SQL Injection Prevention Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+
+  - id: "secplus-sqli-13"
+    prompt: "Which secure development practice would most likely identify SQL injection before production deployment?"
+    options:
+      - "Source code review and security testing"
+      - "Changing the website color scheme"
+      - "Increasing session timeout values"
+      - "Replacing HTTPS certificates annually"
+    correct: 0
+    explanation: "Secure code review, static analysis, and security testing can identify unsafe query construction during development."
+    reference:
+      label: "OWASP Secure Coding Practices"
+      url: "https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/"
+
+  - id: "secplus-sqli-14"
+    prompt: "Which observation best demonstrates that a login bypass SQL injection successfully altered a SQL query?"
+    options:
+      - "The webpage loads faster than normal."
+      - "Authentication succeeds without knowing a valid password."
+      - "The browser cache is automatically cleared."
+      - "A TLS certificate warning appears."
+    correct: 1
+    explanation: "Login bypass occurs when injected input changes the query's logical conditions and causes authentication to succeed unexpectedly."
+    reference:
+      label: "OWASP SQL Injection"
+      url: "https://owasp.org/www-community/attacks/SQL_Injection"

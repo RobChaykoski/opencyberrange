@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-136 document(s) in this group.
+138 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -119,6 +119,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5.65.0 deliverables](../../RELEASE-5.65.0-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.1 deliverables](../../RELEASE-5.65.1-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.10 deliverables](../../RELEASE-5.65.10-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
+| [Release 5.65.12 deliverables](../../RELEASE-5.65.12-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.2 deliverables](../../RELEASE-5.65.2-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.3 deliverables](../../RELEASE-5.65.3-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.4 deliverables](../../RELEASE-5.65.4-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
@@ -148,5 +149,6 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Accessibility test report](../../accessibility-test/report-template.md) | `reference` | internal | unreviewed |  | unset |
 | [OCR Lite Quickstart](../../lite/QUICKSTART.md) | `reference` | internal | unreviewed |  | unset |
 | [OCR-Lite Solo Operator Guide](../../lite/SOLO_OPERATOR_GUIDE.md) | `reference` | internal | unreviewed |  | unset |
+| [fr-CA terminology glossary (starter)](../../translation/fr-ca-glossary.md) | `reference` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).

@@ -39,6 +39,7 @@ NETPROBE_IMAGE = os.environ.get("OCR_NETPROBE_IMAGE", "ocr-lab/netprobe:1.0")
 # compromised backend must not be able to turn a lab into a host-root escape.
 _ALLOWED_CAP_ADD = {
     "CHOWN",
+    "DAC_OVERRIDE",  # read-only OSINT archive; still confined by the container
     "NET_ADMIN",
     "NET_BIND_SERVICE",
     "NET_RAW",
@@ -48,6 +49,136 @@ _ALLOWED_CAP_ADD = {
 }
 _ALLOWED_DEVICES = {"/dev/kvm:/dev/kvm"}
 
+# Compose is an allowlist, not a denylist. Every key not named here is refused,
+# so a new Docker/Compose feature cannot become an escape just because the guard
+# has not heard of it yet. Extension keys (``x-*``) are allowed at the top level
+# because they are inert metadata for the platform.
+_ALLOWED_TOP_LEVEL_KEYS = {"version", "name", "services", "networks", "volumes"}
+_ALLOWED_SERVICE_KEYS = {
+    "image",
+    "build",
+    "command",
+    "entrypoint",
+    "environment",
+    "env_file",
+    "labels",
+    "hostname",
+    "domainname",
+    "restart",
+    "mem_limit",
+    "mem_reservation",
+    "memswap_limit",
+    "cpus",
+    "cpu_shares",
+    "cpu_quota",
+    "cpu_period",
+    "deploy",
+    "cap_drop",
+    "cap_add",
+    "read_only",
+    "tmpfs",
+    "pids_limit",
+    "depends_on",
+    "networks",
+    "volumes",
+    "healthcheck",
+    "ports",
+    "expose",
+    "user",
+    "working_dir",
+    "stdin_open",
+    "tty",
+    "stop_grace_period",
+    "init",
+    "security_opt",
+    "sysctls",
+    "logging",
+    "ulimits",
+}
+# The only hardening option labs need. Anything else (seccomp=unconfined,
+# apparmor=unconfined, label=disable) removes a confinement layer.
+_ALLOWED_SECURITY_OPT = {"no-new-privileges", "no-new-privileges:true"}
+# IP forwarding is the only sysctl labs legitimately need (routed/firewall
+# exercises). A sysctl allowlist also blocks kernel-hardening changes.
+_ALLOWED_SYSCTLS = {"net.ipv4.ip_forward": {"0", "1"}}
+
+
+def _require_safe_relative(source: str, where: str, what: str) -> None:
+    """Reject an absolute, drive-qualified, or parent-relative path."""
+    source = str(source or "").strip()
+    if not source:
+        return
+    parts = Path(source).parts
+    if (
+        source.startswith(("/", "~", "\\"))
+        or (len(source) > 1 and source[1] == ":")
+        or ".." in parts
+    ):
+        raise ValueError(
+            f"{where}: {what} {source!r} is not allowed; use a path inside the lab"
+        )
+
+
+def _require_relative_build_path(source: str, where: str, what: str) -> None:
+    """Reject an absolute build path, but allow ``..`` for shared contexts.
+
+    Authored labs legitimately build from ``../_shared``. The upload path
+    resolves the context against the extracted lab directory separately.
+    """
+    source = str(source or "").strip()
+    if not source:
+        return
+    if source.startswith(("/", "~", "\\")) or (
+        len(source) > 1 and source[1] == ":"
+    ):
+        raise ValueError(
+            f"{where}: {what} {source!r} is not allowed; use a relative path"
+        )
+
+
+def _iter_sysctls(value):
+    if isinstance(value, dict):
+        yield from value.items()
+        return
+    if isinstance(value, str):
+        value = [value]
+    for entry in value or []:
+        if isinstance(entry, str) and "=" in entry:
+            key, item = entry.split("=", 1)
+            yield key, item
+        elif isinstance(entry, (list, tuple)) and len(entry) == 2:
+            yield entry[0], entry[1]
+
+
+def lab_egress_rule_specs(sources, gateways, mgmt_ports: str) -> list[str]:
+    """Return the DOCKER-USER rule specs for default-deny lab egress.
+
+    There is deliberately no lab-to-lab ACCEPT. Containers inside one lab share
+    a bridge, so that traffic is switched at L2; cross-lab traffic must fall
+    through to the final per-source DROP. Shared analysis targets are allowed
+    explicitly (172.30.0.0/16 and 10.150.0.0/24).
+
+    Kept as a pure function so the rule set can be asserted in tests without a
+    Docker daemon or a live host.
+    """
+    specs = []
+    for src in sources:
+        specs.append(
+            f"-s {src} -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT"
+        )
+        for gateway in gateways:
+            specs.append(f"-s {src} -d {gateway} -j DROP")
+        specs.append(
+            f"-s {src} -d 172.30.0.0/16 -p tcp "
+            f"-m multiport --dports {mgmt_ports} -j DROP"
+        )
+        specs.append(f"-s {src} -d 172.30.0.0/16 -j ACCEPT")
+        specs.append(f"-s {src} -d 10.150.0.0/24 -j ACCEPT")
+        specs.append(f"-s {src} -d 172.16.0.0/12 -j DROP")
+        specs.append(f"-s {src} -d 169.254.0.0/16 -j DROP")
+        specs.append(f"-s {src} -j DROP")
+    return specs
+
 
 def validate_lab_compose(compose_data: dict, lab_slug: str) -> None:
     """Reject compose features that can escape the lab boundary.
@@ -55,9 +186,53 @@ def validate_lab_compose(compose_data: dict, lab_slug: str) -> None:
     Lab definitions are authored by instructors and admins, but the backend is
     the component that talks to the Docker socket. This guard is the last line
     of defence if a bad or compromised compose file reaches a spawn.
+
+    The guard is an allowlist. In particular it rejects top-level ``volumes``
+    declarations that turn a named volume into a host bind (``driver_opts`` with
+    ``device``/``o=bind``), host namespace sharing, unconfined security
+    profiles, and ``extends``/``include``, which can pull in a second file.
     """
     if not isinstance(compose_data, dict):
         return
+
+    for key in compose_data:
+        if str(key).startswith("x-"):
+            continue
+        if key not in _ALLOWED_TOP_LEVEL_KEYS:
+            raise ValueError(f"{lab_slug}: top-level key {key!r} is not allowed")
+
+    # A named volume is a Docker-managed store. A driver/device/external block
+    # can turn it into a bind of any host path, so only labels are accepted.
+    volumes = compose_data.get("volumes") or {}
+    if not isinstance(volumes, dict):
+        raise ValueError(f"{lab_slug}: top-level volumes must be a mapping")
+    for name, definition in volumes.items():
+        if definition is None:
+            continue
+        if not isinstance(definition, dict):
+            raise ValueError(f"{lab_slug}: volume {name!r} has an invalid definition")
+        unknown = set(definition) - {"labels"}
+        if unknown:
+            raise ValueError(
+                f"{lab_slug}: volume {name!r} uses {sorted(unknown)}; "
+                "driver, driver_opts, external, and name are not allowed"
+            )
+
+    networks = compose_data.get("networks") or {}
+    if not isinstance(networks, dict):
+        raise ValueError(f"{lab_slug}: top-level networks must be a mapping")
+    for name, definition in networks.items():
+        if definition is None:
+            continue
+        if not isinstance(definition, dict):
+            raise ValueError(f"{lab_slug}: network {name!r} has an invalid definition")
+        unknown = set(definition) - {"internal", "labels"}
+        if unknown:
+            raise ValueError(
+                f"{lab_slug}: network {name!r} uses {sorted(unknown)}; "
+                "external, name, driver, and driver_opts are not allowed"
+            )
+
     services = compose_data.get("services") or {}
     if not isinstance(services, dict):
         return
@@ -68,31 +243,69 @@ def validate_lab_compose(compose_data: dict, lab_slug: str) -> None:
         where = f"{lab_slug}/{service_name}"
         if service.get("privileged"):
             raise ValueError(f"{where}: privileged containers are not allowed")
-        for key in ("pid", "ipc", "userns_mode"):
-            if str(service.get(key) or "").strip().lower() == "host":
-                raise ValueError(f"{where}: {key}=host is not allowed")
-        network_mode = str(service.get("network_mode") or "").strip().lower()
-        if network_mode == "host" or network_mode.startswith("container:"):
-            raise ValueError(f"{where}: network_mode={network_mode} is not allowed")
+
+        unknown = set(service) - _ALLOWED_SERVICE_KEYS
+        if unknown:
+            raise ValueError(f"{where}: keys {sorted(unknown)} are not allowed")
+
+        for key in ("pid", "ipc", "uts", "cgroup", "userns_mode"):
+            value = str(service.get(key) or "").strip().lower()
+            if value not in {"", "private"}:
+                raise ValueError(f"{where}: {key}={value} is not allowed")
 
         for volume in service.get("volumes") or []:
-            source = ""
             if isinstance(volume, str):
                 source = volume.split(":", 1)[0].strip()
             elif isinstance(volume, dict):
                 source = str(volume.get("source") or "").strip()
-            if not source:
-                continue
-            parts = Path(source).parts
-            if (
-                source.startswith("/")
-                or source.startswith("~")
-                or ".." in parts
-            ):
-                raise ValueError(
-                    f"{where}: host bind source {source!r} is not allowed; "
-                    "use a relative path inside the lab or a named volume"
-                )
+            else:
+                source = ""
+            _require_safe_relative(source, where, "volume source")
+
+        env_files = service.get("env_file")
+        if isinstance(env_files, (str, dict)):
+            env_files = [env_files]
+        for env_file in env_files or []:
+            if isinstance(env_file, dict):
+                unknown = set(env_file) - {"path", "required", "format"}
+                if unknown:
+                    raise ValueError(
+                        f"{where}: env_file keys {sorted(unknown)} are not allowed"
+                    )
+                env_file = env_file.get("path")
+            _require_safe_relative(str(env_file or ""), where, "env_file")
+
+        build = service.get("build")
+        if isinstance(build, str):
+            _require_relative_build_path(build, where, "build context")
+        elif isinstance(build, dict):
+            unknown = set(build) - {
+                "context",
+                "dockerfile",
+                "args",
+                "target",
+                "labels",
+                "shm_size",
+            }
+            if unknown:
+                raise ValueError(f"{where}: build keys {sorted(unknown)} are not allowed")
+            _require_relative_build_path(
+                str(build.get("context") or ""), where, "build context"
+            )
+            _require_safe_relative(str(build.get("dockerfile") or ""), where, "dockerfile")
+
+        security_opt = service.get("security_opt") or []
+        if isinstance(security_opt, str):
+            security_opt = [security_opt]
+        for option in security_opt:
+            if str(option).strip().lower() not in _ALLOWED_SECURITY_OPT:
+                raise ValueError(f"{where}: security_opt {option!r} is not allowed")
+
+        for key, value in _iter_sysctls(service.get("sysctls")):
+            key = str(key).strip()
+            value = str(value).strip()
+            if key not in _ALLOWED_SYSCTLS or value not in _ALLOWED_SYSCTLS[key]:
+                raise ValueError(f"{where}: sysctl {key}={value} is not allowed")
 
         for device in service.get("devices") or []:
             value = device if isinstance(device, str) else str(device)
@@ -1313,45 +1526,12 @@ fi
                 f"iptables -C OCR-LAB-INPUT -s {src} -j DROP 2>/dev/null || "
                 f"iptables -A OCR-LAB-INPUT -s {src} -j DROP"
             )
-        for src in self._EGRESS_SOURCES:
+        for spec in lab_egress_rule_specs(
+            self._EGRESS_SOURCES, gateways, self._QEMU_MGMT_PORTS
+        ):
             lines.append(
-                f"iptables -C DOCKER-USER -s {src} -m conntrack "
-                f"--ctstate ESTABLISHED,RELATED -j ACCEPT 2>/dev/null || "
-                f"iptables -A DOCKER-USER -s {src} -m conntrack "
-                f"--ctstate ESTABLISHED,RELATED -j ACCEPT"
-            )
-            for gateway in gateways:
-                lines.append(
-                    f"iptables -C DOCKER-USER -s {src} -d {gateway} -j DROP 2>/dev/null || "
-                    f"iptables -A DOCKER-USER -s {src} -d {gateway} -j DROP"
-                )
-            lines.append(
-                f"iptables -C DOCKER-USER -s {src} -d 172.30.0.0/16 -p tcp "
-                f"-m multiport --dports {self._QEMU_MGMT_PORTS} -j DROP 2>/dev/null || "
-                f"iptables -A DOCKER-USER -s {src} -d 172.30.0.0/16 -p tcp "
-                f"-m multiport --dports {self._QEMU_MGMT_PORTS} -j DROP"
-            )
-            lines.append(
-                f"iptables -C DOCKER-USER -s {src} -d 172.30.0.0/16 -j ACCEPT 2>/dev/null || "
-                f"iptables -A DOCKER-USER -s {src} -d 172.30.0.0/16 -j ACCEPT"
-            )
-            lines.append(
-                f"iptables -C DOCKER-USER -s {src} -d 10.150.0.0/24 -j ACCEPT 2>/dev/null || "
-                f"iptables -A DOCKER-USER -s {src} -d 10.150.0.0/24 -j ACCEPT"
-            )
-            for dst in self._EGRESS_SOURCES:
-                lines.append(
-                    f"iptables -C DOCKER-USER -s {src} -d {dst} -j ACCEPT 2>/dev/null || "
-                    f"iptables -A DOCKER-USER -s {src} -d {dst} -j ACCEPT"
-                )
-            for dst in ("172.16.0.0/12", "169.254.0.0/16"):
-                lines.append(
-                    f"iptables -C DOCKER-USER -s {src} -d {dst} -j DROP 2>/dev/null || "
-                    f"iptables -A DOCKER-USER -s {src} -d {dst} -j DROP"
-                )
-            lines.append(
-                f"iptables -C DOCKER-USER -s {src} -j DROP 2>/dev/null || "
-                f"iptables -A DOCKER-USER -s {src} -j DROP"
+                f"iptables -w 5 -C DOCKER-USER {spec} 2>/dev/null || "
+                f"iptables -w 5 -A DOCKER-USER {spec}"
             )
 
         try:

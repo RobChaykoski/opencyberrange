@@ -7066,6 +7066,31 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/RELEASE-5.65.12-DELIVERABLES.md
+  title: Release 5.65.12 deliverables
+  group: product
+  doc_type: release
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/RELEASE-5.65.2-DELIVERABLES.md
   title: Release 5.65.2 deliverables
   group: product
@@ -10617,6 +10642,31 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/reviews/RANGEBOX-SERIES-REVIEW-2026-12-06.md
+  title: RangeBox feature family review — 6 December 2026
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/reviews/TECHNICAL-DEBT-2026-12-05.md
   title: Technical debt review — December 2026
   group: governance
@@ -10769,6 +10819,31 @@ documents:
     retention: R0
 - path: docs/reviews/V2.5.4-RELEASE-EVIDENCE.md
   title: v2.5.4 release evidence pack
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/WEB-LABS-CONTENT-REVIEW-2026-12-06.md
+  title: Web labs content review — 6 December 2026
   group: governance
   doc_type: assessment
   audience:
@@ -11242,3 +11317,28 @@ documents:
     published: false
     evidence: false
     retention: R3
+- path: docs/translation/fr-ca-glossary.md
+  title: fr-CA terminology glossary (starter)
+  group: product
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2

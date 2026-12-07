@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Harden lab egress: every lab network may reach its own and other lab
-# subnets (Docker bridge isolation still blocks cross-lab containers) plus the
-# shared target networks, but not the host, platform containers, internet, or
-# cloud metadata. Idempotent; intended for the production host.
+# Harden lab egress: every lab network may reach the shared target networks,
+# but not the host, platform containers, internet, cloud metadata, or another
+# lab's subnet. Cross-lab traffic falls through to the per-source DROP; do not
+# add lab-to-lab ACCEPTs (Docker isolation is not the primary boundary).
+# Idempotent; intended for the production host.
 #
 # Modes:
 #   (default)   apply the rules
@@ -88,9 +89,6 @@ for src in "${SOURCES[@]}"; do
   expected+=("DOCKER-USER -s $src -d 172.30.0.0/16 -p tcp -m multiport --dports $MGMT_PORTS -j DROP")
   expected+=("DOCKER-USER -s $src -d 172.30.0.0/16 -j ACCEPT")
   expected+=("DOCKER-USER -s $src -d 10.150.0.0/24 -j ACCEPT")
-  for dst in "${SOURCES[@]}"; do
-    expected+=("DOCKER-USER -s $src -d $dst -j ACCEPT")
-  done
   expected+=("DOCKER-USER -s $src -d 172.16.0.0/12 -j DROP")
   expected+=("DOCKER-USER -s $src -d 169.254.0.0/16 -j DROP")
   expected+=("DOCKER-USER -s $src -j DROP")
@@ -106,12 +104,25 @@ if [ "$MODE" = "audit" ]; then
       echo "iptables -C $spec 2>/dev/null || echo \"MISSING $spec\""
     done
     echo 'iptables -S OCR-LAB-INPUT 2>/dev/null | sed -n "s/^-A /RULE:/p"'
+    for src in "${SOURCES[@]}"; do
+      for dst in "${SOURCES[@]}"; do
+        echo "iptables -S DOCKER-USER | grep -F -- '-s $src -d $dst -j ACCEPT' | sed 's/^/CROSS:/'"
+      done
+    done
+    echo 'iptables -S DOCKER-USER 2>/dev/null | sort | uniq -d | sed "s/^/DUP:/"'
     echo 'exit 0'
   } > "$rules_file"
 else
   {
     echo "iptables -N OCR-LAB-INPUT 2>/dev/null || true"
     echo "iptables -C INPUT -j OCR-LAB-INPUT 2>/dev/null || iptables -I INPUT 1 -j OCR-LAB-INPUT"
+    # Remove lab-to-lab ACCEPTs left by older releases. Cross-lab traffic must
+    # fall through to the per-source DROP.
+    for src in "${SOURCES[@]}"; do
+      for dst in "${SOURCES[@]}"; do
+        echo "while iptables -C DOCKER-USER -s $src -d $dst -j ACCEPT 2>/dev/null; do iptables -D DOCKER-USER -s $src -d $dst -j ACCEPT; done"
+      done
+    done
     for spec in "${expected[@]}"; do
       echo "iptables -C $spec 2>/dev/null || iptables -A $spec"
     done
@@ -127,6 +138,8 @@ if [ "$MODE" = "audit" ]; then
   output=$(docker run --rm -i --privileged --net=host --user 0 \
     --entrypoint sh "$IMAGE" -s < "$rules_file")
   missing=$(printf '%s\n' "$output" | sed -n 's/^MISSING /  /p')
+  cross=$(printf '%s\n' "$output" | sed -n 's/^CROSS:/  /p')
+  duplicates=$(printf '%s\n' "$output" | sed -n 's/^DUP:/  /p')
   unexpected=""
   while IFS= read -r line; do
     case "$line" in
@@ -142,7 +155,7 @@ if [ "$MODE" = "audit" ]; then
     [ "$listed" = 1 ] || unexpected+="  ${line#RULE:}"$'\n'
   done <<< "$output"
 
-  if [ -z "$missing" ] && [ -z "$unexpected" ]; then
+  if [ -z "$missing" ] && [ -z "$unexpected" ] && [ -z "$cross" ] && [ -z "$duplicates" ]; then
     echo "OK: egress containment matches the expected policy (${#expected[@]} rules)"
     exit 0
   fi
@@ -155,6 +168,14 @@ if [ "$MODE" = "audit" ]; then
   if [ -n "$unexpected" ]; then
     echo "Unexpected OCR-LAB-INPUT sources:" >&2
     printf '%s' "$unexpected" >&2
+  fi
+  if [ -n "$cross" ]; then
+    echo "Cross-lab ACCEPT rules (must fall through to DROP):" >&2
+    printf '%s' "$cross" >&2
+  fi
+  if [ -n "$duplicates" ]; then
+    echo "Duplicate DOCKER-USER rules:" >&2
+    printf '%s' "$duplicates" >&2
   fi
   [ "$NO_FAIL" = "1" ] && exit 0
   exit 1

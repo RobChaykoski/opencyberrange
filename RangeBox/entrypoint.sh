@@ -89,6 +89,28 @@ block_gateways() {
 }
 block_gateways || echo "[rangebox] WARNING: gateway blocking failed (non-fatal)"
 
+# ── 1a2. Limit the KasmVNC web port to the proxy network ──────────────────
+# The proxy is the authentication boundary, but the container also has an
+# interface on the lab network. Without this, any target (or another student's
+# box) can reach the unauthenticated desktop on NOVNC_PORT. Allow only the
+# per-session proxy range (10.200.0.0/16 by default) and loopback.
+restrict_vnc() {
+    if ! command -v iptables &>/dev/null; then
+        return 0
+    fi
+    local proxy_cidr="${OCR_PROXY_CIDR:-10.200.0.0/16}"
+    sudo -n iptables -C INPUT -i lo -p tcp --dport "${NOVNC_PORT}" -j ACCEPT 2>/dev/null \
+        || sudo -n iptables -I INPUT 1 -i lo -p tcp --dport "${NOVNC_PORT}" -j ACCEPT 2>/dev/null \
+        || true
+    sudo -n iptables -C INPUT -s "${proxy_cidr}" -p tcp --dport "${NOVNC_PORT}" -j ACCEPT 2>/dev/null \
+        || sudo -n iptables -I INPUT 1 -s "${proxy_cidr}" -p tcp --dport "${NOVNC_PORT}" -j ACCEPT 2>/dev/null \
+        || true
+    sudo -n iptables -C INPUT -p tcp --dport "${NOVNC_PORT}" -j DROP 2>/dev/null \
+        || sudo -n iptables -A INPUT -p tcp --dport "${NOVNC_PORT}" -j DROP 2>/dev/null \
+        || true
+}
+restrict_vnc || echo "[rangebox] WARNING: VNC port restriction failed (non-fatal)"
+
 # ── 1b. Start dnsmasq for clean reverse DNS ──────────────────────────
 # Docker's embedded DNS (127.0.0.11) returns compose container names
 # on PTR queries, leaking exercise slugs into nmap output. dnsmasq
@@ -119,8 +141,8 @@ DNSCONF
     } || echo "[rangebox] WARNING: dnsmasq failed to start (non-fatal)"
 fi
 
-# Re-check gateways and reload dnsmasq every 30s for dynamically attached networks
-( while true; do sleep 30; block_gateways 2>/dev/null; _reload_dnsmasq; done ) &
+# Re-check gateways, reload dnsmasq, and re-apply the VNC restriction every 30s
+( while true; do sleep 30; block_gateways 2>/dev/null; _reload_dnsmasq; restrict_vnc 2>/dev/null; done ) &
 
 # ── 1c. Ensure XFCE preferred-apps config exists ─────────────────────
 # Without this, exo-open --launch TerminalEmulator may open the browser.

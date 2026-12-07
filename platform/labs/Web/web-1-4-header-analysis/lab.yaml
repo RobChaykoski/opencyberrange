@@ -200,7 +200,7 @@ hints:
     unlock_after_minutes: 25
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Validate and encode input at the server, enforce authorization on every object, and monitor unusual request patterns. In this lab, apply that to header analysis and record the evidence before recommending the fix."
+defensive_takeaways: "Set Content-Security-Policy, HSTS, X-Content-Type-Options, Referrer-Policy, X-Frame-Options, and Permissions-Policy deliberately. Remove version strings, internal paths, and secrets from response headers; X-XSS-Protection is legacy and should not be relied on."
 workbook: "wiki/range/webpt/CH_WEB01_Web_Reconnaissance/09_TLS_Cookies_and_Security_Headers/"
 
 test:

@@ -82,15 +82,16 @@ hints:
       /api/internal, /api/config.
     unlock_after_minutes: 8
   - text: |
-      The /api/admin/users endpoint returns user data without requiring
-      authentication - that's a broken access control vulnerability (OWASP A01).
-      The /api/debug endpoint exposes internal configuration. Both contain tokens.
-    unlock_after_minutes: 18
+      Compare the documented public endpoints with the administrative and debug
+      paths you found. One returns user records without an authentication check;
+      another exposes internal configuration. Look for token fields in both
+      responses.
+    unlock_after_minutes: 25
   - text: |
-      Token 1: curl http://<target>/api/admin/users - look for assessment_token
-      Token 2: curl http://<target>/api/debug - look for debug_token
-      Assemble: OCR{token1_token2}
-    unlock_after_minutes: 24
+      Request the user listing and the debug configuration directly, without an
+      `Authorization` header. The assessment tokens are in the JSON bodies.
+      Assemble them in the order the scenario describes.
+    unlock_after_minutes: 32
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
@@ -116,7 +117,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Validate and encode input at the server, enforce authorization on every object, and monitor unusual request patterns. In this lab, apply that to metro transit - insecure api endpoints and record the evidence before recommending the fix."
+defensive_takeaways: "Authenticate and authorise every request at the object level, deny by default, validate request bodies against a schema, and rate-limit enumeration. Remove debug and internal endpoints from production, and test the API against the OWASP API Security Top 10 (BOLA, BFLA) before release."
 test:
   steps:
     - name: "API responds on port 80"

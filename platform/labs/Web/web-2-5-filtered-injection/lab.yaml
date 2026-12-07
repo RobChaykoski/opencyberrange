@@ -84,17 +84,16 @@ hints:
       to separate commands in a shell - what about newline characters?
     unlock_after_minutes: 15
   - text: |
-      The filter misses URL-encoded newlines. Try submitting a request where
-      the domain parameter contains %0a followed by a command. For example,
-      use curl or Burp Suite to send: domain=example.com%0aid
-      If you see uid output, the injection works. Now explore the filesystem.
-    unlock_after_minutes: 25
-  - text: |
-      Use newline injection to list directories. Look under /opt/truenorth/
-      for a hidden configuration directory containing the first token. The
-      second token is in a common flag location. Assemble them in the format
-      OCR{token1_token2}.
+      The filter removes the obvious separators but not every character a shell
+      treats as a line break. Think about how a URL-encoded newline is decoded
+      before the command runs. Use a tool that lets you control the raw query
+      string.
     unlock_after_minutes: 35
+  - text: |
+      Use the newline technique to list the application directory and look for a
+      hidden configuration folder. The second fragment is in the root user's home.
+      Assemble them in the order the scenario describes.
+    unlock_after_minutes: 42
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'intermediate' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
@@ -120,7 +119,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Validate and encode input at the server, enforce authorization on every object, and monitor unusual request patterns. In this lab, apply that to truenorth hosting - filtered injection and record the evidence before recommending the fix."
+defensive_takeaways: "Blacklist filtering is not a reliable defence against command injection. Avoid invoking shell commands with user-controlled input; use native DNS or networking libraries instead. When execution is unavoidable, use parameterised process APIs, strict allow-lists, least-privilege execution, and test bypasses including encoded characters and alternate separators."
 test:
   steps:
     - name: "Web application responds"

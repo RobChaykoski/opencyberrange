@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 
-from app.auth import get_password_hash
+from app.auth import get_password_hash, verify_password
 from app.models import (
     ExternalIdentity,
     IdentityProvider,
@@ -361,6 +361,13 @@ def test_verified_email_links_existing_student(client, db_session, monkeypatch):
     assert link is not None
     assert link.user_id == existing.id
     assert db_session.query(User).filter(User.email == existing.email).count() == 1
+
+    # Linking an address that already has a local account must not leave the
+    # pre-existing password as a second way in.
+    db_session.refresh(existing)
+    assert existing.password_login_disabled is True
+    assert not verify_password(PASSWORD, existing.hashed_password)
+    assert existing.security_version >= 2
 
 
 def test_unverified_email_does_not_link_existing_account(
