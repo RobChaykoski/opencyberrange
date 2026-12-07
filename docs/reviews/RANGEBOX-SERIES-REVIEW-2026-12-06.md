@@ -332,6 +332,10 @@ static IP.
 - `userChrome` selects `notification-message[value="sandbox-content-disabled"]`,
   which is not a stable API.
 - `sed` on `.zshrc` assumes the file exists; guard it.
+- The Dockerfile used `chmod +x /entrypoint.sh`. A checkout with mode 660
+  produced 771, executable but not readable by the `kali` user, so the rebuilt
+  image failed with `/bin/bash: /entrypoint.sh: Permission denied`. The
+  Dockerfile now sets `chmod 755` explicitly.
 
 ## RemnuxBox
 

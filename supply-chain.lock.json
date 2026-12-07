@@ -31,7 +31,7 @@
       "sha256": "5fc1cdffada725d1dabd6a2d55d9b53e9821390175544bdf86807eb5b1ec37dd"
     },
     "RangeBox/Dockerfile": {
-      "sha256": "551fd23f841744e526969488c1435035c7e44332f7e78eac17aa2b27c7e4779a"
+      "sha256": "d72e6e7345aed12650f83150d390c2bea4bbcce8d07ddfcb91779c6398fb1020"
     },
     "RangeBox/branding.Dockerfile": {
       "sha256": "121dbb543e33d09e0a905b9d8c716494bb391b6a8ddd5b693c357a407ae2234c"
