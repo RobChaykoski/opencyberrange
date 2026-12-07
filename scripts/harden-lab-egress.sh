@@ -126,6 +126,12 @@ else
     for spec in "${expected[@]}"; do
       echo "iptables -C $spec 2>/dev/null || iptables -A $spec"
     done
+    # Collapse duplicate identical rules left by older releases or concurrent
+    # appliers. Keep the first occurrence of each exact rule.
+    echo 'iptables -S DOCKER-USER 2>/dev/null | grep "^-A DOCKER-USER " | sort | uniq -d | while IFS= read -r rule; do'
+    echo '  spec="${rule#-A DOCKER-USER }"'
+    echo '  while [ "$(iptables -S DOCKER-USER 2>/dev/null | grep -Fxc -- "-A DOCKER-USER $spec")" -gt 1 ]; do iptables -w 5 -D DOCKER-USER $spec; done'
+    echo 'done'
   } > "$rules_file"
 fi
 

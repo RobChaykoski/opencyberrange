@@ -292,8 +292,10 @@ rule form, or a concurrent first apply.
 **Fix applied:** the apply path now deletes any existing lab-to-lab ACCEPT
 before re-adding the policy, both writers share the same
 `lab_egress_rule_specs()` order, and `harden-lab-egress.sh --audit` fails on
-both cross-lab ACCEPTs and duplicate identical rules. The egress `--audit`
-now checks the rule text, not only the OCR-LAB-INPUT sources.
+both cross-lab ACCEPTs and duplicate identical rules. Apply mode also collapses
+duplicate identical `DOCKER-USER` rules down to one. Dev and prod were cleaned
+on 6 December and now report `OK: egress containment matches the expected
+policy (40 rules)`.
 
 ### R-2 (High, open)
 
