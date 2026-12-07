@@ -89,7 +89,7 @@ COPY supervisord.conf /etc/supervisor/conf.d/remnuxbox.conf
 COPY entrypoint.sh /entrypoint.sh
 # Normalize CRLF from Windows checkouts; a CR in the shebang makes the
 # container fail with "exec /entrypoint.sh: no such file or directory".
-RUN sed -i 's/\r$//' /entrypoint.sh && chmod +x /entrypoint.sh
+RUN sed -i 's/\r$//' /entrypoint.sh && chmod 0755 /entrypoint.sh
 
 # XFCE preferred applications
 RUN mkdir -p /home/remnux/.config/xfce4 && \

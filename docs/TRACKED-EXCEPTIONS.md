@@ -47,6 +47,7 @@ replace the detailed pages it references.
 | HS-05 | systemd units (`ocr-platform.service`, timers) | Medium | Open | Confirm `WorkingDirectory`, `ExecStart`, and environment files point at the verified tree. |
 | HS-06 | `docker_manager.py` (about 80% unread) | High | Open | Continue the security review; focus on container creation, mounts, and the Docker socket proxy. |
 | HS-07 | 8443 / Kasm noVNC trust boundary | High | Open | Document the origin, certificate, and framing policy; add a test. |
+| HS-10 | Non-root images inherit checkout file modes | Medium | **Closed** | `chmod +x` on a mode-660 checkout produces 771, so a non-root user can execute the entrypoint but not read it. RangeBox, `web-3-3`, UbuntuBox, RemnuxBox, and the volatility analyst image now set explicit `0755`/`0644` modes. A live `web-3-3` harness run reproduced the failure (`/bin/bash: /start.sh: Permission denied`) before the fix. |
 
 ## Release blockers from the code reviews
 

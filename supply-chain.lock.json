@@ -763,7 +763,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "614dbc281a26bebab6f28acc8022334e19c7bbb4fd10d6fc484c2f8c673fb815"
+      "sha256": "ff23b7ed08fc083763b6b852b9063076e1a579722d458bb2bf303689999d3972"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -2843,7 +2843,7 @@
       ]
     },
     "forensics-1-1-windows-memory-volatility": {
-      "content_hash": "70482b829eef3083f8813bf5d388e0f0e0f1121d6c5a20091eef728d2e66d41f",
+      "content_hash": "2dbef5e47b378c1033cdc463e67e371ffb715684c4cf5701c53b2b752f469a00",
       "services": [
         "analyst"
       ]

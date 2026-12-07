@@ -61,7 +61,7 @@ RUN chown analyst:analyst /home/analyst/evidence/case_brief.txt
 
 RUN mkdir -p /run/sshd
 COPY start.sh /start.sh
-RUN chmod +x /start.sh
+RUN chmod 0755 /start.sh
 
 USER analyst
 
