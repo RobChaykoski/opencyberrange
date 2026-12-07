@@ -18,9 +18,32 @@ by risk to learning validity rather than by score.
   practice final, and the guided labs no longer print the password, passphrase,
   payload, path, or command. Each keeps a process hint that names the phase and
   the evidence to record.
+- **2026-12-07 - Nine-lab review batch (MedCore + Metasploit track).** Applied
+  the review findings to `web-3-3-full-web-to-root` and
+  `metasploit-1-1` through `metasploit-2-4`:
+  - `web-3-3` now enforces its own story: `x-ocr-enforce-topology`, `tier-db` and
+    `tier-proc`, an app-tier foothold (support diagnostics command injection),
+    and test steps that pivot through the web host. The direct
+    attacker-to-database and attacker-to-processing-server edges are gone.
+  - The Metasploit target forwards Java RMI (1099) and verifies every flag
+    profile after injection, failing the container when the flag is not where
+    the profile promises.
+  - The manifest generator no longer turns a negative probe into an
+    `expected_services` entry, and now parses every `nc` in a compound command.
+  - The self-echo flag steps in all eight Metasploit labs were replaced with
+    assertions on the profile's real location (`mysql` read, loopback read, root
+    read) plus a scheduled-task availability check in 2.4.
+  - The `web` profile keeps the flag off a predictable path; 1.1 and 1.2 now
+    require web-root enumeration.
+  - Hint ladders, outcomes, report questions, defensive content, `tools`, and
+    `learning_concepts` were corrected across the batch. `web-3-3` gained
+    privilege-escalation and chain outcomes; 1.2 gained service prioritisation.
 - **Open:** findings grading per lab (waiting on the pilot), platform topology
-  enforcement phase 2 (contract and audit are in), and assessment
-  differentiation (needs a curriculum decision).
+  enforcement phase 2 (contract and audit are in; `web-3-3` is now converted, 17
+  claims across the remaining labs are unenforced), and assessment
+  differentiation (needs a curriculum decision). The nine revised labs still
+  need a live walkthrough before their difficulty evidence moves off
+  provisional.
 
 ## The systemic finding
 

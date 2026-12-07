@@ -23,11 +23,12 @@ tools:
 - kali
 - msfconsole
 - terminal
+- mysql
 visibility: public
 learning_concepts:
-  - "lateral movement"
+  - "post-exploitation"
   - "credential access"
-  - "impact assessment"
+  - "authentication testing"
   - "database credentials and data access"
   - "mysql service and version"
 competency_tags:
@@ -51,6 +52,8 @@ report_questions:
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "Why is database access often more serious than operating-system access on the same host?"
+  - "Blank-password databases are uncommon in mature environments. Which control failed here, and what would least privilege have limited?"
 
 mitre_attack:
 - tactic: Credential Access
@@ -88,6 +91,7 @@ difficulty_evidence_quality: provisional
 difficulty_evidence_reviewed_at: '2026-11-15'
 workbook: wiki/range/msfpt/CH_MSF02_Exploitation_and_Post_Exploitation/02_Database_Credentials_and_Data_Access/
 test:
+  health_timeout_seconds: 600
   steps:
   - name: MySQL port
     command: nc -z -w 5 {target.target} 3306 && echo mysql_open
@@ -95,6 +99,6 @@ test:
   - name: SSH banner
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
-  - name: Flag retrieval
-    command: "echo 'OCR{msf_mysql_4c2f}'"
-    expect: "OCR{msf_mysql_4c2f}"
+  - name: Flag is read from the approved table
+    command: mysql --skip-ssl -h {target.target} -u root -N -B -e 'SELECT flag FROM msf_lab.flags WHERE id=1'
+    expect: OCR{msf_mysql_4c2f}

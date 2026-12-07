@@ -86,3 +86,4 @@ labs:
   windows-9-1-windows-network-assessment: [terminal, curl, enum4linux, nmap, smbclient, smbmap]
   windows-9-2-multi-service-exploitation: [terminal, file, netexec, nmap, smbclient, ssh]
   windows-9-3-complete-windows-penetration-test: [terminal, enum4linux, netexec, nmap, smbclient, smbmap, ssh]
+  web-3-3-full-web-to-root: [browser, terminal, curl, gobuster, grep, mysql, ssh, sshpass]

@@ -467,17 +467,59 @@ def _exec_solver(name: str, command: str, timeout: int = 60) -> subprocess.Compl
     )
 
 
+def _pending_health(containers: list[dict]) -> tuple[list[str], list[str]]:
+    """Return (starting, unhealthy) container health states.
+
+    A TCP probe alone is not a readiness signal: a forwarder accepts the
+    connection before the service behind it is up. When a container declares a
+    healthcheck, wait for it, as the platform does at spawn time.
+    """
+    starting: list[str] = []
+    unhealthy: list[str] = []
+    for container in containers:
+        container_id = container.get("Id")
+        if not container_id:
+            continue
+        inspected = _run(
+            [
+                "docker",
+                "inspect",
+                container_id,
+                "--format",
+                "{{if .State.Health}}{{.State.Health.Status}}{{else}}none{{end}}",
+            ],
+            timeout=15,
+        )
+        status = (inspected.stdout or "").strip()
+        if inspected.returncode != 0 or status in ("", "none", "healthy"):
+            continue
+        name = str(container.get("Name") or container_id).lstrip("/")
+        if status == "unhealthy":
+            unhealthy.append(name)
+        else:
+            starting.append(f"{name}:{status}")
+    return starting, unhealthy
+
+
 def _check_health(
     solver: str,
     services: list[dict],
     targets: dict[str, str],
     timeout: int,
+    containers: list[dict] | None = None,
 ) -> Check:
-    if not services:
+    if not services and not containers:
         return Check("health", True, "no TCP/UDP services declared; container checks only")
     deadline = time.time() + timeout
-    missing: list[str] = []
+    last: list[str] = []
     while time.time() < deadline:
+        starting, unhealthy = _pending_health(containers or [])
+        if unhealthy:
+            return Check("health", False, f"unhealthy: {', '.join(unhealthy)}")
+        if starting:
+            last = starting
+            time.sleep(2)
+            continue
         missing = []
         for service in services:
             port = int(service["port"])
@@ -497,8 +539,9 @@ def _check_health(
                 missing.append(f"{protocol}/{port}")
         if not missing:
             return Check("health", True, "all declared services reachable")
+        last = missing
         time.sleep(2)
-    return Check("health", False, f"unreachable after {timeout}s: {', '.join(missing)}")
+    return Check("health", False, f"unreachable after {timeout}s: {', '.join(last)}")
 
 
 def _check_isolation(
@@ -709,6 +752,7 @@ def run_one(lab: dict, manifest: dict, args: argparse.Namespace, run_index: int)
                 manifest.get("expected_services") or [],
                 targets,
                 int(manifest["health_timeout_seconds"]),
+                containers,
             )
         )
         checks.append(

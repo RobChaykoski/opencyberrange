@@ -1,10 +1,10 @@
 # Lab freshness
 
-Generated: **2026-11-27**. Policy: review every **365 days**; provisional difficulty evidence is flagged after **180 days**.
+Generated: **2026-12-07**. Policy: review every **365 days**; provisional difficulty evidence is flagged after **180 days**.
 
-- Labs: **222**
+- Labs: **223**
 - Stale or missing review: **0**
-- Provisional difficulty evidence: **216**
+- Provisional difficulty evidence: **217**
 - Promotion candidates (5+ observations): **0**
 
 ## By track
@@ -12,8 +12,8 @@ Generated: **2026-11-27**. Policy: review every **365 days**; provisional diffic
 | Track | Labs | Stale | Provisional | Provisional over 2 quarters |
 |---|---:|---:|---:|---:|
 | AI | 5 | 0 | 5 | 0 |
-| Forensics | 5 | 0 | 5 | 0 |
 | Beginning Cybersecurity | 18 | 0 | 18 | 0 |
+| Forensics | 5 | 0 | 5 | 0 |
 | Identity | 4 | 0 | 4 | 0 |
 | Linux | 37 | 0 | 37 | 0 |
 | Malware | 10 | 0 | 10 | 0 |
@@ -22,7 +22,7 @@ Generated: **2026-11-27**. Policy: review every **365 days**; provisional diffic
 | OSINT | 10 | 0 | 10 | 0 |
 | OT | 5 | 0 | 5 | 0 |
 | Software Security | 6 | 0 | 6 | 0 |
-| Web | 27 | 0 | 27 | 0 |
+| Web | 28 | 0 | 28 | 0 |
 | Windows | 64 | 0 | 59 | 0 |
 
 ## Stale or missing review
@@ -33,16 +33,16 @@ None. Every lab has a review date inside the policy window.
 
 | Lab | Track | Reviewed | Age (days) |
 |---|---|---|---:|
-| `ai-1-1-prompt-injection-basics` | AI | 2026-11-08 | 19 |
-| `ai-1-2-jailbreak-policy-bypass` | AI | 2026-11-08 | 19 |
-| `ai-1-3-indirect-prompt-injection` | AI | 2026-11-08 | 19 |
-| `forensics-1-1-windows-memory-volatility` | Forensics | 2026-11-08 | 19 |
-| `forensics-2-1-voip-call-reconstruction` | Forensics | 2026-11-08 | 19 |
-| `beginning-cybersecurity-3-1-rangebox-log-detective` | Beginning Cybersecurity | 2026-11-08 | 19 |
-| `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | 2026-11-08 | 19 |
-| `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | 2026-11-08 | 19 |
-| `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | 2026-11-08 | 19 |
-| `linux-1-1-ssh-service-detection` | Linux | 2026-11-08 | 19 |
+| `ai-1-1-prompt-injection-basics` | AI | 2026-11-08 | 29 |
+| `ai-1-2-jailbreak-policy-bypass` | AI | 2026-11-08 | 29 |
+| `ai-1-3-indirect-prompt-injection` | AI | 2026-11-08 | 29 |
+| `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | 2026-11-08 | 29 |
+| `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | 2026-11-08 | 29 |
+| `beginning-cybersecurity-3-1-rangebox-log-detective` | Beginning Cybersecurity | 2026-11-08 | 29 |
+| `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | 2026-11-08 | 29 |
+| `forensics-1-1-windows-memory-volatility` | Forensics | 2026-11-08 | 29 |
+| `forensics-2-1-voip-call-reconstruction` | Forensics | 2026-11-08 | 29 |
+| `linux-1-1-ssh-service-detection` | Linux | 2026-11-08 | 29 |
 
 ## Difficulty promotion candidates
 

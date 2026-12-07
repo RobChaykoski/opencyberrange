@@ -6,9 +6,10 @@ prerequisites: []
 # By completion students will be able to:
 learning_outcomes:
 - Configure a Metasploit workspace and confirm database connectivity.
-- Identify a module's purpose, platform, and required options from its metadata.
-- Document the selected module and target service in the workspace.
-- Retrieve the target web flag and record the command that produced it.
+- "Interpret module metadata: purpose, platform, required options, reliability rank, and module family."
+- Distinguish auxiliary, exploit, post, and payload modules.
+- Select and document a safe information-gathering module for the target service.
+- Locate the assessment file by enumerating the target web root.
 mapped_skills:
 - network_systems
 - identity_access
@@ -21,6 +22,8 @@ tools:
 - kali
 - msfconsole
 - terminal
+- curl
+- browser
 visibility: public
 learning_concepts:
   - "security fundamentals"
@@ -40,6 +43,7 @@ defensive_skills:
   - "log_scanner_style_connection_attempts"
 evidence_required:
   - "flag"
+  - "report"
   - "short_explanation"
   - "safe_next_step"
 report_questions:
@@ -47,6 +51,8 @@ report_questions:
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "Which workspace did you use, and what does `db_status` report?"
+  - "Why is documenting the module choice important in a professional assessment?"
 
 mitre_attack:
 - tactic: Discovery
@@ -70,13 +76,13 @@ scenario: |-
   module selection.
 flag: OCR{msf_workspace_7c1a}
 hints:
-- text: The console remembers the current workspace. If you change it, run `workspace` again before scanning.
+- text: The console remembers the current workspace. If you change it, run `workspace` again before scanning. Record the workspace name and the `db_status` output; they are part of your evidence.
   unlock_after_minutes: 0
 - text: '`search` accepts filters such as `type:auxiliary` and `name:ssh`. Use `help search` if the syntax is unfamiliar.'
   unlock_after_minutes: 5
-- text: '`info` shows what a module does; `show options` shows what it needs. Read both before `run`.'
+- text: '`info` shows what a module does, its rank, and its platform; `show options` shows what it needs. Read both before `run`. Rank describes reliability, not suitability.'
   unlock_after_minutes: 10
-- text: The target web root is reachable at `http://target/` from the RangeBox.
+- text: The assessment file is not at a guessable path. Enumerate the web root before assuming a filename.
   unlock_after_minutes: 15
 troubleshooting: If the target is unreachable, confirm the lab is running and that the host provides /dev/kvm. If Metasploit reports a callback error, re-check LHOST and the lab network address. Report a persistent technical failure to the instructor so it is not mistaken for a learning difficulty.
 defensive_takeaways: 'Inventory exposed management services, restrict them to administration networks, and log scanner-style connection attempts. A clean workspace is also a defensive habit: it makes later evidence review possible.'
@@ -87,10 +93,14 @@ difficulty_evidence_quality: provisional
 difficulty_evidence_reviewed_at: '2026-11-15'
 workbook: wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/01_Workspace_and_Module_Discipline/
 test:
+  health_timeout_seconds: 600
   steps:
   - name: Target web service
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.target}/
     expect: '200'
-  - name: Flag served
-    command: curl -s http://{target.target}/flag.txt
+  - name: Robots.txt discloses the assessment directory
+    command: curl -s http://{target.target}/robots.txt
+    expect: /scan-evidence/
+  - name: Assessment file is served from the discovered directory
+    command: curl -s http://{target.target}/scan-evidence/evidence.txt
     expect: OCR{msf_workspace_7c1a}

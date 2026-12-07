@@ -40,6 +40,42 @@ def test_expected_services_parses_ports_without_head_or_shell_flags():
     ]
 
 
+def test_expected_services_skips_negative_probes():
+    """A step that proves a port is closed must not declare it as a service.
+
+    Regression: metasploit-2-3 asserted 9000 was closed while the manifest
+    declared it expected, so the harness waited for a port the lab keeps shut.
+    """
+    steps = [
+        {"command": "nc -w 5 {target.target} 22 </dev/null | head -1", "expect": "SSH"},
+        {
+            "command": "nc -z -w 3 {target.target} 9000 && echo open || echo closed",
+            "expect": "closed",
+        },
+        {"command": "nc -z -w 3 {target.target} 445 && echo blocked", "expect": "blocked"},
+    ]
+
+    services = generator._expected_services(steps)
+
+    assert services == [{"port": 22, "protocol": "tcp"}]
+
+
+def test_expected_services_parses_every_nc_in_a_compound_command():
+    steps = [
+        {
+            "command": "nc -z -w 5 {target.target} 139 && nc -z -w 5 {target.target} 445 && echo smb_open",
+            "expect": "smb_open",
+        }
+    ]
+
+    services = generator._expected_services(steps)
+
+    assert services == [
+        {"port": 139, "protocol": "tcp"},
+        {"port": 445, "protocol": "tcp"},
+    ]
+
+
 def test_memory_parser_handles_compose_units():
     assert generator._parse_memory_mb("512M") == 512
     assert generator._parse_memory_mb("1G") == 1024
@@ -86,3 +122,31 @@ def test_generated_manifest_contract_smoke():
     assert "control-plane" in manifest["forbidden_networks"]
     assert manifest["max_memory_mb"] > 0
     assert manifest["max_cpu"] > 0
+
+
+def test_pending_health_distinguishes_starting_unhealthy_and_none(monkeypatch):
+    """A container healthcheck is a readiness signal; a TCP forward is not.
+
+    Regression: the harness started probing ports while a QEMU guest was still
+    booting, and a forwarder accepted the connection before the service behind
+    it was up.
+    """
+
+    class Result:
+        def __init__(self, status: str):
+            self.returncode = 0
+            self.stdout = status
+
+    containers = [{"Id": "abc", "Name": "/lab-target-1"}]
+
+    monkeypatch.setattr(harness, "_run", lambda *a, **k: Result("starting\n"))
+    assert harness._pending_health(containers) == (["lab-target-1:starting"], [])
+
+    monkeypatch.setattr(harness, "_run", lambda *a, **k: Result("unhealthy\n"))
+    assert harness._pending_health(containers) == ([], ["lab-target-1"])
+
+    monkeypatch.setattr(harness, "_run", lambda *a, **k: Result("healthy\n"))
+    assert harness._pending_health(containers) == ([], [])
+
+    monkeypatch.setattr(harness, "_run", lambda *a, **k: Result("none\n"))
+    assert harness._pending_health(containers) == ([], [])

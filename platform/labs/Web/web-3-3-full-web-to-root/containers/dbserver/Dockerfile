@@ -6,5 +6,8 @@ ENV MYSQL_ROOT_PASSWORD=r00tM3dC0r3_Int3rn4l#
 ENV MYSQL_DATABASE=medcore
 
 COPY init.sql /docker-entrypoint-initdb.d/init.sql
+# MySQL runs the init scripts as the unprivileged `mysql` user; a checkout
+# with restrictive modes would make the schema silently fail to load.
+RUN chmod 0644 /docker-entrypoint-initdb.d/init.sql
 
 EXPOSE 3306

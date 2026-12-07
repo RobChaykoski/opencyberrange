@@ -26,9 +26,10 @@ module selection.
 ## Your Objectives
 
 - Configure a Metasploit workspace and confirm database connectivity.
-- Identify a module's purpose, platform, and required options from its metadata.
-- Document the selected module and target service in the workspace.
-- Retrieve the target web flag and record the command that produced it.
+- Interpret module metadata: purpose, platform, required options, reliability rank, and module family.
+- Distinguish auxiliary, exploit, post, and payload modules.
+- Select and document a safe information-gathering module for the target service.
+- Locate the assessment file by enumerating the target web root.
 
 ## Background
 
@@ -58,8 +59,17 @@ supports, its reliability rank, and which options it expects. `show options`
 lists the current values after you select the module.
 
 A disciplined operator checks the module rank, the target platform, and the
-required options before running anything. If a module needs a payload, confirm
-that the payload matches the target architecture.
+required options before running anything. Rank describes how reliably the module
+has worked for other operators; it says nothing about whether the module fits
+*this* target or whether you are authorised to run it. If a module needs a
+payload, confirm that the payload matches the target architecture.
+
+The four module families are worth separating now:
+
+- **auxiliary** gathers information or performs an action without opening a session;
+- **exploit** delivers a payload and usually opens a session;
+- **payload** is the code that runs after delivery;
+- **post** acts on an existing session.
 
 ## Guided Steps
 
@@ -72,7 +82,7 @@ that the payload matches the target architecture.
 7. **Set the target.** Run `set RHOSTS target`, `set RPORT 22`, and `show options` again to confirm the values.
 8. **Run the scanner.** Run `run`. The scanner should identify the SSH service on the target.
 9. **Review the database.** Run `services`. The target and port 22 should now be recorded in the current workspace.
-10. **Collect the evidence flag.** From a Kali terminal, run `curl http://target/flag.txt` and record the flag.
+10. **Locate the assessment file.** The flag is not at a guessable path. From a Kali terminal, run `curl http://target/robots.txt` and follow the directory it discloses. Record the exact URL and the flag.
 
 ## Flag
 
@@ -83,6 +93,12 @@ is not useful evidence.
 ## Defensive Takeaways
 
 Inventory exposed management services, restrict them to administration networks, and log scanner-style connection attempts. A clean workspace is also a defensive habit: it makes later evidence review possible.
+
+## Analysis question
+
+Why is documenting the module choice important in a professional assessment?
+Answer in terms of reproducibility: what would a second analyst need in order to
+reproduce your result without guessing?
 
 ## Further learning and credits
 

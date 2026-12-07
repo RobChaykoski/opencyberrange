@@ -6,6 +6,8 @@ The admin portal login form uses string formatting for SQL queries (NOT
 parameterized), making it vulnerable to UNION-based SQL injection.
 """
 
+import html
+import subprocess
 import time
 
 import pymysql as MySQLdb  # PyMySQL is MIT; keeps the MySQLdb-compatible API.
@@ -355,6 +357,7 @@ def admin_dashboard():
             <li>Provider Network Management</li>
             <li>Clinical Analytics Console</li>
             <li>Compliance Audit Reports</li>
+            <li><a href="/admin-portal/diagnostics">Connectivity Diagnostics</a></li>
         </ul>
     </div>
 
@@ -373,6 +376,69 @@ PROC_SERVER=medcore-proc
 AUDIT_LOG_LEVEL=info</div>
         <p style="color: #e74c3c; font-size: 0.8em; margin-top: 10px;">
             &#9888; This configuration panel should be restricted in production. See JIRA-MDC-1247.</p>
+    </div>
+</div>
+{FOOTER}
+</body></html>"""
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# Connectivity diagnostics (app-tier foothold)
+# ═══════════════════════════════════════════════════════════════════════
+
+@app.route("/admin-portal/diagnostics")
+def admin_diagnostics():
+    if request.cookies.get("mdc_session") != "admin_authenticated_v3":
+        return redirect("/admin-portal/")
+
+    host = request.args.get("target", "")
+    output = ""
+    if host:
+        # ── VULNERABLE: operator input is interpolated into a shell ──────
+        # A support tool left enabled in production. This is the app-tier
+        # foothold: it is what turns web access into a position from which
+        # the database and the processing server become reachable.
+        try:
+            # The support tool interpolates operator input into a shell on
+            # purpose: this is the app-tier foothold for the exercise.
+            completed = subprocess.run(
+                f"ping -c 1 -W 2 {host}",
+                # security-delta: allow shell execution
+                shell=True,
+                capture_output=True,
+                text=True,
+                timeout=20,
+            )
+            output = (completed.stdout or "") + (completed.stderr or "")
+        except subprocess.TimeoutExpired:
+            output = "Diagnostic timed out."
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><title>Diagnostics - MedCore</title>{STYLE}</head>
+<body>
+<div class="dash-header">
+    <h1>MedCore <span>Connectivity Diagnostics</span></h1>
+</div>
+<div class="dash-body">
+    <div class="card">
+        <h2>Reachability Test</h2>
+        <p style="color: #888; font-size: 0.9em;">Run a one-off reachability test from
+        the application host. Intended for internal support use only (JIRA-MDC-1247).</p>
+        <form method="GET" action="/admin-portal/diagnostics">
+            <input type="text" name="target" value="{html.escape(host)}"
+                   placeholder="hostname or address"
+                   style="width: 70%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;">
+            <button type="submit" style="padding: 10px 18px; border: none; border-radius: 6px;
+                    background: #42a5f5; color: #fff; cursor: pointer;">Run test</button>
+        </form>
+    </div>
+    <div class="card">
+        <h2>Output</h2>
+        <div class="config-block">{html.escape(output) or "No test run yet."}</div>
+    </div>
+    <div class="card">
+        <p><a href="/admin-portal/dashboard">&larr; Back to dashboard</a></p>
     </div>
 </div>
 {FOOTER}

@@ -23,13 +23,15 @@ tools:
 - kali
 - msfconsole
 - terminal
+- curl
+- ssh
 visibility: public
 learning_concepts:
-  - "lateral movement"
-  - "credential access"
-  - "impact assessment"
+  - "post-exploitation"
+  - "pivoting"
+  - "attack surface expansion"
   - "pivot to a local-only service"
-  - "local-only service and explain why it is"
+  - "local-only service and loopback reachability"
 competency_tags:
   - "post_exploitation.pivot_to_local_service"
   - "post_exploitation.local_service"
@@ -52,6 +54,8 @@ report_questions:
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "Why does a host compromise change the visible attack surface?"
+  - "What evidence shows the forward was created and then removed?"
 
 mitre_attack:
 - tactic: Command and Control
@@ -90,13 +94,19 @@ difficulty_evidence_quality: provisional
 difficulty_evidence_reviewed_at: '2026-11-15'
 workbook: wiki/range/msfpt/CH_MSF02_Exploitation_and_Post_Exploitation/03_Pivot_to_Local_Service/
 test:
+  health_timeout_seconds: 600
+  expected_services:
+  - port: 22
+    protocol: tcp
   steps:
   - name: Target SSH
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
-  - name: Direct 9000 closed
+  - name: Direct access to the local-only service is closed
     command: nc -z -w 3 {target.target} 9000 && echo open || echo closed
     expect: closed
-  - name: Flag retrieval
-    command: "echo 'OCR{msf_pivot_9d7a}'"
-    expect: "OCR{msf_pivot_9d7a}"
+  - name: Flag is served only on the target loopback
+    command: >-
+      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+      msfadmin@{target.target} 'wget -qO- http://127.0.0.1:9000/flag.txt' 2>&1 | tr -d '\r'
+    expect: OCR{msf_pivot_9d7a}

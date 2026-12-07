@@ -47,6 +47,18 @@ DEFAULT_SERVICE_PORTS = {
 
 DEFAULT_FORBIDDEN_NETWORKS = ["control-plane", "database", "other-learners"]
 
+# A step that proves a port is *closed* is the opposite of a health check. The
+# harness waits for every declared service to answer, so a negative probe must
+# never be turned into an expected service.
+NEGATIVE_EXPECT = {
+    "closed",
+    "filtered",
+    "blocked",
+    "refused",
+    "denied",
+    "unreachable",
+}
+
 
 def _compose_data(lab_dir: Path) -> dict:
     compose = lab_dir / "docker-compose.yml"
@@ -88,20 +100,42 @@ def _parse_ports(command: str) -> set[int]:
                 ports.add(int(part))
     for match in re.finditer(r"https?://[^\s/]+:(\d{1,5})", command):
         ports.add(int(match.group(1)))
-    for match in re.finditer(r"(?:^|\s)(?:nc|ncat|netcat)\b([^\n]*)", command):
-        segment = re.split(r"[|;&<>]", match.group(1), maxsplit=1)[0]
-        numbers = re.findall(r"\b(\d{1,5})\b", segment)
-        if numbers:
-            ports.add(int(numbers[-1]))
+    # Split compound commands first: a single step can probe more than one
+    # port (`nc -z host 139 && nc -z host 445`), and the last number before the
+    # first separator is not the whole story.
+    for segment in re.split(r"[|;&<>]+", command):
+        for match in re.finditer(r"\b(?:nc|ncat|netcat)\b([^\n]*)", segment):
+            numbers = re.findall(r"\b(\d{1,5})\b", match.group(1))
+            if numbers:
+                ports.add(int(numbers[-1]))
     for word, port in DEFAULT_SERVICE_PORTS.items():
         if re.search(rf"\b{re.escape(word)}\b", command, re.IGNORECASE):
             ports.add(port)
     return {port for port in ports if 0 < port <= 65535}
 
 
+def _is_negative_probe(step: dict) -> bool:
+    """True when a step asserts that something is *not* reachable.
+
+    ``metasploit-2-3`` checks that the loopback service is not exposed, with
+    ``nc -z target 9000 && echo open || echo closed``. Treating 9000 as an
+    expected service made the harness wait for a port the lab deliberately
+    keeps closed.
+    """
+    expect = str(step.get("expect") or "").strip().lower()
+    if expect in NEGATIVE_EXPECT:
+        return True
+    command = str(step.get("command") or "").lower()
+    return bool(
+        re.search(r"\|\|\s*echo\s+['\"]?(closed|blocked|filtered|refused)\b", command)
+    )
+
+
 def _expected_services(steps: list[dict]) -> list[dict]:
     ports: set[int] = set()
     for step in steps:
+        if _is_negative_probe(step):
+            continue
         ports.update(_parse_ports(str(step.get("command") or "")))
     return [{"port": port, "protocol": "tcp"} for port in sorted(ports)]
 

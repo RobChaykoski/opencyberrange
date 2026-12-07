@@ -55,7 +55,6 @@ web-2-4-api-enumeration-gauntlet
 web-2-5-filtered-injection
 web-3-1-hidden-login-discovery
 web-3-2-sql-injection-to-shell
-web-3-3-full-web-to-root
 windows-10-1-network-enumeration-assessment
 windows-10-2-midterm-assessment
 windows-11-1-ad-domain-enumeration

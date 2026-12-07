@@ -10,8 +10,8 @@ supposed to reach the target only through the preceding host. It is
 shares with the allowed peer.
 
 - Labs with topology edges: **16**
-- Labs with at least one enforced claim: **2**
-- Labs with at least one unenforced claim: **14**
+- Labs with at least one enforced claim: **3**
+- Labs with at least one unenforced claim: **13**
 
 ## Unenforced claims
 
@@ -34,8 +34,6 @@ shares with the allowed peer.
 | `web-2-4-api-enumeration-gauntlet` | `webapp` -> `dbserver` | internal |
 | `web-3-1-hidden-login-discovery` | `webapp` -> `dbserver` | internal |
 | `web-3-2-sql-injection-to-shell` | `webapp` -> `dbserver` | internal |
-| `web-3-3-full-web-to-root` | `webapp` -> `dbserver` | internal |
-| `web-3-3-full-web-to-root` | `dbserver` -> `internal` | internal |
 
 ## Enforced claims
 
@@ -44,3 +42,5 @@ shares with the allowed peer.
 | `linux-4-1-credential-pivot-attack` | `webserver` -> `dbserver` | internal |
 | `linux-4-3-three-hop-pivot` | `host-a` -> `host-b` | internal |
 | `linux-4-3-three-hop-pivot` | `host-b` -> `host-c` | internal |
+| `web-3-3-full-web-to-root` | `webapp` -> `dbserver` | internal |
+| `web-3-3-full-web-to-root` | `webapp` -> `internal` | internal |

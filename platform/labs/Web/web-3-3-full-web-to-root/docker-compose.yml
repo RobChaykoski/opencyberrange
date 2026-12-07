@@ -1,3 +1,5 @@
+x-ocr-enforce-topology: true
+
 services:
   webapp:
     mem_limit: 512m
@@ -8,9 +10,19 @@ services:
     hostname: medcore-web
     labels:
       ip_offset: "18"
+    networks:
+      - default
+      - tier-db
+      - tier-proc
     restart: unless-stopped
     depends_on:
       - dbserver
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1/', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   dbserver:
     mem_limit: 512m
@@ -20,8 +32,22 @@ services:
       dockerfile: Dockerfile
     hostname: medcore-db
     labels:
-      ip_offset: "39"
+      # The database is reachable only from the web tier, so it claims no
+      # address on the student bridge.
+      ocr_lab_net: "false"
+    networks:
+      tier-db:
+        aliases:
+          - medcore-db
     restart: unless-stopped
+    healthcheck:
+      # Ping alone passes on an empty server. Check that the schema the lab
+      # depends on actually loaded, so a failed init cannot look healthy.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" -N -e 'SELECT 1 FROM medcore.users LIMIT 1' >/dev/null 2>&1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
   internal:
     mem_limit: 512m
@@ -31,5 +57,20 @@ services:
       dockerfile: Dockerfile
     hostname: medcore-proc
     labels:
-      ip_offset: "52"
+      # The processing server is reachable only from the web tier.
+      ocr_lab_net: "false"
+    networks:
+      tier-proc:
+        aliases:
+          - medcore-proc
     restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/22"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+networks:
+  tier-db:
+  tier-proc:

@@ -23,11 +23,11 @@ never be exposed to an untrusted network.
 
 ## Your Objectives
 
-- Perform a TCP port scan with a Metasploit auxiliary module.
+- Perform a TCP port scan with a Metasploit auxiliary module and record the open ports.
 - Identify SSH, FTP, HTTP, and MySQL versions with service-specific scanners.
 - Document the discovered services in the workspace database.
+- Prioritise the discovered services for further investigation and justify the order.
 - Explain why version evidence matters before exploitation.
-- Retrieve the web flag from the target.
 
 ## Background
 
@@ -63,7 +63,8 @@ Recording results as you go makes the final report reproducible.
 5. **Identify HTTP.** Use `auxiliary/scanner/http/http_version` and note the web server version.
 6. **Identify MySQL.** Use `auxiliary/scanner/mysql/mysql_version` and note the database banner.
 7. **Review the inventory.** Run `services` and then `services -R` to display the recorded services and versions.
-8. **Capture the flag.** Run `curl http://target/flag.txt` from a Kali terminal and record the flag.
+8. **Rank the findings.** Decide which service you would investigate first and write down the reason. The ranking is a judgement call, not a scan result.
+9. **Locate the assessment file.** The flag is not at a guessable path. Check what the web service advertises (`curl http://target/robots.txt`) and enumerate the directory it discloses. Record the exact URL.
 
 ## Flag
 
@@ -74,6 +75,12 @@ is not useful evidence.
 ## Defensive Takeaways
 
 Reduce the exposed service set, remove legacy protocols from user networks, and alert on version-scanning patterns. Version data is reconnaissance: treat banners as information leakage.
+
+## Analysis question
+
+If this were a production environment, which discovered service would present
+the highest risk, and why? Tie the answer to the version evidence you recorded,
+not to the port number alone.
 
 ## Further learning and credits
 

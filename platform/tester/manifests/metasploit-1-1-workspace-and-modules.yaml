@@ -7,7 +7,7 @@ source: platform/labs/Metasploit/metasploit-1-1-workspace-and-modules/lab.yaml
 expected_services:
 - port: 80
   protocol: tcp
-health_timeout_seconds: 60
+health_timeout_seconds: 600
 solver:
   image: ocr-tester:latest
   command: /tests/metasploit-1-1-workspace-and-modules.sh
@@ -15,8 +15,11 @@ solver:
   - name: Target web service
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.target}/
     expect: '200'
-  - name: Flag served
-    command: curl -s http://{target.target}/flag.txt
+  - name: Robots.txt discloses the assessment directory
+    command: curl -s http://{target.target}/robots.txt
+    expect: /scan-evidence/
+  - name: Assessment file is served from the discovered directory
+    command: curl -s http://{target.target}/scan-evidence/evidence.txt
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

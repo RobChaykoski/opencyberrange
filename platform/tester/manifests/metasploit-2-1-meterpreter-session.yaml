@@ -9,19 +9,19 @@ expected_services:
   protocol: tcp
 - port: 1099
   protocol: tcp
-health_timeout_seconds: 60
+health_timeout_seconds: 600
 solver:
   image: ocr-tester:latest
   command: /tests/metasploit-2-1-meterpreter-session.sh
   steps:
-  - name: RMI port
+  - name: RMI registry port
     command: nc -z -w 5 {target.target} 1099 && echo rmi_open
     expect: rmi_open
   - name: SSH banner
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
-  - name: Flag retrieval
-    command: echo '{flag}'
+  - name: Root flag is readable only with elevated privileges
+    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

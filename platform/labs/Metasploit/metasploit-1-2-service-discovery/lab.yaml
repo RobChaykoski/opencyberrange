@@ -6,11 +6,11 @@ prerequisites:
 - metasploit-1-1-workspace-and-modules
 # By completion students will be able to:
 learning_outcomes:
-- Perform a TCP port scan with a Metasploit auxiliary module.
+- Perform a TCP port scan with a Metasploit auxiliary module and record the open ports.
 - Identify SSH, FTP, HTTP, and MySQL versions with service-specific scanners.
 - Document the discovered services in the workspace database.
+- Prioritise the discovered services for further investigation and justify the order.
 - Explain why version evidence matters before exploitation.
-- Retrieve the web flag from the target.
 mapped_skills:
 - network_systems
 - identity_access
@@ -23,6 +23,7 @@ tools:
 - kali
 - msfconsole
 - terminal
+- curl
 visibility: public
 learning_concepts:
   - "open-source intelligence"
@@ -50,6 +51,7 @@ report_questions:
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "If this were a production environment, which discovered service would present the highest risk, and why?"
 
 mitre_attack:
 - tactic: Discovery
@@ -77,7 +79,7 @@ hints:
   unlock_after_minutes: 5
 - text: '`services` reads from the database. If the list is empty, the module may not have written to the current workspace.'
   unlock_after_minutes: 10
-- text: The web service serves a small evidence file at `/flag.txt`.
+- text: The assessment file is not at a guessable path. Enumerate the web service you discovered before assuming a filename.
   unlock_after_minutes: 15
 troubleshooting: If the target is unreachable, confirm the lab is running and that the host provides /dev/kvm. If Metasploit reports a callback error, re-check LHOST and the lab network address. Report a persistent technical failure to the instructor so it is not mistaken for a learning difficulty.
 defensive_takeaways: 'Reduce the exposed service set, remove legacy protocols from user networks, and alert on version-scanning patterns. Version data is reconnaissance: treat banners as information leakage.'
@@ -88,10 +90,17 @@ difficulty_evidence_quality: provisional
 difficulty_evidence_reviewed_at: '2026-11-15'
 workbook: wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/02_Auxiliary_Service_Discovery/
 test:
+  health_timeout_seconds: 600
   steps:
   - name: Target web service
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.target}/
     expect: '200'
-  - name: Flag served
-    command: curl -s http://{target.target}/flag.txt
+  - name: FTP banner
+    command: nc -w 5 {target.target} 21 </dev/null | head -1
+    expect: vsFTPd
+  - name: Robots.txt discloses the assessment directory
+    command: curl -s http://{target.target}/robots.txt
+    expect: /scan-evidence/
+  - name: Assessment file is served from the discovered directory
+    command: curl -s http://{target.target}/scan-evidence/evidence.txt
     expect: OCR{msf_aux_scan_2e4b}

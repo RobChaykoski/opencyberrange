@@ -32,7 +32,9 @@ RUN echo "r00t3d" > /root/flag.txt && \
 RUN chmod u+s /usr/bin/find
 
 COPY start.sh /start.sh
-RUN chmod +x /start.sh
+# Explicit mode: `chmod +x` on a 660 checkout produces 771, which is not
+# readable by the service account that runs sshd.
+RUN chmod 0755 /start.sh
 
 
 CMD ["/start.sh"]

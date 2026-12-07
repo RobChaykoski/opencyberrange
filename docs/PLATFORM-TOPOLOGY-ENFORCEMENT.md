@@ -176,6 +176,17 @@ check disagrees with the topology.
 |---|---|---|---|
 | `linux-4-3-three-hop-pivot` | `tier-ab`, `tier-bc` | `host-a` | `host-b`, `host-c` |
 | `linux-4-1-credential-pivot-attack` | `tier-db` | `webserver` | `dbserver` |
+| `web-3-3-full-web-to-root` | `tier-db`, `tier-proc` | `webapp` | `dbserver`, `internal` |
+
+`web-3-3` was the capstone whose brief said the database and processing server
+were unreachable from outside the application tier while the topology declared
+both `direct`. It now matches its own story: the web application is the only
+entry, the database is on `tier-db`, and the processing server is on
+`tier-proc`. The lab gained the app-tier foothold that the pivot requires: a
+support diagnostics tool on the admin dashboard that interpolates its host
+argument into a shell, which is what lets the learner reach the two protected
+hosts. Its test steps exercise that same path, so the harness can no longer
+pass by connecting to the database directly.
 
 `linux-4-1` also needed a metadata correction: it claimed both `attacker ->
 dbserver` as direct **and** `webserver -> dbserver` as internal, and labelled

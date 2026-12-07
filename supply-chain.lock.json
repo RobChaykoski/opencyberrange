@@ -121,7 +121,7 @@
       "sha256": "8b86399894e6d369a0f077f5db4d4ebade2165610b8c5ef87232c12100c53bc2"
     },
     "docs/lab-tools-baseline.txt": {
-      "sha256": "781d0ad9399f07e855ba70afbace4d8c9997d3194ea3debc6587f8360a1e412b"
+      "sha256": "265462f4a2b8100fe2b576a7200a2dc6e9a4c0ee90954f039962f09f5365d9ce"
     },
     "docs/skills-transcript.schema.json": {
       "sha256": "a60a4ff0df19f180750ac1e4c765c54db9fbaa09f84cea0fd1b38d17b55ddb49"
@@ -592,7 +592,7 @@
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "b7b2bdce2b53239b46b0c67a278ed35ce9d489df50a05e9ad076086c969710cd"
+      "sha256": "96055ccc851d4bcbf832e654fa39d8efb8ca28fcfb4f660e8c794db3cef72d16"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
       "sha256": "d5bb6961a92c60de5a7806ff2f29506a3f7db2d25c9a04d85f93aa96dc1299e5"
@@ -721,7 +721,7 @@
       "sha256": "80073d712d2551158404dcab0024dbabd4b80741e585cd495150b1fa6721786a"
     },
     "platform/backend/app/data/lab-tools.yaml": {
-      "sha256": "62fc963dab4ffcb46539fcc797db263091f9ece00ea23931f2039249d372daa7"
+      "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
     },
     "platform/backend/app/data/malware-samples.yaml": {
       "sha256": "4e6a00ce7febc54336c44fe167b45180fbc8ae8cbb4343f772b2ad0554cc77be"
@@ -757,7 +757,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "bead5d3d816dd9a2e8a24ac555fbea15f6a456891e459745a48314f45db28954"
+      "sha256": "614dbc281a26bebab6f28acc8022334e19c7bbb4fd10d6fc484c2f8c673fb815"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1657,7 +1657,7 @@
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
     },
     "platform/backend/lab_metadata.schema.json": {
-      "sha256": "1dfaac21babb9aeaabb2c29830aab16c91031d20a0af141bd51eed6dfc7216a8"
+      "sha256": "91886d34c242cac24ff0a4d3265bc504d672a327fbc03c32b09e3f6f6873d4d9"
     },
     "platform/backend/pyproject.toml": {
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
@@ -2620,7 +2620,7 @@
       "sha256": "a2b53ea3978c22b980c8708bdc89cf20838124ea8c2dfd28c0b8edab66a6a6b1"
     },
     "scripts/generate-lab-manifests.py": {
-      "sha256": "30e5f2489424b59b6b61efadee0a922316024b14782ecd612be8699cd6d4fdd2"
+      "sha256": "a0e38b9fee7f44289f3fa783e5c316b5171952ebe4db0d9e9fc05ea97418acc2"
     },
     "scripts/generate-lab-outcomes.py": {
       "sha256": "0bca0fcae5a1f033b82e69cabdebe2f237590d3f47c09fb4be9f02156b326cd8"
@@ -2638,7 +2638,7 @@
       "sha256": "47f9b084a529c6ef0460cdb0895f0b90d3adf18c6c37ecf97b4f34bfabe952cf"
     },
     "scripts/lab_harness.py": {
-      "sha256": "1de7aac333b3a40725fa8b191382df117376d11e5ec3c9d6b665899ed7ad98e3"
+      "sha256": "2e623935f268244e7aa1a4b55cb70cf3439d8ca2ba8640d125d24a26692bbaf8"
     },
     "scripts/pilot-metrics.py": {
       "sha256": "848fe80351fa862b50bcf0868ca60836d9567cf4c53e7f1e9853ea0fa43ad76b"
@@ -3190,35 +3190,35 @@
       ]
     },
     "metasploit-1-1-workspace-and-modules": {
-      "content_hash": "76606e60c128ef56fefedf77642493ba43686d7cd7dab98fda5234ea27af41aa",
+      "content_hash": "2134c436a14ecb28be56c2843b018ae8a2f0becc2f8ab43e0ecb6664daa4949a",
       "services": []
     },
     "metasploit-1-2-service-discovery": {
-      "content_hash": "3317cf4e8d78b3966655fe6cc3eba649f3f195ed3d4e80b947509ea4f6f2f746",
+      "content_hash": "7b2f4bce669b5c6f6854670f4b8db732fe095077a0600da3bbee2587a78b3a17",
       "services": []
     },
     "metasploit-1-3-validate-before-exploit": {
-      "content_hash": "479f0e1617d544179ce03dc52248f147910251db38ed53a8e1b46e74de1063bd",
+      "content_hash": "7917cadeb04b5a461eac69caaa10bd382fced12a724ff4885d326e850e7a6fc9",
       "services": []
     },
     "metasploit-1-4-first-shell": {
-      "content_hash": "cd3fdaf57e5d52026157c94d9015761beacf7dcefb0b0ead1c51a1d33e5d8086",
+      "content_hash": "ac59de21d1a885fa1ffeb723f2b8eb83f252ed7855c8a7ff367588558c4b0c0b",
       "services": []
     },
     "metasploit-2-1-meterpreter-session": {
-      "content_hash": "6b37ca6228f5dec3a25ed967bd21be0aa459b3b2eba5c5283af101f92e1f8c06",
+      "content_hash": "38b08ead59a577fa79743b36f32a7ddba874f32718630e7a1ff7c90b8e007e75",
       "services": []
     },
     "metasploit-2-2-database-credentials": {
-      "content_hash": "fa24207a338e191669899dd40cd0fbb68d786d334bd2091dd50640a2964934ae",
+      "content_hash": "2d3a9eafcfd806f23155e868ebb648660f59e012322a8566c32accf032b98d66",
       "services": []
     },
     "metasploit-2-3-pivot-to-local-service": {
-      "content_hash": "ac7257cc229bebaf020b8a3ae8cb73c67a6c17ecbc3a0d6f3ce62780c9626aba",
+      "content_hash": "a4fb9394b7209a40a64747275a0a1773b4fbb961fdf1b5be5feb2a161aff91d9",
       "services": []
     },
     "metasploit-2-4-persistence-and-reporting": {
-      "content_hash": "c012b411835132ece7bcbe52809fe2a08bfed677b578524046fea482d4aa1365",
+      "content_hash": "0f8da0d3525fe0a58adb1f8cba45d0ddd8d210c0e1650f1d2cd91ce8e0913094",
       "services": []
     },
     "network-0-1-ping-basics": {
@@ -3655,7 +3655,7 @@
       ]
     },
     "web-3-3-full-web-to-root": {
-      "content_hash": "b5127ec108506b25584e22ffff90bf70419f3bd8f3f8642324e6fccbfaffb867",
+      "content_hash": "0ba9ea92bd6fa1d092a467ddbb39c1e0477b246e00210733b972a4f9f4ad27ab",
       "services": [
         "dbserver",
         "internal",

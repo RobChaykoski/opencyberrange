@@ -33,7 +33,7 @@ qemu-system-x86_64 \
     "$@" \
     -m 1024 \
     -drive file=/vm/metasploitable2.qcow2,format=qcow2,if=ide,snapshot=on \
-    -netdev user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:2121-:21,hostfwd=tcp:127.0.0.1:8080-:80,hostfwd=tcp:127.0.0.1:1139-:139,hostfwd=tcp:127.0.0.1:1445-:445,hostfwd=tcp:127.0.0.1:13306-:3306,hostfwd=tcp:127.0.0.1:15432-:5432,hostfwd=tcp:127.0.0.1:16200-:6200,hostfwd=tcp:127.0.0.1:18180-:8180 \
+    -netdev user,id=net0,restrict=on,hostfwd=tcp:127.0.0.1:2222-:22,hostfwd=tcp:127.0.0.1:2121-:21,hostfwd=tcp:127.0.0.1:8080-:80,hostfwd=tcp:127.0.0.1:1139-:139,hostfwd=tcp:127.0.0.1:1445-:445,hostfwd=tcp:127.0.0.1:13306-:3306,hostfwd=tcp:127.0.0.1:15432-:5432,hostfwd=tcp:127.0.0.1:16200-:6200,hostfwd=tcp:127.0.0.1:18180-:8180,hostfwd=tcp:127.0.0.1:11099-:1099 \
     -device e1000,netdev=net0 \
     -display none \
     -serial file:/tmp/console.log \
@@ -57,6 +57,7 @@ forward_port 3306 13306
 forward_port 5432 15432
 forward_port 6200 16200
 forward_port 8180 18180
+forward_port 1099 11099
 
 cleanup() {
     for pid in $SOCAT_PIDS; do
@@ -90,9 +91,33 @@ set -eu
 PROFILE="${1:-root}"
 FLAG=$(cat /tmp/msf_flag)
 umask 077
+
+if [ "$PROFILE" = "mysql" ]; then
+    # Remote clients (the learner's scanner and the tester) must be able to
+    # finish the MySQL handshake. This guest otherwise reverse-resolves the
+    # client and blocks a host after a handful of aborted connects, which a
+    # port scan produces almost immediately.
+    printf '\n[mysqld]\nskip-name-resolve\nmax_connect_errors=100000\n' >> /etc/mysql/my.cnf
+    service mysql restart >/dev/null 2>&1 || /etc/init.d/mysql restart >/dev/null 2>&1 || true
+    for _ in 1 2 3 4 5 6 7 8 9 10; do
+        mysqladmin ping -u root >/dev/null 2>&1 && break
+        sleep 1
+    done
+fi
+
 case "$PROFILE" in
     web)
-        install -m 0644 /tmp/msf_flag /var/www/flag.txt
+        # The flag is not at a guessable path. It sits under a directory that
+        # robots.txt discloses, so the learner has to enumerate the web root
+        # before it can be read. `curl http://target/flag.txt` no longer solves
+        # the exercise.
+        install -d -m 0755 /var/www/scan-evidence
+        install -m 0644 /tmp/msf_flag /var/www/scan-evidence/evidence.txt
+        cat > /var/www/robots.txt <<'ROBOTS'
+User-agent: *
+Disallow: /scan-evidence/
+ROBOTS
+        chmod 0644 /var/www/robots.txt
         ;;
     ssh)
         install -m 0644 -o msfadmin -g msfadmin /tmp/msf_flag /home/msfadmin/flag.txt
@@ -116,13 +141,66 @@ SQL
         install -m 0600 /tmp/msf_flag /root/flag.txt
         ;;
 esac
+
+# Verify the flag landed where this profile promises. A profile that silently
+# fails leaves a lab nobody can solve, so stop here and fail the container.
+case "$PROFILE" in
+    web)
+        grep -qxF "$FLAG" /var/www/scan-evidence/evidence.txt
+        grep -qxF "Disallow: /scan-evidence/" /var/www/robots.txt
+        ;;
+    ssh)
+        grep -qxF "$FLAG" /home/msfadmin/flag.txt
+        ;;
+    mysql)
+        found=$(mysql -u root -N -B -e 'SELECT flag FROM msf_lab.flags WHERE id=1')
+        [ "$found" = "$FLAG" ]
+        ;;
+    pivot)
+        served=""
+        for _ in 1 2 3 4 5 6 7 8 9 10; do
+            served=$(wget -qO- http://127.0.0.1:9000/flag.txt 2>/dev/null || true)
+            [ "$served" = "$FLAG" ] && break
+            sleep 1
+        done
+        [ "$served" = "$FLAG" ]
+        ;;
+    *)
+        grep -qxF "$FLAG" /root/flag.txt
+        ;;
+esac
+
+# The profile's service can come up after sshd. Wait for it here so the
+# container healthcheck (which requires /tmp/ocr_target_ready) never reports
+# healthy before the lab is actually usable. A web lab that answers SSH but
+# not HTTP is the race that made solve steps fail intermittently.
+case "$PROFILE" in
+    web)
+        i=0
+        while [ "$i" -lt 60 ]; do
+            wget -qO- http://127.0.0.1/robots.txt >/dev/null 2>&1 && break
+            i=$((i + 1))
+            sleep 2
+        done
+        wget -qO- http://127.0.0.1/robots.txt >/dev/null 2>&1
+        ;;
+    mysql)
+        mysqladmin ping -u root >/dev/null 2>&1
+        ;;
+esac
 rm -f /tmp/msf_flag
 EOF
 
 sshpass -p msfadmin ssh $SSH_OPTS msfadmin@127.0.0.1 "cat > /tmp/msf_flag" < /tmp/msf_flag
 sshpass -p msfadmin ssh $SSH_OPTS msfadmin@127.0.0.1 "cat > /tmp/msf_setup.sh" < /tmp/msf_setup.sh
-sshpass -p msfadmin ssh $SSH_OPTS msfadmin@127.0.0.1 \
-    "echo msfadmin | sudo -S sh /tmp/msf_setup.sh '$LAB_PROFILE'" >/dev/null 2>&1
+if ! sshpass -p msfadmin ssh $SSH_OPTS msfadmin@127.0.0.1 \
+    "echo msfadmin | sudo -S sh /tmp/msf_setup.sh '$LAB_PROFILE'" > /tmp/msf_setup.log 2>&1; then
+    cat /tmp/msf_setup.log >&2
+    echo "[target] flag injection failed for profile=$LAB_PROFILE; refusing to start a lab that cannot be solved" >&2
+    cleanup
+    exit 1
+fi
 
-echo "[target] flag injected for profile=$LAB_PROFILE"
+echo "[target] flag injected and verified for profile=$LAB_PROFILE"
+: > /tmp/ocr_target_ready
 wait "$QEMU_PID"

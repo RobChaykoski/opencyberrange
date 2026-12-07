@@ -40,7 +40,7 @@ a month**.
   guest cannot reach the Internet. Service ports are exposed to the lab network
   through a userspace proxy, including FTP control (21), SSH (22), HTTP (80),
   SMB (139/445), MySQL (3306), PostgreSQL (5432), the vsftpd backdoor shell
-  (6200), and Tomcat (8180).
+  (6200), Tomcat (8180), and Java RMI (1099).
 - **Reset:** the qcow2 is mounted read-only and QEMU uses `-snapshot`. A restart
   returns the guest to its clean state.
 
@@ -100,11 +100,27 @@ profile decides where it lands:
 
 | Profile | Flag location |
 |---|---|
-| `web` | `/var/www/flag.txt`, served at `http://target/flag.txt` |
+| `web` | `/var/www/scan-evidence/evidence.txt`, disclosed by `robots.txt` at `/scan-evidence/` |
 | `ssh` | `/home/msfadmin/flag.txt` |
 | `mysql` | `msf_lab.flags` table in MySQL |
 | `pivot` | `/root/pivot/flag.txt`, served only on the guest's `127.0.0.1:9000` |
 | `root` | `/root/flag.txt` |
+
+The `web` profile deliberately keeps the flag off a guessable path, so
+`curl http://target/flag.txt` no longer solves exercises 1.1 and 1.2. The
+learner has to enumerate the web root first.
+
+The entrypoint verifies every profile after injection: it reads the flag back
+from the location the profile promises (`/root/flag.txt`, the `msf_lab.flags`
+row, the loopback service, or the `scan-evidence` file) and exits non-zero if it
+is missing. A profile that silently fails now stops the container instead of
+starting a lab that cannot be solved.
+
+It also waits for the profile's service before reporting healthy, so a slow
+guest boot cannot race the first learner command. The image healthcheck
+requires that readiness marker, not just sshd. The harness budgets ten minutes
+for the boot and injection (`health_timeout_seconds: 600` in each lab's test
+block); the default 60 seconds is not enough for a software-emulated guest.
 
 ## Safety
 

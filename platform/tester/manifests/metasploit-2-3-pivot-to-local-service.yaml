@@ -7,9 +7,7 @@ source: platform/labs/Metasploit/metasploit-2-3-pivot-to-local-service/lab.yaml
 expected_services:
 - port: 22
   protocol: tcp
-- port: 9000
-  protocol: tcp
-health_timeout_seconds: 60
+health_timeout_seconds: 600
 solver:
   image: ocr-tester:latest
   command: /tests/metasploit-2-3-pivot-to-local-service.sh
@@ -17,11 +15,11 @@ solver:
   - name: Target SSH
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
-  - name: Direct 9000 closed
+  - name: Direct access to the local-only service is closed
     command: nc -z -w 3 {target.target} 9000 && echo open || echo closed
     expect: closed
-  - name: Flag retrieval
-    command: echo '{flag}'
+  - name: Flag is served only on the target loopback
+    command: sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null msfadmin@{target.target} 'wget -qO- http://127.0.0.1:9000/flag.txt' 2>&1 | tr -d '\r'
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

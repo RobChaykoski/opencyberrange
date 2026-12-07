@@ -23,13 +23,14 @@ tools:
 - kali
 - msfconsole
 - terminal
+- ssh
 visibility: public
 learning_concepts:
-  - "lateral movement"
-  - "credential access"
-  - "impact assessment"
+  - "post-exploitation"
+  - "session management"
+  - "attack surface mapping"
   - "meterpreter session"
-  - "java rmi service and its registry port"
+  - "java rmi service and registry port"
 competency_tags:
   - "post_exploitation.meterpreter_session"
   - "network.systems"
@@ -50,6 +51,8 @@ report_questions:
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "Why is Meterpreter different from a standard command shell?"
+  - "Which commands proved the session type, host identity, operating system, and user context?"
 
 mitre_attack:
 - tactic: Execution
@@ -88,13 +91,16 @@ difficulty_evidence_quality: provisional
 difficulty_evidence_reviewed_at: '2026-11-15'
 workbook: wiki/range/msfpt/CH_MSF02_Exploitation_and_Post_Exploitation/01_Meterpreter_Session/
 test:
+  health_timeout_seconds: 600
   steps:
-  - name: RMI port
+  - name: RMI registry port
     command: nc -z -w 5 {target.target} 1099 && echo rmi_open
     expect: rmi_open
   - name: SSH banner
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
-  - name: Flag retrieval
-    command: "echo 'OCR{msf_meterpreter_1b6e}'"
-    expect: "OCR{msf_meterpreter_1b6e}"
+  - name: Root flag is readable only with elevated privileges
+    command: >-
+      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+      msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
+    expect: OCR{msf_meterpreter_1b6e}

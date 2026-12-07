@@ -23,6 +23,7 @@ tools:
 - kali
 - msfconsole
 - terminal
+- ssh
 visibility: public
 learning_concepts:
   - "vulnerability exploitation"
@@ -50,6 +51,9 @@ report_questions:
   - "What does the evidence not prove?"
   - "Which control would have prevented or detected the issue?"
   - "What would you record before escalating?"
+  - "Which session commands proved the session type, host identity, and privilege level?"
+  - "What did you remove or close before finishing, and how did you verify it?"
+  - "ATT&CK describes adversary behaviour, not the order of this exercise. Why is this technique mapped to lateral movement?"
 
 mitre_attack:
 - tactic: Lateral Movement
@@ -88,13 +92,16 @@ difficulty_evidence_quality: provisional
 difficulty_evidence_reviewed_at: '2026-11-15'
 workbook: wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/04_Samba_Exploitation_and_First_Session/
 test:
+  health_timeout_seconds: 600
   steps:
-  - name: SMB port
-    command: nc -z -w 5 {target.target} 445 && echo smb_open
+  - name: SMB service ports
+    command: nc -z -w 5 {target.target} 139 && nc -z -w 5 {target.target} 445 && echo smb_open
     expect: smb_open
   - name: SSH banner
     command: nc -w 5 {target.target} 22 </dev/null | head -1
     expect: SSH
-  - name: Flag retrieval
-    command: "echo 'OCR{msf_samba_8f3c}'"
-    expect: "OCR{msf_samba_8f3c}"
+  - name: Root flag is readable only with elevated privileges
+    command: >-
+      sshpass -p msfadmin ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+      msfadmin@{target.target} 'echo msfadmin | sudo -S cat /root/flag.txt' 2>&1 | tr -d '\r'
+    expect: OCR{msf_samba_8f3c}
