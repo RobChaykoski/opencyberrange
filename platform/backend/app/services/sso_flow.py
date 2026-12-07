@@ -6,10 +6,12 @@ replica and finish on another. No process-local session is used.
 
 from __future__ import annotations
 
+import ipaddress
 import logging
 import secrets
+import socket
 from datetime import timedelta
-from urllib.parse import urlencode
+from urllib.parse import urlencode, urljoin, urlsplit
 
 from sqlalchemy.orm import Session
 
@@ -55,6 +57,74 @@ def tls_verify() -> bool:
     development, where the platform is served behind a self-signed certificate.
     """
     return not settings.SSO_ALLOW_INSECURE_HTTP
+
+
+def reject_link_local(url: str, label: str) -> None:
+    """Refuse a URL that resolves to a link-local address.
+
+    Cloud metadata services live at ``169.254.169.254`` (and the IPv6
+    equivalent) and hand out instance credentials to anything that can reach
+    them. A private range is left alone: an institution may legitimately run
+    its IdP at 10.x or 192.168.x, and the administrator configures this URL.
+    """
+    parsed = urlsplit(url)
+    host = parsed.hostname
+    if not host:
+        raise SSOError(f"The {label} URL has no host.")
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+    try:
+        resolved = socket.getaddrinfo(host, port, proto=socket.IPPROTO_TCP)
+    except OSError:
+        # An unresolvable host fails at request time with a clearer error.
+        return
+    for info in resolved:
+        address = str(info[4][0]).split("%", 1)[0]
+        try:
+            ip = ipaddress.ip_address(address)
+        except ValueError:
+            continue
+        if ip.version == 6 and ip.ipv4_mapped is not None:
+            ip = ip.ipv4_mapped
+        if ip.is_link_local:
+            raise SSOError(
+                f"The {label} host resolves to a link-local address, "
+                "which is not allowed."
+            )
+
+
+def sso_http_request(
+    method: str,
+    url: str,
+    *,
+    label: str = "identity provider",
+    max_redirects: int = 3,
+    **kwargs,
+):
+    """Make an outbound IdP request without reaching a link-local address.
+
+    Redirects are followed by hand so every hop is checked; the library's
+    automatic redirect handling would skip the guard after the first request.
+    Only GET is redirected: a 3xx on the token endpoint is treated as an error
+    rather than replaying a client secret to an unvalidated location.
+    """
+    import requests
+
+    current = url
+    for _hop in range(max_redirects + 1):
+        reject_link_local(current, label)
+        response = requests.request(
+            method, current, allow_redirects=False, **kwargs
+        )
+        location = response.headers.get("location")
+        if response.status_code not in (301, 302, 303, 307, 308) or not location:
+            return response
+        if method.upper() != "GET":
+            raise SSOError(
+                f"The {label} redirected a {method.upper()} request, "
+                "which is not allowed."
+            )
+        current = urljoin(current, location)
+    raise SSOError(f"The {label} redirected too many times.")
 
 
 def sanitize_return_to(value: str | None) -> str:

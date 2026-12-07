@@ -18,6 +18,7 @@ from __future__ import annotations
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -28,6 +29,22 @@ import yaml
 
 SRC = os.environ.get("WIKI_SOURCE_DIR", "/repo")
 OUT = os.environ.get("WIKI_OUTPUT_DIR", "/out")
+
+# nh3 sanitises HTML, but markdown link syntax never reaches it: `[x](javascript:...)`
+# becomes a live anchor only after MkDocs renders the page. Defuse those targets
+# here, using the same scheme list as the backend's upload guard
+# (app/services/upload_safety.py).
+_BLOCKED_LINK_SCHEMES = (
+    "javascript:",
+    "vbscript:",
+    "file:",
+    "data:text/html",
+    "data:application/xhtml",
+    "data:image/svg+xml",
+)
+_MD_LINK_RE = re.compile(r"(\]\(\s*<?\s*)([^)\s>]+)")
+_MD_REF_RE = re.compile(r"(?m)(^[ \t]*\[[^\]\n]+\]:[ \t]*<?)([^\s>]+)")
+_BLOCKED_TARGET = "#blocked-unsafe-link"
 
 SOURCE_ITEMS = ("Workbook", "Manual-Lite", "tools/wiki-gen")
 SOURCE_GLOBS = ("mkdocs*.yml", "wikis.yaml")
@@ -58,14 +75,27 @@ def copy_source(work: str) -> None:
                 shutil.copy2(path, os.path.join(work, os.path.basename(path)))
 
 
+def defuse_link_targets(text: str) -> str:
+    """Replace markdown link/image targets that carry a script-bearing scheme."""
+    def repl(match: re.Match) -> str:
+        # Browsers ignore embedded whitespace in a scheme, so do we.
+        compact = "".join(match.group(2).split()).lower()
+        if compact.startswith(_BLOCKED_LINK_SCHEMES):
+            return match.group(1) + _BLOCKED_TARGET
+        return match.group(0)
+
+    return _MD_REF_RE.sub(repl, _MD_LINK_RE.sub(repl, text))
+
+
 def sanitize_markdown_sources(work: str) -> int:
-    """Strip unsafe HTML from Markdown before MkDocs renders it.
+    """Strip unsafe HTML and script-bearing links from Markdown before MkDocs.
 
     Instructor workbooks are uploaded as Markdown. MkDocs passes raw HTML
     through, and the wiki is served same-origin, so a <script> in a chapter
     would run with the platform's origin. nh3 keeps ordinary formatting markup
     (tables, links, emphasis) and removes script/iframe/object, event handlers,
-    and javascript: URLs.
+    and javascript: URLs written as HTML. Markdown link syntax is handled
+    separately because it only becomes an anchor after rendering.
     """
     changed = 0
     for root, _dirs, files in os.walk(work):
@@ -75,7 +105,7 @@ def sanitize_markdown_sources(work: str) -> int:
             path = os.path.join(root, name)
             with open(path, encoding="utf-8") as handle:
                 text = handle.read()
-            cleaned = nh3.clean(text)
+            cleaned = defuse_link_targets(nh3.clean(text))
             if cleaned != text:
                 with open(path, "w", encoding="utf-8", newline="\n") as handle:
                     handle.write(cleaned)

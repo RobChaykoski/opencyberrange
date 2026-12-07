@@ -57,3 +57,27 @@ def test_event_handlers_and_javascript_urls_are_removed(tmp_path):
 
     assert "onerror" not in text
     assert "javascript:" not in text
+
+
+def test_markdown_link_targets_are_defused(tmp_path):
+    """Markdown link syntax only becomes an anchor after rendering, so nh3
+    never sees it. Both inline and reference forms must be defused."""
+    page = tmp_path / "links.md"
+    page.write_text(
+        "# Links\n\n"
+        "[inline](javascript:alert(1))\n\n"
+        "![image](data:image/svg+xml;base64,PHN2Zz4=)\n\n"
+        "[ref][a]\n\n"
+        "[a]: https://example.org/ok\n"
+        "[b]: javascript:alert(2)\n",
+        encoding="utf-8",
+    )
+
+    build_wiki.sanitize_markdown_sources(str(tmp_path))
+    text = page.read_text(encoding="utf-8")
+
+    assert "javascript:" not in text
+    # inline javascript:, the SVG data: image, and the javascript: reference.
+    assert text.count("#blocked-unsafe-link") == 3
+    # Ordinary links survive untouched.
+    assert "https://example.org/ok" in text

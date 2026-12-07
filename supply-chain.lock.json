@@ -958,7 +958,7 @@
       "sha256": "2245bc30420325fd01c7825ca509dd880715ce8e6b34df604bef7c2346a953af"
     },
     "platform/backend/app/routers/identity.py": {
-      "sha256": "b0e3e0ef6a853560a9e42bd86a937b3ce396d95e47d14b52fe87238a3a324b0b"
+      "sha256": "b881924be2546e669e98222271f96e6e9e39b720c0c7426658de87e6bf44803a"
     },
     "platform/backend/app/routers/impact.py": {
       "sha256": "c3a54c46441b1b4c5f4401ce5da59f5eaaeb933f864d151d9a6611a01fc15403"
@@ -1378,7 +1378,7 @@
       "sha256": "f85d44559d6617d7f40c16c3f7b5ef81ce486e85f063c5c1710fe6f72f66533d"
     },
     "platform/backend/app/services/external_identity.py": {
-      "sha256": "9c6922518bd279eaf25de2174cd015eb1ee07a47f0ab8be667e9669ced4c60b0"
+      "sha256": "a5db7037671a1620dfd794902cb6342b97ca3962961d7a1a9788639c33341e8d"
     },
     "platform/backend/app/services/feature_flags.py": {
       "sha256": "0b0059c19df7ee8b1bf877ea6c59e648f8df75dcd64e529f7306cf0e2453ff4f"
@@ -1477,7 +1477,7 @@
       "sha256": "92aea68a86bbfb1b1ab997ccfad2f8ee5ad3b99f4512b71b5ee9c516fa2ee759"
     },
     "platform/backend/app/services/oidc.py": {
-      "sha256": "6187c3e0c734f99823a745a4c369ab0fa3dae6569854361df2a85aeecfa5ef8e"
+      "sha256": "626fd6580ae97db5a294011b4d1be9ae96f65d35aacdb26560d20c578b1dc57e"
     },
     "platform/backend/app/services/open_badges.py": {
       "sha256": "d2115321db4a4dc6c67be9d1d7224c9ccbe37b40ac767153eaf622c61d738b92"
@@ -1594,7 +1594,7 @@
       "sha256": "278edbb7cb490037f4a6d8bb2ce4397b816ec2017748d07ee217b39af6078ea8"
     },
     "platform/backend/app/services/sso_flow.py": {
-      "sha256": "2fc550f4d0ea09c179acc67dad07531249efb4aa506d53f003ca47995249d170"
+      "sha256": "7b66cb963fb183b3aa41247ef737d44473c307fc874765a7dcd2107b4330f2cd"
     },
     "platform/backend/app/services/stress_report.py": {
       "sha256": "7ab59b7f2402b629c51bf2c3f708f8598664393cc85a2f86051c04d545425612"

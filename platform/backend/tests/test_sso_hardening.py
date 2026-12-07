@@ -9,7 +9,7 @@ import pytest
 
 from app.services import ldap_auth, oidc
 from app.services.external_identity import SSOError
-from app.services.sso_flow import sanitize_return_to
+from app.services.sso_flow import reject_link_local, sanitize_return_to, sso_http_request
 from app.crypto import encrypt_secret
 from app.routers.identity import _export_provider
 
@@ -174,3 +174,114 @@ def test_provider_export_never_includes_secret_values():
     assert "secrets" not in exported
     assert exported["secret_keys"] == ["client_secret"]
     assert exported["has_secrets"] is True
+
+# --- Outbound IdP requests -------------------------------------------------
+
+
+def _stub_request(monkeypatch, sequence):
+    """Patch requests.request with a fixed sequence of responses."""
+    calls = []
+
+    class _Response:
+        def __init__(self, status_code=200, headers=None, payload=None):
+            self.status_code = status_code
+            self.headers = headers or {}
+            self._payload = payload or {}
+            self.text = json.dumps(self._payload)
+
+        def json(self):
+            return self._payload
+
+        def raise_for_status(self):
+            if self.status_code >= 400:
+                raise SSOError(f"HTTP {self.status_code}")
+
+    def fake_request(method, url, **kwargs):
+        calls.append((method, url))
+        if not sequence:
+            raise AssertionError("unexpected extra request")
+        return _Response(**sequence.pop(0))
+
+    monkeypatch.setattr("requests.request", fake_request)
+    return calls
+
+
+def test_link_local_idp_is_rejected(monkeypatch):
+    monkeypatch.setattr(
+        "socket.getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("169.254.169.254", 443))],
+    )
+    with pytest.raises(SSOError):
+        reject_link_local("https://idp.example.edu/jwks", "provider")
+
+
+def test_private_idp_is_allowed(monkeypatch):
+    """An institution may legitimately host its IdP on a private range."""
+    monkeypatch.setattr(
+        "socket.getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("10.20.30.40", 443))],
+    )
+    reject_link_local("https://idp.internal.example/jwks", "provider")
+
+
+def test_ipv6_link_local_and_mapped_addresses_are_rejected(monkeypatch):
+    for address in ("fe80::1", "::ffff:169.254.169.254"):
+        monkeypatch.setattr(
+            "socket.getaddrinfo",
+            lambda *a, _addr=address, **k: [(10, 1, 6, "", (_addr, 443, 0, 0))],
+        )
+        with pytest.raises(SSOError):
+            reject_link_local("https://idp.example.edu/jwks", "provider")
+
+
+def test_redirect_to_link_local_is_rejected(monkeypatch):
+    """Every hop is checked; the library's automatic redirects would skip this."""
+    monkeypatch.setattr(
+        "socket.getaddrinfo",
+        lambda host, *a, **k: [
+            (
+                2,
+                1,
+                6,
+                "",
+                ("169.254.169.254", 443) if host == "metadata.internal" else ("93.184.216.34", 443),
+            )
+        ],
+    )
+    calls = _stub_request(
+        monkeypatch,
+        [{"status_code": 302, "headers": {"location": "https://metadata.internal/latest"}}],
+    )
+    with pytest.raises(SSOError):
+        sso_http_request("GET", "https://idp.example.edu/discovery")
+
+
+def test_get_follows_a_safe_redirect(monkeypatch):
+    monkeypatch.setattr(
+        "socket.getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 443))],
+    )
+    calls = _stub_request(
+        monkeypatch,
+        [
+            {"status_code": 302, "headers": {"location": "https://idp.example.edu/v2/discovery"}},
+            {"status_code": 200, "payload": {"issuer": "https://idp.example.edu"}},
+        ],
+    )
+    response = sso_http_request("GET", "https://idp.example.edu/discovery")
+    assert response.status_code == 200
+    assert [url for _method, url in calls][-1] == "https://idp.example.edu/v2/discovery"
+
+
+def test_token_post_is_not_redirected(monkeypatch):
+    """A 3xx would otherwise replay the client secret to another host."""
+    monkeypatch.setattr(
+        "socket.getaddrinfo",
+        lambda *a, **k: [(2, 1, 6, "", ("93.184.216.34", 443))],
+    )
+    _stub_request(
+        monkeypatch,
+        [{"status_code": 307, "headers": {"location": "https://evil.example/token"}}],
+    )
+    with pytest.raises(SSOError):
+        sso_http_request("POST", "https://idp.example.edu/token", data={"code": "x"})

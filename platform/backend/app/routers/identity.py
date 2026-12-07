@@ -91,11 +91,15 @@ def _json(value: str | None) -> dict:
         return {}
 
 
-def _apply_common(config: dict) -> dict:
+def _apply_common(config: dict, kind: str) -> dict:
     """Apply the shared provisioning and role-mapping defaults."""
     config.setdefault("auto_provision", True)
     config.setdefault("auto_approve", True)
-    config.setdefault("link_existing_by_email", True)
+    # Only OIDC asserts an ``email_verified`` claim. A SAML attribute or an LDAP
+    # mail value is supplied by the directory, not proven to belong to the
+    # person signing in, so linking an existing local account by email is
+    # opt-in for those kinds and must be an explicit administrator decision.
+    config.setdefault("link_existing_by_email", kind == "oidc")
     config.setdefault("default_role", "student")
     config.setdefault("instructor_group", "")
     for key in ("auto_provision", "auto_approve", "link_existing_by_email"):
@@ -144,7 +148,7 @@ def _validate_config(kind: str, config: dict) -> dict:
                 status_code=400,
                 detail="LDAP server_url must use ldaps://, StartTLS, or explicit allow_plaintext",
             )
-        _apply_common(config)
+        _apply_common(config, kind)
     elif kind == "oidc":
         issuer = str(config.get("issuer", "")).rstrip("/")
         secure_issuer = issuer.startswith("https://")
@@ -162,7 +166,7 @@ def _validate_config(kind: str, config: dict) -> dict:
         config.setdefault("email_claim", "email")
         config.setdefault("name_claim", "name")
         config.setdefault("groups_claim", "groups")
-        _apply_common(config)
+        _apply_common(config, kind)
         discovery_url = str(config.get("discovery_url", "")).strip()
         if discovery_url:
             if discovery_url.startswith("http://") and not settings.SSO_ALLOW_INSECURE_HTTP:
@@ -201,7 +205,7 @@ def _validate_config(kind: str, config: dict) -> dict:
         config.setdefault("subject_attribute", "")
         config.setdefault("sp_x509_cert", "")
         config.setdefault("slo_url", "")
-        _apply_common(config)
+        _apply_common(config, kind)
     else:
         raise HTTPException(status_code=400, detail="Unsupported identity provider kind")
     return config

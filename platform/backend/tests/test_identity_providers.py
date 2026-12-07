@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import uuid
 
 import pytest
@@ -141,6 +142,46 @@ def test_oidc_and_saml_validation(admin_auth, client):
         headers=headers,
     )
     assert saml.status_code == 201, saml.text
+
+
+def test_linking_by_email_defaults_off_for_saml_and_ldap(
+    admin_auth, client, db_session
+):
+    """Only OIDC asserts a verified email claim, so only OIDC links by default."""
+    headers, _ = admin_auth
+
+    payloads = {
+        "Test LDAP Link": (
+            "ldap",
+            {"server_url": "ldaps://ldap.example.edu", "base_dn": "ou=people,dc=example,dc=edu"},
+        ),
+        "Test SAML Link": (
+            "saml",
+            {
+                "idp_entity_id": "https://idp.example.edu/saml",
+                "sso_url": "https://idp.example.edu/sso",
+                "sp_entity_id": "https://ocr.example.edu/saml",
+                "idp_x509_cert": "-----BEGIN CERTIFICATE-----\nMIIBfake\n-----END CERTIFICATE-----",
+            },
+        ),
+        "Test OIDC Link": (
+            "oidc",
+            {"issuer": "https://idp.example.edu", "client_id": "ocr-client"},
+        ),
+    }
+    for name, (kind, config) in payloads.items():
+        created = client.post(
+            "/api/identity/providers",
+            json={"name": name, "kind": kind, "enabled": False, "config": config},
+            headers=headers,
+        )
+        assert created.status_code == 201, created.text
+
+    for name, (kind, _config) in payloads.items():
+        row = db_session.query(IdentityProvider).filter_by(name=name).one()
+        stored = json.loads(row.config)
+        expected = kind == "oidc"
+        assert stored["link_existing_by_email"] is expected, name
 
 
 def test_default_provider_must_be_enabled_and_is_exclusive(admin_auth, client):

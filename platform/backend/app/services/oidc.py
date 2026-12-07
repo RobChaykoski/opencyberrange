@@ -18,7 +18,6 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 
 import jwt
-import requests
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -33,9 +32,11 @@ from app.services.external_identity import (
     utcnow,
 )
 from app.services.sso_flow import (
+    reject_link_local,
     create_flow_state,
     frontend_base_url,
     public_base_url,
+    sso_http_request,
     tls_verify,
 )
 
@@ -70,14 +71,18 @@ def redirect_uri(provider_id: int) -> str:
 
 def _http_get_json(url: str) -> dict:
     try:
-        response = requests.get(
+        response = sso_http_request(
+            "GET",
             url,
+            label="identity provider discovery",
             timeout=settings.SSO_HTTP_TIMEOUT_SECONDS,
             headers={"Accept": "application/json"},
             verify=tls_verify(),
         )
         response.raise_for_status()
         data = response.json()
+    except SSOError:
+        raise
     except Exception as exc:
         raise OIDCError(f"Could not reach the identity provider discovery document: {exc}") from exc
     if not isinstance(data, dict):
@@ -169,8 +174,10 @@ def exchange_code(
             data["client_secret"] = client_secret
 
     try:
-        response = requests.post(
+        response = sso_http_request(
+            "POST",
             str(document["token_endpoint"]),
+            label="identity provider token endpoint",
             data=data,
             auth=auth,
             timeout=settings.SSO_HTTP_TIMEOUT_SECONDS,
@@ -179,6 +186,8 @@ def exchange_code(
         )
         response.raise_for_status()
         payload = response.json()
+    except SSOError:
+        raise
     except Exception as exc:
         raise OIDCError(f"Token exchange failed: {exc}") from exc
     if not isinstance(payload, dict) or not payload.get("id_token"):
@@ -187,6 +196,10 @@ def exchange_code(
 
 
 def _jwk_client(document: dict) -> jwt.PyJWKClient:
+    jwks_uri = str(document["jwks_uri"])
+    # Validate the key-set host before the library fetches it; PyJWKClient does
+    # its own request and would otherwise skip the link-local guard.
+    reject_link_local(jwks_uri, "identity provider key set")
     context = ssl.create_default_context()
     if settings.SSO_ALLOW_INSECURE_HTTP:
         context.check_hostname = False
@@ -408,14 +421,18 @@ def create_login_state(
 def test_provider(provider: IdentityProvider) -> dict:
     document = discover(provider)
     try:
-        response = requests.get(
+        response = sso_http_request(
+            "GET",
             str(document["jwks_uri"]),
+            label="identity provider key set",
             timeout=settings.SSO_HTTP_TIMEOUT_SECONDS,
             headers={"Accept": "application/json"},
             verify=tls_verify(),
         )
         response.raise_for_status()
         keys = response.json().get("keys", [])
+    except SSOError:
+        raise
     except Exception as exc:
         raise OIDCError(f"Could not fetch the JWKS document: {exc}") from exc
     return {

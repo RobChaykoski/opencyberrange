@@ -462,15 +462,57 @@ def test_ldap_role_follows_directory_group_changes(client, db_session, monkeypat
     assert login_and_role() == "instructor"
 
 
-def test_ldap_links_existing_student_but_never_admin(
+def test_ldap_does_not_link_an_existing_account_by_default(
     client, db_session, monkeypatch
 ):
+    """An LDAP mail value is a directory attribute, not proof of ownership."""
     headers = _admin(client, db_session)
     provider = _ldap_provider(client, headers)
     suffix = _suffix()
     student = User(
         username=f"sso_test_ldap_link_{suffix}",
         email=f"sso_test_ldap_link_{suffix}@example.org",
+        hashed_password=get_password_hash(PASSWORD),
+        is_active=True,
+        is_approved=True,
+        role="student",
+    )
+    db_session.add(student)
+    db_session.commit()
+    db_session.refresh(student)
+
+    monkeypatch.setattr(
+        ldap_auth,
+        "authenticate",
+        lambda *args, **kwargs: _identity(email=student.email),
+    )
+    refused = client.post(
+        f"/api/auth/sso/ldap/{provider['id']}/login",
+        json={"username": "linked", "password": "secret"},
+    )
+    assert refused.status_code == 400
+    assert (
+        db_session.query(ExternalIdentity)
+        .filter(ExternalIdentity.user_id == student.id)
+        .count()
+        == 0
+    )
+    # The local account keeps its password: nothing was taken over.
+    db_session.refresh(student)
+    assert student.password_login_disabled in (False, None)
+
+
+def test_ldap_links_by_email_only_when_an_admin_opts_in(
+    client, db_session, monkeypatch
+):
+    headers = _admin(client, db_session)
+    provider = _ldap_provider(
+        client, headers, config={"link_existing_by_email": True}
+    )
+    suffix = _suffix()
+    student = User(
+        username=f"sso_test_ldap_optin_{suffix}",
+        email=f"sso_test_ldap_optin_{suffix}@example.org",
         hashed_password=get_password_hash(PASSWORD),
         is_active=True,
         is_approved=True,
@@ -608,7 +650,12 @@ def test_saml_acs_router_accepts_real_signed_assertion(
     headers = _admin(client, db_session)
     key_pem, cert_pem = _make_keypair()
     created = _saml_provider(
-        client, headers, config={"idp_x509_cert": cert_pem}
+        client,
+        headers,
+        # An earlier test leaves an account at saml.router@example.org. Linking
+        # an existing account by email is opt-in for SAML, so ask for it here;
+        # the default is pinned by test_identity_providers.py.
+        config={"idp_x509_cert": cert_pem, "link_existing_by_email": True},
     )
     provider = (
         db_session.query(IdentityProvider)

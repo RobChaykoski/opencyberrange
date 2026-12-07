@@ -212,7 +212,9 @@ def provision_or_link_external_user(
                 "An administrator account already uses this email. "
                 "Contact an administrator to link it explicitly."
             )
-        link_existing = bool(config.get("link_existing_by_email", True))
+        link_existing = bool(
+            config.get("link_existing_by_email", provider.kind == "oidc")
+        )
         if not link_existing or not identity.email_verified:
             raise SSOError(
                 "An account with this email already exists. "
