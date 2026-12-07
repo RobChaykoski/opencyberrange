@@ -560,10 +560,16 @@ def _check_isolation(
         networks = (container.get("NetworkSettings") or {}).get("Networks") or {}
         for network_name in networks:
             lowered = network_name.lower()
-            if any(item in lowered for item in forbidden_lower):
-                problems.append(f"{short}: attached to forbidden network {network_name}")
-            if not (network_name.startswith(f"{project}_") or network_name == project):
-                problems.append(f"{short}: attached to non-project network {network_name}")
+            is_project = network_name.startswith(f"{project}_") or network_name == project
+            # Forbidden names describe shared platform networks. A lab's own
+            # compose network is namespaced by the project, and the project
+            # name carries the lab slug, so `...-database-credentials_default`
+            # must not match the `database` rule.
+            if not is_project:
+                if any(item in lowered for item in forbidden_lower):
+                    problems.append(f"{short}: attached to forbidden network {network_name}")
+                else:
+                    problems.append(f"{short}: attached to non-project network {network_name}")
         bindings = (host_config.get("PortBindings") or {})
         for container_port, hosts in bindings.items():
             for host in hosts or []:

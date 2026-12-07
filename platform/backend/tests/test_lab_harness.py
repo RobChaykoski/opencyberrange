@@ -150,3 +150,32 @@ def test_pending_health_distinguishes_starting_unhealthy_and_none(monkeypatch):
 
     monkeypatch.setattr(harness, "_run", lambda *a, **k: Result("none\n"))
     assert harness._pending_health(containers) == ([], [])
+
+
+def test_isolation_ignores_lab_slug_words_in_its_own_network():
+    """A lab slug may contain a forbidden word without violating isolation.
+
+    Regression: metasploit-2-2-database-credentials owns
+    ``<project>_default``, and the old substring check matched ``database`` in
+    the project name.
+    """
+
+    project = "ocr-harness-metasploit-2-2-database-credentials-1-123"
+    forbidden = ["control-plane", "database", "other-learners"]
+    own = {
+        "Config": {"Labels": {"com.docker.compose.service": "target"}},
+        "HostConfig": {},
+        "NetworkSettings": {"Networks": {f"{project}_default": {}}},
+    }
+    shared = {
+        "Config": {"Labels": {"com.docker.compose.service": "target"}},
+        "HostConfig": {},
+        "NetworkSettings": {"Networks": {"database": {}}},
+    }
+
+    assert harness._check_isolation([own], project, forbidden).passed
+
+    blocked = harness._check_isolation([shared], project, forbidden)
+    assert not blocked.passed
+    assert "forbidden network database" in blocked.detail
+

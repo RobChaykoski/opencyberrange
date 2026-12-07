@@ -2656,7 +2656,7 @@
       "sha256": "47f9b084a529c6ef0460cdb0895f0b90d3adf18c6c37ecf97b4f34bfabe952cf"
     },
     "scripts/lab_harness.py": {
-      "sha256": "2e623935f268244e7aa1a4b55cb70cf3439d8ca2ba8640d125d24a26692bbaf8"
+      "sha256": "f2afa914419a3a5acbbecffa98055a12785f203c37dd67b31ba8624cd0f4b1a9"
     },
     "scripts/pilot-metrics.py": {
       "sha256": "848fe80351fa862b50bcf0868ca60836d9567cf4c53e7f1e9853ea0fa43ad76b"
