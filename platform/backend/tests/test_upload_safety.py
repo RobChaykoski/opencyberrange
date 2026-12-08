@@ -166,8 +166,21 @@ def _zip(files):
     return buffer.getvalue()
 
 
-def test_extract_sanitises_pages_before_writing(tmp_path, monkeypatch):
-    monkeypatch.setattr(workbook_builder, "DOCS_DIR", str(tmp_path))
+@pytest.fixture()
+def workbook_docs(tmp_path, monkeypatch):
+    """Point both writable roots at tmp_path.
+
+    ``extract_upload`` calls ``_ensure_dirs``, which also creates the wiki
+    output tree; leaving that at its default writes to ``/wiki_output`` and
+    fails on a CI runner.
+    """
+    docs = tmp_path / "Workbook"
+    monkeypatch.setattr(workbook_builder, "DOCS_DIR", str(docs))
+    monkeypatch.setattr(workbook_builder, "WIKI_OUTPUT", str(tmp_path / "wiki"))
+    return docs
+
+
+def test_extract_sanitises_pages_before_writing(workbook_docs):
     result = workbook_builder.extract_upload(
         _zip({"01_intro.md": "# Intro\n\n<script>steal()</script>\n"}),
         "CH_TEST",
@@ -175,13 +188,12 @@ def test_extract_sanitises_pages_before_writing(tmp_path, monkeypatch):
 
     assert result["files_extracted"] == ["01_intro.md"]
     assert result["warnings"] and "Sanitised 01_intro.md" in result["warnings"][0]
-    written = (tmp_path / "CH_TEST" / "01_intro.md").read_text(encoding="utf-8")
+    written = (workbook_docs / "CH_TEST" / "01_intro.md").read_text(encoding="utf-8")
     assert "&lt;script>" in written
     assert scan_active_content(written) == []
 
 
-def test_extract_skips_non_markdown_and_empty_pages(tmp_path, monkeypatch):
-    monkeypatch.setattr(workbook_builder, "DOCS_DIR", str(tmp_path))
+def test_extract_skips_non_markdown_and_empty_pages(workbook_docs):
     result = workbook_builder.extract_upload(
         _zip({"01_intro.md": "# Intro\n", "payload.exe": "MZ", "02_empty.md": "   \n"}),
         "CH_TEST",
@@ -191,20 +203,18 @@ def test_extract_skips_non_markdown_and_empty_pages(tmp_path, monkeypatch):
     joined = " ".join(result["warnings"])
     assert "non-markdown" in joined
     assert "empty" in joined
-    assert not (tmp_path / "CH_TEST" / "payload.exe").exists()
+    assert not (workbook_docs / "CH_TEST" / "payload.exe").exists()
 
 
-def test_extract_writes_nothing_when_a_page_is_unsafe(tmp_path, monkeypatch):
-    monkeypatch.setattr(workbook_builder, "DOCS_DIR", str(tmp_path))
+def test_extract_writes_nothing_when_a_page_is_unsafe(workbook_docs):
     with pytest.raises(UnsafeUpload):
         workbook_builder.extract_upload(
             _zip({"01_ok.md": "# Fine\n", "02_bad.md": b"# Bad \x00\x01"}), "CH_TEST"
         )
-    assert not (tmp_path / "CH_TEST" / "01_ok.md").exists()
+    assert not (workbook_docs / "CH_TEST" / "01_ok.md").exists()
 
 
-def test_extract_rejects_too_many_entries(tmp_path, monkeypatch):
-    monkeypatch.setattr(workbook_builder, "DOCS_DIR", str(tmp_path))
+def test_extract_rejects_too_many_entries(workbook_docs, monkeypatch):
     monkeypatch.setattr(workbook_builder, "MAX_ARCHIVE_ENTRIES", 2)
     with pytest.raises(ValueError):
         workbook_builder.extract_upload(
