@@ -1705,10 +1705,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "60b3bb81093b94694924b0c25573c217dc6440734b9077ba387a4be80f464a39"
+      "sha256": "6d8a7564cf16a2ba12f47d963b74b4d29b4536d820a468449d12764105714071"
     },
     "platform/frontend/package.json": {
-      "sha256": "7a0879417c2ba9bc132295a99e1dc4cc4d8459082f8ff260ffe4739a587fe35f"
+      "sha256": "289b72cbad6eb7e6d376bf802b96989d53a8ed778d72a42dd31777011116de10"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
