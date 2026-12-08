@@ -22,7 +22,7 @@ checks still apply first. See [Export data labels](DATA-LABELS.md).
 | Course enrolment, completions, flag attempts, quiz attempts, achievements, certificates | Confidential | Institution schedule; course retention workflow | Transcript/report exports, labelled |
 | Lab sessions and container metadata | Confidential | Operationally bounded; erased with the account | Included only where the account export needs session history |
 | Cyber DNA evidence, snapshots, behaviour/interest/affinity | Restricted | Consent lifetime; deleted on revocation | Never included in an employer-facing or public export; account export carries consent state, not derived payloads |
-| Cyber GPS directions, readiness, routes | Restricted | Consent lifetime; computed on demand, no persisted cache | Not exported |
+| Career GPS directions, readiness, routes | Restricted | Consent lifetime; computed on demand, no persisted cache | Not exported |
 | Portfolio and career/report snapshots | Confidential | Consent lifetime; deleted on revocation or account erasure | Portfolio export, labelled; employer sharing is opt-in |
 | AI coach conversations, prompt context, embeddings, memory | Restricted | Consent lifetime; purge on revocation (tables activate when the feature ships) | Not exported |
 | Consent state/history, revocation proof, suppression ledger | Restricted | Account lifetime; proof audit survives under a keyed subject hash | Consent section in the account export; no deleted payload |

@@ -52,9 +52,12 @@ CONSENT_TYPES: dict[str, ConsentSpec] = {
             "Certificates and achievements",
         ),
     ),
+    # Displayed as Career GPS. The id stays `cyber_gps`: consent states,
+    # revocations, and audit rows already reference it, so renaming the id would
+    # orphan them. Only the label is user-visible.
     "cyber_gps": ConsentSpec(
         id="cyber_gps",
-        label="Cyber GPS",
+        label="Career GPS",
         description=(
             "Direction finding from evidence: gap analysis, target roles, "
             "learning routes, forecasts, and readiness scores."

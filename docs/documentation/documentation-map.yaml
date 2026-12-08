@@ -991,6 +991,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/CAREER-GPS-SCHEMA.md
+  title: Career GPS data model
+  group: architecture
+  doc_type: architecture
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/CAREER-READINESS-AND-GPS.md
   title: Career readiness and the Cybersecurity GPS
   group: curriculum
@@ -1720,31 +1745,6 @@ documents:
   title: Cyber DNA v3 — talent discovery graph
   group: curriculum
   doc_type: reference
-  audience:
-  - developer
-  classification: internal
-  lifecycle: active
-  sensitivity:
-  - none
-  review:
-    status: unreviewed
-    cadence: annual
-    last_reviewed: null
-    next_review: null
-    reviewer: null
-    approver: null
-  relevance: null
-  score: null
-  requirements: []
-  storage:
-    source: git
-    published: true
-    evidence: false
-    retention: R2
-- path: docs/CYBER-GPS-SCHEMA.md
-  title: Cyber GPS data model
-  group: architecture
-  doc_type: architecture
   audience:
   - developer
   classification: internal
@@ -4267,7 +4267,7 @@ documents:
     evidence: false
     retention: R2
 - path: docs/NAVIGATION-CONTRACT.md
-  title: Cyber GPS navigation contract
+  title: Career GPS navigation contract
   group: product
   doc_type: reference
   audience:

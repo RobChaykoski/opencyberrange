@@ -17,7 +17,7 @@ requests.
 | Unlock reasons | `/api/campaigns/{id}/labs/{slug}/access` |
 | Skills and outcomes per lab | `learning_outcomes`, `mapped_skills`, competency contracts |
 | Evidence portfolio | evidence records, `/evidence`, export with consent |
-| Cyber DNA and career direction | profile archetypes, Cyber GPS surfaces |
+| Cyber DNA and career direction | profile archetypes, Career GPS surfaces |
 | Recognition without ranking | achievements, celebration wall, opt-out |
 | Impact framing | `/impact` page |
 

@@ -138,7 +138,7 @@ if I pivot — and is documented in
 [`NAVIGATION-CONTRACT.md`](NAVIGATION-CONTRACT.md). The two share the same
 evidence and the same consent purpose; neither replaces the other. The map
 surface that will render the contract is scoped in
-[`RELEASE-6-SCOPE.md`](RELEASE-6-SCOPE.md) under Cyber GPS charts.
+[`RELEASE-6-SCOPE.md`](RELEASE-6-SCOPE.md) under Career GPS charts.
 
 
 Questions are optional. Answers are sent in the request body, used for that

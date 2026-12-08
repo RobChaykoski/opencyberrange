@@ -71,7 +71,7 @@ Cyber DNA consent still cannot read another learner's DNA, and an instructor
 with course scope still cannot read a learner's private AI transcript.
 
 Field-level output follows the same rule: career affinity is never included in
-a response when Cyber GPS/DNA consent is missing, and portfolio fields are
+a response when Career GPS/DNA consent is missing, and portfolio fields are
 omitted when portfolio sharing is revoked. The field must not leave the API and
 then be hidden by the client.
 

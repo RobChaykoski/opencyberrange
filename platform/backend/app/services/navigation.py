@@ -1,4 +1,4 @@
-"""Cyber GPS navigation contract.
+"""Career GPS navigation contract.
 
 Competencies are the nodes; roles are coordinates. This module answers four
 questions from evidence the platform already holds:

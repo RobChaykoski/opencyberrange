@@ -47,7 +47,7 @@ release:
 
 development:
   version: "5.65.16"
-  focus: "Cyber GPS charts on the navigation contract, and evidence tiers behind the confidence band"
+  focus: "Career GPS charts on the navigation contract, and evidence tiers behind the confidence band"
 
 policy:
   name: latest-supported-ga

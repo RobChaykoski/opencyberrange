@@ -38,7 +38,7 @@ ruff check app
 - Clean local test database: **908 passed, 0 failed, 0 skipped**.
 - Security configuration tests cover placeholder secrets, production
   environment, strict authorization, and WireGuard key requirements.
-- Consent tests cover explicit opt-in for Cyber DNA, Cyber GPS, and portfolio.
+- Consent tests cover explicit opt-in for Cyber DNA, Career GPS, and portfolio.
 - Password prompts (login, re-authentication, change-password, account deletion,
   admin reset, MFA disable, and the cutover gate) accept the correct password
   and reject a wrong password. Oversized, control-character, and

@@ -219,7 +219,7 @@ def test_lab(db_session):
 def auth_headers(client, db_session, test_user):
     """Bearer headers for a learner who has opted in to optional profiling.
 
-    Cyber DNA, Cyber GPS, and the professional portfolio are explicit opt-in.
+    Cyber DNA, Career GPS, and the professional portfolio are explicit opt-in.
     Most API tests exercise the post-onboarding path, so grant them here; the
     separate default-denial test proves a new learner is not profiled before
     consent.

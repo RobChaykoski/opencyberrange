@@ -15,8 +15,8 @@ System and data architecture, interfaces, schemas, and architecture decision rec
 | [Analytics event schema and Exercise Health](../../ANALYTICS-EVENT-SCHEMA.md) | `architecture` | internal | unreviewed |  | unset |
 | [API error codes](../../API-ERROR-CODES.md) | `architecture` | internal | unreviewed |  | unset |
 | [SWOCTS Cyber Range: system architecture](../../ARCHITECTURE.md) | `architecture` | internal | unreviewed |  | unset |
+| [Career GPS data model](../../CAREER-GPS-SCHEMA.md) | `architecture` | internal | unreviewed |  | unset |
 | [Charting standard](../../CHARTING.md) | `reference` | internal | unreviewed |  | unset |
-| [Cyber GPS data model](../../CYBER-GPS-SCHEMA.md) | `architecture` | internal | unreviewed |  | unset |
 | [Data dictionary](../../DATA-DICTIONARY.md) | `generated` | internal | unreviewed |  | unset |
 | [Information design: progressive disclosure](../../INFORMATION-DESIGN-PROGRESSIVE-DISCLOSURE.md) | `design` | internal | unreviewed |  | unset |
 | [Lab metadata schema](../../LAB-METADATA-SCHEMA.md) | `architecture` | internal | unreviewed |  | unset |

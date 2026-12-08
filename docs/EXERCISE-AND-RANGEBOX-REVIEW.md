@@ -76,7 +76,7 @@ Verification on **12 November 2026**:
 
 - Backend tests, Ruff, the frontend build, lab validation, links, external-image
   checks, and the supply-chain lock passed.
-- The dev deployment at `.44` served the Cyber DNA profile, the Cyber GPS signal
+- The dev deployment at `.44` served the Cyber DNA profile, the Career GPS signal
   and fading-interest panel, and the workbook reading view used for the manual
   screenshots.
 - The profile summary API returned 200 for a populated admin profile after the

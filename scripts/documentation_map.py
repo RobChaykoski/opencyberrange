@@ -264,7 +264,7 @@ KEYWORD_RULES: list[tuple[tuple[str, ...], str, str]] = [
         (
             "ARCHITECTURE", "AUTHORIZATION-SERVICE", "API-ERROR-CODES", "CHARTING",
             "DEVICE-TOPOLOGY", "DATA-DICTIONARY", "ANALYTICS-EVENT-SCHEMA",
-            "CYBER-GPS-SCHEMA", "LAB-METADATA-SCHEMA",
+            "CAREER-GPS-SCHEMA", "LAB-METADATA-SCHEMA",
         ),
         "architecture",
         "architecture",

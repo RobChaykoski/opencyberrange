@@ -24,7 +24,7 @@ How exercises, outcomes, and credentials fit together.
 | [Capstone Builder](../CAPSTONE-BUILDER.md) | Release 6 plan for competency-driven capstone generation |
 | [Instructor Analytics](../INSTRUCTOR-ANALYTICS.md) | Release 6 plan for cohort competency, lab, velocity, and drop-off dashboards |
 | [Cyber DNA](../CYBER-DNA-V3.md) | The competency evidence model |
-| [Cyber GPS schema](../CYBER-GPS-SCHEMA.md) | Career-signal schema |
+| [Career GPS schema](../CAREER-GPS-SCHEMA.md) | Career-signal schema |
 | [Skill DNA](../SKILL-DNA.md) | Skill branches and evidence |
 | [Career readiness and GPS](../CAREER-READINESS-AND-GPS.md) | Learner-facing career signals |
 | [NICE mapping](../NICE-MAPPING.md) | Workforce framework alignment |

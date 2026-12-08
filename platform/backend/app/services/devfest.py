@@ -270,7 +270,7 @@ def learner_discovery(
         "certificate": certificate,
         "next_action": next_action,
         "disclaimer": (
-            "The Cyber DNA snapshot and Cyber GPS are descriptive practice "
+            "The Cyber DNA snapshot and Career GPS are descriptive practice "
             "signals. They are not a grade, a ranking, or a prediction of "
             "employment. The event certificate records participation in this "
             "event, not a certification."

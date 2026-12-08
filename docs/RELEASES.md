@@ -36,7 +36,7 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.16` | SWOCTS Cyber Range Release 5.65.16 | Cyber GPS navigation contract (position, routes, pivot), and the Release 6 chart scope |
+| `v5.65.16` | SWOCTS Cyber Range Release 5.65.16 | Career GPS navigation contract (position, routes, pivot), and the Release 6 chart scope |
 
 Prepared 8 December 2026. See `docs/RELEASE-5.65.16-DELIVERABLES.md`.
 

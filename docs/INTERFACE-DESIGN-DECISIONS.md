@@ -120,7 +120,7 @@ without invalidating evidence or rewriting a learner's history.
 ### D13. Serious work, playful discovery
 
 **Decision:** two registers. Labs, workbooks, and tasks stay professional and
-assessed; Cyber DNA, Cyber GPS, naming, side paths, and the archive carry the
+assessed; Cyber DNA, Career GPS, naming, side paths, and the archive carry the
 curiosity and play. Neither register leaks into the other, and nothing in the
 discovery layer changes a grade. See `DISCOVERY-AND-PLAY.md`.
 

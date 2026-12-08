@@ -76,15 +76,15 @@ Your evidence is descriptive, not a grade:
 <figcaption>Cyber DNA is the learner character sheet. Branches grow with strong practice, decay slowly when a branch goes quiet, and recover when you return.</figcaption>
 </figure>
 
-The **Cyber GPS** on the profile's Careers tab shows whether your practice
+The **Career GPS** on the profile's Careers tab shows whether your practice
 signal is active or fading and names domains you have worked in before as
 fading interest signals. It is a prompt to revisit, not a ranking.
 
 <figure markdown>
 
-![Cyber GPS showing the signal badge, domain evidence, and a fading interest prompt](assets/profile-cyber-gps.png)
+![Career GPS showing the signal badge, domain evidence, and a fading interest prompt](assets/profile-cyber-gps.png)
 
-<figcaption>The Cyber GPS signal is based on completions in the last 30 days. A fading domain is a subject you have already invested in, not a failure.</figcaption>
+<figcaption>The Career GPS signal is based on completions in the last 30 days. A fading domain is a subject you have already invested in, not a failure.</figcaption>
 </figure>
 
 Use the workbook to build the habit; use the platform evidence to see the

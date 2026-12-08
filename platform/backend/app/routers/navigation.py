@@ -1,4 +1,4 @@
-"""Cyber GPS navigation endpoints.
+"""Career GPS navigation endpoints.
 
 The contract answers "where am I, what can I reach, how do I get there, and what
 if I pivot" from competency evidence. It is consent-gated on the same purpose as

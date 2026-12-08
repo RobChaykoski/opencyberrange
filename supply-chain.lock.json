@@ -73,19 +73,19 @@
       "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
     },
     "docs/DISCOVERY-AND-PLAY.md": {
-      "sha256": "a65b9c1c00db5eaa081f0cb915d4d15d809ea4ea62d1ccfa8f44136dea363473"
+      "sha256": "c70de25b49c46c80605cb7040cb3b7a95bee68636d86a5dcc913f18d77202965"
     },
     "docs/FIRST-15-MINUTES.md": {
       "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
     },
     "docs/GRADUATION-AND-CONTRIBUTION.md": {
-      "sha256": "8511820b11e09e35455bf2e9d651344938f9c6af1470bed4eb70a612ca6af7e2"
+      "sha256": "e91038a3a43224a73c1768eb5f4b6f5d076c2f5388d3b1b319708478e7f6153c"
     },
     "docs/INCLUSIVITY-SAFETY-AUDIT.md": {
       "sha256": "cd613cdb36d890d4ce96786a37422062554a68bd5c6c2a12753fdd5a8e6fa5ee"
     },
     "docs/INTERFACE-DESIGN-DECISIONS.md": {
-      "sha256": "372d508c8c9a97df98f72a3fcd3632d48930e9de9e88dd939e5e2012a1a022ab"
+      "sha256": "1a45ab7ed9521c4b6fabc957b975175dc173474eaf44d961f1da4b80ec03b8e3"
     },
     "docs/JOURNEY-TICKETS.md": {
       "sha256": "05c902b2b3eb641955bc7a760b5f8c975b9187ae94bcf6b94dd3fb4a34b5bc9f"
@@ -97,7 +97,7 @@
       "sha256": "4bafd3133d338dec643e92315ae6ac0e300a9c4b665494af660d5977b1e51dc7"
     },
     "docs/LEARNING-JOURNEY-VISION.md": {
-      "sha256": "58731c038a0487f6c2ff26a8830ba819bc525e9b97886941ef587a8432125e6d"
+      "sha256": "8959dd15ecd0f99abac889915d62063f17688a188b941e5e8eaf8f33a8769825"
     },
     "docs/PILOT-2-CHECKLIST.md": {
       "sha256": "a3f00dffa30317e49c2d2b40b5c6a7d7a15131341ca8721dfe3a999d2dea87b7"
@@ -406,7 +406,7 @@
       "sha256": "808e2a907f1956fc8d03ef4b3330472d3304954f7ff01111cf704e097e66605f"
     },
     "platform/backend/app/consent/registry.py": {
-      "sha256": "5c996e3bae5212e42632d9bb64d34ce87033a67383a17622c2863f6329972322"
+      "sha256": "e1a9434d4ead65939c5ccd4c4d7a2bff1839b9bf78cc93545846948bbcd58a08"
     },
     "platform/backend/app/consent/router.py": {
       "sha256": "22f3cb794883b8d1c9183f3adab9698c3018a6b33075de7e7182c293bf50351b"
@@ -652,7 +652,7 @@
       "sha256": "c5668d0a83acba2ca2991b247f35b81344c4cdded141d5a547e418f2d938ce7d"
     },
     "platform/backend/app/data/devfest-2027.yaml": {
-      "sha256": "4fdf7a9c720794dbe42be5dafdb050c6b96025d82565fc746844dc264e01b466"
+      "sha256": "fb184dcad496ac122d6ac2a475b7f59301819efa1d5b27c9d2e59d3941f646ec"
     },
     "platform/backend/app/data/dfir-datasets/README.md": {
       "sha256": "1d5a3343382e1c4d04e1d82628eb5992707c15c043807fbb55d144ec69225016"
@@ -985,7 +985,7 @@
       "sha256": "5d58b3be4104644daca94e11a6042709841abb7dd5ee53df8a50076c23bb17ab"
     },
     "platform/backend/app/routers/navigation.py": {
-      "sha256": "4b01fa7568a5f51737ff84de0585e8b5df49c9722e9add6662fc835786b22bf0"
+      "sha256": "7a40f5277be266becb08c02f8cad26ac162f863cfe307e1cdbb95b507cc1ab48"
     },
     "platform/backend/app/routers/nice.py": {
       "sha256": "5c1cb6aaefdc66fcd6e8a61fbc3490c727101209b3c678287a106e2cac3376b9"
@@ -1129,7 +1129,7 @@
       "sha256": "6ac83ac89324ecc5dbab0fa64a5cc81fe2623d3471edfb3f370a56ac37b17386"
     },
     "platform/backend/app/scripts/seed_devfest_event.py": {
-      "sha256": "30cd564c608ec9e2250c7e96d2ed2706fae389cd097568d818d6420569d47a54"
+      "sha256": "8da04ebdb86b2c85f79186de70a0e9c241855515e97449a6d35a3a2787287525"
     },
     "platform/backend/app/scripts/seed_dna_fixtures.py": {
       "sha256": "930f463c99476d0b5e21d74f65f76cb7107352a63ce6efe3c2d1f4371a73a2d2"
@@ -1183,7 +1183,7 @@
       "sha256": "bed387e4889735e5b7debe8a120377bddbb38abf5f7e5c8ef56d6f5bbb3555a2"
     },
     "platform/backend/app/security/permissions.yaml": {
-      "sha256": "8df4a537d137d826dbad3e333c09a02ac87a8ec281cf40c1dc3767b418ca0404"
+      "sha256": "45ee15ffea908a0f999dd67d8f7c11956f459a67eb109f8ecb4da9be0b0b16c7"
     },
     "platform/backend/app/security/policy.py": {
       "sha256": "10c678ff596a6d0766614e1b4055c8ec178a450d206270ce5aa423aa7d4e63ca"
@@ -1333,7 +1333,7 @@
       "sha256": "fd4f7b00d693bd2ed7ff2d5bd4d2ae02a68009c3da14db3782e8968d6ef30193"
     },
     "platform/backend/app/services/devfest.py": {
-      "sha256": "c19ea6197a2e34085f29fbee7472b39aa5102786afe8e67c33d54f627687447a"
+      "sha256": "eececcf3d85fdce6d9dc4a8f904930e5d675213c671e6c8ab774133cb871d312"
     },
     "platform/backend/app/services/dna_events.py": {
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
@@ -1471,7 +1471,7 @@
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
     },
     "platform/backend/app/services/navigation.py": {
-      "sha256": "32ceadbf49e8340bb0ea8cf93fbcf7a63019108f1446ecf4c8bed2662398e17c"
+      "sha256": "3fd3e010ec339e2dc14d2f884cf013541f3aa03eb4512072b684f4faa5776797"
     },
     "platform/backend/app/services/network_access.py": {
       "sha256": "efbb8e60875b480e4708dda40dbf28a7e8c16ee9e15b021defecf17198c5aa25"
@@ -2722,7 +2722,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "80d98a2dc9010524416d8204e51ee4163db392f0c17415393cf77620ddb89d0e"
+      "sha256": "3f641493763eea1c250cc01b642ba56033209b7cec46c0a5420c55298bea3229"
     }
   },
   "generator": "scripts/supply_chain.py",

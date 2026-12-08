@@ -128,7 +128,7 @@ production.** Platform
   (`0/139` for the new persona, `17/139` and `12%` for the experienced
   persona). The dashboard course matrix, course card, and course page all show
   the same course-context completion (`1/8`, `13%`).
-- A zero-evidence learner sees five profile tabs, no Cyber GPS/Portfolio tab,
+- A zero-evidence learner sees five profile tabs, no Career GPS/Portfolio tab,
   no zero-evidence career affinity, and the neutral “Your first class” copy.
   The Learning record shows a start message plus **Show all 12 tracks** instead
   of a wall of every empty level.
@@ -233,7 +233,7 @@ screenshots captured on 12 November 2026.**
 - **Backend:** `skill_momentum.py` and `career_explorer.py` add the derived
   Momentum and Career Atlas layers without changing Cyber DNA `2026.14`. The
   surfaces are gated by `advanced_dna_insights_enabled` (default off).
-- **Frontend:** the Profile **Careers** tab (Cyber GPS and Career Atlas), the
+- **Frontend:** the Profile **Careers** tab (Career GPS and Career Atlas), the
   Momentum panel, branch progress rings, node unlock states, the Canada/US
   salary lens, and the role ladder.
 - **Live capture:** `Manual-Lite/02_Student_Guide/img/profile-cyber-dna.png`,

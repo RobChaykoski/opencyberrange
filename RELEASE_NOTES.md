@@ -78,7 +78,7 @@ existing startup schema step.
   own last practice date, the profile reports a 40-hour continuing-education
   target and a 30-day trend, and spider-chart points grow with evidence
   strength.
-- **Cyber GPS signal.** The GPS shows an active or fading practice signal and
+- **Career GPS signal.** The GPS shows an active or fading practice signal and
   names quiet domains as fading interest signals.
 - **RangeBox workspace.** Stream-quality presets, Ctrl+Alt+Del, native
   fullscreen, flag capture, a text-only file guard, a pop-out window, and an

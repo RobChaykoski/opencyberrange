@@ -2,7 +2,7 @@
 
 Date: 8 December 2026
 
-A feature patch. It ships the Cyber GPS navigation contract — position, routes,
+A feature patch. It ships the Career GPS navigation contract — position, routes,
 and pivot analysis over competency evidence — and records the Release 6 chart
 surface that will render it. No existing behaviour changes.
 
@@ -44,14 +44,14 @@ similar-learner recommendations — with the data each needs.
 
 ## Release 6 scope
 
-`docs/RELEASE-6-SCOPE.md` now scopes the **Cyber GPS charts (6.1)** as pillar 8:
+`docs/RELEASE-6-SCOPE.md` now scopes the **Career GPS charts (6.1)** as pillar 8:
 position map, route chart, transfer chart, and the constellation. The rules
 attached to them: 2D first on the existing ECharts chunk, 3D opt-in and lazily
 imported behind a bundle gate, fog as emphasis rather than access, unmeasured
 stays visible as unmeasured, and no single composite reliability score until
 route outcomes exist to calibrate against.
 
-The two existing GPS documents (`CYBER-GPS-SCHEMA.md`,
+The two existing GPS documents (`CAREER-GPS-SCHEMA.md`,
 `CAREER-READINESS-AND-GPS.md`) now distinguish the direction finder from the
 navigation contract, so the two are not confused for one another.
 

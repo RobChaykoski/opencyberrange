@@ -54,7 +54,7 @@ Result:
   `3-1-rangebox-log-detective`, `4-1-devfest-community-portal`.
 - Prerequisites changed to the single skill chain described above.
 
-Why this does not change Cyber DNA or Cyber GPS:
+Why this does not change Cyber DNA or Career GPS:
 
 - DNA affinity uses the lab `category` and track slug. Categories are unchanged,
   and neither the old nor the new track slug is in an affinity track set.

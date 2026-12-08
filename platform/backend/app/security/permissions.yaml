@@ -555,14 +555,14 @@ permissions:
     read_only: false
     break_glass: false
   gps.disable:
-    description: "Disable own Cyber GPS"
+    description: "Disable own Career GPS"
     category: "privacy"
     sensitivity: medium
     scope: self
     read_only: false
     break_glass: false
   gps.generate:
-    description: "Generate own Cyber GPS view"
+    description: "Generate own Career GPS view"
     category: "privacy"
     sensitivity: medium
     scope: self
@@ -576,7 +576,7 @@ permissions:
     read_only: false
     break_glass: true
   gps.view.self:
-    description: "View own Cyber GPS"
+    description: "View own Career GPS"
     category: "privacy"
     sensitivity: medium
     scope: self

@@ -1647,7 +1647,7 @@ Admin → Users when convenient.
 - `OCR_DEPLOYMENT_MODE=production`.
 - `OCR_AUTHZ_STRICT=true`.
 - WireGuard encryption key is set.
-- Cyber DNA, Cyber GPS, and portfolio consent defaults are **false** (opt-in).
+- Cyber DNA, Career GPS, and portfolio consent defaults are **false** (opt-in).
 - API docs remain disabled (`enable_api_docs=false`).
 
 ## 5.17.2 fix

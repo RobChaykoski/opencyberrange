@@ -232,7 +232,7 @@ Commands and the full runbook are in
 
 - Every request to a derived-data API passes through
   `app/consent/middleware.py` before its service is called. The path matrix maps
-  Cyber DNA, Cyber GPS, portfolio snapshots/sharing, AI coaching, and research
+  Cyber DNA, Career GPS, portfolio snapshots/sharing, AI coaching, and research
   APIs to their consent domain. Routers retain their own checks as defense in
   depth, but no service is expected to implement its own consent decision.
 - A missing or invalid token passes through to the normal authentication

@@ -9,7 +9,7 @@ LEARNER
   │
   ▼
 OPEN CYBER RANGE GRADUATE
-  │  certificate · transcript · portfolio · Cyber GPS report · graduate badge
+  │  certificate · transcript · portfolio · Career GPS report · graduate badge
   ▼
 CHOOSE YOUR NEXT PATH
   ├── Practitioner   ├── Specialist   ├── Builder   ├── Mentor   └── Researcher
@@ -35,10 +35,10 @@ badge, graduate archive entry.
 - What challenged you most?
 - Where do you want to grow next?
 
-The reflection is the first Cyber GPS data point and part of the learner's
+The reflection is the first Career GPS data point and part of the learner's
 evidence, not telemetry.
 
-## Stage 2 — Cyber GPS assessment
+## Stage 2 — Career GPS assessment
 
 Derived only from verified work: completed labs, topics explored, reflections,
 challenge preferences, and contribution history. Output is a short list of
@@ -164,7 +164,7 @@ real even though web, malware, and OT remain.
 |---|---|---|
 | Certificate, badge, portfolio | certificates, achievements, evidence | one graduation event that ties them together |
 | Narrative | evidence, reflection (planned) | template citing verified work |
-| Cyber GPS | Cyber DNA, Career GPS | completion-triggered report |
+| Career GPS | Cyber DNA, Career GPS | completion-triggered report |
 | Advanced missions | campaigns, capstones | mission format beyond single labs |
 | Contribution | issue reporting (planned), reviews | workflow, credit, and archive entry |
 | Builder | Exercise Studio, capstone builder | apprentice → builder progression |
@@ -174,7 +174,7 @@ real even though web, malware, and OT remain.
 
 - **Pilot 2:** copy only. No completion message may tell a learner they are
   finished with cybersecurity.
-- **Release 7:** graduation page (Stage 1), Cyber GPS report, archive timeline,
+- **Release 7:** graduation page (Stage 1), Career GPS report, archive timeline,
   path selection.
 - **Later:** advanced missions, builder and mentor workflows, contribution
   credit, research path.

@@ -17,7 +17,7 @@ event:
     - Discover how cybersecurity actually works
     - Experience several cybersecurity disciplines
     - Generate a Cyber DNA profile
-    - Receive Cyber GPS recommendations
+    - Receive Career GPS recommendations
     - Earn an exclusive DevFest Cyber Discovery certificate
     - Keep a permanent Career DNA profile in OpenCyberRange
   certificate:
@@ -32,7 +32,7 @@ event:
       During this event, the participant demonstrated foundational competencies
       across cyber investigation, digital forensics, network analysis, open
       source intelligence, AI security, and career discovery. Cyber DNA and
-      Cyber GPS profiles were generated to guide future development within the
+      Career GPS profiles were generated to guide future development within the
       cybersecurity profession. This certificate is issued exclusively for the
       2027 GDG Windsor DevFest event and cannot be earned through any other
       OpenCyberRange activity.
@@ -220,7 +220,7 @@ top_concepts:
 outputs:
   learner:
     - Cyber DNA snapshot
-    - Cyber GPS report with a primary path and next workbooks
+    - Career GPS report with a primary path and next workbooks
     - Certification suggestions
     - Exclusive DevFest certificate
     - Permanent Career DNA profile

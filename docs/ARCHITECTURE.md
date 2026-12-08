@@ -182,7 +182,7 @@ and [Security event store](SECURITY-EVENTS.md).
 | Topology node → lab | Extra `/29` links inside the protected `10.128.0.0/9` range; no host network, bind mounts, or Docker socket; only `NET_ADMIN`/`NET_RAW` |
 | Wiki build → runtime | Builder writes to a volume; frontend mounts it read-only |
 | Survey consent | Explicit opt-in, versioned statement, append-only consent history |
-| Derived-data APIs | Central consent middleware maps Cyber DNA, Cyber GPS, portfolio, AI coach, sharing, and research paths to a consent domain; revoked or purging domains fail closed |
+| Derived-data APIs | Central consent middleware maps Cyber DNA, Career GPS, portfolio, AI coach, sharing, and research paths to a consent domain; revoked or purging domains fail closed |
 | Consent revocation | Suppression proof written before the lock; all purge targets for one revocation run in one transaction; verification at 0h/24h/7d; restore sweep re-applies the ledger |
 | Authorization | Role grants plus deny-by-default resource policy for self, course, shared, and read-only access |
 | Password policy → HIBP (optional) | Admin opt-in; only the first five SHA-1 characters leave the server; 3-second timeout, fail-open, no password or full hash logged or stored |

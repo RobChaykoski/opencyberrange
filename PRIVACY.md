@@ -11,7 +11,7 @@ notice and the technical controls govern; this page only orients you.
   password), optional MFA secret, session and refresh-token records.
 - **Learning:** course membership, lab sessions, completions, quiz attempts,
   hints, achievements, certificates, and workbook state.
-- **Optional profiling:** Cyber DNA, Cyber GPS, and the professional portfolio
+- **Optional profiling:** Cyber DNA, Career GPS, and the professional portfolio
   are **explicit opt-in**. They default to not granted and are not processed
   until the learner consents.
 - **Security and audit:** sign-in and administrative events, consent changes,

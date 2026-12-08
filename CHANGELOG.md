@@ -1959,7 +1959,7 @@ practice, programme analytics, and migrations `0054`–`0058`.
 - SSO and LTI auto-provisioned accounts start private. A first-login privacy
   acknowledgement links to a new plain-language youth notice.
 - The privacy notice, in-app privacy page, and student manual now correctly say
-  Cyber DNA, Cyber GPS, and the professional portfolio are off until opted in.
+  Cyber DNA, Career GPS, and the professional portfolio are off until opted in.
 
 ### LTI 1.3
 
@@ -2554,7 +2554,7 @@ This is a patch release for the production NICE review action; the training-stac
   fails startup.
 - **WireGuard key requirement:** production and VPN-enabled deployments now
   refuse startup without `WG_ENCRYPTION_KEY`. The old warning was not enough.
-- **Opt-in profiling:** Cyber DNA, Cyber GPS, and the professional portfolio
+- **Opt-in profiling:** Cyber DNA, Career GPS, and the professional portfolio
   now default to **not granted**. A learner must opt in before those surfaces
   process or display derived data.
 - **Lab outcomes contract:** `platform/backend/app/data/lab-outcomes.yaml`
@@ -2851,7 +2851,7 @@ This is a patch release for the production NICE review action; the training-stac
   require 8. The data is personal and never ranked.
 - Surfaced Cyber DNA and Career GPS in the sidebar and on the sign-in preview.
 - Documented the four-layer model and the anti-gaming/privacy rules in
-  `docs/CYBER-GPS-SCHEMA.md`.
+  `docs/CAREER-GPS-SCHEMA.md`.
 
 ### User manual
 - Regenerated every manual screenshot from the current Release 5 interface:
@@ -3450,7 +3450,7 @@ the privacy, accessibility, and API-exposure corrections.
 - The institution sign-in panel is a labelled section with a heading, visible
   directory-field labels, per-provider accessible button names, error
   associations, `aria-busy` state, and visible focus styles.
-- Cyber DNA and Cyber GPS use one scale (`/99` for DNA), an accessible
+- Cyber DNA and Career GPS use one scale (`/99` for DNA), an accessible
   "How this is calculated" disclosure, and a zero-evidence start card instead of
   an empty radar chart. Career GPS labels each family's evidence band.
 
@@ -3475,7 +3475,7 @@ the privacy, accessibility, and API-exposure corrections.
   dashboard course matrix, course card, course detail, and profile all use the
   same enrolment-aware completion rule. The course-card percentage rounds
   half-up so it matches the course page.
-- New learners see an evidence-first profile: five tabs, no Cyber GPS or
+- New learners see an evidence-first profile: five tabs, no Career GPS or
   Portfolio tab, no zero-evidence career affinity, and a progress-only Learning
   record with **Show all tracks** for the rest.
 - Experienced learners can focus the profile on a course, track, certification,
@@ -3657,7 +3657,7 @@ These five priorities are Professional 2.0 and Enterprise 3.0 only. See
 - The public `signals` payload is JSON-safe, so a populated profile no longer
   returns 500 on serialization.
 
-### Cyber GPS signal
+### Career GPS signal
 - The GPS shows an active or fading practice signal from completions in the last
   30 days. Active domains shimmer; quiet domains fade and appear as **fading
   interest signals** with a prompt to revisit.

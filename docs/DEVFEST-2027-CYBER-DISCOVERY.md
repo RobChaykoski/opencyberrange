@@ -13,7 +13,7 @@ Status: **planning** (12 November 2026). The machine-readable plan is
 
 A six-hour, beginner-friendly experience for beginning-cybersecurity students, college
 students, developers, IT professionals, and career changers. It is not a CTF.
-It is a career-discovery day built on the Career DNA and Cyber GPS layers already
+It is a career-discovery day built on the Career DNA and Career GPS layers already
 in the platform.
 
 ## What makes it different
@@ -24,7 +24,7 @@ Most events teach people to solve challenges. This event helps them answer:
    forensics, OSINT, and AI security.
 2. **What kind of cybersecurity?** — four career pathways in the afternoon.
 3. **What am I naturally good at?** — a Cyber DNA snapshot from the evidence.
-4. **What should I do next?** — a Cyber GPS report with next workbooks and
+4. **What should I do next?** — a Career GPS report with next workbooks and
    certification suggestions.
 5. **How has my identity changed?** — a permanent profile that grows at future
    events.
@@ -63,7 +63,7 @@ snapshot is descriptive: it shows where practice is concentrated, not a grade.
 | OT Security Analyst | A water treatment anomaly. | OT-001, OT-006, OT-011 |
 | AI Security Analyst | An AI application exposes company data. | AI-005, AI-007, AI-010 |
 
-The afternoon output is a **Cyber GPS report**: a primary path, a readiness
+The afternoon output is a **Career GPS report**: a primary path, a readiness
 percentage, recommended OpenCyberRange workbooks, and certification suggestions.
 Readiness is a curriculum-coverage estimate, not a hiring prediction.
 

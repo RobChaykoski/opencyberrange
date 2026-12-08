@@ -1,4 +1,4 @@
-"""The Cyber GPS navigation contract.
+"""The Career GPS navigation contract.
 
 Pure-function tests pin the semantics that make the contract trustworthy:
 unmeasured is not zero, weights renormalise instead of a missing factor counting

@@ -217,7 +217,7 @@ unshared DNA breakdown through a profile or DNA endpoint.
 - Confirm the public portfolio projection never joins coaching notes or VPN
   peers; keep those in instructor-only responses.
 
-## 9. Cyber GPS: data sources, access, cold start, and query shape
+## 9. Career GPS: data sources, access, cold start, and query shape
 
 **Verified controls**
 
@@ -243,7 +243,7 @@ unshared DNA breakdown through a profile or DNA endpoint.
   500.
 - Keep the GPS consent gate in front of every new GPS/role-readiness route.
 
-## 10. Lab access, course locks, and Cyber GPS links
+## 10. Lab access, course locks, and Career GPS links
 
 **Verified controls**
 
@@ -266,7 +266,7 @@ unshared DNA breakdown through a profile or DNA endpoint.
 - `v-html` appears only in `TrackDetail.vue`, `ExerciseBrief.vue`, and
   `TicketPanel.vue`, and each call goes through the DOMPurify wrapper in
   `src/utils/markdown.js`.
-- Cyber GPS, profile, and Celebration Wall views use mustache interpolation for
+- Career GPS, profile, and Celebration Wall views use mustache interpolation for
   names, labels, and track text.
 - Inline SVG is authored markup, not user content.
 - The UI smoke and accessibility kits cover mobile and desktop viewports.

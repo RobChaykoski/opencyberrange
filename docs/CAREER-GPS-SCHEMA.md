@@ -1,4 +1,4 @@
-# Cyber GPS data model
+# Career GPS data model
 
 The career-guidance layer separates four questions so the recommendation logic
 can change without rewriting learner history:
@@ -103,7 +103,7 @@ destinations, an ordered gap list with one lab per gap, and a four-factor pivot
 (competency, evidence, experience, path synergy) with the weights actually
 applied. Calibration is declared unavailable rather than estimated, because this
 deployment has no completed-route history. The chart surface that consumes the
-contract is scoped in `RELEASE-6-SCOPE.md` under Cyber GPS charts.
+contract is scoped in `RELEASE-6-SCOPE.md` under Career GPS charts.
 
 ## Privacy and anti-gaming rules
 

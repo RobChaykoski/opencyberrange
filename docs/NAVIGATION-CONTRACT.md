@@ -1,4 +1,4 @@
-# Cyber GPS navigation contract
+# Career GPS navigation contract
 
 Status: **v1.0, implemented.** Two read-only endpoints over competency evidence.
 The map rendering (2D or 3D) is a separate layer that consumes this contract.

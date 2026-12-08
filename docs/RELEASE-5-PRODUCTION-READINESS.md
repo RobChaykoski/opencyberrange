@@ -201,7 +201,7 @@ Community / Academic release and the one-way cutover is complete.
   returns `5.17.1`; `/health` returns 200; 191 labs registered.
 - Production guards verified: `ENVIRONMENT=production`,
   `OCR_DEPLOYMENT_MODE=production`, `OCR_AUTHZ_STRICT=true`, WireGuard key set.
-- Consent defaults verified: Cyber DNA, Cyber GPS, and portfolio are opt-in
+- Consent defaults verified: Cyber DNA, Career GPS, and portfolio are opt-in
   (`default_granted=false`).
 - Admin release status reports **Up to date** against `v5.17.1`.
 - This is a code deployment. Database `deployment_mode` remains `development`

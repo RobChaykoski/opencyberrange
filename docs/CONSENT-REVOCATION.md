@@ -7,7 +7,7 @@ survive a backup restore or event replay.
 
 ## Privacy Rule #1
 
-No service may consume Cyber DNA, Cyber GPS, AI coaching, analytics, research,
+No service may consume Cyber DNA, Career GPS, AI coaching, analytics, research,
 or portfolio-sharing APIs unless consent has been validated by shared
 middleware. Services are prohibited from implementing their own consent logic.
 

@@ -42,7 +42,7 @@ Commissioner of Canada.
   free-text comments, and research responses only where the learner has opted
   in.
 - **Derived learning intelligence:** Cyber DNA competency evidence and
-  snapshots, Cyber GPS direction views, career affinity, recommendation history,
+  snapshots, Career GPS direction views, career affinity, recommendation history,
   and professional-portfolio snapshots. These are optional and are removed when
   the matching consent is revoked. Completions, attempts, transcripts,
   certificates, and achievements are educational records and remain.
@@ -145,7 +145,7 @@ blanket agreement:
 | Consent | What it enables | Default |
 |---|---|---|
 | Cyber DNA | competency evidence, behaviour/interest profiles, affinity signals, DNA snapshots | off — explicit opt-in |
-| Cyber GPS | direction finding, learning routes, gap analysis, readiness views | off — explicit opt-in |
+| Career GPS | direction finding, learning routes, gap analysis, readiness views | off — explicit opt-in |
 | Professional portfolio | stored portfolio and career/report snapshots | off — explicit opt-in |
 | Portfolio sharing | employer/public share links and public profiles | off |
 | AI coach | AI conversations, prompt context, embeddings, memory | off |

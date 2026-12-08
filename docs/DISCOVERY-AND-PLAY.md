@@ -6,7 +6,7 @@ OpenCyberRange has two registers, and they must not leak into each other:
 
 - **Work** — labs, workbooks, tasks, evidence. Professional language, real
   scenarios, assessed. `PROFESSIONAL-SCENARIO-STANDARD.md`.
-- **Discovery** — Cyber DNA, Cyber GPS, identity names, the archive, career
+- **Discovery** — Cyber DNA, Career GPS, identity names, the archive, career
   exploration, side paths. Curious, playful, learner-owned. This page.
 
 A learner should be able to be a careful analyst in the lab and an explorer in
@@ -17,7 +17,7 @@ their profile without either feeling false.
 | Surface | What it does | What it must not do |
 |---|---|---|
 | Cyber DNA | Reflects demonstrated strengths back as an identity the learner can recognise | Rank people, or claim a strength without evidence |
-| Cyber GPS | Suggests directions and roles to explore | Prescribe a career, or promise employability |
+| Career GPS | Suggests directions and roles to explore | Prescribe a career, or promise employability |
 | Naming | Lets the learner name their journey, path, or archive entry | Impose a label they did not choose |
 | Side paths | Short, low-stakes explorations outside the main pathway | Gate required learning behind them |
 | Archive | Long-horizon story of what they preserved, built, and passed on | Inflate or invent contributions |

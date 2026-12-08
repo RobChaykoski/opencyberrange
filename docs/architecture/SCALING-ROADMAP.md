@@ -107,7 +107,7 @@ a long flat list.
 | Copy and interpolation | Some IPs and commands are copyable | Interpolate target IP/host/port from the active session; add copy buttons everywhere |
 | Command palette and onboarding | Sidebar navigation and a first-run tour exist | Add `Ctrl/Cmd+K` and a 3-step first-lab tour |
 | Cyber DNA explainability | Every dimension returns evidence and a next step | Surface the evidence in a tooltip on the radar and a cold-start baseline |
-| Cyber GPS action cards | GPS returns directions and next steps | Turn the top three into launch cards with minutes, points, and trait impact |
+| Career GPS action cards | GPS returns directions and next steps | Turn the top three into launch cards with minutes, points, and trait impact |
 | Celebration Wall polish | Milestone-driven, no free text, opt-out filters | Add batching, privacy preview, and cohort/certificate/first-blood filter pills |
 | Certificate and VPN UX | Certificate verification and VPN config exist | Add a QR code, last-handshake status, and key regeneration |
 | Instructor reports | Live sessions and analytics exist; `scripts/lab_friction_report.py` ranks completion, failed-flag, and hint rates | Add the in-UI live matrix and LMS CSV export |

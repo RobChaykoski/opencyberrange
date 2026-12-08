@@ -23,7 +23,7 @@ EVENT_NAME = "GDG Windsor DevFest 2027 Cyber Discovery Experience"
 EVENT_DESCRIPTION = (
     "A six-hour Cyber Discovery Experience powered by OpenCyberRange and "
     "SWOCTS. Investigate four disciplines, explore four career pathways, and "
-    "receive a Cyber DNA snapshot, a Cyber GPS report, and an exclusive "
+    "receive a Cyber DNA snapshot, a Career GPS report, and an exclusive "
     "event certificate."
 )
 LAB_SLUGS = (

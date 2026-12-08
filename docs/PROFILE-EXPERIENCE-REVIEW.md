@@ -75,11 +75,11 @@ certification list.
 
 ### I would not like
 
-1. **Career judgments before evidence.** Cyber GPS shows **SIGNAL FADING**,
+1. **Career judgments before evidence.** Career GPS shows **SIGNAL FADING**,
    "0 evidence points", and "0 recent completions"; Portfolio opens on
    **"I want to become a SOC Analyst"** and **"Not Ready"**. These read as
    negative judgments about a learner who has not started.
-2. **Seven tabs before the first lab.** Cyber GPS and Portfolio are fully
+2. **Seven tabs before the first lab.** Career GPS and Portfolio are fully
    present for a zero-evidence learner. They should be locked, previewed, or
    introduced after the first completed exercise.
 3. **A wall of zeros.** The Learning record renders every track and every
@@ -125,7 +125,7 @@ certification list.
 1. **A low global percentage that contradicts my certificates.** 12% across
    the whole range does not reflect 6 completed levels. It makes the
    certificates feel disconnected from progress.
-2. **Career direction split across two tabs.** Cyber GPS and Portfolio overlap:
+2. **Career direction split across two tabs.** Career GPS and Portfolio overlap:
    GPS shows direction and evidence; Portfolio shows readiness, evidence, and
    taxonomy. I have to remember which tab holds the control I need. One
    **Career** hub with three clear sections would be easier.
@@ -210,7 +210,7 @@ system used elsewhere.
 
 ### P1 — progressive disclosure
 
-4. New learner mode: hide or lock Cyber GPS and Portfolio until the first
+4. New learner mode: hide or lock Career GPS and Portfolio until the first
    completion (or until the learner chooses a career goal). Replace them with a
    single **Build your first evidence** card.
 5. New learner Learning record: show enrolled/started tracks first and collapse
