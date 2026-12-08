@@ -9,9 +9,9 @@
 # docs/decisions/0004-single-platform-release-version.md.
 platform:
   name: "SWOCTS Cyber Range"
-  version: "5.65.13"
+  version: "5.65.14"
   status: "release"
-  date: "2026-12-07"
+  date: "2026-12-08"
 
 editions:
   community_academic:
@@ -41,13 +41,13 @@ maintenance_lines:
     note: "Existing single-host teaching installs; new installs use the Release 5 tree with the Community / Academic profile."
 
 release:
-  version: "5.65.13"
+  version: "5.65.14"
   status: "release"
-  date: "2026-12-07"
+  date: "2026-12-08"
 
 development:
-  version: "5.65.13"
-  focus: "upload hardening, SSO link defaults, deploy safety net, container memory ceilings, and journey-ticket tenancy"
+  version: "5.65.14"
+  focus: "dependency currency, the signed-lock friction on Dependabot, and the restore-drill comparison"
 
 policy:
   name: latest-supported-ga
