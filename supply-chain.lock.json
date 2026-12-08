@@ -1471,7 +1471,7 @@
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
     },
     "platform/backend/app/services/navigation.py": {
-      "sha256": "1fad5ac0ae395ea47ec05daa7951f3846364d132c38d4f73f95333d536de868f"
+      "sha256": "32ceadbf49e8340bb0ea8cf93fbcf7a63019108f1446ecf4c8bed2662398e17c"
     },
     "platform/backend/app/services/network_access.py": {
       "sha256": "efbb8e60875b480e4708dda40dbf28a7e8c16ee9e15b021defecf17198c5aa25"

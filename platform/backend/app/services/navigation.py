@@ -380,7 +380,9 @@ def _required_scores(role: dict) -> dict[str, float]:
 
 
 def _cosine(learner: list[float], required: list[float]) -> float:
-    numerator = sum(a * b for a, b in zip(learner, required))
+    # Both vectors have one entry per required competency; strict catches a
+    # future change that breaks that pairing rather than silently truncating.
+    numerator = sum(a * b for a, b in zip(learner, required, strict=True))
     left = sum(a * a for a in learner) ** 0.5
     right = sum(b * b for b in required) ** 0.5
     if not left or not right:
