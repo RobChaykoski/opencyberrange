@@ -4,13 +4,13 @@
       "sha256": "ff442fa83f123d460e1116ed4ddc1b79bd7ff1f739e3cd18cd3c431a0435cb7f"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "d583cfb6dd2a76fd44f9c90a088dcdf6d8a8af910558e8109eb05275fcc3d54a"
+      "sha256": "2f4bc2e671ac6bc150379d50f305f917e991b280570de8e45237b8f6e0d8abf3"
     },
     ".github/workflows/codeql.yml": {
       "sha256": "6164f8001e6787c9f6401bb35ae931f97f01794fa2e1cb93bf9160755b03d6c0"
     },
     ".github/workflows/dependency-audit.yml": {
-      "sha256": "b9d0d621359370a6ee3ab8dbf50b58db412469bec05108426e8c354c4dd8721d"
+      "sha256": "5f5fc6593c47ab9654c2959f0e67cf8fc977fb3aa9b349d54fbf68a74dd3c55e"
     },
     ".github/workflows/docs-publish.yml": {
       "sha256": "20a58d0bbdab29da2491f4292c34be847cfed57631e0cc75c233d658009ef912"
@@ -25,7 +25,7 @@
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
     },
     ".github/workflows/ui-smoke.yml": {
-      "sha256": "16dee93219cfe2c8adeaac8f99738c3e102219fc137c77b5d907fe4fc6c2faae"
+      "sha256": "a431c226b60bc2e860e08c935b49a1c411afc63a2c3c8856c7bcfc55fae0c95e"
     },
     ".trivyignore.yaml": {
       "sha256": "5fc1cdffada725d1dabd6a2d55d9b53e9821390175544bdf86807eb5b1ec37dd"
@@ -1675,10 +1675,10 @@
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
     },
     "platform/backend/requirements-dev.txt": {
-      "sha256": "ab52466f017ab2867d467dc5f75dd91c6a63358a9ae8fc2cf710cd6b364989cf"
+      "sha256": "f84d38376e78a38ca5a9d9dc88959cb65e25e87af2adc9c0f2e7255d19d716da"
     },
     "platform/backend/requirements.txt": {
-      "sha256": "b5fe895712c24da914c0f6130dd853f30f94a61d95e5b2939b6a46fe81547c50"
+      "sha256": "2ab61c28ef230b3c29fd7a38c8f6d59f48eba92905d0c0763004b85541876026"
     },
     "platform/docker-compose.prod.yml": {
       "sha256": "82a68f39d33e1a2608c2cf1da353332dabed32bcf379f46607c4e8db81fc23bf"
