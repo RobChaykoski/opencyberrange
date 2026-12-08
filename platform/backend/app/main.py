@@ -68,6 +68,7 @@ from app.routers import reports as reports_router
 from app.routers import question_bank as question_bank_router
 from app.routers import security_admin as security_admin_router
 from app.routers import portfolio_shares as portfolio_shares_router
+from app.routers import navigation as navigation_router
 from app.routers import lab_submissions as lab_submissions_router
 from app.services.scheduler import start_scheduler, shutdown_scheduler
 from app.services.db_integrity import ensure_ledger
@@ -1507,6 +1508,7 @@ app.include_router(
     tags=["Security administration"],
 )
 app.include_router(portfolio_shares_router.router, tags=["Portfolio shares"])
+app.include_router(navigation_router.router, prefix="/api/navigation", tags=["Navigation"])
 app.include_router(
     lab_submissions_router.router,
     prefix="/api",

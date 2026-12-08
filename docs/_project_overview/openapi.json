@@ -31527,6 +31527,95 @@
         ]
       }
     },
+    "/api/navigation/position": {
+      "get": {
+        "description": "Where the learner is, and which destinations are closest.\n\nReturns no numeric distance until there is enough evidence to justify one;\nthe ``distance.label`` says ``unmeasured`` instead of showing a zero.",
+        "operationId": "navigation_position_api_navigation_position_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Navigation Position",
+        "tags": [
+          "Navigation"
+        ]
+      }
+    },
+    "/api/navigation/route/{role_id}": {
+      "get": {
+        "description": "The route to one role: ordered gaps, a lab for each, and what transfers.\n\nThe ``pivot`` block reports what the current position already covers, what\nremains, and what is banked rather than lost.",
+        "operationId": "navigation_route_api_navigation_route__role_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "role_id",
+            "required": true,
+            "schema": {
+              "title": "Role Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Weekly time budget: low, medium, high, or intense.",
+            "in": "query",
+            "name": "time",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Weekly time budget: low, medium, high, or intense.",
+              "title": "Time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Navigation Route",
+        "tags": [
+          "Navigation"
+        ]
+      }
+    },
     "/api/nice/components": {
       "get": {
         "description": "Search NICE components for the authoring dropdown.",

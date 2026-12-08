@@ -609,6 +609,8 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/lti/login` | Lti Login Get | Public |
 | `POST` | `/api/lti/login` | Lti Login Post | Public |
 | `GET` | `/api/modules/` | Get Modules Status | OAuth2PasswordBearer |
+| `GET` | `/api/navigation/position` | Navigation Position | OAuth2PasswordBearer |
+| `GET` | `/api/navigation/route/{role_id}` | Navigation Route | OAuth2PasswordBearer |
 | `GET` | `/api/nice/components` | Nice Components | OAuth2PasswordBearer |
 | `GET` | `/api/nice/coverage` | Nice Coverage | OAuth2PasswordBearer |
 | `POST` | `/api/nice/labs/seed` | Seed Nice Lab Mappings | OAuth2PasswordBearer |
@@ -9399,6 +9401,40 @@ Return the installed NICE Framework version and component counts.
 **Responses**
 
 - `200`: Successful Response
+
+## Navigation
+
+### `GET /api/navigation/position`
+
+**Navigation Position**
+
+Where the learner is, and which destinations are closest.  Returns no numeric distance until there is enough evidence to justify one; the ``distance.label`` says ``unmeasured`` instead of showing a zero.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `GET /api/navigation/route/{role_id}`
+
+**Navigation Route**
+
+The route to one role: ordered gaps, a lab for each, and what transfers.  The ``pivot`` block reports what the current position already covers, what remains, and what is banked rather than lost.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `role_id` | path | string | yes |  |
+| `time` | query | string or null | no | Weekly time budget: low, medium, high, or intense. |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ## Open Badges
 

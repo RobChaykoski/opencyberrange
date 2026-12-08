@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-08T03:11:32+00:00.
+Generated from the live FastAPI application on 2026-12-08T03:29:30+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-12-08T03:11:32+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.65.15` |
-| Paths | 541 |
-| Operations | 605 |
-| Methods | DELETE 36, GET 317, PATCH 7, POST 211, PUT 34 |
+| Paths | 543 |
+| Operations | 607 |
+| Methods | DELETE 36, GET 319, PATCH 7, POST 211, PUT 34 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -708,6 +708,13 @@ share with an integrator.
 | POST | `/api/nice/labs/{lab_id}/review` | Review Lab Nice Mappings | OAuth2PasswordBearer |
 | POST | `/api/nice/refresh` | Refresh Nice Framework | OAuth2PasswordBearer |
 | GET | `/api/nice/status` | Nice Status | OAuth2PasswordBearer |
+
+### Navigation
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/navigation/position` | Navigation Position | OAuth2PasswordBearer |
+| GET | `/api/navigation/route/{role_id}` | Navigation Route | OAuth2PasswordBearer |
 
 ### Open Badges
 
@@ -1499,6 +1506,8 @@ the application and are documented here for completeness.
 | GET | /api/lti/login | Lti Login Get | public / none |
 | POST | /api/lti/login | Lti Login Post | public / none |
 | GET | /api/modules/ | Get Modules Status | OAuth2PasswordBearer |
+| GET | /api/navigation/position | Navigation Position | OAuth2PasswordBearer |
+| GET | /api/navigation/route/{role_id} | Navigation Route | OAuth2PasswordBearer |
 | GET | /api/nice/components | Nice Components | OAuth2PasswordBearer |
 | GET | /api/nice/coverage | Nice Coverage | OAuth2PasswordBearer |
 | POST | /api/nice/labs/seed | Seed Nice Lab Mappings | OAuth2PasswordBearer |

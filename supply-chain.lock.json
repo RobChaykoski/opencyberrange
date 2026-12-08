@@ -787,7 +787,7 @@
       "sha256": "df207fa0bd94b22daea9a5bd1a83d304b3d671b797d815ab522a584fa9aa0419"
     },
     "platform/backend/app/main.py": {
-      "sha256": "6dab17a7d33349baffca946e7fc9ba4c5e7704a0aa0e3df31e4346a63c00b9f8"
+      "sha256": "432dc8b523799b4094287ee7d238e8b4e995b8f4cd99c70e4357f0d48212de39"
     },
     "platform/backend/app/models/__init__.py": {
       "sha256": "07b739e0b60ce4db4a38ca30cded43e6e058020d149732205528707ea78f23f0"
@@ -983,6 +983,9 @@
     },
     "platform/backend/app/routers/modules.py": {
       "sha256": "5d58b3be4104644daca94e11a6042709841abb7dd5ee53df8a50076c23bb17ab"
+    },
+    "platform/backend/app/routers/navigation.py": {
+      "sha256": "4b01fa7568a5f51737ff84de0585e8b5df49c9722e9add6662fc835786b22bf0"
     },
     "platform/backend/app/routers/nice.py": {
       "sha256": "5c1cb6aaefdc66fcd6e8a61fbc3490c727101209b3c678287a106e2cac3376b9"
@@ -1466,6 +1469,9 @@
     },
     "platform/backend/app/services/mitre_mapping.py": {
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
+    },
+    "platform/backend/app/services/navigation.py": {
+      "sha256": "1fad5ac0ae395ea47ec05daa7951f3846364d132c38d4f73f95333d536de868f"
     },
     "platform/backend/app/services/network_access.py": {
       "sha256": "efbb8e60875b480e4708dda40dbf28a7e8c16ee9e15b021defecf17198c5aa25"
