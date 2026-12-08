@@ -8069,7 +8069,7 @@ labs:
     track: Web
     difficulty: beginner
     expected_duration_minutes: 30
-    workbook: ''
+    workbook: wiki/range/webpt/CH_WEB01_Web_Reconnaissance/02_HTTP_Request_and_Response_Orientation/
     skills_earned:
     - id: WEB-001
       name: HTML Fundamentals
