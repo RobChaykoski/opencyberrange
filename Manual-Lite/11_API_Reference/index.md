@@ -12027,7 +12027,7 @@ List all workbook chapters and their files.
 
 **Upload Chapter**
 
-Upload a ZIP of markdown files for a workbook chapter.  - **file**: ZIP archive containing .md files - **chapter_dir**: Target directory name (e.g. CH_COURSE01_Weekly_Challenges) - **section_name**: Top-level nav section name (default: Course Weekly Challenges) - **auto_build**: Automatically rebuild the wiki after upload (default: true)
+Upload a ZIP of markdown files for a workbook chapter.  - **file**: ZIP archive containing .md files. Active content (script, style,   form, iframe, object, on* handlers, javascript:/data: links) is refused;   show those examples inside a fenced code block instead. - **chapter_dir**: Target directory name (e.g. CH_COURSE01_Weekly_Challenges) - **section_name**: Top-level nav section name (default: Course Weekly Challenges) - **auto_build**: Automatically rebuild the wiki after upload (default: true)
 
 **Authentication:** OAuth2PasswordBearer
 
