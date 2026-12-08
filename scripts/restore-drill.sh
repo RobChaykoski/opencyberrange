@@ -11,6 +11,25 @@ DB_CONTAINER="${DB_CONTAINER:-ocr-db}"
 DB_USER="${DB_USER:-labuser}"
 DB_NAME="${DB_NAME:-labdb}"
 TABLES="${TABLES:-users labs courses course_enrollments lab_completions achievements review_requests activity_events}"
+# Rows written after the backup are expected in append-only tables, so the
+# restore legitimately holds fewer rows than live. The reverse still fails: a
+# backup with more rows than the live table means rows vanished from production.
+APPEND_ONLY_TABLES="${APPEND_ONLY_TABLES:-activity_events}"
+
+is_append_only() {
+  case " $APPEND_ONLY_TABLES " in
+    *" $1 "*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+is_count() {
+  case "$1" in
+    ''|*[!0-9]*) return 1 ;;
+    *) return 0 ;;
+  esac
+}
+
 
 DUMP="$(ls -t "$BACKUP_DIR"/ocr-backup-*.dump 2>/dev/null | head -1 || true)"
 if [ -z "$DUMP" ]; then
@@ -31,8 +50,13 @@ failed=0
 for table in $TABLES; do
   live=$(docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -tAc "select count(*) from $table")
   restored=$(docker exec "$DB_CONTAINER" psql -U "$DB_USER" -d "$SCRATCH" -tAc "select count(*) from $table")
-  if [ "$live" = "$restored" ]; then
+  if ! is_count "$live" || ! is_count "$restored"; then
+    printf '  %-22s live=%s restored=%s UNREADABLE\n' "$table" "$live" "$restored"
+    failed=1
+  elif [ "$live" = "$restored" ]; then
     printf '  %-22s %8s ok\n' "$table" "$live"
+  elif is_append_only "$table" && [ "$restored" -le "$live" ]; then
+    printf '  %-22s live=%s restored=%s ok (append-only)\n' "$table" "$live" "$restored"
   else
     printf '  %-22s live=%s restored=%s MISMATCH\n' "$table" "$live" "$restored"
     failed=1
