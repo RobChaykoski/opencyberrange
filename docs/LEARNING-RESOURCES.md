@@ -1,0 +1,75 @@
+# Learning resources
+
+Status: **external reading register.** Nothing here is vendored, copied, or
+required to complete a lab. These are resources an instructor can point a
+learner at when a lab leaves a gap, and a learner can read on their own time.
+
+The platform teaches with deterministic, offline evidence. An external guide is
+background reading around a lab; it is never the assessed path.
+
+## Licence position
+
+| Source | Licence | Handling |
+|---|---|---|
+| [The Missing Manual](https://themissingmanual.dev/) | **Not declared.** The project publishes no licence file and GitHub reports `NOASSERTION`, so treat it as all rights reserved | Link only. Do not copy guide text into the Workbook, a lab, or a quiz bank |
+| [Quizbun](https://quizbun.fyi/) | MIT (site and quiz tooling, `a-dev/quizbun`) | Link only. The MIT notice would have to travel if questions were ever vendored, so a link keeps attribution exact |
+
+If either source changes its licence, or if a guide is ever quoted at length,
+record it in `platform/backend/app/data/external-datasets.yaml` first, as the
+[OSINT resources](OSINT-RESOURCES.md) register does for its tools.
+
+## The Missing Manual
+
+Free, text-first explanations written for people who can read but have not been
+told the underlying model yet. Two categories line up with the catalogue.
+
+### Networking (9 guides)
+
+| Guide | Level | Where it fits |
+|---|---|---|
+| How the Internet Actually Works | beginner | `network-0-1`, `beginning-cybersecurity-1-*` |
+| IP Addresses, DNS & Ports, Explained | beginner | `network-0-2-dns-basics`, any lab whose first step is "find the target" |
+| HTTP, Explained | beginner | `web-1-1` to `web-1-4`; the request/response page in `CH_WEB01` |
+| Your Home Network, Explained | beginner | Beginning Cybersecurity context; NAT and the home router |
+| The TCP/IP Model Without the Acronym Soup | intermediate | `network-12-*` topology labs |
+| Troubleshooting Networks | intermediate | the "target unreachable" step in every network lab |
+| Designing an Enterprise Network | advanced | `network-12-*`; segmentation and blast radius |
+| What a VPN Actually Does | beginner | WireGuard and RangeBox transport material |
+| Email, Demystified (SPF, DKIM, DMARC) | intermediate | the email and phishing exercises; SPF/DKIM checks |
+
+### Security (12 guides)
+
+| Guide | Level | Where it fits |
+|---|---|---|
+| What "Security" Even Means (threat modeling) | beginner | first week; the four questions behind every lab brief |
+| How Passwords Should Be Stored (hashing) | beginner | `linux-*` credential labs; the platform's own Argon2id choice |
+| CORS, Explained | beginner | `web-11-1`, `web-11-2` API labs |
+| Auth vs Authz (sessions, JWT, OAuth) | intermediate | `web-11-4-jwt-security`, `web-11-5-oauth-abuse` |
+| HTTPS / TLS, Explained | intermediate | `web-1-4-header-analysis`; certificate inspection |
+| SQL Injection & XSS, Explained | intermediate | `web-2-*`, `web-3-*` |
+| The OWASP Top 10, Explained | intermediate | the web track overview; a shared vocabulary for findings |
+| Secrets Management | intermediate | `web-11-6-devsecops-pipeline` |
+| Supply-Chain Security | intermediate | `web-11-9-supply-chain-integrity`; also this repository's own lock and pin gates |
+| Security Headers: CSP, HSTS, and Friends | intermediate | `web-1-4`; the platform's own nginx policy is a worked example |
+| Two-Factor Authentication, Explained | beginner | `beginning-cybersecurity-2-4-mfa-lost-phone` |
+| Threat Modeling a Real System | advanced | capstones; STRIDE against a system rather than a bug |
+
+## Quizbun
+
+Short, self-marking quizzes with explanations. Both are MIT-licensed; both are
+worth assigning as a warm-up or a wrap-up, not as an assessment.
+
+| Quiz | Questions | Why it earns a slot |
+|---|---|---|
+| [Copyright & licenses for people who ship code](https://quizbun.fyi/quizzes/copyright-and-licenses-for-people-who-ship-code/) | 51 | MIT's one condition, Apache-2.0's patent grant, what actually triggers AGPL §13, why "no licence" means all rights reserved, SPDX expressions, DCO vs CLA. It is the best short treatment of the rules this repository is itself subject to: PolyForm licence, GPL tools kept reference-only, bundled notices surviving a build. Fits `SWSEC01` and instructor onboarding |
+| [Hollywood hacking: real or nonsense?](https://quizbun.fyi/quizzes/hollywood-hacking-real-or-nonsense/) | 14 | `nmap -sS`, the SSH default port, why `10.2.2.2` implies where the attacker sits, the real SSH1 CRC32 bug, and why "Enhance!" cannot invent detail. A low-stakes way to make `network-0-*` and `windows-1-2` feel concrete |
+
+## Rules for using an external resource
+
+- Link, do not copy. Neither source is vendored, and one of them declares no
+  licence at all.
+- Never make an external quiz or guide the assessed path. Completion and
+  evidence come from the lab, not the reading.
+- Prefer a guide that explains a model over one that lists commands; the labs
+  already supply the commands.
+- Re-check the licence before quoting more than a sentence.

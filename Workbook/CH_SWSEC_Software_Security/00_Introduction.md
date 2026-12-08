@@ -59,3 +59,17 @@ Using hints is allowed. The first hint is a starting point, not a penalty.
 - [Hidden Export Route](01_Hidden_Export_Route.md)
 - [Diagnostics Command Injection](02_Diagnostics_Command_Injection.md)
 - [Chapter Review](03_Chapter_Review.md)
+
+## Further Reading
+
+Optional, and none of it is assessed. These explain the models the exercises
+only exercise.
+
+- The Missing Manual, [SQL Injection & XSS, Explained](https://themissingmanual.dev/guides/sql-injection-and-xss) — one root cause, one cure: keep data as data. Read it before `02_Diagnostics_Command_Injection.md` if the injection still looks like a trick rather than a category.
+- The Missing Manual, [Supply-Chain Security](https://themissingmanual.dev/guides/supply-chain-security) — lockfiles, typosquatting, and trusting code you did not write.
+- The Missing Manual, [OWASP Top 10, Explained](https://themissingmanual.dev/guides/owasp-top-10) — a shared vocabulary for the findings you report.
+- Quizbun, [Copyright & licenses for people who ship code](https://quizbun.fyi/quizzes/copyright-and-licenses-for-people-who-ship-code/) — fifty-one questions on MIT's one condition, Apache-2.0's patent grant, when AGPL §13 actually triggers, and why "no licence" means all rights reserved. It is the same rule set this platform ships under, and the reason some tools here stay reference-only.
+
+The full register, including the licence position for each source, is
+[Learning resources](../../docs/LEARNING-RESOURCES.md).
+

@@ -287,6 +287,18 @@ whenever something goes wrong, and again at the end of the chapter. It covers a
 blank screen, loading delay, unresponsive window, wrong prompt, command error,
 lost target, disconnected session, unsaved notes, and safe cleanup.
 
+## Further Reading
+
+Optional, and nothing in this chapter depends on it. Read these when you want
+the model behind the commands.
+
+- The Missing Manual, [How the Internet Actually Works](https://themissingmanual.dev/guides/how-the-internet-works) and [IP Addresses, DNS & Ports, Explained](https://themissingmanual.dev/guides/ip-dns-and-ports) — the background for `05_Internet_and_Network_Basics.md` and the target hunt in `06_Target_and_Connectivity_Check.md`.
+- The Missing Manual, [Troubleshooting Networks](https://themissingmanual.dev/guides/troubleshooting-networks) — a calm order of operations if "the target is unreachable" and you are not sure which layer broke.
+- Quizbun, [Hollywood hacking: real or nonsense?](https://quizbun.fyi/quizzes/hollywood-hacking-real-or-nonsense/) — fourteen short questions on whether a film hack would actually work. It pairs well with the port scanning you meet later.
+
+The full register, including why each source is linked rather than copied, is
+[Learning resources](../../docs/LEARNING-RESOURCES.md).
+
 ## Chapter Review
 
 When you are ready, use [Chapter Review](10_Chapter_Review.md) to check the whole
