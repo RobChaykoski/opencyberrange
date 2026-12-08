@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 6 December 2026
+**Statement date:** 7 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,26 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.13 deployment verification
+
+Production and development. A hardening patch: upload sanitisation and limits,
+SAML/LDAP email linking opt-in, a link-local guard on outbound identity-provider
+requests, a repaired deploy safety net, container memory ceilings, and tenant
+derivation for support tickets.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.13` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0080_beginning_level_names` (no migration in this release) |
+| Signed tag | `v5.65.13`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.13`, `ocr-frontend:pre-v5.65.13` on production and development |
+| Memory ceilings | Applied on production: database 8 GiB, backend 2 GiB, frontend 256 MiB, Valkey 512 MiB. Development still runs the legacy root Compose file, which this release does not modify, so its containers remain unbounded |
+| Tenant RLS | `journey_tickets` now reports `relrowsecurity = true` with four policies and the derivation trigger on production |
+| Boot units | Still not installed (carried from 5.65.10); one `sudo` run per host. `ocr-platform.service` remains `inactive (dead)` on production from the 6 December boot failure |
+| Wiki | 14 sites rebuilt on both hosts |
 
 ## 5.65.12 deployment verification
 
