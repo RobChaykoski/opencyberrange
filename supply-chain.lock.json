@@ -2617,7 +2617,7 @@
       "sha256": "940177c0143f56c47a5042099a90caa7cfb80d4fad967d851fd2a116c5b678db"
     },
     "scripts/deploy-updates.sh": {
-      "sha256": "0b70f064bc6e7f081a6460edd4756ca52a9536eeeaf54068922a3dc37fcba1cc"
+      "sha256": "855dd6a16909f9bc75019eff63eda5db01a8d131826ac1494ecd3e14ab6c25a3"
     },
     "scripts/export-contract-reviews.py": {
       "sha256": "5deba7f753f1b503ecafa0ad263e93a6b129a775afa02bf6f9a102a9492db32d"
@@ -2656,7 +2656,7 @@
       "sha256": "18a59a50da84aa170ae6a842beba36f1e48a1d002a9aeb809b49a90ace9903b9"
     },
     "scripts/install-platform.sh": {
-      "sha256": "c9572294a78c3fd6ed5473acd68bd4a4acb158ae65e0a01c5f2a02fa99b87226"
+      "sha256": "36741082b077ae38bc469228018c5a8bbbb6e6411527e631f4cc3d1d52483865"
     },
     "scripts/lab_build_hash.py": {
       "sha256": "47f9b084a529c6ef0460cdb0895f0b90d3adf18c6c37ecf97b4f34bfabe952cf"

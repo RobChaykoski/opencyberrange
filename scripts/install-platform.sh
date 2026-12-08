@@ -597,6 +597,7 @@ services:
   db:
     image: postgres:15-alpine
     container_name: ocr-db
+    mem_limit: ${DB_MEM_LIMIT:-8g}
     entrypoint: ["/usr/local/bin/ensure-db-password.sh"]
     # Overriding entrypoint clears the image CMD, so the server argument
     # must come back explicitly or docker-entrypoint.sh starts nothing
@@ -622,6 +623,7 @@ services:
     # Valkey is the BSD-3-Clause fork of Redis 7.2 and is RESP-compatible.
     image: valkey/valkey:9.1.3-alpine
     container_name: ocr-valkey
+    mem_limit: ${VALKEY_MEM_LIMIT:-512m}
     command: ["valkey-server", "--save", "", "--appendonly", "no"]
     restart: unless-stopped
     healthcheck:
@@ -636,6 +638,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: ocr-backend
+    mem_limit: ${BACKEND_MEM_LIMIT:-2g}
     ports:
       - "127.0.0.1:8000:8000"
     extra_hosts:
@@ -687,6 +690,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     container_name: ocr-frontend
+    mem_limit: ${FRONTEND_MEM_LIMIT:-256m}
     ports:
       - "80:80"
       - "443:443"
