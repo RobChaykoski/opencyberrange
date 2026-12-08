@@ -94,6 +94,17 @@ Snapshots are available at:
 - `GET /api/profile/snapshots/{id}/markdown` and `/html` — the stored report
   re-rendered without recomputing any score.
 
+### Implemented navigation contract
+
+`docs/NAVIGATION-CONTRACT.md` records the v1.0 endpoints that turn this model
+into a route view: `GET /api/navigation/position` and
+`GET /api/navigation/route/{role_id}`. They return a position, ranked
+destinations, an ordered gap list with one lab per gap, and a four-factor pivot
+(competency, evidence, experience, path synergy) with the weights actually
+applied. Calibration is declared unavailable rather than estimated, because this
+deployment has no completed-route history. The chart surface that consumes the
+contract is scoped in `RELEASE-6-SCOPE.md` under Cyber GPS charts.
+
 ## Privacy and anti-gaming rules
 
 1. **Personal scope.** Growth velocity and DNA are returned only to the

@@ -109,7 +109,7 @@ reauthentication on high-impact actions. Release 6 adds:
 - **No SMS or email OTP.** They lower assurance and reintroduce phishing; TOTP
   remains the floor, passkeys the target.
 
-## Status at 5 December 2026
+## Status at 8 December 2026
 
 The review campaign is closed. The remaining work to 6.0 is the learner-visible
 rule, an explicit coverage decision for capstones and badges, the cohort-scale
@@ -125,6 +125,8 @@ proof, authentication hardening, and the release rehearsal.
 | Learner-visible score gate | **Partial** | DNA, portfolio, readiness, competency views, and the portfolio export show unmeasured rather than zero; analytics PDFs print a dash for a zero denominator with a legend. The transcript PDF carries no competency score, so it has nothing to gate |
 | Authentication hardening (6.0) | **Not started** | Passkeys/WebAuthn, mandatory MFA for privileged roles, and recovery-code delivery |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
+| Cyber GPS navigation contract (6.1) | **Shipped, post-5.65.15** | `GET /api/navigation/position` and `/route/{role_id}`: position, ranked destinations, territory, ordered gaps with one lab each, and a four-factor pivot. Consent-gated on `cyber_gps`. See [Navigation contract](NAVIGATION-CONTRACT.md) |
+| Cyber GPS charts (6.1) | **Not started** | The four map views below. The contract they consume exists; no renderer does |
 | Six instructor dashboards (6.1) | **Not started** | Definitions exist; the evidence operations summary is not the class-competency dashboard |
 | HA and Kubernetes (6.2) | **Not started** | Single-host Compose remains the reference; no HA control plane or lab node pool |
 | Monitoring (6.2) | **Partial** | The external dashboard exists; the dead-man switch and lab-host agents are blocked on access and a ping URL |
@@ -154,6 +156,34 @@ The remaining pillars are sequential: capstone and dashboards (6.1), then HA
 (6.2), federation (6.3), the AI Mentor (6.4), and localization (6.5). Do not
 start federation before the competency and rubric versions are stable.
 
+## Cyber GPS charts (6.1)
+
+The navigation contract ships the numbers; the charts are the release-6 surface
+that makes them navigable. Four views, in build order, all fed by
+[`NAVIGATION-CONTRACT.md`](NAVIGATION-CONTRACT.md):
+
+| View | Shows | Renderer |
+|---|---|---|
+| Position map | Where the learner is: held competencies, territory counts (known / adjacent / unknown), anchor role | 2D, existing ECharts chunk |
+| Route chart | The ordered gaps to one destination, each with its lab and cost, plus the duration band | 2D, existing ECharts chunk |
+| Transfer chart | What carries over on a pivot, what is banked, and what remains — the "nothing is wasted" view | 2D, existing ECharts chunk |
+| Constellation | The full graph: competencies as nodes, roles as coordinates, the learner's position highlighted | 3D, opt-in and lazily imported |
+
+Rules the charts must keep:
+
+- **2D first.** The three 2D views ship on the ECharts chunk the app already
+  code-splits. No new dependency, no entry-bundle growth.
+- **3D is opt-in and lazy.** `3d-force-graph` pulls in three.js (~600 KB
+  gzipped). It loads only when the learner opens the constellation, carries a
+  bundle-size gate in CI, and has a reduced-motion and keyboard alternative.
+- **Fog is emphasis, not access.** Unknown territory is dimmed and labelled; no
+  lab, track, or role is hidden from a learner who can already see it.
+- **Unmeasured stays visible as unmeasured.** A destination without enough
+  evidence renders as "not yet measured", never as a zero-length bar.
+- **No invented calibration.** The charts show match, confidence, and
+  uncertainty as separate readings. There is no single reliability score until
+  route outcomes exist to calibrate against.
+
 ## Pillars
 
 | # | Pillar | Outcome | Depends on | Train |
@@ -165,6 +195,7 @@ start federation before the competency and rubric versions are stable.
 | 5 | [HA and Kubernetes](HA-AND-KUBERNETES.md) | Highly available control plane and a scale-out lab node pool | Pillar 2 (evidence continuity) | 6.2 |
 | 6 | [Federation](FEDERATION.md) | Signed exchange of competencies, content, rubrics, and capstones; no learner data | Pillars 1, 2, 3 | 6.3 |
 | 7 | [AI Mentor](AI-MENTOR.md) | Grounded study, career, and evidence explanations with citations | Pillars 1, 2, 4 | 6.4 |
+| 8 | [Cyber GPS charts](NAVIGATION-CONTRACT.md) | Navigation over competency evidence: position, routes, transfer, and the constellation | Pillars 1, 2 | 6.1 |
 
 ## Dependency graph
 

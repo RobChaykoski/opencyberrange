@@ -131,6 +131,16 @@ Fit labels: **Strong fit** (≥ 75), **Worth exploring** (50–74), **Stretch
 direction** (< 50). A stretch direction is a prompt to explore, not a closed
 door.
 
+That is the **direction finder**: it ranks roles by a composite of evidence,
+interest, and growth. The **navigation contract** added alongside it answers a
+different question — where am I, how far is this destination, what carries over
+if I pivot — and is documented in
+[`NAVIGATION-CONTRACT.md`](NAVIGATION-CONTRACT.md). The two share the same
+evidence and the same consent purpose; neither replaces the other. The map
+surface that will render the contract is scoped in
+[`RELEASE-6-SCOPE.md`](RELEASE-6-SCOPE.md) under Cyber GPS charts.
+
+
 Questions are optional. Answers are sent in the request body, used for that
 response only, and are **not stored, logged, or shared**. The UI keeps them in
 component state and offers **Clear answers**.
