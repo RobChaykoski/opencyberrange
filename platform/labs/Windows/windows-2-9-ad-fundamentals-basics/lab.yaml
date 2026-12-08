@@ -74,15 +74,19 @@ hints:
   - text: |
       The base DN is `dc=lab,dc=example,dc=org`. Users live under
       `ou=People`, groups under `ou=Groups`.
+    unlock_after_minutes: 0
   - text: |
       Bind with `ldapsearch -x -H ldap://<target> -D '<bind-dn>' -w '<password>'
       -b 'dc=lab,dc=example,dc=org' '(uid=svc-backup)'`.
+    unlock_after_minutes: 5
   - text: |
       Read the `description` attribute. A service account should never store a
       password or a token there.
+    unlock_after_minutes: 15
   - text: |
       Compare the service account with the helpdesk group and the Domain Admins
       group. Group membership is part of the identity, not just the user entry.
+    unlock_after_minutes: 25
 flag: "OCR{ad_c0nc3pts_ld4p}"
 
 visibility: public

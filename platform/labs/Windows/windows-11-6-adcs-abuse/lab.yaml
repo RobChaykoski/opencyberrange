@@ -60,8 +60,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Look for the template metadata on the svc-adcs account.
+  unlock_after_minutes: 0
 - text: Enrollee-supplied subject plus client authentication is the dangerous combination.
+  unlock_after_minutes: 5
 - text: Recommend approval requirements and restricted enrolment.
+  unlock_after_minutes: 15
 flag: OCR{4dcs_t3mpl4t3_3sc}
 test:
   steps:

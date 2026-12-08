@@ -72,14 +72,18 @@ hints:
   - text: |
       Query the status endpoint on r1 and r2. Each link reports its local and
       peer address and the /29 subnet.
+    unlock_after_minutes: 0
   - text: |
       On r1, look for a route to the service-side /29 through r2. On r2, look
       for a route to the workstation-side /29 through r1.
+    unlock_after_minutes: 5
   - text: |
       `ip route` shows the routes. On a router, a missing return route is the
       usual reason a forward path appears to work but replies never arrive.
+    unlock_after_minutes: 15
   - text: |
       The flag is on svc's link address, not its management address.
+    unlock_after_minutes: 25
 flag: "OCR{tw0_r0ut3rs_0n3_p4th}"
 
 visibility: public

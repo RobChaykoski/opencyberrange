@@ -55,8 +55,11 @@ scenario: A CI service exposes a build artefact. Inspect it, recover the token, 
 credentials: []
 hints:
 - text: Check /ci/secrets and the pipeline description.
+  unlock_after_minutes: 0
 - text: Committed secrets and broad GITHUB_TOKEN permissions are the common gaps.
+  unlock_after_minutes: 5
 - text: Rotate the secret and add a pre-commit scan.
+  unlock_after_minutes: 15
 flag: OCR{c1_s3cr3t_l34k}
 test:
   steps:

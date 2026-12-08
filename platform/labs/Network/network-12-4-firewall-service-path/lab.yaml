@@ -70,17 +70,21 @@ hints:
   - text: |
       Read the router status endpoint first. It reports the service link address,
       which is the address to test from h1.
+    unlock_after_minutes: 0
   - text: |
       The router keeps no-new-privileges, so there is no `sudo` on this node.
       `fwctl` is the scoped helper: write your ruleset to a file under `/srv/fw`
       and apply it with `fwctl apply /srv/fw/policy.nft`.
+    unlock_after_minutes: 5
   - text: |
       Use an `inet` table and a `forward` chain with policy `accept`. Add a drop
       rule for TCP port 8080. `fwctl show` prints the live ruleset, and you can
       test port 80 and port 8080 separately from h1.
+    unlock_after_minutes: 15
   - text: |
       Forwarding must already be enabled on the router; the engine sets that for
       the router role.
+    unlock_after_minutes: 25
 flag: "OCR{f1r3w4ll_p4th}"
 
 visibility: public

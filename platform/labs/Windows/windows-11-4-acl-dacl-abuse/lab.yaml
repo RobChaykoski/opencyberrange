@@ -61,8 +61,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Inspect the description of the helpdesk group and its memberOf relationships.
+  unlock_after_minutes: 0
 - text: Dangerous rights include GenericAll, WriteDACL, and GenericWrite.
+  unlock_after_minutes: 5
 - text: The token is attached to the group that holds the excessive right.
+  unlock_after_minutes: 15
 flag: OCR{4cl_4bus3_wr1t3d4cl}
 test:
   steps:

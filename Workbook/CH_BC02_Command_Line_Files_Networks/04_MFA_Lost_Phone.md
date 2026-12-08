@@ -4,6 +4,7 @@
 
 - [ ] You have the exercise panel open
 - [ ] You can open the staff portal and the staff directory
+- The staff portal answers on `mfa.lab` inside the lab network.
 - [ ] You know you can use hints at any time
 - [ ] You will use only the fictional demo account
 - [ ] You will not enter a real password, recovery answer, or authenticator code

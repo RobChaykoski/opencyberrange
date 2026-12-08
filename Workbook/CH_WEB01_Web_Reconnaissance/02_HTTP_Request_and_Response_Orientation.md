@@ -43,6 +43,10 @@ Read the output in this order:
 **Expected:** a request line similar to `GET / HTTP/1.1`, a `Host: target.lab`
 header, and a status line such as `200 OK`.
 
+In the Northwind exercise the same pattern applies to the lab **gateway**: it
+answers on port 80 and fronts the user API, so a status line from the gateway
+describes the proxy's decision, not the resource behind it.
+
 ### Step 2: Classify the response
 
 | Status | Meaning | Safe interpretation |

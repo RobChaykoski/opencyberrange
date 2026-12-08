@@ -60,8 +60,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: The base DN is dc=lab,dc=example,dc=org. Users are under ou=People.
+  unlock_after_minutes: 0
 - text: ldapsearch -x -o ldif-wrap=no -H ldap://{target.ldap} -D '{cred.analyst.user}' -w '{cred.analyst.pass}' -b 'dc=lab,dc=example,dc=org' '(uid=svc-sql)' description
+  unlock_after_minutes: 5
 - text: Read the description attribute; careless documentation often leaks the token.
+  unlock_after_minutes: 15
 flag: OCR{4d_d0m41n_3num}
 test:
   steps:

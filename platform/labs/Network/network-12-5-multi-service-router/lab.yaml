@@ -69,14 +69,18 @@ hints:
   - text: |
       The router status endpoint lists three links. Each link has a peer, local
       address, peer address, and /29 subnet.
+    unlock_after_minutes: 0
   - text: |
       Use the router status to get the service link addresses. Test from h1, not
       from the management network.
+    unlock_after_minutes: 5
   - text: |
       svc2 has no flag. Its status endpoint is still useful to prove reachability.
+    unlock_after_minutes: 15
   - text: |
       A topology record should list each node, each link, and the subnet. Keep it
       short and factual.
+    unlock_after_minutes: 25
 flag: "OCR{mult1_s3rv1c3_r0ut3}"
 
 visibility: public

@@ -59,8 +59,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: SPNs are recorded in the service account description in this simulated directory.
+  unlock_after_minutes: 0
 - text: Look for MSSQLSvc entries and the account that owns them.
+  unlock_after_minutes: 5
 - text: The token is in the description; explain why the SPN made the account a target.
+  unlock_after_minutes: 15
 flag: OCR{k3rb3r04st_spn}
 test:
   steps:

@@ -56,8 +56,11 @@ scenario: The API implements OAuth with a callback. Test redirect handling, reco
 credentials: []
 hints:
 - text: Inspect the authorize and callback endpoints.
+  unlock_after_minutes: 0
 - text: Try a redirect_uri on a different host or path.
+  unlock_after_minutes: 5
 - text: Exact redirect matching and PKCE close the gap.
+  unlock_after_minutes: 15
 flag: OCR{0auth_r3d1r3ct_byp4ss}
 test:
   steps:

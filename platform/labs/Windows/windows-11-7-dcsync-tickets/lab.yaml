@@ -60,8 +60,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Search for Replicating Directory Changes in the account description.
+  unlock_after_minutes: 0
 - text: The service account is svc-dc.
+  unlock_after_minutes: 5
 - text: Detection should focus on non-DC principals requesting replication.
+  unlock_after_minutes: 15
 flag: OCR{dcs4ync_r3pl1c4t10n}
 test:
   steps:

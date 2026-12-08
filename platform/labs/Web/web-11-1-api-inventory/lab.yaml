@@ -55,8 +55,11 @@ scenario: A public API ships with documentation, but an internal inventory endpo
 credentials: []
 hints:
 - text: Read /api/docs and the root response.
+  unlock_after_minutes: 0
 - text: Try /api/internal/inventory and other internal paths.
+  unlock_after_minutes: 5
 - text: The inventory response contains the assessment_token.
+  unlock_after_minutes: 15
 flag: OCR{4p1_1nv3nt0ry}
 test:
   steps:

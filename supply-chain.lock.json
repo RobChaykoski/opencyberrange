@@ -766,7 +766,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "34d9faf8c95ef029ca7943585fceaeb0c8c9693aa4ec88de02dc999cb2d73c7a"
+      "sha256": "e129a94dcac7a74dffdbcd7758d6434405c8717e5b4c55e79988c608a6fb043a"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -2873,11 +2873,11 @@
       ]
     },
     "forensics-2-2-topology-forensics-guided": {
-      "content_hash": "8d4b2bee84645574a6758d90919a9cf25b08001de376b55ad9389cb47c376b15",
+      "content_hash": "926d960dc44ed667062793d56a68ed605809ba036ba6ee7304d87633c3a6f1c1",
       "services": []
     },
     "forensics-2-3-topology-forensics-independent": {
-      "content_hash": "e2ab09017e3aab801cc8fbca8e937f1f674b47bfac8e3d8a8e4dd06f95e0131b",
+      "content_hash": "c0fae514e55c9ce389c498402cbf8506f7ab51f1a760dbc09767930ea48b7982",
       "services": []
     },
     "forensics-3-1-live-linux-memory": {
@@ -3202,13 +3202,13 @@
       ]
     },
     "malware-2-2-yara-fundamentals": {
-      "content_hash": "4730bb6558e78de7b8f4df5e013dd086b7a1957bc71c082909c7049609b1b3b3",
+      "content_hash": "7ce54f5e7563127ef9602131aeeffdbb189296698f13bcb79486ebfac252827c",
       "services": [
         "target"
       ]
     },
     "malware-2-3-yara-incident-triage": {
-      "content_hash": "d92ba445e7f59bfda79a59b8fe1a2f07ad379024bdb5f2b535cf94ba50d32c52",
+      "content_hash": "5d7f6609e83a9c2c870ea687af170dbaae1317b2049de86a6403075603dc32a1",
       "services": [
         "target"
       ]
@@ -3309,7 +3309,7 @@
       ]
     },
     "network-12-2-device-topology-engine": {
-      "content_hash": "2ba0bb8f4f13383480dfb6612e478aaedacda98dfee8ec2fb1e959e105133225",
+      "content_hash": "944f34066e628e66418d8a7e13c5e921f5da9cf880ad92fb89466644aa41acae",
       "services": []
     },
     "network-12-2-firewall-policy-hardening": {
@@ -3321,15 +3321,15 @@
       ]
     },
     "network-12-3-two-router-transit": {
-      "content_hash": "fb0826749934a44632b887b53aa38b8b6dee949e6d2def1bb5cbb54f81f0737b",
+      "content_hash": "cf895ba6b19533fcdec23ec527e4c36245bf22df25359991e481597cfcb04902",
       "services": []
     },
     "network-12-4-firewall-service-path": {
-      "content_hash": "aa47a9efff3df29869698bfc5f38eba6f281e6463261e5f1686566fb86052be2",
+      "content_hash": "95bb6085748bd9a4f2456f38032dc7248c8cba1341ea0bcd4a4126c61fe685cc",
       "services": []
     },
     "network-12-5-multi-service-router": {
-      "content_hash": "9847641e7547fc8ac5bbae05c5520fe8d46d9c4bc823016e68428fb047080e1f",
+      "content_hash": "269977ceac73071b6c1b66d656974cf3caed07fd97399a300c115e935e3f2bea",
       "services": []
     },
     "network-12-6-appliance-segment": {
@@ -3561,13 +3561,13 @@
       ]
     },
     "web-11-1-api-inventory": {
-      "content_hash": "a02425a22db80bd37f025d84df43feecccae94983eaa53fd54c8480c8bac0013",
+      "content_hash": "e0b3ce788aea04d2aecc65e79bb12589020b891701567205ef3e53760e92a62f",
       "services": [
         "webapp"
       ]
     },
     "web-11-10-modern-appsec-capstone": {
-      "content_hash": "b92d8400fb210719ab251f075a3bead2585c9d99c7b250b6a6cd228519950aba",
+      "content_hash": "3be795d7ba664a27a0eba809c81c1f4dc8904709a4810bd4c50476db994abdc2",
       "services": [
         "webapp"
       ]
@@ -3579,49 +3579,49 @@
       ]
     },
     "web-11-2-api-bola-bfla": {
-      "content_hash": "ebb3d8237f2ef83e522f5eeb35e9d780484efebf1ba2b659b9fa2cc235b80f7b",
+      "content_hash": "df5dd69a2e15fa3332a8205aa6fd1dd971ac80669390e6b69a2ee50732d92df9",
       "services": [
         "webapp"
       ]
     },
     "web-11-3-graphql-security": {
-      "content_hash": "27bb4e023fd3a5b1dea02359a5938d95b0e89cf14bc4e5f20a410f9b77e3bb8c",
+      "content_hash": "0e2c8131fdc78546282cea3032fdf32dd949b7438d0423e59488f89d46e1ced2",
       "services": [
         "webapp"
       ]
     },
     "web-11-4-jwt-security": {
-      "content_hash": "667dbe18885996f06e8d19f19ed7529ef92c7da73883d7dec92dae8a6cac8d8b",
+      "content_hash": "d5a038e89745741ca5c7329af6693351d6ebe93b46a67ff902e7ec916e8bee11",
       "services": [
         "webapp"
       ]
     },
     "web-11-5-oauth-abuse": {
-      "content_hash": "123fdc70678f176d599ce81d51568d8a38fc171b4430a17430062f8d0529a667",
+      "content_hash": "38f45cbafde1625cd0c902a555da025f29f04b288e223e97762134594211b6c0",
       "services": [
         "webapp"
       ]
     },
     "web-11-6-devsecops-pipeline": {
-      "content_hash": "efeeac4a2d184e69678348247f327cfb26379d4bdd4e8ba361045c41faa38a1c",
+      "content_hash": "e8df8c9309595be4de47d2e9e09218c06b51e466d2d908ed06b30409f67a1c49",
       "services": [
         "webapp"
       ]
     },
     "web-11-7-container-security": {
-      "content_hash": "9b13993570397faba2a9f0a2a1404501cbeddacfa9f5003cae998c239683f533",
+      "content_hash": "aa02eb096b4d53c1f43eec79981e62858428968902a666616e70ee6c88329c23",
       "services": [
         "webapp"
       ]
     },
     "web-11-8-kubernetes-security": {
-      "content_hash": "4397c72ab51b0d4ac48a2e863fe25ec719a2ac8ce6b858fd222b57738990c1d1",
+      "content_hash": "a3b999fb2e4782368f23114a6e58f2371d4bffc0aeff6d913fcd312f97076aae",
       "services": [
         "webapp"
       ]
     },
     "web-11-9-supply-chain-integrity": {
-      "content_hash": "81d3bbc2bb09eec7a33078a987c8cd1cf4bb46847595cf9c1c7c1883085a7cb5",
+      "content_hash": "a54eb537244837b0612611ef63d6da470d8a56d0c35864e93f050cb1a0d49638",
       "services": [
         "webapp"
       ]
@@ -3634,7 +3634,7 @@
       ]
     },
     "web-2-1-http-status-trust": {
-      "content_hash": "fdd61daf2da64012c58ab4f79e96befffab6b72faf6313767698dbe83ec996ca",
+      "content_hash": "9011f249bc4efea240a8d0a7ef8ec95ee604429eae0d74e8d42c42efa340860e",
       "services": [
         "gateway"
       ]
@@ -3693,7 +3693,7 @@
       ]
     },
     "windows-1-2-multiple-port-discovery": {
-      "content_hash": "731606ea9d7896b9f98127120330f74f5dab92f185d77aa6245f8dd4ce4d8e26",
+      "content_hash": "3a45dc48fff12ef916e44ce3991b8be06f6103de6a8b4c4940dfeffba5377584",
       "services": [
         "shell",
         "target"
@@ -3734,55 +3734,55 @@
       ]
     },
     "windows-11-1-ad-domain-enumeration": {
-      "content_hash": "ac035c4e0e270cc45e76257564ac5c9607cff7d120c128f8af2b945de27d17c3",
+      "content_hash": "a5ef5b3157f511bdbdead6022142e964f4fdf49545710c7e93b48a075c0ddeee",
       "services": [
         "ldap"
       ]
     },
     "windows-11-2-kerberoasting": {
-      "content_hash": "6cf63b61e96393e2b761b196df403c99979672dddf3952590f2b0fb1ec0f6ec0",
+      "content_hash": "7031741b201ebfd61ed224eb9047c364fb64aab91d0b1a2c2ac7c616a22906af",
       "services": [
         "ldap"
       ]
     },
     "windows-11-3-asrep-spray": {
-      "content_hash": "ff25e9a569e5177f7b369a504a723a1c73bce4e9f33295477ed88b46c90efe0a",
+      "content_hash": "2dc4ba7f08285ad8949f77b46185c69019b3b0fe31d504086e7742ce37d21d8c",
       "services": [
         "ldap"
       ]
     },
     "windows-11-4-acl-dacl-abuse": {
-      "content_hash": "1d7be81ddc924994032f9134f588adbd197f8e2d0a2eef08335d8838c535fe4e",
+      "content_hash": "b6ad37f38dc140eb2e7c6cb5d30c1e4ea90b45dba17d7cee6e6ca681cd6d2ff7",
       "services": [
         "ldap"
       ]
     },
     "windows-11-5-delegation-abuse": {
-      "content_hash": "2f34e6901549ec1407b3316534f09ffaad849ebc141c2fe06f1c36e1ab8cf105",
+      "content_hash": "e65b1cab216a0d9a967669af221b6fbdbad2e54295db63d0ea173f556535f49a",
       "services": [
         "ldap"
       ]
     },
     "windows-11-6-adcs-abuse": {
-      "content_hash": "c084cecd251945d5f96960ad5d98c238f7aaf1fd38b97a42c44c96ff1d554db0",
+      "content_hash": "94c1180fb6ceab23192b98b6fc0f9df04bc90ef57ad8f8cce1f8ae7bab28e61a",
       "services": [
         "ldap"
       ]
     },
     "windows-11-7-dcsync-tickets": {
-      "content_hash": "4cf2ff90bfd6895aeb5f2a98ff13f4eaa6c4ed57c8a93b2d0ac104b06a5ca9d3",
+      "content_hash": "63a675765bf5d61dc8d6250de2d61c525a4cb0374a952a63be78cf95c7c7749b",
       "services": [
         "ldap"
       ]
     },
     "windows-11-8-gpo-laps-defence": {
-      "content_hash": "77625f6e205fdd9dd036fa33d2d249bc109f6623fca55f2b6fef9c5cdf93ffcf",
+      "content_hash": "a882574df6d75cc1af51cde06ebbfb525a0b7a6ca0d7f387a3bad843ae18cb21",
       "services": [
         "ldap"
       ]
     },
     "windows-11-9-ad-capstone": {
-      "content_hash": "9244e2c2e977798abc99b8ad849d4d9b841812e5599b8b29a50a1ca67567b33e",
+      "content_hash": "d71c1a9cf3c0bcdc70f06116a2aaed40f3aad31343de0dcf90065ece773e9fc9",
       "services": [
         "ldap"
       ]
@@ -3794,7 +3794,7 @@
       ]
     },
     "windows-2-10-ad-to-smb-scenario": {
-      "content_hash": "52a71e86ceb643f11c6cbe2b635bfcc868ba0bac6f0f20b52a83c6d4d7a50262",
+      "content_hash": "b0fbd0c1a86bc9e1918e0fa436e7dbb18d1e90f91915d16819af3641d165e5c3",
       "services": [
         "files",
         "ldap"
@@ -3843,7 +3843,7 @@
       ]
     },
     "windows-2-9-ad-fundamentals-basics": {
-      "content_hash": "fefb020faee812a3486a4eec5f8fd33313d8a4972af5870a46cceabf83b6128c",
+      "content_hash": "fc4c45527875a92607d15fcb065e97b769dd107f5900b1513ea1b6ca323cee93",
       "services": [
         "ldap"
       ]

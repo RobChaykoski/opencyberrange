@@ -11,6 +11,7 @@ Victim Network Information: IP Addresses.
 - Launch **The Public Banner** and open the **Active Lab View**.
 - Note the target address for the synthetic Shodan mirror, for example
   `http://10.100.13.86:8080/`. Your session uses a different `/24`.
+- The mirror also answers as `connect.lab` from inside the lab network.
 - A phone is recommended. The mirror is a normal web page, so any browser works.
 - The mirror is synthetic. It contains fictional hosts and never queries the
   real internet or the real Shodan service.

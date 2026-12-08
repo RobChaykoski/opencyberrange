@@ -60,8 +60,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Search for accounts whose description mentions TrustedForDelegation.
+  unlock_after_minutes: 0
 - text: The web service account is svc-web.
+  unlock_after_minutes: 5
 - text: Explain why unconstrained delegation is the highest risk.
+  unlock_after_minutes: 15
 flag: OCR{d3l3g4t10n_unb0und3d}
 test:
   steps:

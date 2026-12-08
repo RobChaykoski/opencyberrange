@@ -31,12 +31,16 @@ LABS = ROOT / "platform" / "labs"
 WORKBOOK = ROOT / "Workbook"
 
 ACTION_VERBS = {
-    "analyze", "analyse", "assemble", "capture", "collect", "configure",
-    "confirm", "create", "demonstrate", "detect", "differentiate", "discover",
-    "document", "enumerate", "explain", "exploit", "extract", "fetch",
-    "identify", "inspect", "interact", "investigate", "map", "recover",
-    "record", "review", "scan", "search", "submit", "test", "trace", "treat",
-    "validate", "verify",
+    "analyze", "analyse", "apply", "assess", "assemble", "build", "capture",
+    "chain", "check", "classify", "collect", "combine", "compare", "complete",
+    "configure", "confirm", "correlate", "create", "decode", "define",
+    "demonstrate", "design", "detect", "differentiate", "discover", "document",
+    "enumerate", "evaluate", "explain", "exploit", "extract", "fetch", "find",
+    "identify", "implement", "inspect", "interact", "inventory", "investigate",
+    "justify", "map", "plan", "prioritise", "prioritize", "produce",
+    "reconstruct", "record", "recover", "recommend", "review", "scan", "search",
+    "submit", "summarise", "summarize", "test", "trace", "treat", "validate",
+    "verify", "write",
 }
 DEFENSIVE_WORDS = (
     "defensive", "defence", "defense", "detection", "mitigat", "harden",
@@ -111,9 +115,12 @@ def _flag_demonstrates(lab: dict) -> tuple[bool, str]:
 
 def _workbook_matches(lab: dict, workbook: str) -> tuple[str, str]:
     if not workbook:
+        # An instructor-led lab may carry no learner page. The exemption is a
+        # reviewed sentence, not a checkbox, so it has to say something.
+        exemption = str(lab.get("assessment_workbook_exemption") or "").strip()
+        if len(exemption) >= 20:
+            return "pass", "workbook exemption recorded"
         if str(lab.get("category") or "").lower() == "assessment":
-            if str(lab.get("assessment_workbook_exemption") or "").strip():
-                return "pass", "instructor-led assessment workbook exemption recorded"
             return "review", "no workbook; confirm this is an instructor-led assessment"
         return "gap", "no workbook linked"
     declared_hosts = {

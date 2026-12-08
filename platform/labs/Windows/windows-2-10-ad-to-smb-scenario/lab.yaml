@@ -68,12 +68,15 @@ hints:
   - text: |
       Enumerate the directory first, then validate the credential against SMB.
       Do not assume a description is current.
+    unlock_after_minutes: 0
   - text: |
       `smbclient //<files-ip>/evidence -U 'svc-backup%S3rv1ce!Pass' -c 'get flag.txt /tmp/flag.txt'`
       retrieves the evidence file.
+    unlock_after_minutes: 5
   - text: |
       A service credential should be unique, rotated, and restricted to the
       service. Reuse across a directory and a file share is the finding.
+    unlock_after_minutes: 15
 flag: "OCR{ad_t0_smb_p4th}"
 flag_path: /srv/evidence/flag.txt
 flag_service: files

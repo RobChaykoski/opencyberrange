@@ -61,8 +61,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Start with enumeration, then kerberoasting, ACLs, delegation, AD CS, and replication.
+  unlock_after_minutes: 0
 - text: The capstone token is on svc-capstone.
+  unlock_after_minutes: 5
 - text: Report evidence per step; a chain without evidence is not a finding.
+  unlock_after_minutes: 15
 flag: OCR{4d_c4pst0n3_r3p0rt}
 test:
   steps:

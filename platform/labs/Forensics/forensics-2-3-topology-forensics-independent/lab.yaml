@@ -78,6 +78,18 @@ hints:
       The router status endpoint lists every link. Compare each peer with its
       role and status before choosing the evidence service. The decoy is a
       service too; the difference is what it returns.
+    unlock_after_minutes: 0
+  - text: |
+      Work from the workstation outward. Its default route names the router,
+      and the router's link table names the next hop; note each address and the
+      role it claims before you contact anything.
+    unlock_after_minutes: 10
+  - text: |
+      A path is only evidence if you can reproduce it. Request the same resource
+      from both services and record the status, the body, and the exact command
+      that produced them, so the report shows why the chosen service is the
+      protected one.
+    unlock_after_minutes: 20
 flag: "OCR{f0r3ns1c_p4th_1nd3p3nd3nt}"
 
 visibility: public

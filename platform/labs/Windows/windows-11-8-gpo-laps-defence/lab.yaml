@@ -60,8 +60,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Look at the svc-laps account description for the baseline summary.
+  unlock_after_minutes: 0
 - text: Check local administrator password rotation and GPO delegation.
+  unlock_after_minutes: 5
 - text: The token is in the baseline record.
+  unlock_after_minutes: 15
 flag: OCR{l4ps_gp0_h4rd3n}
 test:
   steps:

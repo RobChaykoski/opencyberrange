@@ -55,8 +55,11 @@ scenario: The service runs as root with a broad profile. Inspect /api/runtime, r
 credentials: []
 hints:
 - text: Check the effective uid and the runtime description.
+  unlock_after_minutes: 0
 - text: Non-root, read-only, and dropped capabilities are the baseline.
+  unlock_after_minutes: 5
 - text: The token is returned by the runtime endpoint.
+  unlock_after_minutes: 15
 flag: OCR{c0nt41n3r_r0ot}
 test:
   steps:

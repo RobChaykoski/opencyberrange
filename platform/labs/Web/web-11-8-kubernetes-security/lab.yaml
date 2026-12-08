@@ -56,8 +56,11 @@ scenario: The workload uses a broad service account. Inspect /api/k8s/secrets, r
 credentials: []
 hints:
 - text: The service account has wide list/get permissions.
+  unlock_after_minutes: 0
 - text: Privileged pods and hostPath mounts turn a workload bug into a host escape.
+  unlock_after_minutes: 5
 - text: The token is in the secrets endpoint response.
+  unlock_after_minutes: 15
 flag: OCR{k8s_rb4c_3sc}
 test:
   steps:

@@ -56,8 +56,11 @@ scenario: A registry serves an artefact without a valid signature. Inspect the S
 credentials: []
 hints:
 - text: Compare the SBOM hash with the served artefact.
+  unlock_after_minutes: 0
 - text: The sbom response shows whether the artefact is signed.
+  unlock_after_minutes: 5
 - text: Sign artefacts and verify before deploy.
+  unlock_after_minutes: 15
 flag: OCR{sb0m_s1gn4tur3}
 test:
   steps:

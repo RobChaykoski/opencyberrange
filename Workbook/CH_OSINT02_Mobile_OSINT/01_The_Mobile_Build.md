@@ -12,6 +12,7 @@ Client Configurations.
 - Note the target address shown for the portal, for example
   `http://10.100.13.84:8080/`. Your session uses a different `/24`; substitute
   your own address.
+- The portal also answers as `connect.lab` from inside the lab network.
 - You need a browser. A phone is strongly recommended, because the mobile
   renderer is the intended path. A terminal with `curl` is the fallback.
 

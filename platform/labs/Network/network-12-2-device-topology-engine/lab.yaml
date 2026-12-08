@@ -75,16 +75,20 @@ hints:
       Start with the status endpoint on each management IP:
       `curl http://{target.r1}:8080/status`. It reports the router role and its
       links.
+    unlock_after_minutes: 0
   - text: |
       From h1, `ip route` shows the default route. The router's link address is
       the next hop.
+    unlock_after_minutes: 5
   - text: |
       On r1, `cat /proc/sys/net/ipv4/ip_forward` should be `1`. Connected routes
       for both links appear in `ip route`.
+    unlock_after_minutes: 15
   - text: |
       The service listens on port 80 on its link address. Use the peer address
       reported by r1's status endpoint, not the management address, to prove the
       routed path.
+    unlock_after_minutes: 25
 flag: "OCR{t0p0l0gy_r0ut3d}"
 
 visibility: public

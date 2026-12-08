@@ -53,6 +53,7 @@ reviewed_at: "2026-11-28"
 review_status: "new lab; live walkthrough pending"
 description: "A Northwind API gateway hides a debug panel behind a 403 and a user record behind a 404. Learn to tell routing from authorization and recover the record."
 visibility: public
+workbook: wiki/range/webpt/CH_WEB01_Web_Reconnaissance/02_HTTP_Request_and_Response_Orientation/
 flag: "OCR{st4tus_c0d3s_4r3_n0t_b0und4r13s}"
 tools:
   - curl

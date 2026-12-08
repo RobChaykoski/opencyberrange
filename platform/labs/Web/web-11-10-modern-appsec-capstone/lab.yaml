@@ -58,8 +58,11 @@ scenario: The capstone service exposes several weaknesses from the pathway. Buil
 credentials: []
 hints:
 - text: Start with inventory, then BOLA/BFLA, JWT, container, and supply chain.
+  unlock_after_minutes: 0
 - text: The audit endpoint returns the capstone token once the chain is understood.
+  unlock_after_minutes: 5
 - text: Evidence per finding, then remediation by risk.
+  unlock_after_minutes: 15
 flag: OCR{m0d3rn_4pp53c_c4p}
 test:
   steps:

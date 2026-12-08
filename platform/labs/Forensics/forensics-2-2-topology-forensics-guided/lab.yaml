@@ -77,16 +77,20 @@ hints:
       Start with `curl http://<router-management-ip>:8080/status`. The status
       document lists each peer, the local link address, the peer address, and
       the /29 subnet.
+    unlock_after_minutes: 0
   - text: |
       On the workstation, `ip route` should show a default route via the router's
       link address. That is the first hop.
+    unlock_after_minutes: 5
   - text: |
       On the router, `cat /proc/sys/net/ipv4/ip_forward` should return `1`.
       `ip route` shows the connected link to the case service.
+    unlock_after_minutes: 15
   - text: |
       Use the case service's **link** address, not its management address, for
       the final request. The link address is the evidence that traffic crossed
       the router.
+    unlock_after_minutes: 25
 flag: "OCR{f0r3ns1c_p4th_gu1d3d}"
 
 visibility: public

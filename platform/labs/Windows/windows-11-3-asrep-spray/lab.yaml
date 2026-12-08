@@ -59,8 +59,11 @@ credentials:
   description: Directory administrator (training account)
 hints:
 - text: Search for accounts whose description mentions DONT_REQ_PREAUTH.
+  unlock_after_minutes: 0
 - text: The account uid is svc-legacy.
+  unlock_after_minutes: 5
 - text: Explain the difference between AS-REP roasting and password spraying.
+  unlock_after_minutes: 15
 flag: OCR{4sr3p_n0_pr34uth}
 test:
   steps:

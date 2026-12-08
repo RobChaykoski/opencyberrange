@@ -55,8 +55,11 @@ scenario: The API exposes GraphQL with introspection enabled. Recover the schema
 credentials: []
 hints:
 - text: POST an introspection query to /graphql.
+  unlock_after_minutes: 0
 - text: Look for a debug or internal field in the schema.
+  unlock_after_minutes: 5
 - text: Production hardening includes disabling introspection and limiting query cost.
+  unlock_after_minutes: 15
 flag: OCR{gr4phql_1ntr0sp3ct}
 test:
   steps:

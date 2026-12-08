@@ -55,8 +55,11 @@ scenario: The API accepts a debug token. Decode it, test the algorithm handling,
 credentials: []
 hints:
 - text: Decode the token payload before changing anything.
+  unlock_after_minutes: 0
 - text: The debug endpoint documents the accepted algorithm.
+  unlock_after_minutes: 5
 - text: Never trust the alg header; pin the expected algorithm and verify the signature.
+  unlock_after_minutes: 15
 flag: OCR{jwt_n0n3_4lg}
 test:
   steps:
