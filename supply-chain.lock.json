@@ -1675,7 +1675,7 @@
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
     },
     "platform/backend/requirements-dev.txt": {
-      "sha256": "f84d38376e78a38ca5a9d9dc88959cb65e25e87af2adc9c0f2e7255d19d716da"
+      "sha256": "c59fd0a99b4aa9ac44030169418573530123397e21578cdad0ea49901ecbd4f3"
     },
     "platform/backend/requirements.txt": {
       "sha256": "2ab61c28ef230b3c29fd7a38c8f6d59f48eba92905d0c0763004b85541876026"
