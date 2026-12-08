@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 7 December 2026
+**Statement date:** 8 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,24 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.14 deployment verification
+
+Production and development. A maintenance patch: five dependency advisories
+cleared, an in-range currency pass on both dependency trees, and the restore
+drill fixed for append-only tables.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.14` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0080_beginning_level_names` (no migration in this release) |
+| Signed tag | `v5.65.14`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Advisories | `npm audit` reports 0; the five open alerts (cross-spawn, minimatch) are cleared |
+| Rollback | `opencyberrange-backend:pre-v5.65.14`, `ocr-frontend:pre-v5.65.14` on production. Development has no rollback tag because its legacy `deploy-updates.sh` path does not create one; it rolls back by rebuilding the previous tag |
+| Frontend image | Rebuilt, because the dependency tree changed |
+| Boot units | Installed on both hosts (carried from 5.65.13). Production's `ocr-monitor.timer` runs as the deploy user; the database-integrity timer had not yet completed its first run at the time of this statement |
 
 ## 5.65.13 deployment verification
 
