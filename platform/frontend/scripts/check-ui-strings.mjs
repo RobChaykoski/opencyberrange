@@ -24,7 +24,7 @@ const RULE = 'vue/no-bare-strings-in-template'
 const raw = execFileSync(
   process.execPath,
   [join(ROOT, 'node_modules', 'eslint', 'bin', 'eslint.js'), 'src', '--format', 'json'],
-  { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }
+  { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 }
 )
 
 const results = JSON.parse(raw)

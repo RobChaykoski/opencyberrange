@@ -318,6 +318,17 @@ const loadInstanceIdentity = async () => {
 }
 
 onMounted(async () => {
+  // A sibling tab opened mid-impersonation shares the impersonated token but
+  // not this tab's sessionStorage, so it would act as the learner with no
+  // banner or exit path. Force a clean sign-in instead of leaking silently.
+  if (
+    localStorage.getItem('ocr_impersonation_active') &&
+    sessionStorage.getItem('ocr_impersonating') !== 'true'
+  ) {
+    clearSession()
+    window.location.href = '/login'
+    return
+  }
   storageListener = () => { updateAuthState(); refreshWikiAuthCookie() }
   window.addEventListener('storage', storageListener)
   window.addEventListener('keydown', onGlobalKeydown)

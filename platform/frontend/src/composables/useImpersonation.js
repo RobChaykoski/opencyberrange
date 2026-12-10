@@ -49,6 +49,10 @@ export function useImpersonation() {
 
     // Set impersonation flag and metadata
     sessionStorage.setItem(IMPERSONATION_KEY, 'true')
+    // A sibling tab cannot read this tab's sessionStorage, so mark the shared
+    // storage as impersonated. A new tab that lacks the session flag must not
+    // silently act as the impersonated user.
+    localStorage.setItem('ocr_impersonation_active', '1')
     const meta = {
       originalUser,
       impersonatedUser: impUser,
@@ -105,6 +109,7 @@ export function useImpersonation() {
     sessionStorage.removeItem(ORIGINAL_SESSION_KEY)
     sessionStorage.removeItem(IMPERSONATION_KEY)
     sessionStorage.removeItem('ocr_imp_meta')
+    localStorage.removeItem('ocr_impersonation_active')
 
     impersonating.value = false
     impersonationMeta.value = null

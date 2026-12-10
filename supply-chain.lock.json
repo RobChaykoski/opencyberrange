@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "4cfe27953a8b21b0d80fe6b69146f69299dbd61fed19f3877851fa993ade3f8d"
+      "sha256": "c715740daa86374e87abe2cc733679e936109a604d744fee23627a86824c984c"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1684,7 +1684,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "2369ca822a4791fd9bed4bd105be20283ee4141194bd5d5323088269a6cbb3f5"
+      "sha256": "6529fa4373458f3d8c7154155a9ba50285efcfd5031c23e92001ea26737efe35"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1726,19 +1726,19 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "949125239faa528ddec6f8944b62112d0849e2561f0598812d4ff0548ba507b7"
+      "sha256": "4233a9be940c4c03b45702c78bee21c0e2cabfe3caf75ac4f72ddb32cc2ac583"
     },
     "platform/frontend/package.json": {
-      "sha256": "81ec24a10eaceb7ef2c0044082e472c1bb0b155ad0a3387c5e7d0ad7308e056f"
+      "sha256": "660ae22b71b2b9ba2503336fec50a1df84a5538f2bfa5dd395f7ad31855a1cfa"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "bea837b9f7b354c3fca81a3c0ade1059ed2da9766efd10357dd91269fddb1978"
+      "sha256": "f6d73f6e5d636ab193c0074babe015a85617abc9b1e776c64fda99744098925a"
     },
     "platform/frontend/src/api/axios.js": {
-      "sha256": "47722f36a15f66124623d44350b395e752e60db7b53bfca4c6f70544a17ce899"
+      "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
     },
     "platform/frontend/src/components/AchievementMedallion.vue": {
       "sha256": "f4744215dec5e850dd1710028cd92d37fa85bc270c48229969f6b1cb21beec0d"
@@ -2188,7 +2188,7 @@
       "sha256": "84ab81cc447195fdacb9e182ad087d4c65163093e0cafe78c41d97d0f4ac17be"
     },
     "platform/frontend/src/composables/useImpersonation.js": {
-      "sha256": "6cf263e01cec150419741b1bcf6242cba728c64f2ca4f95f509428ecfd49baa4"
+      "sha256": "54e0cffbbe1c467653d86762ae330efe6ea4abce377a433ebac81d8be2103f01"
     },
     "platform/frontend/src/composables/useKasmClipboard.js": {
       "sha256": "36bd8c6a9a9ccb23d1d1c3b644c80bd6410f31af836e03e183f16fc6685901d5"
@@ -2746,7 +2746,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "0302825130bf42da4fe47668bb99347acb402d3b18d00df1bc05ae76f909b4fb"
+      "sha256": "ca6b8d1830de792f10a20eaec92ecf39bccf45f9eab1461630f457258e846fb2"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4109,6 +4109,6 @@
       ]
     }
   },
-  "release": "5.65.23",
+  "release": "5.65.24",
   "schema": 1
 }
