@@ -156,6 +156,7 @@
       <router-link to="/about/installation" class="app-footer__verify">About this installation</router-link>
       <span v-if="appVersion" class="app-footer__version" :title="appRelease">v{{ appVersion }}</span>
     </footer>
+    <CommandPalette v-if="!isBareRoute" />
   </div>
 </template>
 
@@ -178,6 +179,7 @@ import { setWikiAuthCookie } from './utils/wikiAuth'
 import { setWikiBaseUrl } from './utils/wikiUrl'
 import { useImpersonation } from './composables/useImpersonation'
 import api, { clearSession } from './api/axios'
+import CommandPalette from './components/CommandPalette.vue'
 
 const router = useRouter()
 const route = useRoute()

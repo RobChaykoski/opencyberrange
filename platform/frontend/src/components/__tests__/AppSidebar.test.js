@@ -27,8 +27,14 @@ function labels(wrapper) {
   return wrapper.findAll('.nav-item__label').map((label) => label.text())
 }
 
+async function showMore(wrapper) {
+  const more = wrapper.findAll('button').find((button) => button.text() === 'More')
+  expect(more).toBeTruthy()
+  await more.trigger('click')
+}
+
 describe('AppSidebar navigation', () => {
-  it('groups student work under Learn, Progress, Explore, and Tools', async () => {
+  it('keeps student essentials visible and hides the rest behind More', async () => {
     const wrapper = await mountSidebar('student')
     const text = labels(wrapper)
     expect(text).toEqual(expect.arrayContaining([
@@ -37,13 +43,20 @@ describe('AppSidebar navigation', () => {
       'Courses',
       'Exercises',
       'Workbooks',
-      'Analyst answers',
-      'Practice exams',
       'Journey & mission',
-      'Impact & recognition',
       'Cyber DNA',
       'Career GPS',
       'Evidence portfolio',
+    ]))
+    expect(text).not.toContain('Workbook answers')
+    expect(text).not.toContain('Your journey')
+    expect(wrapper.text()).toContain('Learn')
+    expect(wrapper.text()).toContain('Your progress')
+
+    // Explore and Tools are one click away, not gone.
+    expect(text).not.toContain('All tools')
+    await showMore(wrapper)
+    expect(labels(wrapper)).toEqual(expect.arrayContaining([
       'Threat map',
       'Events',
       'Celebration wall',
@@ -53,16 +66,12 @@ describe('AppSidebar navigation', () => {
       'ATT&CK',
       'ZAP scan',
     ]))
-    expect(text).not.toContain('Workbook answers')
-    expect(text).not.toContain('Your journey')
-    expect(text).not.toContain('Your impact')
-    expect(wrapper.text()).toContain('Learn')
-    expect(wrapper.text()).toContain('Your progress')
     expect(wrapper.text()).toContain('Explore')
   })
 
   it('links the Tools heading to the shared tool catalogue', async () => {
     const wrapper = await mountSidebar('student')
+    await showMore(wrapper)
     const allTools = wrapper.findAll('a').find((link) => link.text().includes('All tools'))
     expect(allTools).toBeTruthy()
     expect(allTools.attributes('href')).toBe('/toolbox')
@@ -87,6 +96,7 @@ describe('AppSidebar navigation', () => {
 
   it('uses plain-language admin labels and still offers the tools', async () => {
     const wrapper = await mountSidebar('admin')
+    await showMore(wrapper)
     const text = labels(wrapper)
     expect(text).toEqual(expect.arrayContaining([
       'Course catalogue',

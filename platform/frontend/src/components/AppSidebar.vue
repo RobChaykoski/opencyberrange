@@ -176,7 +176,7 @@
       </template>
 
       <!-- TOOLS (every role; the same allow-listed tools in one place) -->
-      <div class="nav-section">
+      <div v-if="showMoreNav" class="nav-section">
         <span v-show="!collapsed" class="nav-section__label">Tools</span>
         <router-link to="/toolbox" aria-label="All tools" title="All tools: the full tool catalogue and how each one runs" class="nav-item" :class="{ 'nav-item--active': isActive('/toolbox') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
@@ -296,7 +296,7 @@
       </div>
 
       <!-- EXPLORE -->
-      <div class="nav-section">
+      <div v-if="showMoreNav" class="nav-section">
         <span v-show="!collapsed" class="nav-section__label">Explore</span>
         <router-link to="/threat-awareness" aria-label="Threat map" title="Threat map: explore aggregated hostile infrastructure by country" class="nav-item" :class="{ 'nav-item--active': isActive('/threat-awareness') || isActive('/threat-map') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
@@ -327,7 +327,7 @@
       </template>
 
       <!-- GOVERNANCE (privacy, audit, institution admin) -->
-      <div v-if="showGovernance" class="nav-section">
+      <div v-if="showMoreNav && showGovernance" class="nav-section">
         <span v-show="!collapsed" class="nav-section__label">Governance</span>
         <router-link to="/governance" aria-label="Privacy and audit evidence" title="Privacy and audit evidence" class="nav-item" :class="{ 'nav-item--active': isActive('/governance') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon">
@@ -379,7 +379,7 @@
         </router-link>
       </div>
 
-      <div v-if="showAdmin" class="nav-section">
+      <div v-if="showMoreNav && showAdmin" class="nav-section">
         <span v-show="!collapsed" class="nav-section__label">Operations</span>
         <router-link to="/admin?tab=monitoring" aria-label="Sessions and activity" title="Sessions and activity: running labs, VPN sessions, and recent events" class="nav-item" :class="{ 'nav-item--active': isAdminTab('monitoring') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
@@ -418,7 +418,7 @@
         </router-link>
       </div>
 
-      <div class="nav-section">
+      <div v-if="showMoreNav" class="nav-section">
         <span v-show="!collapsed" class="nav-section__label">Resources</span>
         <a :href="manualUrl" aria-label="User manual" title="User manual: how to use the range" target="_blank" rel="noopener" class="nav-item" @click="setWikiAuthCookie">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
@@ -427,6 +427,21 @@
           </svg>
           <span v-show="!collapsed" class="nav-item__label">User manual</span>
         </a>
+      </div>
+
+      <div class="nav-section nav-section--utility">
+        <button type="button" class="nav-item nav-item--utility" title="Search pages (Ctrl+K)" @click="openCommandPalette">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <span v-show="!collapsed" class="nav-item__label">Search pages</span>
+        </button>
+        <button type="button" class="nav-item nav-item--utility" :aria-expanded="showMoreNav" title="Show all navigation" @click="toggleMoreNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
+            <path :d="showMoreNav ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'"/>
+          </svg>
+          <span v-show="!collapsed" class="nav-item__label">{{ showMoreNav ? 'Less' : 'More' }}</span>
+        </button>
       </div>
 
     </nav>
@@ -483,7 +498,7 @@
 </template>
 
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import { usePrivacy } from '../composables/usePrivacy'
 import { useToolPanel } from '../composables/useToolPanel'
@@ -491,8 +506,7 @@ import { setWikiAuthCookie } from '../utils/wikiAuth'
 import { wikiUrl } from '../utils/wikiUrl'
 
 const props = defineProps({
-  collapsed: Boolean,
-  mobileOpen: Boolean,
+  collapsed: Boolean,  mobileOpen: Boolean,
   isMobile: Boolean,
   userRole: {
     type: String,
@@ -514,6 +528,18 @@ const replayTour = () => { if (startTour) startTour() }
 
 const showUserNav = computed(() => props.userRole !== 'admin')
 const showInstructorTools = computed(() => props.userRole === 'instructor')
+const showMoreNav = ref(false)
+try {
+  showMoreNav.value = localStorage.getItem('ocr.sidebar.more') === '1'
+} catch {}
+const toggleMoreNav = () => {
+  showMoreNav.value = !showMoreNav.value
+  try {
+    localStorage.setItem('ocr.sidebar.more', showMoreNav.value ? '1' : '0')
+  } catch {}
+}
+const openCommandPalette = () => window.dispatchEvent(new Event('ocr:command-palette'))
+
 const showAdmin = computed(() => props.userRole === 'admin')
 const showGovernance = computed(() => (
   ['admin', 'institution_admin', 'privacy_officer', 'auditor'].includes(props.userRole)
@@ -744,6 +770,18 @@ const userInitial = computed(() => {
   justify-content: center;
   padding: 0.625rem;
   border-left: none;
+}
+
+.nav-item--utility {
+  width: 100%;
+  background: none;
+  border: 0;
+  border-left: 3px solid transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
 }
 
 .nav-item:hover {

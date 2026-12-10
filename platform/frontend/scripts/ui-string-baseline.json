@@ -1,15 +1,16 @@
 {
-  "total": 5885,
+  "total": 5893,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
     "src/components/AdminPendingTab.vue": 5,
-    "src/components/AppSidebar.vue": 141,
+    "src/components/AppSidebar.vue": 144,
     "src/components/AuditHistory.vue": 18,
     "src/components/AvailableSurveys.vue": 9,
     "src/components/CareerAssessmentPanel.vue": 8,
     "src/components/CareerAtlas.vue": 48,
     "src/components/CareerGps.vue": 38,
+    "src/components/CommandPalette.vue": 5,
     "src/components/CommunityEventsCalendar.vue": 18,
     "src/components/CompetencyRadar.vue": 30,
     "src/components/CompetencyTaxonomy.vue": 16,
