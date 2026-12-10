@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "fd7ffb172160e66b14847cce12306d747879ab6f480419be1a4b4898fbd91044"
+      "sha256": "746292354712222d5627317b1f8dfe3804922d9d4c87288b2ed66c33bd124ccd"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1684,7 +1684,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "457f4925fae6f4fef4d202212e7a2b87e29fc6e10f213b764af0db64a1da3ce9"
+      "sha256": "24d40d71a639959b39f92bcd5a628833b176668276b5d22e5ad91f7f79fa086e"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1726,10 +1726,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "c71009fd8947723b71ccdfb9201fa8d75ee79ade2ad69cdc1dc5351aea142d2e"
+      "sha256": "6488fd0d1e1e383d89c21f3d8b7ab14489b6bb2c7d94139aa0d29c350d96f479"
     },
     "platform/frontend/package.json": {
-      "sha256": "765e4b873389cb9f50ec0c8eb262a0433f8cfc58c826c7c965daa911e8678e88"
+      "sha256": "ebe530a55a1c48258ad4a88add7d3e436575929aa93bbb7a1cdb6661c650cf49"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2257,7 +2257,7 @@
       "sha256": "855920b5f5e6441e3481f133ab34435235802377f430d5fd424cf8dcc6f485a8"
     },
     "platform/frontend/src/main.js": {
-      "sha256": "7a3f6ddaa851558ff5e24151d8f0e4ee7e69ea89cf9a54f428eb8d88087f58fa"
+      "sha256": "33fa5f3f28f681a231e4a046296e96f2ce42aedce07f1c2121680b4e14e7705d"
     },
     "platform/frontend/src/router/index.js": {
       "sha256": "54a303e2a5cf136e5d9dc4d5b3f2887e2bc6e0a35ecf22bf560bd76324d660cf"
@@ -2285,6 +2285,9 @@
     },
     "platform/frontend/src/utils/__tests__/roles.test.js": {
       "sha256": "e34223a4fd5b866823192b5ceabe8d16660c80e100b34bdff025b803c312d375"
+    },
+    "platform/frontend/src/utils/__tests__/routePrefetch.test.js": {
+      "sha256": "e7429826278d0e1373eea808a1f928d35641b6336b21919b357a8376df5d72e9"
     },
     "platform/frontend/src/utils/__tests__/url.test.js": {
       "sha256": "90c6c718cf239665deb2aaead6ff1ce5a41a8f562ce7dbbabc63ed938cca9e37"
@@ -2321,6 +2324,9 @@
     },
     "platform/frontend/src/utils/roles.js": {
       "sha256": "8ac155c6ad369952b9853f9ba2458bc74fc462e44b491dfd4ac95d1c4ffe0290"
+    },
+    "platform/frontend/src/utils/routePrefetch.js": {
+      "sha256": "3b18f5662a631180982ec97d4bf5b74fcb9d98607c5bf2963b15f75a4a7f3d37"
     },
     "platform/frontend/src/utils/timezone.js": {
       "sha256": "683f9561039570a9fca063aa6c6de2ba9f499b1535172685f5860ea3b20fec30"
@@ -2764,7 +2770,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "e33bde8aa16bf898a0d42a5a5ac5deb5b22b5d344f2d95d5dba7dcd3d4408714"
+      "sha256": "b34a64d3e7a22b1dafff0b422f543d5b5939ee0e8d8caa3948f3383001badcbd"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4127,6 +4133,6 @@
       ]
     }
   },
-  "release": "5.65.31",
+  "release": "5.65.32",
   "schema": 1
 }
