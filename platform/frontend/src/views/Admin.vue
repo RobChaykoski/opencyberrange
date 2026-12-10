@@ -6475,6 +6475,7 @@ const securitySettingGroups = computed(() => {
         'lockout_duration_minutes',
         'mfa_max_failed_attempts',
         'mfa_lockout_minutes',
+        'mfa_required_roles',
         'mfa_recovery_code_ttl_days',
         'mfa_recovery_code_count',
         'password_breach_check_enabled',

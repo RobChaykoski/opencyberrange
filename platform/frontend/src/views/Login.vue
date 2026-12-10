@@ -665,8 +665,11 @@ const handleLogin = async () => {
     // Sync the HttpOnly wiki cookie now, in THIS tab. App.vue only refreshes it
     // on mount (token was null then) and on cross-tab storage events (which do
     // not fire in the tab that logged in), so without this a fresh login cannot
-    // open the gated course wikis until a full page reload.
-    await setWikiAuthCookie()
+    // open the gated course wikis until a full page reload. A gated privileged
+    // account cannot reach the wiki yet; skip it to avoid a redirect race.
+    if (!response.data.mfa_enrollment_required) {
+      await setWikiAuthCookie()
+    }
 
     const updateAuthState = inject('updateAuthState', null)
     if (updateAuthState) {
@@ -679,19 +682,23 @@ const handleLogin = async () => {
     await new Promise(resolve => setTimeout(resolve, 100))
 
     let destination = '/dashboard'
-    try {
-      const settings = await axios.get('/api/auth/settings', {
-        headers: { Authorization: `Bearer ${response.data.access_token}` },
-      })
-      if (
-        settings.data?.needs_dna_onboarding
-        && response.data.user?.role === 'student'
-        && !route.query.return_to
-      ) {
-        destination = '/discover'
+    if (response.data.mfa_enrollment_required) {
+      destination = '/profile?tab=security&mfa=required'
+    } else {
+      try {
+        const settings = await axios.get('/api/auth/settings', {
+          headers: { Authorization: `Bearer ${response.data.access_token}` },
+        })
+        if (
+          settings.data?.needs_dna_onboarding
+          && response.data.user?.role === 'student'
+          && !route.query.return_to
+        ) {
+          destination = '/discover'
+        }
+      } catch {
+        // Fall back to the dashboard; the dashboard band offers the same flow.
       }
-    } catch {
-      // Fall back to the dashboard; the dashboard band offers the same flow.
     }
     router.push(destination)
   } catch (error) {

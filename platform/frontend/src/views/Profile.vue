@@ -1158,6 +1158,16 @@
           role="tabpanel"
           aria-labelledby="profile-tab-security"
         >
+        <div
+          v-if="mfaEnrollmentRequired"
+          class="profile-section"
+          role="status"
+          style="border-left: 4px solid var(--accent-gold, #b08d3c);"
+        >
+          <p class="help-text" style="margin: 0;">
+            Your role requires a second factor. Enable MFA below to continue using the platform.
+          </p>
+        </div>
         <!-- Two-Factor Authentication (TOTP) -->
         <div class="profile-section">
           <h2 class="section-title">Two-Factor Authentication (TOTP)</h2>
@@ -1465,6 +1475,7 @@ const lastProfileTab = computed(
 const activeTab = ref(
   ALL_PROFILE_TABS.includes(String(route.query.tab || '')) ? String(route.query.tab) : 'overview'
 )
+const mfaEnrollmentRequired = computed(() => route.query.mfa === 'required')
 
 watch(profileTabKeys, (keys) => {
   if (!keys.includes(activeTab.value)) {

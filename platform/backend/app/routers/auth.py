@@ -715,6 +715,7 @@ async def login(
         "expires_in": int(access_token_expires.total_seconds()),
         "session_id": session.id,
         "user": user_dict,
+        "mfa_enrollment_required": mfa_service.enrollment_required(db, user, session),
     }
 
 
@@ -890,6 +891,9 @@ async def get_user_settings(
         ),
         "data_exported_at": getattr(current_user, "data_exported_at", None),
         "mfa_enabled": getattr(current_user, "mfa_enabled", False),
+        "mfa_enrollment_required": mfa_service.enrollment_required(
+            db, current_user, session
+        ),
         "recovery_codes_remaining": recovery_count,
         "recovery_codes_expire_at": (
             recovery_expires_at.isoformat() if recovery_expires_at else None

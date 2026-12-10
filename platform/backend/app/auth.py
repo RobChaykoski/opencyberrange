@@ -700,6 +700,24 @@ def get_current_user(
             headers={"WWW-Authenticate": "Bearer", "X-Session-Invalid": "true"},
         )
 
+    # A privileged local account must hold a second factor before it can use
+    # the platform. The session still exists so enrollment is possible; every
+    # other route is refused until the code is verified. SSO and setup
+    # sessions are exempt (see app.services.mfa.enrollment_required).
+    from app.services import mfa as mfa_service
+
+    if mfa_service.enrollment_required(
+        db, user, session
+    ) and not mfa_service.enrollment_path_allowed(request.url.path):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail=(
+                "Multi-factor authentication enrollment is required before "
+                "this account can be used."
+            ),
+            headers={"X-MFA-Enrollment-Required": "true"},
+        )
+
     # Attribute application writes to the authenticated actor. The database
     # integrity trigger records this on the next flush.
     set_actor(user)

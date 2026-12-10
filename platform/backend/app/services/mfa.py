@@ -27,6 +27,21 @@ CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 TRUTHY = {"true", "1", "yes", "on", "enabled"}
 DEFAULT_CODE_COUNT = 10
 DEFAULT_TTL_DAYS = 365
+# Roles that must hold a second factor before they can use a local password
+# session. SSO sessions are exempt because the identity provider owns their
+# MFA policy; setup sessions exist only to finish first-run configuration.
+DEFAULT_REQUIRED_ROLES = "admin,instructor"
+# The only paths a gated local session may reach until enrollment completes.
+_ENROLLMENT_ALLOWED_PATHS = frozenset(
+    {
+        "/api/auth/me",
+        "/api/auth/logout",
+        "/api/auth/refresh",
+        "/api/auth/reauth",
+        "/api/auth/sessions",
+    }
+)
+_ENROLLMENT_ALLOWED_PREFIXES = ("/api/auth/mfa/", "/api/auth/sessions/")
 
 
 def _now() -> datetime:
@@ -50,6 +65,33 @@ def _int_setting(db: Session, key: str, default: int) -> int:
 
 def _normalize(code: str) -> str:
     return (code or "").strip().replace(" ", "").replace("-", "").upper()
+
+
+def required_roles(db: Session) -> set[str]:
+    """Roles that must enroll a second factor, from ``mfa_required_roles``."""
+    raw = _setting(db, "mfa_required_roles", DEFAULT_REQUIRED_ROLES)
+    return {part.strip().lower() for part in raw.split(",") if part.strip()}
+
+
+def enrollment_required(db: Session, user: User, session) -> bool:
+    """True when a local password session for a privileged role needs MFA.
+
+    SSO sessions (``created_by="sso"``) and first-run setup sessions are
+    exempt. Legacy tokens without a server-side session are not gated; they
+    are short-lived and the policy applies from the next login.
+    """
+    if user is None or getattr(user, "mfa_enabled", False):
+        return False
+    if session is None or (getattr(session, "created_by", "login") or "login") != "login":
+        return False
+    return (getattr(user, "role", "") or "").lower() in required_roles(db)
+
+
+def enrollment_path_allowed(path: str) -> bool:
+    """Only the enrollment and session endpoints stay reachable while gated."""
+    if path in _ENROLLMENT_ALLOWED_PATHS:
+        return True
+    return any(path.startswith(prefix) for prefix in _ENROLLMENT_ALLOWED_PREFIXES)
 
 
 _RECOVERY_HASH = PasswordHash.recommended()

@@ -102,6 +102,30 @@ revokes every target session and refresh family, revokes outstanding JWTs, and
 writes a `critical` `auth.mfa_reset` event plus the admin audit action. There is
 no unauthenticated MFA reset endpoint.
 
+## Mandatory MFA for privileged local accounts
+
+`mfa_required_roles` (default `admin,instructor`) names the roles that must hold
+a second factor before a local password session can use the platform.
+
+- The check runs on every authenticated request against the server-side
+  session, so a role change takes effect immediately, not at the next login.
+- It applies to password sessions only (`created_by="login"`). SSO sessions are
+  exempt because the identity provider owns their MFA policy; first-run
+  `setup` sessions are exempt so the wizard can finish.
+- A gated login still succeeds, so enrollment is possible. The response carries
+  `mfa_enrollment_required: true`, and every route other than `/api/auth/me`,
+  `/api/auth/logout`, `/api/auth/refresh`, `/api/auth/reauth`, the session
+  list/revoke endpoints, and `/api/auth/mfa/*` returns `403` with
+  `X-MFA-Enrollment-Required: true`.
+- The front end sends the account to Profile → Security, where the existing
+  TOTP enrollment flow completes. The axios interceptor also redirects on a
+  gated `403`, so the account cannot wander into a broken session.
+- An empty value disables the requirement. Changing roles back to a
+  non-privileged role releases the gate.
+
+The rule is covered by `tests/test_mfa_policy.py` (privileged enrollment,
+student exemption, empty setting, and SSO exemption).
+
 ## Forced reauthentication
 
 A login starts a `reauth_at` window (`reauth_window_minutes`, default 15).

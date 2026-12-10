@@ -391,7 +391,7 @@
       "sha256": "171361e76832c738737afb17401a0542d9689291fd67853cd49e3602049a14c1"
     },
     "platform/backend/app/auth.py": {
-      "sha256": "c44ee63965e0691230110c7880a26138e4d87d60d3906b8e2891ee827dcab7c4"
+      "sha256": "d5f076434daed52626ea4781030baf67facaa0d9000122b12638325e45a63d33"
     },
     "platform/backend/app/config.py": {
       "sha256": "c17aa9832b8ac47d6abcdf930cade906e57b16eb4659fbf956fc4185254aee39"
@@ -916,7 +916,7 @@
       "sha256": "7499310498c1662a091d9e9061b360f4cb5247bdca0369218778e05ccc6ba2ae"
     },
     "platform/backend/app/routers/auth.py": {
-      "sha256": "865db473ccacb02f556f213db68c26b5e6dac39e4e13921028477e54ba6aaea0"
+      "sha256": "1e8cc0b542493a356660f1d2a37c4ded7f00c731b19cee4abbe0785552428dc0"
     },
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
@@ -1471,7 +1471,7 @@
       "sha256": "d76ad8b649d93518cbf251d447f2ced7a48c9b0e02b081f6be463a4b65b6d503"
     },
     "platform/backend/app/services/mfa.py": {
-      "sha256": "c00aa881592015043aaf9bf36b6ddf61362f5f9c5b15bc802f547ccb6318c1c0"
+      "sha256": "5daaf7dfdf076291651a9b66150a2f4ca54bc518e9f37e108e4b80fb73bb177b"
     },
     "platform/backend/app/services/mitre_mapping.py": {
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
@@ -1591,7 +1591,7 @@
       "sha256": "6549ee0794cc304adc74b3347e64e1df76a3170928ce493acde7502d89717c3f"
     },
     "platform/backend/app/services/settings_service.py": {
-      "sha256": "b310c9326703b4c2673ea101c9d9a0130f2d65dee3a76d5170e0cd8eb89d156e"
+      "sha256": "fa62593e33d9611d09f33ea0a8f79c7714205bfa80f59d14a257afc7e23ec69e"
     },
     "platform/backend/app/services/skill_dna.py": {
       "sha256": "42f19b7beef5e0fcb53dbc3785a6dcebd0a09c6a70174a3c3923353dbb670fcd"
@@ -1729,7 +1729,7 @@
       "sha256": "0c9b2c930d7db9e149ffe222ce38edd0d912ed21751b72d30b25f7cfdfd27289"
     },
     "platform/frontend/src/api/axios.js": {
-      "sha256": "145f11e57df65c0c9799ce856248eb85729bf19f1fcdd44e28546bfb1ee06694"
+      "sha256": "47722f36a15f66124623d44350b395e752e60db7b53bfca4c6f70544a17ce899"
     },
     "platform/frontend/src/components/AchievementMedallion.vue": {
       "sha256": "f4744215dec5e850dd1710028cd92d37fa85bc270c48229969f6b1cb21beec0d"
@@ -2308,7 +2308,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "39f292f7691eef097b793c90fbcd00f27047a0068bb5e153b20137098bd875c6"
+      "sha256": "aeabe9b5c041e914f61b3bac235919d9c697665dee4654af421b38a05553c0c7"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2389,7 +2389,7 @@
       "sha256": "6803ea92b9f34092d302bcee3a22fab2dc1a2ffd2d7cb18175a37e0a456b657e"
     },
     "platform/frontend/src/views/Login.vue": {
-      "sha256": "ff7e59f5c0912fb3062ea6f568ff3acd4d41ae3f98dc92569c2c60ec019826ef"
+      "sha256": "502f5887bf8fa2f265cf976de00618c3a8dc21159b1a33f62c6754361b50b04a"
     },
     "platform/frontend/src/views/MyEvidence.vue": {
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"
@@ -2401,7 +2401,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "7f4b83d63e0a47a6bca8b5c0e9ce2e0a454626178675cfbbe3acd1f79a9af926"
+      "sha256": "4a08f83dfd3043dbedf5614f73d097f93d11691868c9d13b49d0a6510c9b40d3"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"

@@ -56,6 +56,12 @@ api.interceptors.response.use(
     const url = String(error.config?.url || '')
     const onLogin = window.location.pathname === '/login'
     const status = error.response?.status
+    if (status === 403 && error.response?.headers?.['x-mfa-enrollment-required']) {
+      if (!url.includes('/auth/wiki-cookie') && !window.location.pathname.startsWith('/profile')) {
+        window.location.href = '/profile?tab=security&mfa=required'
+      }
+      return Promise.reject(error)
+    }
     if (status === 403 && error.response?.headers?.['x-reauth-required']) {
       window.dispatchEvent(
         new CustomEvent('ocr:reauth-required', {
