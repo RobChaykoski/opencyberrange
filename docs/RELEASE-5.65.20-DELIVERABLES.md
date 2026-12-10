@@ -36,6 +36,18 @@ each other, and separates a finished lab session from a connection failure.
   reconnect message names the attempt limit, and an unavailable image says
   "Not installed" next to the disabled option.
 
+## Passkey and migration fixes carried from 5.65.19
+
+5.65.19 introduced mandatory MFA and opt-in passkeys on development. It is not
+promoted to production; these fixes ship here instead.
+
+- A gated admin or instructor can register a passkey without enrolling TOTP
+  first; `/api/auth/webauthn/*` stays reachable while the account is gated.
+- Stored transport hints are converted to `AuthenticatorTransport` before the
+  library serialises the authentication options, which fixes passkey sign-in.
+- Migration `0081_webauthn` inspects the schema before creating tables, because
+  startup `create_all` can create them first. The downgrade is guarded too.
+
 ## Verification
 
 - Frontend: 136 passed (three new toast tests), production build succeeds.
@@ -46,5 +58,7 @@ each other, and separates a finished lab session from a connection failure.
 
 ## Deployment
 
-No migration. Alembic stays at `0081_webauthn`. Both images are rebuilt for the
+Migration `0081_webauthn` adds the passkey tables; on an installation coming
+from 5.65.18 it runs during startup, and development was stamped manually after
+the first attempt exposed the unguarded version. Both images are rebuilt for the
 version bump; no lab images change.

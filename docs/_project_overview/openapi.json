@@ -6377,6 +6377,17 @@
             ],
             "title": "Expires In"
           },
+          "mfa_enrollment_required": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mfa Enrollment Required"
+          },
           "refresh_token": {
             "anyOf": [
               {
@@ -8273,7 +8284,7 @@
   "info": {
     "description": "Cybersecurity training platform, powered by OpenCyberRange.",
     "title": "SWOCTS Cyber Range",
-    "version": "5.65.19"
+    "version": "5.65.20"
   },
   "openapi": "3.1.0",
   "paths": {
