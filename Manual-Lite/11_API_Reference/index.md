@@ -325,6 +325,13 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/auth/sso/saml/{provider_id}/login` | Saml Login | Public |
 | `GET` | `/api/auth/survey-consent` | Get Survey Consent | OAuth2PasswordBearer |
 | `POST` | `/api/auth/survey-consent` | Update Survey Consent | OAuth2PasswordBearer |
+| `GET` | `/api/auth/webauthn/credentials` | List Credentials | OAuth2PasswordBearer |
+| `DELETE` | `/api/auth/webauthn/credentials/{credential_id}` | Delete Credential | OAuth2PasswordBearer |
+| `POST` | `/api/auth/webauthn/login/begin` | Begin Authentication | Public |
+| `POST` | `/api/auth/webauthn/login/complete` | Complete Authentication | Public |
+| `POST` | `/api/auth/webauthn/register/begin` | Begin Registration | OAuth2PasswordBearer |
+| `POST` | `/api/auth/webauthn/register/complete` | Complete Registration | OAuth2PasswordBearer |
+| `GET` | `/api/auth/webauthn/status` | Passkey Status | Public |
 | `GET` | `/api/auth/wiki-access` | Check Wiki Access | OAuth2PasswordBearer |
 | `GET` | `/api/auth/wiki-admin-access` | Check Wiki Admin Access | OAuth2PasswordBearer |
 | `DELETE` | `/api/auth/wiki-cookie` | Clear Wiki Cookie | Public |
@@ -12157,6 +12164,117 @@ Visible exercises that have a workbook page, for the answer selector.
 
 - `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
+
+## webauthn
+
+### `GET /api/auth/webauthn/credentials`
+
+**List Credentials**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `DELETE /api/auth/webauthn/credentials/{credential_id}`
+
+**Delete Credential**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `credential_id` | path | integer | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/auth/webauthn/login/begin`
+
+**Begin Authentication**
+
+**Authentication:** Public
+
+**Request body** (`application/json`)
+
+**Schema:** `AuthenticationStart`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `username` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/auth/webauthn/login/complete`
+
+**Complete Authentication**
+
+**Authentication:** Public
+
+**Request body** (`application/json`)
+
+**Schema:** `AuthenticationPayload`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `challenge_id` | string | yes |  |
+| `credential` | object | yes |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `POST /api/auth/webauthn/register/begin`
+
+**Begin Registration**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `POST /api/auth/webauthn/register/complete`
+
+**Complete Registration**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Request body** (`application/json`)
+
+**Schema:** `CredentialPayload`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `challenge_id` | string | yes |  |
+| `credential` | object | yes |  |
+| `label` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/auth/webauthn/status`
+
+**Passkey Status**
+
+Public capability flag so the sign-in page can hide the passkey button.
+
+**Authentication:** Public
+
+**Responses**
+
+- `200`: Successful Response
 
 ## Data handling
 
