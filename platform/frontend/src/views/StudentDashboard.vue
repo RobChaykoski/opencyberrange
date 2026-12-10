@@ -253,10 +253,15 @@
       </section>
     </div>
 
-    <LearningAnalytics :growth="profile ? profile.growth_velocity : null" />
-    <AvailableSurveys />
+    <ExpandableSection title="Learning analytics" meta="Growth, reliability, and competency radar">
+      <LearningAnalytics :growth="profile ? profile.growth_velocity : null" />
+    </ExpandableSection>
+    <ExpandableSection title="Surveys" meta="Optional feedback">
+      <AvailableSurveys />
+    </ExpandableSection>
 
     <!-- Completion matrix: one card per course with a level-by-level heatmap -->
+    <ExpandableSection v-if="matrix.columns.length" title="Exercise completion matrix" meta="Per course and level">
     <section v-if="matrix.columns.length" class="card card--matrix">
       <div class="matrix-head">
         <div class="matrix-head__copy">
@@ -347,6 +352,7 @@
         </article>
       </div>
     </section>
+    </ExpandableSection>
   </div>
 </template>
 
@@ -359,6 +365,7 @@ import CyberDnaBand from '../components/CyberDnaBand.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
 import LearningAnalytics from '../components/LearningAnalytics.vue'
 import AvailableSurveys from '../components/AvailableSurveys.vue'
+import ExpandableSection from '../components/ExpandableSection.vue'
 import { useCareerGoal } from '../composables/useCareerGoal'
 import { useCareerRoles } from '../composables/useCareerRoles'
 import {

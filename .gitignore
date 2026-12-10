@@ -143,3 +143,6 @@ deploy/monitoring/alertmanager/data/*
 
 # Local scratch scripts
 platform/frontend/scripts/.tmp-*
+
+# Local UI audit artifacts
+ui-audit/

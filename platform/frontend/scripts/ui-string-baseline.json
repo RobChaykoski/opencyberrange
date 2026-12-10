@@ -1,10 +1,10 @@
 {
-  "total": 5881,
+  "total": 5883,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
     "src/components/AdminPendingTab.vue": 5,
-    "src/components/AppSidebar.vue": 142,
+    "src/components/AppSidebar.vue": 141,
     "src/components/AuditHistory.vue": 18,
     "src/components/AvailableSurveys.vue": 9,
     "src/components/CareerAssessmentPanel.vue": 8,
@@ -115,7 +115,7 @@
     "src/views/ResetPassword.vue": 12,
     "src/views/Setup.vue": 36,
     "src/views/SsoCallback.vue": 4,
-    "src/views/StudentDashboard.vue": 40,
+    "src/views/StudentDashboard.vue": 43,
     "src/views/SubmissionQueue.vue": 48,
     "src/views/Surveys.vue": 38,
     "src/views/ThreatAwareness.vue": 37,

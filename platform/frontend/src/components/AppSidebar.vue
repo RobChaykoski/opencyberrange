@@ -250,7 +250,7 @@
       <!-- PROGRESS -->
       <div class="nav-section">
         <span v-show="!collapsed" class="nav-section__label">Your progress</span>
-        <router-link to="/journey" aria-label="Journey and mission" title="Journey and mission: choose the direction you are working toward" class="nav-item" :class="{ 'nav-item--active': isActive('/journey') }">
+        <router-link to="/journey" title="Journey and mission: choose the direction you are working toward" class="nav-item" :class="{ 'nav-item--active': isActive('/journey') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
             <circle cx="6" cy="19" r="2"/>
             <circle cx="18" cy="5" r="2"/>
