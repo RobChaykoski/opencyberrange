@@ -260,6 +260,12 @@
       <div class="tab-content">
         <SecurityCenter v-if="activeTab === 'security'" />
 
+        <AdminAttentionPanel
+          v-if="activeTab === 'attention'"
+          :stats="stats"
+          @navigate="selectAdminTab"
+        />
+
         <!-- Users Tab -->
         <div v-if="activeTab === 'users'" class="panel">
           <!-- Create User Form -->
@@ -4904,6 +4910,7 @@ import { usePrivacy } from '../composables/usePrivacy'
 // admin chunk is the difference between a usable console on a laptop and a
 // several-hundred-kilobyte download before the first tab paints.
 const AdminPendingTab = defineAsyncComponent(() => import('../components/AdminPendingTab.vue'))
+const AdminAttentionPanel = defineAsyncComponent(() => import('../components/AdminAttentionPanel.vue'))
 const AchievementStudio = defineAsyncComponent(() => import('../components/AchievementStudio.vue'))
 const QuestionBankAdmin = defineAsyncComponent(() => import('../components/QuestionBankAdmin.vue'))
 const SupportQueue = defineAsyncComponent(() => import('../components/SupportQueue.vue'))
@@ -4920,7 +4927,7 @@ const { privacyMode, maskUsername, maskEmail, togglePrivacy, setAdminPrivacyDefa
 
 const legacyTabMap = { sessions: 'monitoring', vpn: 'monitoring', activity: 'monitoring', labs: 'exercises', curriculum: 'exercises', tester: 'system' }
 const legacySubTabMap = { sessions: 'sessions', vpn: 'vpn', activity: 'activity', labs: 'manage', curriculum: 'tracks' }
-const validTabs = ['users', 'pending', 'courses', 'exercises', 'quality', 'monitoring', 'security', 'settings', 'system']
+const validTabs = ['attention', 'users', 'pending', 'courses', 'exercises', 'quality', 'monitoring', 'security', 'settings', 'system']
 
 const monitoringSubTab = ref('sessions')
 
@@ -5157,7 +5164,7 @@ function resolveTab(tab) {
 }
 
 const initTab = resolveTab(route.query.tab)
-const activeTab = ref(validTabs.includes(initTab) ? initTab : 'users')
+const activeTab = ref(validTabs.includes(initTab) ? initTab : 'attention')
 
 // Sync tab from route query param (e.g. /admin?tab=labs)
 watch(() => route.query.tab, (newTab) => {
@@ -5192,6 +5199,7 @@ watch(activeTab, (tab) => {
 }, { immediate: true })
 
 const adminTabs = computed(() => [
+  { key: 'attention', label: 'Needs attention' },
   { key: 'users', label: 'Users', count: stats.value.total_users || null },
   { key: 'pending', label: 'Pending', count: stats.value.pending_users || null },
   { key: 'courses', label: 'Course catalogue', count: adminCourses.value.length || null },
@@ -5206,6 +5214,7 @@ const adminTabs = computed(() => [
 const adminTabGroups = computed(() => {
   const byKey = Object.fromEntries(adminTabs.value.map((tab) => [tab.key, tab]))
   return [
+    { label: 'Overview', tabs: [byKey.attention].filter(Boolean) },
     { label: 'People', tabs: [byKey.users, byKey.pending].filter(Boolean) },
     { label: 'Learning', tabs: [byKey.courses, byKey.exercises, byKey.quality].filter(Boolean) },
     { label: 'Operations', tabs: [byKey.monitoring, byKey.security, byKey.system].filter(Boolean) },

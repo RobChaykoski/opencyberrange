@@ -1,8 +1,9 @@
 {
-  "total": 5897,
+  "total": 5909,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
+    "src/components/AdminAttentionPanel.vue": 12,
     "src/components/AdminPendingTab.vue": 5,
     "src/components/AppErrorBoundary.vue": 4,
     "src/components/AppSidebar.vue": 144,
