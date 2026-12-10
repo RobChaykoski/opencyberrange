@@ -10,6 +10,7 @@
 #   HEARTBEAT_FAIL_URL=https://hc-ping.com/<uuid>/fail   (optional immediate fail)
 #   INTEGRITY_MAX_HOURS=36                          (max age of the last integrity run)
 #   INTEGRITY_TIMER_REQUIRED=1                      (fail when the timer is not installed)
+#   OFFSITE_SSH_IDENTITY=/path/to/key               (key for the offsite backup host)
 set -uo pipefail
 
 STATE_DIR="${STATE_DIR:-$HOME/.local/state/ocr-monitor}"
@@ -26,6 +27,9 @@ IDENTITY_FILE="${IDENTITY_FILE:-/etc/ocr-ha/identity.json}"
 # Set to 1 on a host that is expected to be the primary. A recorded failover
 # then raises an alert instead of passing silently.
 EXPECT_PRIMARY="${EXPECT_PRIMARY:-0}"
+# Key for the offsite backup host. When set, the offsite check uses it instead
+# of relying on the invoking account's ssh config.
+OFFSITE_SSH_IDENTITY="${OFFSITE_SSH_IDENTITY:-}"
 
 # shellcheck disable=SC1090
 [ -f "$HOME/.ocr-monitor.env" ] && source "$HOME/.ocr-monitor.env"
@@ -105,7 +109,11 @@ check_backup() {
 
 check_offsite() {
   local latest age_h
-  latest=$(ssh -o BatchMode=yes -o ConnectTimeout=6 ocr-offsite \
+  local ssh_args=(-o BatchMode=yes -o ConnectTimeout=6)
+  if [ -n "$OFFSITE_SSH_IDENTITY" ]; then
+    ssh_args+=(-i "$OFFSITE_SSH_IDENTITY" -o IdentitiesOnly=yes)
+  fi
+  latest=$(ssh "${ssh_args[@]}" ocr-offsite \
     "find ~/backups/prod -maxdepth 1 -name 'ocr-backup-*.dump.gpg' -printf '%T@\\n' 2>/dev/null | sort -nr | head -1" 2>/dev/null) || {
     issues+=("offsite-unreachable")
     return

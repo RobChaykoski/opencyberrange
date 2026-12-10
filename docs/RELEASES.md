@@ -32,6 +32,14 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.18
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.18` | SWOCTS Cyber Range Release 5.65.18 | Ops patch: an explicit offsite ssh identity for the monitor, and supply-chain coverage for the root-run monitor and its units |
+
+Prepared 10 December 2026. See `docs/RELEASE-5.65.18-DELIVERABLES.md`.
+
 ## Release 5.65.17
 
 | Tag | Release | Status |

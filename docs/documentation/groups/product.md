@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-145 document(s) in this group.
+146 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -127,6 +127,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5.65.15 deliverables](../../RELEASE-5.65.15-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.16 deliverables](../../RELEASE-5.65.16-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.17 deliverables](../../RELEASE-5.65.17-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
+| [Release 5.65.18 deliverables](../../RELEASE-5.65.18-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.2 deliverables](../../RELEASE-5.65.2-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.3 deliverables](../../RELEASE-5.65.3-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5.65.4 deliverables](../../RELEASE-5.65.4-DELIVERABLES.md) | `release` | internal | unreviewed |  | unset |

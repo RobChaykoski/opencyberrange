@@ -63,6 +63,12 @@
     "deploy/systemd/ocr-labd.service": {
       "sha256": "d8c5e2c73f596d5e2dbdf8cbc533bfcd371a307842344d527e06ff9e3f25db68"
     },
+    "deploy/systemd/ocr-monitor.service": {
+      "sha256": "adf2b27f6eaac5e6f6ecaa3e1022c550127f935d9352cca0fb7d74be35434efc"
+    },
+    "deploy/systemd/ocr-monitor.timer": {
+      "sha256": "c1d20821ba4d40bc710aa5e2d257adff5847b369b340f3d96f0e61d83bc720b8"
+    },
     "docs/ADAPTIVE-PLATFORM.md": {
       "sha256": "7b90f6229f050120ae739036e2bce8476ba0f9937383ce2e8bcc844cb083d127"
     },
@@ -766,7 +772,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "eb67ed07ab9c0cf78d21634f68bd2c84f5d94dee26c3ad4731b13e777a7b34e6"
+      "sha256": "d32ff0c0506d3cc0f362428362b20c91b3ca970cc2958a593ba4aa2ead76f164"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1669,7 +1675,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "661a39e3b929654c7f5c4144821afcb5035d6552a64ec04fb95cedae49093e5f"
+      "sha256": "9c48be281f9ee9f34939c50a71233c450c5e2d849fad8b0d98bf518134d66de6"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1711,10 +1717,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "6bea65e208ce1f9a1b768fd13a3b6746fb75e4bc5da12d11d0a6c2757b78717c"
+      "sha256": "a687e2a768465fe8406f173e0ac854fd581286a2d1a44ae5d1ad1d85ee9583ba"
     },
     "platform/frontend/package.json": {
-      "sha256": "21f9ee4fe661a9448b57c457812f449db28996956bbb2e80f3f0cc19e474000c"
+      "sha256": "2a222a05ce4b2a95e2dca1f4dc84df2ebb376de46bd6f0c95ddb25aedff28cfe"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2670,6 +2676,9 @@
     "scripts/lab_harness.py": {
       "sha256": "f2afa914419a3a5acbbecffa98055a12785f203c37dd67b31ba8624cd0f4b1a9"
     },
+    "scripts/monitor-deployment.sh": {
+      "sha256": "0950c42d4331950a9cfff2ef4dfd86946a9d8dff524a7f4ccdf2eff8bf5e2136"
+    },
     "scripts/pilot-metrics.py": {
       "sha256": "848fe80351fa862b50bcf0868ca60836d9567cf4c53e7f1e9853ea0fa43ad76b"
     },
@@ -2692,7 +2701,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "93edd2e8397417b0f0e4ceda79a1b60b6df6947199d4c1731d801b9fccca5850"
+      "sha256": "00c02cb5ef29c3abf9ca97199167582037560e0c604bc329c59d26633c28d3a7"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -2722,7 +2731,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "afabff07465da7e744a85b3cd314e7f888abbed180b4a284e25a83aabbf14b53"
+      "sha256": "3518a5db2874e9db366b40e9a55203d002e42d3497dc96c745dc00a32eaf9c9e"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4085,6 +4094,6 @@
       ]
     }
   },
-  "release": "5.65.17",
+  "release": "5.65.18",
   "schema": 1
 }

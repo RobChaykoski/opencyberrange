@@ -73,11 +73,17 @@ but whose monitor stopped.
    ALERT_WEBHOOK_URL=https://hooks.example.com/services/<redacted>
    DISK_MIN_GB=10
    BACKUP_MAX_HOURS=26
+   # Optional: key for the offsite backup host. Without it, the offsite check
+   # uses the invoking account's ssh config (root, for the systemd timer).
+   # OFFSITE_SSH_IDENTITY=/etc/opencyberrange/offsite-key
    EOF
    ```
 
    The heartbeat URL is a secret in practice: anyone with it can fake a healthy
-   ping. Keep it root-only.
+   ping. Keep it root-only. If the offsite backup host needs a specific key, set
+   `OFFSITE_SSH_IDENTITY` to it instead of editing `/root/.ssh/config`, so the
+   check keeps working when the root config changes. The key file must be
+   readable by the account that runs the timer.
 
 2. Adjust the checkout path in the systemd unit if it is not
    `/home/ocr/opencyberrange`.
