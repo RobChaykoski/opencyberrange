@@ -1986,6 +1986,9 @@
     "platform/frontend/src/components/UserAvatar.vue": {
       "sha256": "48de85ae662a31a2bb075ffc1f77f9cf47b0e2ed1d2490eed4c8c5e989e257e1"
     },
+    "platform/frontend/src/components/__tests__/AppErrorBoundary.test.js": {
+      "sha256": "e2fb81ec7bf968e70a34dc897869b08bcd5dfd0e0aae836623fd0bedfb490e1d"
+    },
     "platform/frontend/src/components/__tests__/AppSidebar.test.js": {
       "sha256": "f8f9784de13b5ed033c814c16768952bc0edb4e5a144ec1256aabd029f0c9615"
     },
