@@ -184,7 +184,11 @@ def _disable_mfa_role_policy(db) -> None:
                 is_secret=False,
             )
         )
-        db.commit()
+    else:
+        setting.value = ""
+    # Commit even when the row already existed: a bare SELECT would leave the
+    # fixture's transaction open and block DDL such as ensure_ledger().
+    db.commit()
 
 
 @pytest.fixture()
