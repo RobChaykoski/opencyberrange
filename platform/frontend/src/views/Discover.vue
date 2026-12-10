@@ -289,7 +289,6 @@ async function skip() {
 .interest:focus-visible {
   border-color: var(--accent);
   transform: translateY(-1px);
-  outline: none;
 }
 .interest--selected {
   border-color: var(--accent);

@@ -752,7 +752,15 @@
                  @dragleave="dragOverIndex = null"
                  @drop="onAsnDrop(asnIdx)"
                  @dragend="dragIndex = null; dragOverIndex = null">
-              <div class="assignment-card__header" @click="toggleAssignmentExpand(asn.id)">
+              <div
+                class="assignment-card__header"
+                role="button"
+                tabindex="0"
+                :aria-expanded="expandedAssignment === asn.id"
+                @click="toggleAssignmentExpand(asn.id)"
+                @keydown.enter.prevent.self="toggleAssignmentExpand(asn.id)"
+                @keydown.space.prevent.self="toggleAssignmentExpand(asn.id)"
+              >
                 <svg class="drag-grip" viewBox="0 0 24 24" fill="currentColor" @mousedown.stop><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
                 <div class="assignment-card__info">
                   <span class="assignment-card__name">{{ asn.name }}</span>
@@ -1189,10 +1197,14 @@
                 </tr>
                 <tr v-for="lab in filteredLabs" :key="lab.id">
                   <td>
-                    <div class="lab-name lab-name--link" @click="openLabDirect(lab)">
+                    <button
+                      type="button"
+                      class="lab-name lab-name--link"
+                      @click="openLabDirect(lab)"
+                    >
                       {{ lab.name }}
                       <span v-if="lab.created_by === currentUser.id" class="mine-badge">Mine</span>
-                    </div>
+                    </button>
                   </td>
                   <td>
                     <span
@@ -4527,7 +4539,7 @@ onUnmounted(() => {
 }
 
 .lab-name { font-weight: 500; color: var(--text-primary); }
-.lab-name--link { cursor: pointer; }
+.lab-name--link { cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; text-align: left; }
 .lab-name--link:hover { color: var(--accent); text-decoration: underline; }
 .lab-desc { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.125rem; }
 
@@ -4620,7 +4632,6 @@ onUnmounted(() => {
   width: 100%;
 }
 .form-input:focus {
-  outline: none;
   border-color: var(--accent);
 }
 .form-input::placeholder {
@@ -5382,7 +5393,6 @@ onUnmounted(() => {
   transition: border-color 0.2s;
 }
 .settings-input:focus {
-  outline: none;
   border-color: var(--accent);
 }
 .settings-textarea {
@@ -5422,7 +5432,6 @@ onUnmounted(() => {
   color: var(--text-primary);
 }
 .enroll-search-input:focus {
-  outline: none;
   border-color: var(--accent);
 }
 .enroll-search-input::placeholder {

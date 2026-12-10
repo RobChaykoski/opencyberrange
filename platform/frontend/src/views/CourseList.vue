@@ -383,7 +383,6 @@ onBeforeUnmount(() => {
   padding: 0.6rem 1rem;
   border-radius: 8px;
   font-size: 0.9rem;
-  outline: none;
 }
 
 .join-input:focus {

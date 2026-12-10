@@ -786,7 +786,6 @@ function onMarkerKeydown(event, row) {
 
 .threat-map__marker {
   cursor: pointer;
-  outline: none;
 }
 
 .threat-map__marker--muted {

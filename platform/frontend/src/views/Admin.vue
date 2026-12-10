@@ -11114,7 +11114,6 @@ watch(activeTab, (tab) => {
 }
 
 .form-input:focus {
-  outline: none;
   border-color: var(--accent);
 }
 
@@ -13505,7 +13504,6 @@ watch(activeTab, (tab) => {
 }
 
 .modal .form-input:focus {
-  outline: none;
   border-color: var(--accent) !important;
 }
 
@@ -13587,7 +13585,6 @@ watch(activeTab, (tab) => {
 }
 
 .edit-user-form .form-input:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
@@ -16954,7 +16951,6 @@ watch(activeTab, (tab) => {
   background: transparent;
   color: var(--text-primary);
   font-size: 0.72rem;
-  outline: none;
 }
 
 .user-search input::placeholder {

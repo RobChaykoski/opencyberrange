@@ -1855,7 +1855,7 @@
       "sha256": "ee65436d47492024b24b1216769440ef484d3dbca6a8c9ee516e04cf5e9b6840"
     },
     "platform/frontend/src/components/InfoTip.vue": {
-      "sha256": "17b9a80a813afb148410dcee843111fcdd9fcd1f347ce78a24dd9b603a9f0c8e"
+      "sha256": "bb2790a880e668c61528a1e185da741f68391a3a19c9e03ec0c0c715c5cbe396"
     },
     "platform/frontend/src/components/InstanceStatusCard.vue": {
       "sha256": "84a7e5536597fd70cfaefae75155bf5c0aceb4bb08ddde7eb4a78ba752087c97"
@@ -1957,16 +1957,16 @@
       "sha256": "6a11731753aed098dbeae17793ea68b877ae3ac2b2ba7ccf7979f4879bf53d4f"
     },
     "platform/frontend/src/components/ThreatMap.vue": {
-      "sha256": "97da37d71601533db4058b19af3ca7332d1f433dc946796db7c2c7ac9a22e755"
+      "sha256": "5d6ba57d5a3af57de19fb590090917fa30c7c71de469b16bd20b9fa4c83680be"
     },
     "platform/frontend/src/components/ThreatMapQuiz.vue": {
       "sha256": "67c9e3bb0d35918be4439b4f2935ffb757e1904a2522b9f1817a7ef253c66c0f"
     },
     "platform/frontend/src/components/TicketPanel.vue": {
-      "sha256": "329f7e47487b28b63e7c27b52c16caf6ae5a665c229f089ac43e1387c2dcd8b3"
+      "sha256": "8912468caa16e51150cc1511444feaabf243f3340f46204b0fc5d4182c5fff91"
     },
     "platform/frontend/src/components/Toast.vue": {
-      "sha256": "8be3fe84e8c4f65d627b7ceac16551b21b65e285661ac35a8c549f8ba9c258ae"
+      "sha256": "a64cee745744d94daf3bcaf12714d7469902809363b842b3b1aadd34b5c1bb87"
     },
     "platform/frontend/src/components/ToolIcon.vue": {
       "sha256": "72c036bb0a243f1a477e121ed6295c9c55ddcf271c83e2eed8bba31002645175"
@@ -2036,6 +2036,9 @@
     },
     "platform/frontend/src/components/__tests__/ThreatMapQuiz.test.js": {
       "sha256": "059490c1ca6bf21a8f80b08fd898e9bd37da5855b20180ceaf0ffe29fd5c690f"
+    },
+    "platform/frontend/src/components/__tests__/Toast.test.js": {
+      "sha256": "58fbdb2c64b8fdb5609fbaa29bcde6fa2a413717a7727edd899b53aae038fb91"
     },
     "platform/frontend/src/components/__tests__/UsageDashboard.test.js": {
       "sha256": "130b8ce6c85539eac51dc0dfe9b670f88fe08746ff6f40982b6fd845f70ba7c6"
@@ -2317,7 +2320,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "e39a481c643f12aabb9fd3332b2e9c3985059b215242a230216a7f09fdb529f7"
+      "sha256": "302a5fa171d2e5ae59069ac5b51eabd58d5c0fcd8b299265be3da6b2332eae00"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2335,7 +2338,7 @@
       "sha256": "bb2898c1a5b54e0fc07cf0288e06dbc70f52260bd3f06e7b3719e53b819b8a74"
     },
     "platform/frontend/src/views/ChangePassword.vue": {
-      "sha256": "a70d2d5f133a53db46d3938f5ec8055213b9c6dbb6e70c1e150bb1c10d382424"
+      "sha256": "922766dc01e46cac4cf76533cb9efe09de9d5df2820bfecb0a2f5e9733ccbf2b"
     },
     "platform/frontend/src/views/CompetitionDetail.vue": {
       "sha256": "eac69ca602459e8ea15d57a1fd1670dd7679b057bbbd338be8763a4a71db527c"
@@ -2350,7 +2353,7 @@
       "sha256": "ec80b3b0e238d5afb453cb15b99b2a66cd7545de6e39f2d7ef3601e6667688cb"
     },
     "platform/frontend/src/views/CourseList.vue": {
-      "sha256": "2d51a38b140e7637d090450ddec309cdcab6b7d4f5cec28c9cedf53501dda160"
+      "sha256": "15787052037f233a3463e647ecd5b675966f3cf3de97b3b80267a5f875bf3f90"
     },
     "platform/frontend/src/views/Curriculum.vue": {
       "sha256": "3a1a7212c94a1070dadd832008c6c9951bc03c5ffbc9d9f276373feb0f18b1a5"
@@ -2365,7 +2368,7 @@
       "sha256": "2bfb6ce6e147c2d9d10974a75a956d636abf050cad2b3325e6a6224ba0750496"
     },
     "platform/frontend/src/views/Discover.vue": {
-      "sha256": "478d1a3db427c5223d102b65d6d090ad211c118881e290e95593f9d6336657e5"
+      "sha256": "f52507a2ac7721ac6eaaa0ceead85a5c91dc18dcce3d55954ba1da038678c5f6"
     },
     "platform/frontend/src/views/EvidenceReview.vue": {
       "sha256": "a8d4fcd3846c9238ff32677cb1b529b15e26263ed3f5b4a3bdb7c2fa03609c82"
@@ -2386,10 +2389,10 @@
       "sha256": "54e3e90b01508344b31e3a54c06e9d348de0e4170520761c474f078f0e5b2aa5"
     },
     "platform/frontend/src/views/InstructorDashboard.vue": {
-      "sha256": "091a0fd866661164896fe248f662fa0befdc0bc22e0bbd4ab0c2e9dcd3ad9537"
+      "sha256": "3d546642c35a1c2f71c1050b1df62ae63000f0f678240c92f817318dc645db3c"
     },
     "platform/frontend/src/views/InstructorPanel.vue": {
-      "sha256": "d73a9e0d0129422d0ed11730d8f45b8fc45b6c25a35c5b3d6fbc98e265e7d519"
+      "sha256": "9673dfd2edf9c705dd1149b6f82c6133b7ceb2f037d9a9fd50568beaf3c3da38"
     },
     "platform/frontend/src/views/Journey.vue": {
       "sha256": "640d8480dd8fea7acad4d00cd77c8f094ad75e02691ee1add386da3e47ffa9ac"
@@ -2398,7 +2401,7 @@
       "sha256": "6803ea92b9f34092d302bcee3a22fab2dc1a2ffd2d7cb18175a37e0a456b657e"
     },
     "platform/frontend/src/views/Login.vue": {
-      "sha256": "1f6d9a60bdbddb17328f89a28ba90927898aa5b83d0869297340cec3febaa9ec"
+      "sha256": "9559f54a8c30c3808cddea06378e1fb72adea48f8d08aa4b4b186d8bc9886e48"
     },
     "platform/frontend/src/views/MyEvidence.vue": {
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"
@@ -2410,7 +2413,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "c0ceba96914d160033b9732e4fee0044446b8c5ad20b19816202334700f224a7"
+      "sha256": "7ee26f047f71816a4079ef2b6047d77ca784f381ce7cd05822230319b40c4365"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
@@ -2422,7 +2425,7 @@
       "sha256": "aec9fa8c9ce67afb8886627590e965a1e75d61f6a73919c3bf228170707f768b"
     },
     "platform/frontend/src/views/Register.vue": {
-      "sha256": "dd517887a47b0f7d7ca12948a4973de0c099fe33602d266213cf1fb76c9d4e19"
+      "sha256": "299f8188e6a0aeed38359c82c848450641d310f1b1ee90344282ea106d92005b"
     },
     "platform/frontend/src/views/Reports.vue": {
       "sha256": "c26887fa509b0072b5eb756703113b2e12208d8858ea10da292fd2896fbdcfdf"
@@ -2431,7 +2434,7 @@
       "sha256": "f213d868332420f1f6bb45e17c073f67ac92f00ba5e08edbd4f52fa1c52964f3"
     },
     "platform/frontend/src/views/Setup.vue": {
-      "sha256": "13a547445e4e41eaa61635b296802c24119bb29fa2362e70d45fe75645aae21a"
+      "sha256": "2a22598a8107869f201891032f33b0415f4d972b57db4b2a1d67dcabc210d21b"
     },
     "platform/frontend/src/views/SsoCallback.vue": {
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
@@ -2452,7 +2455,7 @@
       "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "438176bbf67b5456d7a43810f5534296f8589aa23c54bb67b1f674a021ac2988"
+      "sha256": "2599b2fd6c5d5dd0258bc35205f628e8850552b9b203948689774f8931b8cb79"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "5711e5fbc4761c2e1dc0bef5809fa5c26817e556cb62f99e69c36254dd3eda66"
