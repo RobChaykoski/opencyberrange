@@ -9,6 +9,22 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.28 deployment verification
+
+Production and development. A frontend admin refactor: the user Import/Export
+panel is its own async component, and import confirmation uses ConfirmDialog.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.28` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.28`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.28`, `ocr-frontend:pre-v5.65.28` on production |
+| Tests | 141 frontend tests pass, including the panel expansion test |
+| Scope | Frontend only |
+
 ## 5.65.27 deployment verification
 
 Production and development. A frontend admin patch: the Needs attention landing
