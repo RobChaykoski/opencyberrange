@@ -9,6 +9,40 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.25 deployment verification
+
+Production and development. A frontend reliability patch: a global error
+boundary and an uncaught-error handler.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.25` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.25`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.25`, `ocr-frontend:pre-v5.65.25` on production |
+| Error boundary | Unit test mounts a child that throws and asserts the recovery panel and the healthy slot path; 138 frontend tests pass |
+| Scope | Frontend only |
+
+## 5.65.24 deployment verification
+
+Production and development. A multi-tab authentication patch: one refresh
+leader across tabs, token adoption instead of concurrent rotation, and
+impersonation containment for newly opened tabs.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.24` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.24`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.24`, `ocr-frontend:pre-v5.65.24` on production |
+| Two-tab race (dev) | With both tabs' access token invalidated at once, both stayed on the dashboard, the token rotated once, the refresh lock cleared, and `/auth/me` returned 200 |
+| Impersonation | Shared marker; a tab without the session flag clears the session instead of acting as the learner |
+| Scope | Frontend only |
+
 ## 5.65.23 deployment verification
 
 Production and development. A frontend navigation patch: a shorter default
