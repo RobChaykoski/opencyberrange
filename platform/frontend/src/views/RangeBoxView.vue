@@ -7,7 +7,7 @@
       and mouse. On a phone the small screen and touch keyboard make lab work
       unreliable.
     </p>
-    <router-link :to="mobileViewerLink" class="rangebox-mobile-gate__primary">
+    <router-link :to="mobileViewerLink" class="rangebox-mobile-gate__primary" @click="rememberMobileBypass">
       Open the full-screen desktop anyway
     </router-link>
     <router-link to="/exercises" class="rangebox-mobile-gate__secondary">
@@ -53,11 +53,18 @@ const adminTargetUserId = computed(() => {
 })
 
 const ready = computed(() => sessionId.value || isStandalone.value)
-const mobileBypass = computed(() => route.query.mobile === 'true')
+const mobileBypass = computed(
+  () => route.query.mobile === 'true' || localStorage.getItem('ocr.rangebox.mobileBypass') === '1'
+)
 const mobileViewerLink = computed(() => ({
   path: '/rangebox',
   query: { ...route.query, mobile: 'true' },
 }))
+const rememberMobileBypass = () => {
+  try {
+    localStorage.setItem('ocr.rangebox.mobileBypass', '1')
+  } catch {}
+}
 
 // The RangeBox window carries the exercise context: lab name, target IPs, and
 // the flag form. It is fetched here so the dock can render before the VNC

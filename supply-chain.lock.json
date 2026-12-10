@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "a0d64c3ff821364077c6412790be0a36aba5b641db0b63d4f571ad2817697db7"
+      "sha256": "88de3dd30cd29005e3c20accecb16a594dacefa3fa7bf32f861be857658dda35"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1684,7 +1684,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "51ae6ee19c09d628a4c04303af12670424aefbe27c31a812ce2e21d6d7417465"
+      "sha256": "105df64e782aa12bfdbc62947877341ff98ea42f1bf8491264f7c59f953e76bc"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1726,10 +1726,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "c9be3e5cd5d6e2bf5276558dc1852b405397e8c9291de56aabb85853ef4e2502"
+      "sha256": "0df86a2549417e3424aa830e0fab3a491d95a34412a434d6c0b871abc8ea9f50"
     },
     "platform/frontend/package.json": {
-      "sha256": "e0cc3e6f7069b8501aef6a812a6d27c851ef109bc30bb5768ac2c1621c50517f"
+      "sha256": "5da69b00f563057137c58f1686468b6415fe8a479412b91c8934d6ce598458ae"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1924,7 +1924,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "74758785741ca3f1139e6e07a3f88d8eba29de0e59f81e29d5ff448a1ae7b36d"
+      "sha256": "471d122e5fb0b3bdd35135f628af7e55356ee26612a46ff2062793d536081989"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "8515016fa7695429fb7cf493fa7b060e21b8fac864ed57c90672912db8fbf777"
@@ -2422,7 +2422,7 @@
       "sha256": "9c6aebc98f482fdcf887b2390da4fd5846d3872e6ac2e652644ef4f1df411a8a"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
-      "sha256": "aec9fa8c9ce67afb8886627590e965a1e75d61f6a73919c3bf228170707f768b"
+      "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"
     },
     "platform/frontend/src/views/Register.vue": {
       "sha256": "299f8188e6a0aeed38359c82c848450641d310f1b1ee90344282ea106d92005b"
@@ -2743,7 +2743,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "0ed6d0b2eef64950a40d2ce77e5323395ae87259300d1e27c7e7b9c01e6f3681"
+      "sha256": "c8d5595e06d0625006adf42d2b11290847a09cf4196200104b1f77adb6513dca"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4106,6 +4106,6 @@
       ]
     }
   },
-  "release": "5.65.21",
+  "release": "5.65.22",
   "schema": 1
 }

@@ -144,7 +144,7 @@
         referrerpolicy="no-referrer"
         @load="onKasmLoad"
       ></iframe>
-      <div v-if="transport !== 'kasm' && connectionState === 'connecting'" class="rangebox__connecting">
+      <div v-if="connectionState === 'connecting'" class="rangebox__connecting">
         <div class="rangebox__spinner" aria-hidden="true"></div>
         <p>Connecting to RangeBox...</p>
         <p class="rangebox__connecting-hint">Starting {{ imageDisplayName || 'RangeBox' }} desktop environment</p>
@@ -152,7 +152,10 @@
       <div v-if="connectionState === 'disconnected'" class="rangebox__disconnected">
         <p>Connection lost</p>
         <p v-if="connectionMessage" class="rangebox__disconnected-hint">{{ connectionMessage }}</p>
-        <button @click="connect" class="rangebox__btn rangebox__btn--primary">Reconnect</button>
+        <div class="rangebox__disconnected-actions">
+          <button @click="connect" class="rangebox__btn rangebox__btn--primary">Reconnect</button>
+          <button type="button" @click="reloadPage" class="rangebox__btn">Reload page</button>
+        </div>
       </div>
       <div v-if="connectionState === 'expired'" class="rangebox__disconnected">
         <p>Session ended</p>
@@ -177,6 +180,9 @@
         <strong class="rangebox__lab-name">{{ labContext.lab_name }}</strong>
         <span v-if="labContext.network_subnet" class="rangebox__lab-network">
           Network <code>{{ labContext.network_subnet }}</code>
+        </span>
+        <span v-if="labContext.target_ips?.length" class="rangebox__lab-target">
+          Target <code>{{ labContext.target_ips[0].ip }}</code>
         </span>
         <span v-if="labContext.target_ips?.length" class="rangebox__lab-hint">
           This desktop is your workstation and is already on the lab network. The targets are separate.
@@ -212,19 +218,19 @@
           autocorrect="off"
           spellcheck="false"
           enterkeyhint="go"
-          :disabled="flagSubmitting"
+          :disabled="flagSubmitting || connectionState !== 'connected'"
           @paste="onFlagPaste"
         />
         <button
           type="button"
           class="rangebox__btn"
-          :disabled="flagSubmitting"
+          :disabled="flagSubmitting || connectionState !== 'connected'"
           title="Paste and clean the flag from your clipboard"
           @click="pasteFlagFromClipboard"
         >
           Paste
         </button>
-        <button type="submit" class="rangebox__btn rangebox__btn--primary" :disabled="flagSubmitting || !flagValue.trim()">
+        <button type="submit" class="rangebox__btn rangebox__btn--primary" :disabled="flagSubmitting || connectionState !== 'connected' || !flagValue.trim()">
           {{ flagSubmitting ? 'Checking...' : 'Submit flag' }}
         </button>
         <router-link
@@ -790,8 +796,7 @@ const sendCtrlAltDel = () => {
   focusRfb()
 }
 
-async function copyTarget(target) {
-  const text = String(target?.ip || '')
+async function copyTarget(target) {  const text = String(target?.ip || '')
   if (!text) return
   let copied
   try {
@@ -1009,9 +1014,24 @@ const handleKeydown = (e) => {
   }
 }
 
+const reloadPage = () => window.location.reload()
+
+const onVisibilityChange = () => {
+  // A backgrounded tab often loses its websocket. Reconnect when the learner
+  // returns, but never resurrect an ended session.
+  if (
+    document.visibilityState === 'visible' &&
+    connectionState.value === 'disconnected' &&
+    !unmounted
+  ) {
+    connect()
+  }
+}
+
 onMounted(async () => {
   window.addEventListener('keydown', handleKeydown)
   window.addEventListener('message', onWindowMessage)
+  document.addEventListener('visibilitychange', onVisibilityChange)
   document.addEventListener('fullscreenchange', handleFullscreenChange)
   document.addEventListener('fullscreenerror', handleFullscreenError)
 
@@ -1039,6 +1059,7 @@ onUnmounted(() => {
   unmounted = true
   window.removeEventListener('keydown', handleKeydown)
   window.removeEventListener('message', onWindowMessage)
+  document.removeEventListener('visibilitychange', onVisibilityChange)
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
   document.removeEventListener('fullscreenerror', handleFullscreenError)
   if (document.fullscreenElement === rangeboxRoot.value) {
@@ -1288,6 +1309,13 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   gap: 0.35rem;
 }
 
+.rangebox__disconnected-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
 .rangebox__clipboard-note {
   margin: 0.35rem 0 0;
   color: #808090;
@@ -1354,6 +1382,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 }
 
 .rangebox__lab-network,
+.rangebox__lab-target,
 .rangebox__ip-chip {
   color: #a0a0c0;
   font-size: 0.72rem;
@@ -1395,6 +1424,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 }
 
 .rangebox__lab-network code,
+.rangebox__lab-target code,
 .rangebox__ip-chip code {
   color: #c7d2fe;
 }
