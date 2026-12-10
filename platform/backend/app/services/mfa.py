@@ -41,7 +41,11 @@ _ENROLLMENT_ALLOWED_PATHS = frozenset(
         "/api/auth/sessions",
     }
 )
-_ENROLLMENT_ALLOWED_PREFIXES = ("/api/auth/mfa/", "/api/auth/sessions/")
+_ENROLLMENT_ALLOWED_PREFIXES = (
+    "/api/auth/mfa/",
+    "/api/auth/webauthn/",
+    "/api/auth/sessions/",
+)
 
 
 def _now() -> datetime:

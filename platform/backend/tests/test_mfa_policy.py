@@ -92,6 +92,11 @@ def test_privileged_password_login_must_enroll(client, db_session, role):
     assert blocked.status_code == 403, blocked.text
     assert blocked.headers.get("x-mfa-enrollment-required") == "true"
 
+    # A passkey is a valid second factor, so registration must stay reachable
+    # while the account is gated.
+    passkeys = client.get("/api/auth/webauthn/credentials", headers=headers)
+    assert passkeys.status_code == 200, passkeys.text
+
     enroll = client.post("/api/auth/mfa/enroll", headers=headers)
     assert enroll.status_code == 200, enroll.text
     secret = enroll.json()["secret"]

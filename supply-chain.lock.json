@@ -1477,7 +1477,7 @@
       "sha256": "d76ad8b649d93518cbf251d447f2ced7a48c9b0e02b081f6be463a4b65b6d503"
     },
     "platform/backend/app/services/mfa.py": {
-      "sha256": "d9ef2278f06e3670497f76cfd084c7fa641249e341d131ccc1b08a1d35e9c6d9"
+      "sha256": "82fa5cab735359013bafa65bf92a38c29441bb1c3110ba2de1e3ac19c561a500"
     },
     "platform/backend/app/services/mitre_mapping.py": {
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
