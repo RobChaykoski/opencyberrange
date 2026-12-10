@@ -140,3 +140,6 @@ deploy/monitoring/alertmanager/smtp_password
 
 deploy/monitoring/alertmanager/data/*
 !deploy/monitoring/alertmanager/data/.gitkeep
+
+# Local scratch scripts
+platform/frontend/scripts/.tmp-*

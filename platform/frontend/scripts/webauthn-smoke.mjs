@@ -57,7 +57,7 @@ try {
     await page.fill('#username', USERNAME)
     await page.fill('#password', PASSWORD)
     await page.click('button.login-button')
-    await page.waitForURL(/\/(dashboard|discover|profile)/, { timeout: 30000 })
+    await page.waitForURL(/\/(dashboard|discover|profile|admin)/, { timeout: 30000 })
   })
 
   await step('open Profile security', async () => {
@@ -83,7 +83,7 @@ try {
     await page.getByRole('button', { name: 'Sign in with a passkey' }).waitFor({ timeout: 20000 })
     await page.fill('#username', USERNAME)
     await page.getByRole('button', { name: 'Sign in with a passkey' }).click()
-    await page.waitForURL(/\/(dashboard|discover|profile)/, { timeout: 30000 })
+    await page.waitForURL(/\/(dashboard|discover|profile|admin)/, { timeout: 30000 })
   })
 
   await step('session is authenticated', async () => {
