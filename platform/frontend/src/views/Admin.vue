@@ -324,113 +324,7 @@
             </transition>
           </div>
 
-          <!-- Import / Export Users -->
-          <div class="panel-section">
-            <button @click="showUserTransfer = !showUserTransfer" class="expand-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                   class="expand-icon" :class="{ 'expand-icon--open': showUserTransfer }">
-                <polyline points="9 18 15 12 9 6"/>
-              </svg>
-              Import / Export Users
-            </button>
-
-            <transition name="slide">
-              <div v-if="showUserTransfer" class="create-form">
-                <p class="section-desc">
-                  Move accounts between SWOCTS Cyber Range installations. Passwords are
-                  carried as hashes, so imported users keep their existing password.
-                  MFA, trusted devices, VPN keys, sessions, and learning progress are
-                  not included. Treat the export file as sensitive.
-                </p>
-
-                <div class="user-transfer-grid">
-                  <div class="user-transfer-card">
-                    <h4 class="section-title">Export accounts</h4>
-                    <p class="cell-muted">
-                      Download a JSON file you can import on another installation.
-                    </p>
-                    <label class="checkbox-label">
-                      <input type="checkbox" v-model="userExportIncludeAvatars">
-                      <span>Include profile avatars (larger file)</span>
-                    </label>
-                    <label class="filter-field">
-                      <span class="filter-field__label">Reason for export (required)</span>
-                      <input
-                        v-model="userExportReason"
-                        class="form-input"
-                        maxlength="500"
-                        placeholder="e.g. migrating accounts to a new server"
-                      >
-                    </label>
-                    <button
-                      class="btn btn--secondary btn--sm"
-                      :disabled="userExporting || userExportReason.trim().length < 5"
-                      @click="exportUsers"
-                    >
-                      {{ userExporting ? 'Preparing...' : 'Download users JSON' }}
-                    </button>
-                    <p class="cell-muted">
-                      The reason is written to the audit log with the export.
-                    </p>
-                  </div>
-
-                  <div class="user-transfer-card">
-                    <h4 class="section-title">Import accounts</h4>
-                    <p class="cell-muted">
-                      Select a file exported from this or another installation.
-                      Preview first to see what would change.
-                    </p>
-                    <input
-                      type="file"
-                      accept=".json,application/json"
-                      class="form-input"
-                      @change="onUserImportFile"
-                    >
-                    <p v-if="userImportFileName" class="cell-muted file-name">
-                      Selected: {{ userImportFileName }}
-                    </p>
-                    <label class="checkbox-label">
-                      <input type="checkbox" v-model="userImportUpdate">
-                      <span>Update existing usernames instead of skipping them</span>
-                    </label>
-                    <div class="form-actions">
-                      <button
-                        class="btn btn--secondary btn--sm"
-                        :disabled="!userImportFile || userImportBusy"
-                        @click="previewUserImport"
-                      >
-                        {{ userImportBusy && userImportDryRun ? 'Checking...' : 'Preview' }}
-                      </button>
-                      <button
-                        class="btn btn--success btn--sm"
-                        :disabled="!userImportFile || userImportBusy"
-                        @click="importUsers"
-                      >
-                        {{ userImportBusy && !userImportDryRun ? 'Importing...' : 'Import' }}
-                      </button>
-                    </div>
-                    <div v-if="userImportResult" class="user-import-result">
-                      <strong>
-                        {{ userImportResult.dry_run ? 'Preview' : 'Import complete' }}:
-                      </strong>
-                      {{ userImportResult.created }} created,
-                      {{ userImportResult.updated }} updated,
-                      {{ userImportResult.skipped }} skipped,
-                      {{ userImportResult.errors }} error(s).
-                      <ul v-if="userImportResult.warnings && userImportResult.warnings.length">
-                        <li v-for="(warning, index) in userImportResult.warnings" :key="index">
-                          {{ warning }}
-                        </li>
-                      </ul>
-                      <p v-if="userImportResult.warnings_truncated" class="cell-muted">
-                        More warnings were not shown.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </transition>
-          </div>
+          <AdminUserTransferPanel @refresh="fetchAll" />
 
           <!-- Users Search & Filter Bar -->
           <div class="user-toolbar">
@@ -4910,6 +4804,7 @@ import { usePrivacy } from '../composables/usePrivacy'
 // admin chunk is the difference between a usable console on a laptop and a
 // several-hundred-kilobyte download before the first tab paints.
 const AdminPendingTab = defineAsyncComponent(() => import('../components/AdminPendingTab.vue'))
+const AdminUserTransferPanel = defineAsyncComponent(() => import('../components/AdminUserTransferPanel.vue'))
 const AdminAttentionPanel = defineAsyncComponent(() => import('../components/AdminAttentionPanel.vue'))
 const AchievementStudio = defineAsyncComponent(() => import('../components/AchievementStudio.vue'))
 const QuestionBankAdmin = defineAsyncComponent(() => import('../components/QuestionBankAdmin.vue'))
@@ -5270,16 +5165,6 @@ const userVpnFilter = ref('')
 const userSort = ref('attention')
 const userPage = ref(1)
 const usersPerPage = 25
-const showUserTransfer = ref(false)
-const userExportIncludeAvatars = ref(false)
-const userExportReason = ref('')
-const userExporting = ref(false)
-const userImportFile = ref(null)
-const userImportFileName = ref('')
-const userImportUpdate = ref(false)
-const userImportBusy = ref(false)
-const userImportDryRun = ref(true)
-const userImportResult = ref(null)
 const newRegistrations = ref([])
 const registrationPollReady = ref(false)
 let registrationPollTimer = null
@@ -8615,91 +8500,6 @@ const validatePasswordComplexity = (password) => {
 }
 
 // User actions
-const exportUsers = async () => {
-  const reason = userExportReason.value.trim()
-  if (reason.length < 5) {
-    showAlert('Enter a reason of at least 5 characters before exporting.', 'error')
-    return
-  }
-  userExporting.value = true
-  try {
-    const response = await axios.get('/admin/users/export', {
-      params: {
-        include_avatars: userExportIncludeAvatars.value,
-        reason
-      },
-      responseType: 'blob'
-    })
-    const filename = filenameFromDisposition(
-      response.headers?.['content-disposition'],
-      'swocts-cyber-range-users.json'
-    )
-    downloadBlob(new Blob([response.data], { type: 'application/json' }), filename)
-    userExportReason.value = ''
-    showAlert('User export downloaded. Treat the file as sensitive.')
-  } catch (e) {
-    showAlert(parseApiError(e, 'Failed to export users'), 'error')
-  } finally {
-    userExporting.value = false
-  }
-}
-
-const onUserImportFile = (event) => {
-  const file = event.target?.files?.[0] || null
-  userImportFile.value = file
-  userImportFileName.value = file?.name || ''
-  userImportResult.value = null
-}
-
-const submitUserImport = async (dryRun) => {
-  if (!userImportFile.value) return
-  userImportBusy.value = true
-  userImportDryRun.value = dryRun
-  userImportResult.value = null
-  try {
-    let payload
-    try {
-      payload = JSON.parse(await userImportFile.value.text())
-    } catch (e) {
-      showAlert('That file is not valid JSON.', 'error')
-      return
-    }
-    const { data } = await axios.post('/admin/users/import', {
-      payload,
-      update: userImportUpdate.value,
-      dry_run: dryRun
-    })
-    userImportResult.value = data
-    if (dryRun) {
-      showAlert(
-        `Preview: ${data.created} would be created, ${data.updated} updated, ` +
-        `${data.skipped} skipped, ${data.errors} error(s).`
-      )
-    } else {
-      showAlert(
-        `Import complete: ${data.created} created, ${data.updated} updated, ` +
-        `${data.skipped} skipped, ${data.errors} error(s).`
-      )
-      fetchAll()
-    }
-  } catch (e) {
-    showAlert(parseApiError(e, 'User import failed'), 'error')
-  } finally {
-    userImportBusy.value = false
-  }
-}
-
-const previewUserImport = () => submitUserImport(true)
-
-const importUsers = async () => {
-  if (!userImportFile.value) return
-  const mode = userImportUpdate.value
-    ? 'Existing usernames will be updated with the imported values.'
-    : 'Existing usernames will be skipped.'
-  if (!confirm(`Import users from ${userImportFileName.value}?\n\n${mode}\n\nContinue?`)) return
-  await submitUserImport(false)
-}
-
 const createUser = async () => {
   // Frontend validation
   const errors = []

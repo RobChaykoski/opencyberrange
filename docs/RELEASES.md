@@ -32,6 +32,14 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.28
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.28` | SWOCTS Cyber Range Release 5.65.28 | Admin users split, first slice: the Import/Export panel is its own async component, and import confirmation uses ConfirmDialog |
+
+Prepared 10 December 2026. See `docs/RELEASE-5.65.28-DELIVERABLES.md`.
+
 ## Release 5.65.27
 
 | Tag | Release | Status |

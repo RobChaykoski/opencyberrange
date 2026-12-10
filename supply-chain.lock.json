@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "7a1f24965d7625746d303888770f8d23b2c540fac7927454c21b91c7bef94a52"
+      "sha256": "e73ea4b3436133eca67440cdaff152cabc131c5cc0a98b6f255286dc41cd226e"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1684,7 +1684,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "b51912b25eb8ff87d2e4e5ce883fa9289bc7b8cac3449b558830323f04f929ee"
+      "sha256": "cbfebe983d569ce81ba56bb27e5f2bf5a222e580dfe173fbbd1342768998e84c"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1726,10 +1726,10 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "ee4b308670d1e463c497fbcafe7ace3bbe20dcf1e7465c70dd03ad36974dbc96"
+      "sha256": "524242862f5091dfdacf1b62fdbb55863a040517add3947bb8d89664096dd3ac"
     },
     "platform/frontend/package.json": {
-      "sha256": "1e3929d2715c72ac7b964199eef561f9efaa643c253fc7468d25878c6e1677c5"
+      "sha256": "6a16a8be547dfc3ed5bf18c0bc23a87e00e66feff1a0b26804281e55d838b4c3"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1751,6 +1751,9 @@
     },
     "platform/frontend/src/components/AdminPendingTab.vue": {
       "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
+    },
+    "platform/frontend/src/components/AdminUserTransferPanel.vue": {
+      "sha256": "13493035bb3a7c0e7710bca0db9e6d6880e67dd99768d3bec868ac02c764e468"
     },
     "platform/frontend/src/components/AppErrorBoundary.vue": {
       "sha256": "1d49c2e39adf155252c6c3a50e349ab05917a981519805a752edfd6e73d46ad9"
@@ -1991,6 +1994,9 @@
     },
     "platform/frontend/src/components/__tests__/AdminAttentionPanel.test.js": {
       "sha256": "224a068eb0b65c4b102a13f2f75df73d418358f5e62274c1be5264c83442b4c3"
+    },
+    "platform/frontend/src/components/__tests__/AdminUserTransferPanel.test.js": {
+      "sha256": "c0dbb15b0b486e7a4fa9bc28165ea0601b1c4b1130ccc7a3999ae5ae743118f2"
     },
     "platform/frontend/src/components/__tests__/AppErrorBoundary.test.js": {
       "sha256": "e2fb81ec7bf968e70a34dc897869b08bcd5dfd0e0aae836623fd0bedfb490e1d"
@@ -2335,7 +2341,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "018461effb8119532957e2014eeb0b9327f9820cfa938fec68a5ab3ec609f605"
+      "sha256": "0fbdf04d761a2c077e126b5b81caf5a843d214658fa3eada89ea008ea92f4d15"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2758,7 +2764,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "338ca830bc36da1feeaf634c60d0a9ed6fd6ec0615abf99817f17a3f8a828661"
+      "sha256": "3c41373eb92e9e672da0b0a82d120b5efe11f2f3c58b6933fbe9f374ff713839"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4121,6 +4127,6 @@
       ]
     }
   },
-  "release": "5.65.27",
+  "release": "5.65.28",
   "schema": 1
 }
