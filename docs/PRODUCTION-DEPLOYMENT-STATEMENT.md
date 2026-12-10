@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.29 deployment verification
+
+Production and development. A frontend session patch: open tabs revalidate the
+account identity instead of trusting the sign-in snapshot forever.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.29` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.29`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.29`, `ocr-frontend:pre-v5.65.29` on production |
+| Behaviour | `/auth/me` runs at start, every five minutes, and when a tab returns after a minute; hidden tabs do not poll; 401 handling stays with the interceptor |
+| Tests | 141 frontend tests pass |
+| Scope | Frontend only |
+
 ## 5.65.28 deployment verification
 
 Production and development. A frontend admin refactor: the user Import/Export
