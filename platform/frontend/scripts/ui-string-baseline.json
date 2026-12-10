@@ -1,5 +1,5 @@
 {
-  "total": 5910,
+  "total": 5917,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -110,7 +110,7 @@
     "src/views/MyEvidence.vue": 13,
     "src/views/Practice.vue": 34,
     "src/views/Privacy.vue": 128,
-    "src/views/Profile.vue": 199,
+    "src/views/Profile.vue": 206,
     "src/views/PublicAbout.vue": 52,
     "src/views/RangeBoxHome.vue": 18,
     "src/views/RangeBoxView.vue": 4,

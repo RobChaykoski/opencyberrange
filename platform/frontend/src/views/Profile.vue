@@ -1228,6 +1228,51 @@
             <p v-if="mfa.error" class="error-message" style="margin-top: 0.5rem;">{{ mfa.error }}</p>
             <p v-if="mfa.success" class="success-message" style="margin-top: 0.5rem;">{{ mfa.success }}</p>
           </div>
+          <div v-if="user.mfa_enabled" class="recovery-codes" style="margin-top: 1rem;">
+            <h3 class="section-subtitle">Recovery codes</h3>
+            <p class="help-text" style="margin: 0 0 0.75rem;">
+              Single-use codes for when you lose your authenticator. Generate them
+              once and store them offline.
+            </p>
+            <button
+              type="button"
+              class="btn btn--secondary"
+              :disabled="recovery.busy"
+              @click="generateRecoveryCodes"
+            >
+              {{ recovery.busy ? 'Generating...' : 'Generate recovery codes' }}
+            </button>
+            <p v-if="recovery.error" class="error-message" style="margin-top: 0.5rem;">
+              {{ recovery.error }}
+            </p>
+
+            <div v-if="recovery.codes.length" class="recovery-panel">
+              <p class="help-text">
+                <strong>Store these now. They will not be shown again.</strong>
+              </p>
+              <pre class="recovery-list">{{ recovery.codes.join('\n') }}</pre>
+              <p v-if="recovery.expires" class="help-text">
+                Expire: {{ recovery.expires.slice(0, 10) }}
+              </p>
+              <div class="join-row" style="flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="btn btn--secondary" @click="downloadRecoveryCodes">
+                  Download codes
+                </button>
+                <label class="checkbox-label">
+                  <input type="checkbox" v-model="recovery.acknowledged">
+                  <span>I have stored these codes</span>
+                </label>
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  :disabled="!recovery.acknowledged"
+                  @click="dismissRecoveryCodes"
+                >
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Passkeys (WebAuthn) -->
@@ -2764,6 +2809,48 @@ const disableMfa = async () => {
   } finally {
     mfa.loading = false
   }
+}
+
+const recovery = reactive({
+  busy: false,
+  error: '',
+  codes: [],
+  expires: null,
+  acknowledged: false,
+})
+
+const generateRecoveryCodes = async () => {
+  recovery.busy = true
+  recovery.error = ''
+  try {
+    const { data } = await axios.post('/auth/mfa/recovery-codes')
+    recovery.codes = data.codes || []
+    recovery.expires = data.expires_at || null
+    recovery.acknowledged = false
+  } catch (e) {
+    recovery.error = e.response?.data?.detail || 'Could not generate recovery codes.'
+  } finally {
+    recovery.busy = false
+  }
+}
+
+const downloadRecoveryCodes = () => {
+  const header =
+    'SWOCTS Cyber Range recovery codes\n' +
+    `Account: ${user.value?.username || ''}\n` +
+    `Generated: ${new Date().toISOString()}\n` +
+    (recovery.expires ? `Expires: ${recovery.expires}\n` : '') +
+    '\n'
+  downloadBlob(
+    new Blob([header + recovery.codes.join('\n') + '\n'], { type: 'text/plain' }),
+    'swocts-recovery-codes.txt'
+  )
+}
+
+const dismissRecoveryCodes = () => {
+  recovery.codes = []
+  recovery.expires = null
+  recovery.acknowledged = false
 }
 
 const passkeys = ref([])
@@ -5483,5 +5570,30 @@ onUnmounted(() => {
   cursor: pointer;
   color: var(--accent);
   font-weight: 600;
+}
+
+.section-subtitle {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.recovery-panel {
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-tertiary);
+}
+
+.recovery-list {
+  margin: 0.5rem 0;
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  user-select: all;
 }
 </style>
