@@ -9,6 +9,55 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.23 deployment verification
+
+Production and development. A frontend navigation patch: a shorter default
+sidebar with a persisted More toggle, and a role-aware Ctrl+K command palette.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.23` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.23`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.23`, `ocr-frontend:pre-v5.65.23` on production |
+| Navigation e2e (dev) | Tools hidden by default; More reveals them; Ctrl+K opens; a student search for "system" shows no admin entries; "profile" returns Profile and Security and MFA; Escape closes |
+| Scope | Frontend only; no backend or lab image changes |
+
+## 5.65.22 deployment verification
+
+Production and development. A frontend-only RangeBox patch: a connecting
+overlay for Kasm, a Reload page action, reconnect on tab return, a remembered
+mobile bypass, and a safer lab dock.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.22` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.22`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.22`, `ocr-frontend:pre-v5.65.22` on production |
+| Scope | Frontend only; no backend or lab image changes |
+
+## 5.65.21 deployment verification
+
+Production and development. A learner-experience patch: the student dashboard's
+learning analytics, surveys, and completion matrix are collapsed, and the
+sidebar's accessible name matches its visible text.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.21` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.21`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.21`, `ocr-frontend:pre-v5.65.21` on production |
+| Accessibility | First axe pass at 375/768/1280 on dashboard, discover, profile, and RangeBox: zero violations at the two smaller widths; the single serious 1280 finding was the sidebar label, fixed in this release |
+| Dashboard height | 2,834 px at 1280 and 4,544 px at 375 after the collapse, down from a roughly 10k-pixel desktop scroll |
+
 ## 5.65.20 deployment verification
 
 Production and development. A security and UI patch: mandatory MFA enrollment
