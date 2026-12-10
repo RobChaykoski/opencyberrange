@@ -91,6 +91,36 @@ else:
     if "add_header X-Frame-Options" in embed:
         fail("lti-embed-headers.conf must not send X-Frame-Options")
 
+
+def block_after(text: str, header: str) -> str:
+    """Return the body of the first location/server block starting at header."""
+    start = text.find(header)
+    if start == -1:
+        return ""
+    end = text.find("\n    }", start)
+    return text[start:end] if end != -1 else text[start:]
+
+
+# Load and abuse controls. Every workbook asset runs an auth subrequest, so the
+# answer for a cookie is cached briefly; sign-in is rate-limited at the edge.
+# Both are silent if removed, so assert them.
+for path in NGINX_FILES:
+    if not path.exists():
+        continue
+    text = path.read_text(encoding="utf-8")
+    if "keys_zone=wiki_auth:10m" not in text:
+        fail(f"{path.name} has no wiki_auth proxy cache zone")
+    wiki_auth = block_after(text, "location = /_wiki_auth {")
+    if "proxy_cache wiki_auth;" not in wiki_auth:
+        fail(f"{path.name} does not cache the /_wiki_auth subrequest")
+    if 'proxy_cache_key "wiki:$cookie_wiki_session";' not in wiki_auth:
+        fail(f"{path.name} does not key the wiki auth cache by session cookie")
+    if "zone=auth_login:10m" not in text:
+        fail(f"{path.name} has no auth_login rate limit zone")
+    login = block_after(text, "location = /api/auth/login {")
+    if "limit_req zone=auth_login" not in login:
+        fail(f"{path.name} does not rate-limit /api/auth/login")
+
 if failures:
     sys.exit(1)
 
