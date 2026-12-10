@@ -151,10 +151,39 @@ def db_schema():
 @pytest.fixture()
 def db_session(db_schema):
     db = database.SessionLocal()
+    _disable_mfa_role_policy(db)
     try:
         yield db
     finally:
         db.close()
+
+
+def _disable_mfa_role_policy(db) -> None:
+    """Keep the privileged-MFA policy off in the shared test database.
+
+    Enforcement is tested explicitly in tests/test_mfa_policy.py, which sets
+    the setting itself and restores this default afterwards. Without this, the
+    many existing tests that sign in as an unsolicited admin or instructor
+    would be gated before reaching the route under test.
+    """
+    from app.models import PlatformSetting
+
+    setting = (
+        db.query(PlatformSetting)
+        .filter(PlatformSetting.key == "mfa_required_roles")
+        .first()
+    )
+    if setting is None:
+        db.add(
+            PlatformSetting(
+                key="mfa_required_roles",
+                value="",
+                category="security",
+                description="Test default; policy tests set this explicitly.",
+                is_secret=False,
+            )
+        )
+        db.commit()
 
 
 @pytest.fixture()

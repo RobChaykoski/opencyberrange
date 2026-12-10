@@ -67,6 +67,13 @@ def _headers(response) -> dict:
     return {"Authorization": f"Bearer {response.json()['access_token']}"}
 
 
+@pytest.fixture(autouse=True)
+def _reset_policy(db_session):
+    """Leave the shared database at the test default after every case."""
+    yield
+    _set_required_roles(db_session, "")
+
+
 @pytest.mark.parametrize("role", ["admin", "instructor"])
 def test_privileged_password_login_must_enroll(client, db_session, role):
     _set_required_roles(db_session, "admin,instructor")
