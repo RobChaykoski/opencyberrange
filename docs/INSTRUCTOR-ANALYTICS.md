@@ -229,4 +229,27 @@ flowchart LR
 - The action links reach the relevant lab, evidence queue, or assignment.
 - Exports are signed and verifiable with the existing report verification
   endpoint.
+
+## Scale proof (10 December 2026)
+
+`scripts/analytics-scale-proof.py` seeds a 200-learner course into a scratch
+PostgreSQL database and times the six dashboards with a real database session:
+
+| Dashboard | p50 | p95 |
+|---|---:|---:|
+| Course overview | 61.9 ms | 76.6 ms |
+| Course exercises | 71.6 ms | 91.0 ms |
+| Course competency | 1365.5 ms | 1486.0 ms |
+| Course readiness | 65.7 ms | 72.2 ms |
+| Reports overview | 55.6 ms | 63.6 ms |
+| Reports activity | 21.4 ms | 24.7 ms |
+
+All six are under the 2-second budget, the cohort reports `available` (not
+suppressed), and the run exits non-zero if any p95 crosses the budget or a
+200-learner cohort is suppressed.
+
+**Caveat.** The seeded cohort has one lab, one completion, and one session per
+learner, so these numbers are a lower bound. Course competency is already at
+1.49 s p95, which leaves little headroom on slower hardware; it is the first
+dashboard to watch as real evidence rows accumulate.
 - A historical report renders with the metric definition version it used.

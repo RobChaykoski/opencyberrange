@@ -147,8 +147,14 @@ proof, authentication hardening, and the release rehearsal.
    measured* and analytics PDFs print a dash for a zero denominator with a
    legend. The transcript PDF carries no competency score. Keep the regression
    test (`tests/test_unmeasured_exports.py`) as exports change.
-4. **Prove analytics at cohort scale.** Load and suppress at 200 learners, with
-   the same denominators the dashboards publish.
+4. **Prove analytics at cohort scale.** Done 10 December 2026:
+   `scripts/analytics-scale-proof.py` seeded 200 learners into a scratch
+   PostgreSQL database and timed the six dashboards. All six were under the 2 s
+   p95 budget (course competency the slowest at 1.49 s), and the cohort reported
+   `available` rather than suppressed. The seeded cohort is a lower bound — one
+   lab and one completion per learner — so re-run the proof as evidence rows
+   accumulate. Numbers and the caveat are in
+   [Instructor analytics](INSTRUCTOR-ANALYTICS.md#scale-proof-10-december-2026).
 5. **Rehearse the 6.0 migration and release.** Signed tag, supply-chain lock,
    restore drill, manual, and a clean-install check.
 
