@@ -1,5 +1,5 @@
 {
-  "total": 5875,
+  "total": 5881,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -56,7 +56,7 @@
     "src/components/QuestionBankAdmin.vue": 48,
     "src/components/QuizNavigation.vue": 8,
     "src/components/QuizQuestionDots.vue": 1,
-    "src/components/RangeBox.vue": 41,
+    "src/components/RangeBox.vue": 45,
     "src/components/ReauthDialog.vue": 6,
     "src/components/ReportIssue.vue": 10,
     "src/components/RoleReadinessPanel.vue": 38,
@@ -70,6 +70,7 @@
     "src/components/ThreatMap.vue": 38,
     "src/components/ThreatMapQuiz.vue": 8,
     "src/components/TicketPanel.vue": 16,
+    "src/components/Toast.vue": 1,
     "src/components/ToolPanel.vue": 9,
     "src/components/UsageDashboard.vue": 86,
     "src/components/icons/MasaIcon.vue": 1,
@@ -107,7 +108,7 @@
     "src/views/Privacy.vue": 128,
     "src/views/Profile.vue": 199,
     "src/views/PublicAbout.vue": 52,
-    "src/views/RangeBoxHome.vue": 17,
+    "src/views/RangeBoxHome.vue": 18,
     "src/views/RangeBoxView.vue": 4,
     "src/views/Register.vue": 99,
     "src/views/Reports.vue": 80,

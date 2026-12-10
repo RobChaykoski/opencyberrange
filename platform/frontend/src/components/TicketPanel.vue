@@ -433,7 +433,6 @@ function submitAttachment() {
   border-radius: 4px;
   padding: 6px 10px;
   font-size: 0.82rem;
-  outline: none;
   cursor: pointer;
   width: fit-content;
 }
@@ -452,7 +451,6 @@ function submitAttachment() {
   line-height: 1.5;
   resize: vertical;
   font-family: inherit;
-  outline: none;
 }
 
 .update-textarea:focus {
@@ -554,7 +552,6 @@ function submitAttachment() {
   font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
   line-height: 1.5;
   resize: vertical;
-  outline: none;
 }
 
 .attachment-textarea:focus {

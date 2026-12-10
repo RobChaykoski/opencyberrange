@@ -48,7 +48,6 @@ function place() {
 }
 .infotip:hover .infotip__i,
 .infotip:focus-visible .infotip__i { border-color: var(--accent); color: var(--accent); }
-.infotip:focus-visible { outline: none; }
 .infotip__bubble {
   position: absolute; bottom: calc(100% + 8px); left: 50%;
   transform: translateX(calc(-50% + var(--tip-shift, 0px)));

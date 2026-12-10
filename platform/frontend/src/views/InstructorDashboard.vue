@@ -26,13 +26,19 @@
     />
 
     <!-- System Health (admin only) -->
-    <div v-if="showHealthCard" class="health-bar" :class="dashboardHealthClass ? `health-bar--${dashboardHealthClass}` : ''" @click="goToSystemHealth">
+    <button
+      v-if="showHealthCard"
+      type="button"
+      class="health-bar"
+      :class="dashboardHealthClass ? `health-bar--${dashboardHealthClass}` : ''"
+      @click="goToSystemHealth"
+    >
       <template v-if="dashboardHealthLoaded">
         <span class="health-dot" :class="`health-dot--${dashboardHealthStatus === 'ok' ? 'green' : dashboardHealthStatus === 'warning' ? 'amber' : 'red'}`"></span>
         <span class="health-bar__label">System</span>
       </template>
       <span v-else class="health-bar__label">Checking...</span>
-    </div>
+    </button>
 
     <!-- Reporting window and scope. This governs Learning, The Pulse, and the
          activity feed. The live snapshot below is deliberately separate. -->
@@ -1073,6 +1079,9 @@ onMounted(() => {
   padding: 0.5rem 1rem;
   margin-bottom: 1rem;
   cursor: pointer;
+  font: inherit;
+  text-align: left;
+  color: inherit;
   transition: border-color 0.3s ease;
 }
 
@@ -1713,7 +1722,6 @@ onMounted(() => {
   border-radius: 6px;
   font-size: 0.75rem;
   font-family: inherit;
-  outline: none;
   cursor: pointer;
   transition: border-color 0.15s ease;
   max-width: 160px;
@@ -1752,7 +1760,6 @@ onMounted(() => {
   border-radius: 6px;
   font-size: 0.75rem;
   font-family: inherit;
-  outline: none;
   transition: border-color 0.15s ease;
 }
 

@@ -131,7 +131,15 @@
         class="level-section"
         :class="{ 'level-section--expanded': expandedLevels.includes(level.id) }"
       >
-        <div class="level-header" @click="toggleLevel(level.id)">
+        <div
+          class="level-header"
+          role="button"
+          tabindex="0"
+          :aria-expanded="expandedLevels.includes(level.id)"
+          @click="toggleLevel(level.id)"
+          @keydown.enter.prevent.self="toggleLevel(level.id)"
+          @keydown.space.prevent.self="toggleLevel(level.id)"
+        >
           <div class="level-header__left">
             <span class="level-number">{{ level.level_number }}</span>
             <div class="level-info">
@@ -5334,7 +5342,6 @@ watch(timeRemaining, (val) => {
 
 
 .flag-input:focus {
-  outline: none;
   border-color: var(--accent);
 }
 

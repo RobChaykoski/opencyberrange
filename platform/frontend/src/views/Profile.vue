@@ -2985,7 +2985,6 @@ onUnmounted(() => {
 }
 
 .profile-focus__search:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
@@ -3011,7 +3010,6 @@ onUnmounted(() => {
 }
 
 .profile-focus__select select:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
@@ -3116,7 +3114,6 @@ onUnmounted(() => {
 }
 
 .career-target select:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }
@@ -3491,7 +3488,6 @@ onUnmounted(() => {
 }
 
 .form-input:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-bg);
 }

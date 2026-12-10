@@ -1174,7 +1174,6 @@ const handleRegister = async () => {
 }
 
 .form-input:focus {
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
