@@ -126,6 +126,20 @@ a second factor before a local password session can use the platform.
 The rule is covered by `tests/test_mfa_policy.py` (privileged enrollment,
 student exemption, empty setting, and SSO exemption).
 
+## Passkeys (WebAuthn)
+
+`webauthn_enabled` (default off) adds passkey registration and sign-in under
+`/api/auth/webauthn/*`. The full design is in
+[Authentication hardening](AUTH-HARDENING-6.0.md).
+
+- Registration and credential removal require recent reauthentication.
+- Challenges are server-side, single-use, and expire after five minutes.
+- A passkey counts as a second factor; `mfa_enabled` still means TOTP.
+- A passkey-only account cannot sign in with a password alone.
+- Sign-in issues the same session and rotating refresh token as the password
+  flow, so tenant binding, revocation, and reauthentication are unchanged.
+- Removing the last credential is refused unless TOTP is enabled.
+
 ## Forced reauthentication
 
 A login starts a `reauth_at` window (`reauth_window_minutes`, default 15).

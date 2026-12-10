@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-147 document(s) in this group.
+148 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -16,6 +16,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [An adaptive platform](../../ADAPTIVE-PLATFORM.md) | `reference` | internal | unreviewed |  | unset |
 | [Age inclusivity](../../AGE-INCLUSIVITY.md) | `reference` | internal | unreviewed |  | unset |
 | [AI Mentor](../../AI-MENTOR.md) | `design` | internal | unreviewed |  | unset |
+| [Authentication hardening for Release 6.0](../../AUTH-HARDENING-6.0.md) | `reference` | internal | unreviewed |  | unset |
 | [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Catalogue coverage against critical infrastructure](../../CATALOGUE-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Clean room (Release 6.6)](../../CLEAN-ROOM.md) | `reference` | internal | unreviewed |  | unset |

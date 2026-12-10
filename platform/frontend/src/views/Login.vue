@@ -281,6 +281,15 @@
               <span v-else-if="mfaRequired">Verify &amp; Sign In</span>
               <span v-else>Sign In</span>
             </button>
+            <button
+              v-if="passkeyEnabled"
+              type="button"
+              class="login-button login-button--passkey"
+              :disabled="loading || passkeyBusy"
+              @click="signInWithPasskey"
+            >
+              {{ passkeyBusy ? 'Waiting for your passkey...' : 'Sign in with a passkey' }}
+            </button>
           </form>
 
           <p class="login-security">
@@ -481,6 +490,7 @@ import { useRoute, useRouter } from 'vue-router'
 import axios from 'axios' // Use plain axios for login (no token needed)
 import { setWikiAuthCookie } from '../utils/wikiAuth'
 import { applyPrivacyDefaultForRole } from '../composables/usePrivacy'
+import { startAuthentication } from '@simplewebauthn/browser'
 
 const route = useRoute()
 const router = useRouter()
@@ -523,8 +533,7 @@ const fetchSsoProviders = async () => {
   }
 }
 
-const startSso = (provider) => {
-  if (ssoLoading.value || !provider.login_path) return
+const startSso = (provider) => {  if (ssoLoading.value || !provider.login_path) return
   ssoLoading.value = true
   const returnTo = route.query.return_to || '/dashboard'
   const path = `${provider.login_path}?return_to=${encodeURIComponent(returnTo)}`
@@ -567,10 +576,50 @@ const loginLdap = async (provider) => {
   }
 }
 
+const signInWithPasskey = async () => {
+  if (passkeyBusy.value) return
+  const name = username.value.trim()
+  if (!name) {
+    errorMessage.value = 'Enter your username, then choose the passkey option.'
+    return
+  }
+  passkeyBusy.value = true
+  errorMessage.value = ''
+  try {
+    const begin = await axios.post('/api/auth/webauthn/login/begin', { username: name })
+    const assertion = await startAuthentication({ optionsJSON: begin.data.options })
+    const { data } = await axios.post('/api/auth/webauthn/login/complete', {
+      challenge_id: begin.data.challenge_id,
+      credential: assertion,
+    })
+    localStorage.setItem('token', data.access_token)
+    if (data.refresh_token) localStorage.setItem('refresh_token', data.refresh_token)
+    localStorage.setItem('user', JSON.stringify(data.user))
+    applyPrivacyDefaultForRole(data.user?.role)
+    await setWikiAuthCookie()
+    if (window.__updateAuthState) window.__updateAuthState()
+    const returnTo = route.query.return_to
+    router.push(typeof returnTo === 'string' && returnTo.startsWith('/') ? returnTo : '/dashboard')
+  } catch (error) {
+    if (error?.name === 'NotAllowedError') {
+      errorMessage.value = 'Passkey sign-in was cancelled or timed out.'
+    } else if (error.response?.data?.detail) {
+      errorMessage.value = error.response.data.detail
+    } else {
+      errorMessage.value = 'Passkey sign-in failed. Try your password instead.'
+    }
+  } finally {
+    passkeyBusy.value = false
+  }
+}
+
 onMounted(() => {
   const code = route.query.sso_error
   if (code) ssoError.value = ssoErrorFor(String(code))
   fetchSsoProviders()
+  axios.get('/api/auth/webauthn/status')
+    .then(({ data }) => { passkeyEnabled.value = Boolean(data?.enabled) })
+    .catch(() => { passkeyEnabled.value = false })
 })
 
 const username = ref('')
@@ -578,6 +627,8 @@ const password = ref('')
 const showPassword = ref(false)
 const mfaRequired = ref(false)
 const mfaCode = ref('')
+const passkeyEnabled = ref(false)
+const passkeyBusy = ref(false)
 const errorMessage = ref('')
 const pendingApproval = ref(false)
 const loading = ref(false)
@@ -702,6 +753,10 @@ const handleLogin = async () => {
     }
     router.push(destination)
   } catch (error) {
+    if (error.response?.headers?.['x-webauthn-required'] === 'true') {
+      await signInWithPasskey()
+      return
+    }
     const mfaHeader = error.response?.headers?.['x-mfa-required']
     if (mfaHeader === 'true' || error.response?.data?.detail === 'MFA code required') {
       mfaRequired.value = true
@@ -1298,6 +1353,13 @@ const handleLogin = async () => {
 .login-button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.login-button--passkey {
+  margin-top: 0.75rem;
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: inherit;
 }
 
 .login-security {

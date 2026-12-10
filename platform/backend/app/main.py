@@ -24,7 +24,7 @@ from app.database import engine, schema_engine, Base, SessionLocal
 # before create_all() runs in the lifespan startup.
 from app import modules as module_registry
 module_registry.register_models()
-from app.routers import auth, labs, admin, curriculum, courses, course_data, competitions, dashboard, setup, curriculum_admin, instructor, quiz, profile, exercise_quiz
+from app.routers import auth, labs, admin, curriculum, courses, course_data, competitions, dashboard, setup, curriculum_admin, instructor, quiz, profile, exercise_quiz, webauthn
 from app.cyber_dna import router as dna_router
 from app.consent import router as consent_router
 from app.consent.middleware import consent_enforcement
@@ -1500,6 +1500,7 @@ app.add_middleware(BodySizeLimitMiddleware)
 
 # Include routers
 app.include_router(auth.router, prefix="/api/auth", tags=["Authentication"])
+app.include_router(webauthn.router)
 app.include_router(labs.router, prefix="/api/labs", tags=["Labs"])
 app.include_router(admin.router, prefix="/api/admin", tags=["Admin"])
 app.include_router(

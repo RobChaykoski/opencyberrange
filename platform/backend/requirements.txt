@@ -23,6 +23,7 @@ websocket-client==1.9.2
 pywinrm>=0.5.0
 alembic==1.20.1
 pyotp==2.12.3
+webauthn==3.0.1
 # Backing store for shared rate-limit counters (RATELIMIT_STORAGE_URI=redis://)
 redis==8.2.0
 # Enterprise SSO adapters

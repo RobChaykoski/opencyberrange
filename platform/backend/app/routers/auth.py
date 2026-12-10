@@ -52,6 +52,7 @@ from app.services import network_access
 from app.services import password_reset
 from app.services import totp as totp_service
 from app.services import mfa as mfa_service
+from app.services import webauthn_service
 from app.services import auth_sessions
 from app.services.export_labels import export_metadata
 from app.config import settings
@@ -608,6 +609,14 @@ async def login(
             )
         if method == "recovery":
             logger.info(f"User {user.username} used a recovery code at login")
+    elif webauthn_service.has_passkey(db, user):
+        # A passkey-only account must prove possession; a password alone must
+        # not sign it in. The client completes /api/auth/webauthn/login/*.
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Passkey required",
+            headers={"WWW-Authenticate": "Bearer", "X-WebAuthn-Required": "true"},
+        )
 
     # Record login metadata (session awareness / login notifications).
     client_ip = request.client.host if request.client else None
@@ -894,6 +903,7 @@ async def get_user_settings(
         "mfa_enrollment_required": mfa_service.enrollment_required(
             db, current_user, session
         ),
+        "has_passkey": webauthn_service.has_passkey(db, current_user),
         "recovery_codes_remaining": recovery_count,
         "recovery_codes_expire_at": (
             recovery_expires_at.isoformat() if recovery_expires_at else None

@@ -10,6 +10,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     Text,
     UniqueConstraint,
@@ -606,3 +607,54 @@ class InstructorApiKey(Base):
     is_default = Column(Boolean, default=False, nullable=False)
     created_at = Column(DateTime, server_default=func.now())
     updated_at = Column(DateTime, onupdate=func.now())
+
+
+class WebAuthnCredential(Base):
+    """A passkey registered by one account.
+
+    The credential id and public key are stored exactly as the authenticator
+    returned them. ``sign_count`` is the last accepted counter; a regression is
+    reported as a possible clone but is not silently accepted. ``disabled_at``
+    keeps a removed credential for the audit trail instead of deleting it.
+    """
+
+    __tablename__ = "webauthn_credentials"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    user_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True
+    )
+    credential_id = Column(LargeBinary, nullable=False, unique=True)
+    public_key = Column(LargeBinary, nullable=False)
+    sign_count = Column(Integer, nullable=False, default=0, server_default=text("0"))
+    transports = Column(Text, nullable=True)
+    aaguid = Column(String(64), nullable=True)
+    label = Column(String(80), nullable=False, server_default=text("'Passkey'"))
+    backup_eligible = Column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    backup_state = Column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+    last_used_at = Column(DateTime, nullable=True)
+    disabled_at = Column(DateTime, nullable=True)
+
+    __table_args__ = (Index("ix_webauthn_credentials_user_active", "user_id", "disabled_at"),)
+
+
+class WebAuthnChallenge(Base):
+    """A single-use WebAuthn challenge, bound to a user and/or session."""
+
+    __tablename__ = "webauthn_challenges"
+
+    id = Column(String(36), primary_key=True)
+    user_id = Column(
+        Integer, ForeignKey("users.id", ondelete="CASCADE"), nullable=True, index=True
+    )
+    session_id = Column(String(36), nullable=True)
+    purpose = Column(String(16), nullable=False)
+    challenge = Column(LargeBinary, nullable=False)
+    created_at = Column(DateTime, server_default=func.now(), nullable=False)
+    expires_at = Column(DateTime, nullable=False)
+    consumed_at = Column(DateTime, nullable=True)

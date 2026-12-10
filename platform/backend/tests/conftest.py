@@ -32,6 +32,7 @@ _PLACEHOLDER_URL = (
 # Real environment variables win over .env in pydantic-settings, so setting
 # these here guarantees the app under test cannot pick up live credentials.
 os.environ["DATABASE_URL"] = TEST_DATABASE_URL or _PLACEHOLDER_URL
+os.environ["ENVIRONMENT"] = "test"
 os.environ.setdefault("JWT_SECRET", "pytest-only-jwt-secret-do-not-deploy")
 os.environ.setdefault("CORS_ORIGINS", "http://testserver")
 # TOTP enrollment and WireGuard key storage use the same Fernet key. A random

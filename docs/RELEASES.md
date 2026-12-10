@@ -36,7 +36,7 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.19` | SWOCTS Cyber Range Release 5.65.19 | Security patch: local admin and instructor sessions must enroll a second factor before using the platform |
+| `v5.65.19` | SWOCTS Cyber Range Release 5.65.19 | Security patch: mandatory MFA enrollment for local admin and instructor sessions, plus opt-in passkey sign-in |
 
 Prepared 10 December 2026. See `docs/RELEASE-5.65.19-DELIVERABLES.md`.
 

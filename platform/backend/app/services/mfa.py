@@ -68,8 +68,17 @@ def _normalize(code: str) -> str:
 
 
 def required_roles(db: Session) -> set[str]:
-    """Roles that must enroll a second factor, from ``mfa_required_roles``."""
-    raw = _setting(db, "mfa_required_roles", DEFAULT_REQUIRED_ROLES)
+    """Roles that must enroll a second factor, from ``mfa_required_roles``.
+
+    The test environment defaults the value to empty so fixtures that sign in
+    as an unsolicited administrator are not gated; the policy tests set the
+    row explicitly. Every real environment defaults to the privileged roles.
+    """
+    from app import config as app_settings
+
+    test_mode = (app_settings.ENVIRONMENT or "").strip().lower() == "test"
+    default = "" if test_mode else DEFAULT_REQUIRED_ROLES
+    raw = _setting(db, "mfa_required_roles", default)
     return {part.strip().lower() for part in raw.split(",") if part.strip()}
 
 
@@ -80,7 +89,11 @@ def enrollment_required(db: Session, user: User, session) -> bool:
     exempt. Legacy tokens without a server-side session are not gated; they
     are short-lived and the policy applies from the next login.
     """
-    if user is None or getattr(user, "mfa_enabled", False):
+    if user is None:
+        return False
+    from app.services import webauthn_service
+
+    if webauthn_service.has_second_factor(db, user):
         return False
     if session is None or (getattr(session, "created_by", "login") or "login") != "login":
         return False

@@ -1230,6 +1230,48 @@
           </div>
         </div>
 
+        <!-- Passkeys (WebAuthn) -->
+        <div v-if="passkeyAvailable" class="profile-section">
+          <h2 class="section-title">Passkeys</h2>
+          <p class="help-text" style="margin: 0 0 0.85rem;">
+            A passkey signs you in without a password and counts as a second factor.
+          </p>
+          <ul v-if="passkeys.length" class="info-grid" style="list-style: none; padding: 0;">
+            <li
+              v-for="key in passkeys"
+              :key="key.id"
+              class="info-item"
+              style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem;"
+            >
+              <span>
+                <strong>{{ key.label }}</strong>
+                <span class="help-text" style="display: block;">
+                  Added {{ key.created_at?.slice(0, 10) }}
+                  <template v-if="key.last_used_at"> · last used {{ key.last_used_at.slice(0, 10) }}</template>
+                  <template v-if="key.backup_state"> · synced</template>
+                </span>
+              </span>
+              <button class="btn btn--ghost-danger" :disabled="passkeyBusy" @click="removePasskey(key.id)">
+                Remove
+              </button>
+            </li>
+          </ul>
+          <p v-else class="help-text" style="margin: 0 0 0.85rem;">No passkeys yet.</p>
+          <div class="join-row">
+            <input
+              v-model="passkeyLabel"
+              type="text"
+              maxlength="80"
+              placeholder="Passkey name (optional)"
+              class="form-input"
+            />
+            <button class="btn btn--primary" :disabled="passkeyBusy" @click="registerPasskey">
+              {{ passkeyBusy ? 'Waiting for your device...' : 'Add a passkey' }}
+            </button>
+          </div>
+          <p v-if="passkeyError" class="error-message" style="margin-top: 0.5rem;">{{ passkeyError }}</p>
+        </div>
+
         <!-- Password Change Section -->
         <div class="profile-section">
           <h2 class="section-title">Change Password</h2>
@@ -1369,6 +1411,7 @@ import ConsentPanel from '../components/ConsentPanel.vue'
 import PrivacyDataPanel from '../components/PrivacyDataPanel.vue'
 import { downloadBlob } from '../utils/download'
 import SurveyConsentPanel from '../components/SurveyConsentPanel.vue'
+import { startRegistration } from '@simplewebauthn/browser'
 import SkillDnaProfile from '../components/SkillDnaProfile.vue'
 import CyberDnaV3Panel from '../components/CyberDnaV3Panel.vue'
 import MomentumPanel from '../components/MomentumPanel.vue'
@@ -2723,8 +2766,67 @@ const disableMfa = async () => {
   }
 }
 
-const fetchUserInfo = async () => {
+const passkeys = ref([])
+const passkeyLabel = ref('')
+const passkeyBusy = ref(false)
+const passkeyError = ref('')
+const passkeyAvailable = ref(false)
+
+const loadPasskeys = async () => {
   try {
+    const { data } = await axios.get('/auth/webauthn/credentials')
+    passkeys.value = data?.credentials || []
+    passkeyAvailable.value = true
+  } catch (e) {
+    if (e.response?.status === 404) {
+      passkeyAvailable.value = false
+      passkeys.value = []
+    } else {
+      passkeyError.value = e.response?.data?.detail || 'Could not load passkeys.'
+    }
+  }
+}
+
+const registerPasskey = async () => {
+  passkeyBusy.value = true
+  passkeyError.value = ''
+  try {
+    const begin = await axios.post('/auth/webauthn/register/begin')
+    const credential = await startRegistration({ optionsJSON: begin.data.options })
+    await axios.post('/auth/webauthn/register/complete', {
+      challenge_id: begin.data.challenge_id,
+      credential,
+      label: passkeyLabel.value.trim() || undefined,
+    })
+    passkeyLabel.value = ''
+    await loadPasskeys()
+    await fetchUserInfo()
+  } catch (e) {
+    if (e?.name === 'NotAllowedError') {
+      passkeyError.value = 'Passkey registration was cancelled or timed out.'
+    } else {
+      passkeyError.value = e.response?.data?.detail || 'Could not register a passkey.'
+    }
+  } finally {
+    passkeyBusy.value = false
+  }
+}
+
+const removePasskey = async (id) => {
+  passkeyBusy.value = true
+  passkeyError.value = ''
+  try {
+    await axios.delete(`/auth/webauthn/credentials/${id}`)
+    await loadPasskeys()
+    await fetchUserInfo()
+  } catch (e) {
+    passkeyError.value = e.response?.data?.detail || 'Could not remove that passkey.'
+  } finally {
+    passkeyBusy.value = false
+  }
+}
+
+const fetchUserInfo = async () => {  try {
     const [userResponse] = await Promise.all([
       axios.get('/auth/me'),
       fetchVpnStatus() // Fetch VPN status in parallel using shared composable
@@ -2768,6 +2870,7 @@ onMounted(() => {
   fetchSummary()
   fetchBadges()
   fetchEnrolledCourses()
+  loadPasskeys()
   loadCelebrationEffect().then((value) => {
     celebrationChoice.value = value || celebrationEffect.value
   })

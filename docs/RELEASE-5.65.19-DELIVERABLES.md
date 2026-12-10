@@ -27,6 +27,28 @@ roles that must enroll a second factor.
 - `mfa_required_roles` is editable in Admin → Sign-in, sessions, and MFA. An
   empty value disables the requirement.
 
+## Passkeys (opt-in)
+
+`webauthn_enabled` (default off) adds phishing-resistant passkeys:
+
+- `webauthn_credentials` and `webauthn_challenges` (migration `0081`), with
+  soft removal, sign-counter storage, and single-use five-minute challenges.
+- Registration and assertion endpoints under `/api/auth/webauthn/*`, with
+  `webauthn_rp_id` and `webauthn_origin` derived from the first CORS origin
+  unless set.
+- A passkey counts as a second factor: `mfa_enabled` keeps meaning TOTP, and
+  the privileged-role policy now accepts either. A password alone cannot sign
+  in a passkey-only account; it receives `X-WebAuthn-Required`.
+- Sign-in issues the same server-side session and rotating refresh token as the
+  password flow, so tenant binding, revocation, and reauthentication apply
+  unchanged.
+- The sign-in page offers a passkey button when the deployment enables it, and
+  Profile → Security lists, adds, and removes credentials. Removing the last
+  passkey is refused unless TOTP is enabled.
+
+Nothing changes for existing accounts while the flag is off. See
+[Authentication hardening](AUTH-HARDENING-6.0.md).
+
 ## Upgrade note
 
 After deployment, an `admin` or `instructor` account that has not enrolled MFA
@@ -40,15 +62,23 @@ before the deploy if the deployment has a single local administrator.
 
 ## Verification
 
-- Backend: the new `tests/test_mfa_policy.py` covers privileged enrollment, the
-  student and SSO exemptions, and the empty setting. The full suite runs in CI.
+- Backend: `tests/test_mfa_policy.py` covers privileged enrollment, the student
+  and SSO exemptions, and the empty setting; `tests/test_webauthn.py` covers
+  registration, sign-in, the policy integration, challenge reuse, the
+  passkey-only password refusal, last-credential removal, and counter
+  regression. The full suite runs in CI.
 - Frontend: 133 passed; the production build succeeds.
 - `npm audit`: 0 vulnerabilities.
-- Signed supply-chain lock covers 911 files and 223 lab hashes.
-- OpenAPI export (543 paths / 607 operations), documentation map,
+- Signed supply-chain lock covers 914 files and 223 lab hashes.
+- OpenAPI export (550 paths / 614 operations), documentation map,
   content-alignment, publication audit, and release-proof gates pass.
 
 ## Deployment
 
-No migrations. Alembic stays at `0080_beginning_level_names`. Both images are
-rebuilt for the version bump. The wiki rebuild is unaffected by the policy.
+Migration `0081_webauthn` adds the two passkey tables; there is no data
+backfill. Both images are rebuilt for the version bump. The wiki rebuild is
+unaffected by the policy.
+
+Production starts with `webauthn_enabled=false`, so the passkey path is dark
+until an operator sets the relying party and registers a credential. The MFA
+policy itself is active on the first request after the deploy.

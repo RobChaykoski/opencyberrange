@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-10T16:14:09+00:00.
+Generated from the live FastAPI application on 2026-12-10T16:25:48+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-12-10T16:14:09+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.65.19` |
-| Paths | 543 |
-| Operations | 607 |
-| Methods | DELETE 36, GET 319, PATCH 7, POST 211, PUT 34 |
+| Paths | 550 |
+| Operations | 614 |
+| Methods | DELETE 37, GET 321, PATCH 7, POST 215, PUT 34 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -979,6 +979,18 @@ share with an integrator.
 | GET | `/api/workbook-answers/{lab_slug}` | Get My Answer | OAuth2PasswordBearer |
 | PUT | `/api/workbook-answers/{lab_slug}` | Save My Answer | OAuth2PasswordBearer |
 
+### webauthn
+
+| Method | Path | Summary | Security |
+|---|---|---|---|
+| GET | `/api/auth/webauthn/credentials` | List Credentials | OAuth2PasswordBearer |
+| DELETE | `/api/auth/webauthn/credentials/{credential_id}` | Delete Credential | OAuth2PasswordBearer |
+| POST | `/api/auth/webauthn/login/begin` | Begin Authentication | public / none |
+| POST | `/api/auth/webauthn/login/complete` | Complete Authentication | public / none |
+| POST | `/api/auth/webauthn/register/begin` | Begin Registration | OAuth2PasswordBearer |
+| POST | `/api/auth/webauthn/register/complete` | Complete Registration | OAuth2PasswordBearer |
+| GET | `/api/auth/webauthn/status` | Passkey Status | public / none |
+
 
 ## WebSocket and streaming surfaces
 
@@ -1222,6 +1234,13 @@ the application and are documented here for completeness.
 | GET | /api/auth/sso/saml/{provider_id}/login | Saml Login | public / none |
 | GET | /api/auth/survey-consent | Get Survey Consent | OAuth2PasswordBearer |
 | POST | /api/auth/survey-consent | Update Survey Consent | OAuth2PasswordBearer |
+| GET | /api/auth/webauthn/credentials | List Credentials | OAuth2PasswordBearer |
+| DELETE | /api/auth/webauthn/credentials/{credential_id} | Delete Credential | OAuth2PasswordBearer |
+| POST | /api/auth/webauthn/login/begin | Begin Authentication | public / none |
+| POST | /api/auth/webauthn/login/complete | Complete Authentication | public / none |
+| POST | /api/auth/webauthn/register/begin | Begin Registration | OAuth2PasswordBearer |
+| POST | /api/auth/webauthn/register/complete | Complete Registration | OAuth2PasswordBearer |
+| GET | /api/auth/webauthn/status | Passkey Status | public / none |
 | GET | /api/auth/wiki-access | Check Wiki Access | OAuth2PasswordBearer |
 | GET | /api/auth/wiki-admin-access | Check Wiki Admin Access | OAuth2PasswordBearer |
 | DELETE | /api/auth/wiki-cookie | Clear Wiki Cookie | public / none |
