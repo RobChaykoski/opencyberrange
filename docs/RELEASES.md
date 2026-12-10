@@ -32,11 +32,19 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.27
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.27` | SWOCTS Cyber Range Release 5.65.27 | Admin: the Needs attention landing with the legacy stats strip hidden on it (`5.65.26` was development-only) |
+
+Prepared 10 December 2026. See `docs/RELEASE-5.65.27-DELIVERABLES.md`.
+
 ## Release 5.65.26
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.26` | SWOCTS Cyber Range Release 5.65.26 | Admin: a Needs attention landing as the default view, with counts and links to the work that usually needs an administrator |
+| `v5.65.26` | SWOCTS Cyber Range Release 5.65.26 | **Development-only.** The Needs attention landing; the legacy stats strip still showed, fixed in 5.65.27 |
 
 Prepared 10 December 2026. See `docs/RELEASE-5.65.26-DELIVERABLES.md`.
 

@@ -63,7 +63,7 @@
       </div>
 
       <!-- Stats Cards -->
-      <div class="stats-grid">
+      <div v-if="activeTab !== 'attention'" class="stats-grid">
         <div
           class="stat-card stat-card--health"
           :class="dashboardHealthClass ? `stat-card--health-${dashboardHealthClass}` : ''"
