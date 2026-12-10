@@ -385,7 +385,7 @@
       "sha256": "1efab9649da7dd594d145a17db6b5ea7ea8a837f2160b374b8c19cf86b631fbb"
     },
     "platform/backend/alembic/versions/0081_webauthn.py": {
-      "sha256": "e94e13e11eee8e376ade5e0548bbe7197e62a2ff5bd5dcb40420ed13259d180b"
+      "sha256": "5913850cb56f44c159d1e940f29b511cdba6fa5c9c6d0b607e0110b1b405d92f"
     },
     "platform/backend/app/actor.py": {
       "sha256": "baff764032372d33bd7789660897f86ae0dbb9c320ea5cc6cabc8b00475332c8"
@@ -1660,7 +1660,7 @@
       "sha256": "52526c7471529805654204037b9a15189744cc51831ea58935c52bf70d57e2b8"
     },
     "platform/backend/app/services/webauthn_service.py": {
-      "sha256": "e65f4e7dfd163e6012662754df37d2942ad4a7b342e90b96701e7c1a2109bdb1"
+      "sha256": "c9eebe1caa6f7b9a839dab2b8d4b6c3089d8a6332dce38034f4eea29a46ef747"
     },
     "platform/backend/app/services/wiki_origin.py": {
       "sha256": "3417d847233759526994ac709ce5c49fbf61ffdd9b17b456c0aa9943e3b4b04b"

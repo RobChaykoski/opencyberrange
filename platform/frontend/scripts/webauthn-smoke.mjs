@@ -56,7 +56,7 @@ try {
     await page.goto(`${BASE}/login`, { waitUntil: 'domcontentloaded' })
     await page.fill('#username', USERNAME)
     await page.fill('#password', PASSWORD)
-    await page.click('button[type="submit"]')
+    await page.click('button.login-button')
     await page.waitForURL(/\/(dashboard|discover|profile)/, { timeout: 30000 })
   })
 

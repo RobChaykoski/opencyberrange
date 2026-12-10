@@ -31,6 +31,7 @@ from webauthn.helpers.exceptions import (
 )
 from webauthn.helpers.structs import (
     AuthenticatorSelectionCriteria,
+    AuthenticatorTransport,
     PublicKeyCredentialDescriptor,
     ResidentKeyRequirement,
     UserVerificationRequirement,
@@ -144,12 +145,23 @@ def _consume_challenge(
 def _descriptors(credentials: list[WebAuthnCredential]) -> list[PublicKeyCredentialDescriptor]:
     items = []
     for credential in credentials:
-        transports = None
+        raw = None
         if credential.transports:
             try:
-                transports = json.loads(credential.transports)
+                raw = json.loads(credential.transports)
             except ValueError:
-                transports = None
+                raw = None
+        transports = None
+        if raw:
+            # The library serialises descriptors and expects transport enums,
+            # not the raw strings stored in the credential row.
+            transports = []
+            for value in raw:
+                try:
+                    transports.append(AuthenticatorTransport(str(value)))
+                except ValueError:
+                    continue
+            transports = transports or None
         items.append(
             PublicKeyCredentialDescriptor(
                 id=credential.credential_id,

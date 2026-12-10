@@ -78,7 +78,7 @@ def _make_user(db_session, role: str = "student") -> User:
     return user
 
 
-def _add_credential(db_session, user: User, cid: bytes | None = None):
+def _add_credential(db_session, user: User, cid: bytes | None = None, transports: str | None = None):
     cid = cid or uuid.uuid4().bytes
     row = WebAuthnCredential(
         user_id=user.id,
@@ -86,6 +86,7 @@ def _add_credential(db_session, user: User, cid: bytes | None = None):
         public_key=b"public-key",
         sign_count=5,
         label="Test passkey",
+        transports=transports,
     )
     db_session.add(row)
     db_session.commit()
@@ -252,8 +253,20 @@ def test_removing_the_last_passkey_without_totp_is_refused(client, db_session):
     assert "last one" in response.json()["detail"]
 
 
-def test_counter_regression_is_refused(client, db_session, monkeypatch):
+def test_stored_transport_strings_serialise(client, db_session):
     _enable_passkeys(db_session)
+    user = _make_user(db_session, "instructor")
+    _add_credential(db_session, user, transports='["internal"]')
+
+    response = client.post(
+        "/api/auth/webauthn/login/begin", json={"username": user.username}
+    )
+    assert response.status_code == 200, response.text
+    allow = response.json()["options"]["allowCredentials"]
+    assert allow and allow[0]["transports"] == ["internal"]
+
+
+def test_counter_regression_is_refused(client, db_session, monkeypatch):    _enable_passkeys(db_session)
     user = _make_user(db_session, "instructor")
     cid = b"\x33" * 16
     _add_credential(db_session, user, cid)
