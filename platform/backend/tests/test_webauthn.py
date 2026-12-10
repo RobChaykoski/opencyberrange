@@ -266,7 +266,8 @@ def test_stored_transport_strings_serialise(client, db_session):
     assert allow and allow[0]["transports"] == ["internal"]
 
 
-def test_counter_regression_is_refused(client, db_session, monkeypatch):    _enable_passkeys(db_session)
+def test_counter_regression_is_refused(client, db_session, monkeypatch):
+    _enable_passkeys(db_session)
     user = _make_user(db_session, "instructor")
     cid = b"\x33" * 16
     _add_credential(db_session, user, cid)
