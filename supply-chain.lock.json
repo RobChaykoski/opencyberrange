@@ -1066,7 +1066,7 @@
       "sha256": "21ae12ec7b3fb6ba33b6f5c13e3445611f2a91146cf90bf8d01dd43e64cb3277"
     },
     "platform/backend/app/routers/webauthn.py": {
-      "sha256": "c9e6387a7922323017a41746529571467e1cb346d795643c39fcc83453a77fbb"
+      "sha256": "f61952a75f1516e792a3b0d2e5011b025b5d2a4a8963f8814d8c20cf39ccd13d"
     },
     "platform/backend/app/routers/workbook.py": {
       "sha256": "1837bc334c3e3cec5945631495d0a40461db6b4b6323be8d0de2cd9c54969318"
@@ -1477,7 +1477,7 @@
       "sha256": "d76ad8b649d93518cbf251d447f2ced7a48c9b0e02b081f6be463a4b65b6d503"
     },
     "platform/backend/app/services/mfa.py": {
-      "sha256": "5ff285fb0a8bfa7d8f7fcf242aa4109e343e4c07c61af237d7af2610e70cb210"
+      "sha256": "d9ef2278f06e3670497f76cfd084c7fa641249e341d131ccc1b08a1d35e9c6d9"
     },
     "platform/backend/app/services/mitre_mapping.py": {
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
@@ -1660,7 +1660,7 @@
       "sha256": "52526c7471529805654204037b9a15189744cc51831ea58935c52bf70d57e2b8"
     },
     "platform/backend/app/services/webauthn_service.py": {
-      "sha256": "7ecfaf77d71625ab1cf8e231794cadf582830880b6d4760879a83081a8e514cf"
+      "sha256": "e65f4e7dfd163e6012662754df37d2942ad4a7b342e90b96701e7c1a2109bdb1"
     },
     "platform/backend/app/services/wiki_origin.py": {
       "sha256": "3417d847233759526994ac709ce5c49fbf61ffdd9b17b456c0aa9943e3b4b04b"

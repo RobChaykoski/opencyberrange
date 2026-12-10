@@ -74,7 +74,7 @@ def required_roles(db: Session) -> set[str]:
     as an unsolicited administrator are not gated; the policy tests set the
     row explicitly. Every real environment defaults to the privileged roles.
     """
-    from app import config as app_settings
+    from app.config import settings as app_settings
 
     test_mode = (app_settings.ENVIRONMENT or "").strip().lower() == "test"
     default = "" if test_mode else DEFAULT_REQUIRED_ROLES

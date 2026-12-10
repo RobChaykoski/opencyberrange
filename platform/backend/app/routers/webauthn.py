@@ -15,7 +15,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-from app import config as settings
+from app.config import settings
 from app.auth import create_access_token, get_current_active_user
 from app.database import get_db
 from app.models import User

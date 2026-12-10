@@ -36,7 +36,7 @@ from webauthn.helpers.structs import (
     UserVerificationRequirement,
 )
 
-from app import config as settings
+from app.config import settings
 from app.models import User, WebAuthnChallenge, WebAuthnCredential
 from app.services import security_events, settings_service
 

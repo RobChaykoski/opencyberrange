@@ -78,7 +78,8 @@ def _make_user(db_session, role: str = "student") -> User:
     return user
 
 
-def _add_credential(db_session, user: User, cid: bytes = b"\x02" * 16):
+def _add_credential(db_session, user: User, cid: bytes | None = None):
+    cid = cid or uuid.uuid4().bytes
     row = WebAuthnCredential(
         user_id=user.id,
         credential_id=cid,
