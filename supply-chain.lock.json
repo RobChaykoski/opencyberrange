@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "c715740daa86374e87abe2cc733679e936109a604d744fee23627a86824c984c"
+      "sha256": "e4bff0b52ddfb956efea55d78c565c2cf77bc75b5f93abf31377a3a842e73967"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1684,7 +1684,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "6529fa4373458f3d8c7154155a9ba50285efcfd5031c23e92001ea26737efe35"
+      "sha256": "2adc171e5802d60ac126fb3d14f961c0ffca9fde9a35f969257602c927f826af"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1726,16 +1726,16 @@
       "sha256": "f4bd3b98e419ca05e0040548c15a80bde226f9e5803dd3031d9d2c44d332de6a"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "4233a9be940c4c03b45702c78bee21c0e2cabfe3caf75ac4f72ddb32cc2ac583"
+      "sha256": "77b147f65fdf388dc371f886fbd17e61aff2aafea0875a5a38d9553f7baca2e0"
     },
     "platform/frontend/package.json": {
-      "sha256": "660ae22b71b2b9ba2503336fec50a1df84a5538f2bfa5dd395f7ad31855a1cfa"
+      "sha256": "6d5b338c0fc129fa4d5dac10a2c56ab3d4a96ba81aa448db14e56c8b1e98c5a9"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "f6d73f6e5d636ab193c0074babe015a85617abc9b1e776c64fda99744098925a"
+      "sha256": "5795dd91bd2f2386bdeb73f8c0b57fbdf32e546ebd95cf72becb0665e48f643c"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -1748,6 +1748,9 @@
     },
     "platform/frontend/src/components/AdminPendingTab.vue": {
       "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
+    },
+    "platform/frontend/src/components/AppErrorBoundary.vue": {
+      "sha256": "1d49c2e39adf155252c6c3a50e349ab05917a981519805a752edfd6e73d46ad9"
     },
     "platform/frontend/src/components/AppSidebar.vue": {
       "sha256": "487291615f585ba30a55291a0a51c92de00e2139dcd1beb7fb8e53bdbe1301e8"
@@ -2239,7 +2242,7 @@
       "sha256": "855920b5f5e6441e3481f133ab34435235802377f430d5fd424cf8dcc6f485a8"
     },
     "platform/frontend/src/main.js": {
-      "sha256": "c96081d4ee7cba79516f070146793fea577610e0dc2bfbd1e9f13703335ffe09"
+      "sha256": "7a3f6ddaa851558ff5e24151d8f0e4ee7e69ea89cf9a54f428eb8d88087f58fa"
     },
     "platform/frontend/src/router/index.js": {
       "sha256": "54a303e2a5cf136e5d9dc4d5b3f2887e2bc6e0a35ecf22bf560bd76324d660cf"
@@ -2746,7 +2749,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "ca6b8d1830de792f10a20eaec92ecf39bccf45f9eab1461630f457258e846fb2"
+      "sha256": "c7bef88bd9a0dba283851f77f0148f41afdff1eab0a15393401c2ceabd52e636"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4109,6 +4112,6 @@
       ]
     }
   },
-  "release": "5.65.24",
+  "release": "5.65.25",
   "schema": 1
 }

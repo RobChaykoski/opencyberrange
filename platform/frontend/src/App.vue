@@ -116,7 +116,9 @@
           </button>
         </header>
         <FailoverBanner v-if="userRole === 'admin'" :identity="instanceIdentity" />
-        <router-view :key="authState.token || 'guest'" />
+        <AppErrorBoundary>
+          <router-view :key="authState.token || 'guest'" />
+        </AppErrorBoundary>
         <MobileTabBar v-if="isMobile && isStudent" />
       </main>
       <GuidedTour v-model="showTour" :steps="tourSteps" @finish="onTourFinish" />
@@ -124,13 +126,17 @@
 
     <!-- Guest (no sidebar) -->
     <main v-else-if="!isBareRoute" class="main-content main-content--guest">
-      <router-view :key="'guest'" />
+      <AppErrorBoundary>
+        <router-view :key="'guest'" />
+      </AppErrorBoundary>
     </main>
 
     <!-- Embedded surfaces (for example the LTI Deep Linking picker) render
          without app chrome so they fit inside an LMS iframe. -->
     <main v-else class="main-content main-content--guest main-content--bare">
-      <router-view :key="'bare'" />
+      <AppErrorBoundary>
+        <router-view :key="'bare'" />
+      </AppErrorBoundary>
     </main>
 
     <ToolPanel v-if="!isBareRoute" />
@@ -180,7 +186,7 @@ import { setWikiBaseUrl } from './utils/wikiUrl'
 import { useImpersonation } from './composables/useImpersonation'
 import api, { clearSession } from './api/axios'
 import CommandPalette from './components/CommandPalette.vue'
-
+import AppErrorBoundary from './components/AppErrorBoundary.vue'
 const router = useRouter()
 const route = useRoute()
 const isBareRoute = computed(() => route.meta.bare === true)

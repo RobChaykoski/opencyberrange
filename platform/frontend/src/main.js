@@ -10,6 +10,10 @@ import { installChunkReloadRecovery } from './utils/chunkReload'
 installChunkReloadRecovery(router)
 
 const app = createApp(App)
+app.config.errorHandler = (error, instance, info) => {
+  console.error('Unhandled UI error:', error, info)
+  window.dispatchEvent(new CustomEvent('ocr:app-error', { detail: { error } }))
+}
 app.use(router)
 app.directive('modal-dialog', modalDialog)
 app.mount('#app')
