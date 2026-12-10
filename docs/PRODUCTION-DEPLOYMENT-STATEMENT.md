@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.27 deployment verification
+
+Production and development. A frontend admin patch: the Needs attention landing
+is the default admin view, and the legacy stats strip is hidden on it.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.27` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.27`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.27`, `ocr-frontend:pre-v5.65.27` on production |
+| Admin landing (dev) | Loaded `/admin` as a temporary MFA-enrolled administrator: six cards rendered, Overview was the active group, and the duplicate stats strip was gone. The account was reverted afterwards |
+| Tests | 140 frontend tests pass |
+| Scope | Frontend only |
+
+**5.65.26 was development-only.** The landing rendered, but the legacy stats
+strip still appeared above it; 5.65.27 hides it on that tab and supersedes the
+release.
+
 ## 5.65.25 deployment verification
 
 Production and development. A frontend reliability patch: a global error
