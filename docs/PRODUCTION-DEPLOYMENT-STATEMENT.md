@@ -9,6 +9,31 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.20 deployment verification
+
+Production and development. A security and UI patch: mandatory MFA enrollment
+for local `admin`/`instructor` password sessions, opt-in passkeys, accessible
+focus and keyboard controls, a queued toast channel, and a distinct RangeBox
+session-ended state.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.20` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` on both hosts |
+| Migration | Adds `webauthn_credentials` and `webauthn_challenges`. Production ran the guarded revision cleanly from `0080`; development had been stamped after the unguarded first attempt in 5.65.19 |
+| Signed tag | `v5.65.20`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.20`, `ocr-frontend:pre-v5.65.20` on production |
+| Passkey end-to-end | Development: virtual-authenticator registration, session clear, and passkey sign-in all passed against `/api/auth/webauthn/*` |
+| MFA policy | Active for local password sessions. SSO and first-run setup sessions are exempt |
+| Wiki | 14 sites rebuilt on both hosts |
+
+**5.65.19 was development-only.** It shipped the MFA policy and passkeys but
+was not promoted: its migration was not idempotent against startup
+`create_all`, and passkey authentication serialised stored transport hints
+incorrectly. Both defects are fixed in 5.65.20.
+
 ## 5.65.18 deployment verification
 
 Production and development. An operations patch: the monitor takes an explicit
