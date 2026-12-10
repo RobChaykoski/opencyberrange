@@ -36,7 +36,7 @@
 
         <div class="rangebox-status">
           <div class="rangebox-status__item">
-            <span class="rangebox-status__label">Deployed</span>
+            <span class="rangebox-status__label">RangeBoxes in use</span>
             <span class="rangebox-status__value" :class="capacityClass">
               {{ capacity.running }} / {{ capacity.max }}
             </span>
@@ -56,6 +56,7 @@
                 @click="image = option.value"
               >
                 {{ option.label }}
+                <span v-if="!imageAvailable(option.value)" class="rangebox-image-toggle__note">Not installed</span>
               </button>
             </div>
           </div>
@@ -73,13 +74,13 @@
             :disabled="primaryDisabled"
             @click="onPrimaryAction"
           >
-            <svg v-if="loading" class="btn-icon rangebox-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg v-if="loading" class="btn-icon rangebox-spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10" />
             </svg>
-            <svg v-else-if="status === 'running'" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg v-else-if="status === 'running'" class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="6" y="6" width="12" height="12" rx="1" />
             </svg>
-            <svg v-else class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg v-else class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
               <line x1="8" y1="21" x2="16" y2="21" />
               <line x1="12" y1="17" x2="12" y2="21" />
@@ -503,8 +504,15 @@ onUnmounted(() => {
   transition: all 0.2s;
 }
 
-.rangebox-image-toggle__btn:not(:last-child) {
-  border-right: 1px solid var(--border-color);
+.rangebox-image-toggle__note {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.rangebox-image-toggle__btn:not(:last-child) {  border-right: 1px solid var(--border-color);
 }
 
 .rangebox-image-toggle__btn:hover:not(.rangebox-image-toggle__btn--active) {

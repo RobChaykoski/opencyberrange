@@ -1924,7 +1924,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "695f23c78effb25bf4c50926ceeaa7ea763bb0bffa7356d4e0df9c4513001b03"
+      "sha256": "74758785741ca3f1139e6e07a3f88d8eba29de0e59f81e29d5ff448a1ae7b36d"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "8515016fa7695429fb7cf493fa7b060e21b8fac864ed57c90672912db8fbf777"
@@ -2419,7 +2419,7 @@
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
-      "sha256": "4147ac6ddf882b93cf2464679a842443ddfe1068e8e66649dc09d45a2eec7c5b"
+      "sha256": "9c6aebc98f482fdcf887b2390da4fd5846d3872e6ac2e652644ef4f1df411a8a"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
       "sha256": "aec9fa8c9ce67afb8886627590e965a1e75d61f6a73919c3bf228170707f768b"

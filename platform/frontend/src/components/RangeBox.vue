@@ -7,6 +7,7 @@
     @drop.prevent="rejectFileDrop"
     @dragstart.prevent
   >
+    <p class="sr-only" role="status" aria-live="polite">{{ liveMessage }}</p>
     <!-- Toolbar -->
     <div class="rangebox__toolbar">
       <div class="rangebox__toolbar-left">
@@ -66,6 +67,8 @@
           class="rangebox__btn"
           :class="{ 'rangebox__btn--active': showClipboard }"
           title="Clipboard"
+          aria-controls="rangebox-clipboard"
+          :aria-expanded="showClipboard"
         >
           Clipboard
         </button>
@@ -73,7 +76,7 @@
           {{ isCollapsed ? 'Expand' : 'Minimize' }}
         </button>
         <button @click="toggleFullscreen" class="rangebox__btn" :title="isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'">
-          {{ isFullscreen ? 'Exit FS' : 'Fullscreen' }}
+          {{ isFullscreen ? 'Exit fullscreen' : 'Fullscreen' }}
         </button>
         <button
           v-if="showClose"
@@ -88,39 +91,43 @@
     </div>
 
     <!-- Clipboard panel (noVNC injects keystrokes; KasmVNC uses postMessage) -->
-    <div v-if="showClipboard && !isCollapsed" class="rangebox__clipboard">
+    <div v-if="showClipboard && !isCollapsed" id="rangebox-clipboard" class="rangebox__clipboard">
       <textarea
         v-model="clipboardText"
-        placeholder="Paste text here, then press Send to transfer to RangeBox..."
+        placeholder="Type or paste text here, then send it to the desktop..."
         rows="3"
         @paste="onClipboardPanelPaste"
         @drop.prevent="rejectFileDrop"
       ></textarea>
       <p class="rangebox__clipboard-note">
-        Text only. Paste into desktop sends this text to the RangeBox; Copy from
-        desktop brings the desktop clipboard here. Files cannot leave or enter the
+        Text only. Send moves this text to the RangeBox; Copy from desktop
+        brings the desktop clipboard back here. Files cannot leave or enter the
         RangeBox.
       </p>
       <p v-if="clipboardNotice" class="rangebox__clipboard-warning">{{ clipboardNotice }}</p>
       <div class="rangebox__clipboard-actions">
-        <button @click="sendClipboard" class="rangebox__btn rangebox__btn--primary" :disabled="!clipboardText">
-          Paste into desktop
-        </button>
-        <button @click="readClipboardIntoPanel" class="rangebox__btn" title="Read text from your browser clipboard">
-          Read browser clipboard
-        </button>
-        <button @click="receiveClipboard" class="rangebox__btn" title="Copy the desktop clipboard into this panel">
-          Copy from desktop
-        </button>
-        <button
-          v-if="labContext"
-          @click="useClipboardAsFlag"
-          class="rangebox__btn"
-          :disabled="!clipboardText"
-          title="Copy the clipboard text into the flag field"
-        >
-          Use as flag
-        </button>
+        <div class="rangebox__clipboard-group" role="group" aria-label="Send to the desktop">
+          <button @click="sendClipboard" class="rangebox__btn rangebox__btn--primary" :disabled="!clipboardText">
+            Send to desktop
+          </button>
+          <button @click="readClipboardIntoPanel" class="rangebox__btn" title="Read text from your browser clipboard">
+            Fill from browser
+          </button>
+        </div>
+        <div class="rangebox__clipboard-group" role="group" aria-label="Bring back from the desktop">
+          <button @click="receiveClipboard" class="rangebox__btn" title="Copy the desktop clipboard into this panel">
+            Copy from desktop
+          </button>
+          <button
+            v-if="labContext"
+            @click="useClipboardAsFlag"
+            class="rangebox__btn"
+            :disabled="!clipboardText"
+            title="Copy the clipboard text into the flag field"
+          >
+            Use as flag
+          </button>
+        </div>
       </div>
     </div>
 
@@ -138,7 +145,7 @@
         @load="onKasmLoad"
       ></iframe>
       <div v-if="transport !== 'kasm' && connectionState === 'connecting'" class="rangebox__connecting">
-        <div class="rangebox__spinner"></div>
+        <div class="rangebox__spinner" aria-hidden="true"></div>
         <p>Connecting to RangeBox...</p>
         <p class="rangebox__connecting-hint">Starting {{ imageDisplayName || 'RangeBox' }} desktop environment</p>
       </div>
@@ -146,6 +153,21 @@
         <p>Connection lost</p>
         <p v-if="connectionMessage" class="rangebox__disconnected-hint">{{ connectionMessage }}</p>
         <button @click="connect" class="rangebox__btn rangebox__btn--primary">Reconnect</button>
+      </div>
+      <div v-if="connectionState === 'expired'" class="rangebox__disconnected">
+        <p>Session ended</p>
+        <p class="rangebox__disconnected-hint">
+          Your lab time ran out. Work you completed before the timer ended is saved.
+        </p>
+        <button
+          type="button"
+          class="rangebox__btn rangebox__btn--primary"
+          :disabled="extending"
+          @click="extendSession"
+        >
+          {{ extending ? 'Extending...' : 'Extend session' }}
+        </button>
+        <p v-if="connectionMessage" class="rangebox__disconnected-hint">{{ connectionMessage }}</p>
       </div>
     </div>
 
@@ -219,7 +241,13 @@
             <path d="M8 15h4"/>
           </svg>
         </router-link>
-        <span v-if="flagMessage" class="rangebox__flag-message" :class="{ 'rangebox__flag-message--error': flagError }">
+        <span
+          v-if="flagMessage"
+          class="rangebox__flag-message"
+          :class="{ 'rangebox__flag-message--error': flagError }"
+          :role="flagError ? 'alert' : 'status'"
+          :aria-live="flagError ? 'assertive' : 'polite'"
+        >
           {{ flagMessage }}
         </span>
       </form>
@@ -268,8 +296,11 @@ const QUALITY_PRESETS = {
 const rangeboxRoot = ref(null)
 const vncContainer = ref(null)
 const kasmFrame = ref(null)
-const connectionState = ref('connecting') // connecting | connected | disconnected
+const connectionState = ref('connecting') // connecting | connected | disconnected | expired
 const connectionMessage = ref('')
+const liveMessage = ref('')
+const extending = ref(false)
+const announcedThresholds = new Set()
 const isFullscreen = ref(false)
 const fullscreenMessage = ref('')
 const isCollapsed = ref(false)
@@ -399,6 +430,7 @@ const STATUS_LABELS = {
   connecting: 'Connecting...',
   connected: 'Connected',
   disconnected: 'Disconnected',
+  expired: 'Session ended',
 }
 const statusLabel = computed(() => STATUS_LABELS[connectionState.value] || connectionState.value)
 
@@ -460,20 +492,34 @@ const fetchTimeRemaining = async () => {
   }
 }
 
+const expireSession = () => {
+  connectionState.value = 'expired'
+  connectionMessage.value = ''
+  kasmUrl.value = ''
+  if (rfb) {
+    try { rfb.disconnect() } catch {}
+    rfb = null
+  }
+  stopTimer()
+  sessionStatePoll.stop()
+  liveMessage.value = 'Your lab session ended. Work you completed before the timer ran out is saved.'
+}
+
 const startTimer = () => {
   stopTimer()
   timerInterval = setInterval(() => {
     if (timeRemaining.value !== null) {
       timeRemaining.value = Math.max(0, timeRemaining.value - 1)
       if (timeRemaining.value <= 0) {
-        // Session expired — disconnect
-        connectionState.value = 'disconnected'
-        kasmUrl.value = ''
-        if (rfb) {
-          try { rfb.disconnect() } catch {}
-          rfb = null
+        expireSession()
+        return
+      }
+      for (const threshold of [600, 300, 60]) {
+        if (timeRemaining.value === threshold && !announcedThresholds.has(threshold)) {
+          announcedThresholds.add(threshold)
+          const minutes = threshold / 60
+          liveMessage.value = `${minutes} minute${minutes === 1 ? '' : 's'} left in your lab session.`
         }
-        stopTimer()
       }
     }
   }, 1000)
@@ -558,6 +604,7 @@ const onKasmLoad = () => {
   connectionState.value = 'connected'
   connectionMessage.value = ''
   reconnectAttempts = 0
+  liveMessage.value = 'Desktop connected.'
   startSessionCountdown()
   if (props.showTimer) sessionStatePoll.start()
 }
@@ -614,7 +661,7 @@ const connect = async () => {
       reconnectTimer = setTimeout(connect, delay)
     } else {
       connectionState.value = 'disconnected'
-      connectionMessage.value = 'The desktop did not start. Try reconnecting.'
+      connectionMessage.value = 'The desktop did not start after 5 attempts. Try reloading the page.'
     }
     return
   }
@@ -683,6 +730,7 @@ const connect = async () => {
 
     rfb.addEventListener('disconnect', (e) => {
       connectionState.value = 'disconnected'
+      liveMessage.value = 'Connection lost. Reconnecting.'
       rfb = null
 
       // Auto-reconnect on unexpected disconnect
@@ -766,6 +814,7 @@ async function copyTarget(target) {
   }
   if (!copied) return
   copiedTargetId.value = target.id || target.ip
+  liveMessage.value = `Copied ${text} to the clipboard.`
   if (copiedTargetTimer) clearTimeout(copiedTargetTimer)
   copiedTargetTimer = setTimeout(() => {
     copiedTargetId.value = null
@@ -857,8 +906,25 @@ const closeViewer = () => {
   }
 }
 
-const submitFlag = async () => {
-  const labId = props.labContext?.lab_id
+const extendSession = async () => {
+  if (extending.value) return
+  extending.value = true
+  connectionMessage.value = ''
+  try {
+    await axios.post('/labs/extend')
+    await fetchTimeRemaining()
+    announcedThresholds.clear()
+    if (timeRemaining.value !== null) startTimer()
+    liveMessage.value = 'Session extended. Reloading the desktop.'
+    await connect()
+  } catch (e) {
+    connectionMessage.value = e.response?.data?.detail || 'Could not extend the session. Try reloading the page.'
+  } finally {
+    extending.value = false
+  }
+}
+
+const submitFlag = async () => {  const labId = props.labContext?.lab_id
   const flag = extractFlag(flagValue.value)
   if (!labId || !flag || flagSubmitting.value) return
   flagValue.value = flag
@@ -1211,8 +1277,15 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 
 .rangebox__clipboard-actions {
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   margin-top: 0.4rem;
+}
+
+.rangebox__clipboard-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .rangebox__clipboard-note {
