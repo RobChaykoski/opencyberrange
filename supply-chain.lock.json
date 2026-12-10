@@ -1066,7 +1066,7 @@
       "sha256": "21ae12ec7b3fb6ba33b6f5c13e3445611f2a91146cf90bf8d01dd43e64cb3277"
     },
     "platform/backend/app/routers/webauthn.py": {
-      "sha256": "67aacd2233da20e1380768923c15c21e0f2d8f921db5d41d9e5997ceb427558a"
+      "sha256": "c9e6387a7922323017a41746529571467e1cb346d795643c39fcc83453a77fbb"
     },
     "platform/backend/app/routers/workbook.py": {
       "sha256": "1837bc334c3e3cec5945631495d0a40461db6b4b6323be8d0de2cd9c54969318"
