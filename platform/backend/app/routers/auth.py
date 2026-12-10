@@ -96,6 +96,7 @@ class Token(BaseModel):
     expires_in: Optional[int] = None
     session_id: Optional[str] = None
     user: Optional[dict] = None
+    mfa_enrollment_required: Optional[bool] = None
 
 
 class UserResponse(BaseModel):
@@ -2041,6 +2042,10 @@ async def get_current_user_info(
         "role": current_user.role,
         "must_change_password": getattr(current_user, 'must_change_password', False),
         "mfa_enabled": bool(getattr(current_user, "mfa_enabled", False)),
+        "mfa_enrollment_required": mfa_service.enrollment_required(
+            db, current_user, reauth_service.session_for_user(db, current_user)
+        ),
+        "has_passkey": webauthn_service.has_passkey(db, current_user),
         "timezone": getattr(current_user, 'timezone', None),
         "show_on_scoreboard": getattr(current_user, "show_on_scoreboard", False),
         "is_minor": bool(getattr(current_user, "is_minor", False)),

@@ -210,6 +210,7 @@ def test_passkey_sign_in_issues_a_session(client, db_session, monkeypatch):
 
 
 def test_passkey_counts_as_a_second_factor(client, db_session):
+    _set(db_session, "mfa_required_roles", "admin,instructor")
     user = _make_user(db_session, "instructor")
     session = auth_sessions.create_session(db_session, user, mfa_verified=True)
     db_session.commit()

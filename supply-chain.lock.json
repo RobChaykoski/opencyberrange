@@ -919,7 +919,7 @@
       "sha256": "7499310498c1662a091d9e9061b360f4cb5247bdca0369218778e05ccc6ba2ae"
     },
     "platform/backend/app/routers/auth.py": {
-      "sha256": "6eb2988004291d4b5e9e6b5814ff72b08f5361aefc2e04839086633e4d6f9cba"
+      "sha256": "6ecd6f890a86fe89ce0cb1a9d8d1d3a56320e96f2883b40a569bf7191dec63f3"
     },
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
