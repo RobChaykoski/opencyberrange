@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.17 deployment verification
+
+Production and development. A naming patch: the career-navigation feature is
+**Career GPS** in every user-visible string, document, workbook page, and manual
+page. No API, data, evidence, or schema change.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.17` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0080_beginning_level_names` (no migration in this release) |
+| Signed tag | `v5.65.17`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.17`, `ocr-frontend:pre-v5.65.17` on production |
+| Stored identifier | Unchanged: `cyber_gps`, so consent states, revocations, and audit rows keep resolving |
+| Wiki | 14 sites rebuilt on both hosts, publishing the renamed pages |
+
 ## 5.65.16 deployment verification
 
 Production and development. A feature patch: the Career GPS navigation contract
