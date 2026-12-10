@@ -203,6 +203,8 @@ const appVersion = ref('')
 const appRelease = ref('')
 const instanceIdentity = ref(null)
 let identityTimer = null
+let userRefreshTimer = null
+let lastUserRefresh = 0
 const privacyAckRequired = ref(false)
 const privacyAckSaving = ref(false)
 const privacyAckError = ref('')
@@ -273,6 +275,36 @@ const updateAuthState = () => {
   }
 }
 
+// Role and account changes happen server-side. Re-read the identity on a slow
+// cadence and when a tab becomes visible, so nav, dashboards, and the
+// impersonation banner do not keep a stale role until a reload.
+const refreshUserIdentity = async () => {
+  if (!localStorage.getItem('token') || document.visibilityState === 'hidden') return
+  try {
+    const { data } = await api.get('/auth/me')
+    lastUserRefresh = Date.now()
+    const next = JSON.stringify(data)
+    if (next !== localStorage.getItem('user')) {
+      localStorage.setItem('user', next)
+      updateAuthState()
+    }
+  } catch {
+    // A 401 is handled by the response interceptor (refresh or sign-out).
+  }
+}
+
+const startUserRefresh = () => {
+  if (userRefreshTimer) return
+  refreshUserIdentity()
+  userRefreshTimer = setInterval(refreshUserIdentity, 300_000)
+}
+
+const onVisibilityIdentity = () => {
+  if (document.visibilityState === 'visible' && Date.now() - lastUserRefresh > 60_000) {
+    refreshUserIdentity()
+  }
+}
+
 // Provide updateAuthState and module helpers to child components
 provide('updateAuthState', updateAuthState)
 provide('isModuleEnabled', isModuleEnabled)
@@ -338,6 +370,7 @@ onMounted(async () => {
   storageListener = () => { updateAuthState(); refreshWikiAuthCookie() }
   window.addEventListener('storage', storageListener)
   window.addEventListener('keydown', onGlobalKeydown)
+  document.addEventListener('visibilitychange', onVisibilityIdentity)
   // Initial update
   updateAuthState()
   try {
@@ -352,6 +385,7 @@ onMounted(async () => {
     fetchModules()
     loadInstanceIdentity()
     identityTimer = setInterval(loadInstanceIdentity, 60_000)
+    startUserRefresh()
     await checkPrivacyAcknowledgement()
     if (!privacyAckRequired.value) maybeStartTour()
   }
@@ -366,6 +400,11 @@ onUnmounted(() => {
     clearInterval(identityTimer)
     identityTimer = null
   }
+  if (userRefreshTimer) {
+    clearInterval(userRefreshTimer)
+    userRefreshTimer = null
+  }
+  document.removeEventListener('visibilitychange', onVisibilityIdentity)
 })
 
 const isAuthenticated = computed(() => {
@@ -528,6 +567,7 @@ watch(() => authState.value.token, async (t, old) => {
   if (!identityTimer) {
     identityTimer = setInterval(loadInstanceIdentity, 60_000)
   }
+  startUserRefresh()
   await checkPrivacyAcknowledgement()
   if (!privacyAckRequired.value) maybeStartTour()
 })
