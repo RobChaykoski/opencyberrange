@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.18 deployment verification
+
+Production and development. An operations patch: the monitor takes an explicit
+offsite ssh identity, and the root-run monitor script and its units join the
+supply-chain lock.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.18` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0080_beginning_level_names` (no migration in this release) |
+| Signed tag | `v5.65.18`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.18`, `ocr-frontend:pre-v5.65.18` on production |
+| Supply-chain lock | 911 files and 223 lab hashes; now includes `scripts/monitor-deployment.sh`, `ocr-monitor.service`, and `ocr-monitor.timer` |
+| Monitor identity | Code and documentation shipped. Setting `OFFSITE_SSH_IDENTITY` in `/etc/opencyberrange/monitor.env` needs one root edit on production; until then the check still uses the existing root ssh config |
+| Development monitor | `ocr-monitor.timer` is still not installed on development |
+
 ## 5.65.17 deployment verification
 
 Production and development. A naming patch: the career-navigation feature is
