@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.31 deployment verification
+
+Production and development. An nginx edge patch: the per-asset workbook auth
+subrequest is cached, and sign-in is rate-limited at the edge.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.31` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.31`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.31`, `ocr-frontend:pre-v5.65.31` on production |
+| Config syntax | `nginx -t` passes for `nginx.conf` and `nginx-ssl.conf` in a throwaway `nginx:alpine` container with the real snippets |
+| Wiki auth cache | Proven against a stub backend: three page loads with one cookie produce one backend call (MISS, HIT, HIT), and `$upstream_http_*` stays populated on a HIT so the `X-Wiki-Frame-Ancestor` capture survives |
+| Live cache behaviour | On development, signing in over nginx returned 200, `/wiki/range/netfor/` returned 200 for that cookie, five loads took 33 ms then 6–7 ms each, and the cache held exactly one new entry for the cookie. Anonymous requests still 302 to `/login` |
+| Sign-in limit | `limit_req` zone on `/api/auth/login` at 60 r/min, burst 30 — above the backend's 10/min per-address allowance (40/min in an event), so a shared-NAT classroom is unaffected |
+| Uncached | `/_wiki_course_auth` and `/_wiki_admin_auth` remain uncached so enrollment and role checks stay exact |
+| Tests | Frontend unchanged, 141 tests pass; the static nginx check now asserts both controls |
+| Scope | Frontend image only |
+
 ## 5.65.30 deployment verification
 
 Production and development. A frontend authentication patch: recovery codes are
