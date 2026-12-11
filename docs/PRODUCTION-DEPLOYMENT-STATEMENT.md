@@ -9,6 +9,22 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.41 deployment verification
+
+Production and development. First slice of the `system` tab extraction.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.41` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.41` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.41`, `ocr-frontend:pre-v5.65.41` on production |
+| Live check | System → Software on development, before and after: the panel rendered "Verified — 223 of 223 labs checked against release 5.65.41" with the build revision, image id, digest, and issue table. A pixel comparison shows 0.25% of pixels differ, confined to the `Checked` timestamp and the sub-tab highlight — both expected to change on every visit |
+| Tests | 179 frontend tests pass; the UI-string budget is unchanged at 5937 |
+| Scope | Frontend only |
+
 ## 5.65.40 deployment verification
 
 Production and development. Repository and CI configuration: a tenancy ADR, an
