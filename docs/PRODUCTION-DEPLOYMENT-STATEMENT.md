@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.32 deployment verification
+
+Production and development. A frontend navigation patch: a lazy route's chunk
+starts downloading on pointer or keyboard intent.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.32` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.32`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.32`, `ocr-frontend:pre-v5.65.32` on production |
+| Live browser check (dev) | Hovering the sign-in page's "Forgot password" link started `ForgotPassword-CPKgz2XI.js` with no click; the click then navigated normally; a `target="_blank"` link prefetched nothing |
+| Tests | 154 frontend tests pass, including 13 new prefetch tests; production build and eslint clean |
+| Scope | Frontend only |
+
 ## 5.65.31 deployment verification
 
 Production and development. An nginx edge patch: the per-asset workbook auth
