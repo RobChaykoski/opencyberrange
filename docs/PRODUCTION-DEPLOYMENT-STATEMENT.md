@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.38 deployment verification
+
+Production and development. A load baseline, and the overload behaviour it
+justified. Full numbers are in `docs/LOAD-TEST-BASELINE.md`.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.38` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.38` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.38`, `ocr-frontend:pre-v5.65.38` on production |
+| Baseline, 20 VUs | 1,348 requests in 30 s, no errors; p95 875 ms (`/auth/me`), 484 ms (`/courses`), 219 ms (`/labs`), 1,359 ms (`/dashboard/student`) |
+| Before the fix, 40 VUs | no completed requests; 30 s pool waits, then `QueuePool limit of size 16 overflow 16 reached` |
+| After the fix, 40 VUs | 853 completed requests in 25 s, 8 errors; p95 5.8 s (`/auth/me`), 954 ms (`/courses`), 1.6 s (`/labs`), 3.6 s (`/dashboard/student`) |
+| Error shape | The eight failures are the fail-closed revocation path answering 503; no 500s and no stack-trace-only responses |
+| Capacity | Unchanged by design; the doc records the pool ceiling and the PgBouncer/multi-worker options for a 200-learner deployment |
+| Tests | 2 new backend tests for the 503 handler; the full backend suite runs in CI |
+
 ## 5.65.37 deployment verification
 
 Production and development. The edit-user modal is its own component and the
