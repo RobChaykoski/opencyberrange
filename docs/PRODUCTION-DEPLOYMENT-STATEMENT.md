@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.36 deployment verification
+
+Production and development. Account deletion now uses a dialog with a typed
+confirmation instead of `window.prompt`.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.36` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.36`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.36`, `ocr-frontend:pre-v5.65.36` on production |
+| Live check (dev) | A disposable account was created through the admin API, found in the Users tab, and deleted through the dialog: the confirm button stayed disabled for `ocr_delete_pro`, enabled on the exact name, and after confirming the row disappeared, the empty state showed, and the account was gone from `GET /api/admin/users` |
+| Tests | 169 frontend tests pass, including 6 for the dialog |
+| Scope | Frontend only |
+
 ## 5.65.35 deployment verification
 
 Production and development. The admin users table is its own component.
