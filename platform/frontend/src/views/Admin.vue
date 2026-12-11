@@ -326,238 +326,16 @@
 
           <AdminUserTransferPanel @refresh="fetchAll" />
 
-          <!-- Users Search & Filter Bar -->
-          <div class="user-toolbar">
-            <div class="user-toolbar__search">
-              <label class="visually-hidden" for="admin-user-search">Search users</label>
-              <input
-                id="admin-user-search"
-                v-model="userSearch"
-                type="search"
-                placeholder="Search name, username, email, or student ID..."
-                class="search-input"
-                autocomplete="off"
-              />
-            </div>
-
-            <div class="user-toolbar__filters">
-              <label class="filter-field">
-                <span class="filter-field__label">Status</span>
-                <select v-model="userStatusFilter" class="filter-select" aria-label="Filter users by status">
-                  <option value="">All statuses</option>
-                  <option value="active">Active</option>
-                  <option value="pending">Pending approval</option>
-                  <option value="locked">Locked</option>
-                  <option value="disabled">Disabled</option>
-                </select>
-              </label>
-
-              <label class="filter-field">
-                <span class="filter-field__label">Role</span>
-                <select v-model="userRoleFilter" class="filter-select" aria-label="Filter users by role">
-                  <option value="">All roles</option>
-                  <option value="admin">Admin</option>
-                  <option value="instructor">Instructor</option>
-                  <option value="student">Student</option>
-                </select>
-              </label>
-
-              <label class="filter-field">
-                <span class="filter-field__label">Last sign-in</span>
-                <select v-model="userLoginFilter" class="filter-select" aria-label="Filter users by last sign-in">
-                  <option value="">Any time</option>
-                  <option value="today">Today</option>
-                  <option value="7d">Last 7 days</option>
-                  <option value="30d">Last 30 days</option>
-                  <option value="never">Never signed in</option>
-                </select>
-              </label>
-
-              <label class="filter-field">
-                <span class="filter-field__label">VPN</span>
-                <select v-model="userVpnFilter" class="filter-select" aria-label="Filter users by VPN registration">
-                  <option value="">Any VPN state</option>
-                  <option value="registered">Registered</option>
-                  <option value="unregistered">Not registered</option>
-                </select>
-              </label>
-
-              <label class="filter-field">
-                <span class="filter-field__label">Sort by</span>
-                <select v-model="userSort" class="filter-select" aria-label="Sort users">
-                  <option value="attention">Needs attention first</option>
-                  <option value="last_login_desc">Last sign-in: newest</option>
-                  <option value="last_login_asc">Last sign-in: oldest</option>
-                  <option value="username">Username A-Z</option>
-                  <option value="created_desc">Newest accounts</option>
-                </select>
-              </label>
-            </div>
-
-            <div class="user-toolbar__summary">
-              <span class="results-count">
-                Showing {{ userRangeStart }}–{{ userRangeEnd }} of {{ filteredUsers.length }}
-                user{{ filteredUsers.length !== 1 ? 's' : '' }}
-                <span v-if="userFiltersActive"> (filtered)</span>
-              </span>
-              <button
-                v-if="userViewAdjusted"
-                type="button"
-                class="btn btn--secondary btn--sm"
-                @click="clearUserFilters"
-              >
-                Clear filters
-              </button>
-            </div>
-          </div>
-
-          <!-- Users Table -->
-          <div class="table-container user-table-container" tabindex="0" role="region" aria-label="Users table">
-            <table class="data-table user-table">
-              <caption class="visually-hidden">Users with role, account status, last sign-in, and VPN registration</caption>
-              <thead>
-                <tr>
-                  <th scope="col">User</th>
-                  <th scope="col">Email</th>
-                  <th scope="col">Role</th>
-                  <th scope="col">Status</th>
-                  <th scope="col">Last sign-in</th>
-                  <th scope="col">VPN</th>
-                  <th scope="col" class="cell-actions-header">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-if="filteredUsers.length === 0">
-                  <td colspan="7" class="empty-row">
-                    No users match the current filters.
-                    <button
-                      v-if="userViewAdjusted"
-                      type="button"
-                      class="link-button"
-                      @click="clearUserFilters"
-                    >
-                      Clear filters
-                    </button>
-                  </td>
-                </tr>
-                <tr
-                  v-for="user in paginatedUsers"
-                  :key="user.id"
-                  :class="{ 'row--inactive': !user.is_active }"
-                >
-                  <td class="cell-primary" data-label="User">
-                    <div class="user-identity">
-                      <span
-                        class="exercise-status-dot"
-                        :class="user.is_active ? 'exercise-status-dot--active' : 'exercise-status-dot--inactive'"
-                        aria-hidden="true"
-                      ></span>
-                      <div class="user-identity__body">
-                        <div class="user-identity__name">
-                          <PrivacyText :value="user.username" fallback="Deleted user" />
-                          <span
-                            v-if="user.must_change_password"
-                            class="password-change-badge"
-                            title="Password change required"
-                          >
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                              <rect x="4" y="10" width="16" height="11" rx="2"/>
-                              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-                            </svg>
-                            <span class="visually-hidden">Password change required</span>
-                          </span>
-                          <span
-                            v-if="user.password_login_disabled"
-                            class="status-badge status-badge--sso"
-                            title="Managed by an identity provider"
-                          >
-                            SSO
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-                  <td class="masked-email" data-label="Email"><PrivacyText :value="user.email" type="email" /></td>
-                  <td data-label="Role">
-                    <span class="status-badge" :class="roleBadgeClass(user.role)">
-                      {{ roleLabel(user.role) }}
-                    </span>
-                  </td>
-                  <td data-label="Status">
-                    <span class="status-badge" :class="statusBadgeClass(user)">
-                      {{ statusLabel(user) }}
-                    </span>
-                  </td>
-                  <td class="cell-last-login" data-label="Last sign-in">
-                    <span
-                      :class="['last-login', { 'last-login--never': !user.last_login_at }]"
-                      :title="lastLoginTitle(user)"
-                    >
-                      {{ lastLoginLabel(user) }}
-                    </span>
-                  </td>
-                  <td data-label="VPN">
-                    <span v-if="user.vpn_registered" class="vpn-status vpn-status--yes" title="VPN registered">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
-                      <span class="visually-hidden">Registered</span>
-                    </span>
-                    <span v-else class="vpn-status vpn-status--no" title="VPN not registered">-</span>
-                  </td>
-                  <td class="cell-actions" data-label="Actions">
-                    <button @click="openUserDetailsModal(user.id)" class="action-btn action-btn--view" title="View Details" aria-label="View details">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M1 12S5 4 12 4S23 12 23 12S19 20 12 20S1 12 1 12Z"/>
-                        <circle cx="12" cy="12" r="3"/>
-                      </svg>
-                    </button>
-                    <button v-if="user.is_locked" @click="unlockUser(user.id)" class="action-btn action-btn--unlock" title="Unlock" aria-label="Unlock account">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                        <path d="M7 11V7C7 4.2 9.2 2 12 2C13.5 2 14.8 2.6 15.8 3.6"/>
-                      </svg>
-                    </button>
-                    <button v-if="!user.is_approved" @click="approveUser(user.id)" class="action-btn action-btn--approve" title="Approve" aria-label="Approve account">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
-                    </button>
-                    <button @click="openEditUserModal(user)" class="action-btn action-btn--reset" title="Edit User" aria-label="Edit user">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 2L19 4M19 4L15.5 7.5L16.5 8.5L20 5L19 4Z"/>
-                        <path d="M11 6C7.7 6 5 8.7 5 12S7.7 18 11 18C12.7 18 14.2 17.3 15.2 16.2"/>
-                        <path d="M13.5 9.5L15 8"/>
-                      </svg>
-                    </button>
-                    <button
-                      @click="toggleUserActive(user)"
-                      :class="['action-btn', user.is_active ? 'action-btn--archive' : 'action-btn--approve']"
-                      :title="user.is_active ? 'Disable' : 'Enable'" :aria-label="user.is_active ? 'Disable account' : 'Enable account'"
-                    >
-                      <svg v-if="!user.is_active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="20 6 9 17 4 12"/>
-                      </svg>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
-                      </svg>
-                    </button>
-                    <button @click="deleteUser(user.id)" class="action-btn action-btn--delete" title="Delete" aria-label="Delete account">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <polyline points="3 6 5 6 21 6"/>
-                        <path d="M19 6V20C19 21.1 18.1 22 17 22H7C5.9 22 5 21.1 5 20V6M8 6V4C8 2.9 8.9 2 10 2H14C15.1 2 16 2.9 16 4V6"/>
-                      </svg>
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div v-if="userTotalPages > 1" class="user-pagination">
-            <button type="button" @click="userPage = userPage - 1" :disabled="userPage <= 1" class="btn btn--secondary btn--sm">Prev</button>
-            <span class="pagination__status">Page {{ userPage }} of {{ userTotalPages }}</span>
-            <button type="button" @click="userPage = userPage + 1" :disabled="userPage >= userTotalPages" class="btn btn--secondary btn--sm">Next</button>
-          </div>
+          <AdminUserTable
+            ref="userTableRef"
+            :users="users"
+            @view="openUserDetailsModal"
+            @unlock="unlockUser"
+            @approve="approveUser"
+            @edit="openEditUserModal"
+            @toggle-active="toggleUserActive"
+            @delete="deleteUser"
+          />
         </div>
 
         <!-- Pending Tab -->
@@ -4787,6 +4565,7 @@ import InfoTip from '../components/InfoTip.vue'
 import CopyCode from '../components/CopyCode.vue'
 import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
+import AdminUserTable from '../components/AdminUserTable.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'
 import InstanceStatusCard from '../components/InstanceStatusCard.vue'
@@ -5141,9 +4920,10 @@ function openPending() {
   selectAdminTab('pending')
 }
 
-function openLockedUsers() {
-  userStatusFilter.value = 'locked'
+async function openLockedUsers() {
   selectAdminTab('users')
+  await nextTick()
+  userTableRef.value?.setStatus('locked')
 }
 
 function openActiveLabs() {
@@ -5156,15 +4936,8 @@ function openVpnPeers() {
   monitoringSubTab.value = 'vpn'
 }
 const users = ref([])
+const userTableRef = ref(null)
 const pendingUsers = ref([])
-const userSearch = ref('')
-const userStatusFilter = ref('')
-const userRoleFilter = ref('')
-const userLoginFilter = ref('')
-const userVpnFilter = ref('')
-const userSort = ref('attention')
-const userPage = ref(1)
-const usersPerPage = 25
 const newRegistrations = ref([])
 const registrationPollReady = ref(false)
 let registrationPollTimer = null
@@ -5193,146 +4966,6 @@ const syncNewRegistrationsFromUsers = () => {
     .filter(Boolean)
 }
 
-const userFiltersActive = computed(() => Boolean(
-  userSearch.value.trim() ||
-  userStatusFilter.value ||
-  userRoleFilter.value ||
-  userLoginFilter.value ||
-  userVpnFilter.value
-))
-
-const userViewAdjusted = computed(() => userFiltersActive.value || userSort.value !== 'attention')
-
-const lastLoginTime = (user) => {
-  if (!user.last_login_at) return null
-  const raw = String(user.last_login_at)
-  const date = new Date(raw.endsWith('Z') || raw.includes('+') ? raw : raw + 'Z')
-  return Number.isNaN(date.getTime()) ? null : date.getTime()
-}
-
-const userMatchesLoginFilter = (user) => {
-  if (!userLoginFilter.value) return true
-  if (userLoginFilter.value === 'never') return !user.last_login_at
-  const time = lastLoginTime(user)
-  if (time === null) return false
-  if (userLoginFilter.value === 'today') {
-    const date = new Date(time)
-    const now = new Date()
-    return date.toDateString() === now.toDateString()
-  }
-  const days = userLoginFilter.value === '7d' ? 7 : 30
-  return Date.now() - time <= days * 24 * 60 * 60 * 1000
-}
-
-const compareLastLogin = (a, b) => {
-  const at = lastLoginTime(a)
-  const bt = lastLoginTime(b)
-  if (at === null && bt === null) return 0
-  if (at === null) return 1
-  if (bt === null) return -1
-  return at - bt
-}
-
-const filteredUsers = computed(() => {
-  let list = users.value
-  const q = userSearch.value.trim().toLowerCase()
-  if (q) {
-    list = list.filter(u => [
-      u.username,
-      u.email,
-      u.first_name,
-      u.last_name,
-      u.student_id,
-      u.organization,
-    ].some(value => value && String(value).toLowerCase().includes(q)))
-  }
-  if (userStatusFilter.value) {
-    switch (userStatusFilter.value) {
-      case 'locked': list = list.filter(u => u.is_locked); break
-      case 'pending': list = list.filter(u => !u.is_approved && u.is_active); break
-      case 'active': list = list.filter(u => u.is_active && u.is_approved && !u.is_locked); break
-      case 'disabled': list = list.filter(u => !u.is_active); break
-    }
-  }
-  if (userRoleFilter.value) {
-    list = list.filter(u => (u.role || 'student') === userRoleFilter.value)
-  }
-  if (userLoginFilter.value) {
-    list = list.filter(userMatchesLoginFilter)
-  }
-  if (userVpnFilter.value) {
-    list = list.filter(u => userVpnFilter.value === 'registered' ? u.vpn_registered : !u.vpn_registered)
-  }
-
-  const staffRank = (u) => (u.role === 'admin' || u.role === 'instructor' ? 1 : 0)
-  const approvalRank = (u) => (u.is_approved ? 1 : 0)
-  const nameKey = (u) => (u.username || '').toLocaleLowerCase()
-  const sorters = {
-    attention: (a, b) => approvalRank(a) - approvalRank(b) || staffRank(a) - staffRank(b) || nameKey(a).localeCompare(nameKey(b)),
-    last_login_desc: (a, b) => compareLastLogin(b, a) || nameKey(a).localeCompare(nameKey(b)),
-    last_login_asc: (a, b) => compareLastLogin(a, b) || nameKey(a).localeCompare(nameKey(b)),
-    username: (a, b) => nameKey(a).localeCompare(nameKey(b)),
-    created_desc: (a, b) => (Date.parse(b.created_at || 0) || 0) - (Date.parse(a.created_at || 0) || 0),
-  }
-  return [...list].sort(sorters[userSort.value] || sorters.attention)
-})
-
-const userTotalPages = computed(() => Math.max(1, Math.ceil(filteredUsers.value.length / usersPerPage)))
-
-const userRangeStart = computed(() => filteredUsers.value.length === 0 ? 0 : (userPage.value - 1) * usersPerPage + 1)
-const userRangeEnd = computed(() => Math.min(userPage.value * usersPerPage, filteredUsers.value.length))
-
-const paginatedUsers = computed(() => {
-  const start = (userPage.value - 1) * usersPerPage
-  return filteredUsers.value.slice(start, start + usersPerPage)
-})
-
-const clearUserFilters = () => {
-  userSearch.value = ''
-  userStatusFilter.value = ''
-  userRoleFilter.value = ''
-  userLoginFilter.value = ''
-  userVpnFilter.value = ''
-  userSort.value = 'attention'
-}
-
-const roleLabel = (role) => role === 'admin' ? 'Admin' : role === 'instructor' ? 'Instructor' : 'Student'
-const roleBadgeClass = (role) => role === 'admin' ? 'status-badge--admin' : role === 'instructor' ? 'status-badge--instructor' : 'status-badge--student'
-
-const statusLabel = (user) => {
-  if (user.is_locked) return 'Locked'
-  if (!user.is_active) return 'Disabled'
-  if (!user.is_approved) return 'Pending'
-  return 'Active'
-}
-const statusBadgeClass = (user) => {
-  if (user.is_locked) return 'status-badge--locked'
-  if (!user.is_active) return 'status-badge--muted'
-  if (!user.is_approved) return 'status-badge--pending'
-  return 'status-badge--approved'
-}
-
-const lastLoginLabel = (user) => {
-  if (!user.last_login_at) return 'Never'
-  const time = lastLoginTime(user)
-  if (time === null) return 'Unknown'
-  const minutes = Math.floor((Date.now() - time) / 60000)
-  if (minutes < 1) return 'Just now'
-  if (minutes < 60) return `${minutes} min ago`
-  const hours = Math.floor(minutes / 60)
-  if (hours < 24) return `${hours} hr${hours === 1 ? '' : 's'} ago`
-  const days = Math.floor(hours / 24)
-  if (days === 1) return 'Yesterday'
-  if (days < 7) return `${days} days ago`
-  return formatDateShort(user.last_login_at)
-}
-
-const lastLoginTitle = (user) => user.last_login_at
-  ? `Last sign-in: ${formatDate(user.last_login_at)}`
-  : 'This account has not signed in yet'
-
-watch([userSearch, userStatusFilter, userRoleFilter, userLoginFilter, userVpnFilter, userSort], () => { userPage.value = 1 })
-watch(userTotalPages, (pages) => { if (userPage.value > pages) userPage.value = pages })
 const labs = ref([])
 const activeSessions = ref([])
 const sessionHistory = ref([])
@@ -8426,14 +8059,16 @@ const pollNewRegistrations = async () => {
   }
 }
 
-const reviewNewRegistrations = () => {
+const reviewNewRegistrations = async () => {
   const first = newRegistrations.value[0]
   if (newRegistrationHasPending.value) {
     activeTab.value = 'pending'
   } else {
     activeTab.value = 'users'
-    userSearch.value = newRegistrations.value.length === 1 && first ? first.username : ''
-    userPage.value = 1
+    await nextTick()
+    userTableRef.value?.setSearch(
+      newRegistrations.value.length === 1 && first ? first.username : '',
+    )
   }
   newRegistrations.value = []
 }
