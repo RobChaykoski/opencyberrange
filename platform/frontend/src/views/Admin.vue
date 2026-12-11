@@ -2322,7 +2322,7 @@
             <button @click="openMetricsTab" :class="['sub-tab', { active: systemSubTab === 'metrics' }]">Metrics</button>
             <button @click="systemSubTab = 'integrity'; fetchDataIntegrity()" :class="['sub-tab', { active: systemSubTab === 'integrity' }]">Integrity</button>
             <button @click="systemSubTab = 'backups'" :class="['sub-tab', { active: systemSubTab === 'backups' }]">Backups</button>
-            <button @click="systemSubTab = 'software'; fetchSoftwareIntegrity()" :class="['sub-tab', { active: systemSubTab === 'software' }]">Software</button>
+            <button @click="systemSubTab = 'software'" :class="['sub-tab', { active: systemSubTab === 'software' }]">Software</button>
             <button v-if="exerciseTester" @click="systemSubTab = 'tester'" :class="['sub-tab', { active: systemSubTab === 'tester' }]">Exercise Tester</button>
             <button v-if="stressTester" @click="systemSubTab = 'stress'; checkActiveStressTest()" :class="['sub-tab', { active: systemSubTab === 'stress' }]">Stress Tester</button>
           </div>
@@ -2865,77 +2865,7 @@
           </div>
 
           <!-- ===================== SOFTWARE INTEGRITY SUB-TAB ===================== -->
-          <div v-if="systemSubTab === 'software'">
-            <div class="panel-header">
-              <h3 class="section-title">Software integrity</h3>
-              <button
-                @click="fetchSoftwareIntegrity"
-                :disabled="softwareIntegrityLoading"
-                class="btn btn--secondary btn--sm"
-              >
-                {{ softwareIntegrityLoading ? 'Verifying...' : 'Verify now' }}
-              </button>
-            </div>
-            <p class="section-desc">
-              Compares the lab content mounted on this server with the hashes
-              recorded in the supply-chain lock at build time. A mismatch means
-              the deployed exercises are not the reviewed release.
-            </p>
-            <p v-if="softwareIntegrityLoading && !softwareIntegrity" class="empty-state">
-              Verifying the deployed lab content...
-            </p>
-            <p v-else-if="softwareIntegrityError" class="error-message">{{ softwareIntegrityError }}</p>
-            <div v-else-if="softwareIntegrity">
-              <div
-                class="integrity-banner"
-                :class="softwareIntegrity.ok ? 'integrity-banner--ok' : 'integrity-banner--bad'"
-              >
-                <strong>{{ softwareIntegrity.ok ? 'Verified' : 'Mismatch found' }}</strong>
-                <span>
-                  {{ softwareIntegrity.checked }} of {{ softwareIntegrity.expected }} labs
-                  checked against release {{ softwareIntegrity.release }}.
-                </span>
-              </div>
-
-              <dl class="integrity-meta">
-                <div>
-                  <dt>Build revision</dt>
-                  <dd><code>{{ softwareIntegrity.build?.revision || 'unknown' }}</code></dd>
-                </div>
-                <div>
-                  <dt>Running image</dt>
-                  <dd><code>{{ softwareIntegrity.build?.image_id || 'unknown' }}</code></dd>
-                </div>
-                <div>
-                  <dt>Image digest</dt>
-                  <dd><code>{{ integrityDigest }}</code></dd>
-                </div>
-                <div>
-                  <dt>Checked</dt>
-                  <dd>{{ softwareIntegrity.checked_at }}</dd>
-                </div>
-              </dl>
-
-              <table v-if="integrityIssues.length" class="integrity-table">
-                <thead>
-                  <tr><th scope="col">Lab</th><th scope="col">Problem</th></tr>
-                </thead>
-                <tbody>
-                  <tr v-for="row in integrityIssues" :key="`${row.slug}-${row.reason}`">
-                    <td><code>{{ row.slug }}</code></td>
-                    <td>{{ row.reason }}</td>
-                  </tr>
-                </tbody>
-              </table>
-              <p v-else class="section-desc">
-                Every mounted lab matches the release manifest. Dependency
-                packages are covered by the build-time supply-chain check.
-              </p>
-            </div>
-            <p v-else class="empty-state">
-              Run a verification to compare this deployment with the release manifest.
-            </p>
-          </div>
+          <AdminSystemSoftwarePanel />
 
           <!-- ===================== TESTER SUB-TAB ===================== -->
           <div v-if="systemSubTab === 'tester'">
@@ -4197,6 +4127,7 @@ import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
 import AdminUserEditModal from '../components/AdminUserEditModal.vue'
 import SecuritySignalsCard from '../components/SecuritySignalsCard.vue'
+import AdminSystemSoftwarePanel from '../components/AdminSystemSoftwarePanel.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'
@@ -5279,9 +5210,6 @@ const metricsSampling = ref(false)
 const metricsError = ref('')
 const metricsHours = ref(24)
 let metricsTimer = null
-const softwareIntegrity = ref(null)
-const softwareIntegrityLoading = ref(false)
-const softwareIntegrityError = ref('')
 const dataIntegrity = ref(null)
 const dataIntegrityLoading = ref(false)
 const dataIntegrityError = ref('')
@@ -5290,47 +5218,7 @@ const reviewSaving = ref('')
 const reviewMessage = ref('')
 const reviewError = ref('')
 
-const integrityDigest = computed(() => {
-  const digests = softwareIntegrity.value?.build?.digests
-  return Array.isArray(digests) && digests.length ? digests[0] : 'not reported'
-})
 
-const integrityIssues = computed(() => {
-  const data = softwareIntegrity.value
-  if (!data) return []
-  return [
-    ...(data.mismatched || []).map((row) => ({
-      slug: row.slug,
-      reason: 'content hash does not match the release manifest',
-    })),
-    ...(data.missing || []).map((slug) => ({
-      slug,
-      reason: 'lab is in the release manifest but missing from this server',
-    })),
-    ...(data.extra || []).map((slug) => ({
-      slug,
-      reason: 'lab is on this server but not in the release manifest',
-    })),
-    ...(data.unreadable || []).map((row) => ({
-      slug: row.slug,
-      reason: `file could not be read by the backend user: ${row.reason}`,
-    })),
-  ]
-})
-
-async function fetchSoftwareIntegrity() {
-  softwareIntegrityLoading.value = true
-  softwareIntegrityError.value = ''
-  try {
-    const { data } = await axios.get('/admin/system/software-integrity')
-    softwareIntegrity.value = data
-  } catch (e) {
-    softwareIntegrityError.value =
-      e.response?.data?.detail || 'Could not verify the deployed software.'
-  } finally {
-    softwareIntegrityLoading.value = false
-  }
-}
 const integrityDecisions = [
   { value: 'expected', label: 'Expected — traced to an approved change', short: 'Expected' },
   { value: 'investigated', label: 'Investigated — no further action', short: 'Investigated' },
