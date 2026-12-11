@@ -229,6 +229,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/admin/system/release` | Compare this installation with the latest GitHub release | OAuth2PasswordBearer |
 | `POST` | `/api/admin/system/restore` | Restore Backup | OAuth2PasswordBearer |
 | `POST` | `/api/admin/system/restore/upload` | Restore Uploaded Backup | OAuth2PasswordBearer |
+| `GET` | `/api/admin/system/security-metrics` | Security Metrics Snapshot | OAuth2PasswordBearer |
 | `GET` | `/api/admin/system/software-integrity` | Verify deployed lab content against the release manifest | OAuth2PasswordBearer |
 | `GET` | `/api/admin/system/status` | System Status | OAuth2PasswordBearer |
 | `GET` | `/api/admin/users` | List Users | OAuth2PasswordBearer |
@@ -2044,6 +2045,18 @@ Accept a plain SQL snapshot from another installation.  The file is saved into t
 
 - `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/admin/system/security-metrics`
+
+**Security Metrics Snapshot**
+
+Four control-effectiveness signals, for the health view.  Failed MFA per 1,000 sign-ins comes from the append-only security event store. Revocation latency, wiki auth subrequests, and pool saturation are process counters; each says so in `measured` so nobody reads a since-start number as a 24-hour one.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
 
 ### `GET /api/admin/system/software-integrity`
 
