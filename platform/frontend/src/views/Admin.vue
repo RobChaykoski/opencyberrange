@@ -336,6 +336,20 @@
             @toggle-active="toggleUserActive"
             @delete="deleteUser"
           />
+
+          <ConfirmDialog
+            :open="deleteDialogOpen"
+            title="Delete account"
+            :message="`Permanently delete ${deleteTarget?.label || 'this account'} and all personal data? This removes their profile, VPN config, progress, badges, enrolments and activity history. It cannot be undone.`"
+            :require-text="deleteTarget?.label || ''"
+            :text-label="`Type ${deleteTarget?.label || 'the username'} to confirm`"
+            confirm-label="Delete account"
+            busy-label="Deleting..."
+            :busy="deleteBusy"
+            danger
+            @confirm="confirmDeleteUser"
+            @cancel="deleteDialogOpen = false"
+          />
         </div>
 
         <!-- Pending Tab -->
@@ -4566,6 +4580,7 @@ import CopyCode from '../components/CopyCode.vue'
 import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
+import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'
 import InstanceStatusCard from '../components/InstanceStatusCard.vue'
@@ -8214,25 +8229,26 @@ const toggleUserActive = async (user) => {
   }
 }
 
-const deleteUser = async (id) => {
+const deleteTarget = ref(null)
+const deleteDialogOpen = ref(false)
+const deleteBusy = ref(false)
+
+const deleteUser = (id) => {
   const target = users.value.find((u) => u.id === id)
     || pendingUsers.value.find((u) => u.id === id)
-  const label = target?.username || `user #${id}`
-  const typed = window.prompt(
-    `Permanently delete ${label} and all personal data?\n\n`
-    + 'This removes their profile, VPN config, progress, badges, enrolments '
-    + 'and activity history. It cannot be undone.\n\n'
-    + `Type ${label} to confirm.`
-  )
-  if (typed === null) return
-  if (typed.trim() !== label) {
-    showAlert('Deletion cancelled: the username did not match', 'error')
-    return
-  }
+  deleteTarget.value = { id, label: target?.username || `user #${id}` }
+  deleteDialogOpen.value = true
+}
+
+const confirmDeleteUser = async () => {
+  const target = deleteTarget.value
+  if (!target) return
+  deleteBusy.value = true
 
   try {
-    await axios.delete(`/admin/users/${id}`)
+    await axios.delete(`/admin/users/${target.id}`)
     showAlert('User and personal data deleted')
+    deleteDialogOpen.value = false
     fetchAll()
   } catch (e) {
     const detail = e.response?.data?.detail
@@ -8241,7 +8257,7 @@ const deleteUser = async (id) => {
       if (detail.code === 'owned_courses') {
         showAlert(
           `Cannot delete: this account owns ${courses.length} course(s). `
-          + 'Transfer them in Admin â†’ Courses â†’ Manage, then try again.',
+          + 'Transfer them in Admin, Courses, Manage, then try again.',
           'error'
         )
       } else {
@@ -8250,6 +8266,8 @@ const deleteUser = async (id) => {
     } else {
       showAlert(detail || 'Failed to delete user', 'error')
     }
+  } finally {
+    deleteBusy.value = false
   }
 }
 

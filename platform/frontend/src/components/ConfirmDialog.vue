@@ -11,6 +11,19 @@
         >
           <h2 :id="titleId" class="confirm__title">{{ title }}</h2>
           <p :id="messageId" class="confirm__message">{{ message }}</p>
+          <label v-if="requireText" class="confirm__field">
+            <span class="confirm__field-label">{{ textLabel }}</span>
+            <input
+              ref="textInput"
+              v-model="typed"
+              class="confirm__input"
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              :aria-describedby="messageId"
+            />
+          </label>
           <div class="confirm__actions">
             <button ref="cancelButton" type="button" class="btn btn--secondary" @click="cancel">
               {{ cancelLabel }}
@@ -19,7 +32,7 @@
               type="button"
               class="btn"
               :class="danger ? 'btn--danger' : 'btn--primary'"
-              :disabled="busy"
+              :disabled="busy || !canConfirm"
               @click="$emit('confirm')"
             >
               {{ busy ? busyLabel : confirmLabel }}
@@ -32,7 +45,7 @@
 </template>
 
 <script setup>
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 
 const props = defineProps({
   open: { type: Boolean, default: false },
@@ -43,12 +56,22 @@ const props = defineProps({
   busyLabel: { type: String, default: 'Working...' },
   busy: { type: Boolean, default: false },
   danger: { type: Boolean, default: false },
+  // When set, the operator must type this exact value before confirming. Use it
+  // for an irreversible action where a stray click must not be enough.
+  requireText: { type: String, default: '' },
+  textLabel: { type: String, default: 'Type to confirm' },
 })
 const emit = defineEmits(['confirm', 'cancel'])
 
 const cancelButton = ref(null)
+const textInput = ref(null)
+const typed = ref('')
 const titleId = `confirm-title-${Math.random().toString(36).slice(2, 9)}`
 const messageId = `confirm-message-${Math.random().toString(36).slice(2, 9)}`
+
+const canConfirm = computed(
+  () => !props.requireText || typed.value.trim() === props.requireText,
+)
 
 function onKeydown(event) {
   if (event.key === 'Escape' && props.open && !props.busy) {
@@ -65,14 +88,17 @@ function cancel() {
 watch(
   () => props.open,
   async (value) => {
+    typed.value = ''
     if (value) {
       document.addEventListener('keydown', onKeydown)
       await nextTick()
-      cancelButton.value?.focus()
+      if (props.requireText) textInput.value?.focus()
+      else cancelButton.value?.focus()
     } else {
       document.removeEventListener('keydown', onKeydown)
     }
   },
+  { immediate: true },
 )
 
 onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
@@ -106,6 +132,31 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
   color: var(--text-secondary);
   font-size: 0.9rem;
   line-height: 1.5;
+}
+.confirm__field {
+  display: block;
+  margin: 0 0 1rem;
+}
+.confirm__field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.confirm__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+}
+.confirm__input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
 }
 .confirm__actions {
   display: flex;
