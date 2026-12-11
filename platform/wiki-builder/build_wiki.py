@@ -166,6 +166,63 @@ def build(work: str, output: str) -> None:
     log(f"built {len(sites)} site(s)")
 
 
+# A chapter carries its figures below the fold. MkDocs emits bare <img> tags, so
+# the browser starts every one of them on page load, competing with the RangeBox
+# desktop for bandwidth on a school connection. Mark content images lazy and
+# async-decoded. Only <article> content is touched, so the header logo in the
+# site chrome keeps its eager load; the first figure in a chapter stays eager too
+# because it is usually the one above the fold.
+_ARTICLE_RE = re.compile(r"(<article\b[^>]*>)(.*?)(</article>)", re.DOTALL)
+_IMG_TAG_RE = re.compile(r"<img\b[^>]*>")
+_HAS_LOADING_RE = re.compile(r"\sloading\s*=")
+_HAS_DECODING_RE = re.compile(r"\sdecoding\s*=")
+
+
+def _hint_article_images(article: str) -> str:
+    first = True
+
+    def repl(match: re.Match[str]) -> str:
+        nonlocal first
+        tag = match.group(0)
+        hints: list[str] = []
+        if first:
+            first = False
+            if not _HAS_LOADING_RE.search(tag):
+                hints.append('loading="eager"')
+        elif not _HAS_LOADING_RE.search(tag):
+            hints.append('loading="lazy"')
+        if not _HAS_DECODING_RE.search(tag):
+            hints.append('decoding="async"')
+        if not hints:
+            return tag
+        return f"<img {' '.join(hints)}{tag[len('<img'):]}"
+
+    return _IMG_TAG_RE.sub(repl, article)
+
+
+def add_image_loading_hints(root: str) -> int:
+    """Return how many generated pages gained image loading hints."""
+    changed = 0
+    for path in glob.glob(os.path.join(root, "**", "*.html"), recursive=True):
+        try:
+            with open(path, encoding="utf-8") as handle:
+                html = handle.read()
+        except (OSError, UnicodeDecodeError):
+            continue
+        updated = _ARTICLE_RE.sub(
+            lambda match: match.group(1)
+            + _hint_article_images(match.group(2))
+            + match.group(3),
+            html,
+        )
+        if updated == html:
+            continue
+        with open(path, "w", encoding="utf-8") as handle:
+            handle.write(updated)
+        changed += 1
+    return changed
+
+
 def replace_output(staged: str) -> None:
     os.makedirs(OUT, exist_ok=True)
     for name in os.listdir(OUT):
@@ -199,6 +256,8 @@ def main() -> int:
             check=True,
         )
         build(work, staged)
+        hinted = add_image_loading_hints(staged)
+        log(f"added image loading hints to {hinted} page(s)")
         replace_output(staged)
         log(f"published to {OUT}")
         return 0
