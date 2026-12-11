@@ -3835,399 +3835,13 @@ test:
         </div>
       </transition>
 
-      <!-- Edit User Modal -->
-      <transition name="fade">
-        <div v-if="showEditUserModal" class="modal-overlay" v-modal-dialog="closeEditUserModal" @click.self="closeEditUserModal">
-          <div
-            class="modal modal--large user-modal user-modal--edit"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="edit-user-title"
-          >
-            <header class="user-modal__head user-modal__head--compact">
-              <div class="user-modal__identity">
-                <span class="user-avatar user-avatar--sm" aria-hidden="true" :title="privacyMode ? 'Privacy mode on' : ''">{{ privacyMode ? '•' : userInitials(editUser) }}</span>
-                <div class="user-modal__identity-text">
-                  <p class="user-modal__eyebrow">Edit account</p>
-                  <h3 id="edit-user-title" class="user-modal__title"><PrivacyText :value="displayName(editUser)" /></h3>
-                  <p class="user-modal__handle">
-                    @<PrivacyText :value="editUser?.username || ''" fallback="user" />
-                    <span v-if="editUser?.email"> · <PrivacyText :value="editUser.email" type="email" /></span>
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                class="user-modal__close"
-                aria-label="Close edit user"
-                @click="closeEditUserModal"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M18 6 6 18M6 6l12 12"/>
-                </svg>
-              </button>
-            </header>
-
-            <form @submit.prevent="saveUserEdits" class="edit-user-form">
-              <section class="user-form-section">
-                <header class="user-form-section__head">
-                  <div>
-                    <h4>Identity</h4>
-                    <p>How this account appears in courses, reports, and certificates.</p>
-                  </div>
-                </header>
-
-                <div class="user-form-grid">
-                  <div class="form-group">
-                    <label for="edit-username">Username</label>
-                    <input
-                      id="edit-username"
-                      v-model="editForm.username"
-                      type="text"
-                      placeholder="Username"
-                      class="form-input"
-                      :class="{ 'error': editErrors.username }"
-                      autocomplete="username"
-                      aria-describedby="edit-username-help"
-                    />
-                    <p id="edit-username-help" class="user-form-hint">
-                      3–50 characters, starting with a letter.
-                    </p>
-                    <p v-if="editErrors.username" class="error-text">{{ editErrors.username }}</p>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="edit-email">Email</label>
-                    <input
-                      id="edit-email"
-                      v-model="editForm.email"
-                      type="email"
-                      placeholder="Email"
-                      class="form-input"
-                      :class="{ 'error': editErrors.email }"
-                      autocomplete="email"
-                    />
-                    <p v-if="editErrors.email" class="error-text">{{ editErrors.email }}</p>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="edit-first-name">First name</label>
-                    <input
-                      id="edit-first-name"
-                      v-model="editForm.first_name"
-                      type="text"
-                      maxlength="80"
-                      placeholder="First name"
-                      class="form-input"
-                      autocomplete="given-name"
-                    />
-                  </div>
-
-                  <div class="form-group">
-                    <label for="edit-last-name">Last name</label>
-                    <input
-                      id="edit-last-name"
-                      v-model="editForm.last_name"
-                      type="text"
-                      maxlength="80"
-                      placeholder="Last name"
-                      class="form-input"
-                      autocomplete="family-name"
-                    />
-                  </div>
-                </div>
-              </section>
-
-              <section class="user-form-section">
-                <header class="user-form-section__head">
-                  <div>
-                    <h4>Access</h4>
-                    <p>Role and account state. Changes take effect on the next request.</p>
-                  </div>
-                </header>
-
-                <div class="user-form-grid user-form-grid--access">
-                  <div class="form-group">
-                    <label for="edit-role">Role</label>
-                    <select id="edit-role" v-model="editForm.role" class="form-select">
-                      <option value="student">Student</option>
-                      <option value="instructor">Instructor</option>
-                      <option value="admin">Admin</option>
-                    </select>
-                    <p class="user-form-hint">Instructors can author courses and exercises. Admins can manage the platform.</p>
-                  </div>
-                  <div class="user-form-note">
-                    <span class="user-form-note__label">Current state</span>
-                    <strong>{{ userAccountStatusLabel(editUser) }}</strong>
-                    <span>Approval and activity changes are audited.</span>
-                  </div>
-                </div>
-
-                <div class="user-toggle-grid">
-                  <label class="user-toggle">
-                    <input v-model="editForm.is_approved" type="checkbox" class="checkbox-input" />
-                    <span>
-                      <strong>Approved</strong>
-                      <small>Can sign in and join courses.</small>
-                    </span>
-                  </label>
-                  <label class="user-toggle">
-                    <input v-model="editForm.is_active" type="checkbox" class="checkbox-input" />
-                    <span>
-                      <strong>Active</strong>
-                      <small>Disabling blocks sign-in without deleting data.</small>
-                    </span>
-                  </label>
-                  <label class="user-toggle">
-                    <input v-model="editForm.must_change_password" type="checkbox" class="checkbox-input" />
-                    <span>
-                      <strong>Force password change</strong>
-                      <small>Require a new password at the next sign-in.</small>
-                    </span>
-                  </label>
-                </div>
-              </section>
-
-              <section class="user-form-section">
-                <header class="user-form-section__head">
-                  <div>
-                    <h4>Privacy and age</h4>
-                    <p>
-                      New accounts start private. Age groups control reporting
-                      privacy and public visibility. Under-13 accounts require a
-                      parental or guardian consent reference.
-                    </p>
-                  </div>
-                </header>
-
-                <div class="user-form-grid">
-                  <div class="form-group">
-                    <label for="edit-age-band">Age group</label>
-                    <select id="edit-age-band" v-model="editForm.age_band" class="form-select">
-                      <option :value="null">Not stated</option>
-                      <option value="18_plus">18 or older</option>
-                      <option value="16_17">16–17</option>
-                      <option value="13_15">13–15</option>
-                      <option value="under_13">Under 13 (institution-managed)</option>
-                    </select>
-                    <p class="user-form-hint">
-                      Minors are excluded from reports and public leaderboards, and
-                      their public certificate verification is forced off.
-                    </p>
-                  </div>
-                  <div class="form-group">
-                    <label for="edit-consent-reference">Parental/guardian consent reference</label>
-                    <input
-                      id="edit-consent-reference"
-                      v-model="editForm.parental_consent_reference"
-                      type="text"
-                      maxlength="255"
-                      class="form-input"
-                      :class="{ 'error': editErrors.consent }"
-                      placeholder="Reference only, never identity documents"
-                    />
-                    <p v-if="editErrors.consent" class="error-text">{{ editErrors.consent }}</p>
-                    <p v-else class="user-form-hint">
-                      Required for under-13 accounts. This is an institution
-                      reference, not a scan or identity document.
-                    </p>
-                  </div>
-                </div>
-              </section>
-
-              <section class="user-form-section user-form-section--danger">
-                <header class="user-form-section__head">
-                  <div>
-                    <h4>Password reset</h4>
-                    <p>Privileged recovery action. This is separate from profile edits.</p>
-                  </div>
-                  <span class="user-form-section__tag">Audited</span>
-                </header>
-
-                <div v-if="editingSelf" class="user-security-note">
-                  Use <strong>Profile → Security</strong> to change your own password.
-                </div>
-
-                <template v-else>
-                  <div class="user-reset-warning" role="note">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
-                    </svg>
-                    <div>
-                      <strong>Resetting this password signs the user out everywhere.</strong>
-                      <span>
-                        You must re-enter your admin password. The user will be required to choose
-                        a new password at the next sign-in.
-                      </span>
-                    </div>
-                  </div>
-
-                  <button
-                    v-if="!showPasswordReset"
-                    type="button"
-                    class="btn btn--secondary user-reset-open"
-                    @click="openPasswordReset"
-                  >
-                    Reset password
-                  </button>
-
-                  <div v-else class="user-reset-panel">
-                    <div class="user-form-grid">
-                      <div class="form-group">
-                        <label for="reset-confirm-username">
-                          Type <strong><PrivacyText :value="editUser?.username || ''" /></strong> to confirm
-                        </label>
-                        <input
-                          id="reset-confirm-username"
-                          v-model="passwordResetForm.confirmUsername"
-                          type="text"
-                          class="form-input"
-                          :class="{ 'error': passwordResetErrors.confirmUsername }"
-                          autocomplete="off"
-                          spellcheck="false"
-                        />
-                        <p v-if="passwordResetErrors.confirmUsername" class="error-text">
-                          {{ passwordResetErrors.confirmUsername }}
-                        </p>
-                      </div>
-
-                      <div class="form-group">
-                        <label for="reset-admin-password">Your admin password</label>
-                        <div class="user-password">
-                          <input
-                            id="reset-admin-password"
-                            v-model="passwordResetForm.adminPassword"
-                            :type="showAdminPassword ? 'text' : 'password'"
-                            maxlength="128"
-                            class="form-input"
-                            :class="{ 'error': passwordResetErrors.adminPassword }"
-                            autocomplete="current-password"
-                          />
-                          <button
-                            type="button"
-                            class="user-password__toggle"
-                            :aria-label="showAdminPassword ? 'Hide admin password' : 'Show admin password'"
-                            @click="showAdminPassword = !showAdminPassword"
-                          >
-                            {{ showAdminPassword ? 'Hide' : 'Show' }}
-                          </button>
-                        </div>
-                        <p class="user-form-hint">Re-authentication is required for this action.</p>
-                        <p v-if="passwordResetErrors.adminPassword" class="error-text">
-                          {{ passwordResetErrors.adminPassword }}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div class="user-form-grid">
-                      <div class="form-group">
-                        <label for="reset-new-password">New password</label>
-                        <div class="user-password">
-                          <input
-                            id="reset-new-password"
-                            v-model="passwordResetForm.newPassword"
-                            :type="showResetPassword ? 'text' : 'password'"
-                            maxlength="128"
-                            class="form-input"
-                            :class="{ 'error': passwordResetErrors.newPassword }"
-                            autocomplete="new-password"
-                          />
-                          <button
-                            type="button"
-                            class="user-password__toggle"
-                            :aria-label="showResetPassword ? 'Hide new password' : 'Show new password'"
-                            @click="showResetPassword = !showResetPassword"
-                          >
-                            {{ showResetPassword ? 'Hide' : 'Show' }}
-                          </button>
-                        </div>
-                        <p class="user-form-hint">At least 8 characters with uppercase, lowercase, and a number.</p>
-                        <p v-if="passwordResetErrors.newPassword" class="error-text">
-                          {{ passwordResetErrors.newPassword }}
-                        </p>
-                      </div>
-
-                      <div class="form-group">
-                        <label for="reset-confirm-password">Confirm new password</label>
-                        <div class="user-password">
-                          <input
-                            id="reset-confirm-password"
-                            v-model="passwordResetForm.confirmPassword"
-                            :type="showResetConfirmPassword ? 'text' : 'password'"
-                            maxlength="128"
-                            class="form-input"
-                            :class="{ 'error': passwordResetErrors.confirmPassword }"
-                            autocomplete="new-password"
-                          />
-                          <button
-                            type="button"
-                            class="user-password__toggle"
-                            :aria-label="showResetConfirmPassword ? 'Hide password confirmation' : 'Show password confirmation'"
-                            @click="showResetConfirmPassword = !showResetConfirmPassword"
-                          >
-                            {{ showResetConfirmPassword ? 'Hide' : 'Show' }}
-                          </button>
-                        </div>
-                        <p v-if="passwordResetErrors.confirmPassword" class="error-text">
-                          {{ passwordResetErrors.confirmPassword }}
-                        </p>
-                      </div>
-                    </div>
-
-                    <label class="user-toggle user-toggle--wide">
-                      <input
-                        v-model="passwordResetForm.mustChangePassword"
-                        type="checkbox"
-                        class="checkbox-input"
-                      />
-                      <span>
-                        <strong>Require a password change at next sign-in</strong>
-                        <small>Recommended. The temporary password is not shown again after this action.</small>
-                      </span>
-                    </label>
-
-                    <p v-if="passwordResetMessage" class="success-message" role="status">
-                      {{ passwordResetMessage }}
-                    </p>
-
-                    <div class="user-reset-actions">
-                      <button type="button" class="btn btn--secondary" @click="cancelPasswordReset">
-                        Cancel
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn--danger"
-                        :disabled="passwordResetLoading"
-                        @click="submitPasswordReset"
-                      >
-                        {{ passwordResetLoading ? 'Resetting...' : 'Reset password' }}
-                      </button>
-                    </div>
-                  </div>
-
-                  <p v-if="!showPasswordReset && passwordResetMessage" class="success-message" role="status">
-                    {{ passwordResetMessage }}
-                  </p>
-                </template>
-              </section>
-
-              <p v-if="editErrorMessage" class="error-message" role="alert">{{ editErrorMessage }}</p>
-              <p v-if="editSuccessMessage" class="success-message" role="status">{{ editSuccessMessage }}</p>
-
-              <footer class="user-modal__foot user-modal__foot--sticky">
-                <p>Changes are audited. The user is not notified automatically.</p>
-                <div class="user-modal__foot-actions">
-                  <button type="button" @click="closeEditUserModal" class="btn btn--secondary">Cancel</button>
-                  <button type="submit" :disabled="editLoading" class="btn btn--primary">
-                    <span v-if="editLoading">Saving...</span>
-                    <span v-else>Save changes</span>
-                  </button>
-                </div>
-              </footer>
-            </form>
-          </div>
-        </div>
-      </transition>
+      <AdminUserEditModal
+        :open="showEditUserModal"
+        :user="editUser"
+        @close="showEditUserModal = false"
+        @saved="fetchAll"
+        @notify="showAlert"
+      />
 
 
       <!-- User Details Modal -->
@@ -4580,11 +4194,15 @@ import CopyCode from '../components/CopyCode.vue'
 import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
+import AdminUserEditModal from '../components/AdminUserEditModal.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'
 import InstanceStatusCard from '../components/InstanceStatusCard.vue'
 import { getUserTimeZone } from '../utils/timezone'
+import { parseApiError } from '../utils/apiErrors'
+import { validatePasswordComplexity } from '../utils/passwordChecks'
+import { displayName, userAccountStatusLabel, userInitials } from '../utils/userDisplay'
 import { safeHttpUrl } from '../utils/url'
 import { requireExportReason } from '../utils/exportReason'
 import { downloadBlob, filenameFromDisposition } from '../utils/download'
@@ -5116,58 +4734,8 @@ const newUser = reactive({
   parental_consent_reference: ''
 })
 
-const showEditUserModal = ref(false)
-const editUser = ref(null)
-const editForm = reactive({
-  username: '',
-  email: '',
-  first_name: '',
-  last_name: '',
-  is_approved: false,
-  role: 'student',
-  is_active: true,
-  must_change_password: false,
-  age_band: null,
-  parental_consent_reference: ''
-})
-const editErrors = reactive({
-  username: '',
-  email: '',
-  consent: ''
-})
-const editLoading = ref(false)
-const editErrorMessage = ref('')
-const editSuccessMessage = ref('')
 
-const showPasswordReset = ref(false)
-const showAdminPassword = ref(false)
-const showResetPassword = ref(false)
-const showResetConfirmPassword = ref(false)
-const passwordResetLoading = ref(false)
-const passwordResetMessage = ref('')
-const passwordResetForm = reactive({
-  confirmUsername: '',
-  adminPassword: '',
-  newPassword: '',
-  confirmPassword: '',
-  mustChangePassword: true
-})
-const passwordResetErrors = reactive({
-  confirmUsername: '',
-  adminPassword: '',
-  newPassword: '',
-  confirmPassword: ''
-})
 
-const editingSelf = computed(() => {
-  if (!editUser.value) return false
-  try {
-    const me = JSON.parse(localStorage.getItem('user') || '{}')
-    return Boolean(me.id) && editUser.value.id === me.id
-  } catch {
-    return false
-  }
-})
 
 const editLab = ref(null)
 const editNice = ref({ work_role: [], task: [], knowledge: [], skill: [] })
@@ -8120,34 +7688,7 @@ onUnmounted(() => {
  * Extract a human-readable error message from an API error response.
  * Handles both string details (HTTPException) and array details (Pydantic 422).
  */
-const parseApiError = (error, fallback = 'An error occurred') => {
-  const detail = error.response?.data?.detail
-  if (!detail) return fallback
-  if (typeof detail === 'string') return detail
-  if (Array.isArray(detail)) {
-    return detail
-      .map(err => {
-        const field = err.loc?.slice(-1)[0] || 'field'
-        const label = field.replace(/_/g, ' ')
-        return `${label.charAt(0).toUpperCase() + label.slice(1)}: ${err.msg}`
-      })
-      .join('. ')
-  }
-  return fallback
-}
 
-/**
- * Validate a password against complexity requirements.
- * Returns an array of failure reasons (empty if valid).
- */
-const validatePasswordComplexity = (password) => {
-  const errors = []
-  if (!password || password.length < 8) errors.push('Password must be at least 8 characters')
-  if (password && !/[A-Z]/.test(password)) errors.push('Password must contain at least one uppercase letter')
-  if (password && !/[a-z]/.test(password)) errors.push('Password must contain at least one lowercase letter')
-  if (password && !/[0-9]/.test(password)) errors.push('Password must contain at least one number')
-  return errors
-}
 
 // User actions
 const createUser = async () => {
@@ -8271,20 +7812,7 @@ const confirmDeleteUser = async () => {
   }
 }
 
-const displayName = (user) => {
-  if (!user) return 'Loading account…'
-  const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ').trim()
-  return fullName || user.username || 'User'
-}
 
-const userInitials = (user) => {
-  if (!user) return '?'
-  const parts = [user.first_name, user.last_name].filter(Boolean)
-  if (parts.length) {
-    return parts.map((part) => part[0]).join('').slice(0, 2).toUpperCase()
-  }
-  return (user.username || '?').slice(0, 2).toUpperCase()
-}
 
 const userRole = (user) => user?.role || (user?.is_admin ? 'admin' : 'student')
 
@@ -8300,13 +7828,6 @@ const userRoleBadgeClass = (user) => {
   return 'status-badge--approved'
 }
 
-const userAccountStatusLabel = (user) => {
-  if (!user) return 'Loading'
-  if (user.is_locked) return 'Locked'
-  if (!user.is_approved) return 'Pending approval'
-  if (user.is_active === false) return 'Disabled'
-  return 'Active'
-}
 
 const userAccountBadgeClass = (user) => {
   if (!user) return 'status-badge--pending'
@@ -8316,12 +7837,19 @@ const userAccountBadgeClass = (user) => {
   return 'status-badge--approved'
 }
 
+const showEditUserModal = ref(false)
+const editUser = ref(null)
+
+const openEditUserModal = (user) => {
+  editUser.value = user
+  showEditUserModal.value = true
+}
+
 const openEditUserFromDetails = () => {
   if (!userDetails.value) return
   showUserDetailsModal.value = false
   openEditUserModal(userDetails.value)
 }
-
 const openUserDetailsModal = async (userId) => {
   userIdBeingViewed.value = userId
   userCompletionFilter.value = ''
@@ -8360,246 +7888,9 @@ const resetLabForUser = async (userId, labId, labName) => {
   }
 }
 
-const openEditUserModal = (user) => {
-  editUser.value = user
-  editForm.username = user.username || ''
-  editForm.email = user.email || ''
-  editForm.first_name = user.first_name || ''
-  editForm.last_name = user.last_name || ''
-  editForm.is_approved = user.is_approved || false
-  editForm.role = user.role || 'student'
-  editForm.is_active = user.is_active !== undefined ? user.is_active : true
-  editForm.must_change_password = user.must_change_password || false
-  editForm.age_band = user.age_band || null
-  editForm.parental_consent_reference = user.parental_consent_reference || ''
-
-  // Clear errors and any previous privileged reset state.
-  editErrors.username = ''
-  editErrors.email = ''
-  editErrors.consent = ''
-  editErrorMessage.value = ''
-  editSuccessMessage.value = ''
-  cancelPasswordReset()
-
-  showEditUserModal.value = true
-}
-
-const closeEditUserModal = () => {
-  cancelPasswordReset()
-  showEditUserModal.value = false
-}
-
-const validateEditForm = () => {
-  let isValid = true
-  
-  // Clear previous errors
-  editErrors.username = ''
-  editErrors.email = ''
-  editErrors.consent = ''
-
-  if (editForm.age_band === 'under_13' && !editForm.parental_consent_reference.trim()) {
-    editErrors.consent =
-      'An under-13 account requires a parental or guardian consent reference.'
-    isValid = false
-  }
-  
-  // Validate username if provided
-  if (editForm.username) {
-    if (editForm.username.length < 3 || editForm.username.length > 50) {
-      editErrors.username = 'Username must be between 3 and 50 characters'
-      isValid = false
-    } else if (!/^[a-zA-Z][a-zA-Z0-9_-]*$/.test(editForm.username)) {
-      editErrors.username = 'Username must start with a letter and contain only letters, numbers, underscores, and hyphens'
-      isValid = false
-    }
-  }
-  
-  // Validate email if provided
-  if (editForm.email) {
-    const emailRegex = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/
-    if (!emailRegex.test(editForm.email)) {
-      editErrors.email = 'Invalid email format'
-      isValid = false
-    }
-  }
-  
-  return isValid
-}
-
-const saveUserEdits = async () => {
-  editErrorMessage.value = ''
-  editSuccessMessage.value = ''
-  
-  if (!validateEditForm()) {
-    return
-  }
-  
-  editLoading.value = true
-  
-  try {
-    // Build update payload - only include fields that have changed
-    const payload = {}
-    
-    if (editForm.username !== editUser.value.username) {
-      payload.username = editForm.username
-    }
-    if (editForm.email !== editUser.value.email) {
-      payload.email = editForm.email
-    }
-    if ((editForm.first_name || '') !== (editUser.value.first_name || '')) {
-      payload.first_name = editForm.first_name.trim()
-    }
-    if ((editForm.last_name || '') !== (editUser.value.last_name || '')) {
-      payload.last_name = editForm.last_name.trim()
-    }
-    if (editForm.is_approved !== editUser.value.is_approved) {
-      payload.is_approved = editForm.is_approved
-    }
-    if (editForm.role !== (editUser.value.role || 'student')) {
-      payload.role = editForm.role
-    }
-    if (editForm.is_active !== (editUser.value.is_active !== undefined ? editUser.value.is_active : true)) {
-      payload.is_active = editForm.is_active
-    }
-    if (editForm.must_change_password !== (editUser.value.must_change_password || false)) {
-      payload.must_change_password = editForm.must_change_password
-    }
-    if ((editForm.age_band || null) !== (editUser.value.age_band || null)) {
-      payload.age_band = editForm.age_band || null
-    }
-    if ((editForm.parental_consent_reference || '') !== (editUser.value.parental_consent_reference || '')) {
-      payload.parental_consent_reference = editForm.parental_consent_reference.trim() || null
-    }
-    
-    await axios.put(`/admin/users/${editUser.value.id}`, payload)
-    
-    editSuccessMessage.value = 'User updated successfully'
-    showAlert('User updated successfully')
-    
-    // Refresh user list
-    await fetchAll()
-    
-    // Close modal after short delay
-    setTimeout(() => {
-      closeEditUserModal()
-    }, 1000)
-  } catch (error) {
-    const msg = parseApiError(error, 'Failed to update user. Please try again.')
-    editErrorMessage.value = msg
-    showAlert(msg, 'error')
-  } finally {
-    editLoading.value = false
-  }
-}
-
 // Password reset is a separate privileged action. It is deliberately not part
 // of the normal profile update: it requires re-authentication, revokes target
 // sessions, and forces a password change.
-const openPasswordReset = () => {
-  passwordResetForm.confirmUsername = ''
-  passwordResetForm.adminPassword = ''
-  passwordResetForm.newPassword = ''
-  passwordResetForm.confirmPassword = ''
-  passwordResetForm.mustChangePassword = true
-  passwordResetErrors.confirmUsername = ''
-  passwordResetErrors.adminPassword = ''
-  passwordResetErrors.newPassword = ''
-  passwordResetErrors.confirmPassword = ''
-  passwordResetMessage.value = ''
-  showAdminPassword.value = false
-  showResetPassword.value = false
-  showResetConfirmPassword.value = false
-  showPasswordReset.value = true
-  nextTick(() => document.getElementById('reset-confirm-username')?.focus())
-}
-
-const cancelPasswordReset = () => {
-  showPasswordReset.value = false
-  passwordResetForm.confirmUsername = ''
-  passwordResetForm.adminPassword = ''
-  passwordResetForm.newPassword = ''
-  passwordResetForm.confirmPassword = ''
-  passwordResetErrors.confirmUsername = ''
-  passwordResetErrors.adminPassword = ''
-  passwordResetErrors.newPassword = ''
-  passwordResetErrors.confirmPassword = ''
-  passwordResetMessage.value = ''
-  showAdminPassword.value = false
-  showResetPassword.value = false
-  showResetConfirmPassword.value = false
-}
-
-const submitPasswordReset = async () => {
-  if (!editUser.value) return
-
-  passwordResetErrors.confirmUsername = ''
-  passwordResetErrors.adminPassword = ''
-  passwordResetErrors.newPassword = ''
-  passwordResetErrors.confirmPassword = ''
-  passwordResetMessage.value = ''
-
-  let valid = true
-  if (passwordResetForm.confirmUsername.trim() !== editUser.value.username) {
-    passwordResetErrors.confirmUsername = `Type ${editUser.value.username} exactly to confirm`
-    valid = false
-  }
-  if (!passwordResetForm.adminPassword) {
-    passwordResetErrors.adminPassword = 'Enter your admin password to re-authenticate'
-    valid = false
-  }
-  const complexityErrors = validatePasswordComplexity(passwordResetForm.newPassword)
-  if (complexityErrors.length) {
-    passwordResetErrors.newPassword = complexityErrors[0]
-    valid = false
-  }
-  if (passwordResetForm.newPassword !== passwordResetForm.confirmPassword) {
-    passwordResetErrors.confirmPassword = 'Passwords do not match'
-    valid = false
-  }
-  if (!valid) return
-
-  passwordResetLoading.value = true
-  try {
-    const { data } = await axios.post(
-      `/admin/users/${editUser.value.id}/reset-password`,
-      {
-        new_password: passwordResetForm.newPassword,
-        admin_password: passwordResetForm.adminPassword,
-        must_change_password: passwordResetForm.mustChangePassword,
-      }
-    )
-    const message = data.message || `Password reset for ${editUser.value.username}`
-    passwordResetMessage.value = `${message}. Existing sessions were revoked.`
-    showAlert(passwordResetMessage.value)
-    editUser.value.must_change_password = passwordResetForm.mustChangePassword
-
-    // Never keep the secrets in the component after the request completes.
-    passwordResetForm.adminPassword = ''
-    passwordResetForm.newPassword = ''
-    passwordResetForm.confirmPassword = ''
-    passwordResetForm.confirmUsername = ''
-    showAdminPassword.value = false
-    showResetPassword.value = false
-    showResetConfirmPassword.value = false
-    showPasswordReset.value = false
-
-    await fetchAll()
-  } catch (error) {
-    const status = error.response?.status
-    const detail = error.response?.data?.detail
-    if (status === 403) {
-      passwordResetErrors.adminPassword = detail || 'Your admin password is incorrect'
-    } else if (status === 400) {
-      passwordResetErrors.newPassword = detail || 'The password reset was rejected'
-    } else {
-      passwordResetErrors.newPassword = detail || 'Failed to reset password. Please try again.'
-    }
-    showAlert(detail || 'Failed to reset password. Please try again.', 'error')
-  } finally {
-    passwordResetLoading.value = false
-  }
-}
-
 // Exercise export/import actions
 const openImportExercise = () => {
   showImportExerciseModal.value = true
@@ -13100,150 +12391,12 @@ watch(activeTab, (tab) => {
   border: 1px solid var(--success);
 }
 
-.password-change-badge {
-  margin-left: 0.5rem;
-  font-size: 0.875rem;
-  opacity: 0.8;
-}
-
-/* User management toolbar and table */
-.user-toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.user-toolbar__search {
-  width: 100%;
-}
-
-.user-toolbar__filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  align-items: flex-end;
-}
-
-.filter-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 9.5rem;
-}
-
-.filter-field__label {
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.user-toolbar__summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
 .user-toolbar__summary .results-count {
   margin-bottom: 0;
 }
 
-.user-table {
-  min-width: 62rem;
-}
-
 .user-table .cell-actions {
   flex-wrap: nowrap;
-}
-
-.cell-actions-header {
-  text-align: right;
-}
-
-.user-identity {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-}
-
-.user-identity__body {
-  min-width: 0;
-}
-
-.user-identity__name {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.cell-last-login {
-  white-space: nowrap;
-}
-
-.last-login {
-  color: var(--text-secondary);
-}
-
-.last-login--never {
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-.status-badge--student {
-  background: rgba(148, 163, 184, 0.15);
-  color: var(--text-secondary);
-}
-
-.status-badge--sso {
-  margin-left: 0.35rem;
-  background: var(--accent-bg);
-  color: var(--accent);
-  font-size: 0.625rem;
-  letter-spacing: 0.04em;
-}
-
-.password-change-badge {
-  display: inline-flex;
-  align-items: center;
-  margin-left: 0.375rem;
-  color: var(--warning);
-  vertical-align: middle;
-}
-
-.password-change-badge svg {
-  width: 0.875rem;
-  height: 0.875rem;
-}
-
-.user-pagination {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 1rem;
-  justify-content: center;
-  align-items: center;
-}
-
-.pagination__status {
-  color: var(--text-muted);
-  font-size: 0.8125rem;
-  padding: 0.4rem 0.75rem;
-}
-
-.link-button {
-  border: 0;
-  background: transparent;
-  color: var(--accent);
-  cursor: pointer;
-  font: inherit;
-  text-decoration: underline;
-  padding: 0 0.25rem;
-}
-
-.link-button:hover {
-  color: var(--accent-hover, var(--accent));
 }
 
 .visually-hidden {
@@ -13259,45 +12412,6 @@ watch(activeTab, (tab) => {
 }
 
 @media (max-width: 900px) {
-  .user-toolbar__filters {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .filter-field {
-    min-width: 0;
-  }
-
-  .user-table {
-    min-width: 0;
-  }
-
-  .user-table thead {
-    display: none;
-  }
-
-  .user-table tr {
-    display: block;
-    border-bottom: 1px solid var(--border-color);
-    padding: 0.75rem 0;
-  }
-
-  .user-table td {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    border: 0;
-    padding: 0.25rem 0.75rem;
-  }
-
-  .user-table td::before {
-    content: attr(data-label);
-    color: var(--text-muted);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
 
   .user-table td.empty-row::before {
     content: none;

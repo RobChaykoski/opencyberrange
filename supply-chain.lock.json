@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "29c2c8cc651bf4ff48b58ed789d538b39c5c6ac6599a27eeaecf2be49cc5f2dd"
+      "sha256": "61067c4c0d8adb9e1392391b1b36b75ca4086f15d29b80fca6d18e7162cade0d"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1684,7 +1684,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "52cd6b53400a80659cdc70f434f50999c40a132a7ceda6aa8f162a545da90ea3"
+      "sha256": "e8ac96e5b96736f176f2870f712f8aadb73a3017ee35b34205d0b64bc3b70510"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1726,10 +1726,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "035c0615d5e91e65a9366a5c5c97f9a2900bf5bd76a2368f2d2fdcdb59563544"
+      "sha256": "091fd1b84b85fbe105f5d627a6e44ab1f6e9322e774cdb58b70077e9b0932fe5"
     },
     "platform/frontend/package.json": {
-      "sha256": "af786bd6f40eea76daa04b49a0b7728d636225ff4ee61cafe5a3b4eaa00841f6"
+      "sha256": "86cd4958bd5ba747a2e28bed4be79d596b9c34e461571d5905e715f3191b9c2d"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1751,6 +1751,9 @@
     },
     "platform/frontend/src/components/AdminPendingTab.vue": {
       "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
+    },
+    "platform/frontend/src/components/AdminUserEditModal.vue": {
+      "sha256": "28e26cfda317695627e03df763ff58a467f53d7bcead0be709aa2bb8f44f34a4"
     },
     "platform/frontend/src/components/AdminUserTable.vue": {
       "sha256": "0bd9a68fe3064d6fbd8283b6d3b5bbeaeca1c046f76ee8543ba2dd7b6a60381b"
@@ -1997,6 +2000,9 @@
     },
     "platform/frontend/src/components/__tests__/AdminAttentionPanel.test.js": {
       "sha256": "224a068eb0b65c4b102a13f2f75df73d418358f5e62274c1be5264c83442b4c3"
+    },
+    "platform/frontend/src/components/__tests__/AdminUserEditModal.test.js": {
+      "sha256": "d3e5aec13811baf634cca45774e055b37ca8f6842a560ab8cf6888d27439584e"
     },
     "platform/frontend/src/components/__tests__/AdminUserTable.test.js": {
       "sha256": "770b454833a4b0ce40dd87fb607b41cd6e64f4f8dcf77d24d9515755086bcb4d"
@@ -2304,6 +2310,9 @@
     "platform/frontend/src/utils/__tests__/workbook.test.js": {
       "sha256": "6292ceff4da90e67650704ebd88dd9abefbd402441b98f412f96fd0759cbcc6d"
     },
+    "platform/frontend/src/utils/apiErrors.js": {
+      "sha256": "158c57568c80f236b5dbbb594cc052e917f381a3cda3387c9e06a55514220033"
+    },
     "platform/frontend/src/utils/chunkReload.js": {
       "sha256": "cdf6c9a8492953adac9f5411d1c56bde6ca2c42bbe9492bdeea1c840881b6691"
     },
@@ -2328,6 +2337,9 @@
     "platform/frontend/src/utils/markdown.js": {
       "sha256": "1d7b77e76412df99071d3dd8c640aabb0084f09b4f14a0cc67c293bca261e355"
     },
+    "platform/frontend/src/utils/passwordChecks.js": {
+      "sha256": "7d7af6f71585f0862205e388b06b479906f0c35fb6a93f3e9c9159a186be0947"
+    },
     "platform/frontend/src/utils/passwordPolicy.js": {
       "sha256": "612531974a09155c1645b9c8e0d75cf60487cadf28aca74e6dc7e86a147958ad"
     },
@@ -2343,6 +2355,9 @@
     "platform/frontend/src/utils/url.js": {
       "sha256": "65afac7a54baa399fda155c54a9732c8c74691f1ee4e13ce6b381b343a7c4046"
     },
+    "platform/frontend/src/utils/userDisplay.js": {
+      "sha256": "c6cfff97370306dadb6a2f607ac643f1e3b61bf1b91f5ed4dee67cf578e7c791"
+    },
     "platform/frontend/src/utils/wikiAuth.js": {
       "sha256": "030cb58a31752ed3e0ecd4c150861050feb00658d982a75754c4a2a954119e98"
     },
@@ -2356,7 +2371,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "481c43199cb252289c7903d3da4ec68d68898c6ee087f2f153bd9d8de52fe672"
+      "sha256": "1151f32732cd713b2f0b8f79e17995b0ed03fefbde3ec9e44a4c6d5be7cade15"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2779,7 +2794,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "979d6ea0fc7acdbd9537fdd24d25dd54ea265acd474a21d6eec69dce5efcd7df"
+      "sha256": "c9055296e3b808ea61d56bc78f5d68f9afab160c76aa0b4af278d95fe14292d9"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4142,6 +4157,6 @@
       ]
     }
   },
-  "release": "5.65.36",
+  "release": "5.65.37",
   "schema": 1
 }
