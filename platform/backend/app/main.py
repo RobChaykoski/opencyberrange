@@ -13,7 +13,12 @@ import uuid
 from pathlib import Path
 
 from sqlalchemy import text
-from sqlalchemy.exc import IntegrityError, OperationalError, ProgrammingError
+from sqlalchemy.exc import (
+    IntegrityError,
+    OperationalError,
+    ProgrammingError,
+    TimeoutError as SQLAlchemyTimeoutError,
+)
 
 from slowapi import _rate_limit_exceeded_handler
 from slowapi.errors import RateLimitExceeded
@@ -1081,9 +1086,25 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+async def _database_saturated_handler(request: Request, exc: Exception) -> JSONResponse:
+    """Answer a saturated connection pool with a retryable 503.
+
+    SQLAlchemy raises TimeoutError when no pooled connection became free inside
+    pool_timeout. Without this handler that surfaces as a 500, which the SPA and
+    any monitoring read as a bug rather than as load. Retry-After tells a client
+    (and a proxy) how long to wait before trying again.
+    """
+    logger.warning("Database pool saturated on %s; returning 503", request.url.path)
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "The platform is busy. Please try again in a moment."},
+        headers={"Retry-After": "5"},
+    )
+
 # Attach rate limiter to app state
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+app.add_exception_handler(SQLAlchemyTimeoutError, _database_saturated_handler)
 
 # CORS middleware - configurable via CORS_ORIGINS environment variable
 # In production, set CORS_ORIGINS to your domain(s)

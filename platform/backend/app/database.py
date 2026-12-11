@@ -28,6 +28,11 @@ logger = logging.getLogger(__name__)
 # raise PostgreSQL max_connections instead of shrinking this headroom.
 _pool_size = max(1, int(os.environ.get("DB_POOL_SIZE", "16")))
 _max_overflow = max(0, int(os.environ.get("DB_MAX_OVERFLOW", "16")))
+# How long a request waits for a free connection before it is refused. The old
+# 30 s matches the statement timeout, which means a saturated pool holds a
+# request for half a minute and then fails anyway; clients retry, and the queue
+# grows. Five seconds turns saturation into a fast, retryable 503 instead.
+_pool_timeout = max(1, int(os.environ.get("DB_POOL_TIMEOUT_SECONDS", "5")))
 
 
 def _connect_args_for(url: str, application_name: str) -> dict:
@@ -64,7 +69,7 @@ engine = create_engine(
     pool_size=_pool_size,
     max_overflow=_max_overflow,
     pool_recycle=300,
-    pool_timeout=30,
+    pool_timeout=_pool_timeout,
     # Reuse the hottest connection first. Under bursty request patterns this
     # lets the colder half of the pool age out via pool_recycle instead of
     # every worker keeping all 15 slots open to PostgreSQL.
