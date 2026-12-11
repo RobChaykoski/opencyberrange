@@ -36,6 +36,7 @@ from app.api_errors import api_error
 
 from app.database import engine, get_db
 from app.models import (
+    SecurityEvent,
     User, Lab, LabSession, WireGuardConfig, LabCompletion, FlagAttempt, Level, Track, ActivityEvent,
 )
 from app.schemas import (
@@ -4405,6 +4406,45 @@ async def restore_uploaded_backup(
         "restored": True,
         **result,
     }
+
+
+@router.get("/system/security-metrics")
+def security_metrics_snapshot(
+    db: Session = Depends(get_db),
+    admin: User = Depends(get_current_admin_user),
+):
+    """Four control-effectiveness signals, for the health view.
+
+    Failed MFA per 1,000 sign-ins comes from the append-only security event
+    store. Revocation latency, wiki auth subrequests, and pool saturation are
+    process counters; each says so in `measured` so nobody reads a since-start
+    number as a 24-hour one.
+    """
+    from app.services import security_metrics
+
+    since = datetime.now(timezone.utc) - timedelta(hours=24)
+    rows = (
+        db.query(SecurityEvent.event_type, func.count(SecurityEvent.id))
+        .filter(
+            SecurityEvent.occurred_at >= since,
+            SecurityEvent.event_type.in_(("auth.login", "auth.mfa_failed")),
+        )
+        .group_by(SecurityEvent.event_type)
+        .all()
+    )
+    counts = {event_type: count for event_type, count in rows}
+    sign_ins = int(counts.get("auth.login", 0))
+    mfa_failed = int(counts.get("auth.mfa_failed", 0))
+
+    data = security_metrics.snapshot()
+    data["generated_at"] = datetime.now(timezone.utc).isoformat()
+    data["mfa"] = {
+        "window_hours": 24,
+        "sign_ins": sign_ins,
+        "failed": mfa_failed,
+        "failed_per_1000": round(mfa_failed * 1000 / sign_ins, 1) if sign_ins else 0.0,
+    }
+    return data
 
 
 @router.get("/system/status")

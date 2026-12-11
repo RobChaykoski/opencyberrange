@@ -1094,6 +1094,9 @@ async def _database_saturated_handler(request: Request, exc: Exception) -> JSONR
     any monitoring read as a bug rather than as load. Retry-After tells a client
     (and a proxy) how long to wait before trying again.
     """
+    from app.services import security_metrics
+
+    security_metrics.record_pool_saturation()
     logger.warning("Database pool saturated on %s; returning 503", request.url.path)
     return JSONResponse(
         status_code=503,
@@ -1223,6 +1226,13 @@ async def wiki_frame_ancestor_header(request: Request, call_next):
 
     response = await call_next(request)
     if request.url.path in _WIKI_AUTH_PATHS:
+        # nginx marks its auth subrequests with X-Original-URI. Counting them
+        # tells an administrator whether the wiki auth cache is absorbing the
+        # per-asset fan-out: a MISS or an expiry is one of these.
+        if request.headers.get("x-original-uri"):
+            from app.services import security_metrics
+
+            security_metrics.record_wiki_auth_subrequest()
         now = time.monotonic()
         expires, value = _frame_ancestor_cache
         if now >= expires:

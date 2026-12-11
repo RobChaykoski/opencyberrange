@@ -2329,6 +2329,7 @@
 
           <!-- Health Sub-tab -->
           <div v-if="systemSubTab === 'health'">
+            <SecuritySignalsCard />
             <section
               v-if="releaseCheck"
               class="release-panel"
@@ -4195,6 +4196,7 @@ import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
 import AdminUserEditModal from '../components/AdminUserEditModal.vue'
+import SecuritySignalsCard from '../components/SecuritySignalsCard.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import HaStatusCard from '../components/HaStatusCard.vue'

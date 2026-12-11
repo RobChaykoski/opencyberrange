@@ -1,17 +1,17 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-11T02:17:34+00:00.
+Generated from the live FastAPI application on 2026-12-11T02:54:30+00:00.
 
 | Item | Value |
 |---|---|
-| Product | SWOCTS Cyber Range Release 5.65.38 (Powered by OpenCyberRange) |
-| Platform version | `5.65.38` |
+| Product | SWOCTS Cyber Range Release 5.65.39 (Powered by OpenCyberRange) |
+| Platform version | `5.65.39` |
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
-| API version | `5.65.38` |
-| Paths | 550 |
-| Operations | 614 |
-| Methods | DELETE 37, GET 321, PATCH 7, POST 215, PUT 34 |
+| API version | `5.65.39` |
+| Paths | 551 |
+| Operations | 615 |
+| Methods | DELETE 37, GET 322, PATCH 7, POST 215, PUT 34 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -149,6 +149,7 @@ share with an integrator.
 | GET | `/api/admin/system/release` | Compare this installation with the latest GitHub release | OAuth2PasswordBearer |
 | POST | `/api/admin/system/restore` | Restore Backup | OAuth2PasswordBearer |
 | POST | `/api/admin/system/restore/upload` | Restore Uploaded Backup | OAuth2PasswordBearer |
+| GET | `/api/admin/system/security-metrics` | Security Metrics Snapshot | OAuth2PasswordBearer |
 | GET | `/api/admin/system/software-integrity` | Verify deployed lab content against the release manifest | OAuth2PasswordBearer |
 | GET | `/api/admin/system/status` | System Status | OAuth2PasswordBearer |
 | GET | `/api/admin/users` | List Users | OAuth2PasswordBearer |
@@ -1138,6 +1139,7 @@ the application and are documented here for completeness.
 | GET | /api/admin/system/release | Compare this installation with the latest GitHub release | OAuth2PasswordBearer |
 | POST | /api/admin/system/restore | Restore Backup | OAuth2PasswordBearer |
 | POST | /api/admin/system/restore/upload | Restore Uploaded Backup | OAuth2PasswordBearer |
+| GET | /api/admin/system/security-metrics | Security Metrics Snapshot | OAuth2PasswordBearer |
 | GET | /api/admin/system/software-integrity | Verify deployed lab content against the release manifest | OAuth2PasswordBearer |
 | GET | /api/admin/system/status | System Status | OAuth2PasswordBearer |
 | GET | /api/admin/users | List Users | OAuth2PasswordBearer |

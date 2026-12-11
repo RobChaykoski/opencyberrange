@@ -9,7 +9,7 @@
 # docs/decisions/0004-single-platform-release-version.md.
 platform:
   name: "SWOCTS Cyber Range"
-  version: "5.65.38"
+  version: "5.65.39"
   status: "release"
   date: "2026-12-10"
 
@@ -41,12 +41,12 @@ maintenance_lines:
     note: "Existing single-host teaching installs; new installs use the Release 5 tree with the Community / Academic profile."
 
 release:
-  version: "5.65.38"
+  version: "5.65.39"
   status: "release"
   date: "2026-12-10"
 
 development:
-  version: "5.65.38"
+  version: "5.65.39"
   focus: "Career GPS charts on the navigation contract, and evidence tiers behind the confidence band"
 
 policy:

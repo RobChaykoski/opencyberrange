@@ -250,6 +250,56 @@ Discoverability. Each factor is scored **1–5**; the score is their mean.
 | T19 | Application → database | Tampering | Manual SQL or an uninstrumented path changes critical data without a record | 4/3/2/4/2 = 3.0 | Medium | Append-only change ledger with actor attribution, row and chain hashes, an immutable ledger trigger, signed table checksums, and a quality audit. Manual writes are reported as `unattributed`. Residual: a database superuser can disable triggers; the ledger is tamper-evident, not tamper-proof. |
 | T20 | Deleted user lifecycle | Integrity / Availability | A deleted account leaves null references that break a dashboard or inflate a metric | 3/2/2/3/2 = 2.4 | Low | Cascade and `SET NULL` rules, course-transfer block, null-safe UI labels, orphaned-coaching exclusion, and database quality checks. Residual: an uninstrumented table can still need a null fallback. |
 
+### How this register is governed
+
+A rating without an owner is a comment. Each threat below has one accountable
+role, a next-review date, and a decision:
+
+- **Owner** — the role accountable for the control and for the decision. The
+  deploying organisation maps these roles to named people; this file stays
+  role-based so it does not go stale when staff change.
+- **Decision** — `Tracked` (control in place, watch it), `Mitigate` (a fix is
+  planned and the planned change is named), or `Accept` (residual risk is
+  knowingly carried).
+- **Acceptance expires.** High may be accepted for at most 90 days, Medium for
+  a year, Low until the next review. An expired acceptance is treated as
+  unreviewed and blocks the next release until it is renewed or the risk is
+  fixed.
+- **Review triggers.** Re-score a row whenever its boundary, a control in it, or
+  the deployment shape changes — not only on the calendar. The three rows whose
+  boundary is the host (T07, T09, T15) additionally get re-checked at every
+  release that changes firewall or container policy.
+
+### Risk ownership and review
+
+| ID | Owner | Decision | Review by | Note |
+|---|---|---|---|---|
+| T01 | Backend lead | Accept (proposed) | 2027-03-31 | Device binding deferred; revocation and MFA are the compensating controls |
+| T02 | Backend lead | Tracked | 2027-03-31 | Authorization coverage reviewed per change |
+| T03 | Backend lead | Tracked | 2027-03-31 | Depends on the operator's backup and log retention |
+| T04 | Backend lead | Tracked | 2027-03-31 | Small-cohort inference monitored through minimum-sample labels |
+| T05 | Operations lead | Accept (proposed) | 2027-03-31 | Host capacity is the final limit; see the load baseline |
+| T06 | Backend lead | Tracked | 2027-03-31 | Negative authorization tests per change |
+| T07 | Operations lead | Accept (proposed) | 2027-03-31 | Requires host hardening; not fixable in application code |
+| T08 | Operations lead | Tracked | 2027-03-31 | Re-review when the edge or proxy changes |
+| T09 | Operations lead | Tracked | 2027-06-30 | Highest residual risk; patch cadence is the control |
+| T10 | Operations lead | Tracked | 2027-06-30 | Firewall state is part of the release check |
+| T11 | Operations lead | Accept (proposed) | 2027-03-31 | Not every lab has a hard CPU quota |
+| T12 | Operations lead | Tracked | 2027-06-30 | Offline revocation is not instant |
+| T13 | Operations lead | Tracked | 2027-06-30 | Depends on host firewall correctness |
+| T14 | Platform lead | Tracked | 2027-03-31 | Desktop attack surface is inherent to the feature |
+| T15 | Operations lead | Tracked | 2027-06-30 | Kernel and firewall drift |
+| T16 | Content lead | Accept (proposed) | 2027-03-31 | Instructor-authored HTML is trusted by design |
+| T17 | Platform lead | Tracked | 2027-03-31 | Consent and erasure obligations are product-level |
+| T18 | Security lead | Tracked | 2027-06-30 | Zero-day and upstream compromise remain possible |
+| T19 | Backend lead | Accept (proposed) | 2027-03-31 | Ledger is tamper-evident, not tamper-proof against a superuser |
+| T20 | Backend lead | Tracked | 2027-03-31 | Null-safe fallbacks added as tables are instrumented |
+
+`Accept (proposed)` means the evidence supports carrying the residual risk, but
+the named owner has not yet signed it off. Until that signature is recorded —
+in the operator's risk register, or in the release notes for this file — the row
+counts as unreviewed and cannot be cited in a procurement answer.
+
 ### Highest residual risks
 
 1. **Host and Docker compromise (T09).** Treat the backend host and the `docker`

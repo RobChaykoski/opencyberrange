@@ -5,6 +5,7 @@ Authentication utilities and dependencies
 import logging
 import secrets
 import threading
+import time
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -22,6 +23,8 @@ from pwdlib.hashers.argon2 import Argon2Hasher
 from pwdlib.hashers.bcrypt import BcryptHasher
 from sqlalchemy import text
 from sqlalchemy.orm import Session
+
+from app.services import security_metrics
 
 from app.database import get_db
 from app.models import User
@@ -317,6 +320,7 @@ def _check_token_revocation(
     owns_session = db is None
     if owns_session:
         db = SessionLocal()
+    started = time.perf_counter()
     try:
         rows = db.query(RevokedToken).filter(RevokedToken.jti.in_(keys)).all()
         for row in rows:
@@ -334,8 +338,15 @@ def _check_token_revocation(
             "Revocation check failed; denying authentication (fail-closed)",
             exc_info=True,
         )
+        security_metrics.record_revocation_unavailable()
         raise RevocationUnavailable("revocation store unavailable") from exc
     finally:
+        # Only successful checks are timed: a failure is counted separately and
+        # would otherwise pull the percentiles towards the pool timeout.
+        if "rows" in locals():
+            security_metrics.record_revocation_check(
+                (time.perf_counter() - started) * 1000
+            )
         if owns_session:
             db.close()
 
