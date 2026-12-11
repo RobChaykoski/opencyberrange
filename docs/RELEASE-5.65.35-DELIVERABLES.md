@@ -19,7 +19,9 @@ import/export panel, the data, and every request.
   which cannot reach a child component. They moved with the markup: tables,
   action buttons, status badges, VPN ticks, the toolbar, the identity cell, the
   responsive card layout below 900 px, and the pagination row. `Admin.vue` keeps
-  its own copies for the other tables it still renders.
+  the shared base rules (`.data-table`, `.status-badge`, `.action-btn`,
+  `.empty-row`) that its other tables still render; the `.user-*` rules it no
+  longer matches are dead and are removed in the next slice.
 
 ## Behaviour kept, and two small improvements
 
