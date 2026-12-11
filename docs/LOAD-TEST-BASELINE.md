@@ -1,6 +1,6 @@
 # Load baseline
 
-Measured on the development host (`172.16.16.44`), single backend worker,
+Measured on the development host (the development host), single backend worker,
 PostgreSQL `max_connections=100`, application pool `16 + 16`.
 
 Harness: `scripts/load_check.py` — virtual users hold one session and repeat a

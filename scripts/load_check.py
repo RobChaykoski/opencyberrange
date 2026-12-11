@@ -8,7 +8,7 @@ Deliberately not included: RangeBox spawn and flag submission. Those need a lab
 container and a seeded lab session, so a load test that includes them measures
 the lab build queue rather than the platform.
 
-    python load_check.py --base https://172.16.16.44 --users 20 --seconds 30
+    python load_check.py --base https://platform.example --users 20 --seconds 30
 """
 from __future__ import annotations
 
@@ -99,7 +99,7 @@ class VirtualUser(threading.Thread):
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--base", default="https://172.16.16.44")
+    parser.add_argument("--base", default="https://platform.example")
     parser.add_argument("--users", type=int, default=20)
     parser.add_argument("--seconds", type=float, default=30.0)
     parser.add_argument("--username", default="alex_chen")
