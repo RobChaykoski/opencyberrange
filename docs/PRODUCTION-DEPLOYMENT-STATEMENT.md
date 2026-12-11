@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.37 deployment verification
+
+Production and development. The edit-user modal is its own component and the
+users tab's dead styles are gone.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.37` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.37`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.37`, `ocr-frontend:pre-v5.65.37` on production |
+| Live check | Opened the edit modal for a real account on development at 1440×900 before and after the release: the two captures are **pixel-identical** (0 of 1,296,000 pixels differ), so the extraction preserved rendering exactly |
+| Tests | 176 frontend tests pass, including 7 for the new component |
+| Scope | Frontend only |
+
 ## 5.65.36 deployment verification
 
 Production and development. Account deletion now uses a dialog with a typed
