@@ -213,6 +213,24 @@ the application and are documented here for completeness.
 """
 
 
+
+def _without_version(schema_text: str) -> dict:
+    """The document without the release stamp, for a contract comparison."""
+    try:
+        schema = json.loads(schema_text) if schema_text else {}
+    except json.JSONDecodeError:
+        return {"unparseable": schema_text}
+    schema.get("info", {}).pop("version", None)
+    return schema
+
+
+def _exported_version(schema_text: str) -> str:
+    try:
+        return str(json.loads(schema_text).get("info", {}).get("version", ""))
+    except (json.JSONDecodeError, AttributeError):
+        return ""
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="Fail if the checked-in export differs")
@@ -227,9 +245,22 @@ def main() -> int:
         current_markdown = (
             CAPABILITIES_OUT.read_text(encoding="utf-8") if CAPABILITIES_OUT.exists() else ""
         )
-        if current_schema != schema_text:
+        # The check exists to catch contract drift, not a release bump. The
+        # version is compared separately and only warns: failing here on every
+        # `versions.yaml` bump would teach people to regenerate without reading
+        # the diff, which is the opposite of the point.
+        current_contract = _without_version(current_schema)
+        new_contract = _without_version(schema_text)
+        if current_contract != new_contract:
             print("FAIL: openapi.json is stale; run scripts/export-openapi.py")
             return 1
+        current_version = _exported_version(current_schema)
+        new_version = _exported_version(schema_text)
+        if current_version != new_version:
+            print(
+                f"note: openapi.json records version {current_version or 'unknown'}, "
+                f"the application is {new_version or 'unknown'}; re-export when convenient"
+            )
         # Generated timestamp changes on every run; compare the body after it.
         current_body = current_markdown.split("Generated from the live FastAPI application on", 1)[-1].split("\n", 1)[-1]
         new_body = markdown_text.split("Generated from the live FastAPI application on", 1)[-1].split("\n", 1)[-1]
