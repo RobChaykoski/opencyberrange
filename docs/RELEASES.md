@@ -32,6 +32,14 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.40
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.40` | SWOCTS Cyber Range Release 5.65.40 | Tenancy decision recorded as ADR 0016, CI now verifies the OpenAPI export and generates types from it, and Dependabot is reduced to security-only |
+
+Prepared 11 December 2026. See `docs/RELEASE-5.65.40-DELIVERABLES.md`.
+
 ## Release 5.65.39
 
 | Tag | Release | Status |

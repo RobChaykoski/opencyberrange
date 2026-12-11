@@ -57,6 +57,13 @@ jobs:
         working-directory: platform/backend
         run: ruff check app
 
+      # The exported document is the input for the generated frontend types and
+      # the API manual. If a route changes without re-exporting, those artefacts
+      # describe a contract that no longer exists.
+      - name: Check the OpenAPI export is current
+        working-directory: platform/backend
+        run: python ../../scripts/export-openapi.py --check
+
       - name: Validate lab metadata contract
         run: python scripts/validate_lab_metadata.py --quiet
 
@@ -123,6 +130,14 @@ jobs:
       - name: Check untranslated UI strings
         working-directory: platform/frontend
         run: npm run check:i18n
+
+      # Types are generated, not committed: the source of truth is the exported
+      # OpenAPI document, which the backend job verifies. Generating here proves
+      # the generator still works against the current schema and keeps the
+      # repository free of a 900 KB generated file.
+      - name: Generate API types
+        working-directory: platform/frontend
+        run: npm run gen:api
 
       - name: Test
         working-directory: platform/frontend

@@ -8,7 +8,7 @@ System and data architecture, interfaces, schemas, and architecture decision rec
 - **NIST SP 800-53 Rev. 5:** CM-2, CM-3, CM-4, SA-5, SA-8, SA-11, SI-12
 - **Owner:** Architecture lead
 
-27 document(s) in this group.
+28 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -39,5 +39,6 @@ System and data architecture, interfaces, schemas, and architecture decision rec
 | [ADR 0013: A signature must match the server's contract](../../decisions/0013-contract-signature-must-match.md) | `adr` | internal | unreviewed |  | unset |
 | [ADR 0014: Exposure is a claim, not a defect](../../decisions/0014-exposure-is-a-claim.md) | `adr` | internal | unreviewed |  | unset |
 | [ADR 0015: Clean room runs locally first](../../decisions/0015-clean-room-local-first.md) | `adr` | internal | unreviewed |  | unset |
+| [ADR 0016: Tenant isolation model](../../decisions/0016-tenant-isolation.md) | `adr` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).

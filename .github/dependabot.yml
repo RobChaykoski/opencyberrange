@@ -1,3 +1,9 @@
+# Version updates are owned by Renovate (renovate.json): grouped minor/patch
+# bumps, digest pinning, and majors behind the dependency dashboard. Dependabot
+# stays for SECURITY updates only, which Renovate does not raise on its own.
+# `open-pull-requests-limit: 0` disables version-update PRs per ecosystem while
+# leaving security updates enabled.
+
 version: 2
 
 updates:
@@ -6,50 +12,50 @@ updates:
     directory: "/platform/backend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   # Frontend dependencies
   - package-ecosystem: "npm"
     directory: "/platform/frontend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   # Platform images
   - package-ecosystem: "docker"
     directory: "/platform/backend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "docker"
     directory: "/platform/frontend"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
 
   # Browser desktop images
   - package-ecosystem: "docker"
     directory: "/RangeBox"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "docker"
     directory: "/UbuntuBox"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "docker"
     directory: "/RemnuxBox"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
 
   # Keep Actions pinned and current
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0

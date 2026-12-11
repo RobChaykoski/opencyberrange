@@ -1,6 +1,6 @@
 {
   "name": "opencyberrange-frontend",
-  "version": "5.65.39",
+  "version": "5.65.40",
   "private": true,
   "license": "SEE LICENSE IN LICENSE",
   "scripts": {
@@ -12,7 +12,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:bundle": "node scripts/check-bundle-size.mjs",
-    "check:i18n": "node scripts/check-ui-strings.mjs"
+    "check:i18n": "node scripts/check-ui-strings.mjs",
+    "gen:api": "openapi-typescript ../../docs/_project_overview/openapi.json -o src/api/schema.d.ts",
+    "check:api": "npm run gen:api && git diff --exit-code -- src/api/schema.d.ts"
   },
   "dependencies": {
     "@novnc/novnc": "^1.7.0",
@@ -33,6 +35,7 @@
     "eslint-plugin-vue": "^10.12.1",
     "globals": "^17.13.0",
     "jsdom": "^31.0.1",
+    "openapi-typescript": "^7.13.0",
     "vite": "^8.3.8",
     "vitest": "^5.1.2",
     "vue-eslint-parser": "^10.4.2"
