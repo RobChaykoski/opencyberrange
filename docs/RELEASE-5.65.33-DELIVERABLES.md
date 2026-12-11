@@ -23,6 +23,25 @@ generated HTML:
 The pass runs on the staged output before it replaces the live wiki volume, so
 a failed build still publishes nothing.
 
+## Measured result — read this before expecting a win
+
+Counted on the development volume after the rebuild:
+
+| Measure | Value |
+|---|---:|
+| Workbook content images (inside `<article>`) | 75, across 74 pages |
+| First figure on a page, left eager | 74 |
+| Later figures, made lazy | 1 |
+| Content images without a hint | 0 |
+| Other `<img>` tags in the tree | ~8,400 — the site mark in the header and footer chrome of every page, a single cacheable URL |
+
+The premise for this work was a figure-heavy chapter pulling dozens of images.
+The published workbook does not look like that: chapters carry roughly one
+figure each. So this release sets a correct default for future content rather
+than fixing a current hotspot, and the honest bandwidth saving today is one
+deferred image. The bigger cost per page is the repeated chrome mark, which is
+one URL and therefore one cacheable request, not a per-page download.
+
 ## Why not `width`/`height`
 
 Reserving exact space needs each image's intrinsic size, which the builder does

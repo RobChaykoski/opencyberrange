@@ -921,6 +921,15 @@ YAML
         compose_args+=(-f docker-compose.wiki-builder.yml)
     fi
 
+    # Build before running. `compose run` reuses an existing image, so a builder
+    # change would otherwise be published by the builder from the previous
+    # release and look like a successful, silent no-op. Production rebuilds for
+    # the same reason.
+    log "Building the wiki-builder image..."
+    if ! docker compose "${compose_args[@]}" --profile tools build wiki-builder 2>&1; then
+        log "${YELLOW}[warn] wiki-builder image build failed; reusing the last image${NC}"
+    fi
+
     log "Building all wikis (mkdocs build)..."
     if docker compose "${compose_args[@]}" --profile tools run --rm wiki-builder 2>&1; then
         log "${GREEN}[ok] All wikis built successfully${NC}"
