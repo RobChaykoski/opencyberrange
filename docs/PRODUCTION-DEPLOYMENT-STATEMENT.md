@@ -9,6 +9,25 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.34 deployment verification
+
+Production and development. This covers `5.65.33` as well: it was deployed to
+development only, because verifying it exposed the defect fixed here.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.34` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in these releases) |
+| Signed tags | `v5.65.33` (dev only) and `v5.65.34` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on both tagged commits |
+| Rollback | `opencyberrange-backend:pre-v5.65.34`, `ocr-frontend:pre-v5.65.34` on production |
+| Defect found | 5.65.33 published the wiki with a builder image from seven days earlier: `seed_workbook` ran `compose run` without building first, so the step reported success and changed nothing |
+| Fix | `seed_workbook` builds the builder image before running it, matching `deploy-inplace.sh`, and warns but continues if that build fails |
+| When the fix applies | The deployed dev script carries it, but a running `deploy-updates.sh` executes the copy it started with, so the step first runs on the next development deploy. The same sequence run by hand rebuilt the image (`ocr-wiki-builder:latest`, 2 minutes old) and published the hints, which is what the counts below measure |
+| Wiki hints, measured | 75 content images across 74 pages: 74 first-figure eager, 1 lazy, 0 unhinted. The other ~8,400 `<img>` tags are the site mark in page chrome, one cacheable URL |
+| Scope | Wiki builder and deploy script; no application code |
+
 ## 5.65.32 deployment verification
 
 Production and development. A frontend navigation patch: a lazy route's chunk
