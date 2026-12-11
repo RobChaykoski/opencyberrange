@@ -9,6 +9,25 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.40 deployment verification
+
+Production and development. Repository and CI configuration: a tenancy ADR, an
+API contract gate, and one owner for dependency updates.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.40` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.40` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.40`, `ocr-frontend:pre-v5.65.40` on production |
+| New gate found a real gap | The first run of the contract check failed: `openapi.json` was stale. It had never been verified in CI, which is why the 5.65.39 manual regeneration was needed after the fact |
+| Gate corrected | The check compared the whole document, so the release stamp alone would fail every version bump. It now compares the contract and reports a version mismatch as a note; `openapi.json` is regenerated at 5.65.40 |
+| API types | Generated in CI from the exported document and gitignored, so the repository does not carry a 903 KB build artefact |
+| Dependency bots | Renovate owns version updates; Dependabot is security-only across eight ecosystems |
+| Scope | Repository configuration and documentation; no runtime behaviour changed |
+
 ## 5.65.39 deployment verification
 
 Production and development. Risk ownership in the threat register, and four
