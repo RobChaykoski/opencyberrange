@@ -9,6 +9,22 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.35 deployment verification
+
+Production and development. The admin users table is its own component.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.35` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.35`, verified against the release key |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.35`, `ocr-frontend:pre-v5.65.35` on production |
+| Live check | Signed in on development as an MFA-enrolled administrator and opened Admin → Users at 1440×900. A pixel comparison against the 5.65.34 capture shows the same layout, rows (25 of 166), badges, filters, and pagination; the differences are the intended full-width search field and live data (one account's role and the relative sign-in labels changed between captures) |
+| Tests | 163 frontend tests pass, including 9 for the new component |
+| Scope | Frontend only |
+
 ## 5.65.34 deployment verification
 
 Production and development. This covers `5.65.33` as well: it was deployed to
