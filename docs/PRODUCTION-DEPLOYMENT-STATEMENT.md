@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.39 deployment verification
+
+Production and development. Risk ownership in the threat register, and four
+security signals on the health view.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.39` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.39` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on the tagged commit |
+| Rollback | `opencyberrange-backend:pre-v5.65.39`, `ocr-frontend:pre-v5.65.39` on production |
+| Live check | Admin → System → Health rendered the card from the real endpoint as an MFA administrator: failed MFA 17 of 38 sign-ins (447.4 per 1,000, amber), revocation p95 103.44 ms over 23 checks, wiki auth 0.07 subrequests/min, pool saturation 0 |
+| Note on the MFA rate | The 447/1,000 figure is real but inflated: the sign-ins in that 24-hour window are almost entirely this release's own verification logins, several of which failed on purpose |
+| Tests | 5 backend counter tests, 3 frontend card tests; 179 frontend tests in total |
+| Scope | Backend and frontend |
+
 ## 5.65.38 deployment verification
 
 Production and development. A load baseline, and the overload behaviour it
