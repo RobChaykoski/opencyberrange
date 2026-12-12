@@ -2319,7 +2319,7 @@
           <h2 class="panel-title" style="margin-bottom: 1rem;">System</h2>
           <div class="sub-tabs">
             <button @click="systemSubTab = 'health'" :class="['sub-tab', { active: systemSubTab === 'health' }]">Health</button>
-            <button @click="openMetricsTab" :class="['sub-tab', { active: systemSubTab === 'metrics' }]">Metrics</button>
+            <button @click="systemSubTab = 'metrics'" :class="['sub-tab', { active: systemSubTab === 'metrics' }]">Metrics</button>
             <button @click="systemSubTab = 'integrity'" :class="['sub-tab', { active: systemSubTab === 'integrity' }]">Integrity</button>
             <button @click="systemSubTab = 'backups'" :class="['sub-tab', { active: systemSubTab === 'backups' }]">Backups</button>
             <button @click="systemSubTab = 'software'" :class="['sub-tab', { active: systemSubTab === 'software' }]">Software</button>
@@ -2328,184 +2328,16 @@
           </div>
 
           <!-- Health Sub-tab -->
-          <div v-if="systemSubTab === 'health'">
-            <SecuritySignalsCard />
-            <section
-              v-if="releaseCheck"
-              class="release-panel"
-              :class="`release-panel--${releaseCheck.status}`"
-              aria-labelledby="release-panel-title"
-            >
-              <div class="release-panel__head">
-                <div>
-                  <h3 id="release-panel-title" class="section-title">Release status</h3>
-                  <p class="release-panel__message">{{ releaseCheck.message }}</p>
-                </div>
-                <div class="release-panel__actions">
-                  <a
-                    v-if="releaseCheck.release_url"
-                    :href="safeHttpUrl(releaseCheck.release_url)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="btn btn--secondary btn--sm"
-                  >
-                    Release notes
-                  </a>
-                  <button
-                    type="button"
-                    class="btn btn--secondary btn--sm"
-                    :disabled="releaseCheckLoading"
-                    @click="fetchReleaseCheck(true)"
-                  >
-                    {{ releaseCheckLoading ? 'Checking...' : 'Check again' }}
-                  </button>
-                </div>
-              </div>
-
-              <div class="release-panel__meta">
-                <span class="security-badge">Installed {{ releaseCheck.installed_normalised || releaseCheck.installed }}</span>
-                <span v-if="releaseCheck.latest" class="security-badge">Latest {{ releaseCheck.latest_normalised || releaseCheck.latest }}</span>
-                <span class="release-panel__pill" :class="`release-panel__pill--${releaseCheck.status}`">
-                  {{ releaseStatusLabel }}
-                </span>
-                <span v-if="releaseCheck.stale" class="release-panel__stale">Last successful check</span>
-              </div>
-
-              <div v-if="releaseCheck.status === 'behind'" class="release-panel__upgrade">
-                <button
-                  type="button"
-                  class="expand-btn"
-                  :aria-expanded="releasePanelOpen"
-                  @click="releasePanelOpen = !releasePanelOpen"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="expand-icon" :class="{ 'expand-icon--open': releasePanelOpen }">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                  Upgrade path
-                </button>
-                <div v-if="releasePanelOpen" class="release-panel__path">
-                  <p>{{ releaseCheck.upgrade?.summary }}</p>
-                  <ol>
-                    <li v-for="command in releaseCheck.upgrade?.commands || []" :key="command">
-                      <code>{{ command }}</code>
-                    </li>
-                  </ol>
-                  <p class="release-panel__note">{{ releaseCheck.upgrade?.note }}</p>
-                  <div class="release-panel__links">
-                    <a :href="releaseDocUrl(releaseCheck.upgrade?.runbook)" target="_blank" rel="noopener noreferrer">Deployment runbook</a>
-                    <a :href="releaseDocUrl(releaseCheck.upgrade?.readiness)" target="_blank" rel="noopener noreferrer">Production readiness</a>
-                    <a :href="releaseDocUrl(releaseCheck.upgrade?.releases)" target="_blank" rel="noopener noreferrer">Release history</a>
-                  </div>
-                  <p class="release-panel__note">{{ releaseCheck.upgrade?.rollback }}</p>
-                </div>
-              </div>
-              <p v-if="releaseCheckError" class="release-panel__error" role="alert">{{ releaseCheckError }}</p>
-            </section>
-
-            <!-- This instance (always local; does not require the HA collector) -->
-            <InstanceStatusCard
-              :identity="instanceIdentity"
-              :ha-available="Boolean(haStatus?.available)"
-              :loading="instanceIdentityLoading"
-              @refresh="fetchInstanceIdentity"
-            />
-            <!-- Minimal status (default; plain-language, install-aware, this-install only) -->
-            <HaStatusCard
-              :status="haStatus"
-              :loading="haStatusLoading"
-              @refresh="fetchHaStatus"
-            />
-            <p v-if="haStatusError" class="release-panel__error" role="alert">
-              {{ haStatusError }}
-            </p>
-            <div class="panel-header">
-              <h3 class="section-title">Status</h3>
-              <button @click="fetchSystemStatus" :disabled="systemStatusLoading" class="btn btn--secondary btn--sm">
-                {{ systemStatusLoading ? 'Checking...' : 'Refresh' }}
-              </button>
-            </div>
-            <div v-if="systemStatusLoading && !systemStatus.items" class="empty-state">Checking status...</div>
-            <div v-else-if="systemStatus.items">
-              <div v-if="systemStatus.overall === 'ok'" class="health-inline">
-                <span class="health-dot health-dot--green"></span>
-                <span class="health-inline__text">All good</span>
-              </div>
-              <div v-else class="security-overall" :class="`security-overall--${systemStatus.overall}`">
-                {{ systemStatus.overall === 'warning' ? 'Some items need attention' : 'Action needed' }}
-              </div>
-              <div class="security-checks-grid">
-                <div v-for="item in systemStatus.items" :key="item.name" class="security-check-card" :class="`security-check-card--${item.status}`">
-                  <div class="security-check-header">
-                    <span class="security-check-icon">
-                      <template v-if="item.status === 'ok'">&#10003;</template>
-                      <template v-else-if="item.status === 'warning'">&#9888;</template>
-                      <template v-else>&#10007;</template>
-                    </span>
-                    <span class="security-check-name">{{ item.name }}</span>
-                  </div>
-                  <div class="security-check-detail">{{ item.detail }}</div>
-                  <div v-if="item.commands && item.commands.length" class="security-check-commands">
-                    <code v-for="cmd in item.commands" :key="cmd">{{ cmd }}</code>
-                  </div>
-                  <button
-                    v-if="item.name === 'Data integrity'"
-                    type="button"
-                    class="btn btn--secondary btn--xs security-check-action"
-                    @click="openIntegrity"
-                  >
-                    Open Integrity
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <AdminSystemHealthPanel
+            v-if="systemSubTab === 'health'"
+            ref="systemHealthRef"
+            @open-integrity="openIntegrity"
+            @status-loaded="fetchDashboardHealth"
+            @notify="showAlert"
+          />
 
           <!-- Metrics Sub-tab -->
-          <div v-if="systemSubTab === 'metrics'">
-            <div class="panel-header">
-              <h3 class="section-title">System metrics</h3>
-              <div class="metrics-actions">
-                <select v-model.number="metricsHours" class="form-input form-input--sm" @change="fetchSystemMetrics">
-                  <option :value="1">1 hour</option>
-                  <option :value="6">6 hours</option>
-                  <option :value="24">24 hours</option>
-                  <option :value="168">7 days</option>
-                </select>
-                <button class="btn btn--outline btn--sm" :disabled="metricsSampling" @click="sampleMetrics">
-                  {{ metricsSampling ? 'Sampling...' : 'Sample now' }}
-                </button>
-                <button class="btn btn--secondary btn--sm" :disabled="metricsLoading" @click="fetchSystemMetrics">
-                  {{ metricsLoading ? 'Loading...' : 'Refresh' }}
-                </button>
-              </div>
-            </div>
-            <p v-if="metricsError" class="form-error" role="alert">{{ metricsError }}</p>
-            <div v-if="metricsLoading && !systemMetrics" class="empty-state">Loading metrics...</div>
-            <template v-else-if="systemMetrics">
-              <div class="metrics-grid">
-                <article v-for="card in metricCards" :key="card.key" class="metric-card">
-                  <div class="metric-card__head">
-                    <span class="metric-card__label">{{ card.label }}</span>
-                    <strong class="metric-card__value">{{ card.value }}</strong>
-                  </div>
-                  <svg class="metric-card__chart" viewBox="0 0 240 56" preserveAspectRatio="none" role="img" :aria-label="card.label">
-                    <polyline :points="card.points" fill="none" stroke="currentColor" stroke-width="2" />
-                  </svg>
-                  <p class="metric-card__sub">{{ card.sub }}</p>
-                </article>
-              </div>
-              <p class="section-desc">
-                Sampled every minute from host load/memory/disk, the database, and
-                the container runtime. Samples are kept for 30 days; the graph shows
-                the selected window. This is the platform host, not the tools inside
-                lab containers.
-              </p>
-              <p class="section-desc">
-                {{ systemMetrics.sample_count }} sample(s) in this window ·
-                latest {{ systemMetrics.latest ? new Date(systemMetrics.latest.created_at).toLocaleString() : '—' }}
-              </p>
-            </template>
-          </div>
+          <AdminSystemMetricsPanel v-if="systemSubTab === 'metrics'" />
 
           <!-- Integrity Sub-tab -->
           <AdminSystemIntegrityPanel v-if="systemSubTab === 'integrity'" />
@@ -3930,13 +3762,12 @@ import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
 import AdminUserEditModal from '../components/AdminUserEditModal.vue'
-import SecuritySignalsCard from '../components/SecuritySignalsCard.vue'
 import AdminSystemSoftwarePanel from '../components/AdminSystemSoftwarePanel.vue'
 import AdminSystemIntegrityPanel from '../components/AdminSystemIntegrityPanel.vue'
+import AdminSystemHealthPanel from '../components/AdminSystemHealthPanel.vue'
+import AdminSystemMetricsPanel from '../components/AdminSystemMetricsPanel.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
-import HaStatusCard from '../components/HaStatusCard.vue'
-import InstanceStatusCard from '../components/InstanceStatusCard.vue'
 import { formatDate, getUserTimeZone } from '../utils/timezone'
 import { parseApiError } from '../utils/apiErrors'
 import { validatePasswordComplexity } from '../utils/passwordChecks'
@@ -3949,6 +3780,7 @@ import { useRoute, useRouter } from 'vue-router'
 import axios from '../api/axios'
 import { useModules } from '../composables/useModules'
 import { usePrivacy } from '../composables/usePrivacy'
+import { useReleaseCheck } from '../composables/useReleaseCheck'
 
 // Admin tabs and side panels load on demand. Keeping them out of the initial
 // admin chunk is the difference between a usable console on a laptop and a
@@ -4277,8 +4109,9 @@ function selectAdminTab(tab) {
 function openHealth() {
   selectAdminTab('system')
   systemSubTab.value = 'health'
-  fetchInstanceIdentity()
-  fetchHaStatus()
+  // The panel fetches when it mounts; this covers the case where it is already
+  // showing, so "Check health" from the attention list still refreshes.
+  systemHealthRef.value?.refresh()
 }
 
 function openIntegrity() {
@@ -4995,25 +4828,13 @@ const eventTypeLabel = (et) => {
   return et.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
 }
 
-// System status state
-const systemStatus = ref({})
-const systemStatusLoading = ref(false)
-const haStatus = ref(null)
-const haStatusLoading = ref(false)
-const haStatusError = ref('')
-const instanceIdentity = ref(null)
-const instanceIdentityLoading = ref(false)
-const releaseCheck = ref(null)
-const releaseCheckLoading = ref(false)
-const releaseCheckError = ref('')
-const releasePanelOpen = ref(false)
+// System state that outlives the health sub-tab. The release check is shared
+// with the health panel (useReleaseCheck) because the page banner and the
+// attention list read it on every tab; the panel itself is refreshed through a
+// ref after backup and restore actions.
+const { releaseCheck, releasePanelOpen, fetchReleaseCheck } = useReleaseCheck()
 let releasePollTimer = null
-const systemMetrics = ref(null)
-const metricsLoading = ref(false)
-const metricsSampling = ref(false)
-const metricsError = ref('')
-const metricsHours = ref(24)
-let metricsTimer = null
+const systemHealthRef = ref(null)
 const backups = ref([])
 const backupsLoading = ref(false)
 const creatingBackup = ref(false)
@@ -5699,237 +5520,12 @@ const clearActivity = async () => {
   }
 }
 
-// Minimal, install-aware status (the default System view)
-const releaseStatusLabel = computed(() => {
-  const status = releaseCheck.value?.status
-  if (status === 'behind') return 'Update available'
-  if (status === 'current') return 'Up to date'
-  if (status === 'ahead') return 'Ahead of release'
-  return 'Release check unavailable'
-})
-
-const releaseDocUrl = (path) => {
-  if (!path) return 'https://github.com/RobChaykoski/opencyberrange'
-  const tag = releaseCheck.value?.latest_tag
-  return tag
-    ? `https://github.com/RobChaykoski/opencyberrange/blob/${tag}/${path}`
-    : `https://github.com/RobChaykoski/opencyberrange/blob/main/${path}`
-}
-
-const fetchReleaseCheck = async (force = false) => {
-  releaseCheckLoading.value = true
-  releaseCheckError.value = ''
-  try {
-    const { data } = await axios.get('/admin/system/release', {
-      params: force ? { force: true } : undefined,
-    })
-    releaseCheck.value = data
-    if (data.status !== 'behind') releasePanelOpen.value = false
-  } catch (e) {
-    releaseCheckError.value =
-      e.response?.data?.detail || 'Could not check the latest GitHub release.'
-  } finally {
-    releaseCheckLoading.value = false
-  }
-}
-
+// Reveal the health sub-tab with the upgrade path already expanded.
 const openRelease = () => {
   selectAdminTab('system')
   systemSubTab.value = 'health'
   releasePanelOpen.value = true
 }
-
-const fetchSystemStatus = async () => {
-  systemStatusLoading.value = true
-  try {
-    const { data } = await axios.get('/admin/system/status')
-    systemStatus.value = data
-    // Keep the top System card in sync: a user refreshing health here expects
-    // the summary card to match, not lag until the next poll.
-    fetchDashboardHealth()
-  } catch (e) {
-    showAlert('Failed to load status', 'error')
-  } finally {
-    systemStatusLoading.value = false
-  }
-}
-
-const fetchInstanceIdentity = async () => {
-  instanceIdentityLoading.value = true
-  try {
-    const { data } = await axios.get('/admin/system/identity')
-    instanceIdentity.value = data
-  } catch {
-    // Older backends may not expose the endpoint; the card stays hidden.
-    instanceIdentity.value = null
-  } finally {
-    instanceIdentityLoading.value = false
-  }
-}
-
-const fetchHaStatus = async () => {
-  haStatusLoading.value = true
-  haStatusError.value = ''
-  try {
-    const { data } = await axios.get('/admin/system/ha')
-    haStatus.value = data
-  } catch (e) {
-    // The HA endpoint is optional on single-node installs; never block the
-    // rest of the health page on it.
-    haStatusError.value =
-      e.response?.data?.detail || 'Unable to load high-availability status'
-  } finally {
-    haStatusLoading.value = false
-  }
-}
-
-const fetchSystemMetrics = async () => {
-  metricsLoading.value = true
-  metricsError.value = ''
-  try {
-    const { data } = await axios.get(`/admin/system/metrics?hours=${metricsHours.value}`)
-    systemMetrics.value = data
-  } catch (e) {
-    metricsError.value = e.response?.data?.detail || 'Could not load system metrics.'
-  } finally {
-    metricsLoading.value = false
-  }
-}
-
-const sampleMetrics = async () => {
-  metricsSampling.value = true
-  metricsError.value = ''
-  try {
-    await axios.post('/admin/system/metrics/sample')
-    await fetchSystemMetrics()
-  } catch (e) {
-    metricsError.value = e.response?.data?.detail || 'Could not take a metrics sample.'
-  } finally {
-    metricsSampling.value = false
-  }
-}
-
-const startMetricsPoll = () => {
-  if (metricsTimer) return
-  metricsTimer = setInterval(() => {
-    if (systemSubTab.value === 'metrics') fetchSystemMetrics()
-  }, 60000)
-}
-
-const openMetricsTab = () => {
-  systemSubTab.value = 'metrics'
-  fetchSystemMetrics()
-  startMetricsPoll()
-}
-
-const sparkPoints = (values) => {
-  const clean = (values || []).filter((value) => typeof value === 'number' && !Number.isNaN(value))
-  if (!clean.length) return '0,28 240,28'
-  if (clean.length === 1) return '0,28 240,28'
-  const min = Math.min(...clean)
-  const max = Math.max(...clean)
-  const span = max - min || 1
-  return clean
-    .map((value, index) => {
-      const x = (index / (clean.length - 1)) * 240
-      const y = 52 - ((value - min) / span) * 48
-      return `${x.toFixed(1)},${y.toFixed(1)}`
-    })
-    .join(' ')
-}
-
-const pctSeries = (series, usedField, totalField) =>
-  (series || [])
-    .map((row) => (row[totalField] ? (row[usedField] / row[totalField]) * 100 : null))
-    .filter((value) => value !== null)
-
-const metricCards = computed(() => {
-  const data = systemMetrics.value
-  if (!data?.latest) return []
-  const series = data.series || []
-  const latest = data.latest
-  const number = (value, digits = 1) =>
-    typeof value === 'number' ? value.toFixed(digits) : '—'
-  const memPct = latest.mem_total_mb
-    ? Math.round((latest.mem_used_mb / latest.mem_total_mb) * 100)
-    : 0
-  const diskPct = latest.disk_total_gb
-    ? Math.round((latest.disk_used_gb / latest.disk_total_gb) * 100)
-    : 0
-  const values = (field) => series.map((row) => row[field])
-  return [
-    {
-      key: 'load',
-      label: 'CPU load (1m)',
-      value: number(latest.load1, 2),
-      sub: `${latest.cpu_count || 1} cores · 5m ${number(latest.load5, 2)} · 15m ${number(latest.load15, 2)}`,
-      points: sparkPoints(values('load1')),
-    },
-    {
-      key: 'memory',
-      label: 'Memory used',
-      value: `${memPct}%`,
-      sub: `${latest.mem_used_mb || 0} / ${latest.mem_total_mb || 0} MB`,
-      points: sparkPoints(pctSeries(series, 'mem_used_mb', 'mem_total_mb')),
-    },
-    {
-      key: 'disk',
-      label: 'Disk used',
-      value: `${diskPct}%`,
-      sub: `${number(latest.disk_used_gb, 1)} / ${number(latest.disk_total_gb, 1)} GB`,
-      points: sparkPoints(pctSeries(series, 'disk_used_gb', 'disk_total_gb')),
-    },
-    {
-      key: 'sessions',
-      label: 'Active lab sessions',
-      value: latest.active_sessions ?? 0,
-      sub: 'starting or running',
-      points: sparkPoints(values('active_sessions')),
-    },
-    {
-      key: 'db',
-      label: 'DB connections',
-      value: latest.db_connections ?? 0,
-      sub: 'current database',
-      points: sparkPoints(values('db_connections')),
-    },
-    {
-      key: 'rangeboxes',
-      label: 'Live RangeBoxes',
-      value: latest.rangebox_count ?? 0,
-      sub: 'containers labelled rangebox',
-      points: sparkPoints(values('rangebox_count')),
-    },
-    {
-      key: 'containers',
-      label: 'Containers',
-      value: latest.docker_containers ?? 0,
-      sub: 'running on the host',
-      points: sparkPoints(values('docker_containers')),
-    },
-    {
-      key: 'images',
-      label: 'Docker images',
-      value: latest.docker_images ?? 0,
-      sub: 'local image cache',
-      points: sparkPoints(values('docker_images')),
-    },
-  ]
-})
-
-watch(systemSubTab, (tab) => {
-  if (tab !== 'metrics' && metricsTimer) {
-    clearInterval(metricsTimer)
-    metricsTimer = null
-  }
-})
-
-onUnmounted(() => {
-  if (metricsTimer) {
-    clearInterval(metricsTimer)
-    metricsTimer = null
-  }
-})
 
 // Header system-health dot -- driven by the minimal, install-aware status.
 
@@ -6557,7 +6153,7 @@ const createBackup = async () => {
     // both health views now rather than leaving them stale until the 5-min poll
     // or a page reload: the top card (dashboard health) and the System panel.
     fetchDashboardHealth()
-    fetchSystemStatus()
+    systemHealthRef.value?.refresh()
   } catch (e) {
     showAlert(e.response?.data?.detail || 'Backup failed', 'error')
   } finally {
@@ -6597,7 +6193,7 @@ const restoreBackup = async (filename) => {
   try {
     const { data } = await axios.post('/admin/system/restore', { filename })
     showAlert(data.message || 'Database restored successfully')
-    fetchSystemStatus()
+    systemHealthRef.value?.refresh()
     fetchBackups()
   } catch (e) {
     showAlert(e.response?.data?.detail || 'Restore failed', 'error')
@@ -6637,7 +6233,7 @@ const uploadRestoreBackup = async () => {
     fetchBackups()
     fetchActivityCalendar()
     if (data.restored) {
-      fetchSystemStatus()
+      systemHealthRef.value?.refresh()
       restoreUploadMessage.value +=
         ' If you were signed out, sign in with an account that exists in the restored snapshot.'
     }
@@ -8726,9 +8322,8 @@ watch(activeTab, (tab) => {
     if (Object.keys(testerResults.value).length === 0) fetchTesterResults()
   }
   if (tab === 'system') {
-    fetchSystemStatus()
-    fetchInstanceIdentity()
-    fetchHaStatus()
+    // Health state belongs to AdminSystemHealthPanel and loads on mount; only
+    // the sub-tabs the parent still owns fetch here.
     fetchBackups()
     fetchActivityCalendar()
     if (systemSubTab.value === 'tester') {
@@ -8963,129 +8558,6 @@ watch(activeTab, (tab) => {
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-left: auto;
-}
-
-.release-panel {
-  display: grid;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  background: var(--bg-secondary);
-}
-
-.release-panel--behind {
-  border-left: 4px solid var(--warning);
-}
-
-.release-panel--current {
-  border-left: 4px solid var(--success);
-}
-
-.release-panel--ahead,
-.release-panel--unknown {
-  border-left: 4px solid var(--text-muted);
-}
-
-.release-panel__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.release-panel__message {
-  margin: 0.2rem 0 0;
-  color: var(--text-secondary);
-  font-size: 0.82rem;
-  line-height: 1.5;
-}
-
-.release-panel__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.release-panel__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.release-panel__pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.18rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
-.release-panel__pill--behind {
-  color: var(--warning);
-  background: color-mix(in srgb, var(--warning) 14%, transparent);
-}
-
-.release-panel__pill--current {
-  color: var(--success);
-  background: var(--success-bg);
-}
-
-.release-panel__pill--ahead,
-.release-panel__pill--unknown {
-  color: var(--text-muted);
-  background: var(--bg-primary);
-}
-
-.release-panel__stale,
-.release-panel__note {
-  color: var(--text-muted);
-  font-size: 0.78rem;
-}
-
-.release-panel__upgrade {
-  display: grid;
-  gap: 0.5rem;
-}
-
-.release-panel__path {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.release-panel__path ol {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.release-panel__path code {
-  display: block;
-  padding: 0.4rem 0.5rem;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-  border: 1px solid var(--border-color);
-  border-radius: 6px;
-  background: var(--bg-primary);
-  font-size: 0.75rem;
-}
-
-.release-panel__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  font-size: 0.8rem;
-}
-
-.release-panel__error {
-  margin: 0;
-  color: var(--danger);
-  font-size: 0.8rem;
 }
 
 @media (max-width: 760px) {
@@ -12683,31 +12155,6 @@ watch(activeTab, (tab) => {
 .status-badge--exited { color: var(--danger); }
 
 /* Security Audit */
-.security-overall {
-  padding: 0.75rem 1rem;
-  border-radius: 0.5rem;
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-}
-
-.security-overall--ok {
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid #166534;
-  color: var(--success);
-}
-
-.security-overall--warning {
-  background: rgba(245, 158, 11, 0.1);
-  border: 1px solid #854d0e;
-  color: var(--warning);
-}
-
-.security-overall--error {
-  background: var(--danger-bg);
-  border: 1px solid #991b1b;
-  color: var(--danger);
-}
-
 /* Health Status Card (in stats grid) */
 .stat-card--health {
   transition: border-color 0.3s ease;
@@ -12800,105 +12247,6 @@ watch(activeTab, (tab) => {
 @keyframes pulse-red {
   0%, 100% { box-shadow: 0 0 6px rgba(248, 113, 113, 0.5); }
   50% { box-shadow: 0 0 12px rgba(248, 113, 113, 0.8); }
-}
-
-/* Compact inline health indicator (replaces big green banners when OK) */
-.health-inline {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.375rem 0;
-  margin-bottom: 0.75rem;
-}
-
-.health-inline__text {
-  font-size: 0.8125rem;
-  color: var(--text-muted);
-  font-weight: 500;
-}
-
-.security-checks-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 0.75rem;
-}
-
-.security-check-card {
-  background: var(--bg-secondary, #1e293b);
-  border: 1px solid var(--border-color, #334155);
-  border-radius: 0.5rem;
-  padding: 1rem;
-  border-left: 3px solid;
-}
-
-.security-check-card--ok {
-  border-left-color: var(--success);
-}
-
-.security-check-card--warning {
-  border-left-color: var(--warning);
-}
-
-.security-check-card--error {
-  border-left-color: var(--danger);
-}
-
-.security-check-card--info {
-  border-left-color: var(--accent);
-}
-
-.security-check-header {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.security-check-icon {
-  font-size: 1rem;
-  width: 1.25rem;
-  text-align: center;
-}
-
-.security-check-card--ok .security-check-icon { color: var(--success); }
-.security-check-card--warning .security-check-icon { color: var(--warning); }
-.security-check-card--error .security-check-icon { color: var(--danger); }
-.security-check-card--info .security-check-icon { color: var(--accent-text); }
-
-.security-check-name {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 0.875rem;
-}
-
-.security-check-detail {
-  font-size: 0.8125rem;
-  color: var(--text-secondary);
-  line-height: 1.4;
-}
-
-.security-check-commands {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  margin-top: 0.6rem;
-}
-
-.security-check-commands code {
-  display: block;
-  padding: 0.4rem 0.55rem;
-  border: 1px solid var(--border-color, #334155);
-  border-radius: 0.35rem;
-  background: var(--bg-primary, #0f172a);
-  color: var(--text-primary);
-  font-size: 0.75rem;
-  line-height: 1.35;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.security-check-action {
-  margin-top: 0.6rem;
 }
 
 .security-note {
@@ -14399,50 +13747,6 @@ watch(activeTab, (tab) => {
 .audit-live h4 {
   margin: 0 0 0.5rem;
   font-size: 0.9rem;
-}
-.metrics-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1rem;
-  margin: 1rem 0;
-}
-.metric-card {
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 0.85rem;
-  background: var(--bg-secondary);
-}
-.metric-card__head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.5rem;
-}
-.metric-card__label {
-  color: var(--text-muted);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.metric-card__value {
-  font-size: 1.35rem;
-}
-.metric-card__chart {
-  width: 100%;
-  height: 56px;
-  margin: 0.5rem 0 0.25rem;
-  color: var(--accent);
-}
-.metric-card__sub {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.72rem;
 }
 .activity-clear-panel {
   margin: 0.75rem 0 1rem;

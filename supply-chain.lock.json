@@ -1755,8 +1755,14 @@
     "platform/frontend/src/components/AdminPendingTab.vue": {
       "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
     },
+    "platform/frontend/src/components/AdminSystemHealthPanel.vue": {
+      "sha256": "c344bd85793bd3adfd00d05a5835dbcb9c46ac580fa5508c65451f720fa59377"
+    },
     "platform/frontend/src/components/AdminSystemIntegrityPanel.vue": {
       "sha256": "f4655e03a3ae8c10490641644c3b778b0cf46d8409c2405f8b5597a18c973c4c"
+    },
+    "platform/frontend/src/components/AdminSystemMetricsPanel.vue": {
+      "sha256": "4835ac95ce0e9a7d63de207c32df880917ca9913ce997db5dd15a6b8b8032281"
     },
     "platform/frontend/src/components/AdminSystemSoftwarePanel.vue": {
       "sha256": "86a6b02da82b856922c7052a78376635e9e40a39c287744a6b4282198598d8f1"
@@ -2013,8 +2019,14 @@
     "platform/frontend/src/components/__tests__/AdminAttentionPanel.test.js": {
       "sha256": "224a068eb0b65c4b102a13f2f75df73d418358f5e62274c1be5264c83442b4c3"
     },
+    "platform/frontend/src/components/__tests__/AdminSystemHealthPanel.test.js": {
+      "sha256": "b46af0651ba2aaf24f02ab5ebf579a4b824781e6f4acc70459b20da96106cfc1"
+    },
     "platform/frontend/src/components/__tests__/AdminSystemIntegrityPanel.test.js": {
       "sha256": "d889db782a6124aaed71d912708ca60c8351b12757c1ad5b28eb7d25ede4cd45"
+    },
+    "platform/frontend/src/components/__tests__/AdminSystemMetricsPanel.test.js": {
+      "sha256": "b8078f02313a060679712c5e948f5d8845b1ad6b576a7961a97e42c58dfa911a"
     },
     "platform/frontend/src/components/__tests__/AdminUserEditModal.test.js": {
       "sha256": "d3e5aec13811baf634cca45774e055b37ca8f6842a560ab8cf6888d27439584e"
@@ -2259,6 +2271,9 @@
     "platform/frontend/src/composables/usePrivacy.js": {
       "sha256": "f9de5ac98cbe830e9212de9b2bf097604378f1361ad443b4e887138eadfe524c"
     },
+    "platform/frontend/src/composables/useReleaseCheck.js": {
+      "sha256": "d11af0bb830d5b5082b6fd7e5206ed642b9037136b59a406b082d839d729a46a"
+    },
     "platform/frontend/src/composables/useTheme.js": {
       "sha256": "21dad621cc32142a0cde5d494f5c69d49396956068f78d323143612ad412dd49"
     },
@@ -2389,7 +2404,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "856c79e5bcfae1b571e1b971ae383a7e12b502943ea990b8745253e155df1061"
+      "sha256": "0a0229348882e9eae96299a7967332d4738db9715c0422002dae129cf014fd75"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
