@@ -33,6 +33,7 @@ replace the detailed pages it references.
 | OP-06 | Shared `ocr-doctor` health check | Open | Extract the overlapping `--status` and `verify_deployment` checks. |
 | OP-07 | Log rotation for `deploy.log` / `install.log` | **Closed** | Both scripts rotate at startup above `OCR_LOG_MAX_BYTES` (default 10 MB), keeping `.1`–`.3`; no logrotate dependency or root needed. Verified on dev with a 200-byte fixture. |
 | OP-08 | Development deploy aborts before writing state when sudo is absent | Low | **Closed** | `install_systemd_service` checks the unit directory and warns/skips instead of aborting; the write itself is guarded and `systemctl` calls ignore failure. `OCR_SYSTEMD_DIR` makes the path testable; verified writable and non-writable cases on dev. `.update-state` is now written on a sudo-less deploy. |
+| OP-09 | Standing CI smoke account on production | Low | Accepted | `ci-smoke` (student, no courses, no completions, no learner data) exists only so the scheduled UI smoke can log in and exercise the deployed SPA. Credentials live in the `UI_SMOKE_USERNAME` / `UI_SMOKE_PASSWORD` repository secrets; creation is recorded as `production.smoke_account_created` in `security_events`. Create or remove the account and the secrets together, never one without the other: the workflow failed green for three weeks after `smoke_tester` was deleted and the secrets stayed. `scripts/ui-smoke.mjs` now fails when a configured login is rejected instead of skipping. |
 
 ## Host scripts and runtime
 

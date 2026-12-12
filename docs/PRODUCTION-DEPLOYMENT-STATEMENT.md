@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.42 deployment verification
+
+Production and development. A CI-truth patch: the scheduled UI smoke now fails
+instead of reporting a skip as success, and the software-integrity banner keeps
+its label and count apart.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.42` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.42` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `a714e0b5` |
+| Rollback | `opencyberrange-backend:pre-v5.65.42`, `ocr-frontend:pre-v5.65.42` on production |
+| Live check | UI smoke on production at 5.65.42: 10 checks in each of chromium, firefox, and webkit, 0 failed — the first scheduled run in three weeks that actually exercised the deployment |
+| Smoke identity | New `ci-smoke` student account (no courses, completions, or learner data); approval recorded as `production.smoke_account_created`; the stale `UI_EXPECTED_VERSION=2.6.0` variable deleted |
+| Banner | The scoped rule is present in the deployed `Admin-*.css` on both hosts. No before/after screenshot: both production administrators are MFA-gated, so the admin panel was not opened manually. The gap is CSS, not markup, so a formatter cannot reintroduce it |
+| Tests | 179 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 |
+| Scope | CI script and lock, one frontend component, one production account |
+
 ## 5.65.41 deployment verification
 
 Production and development. First slice of the `system` tab extraction.
