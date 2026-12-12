@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.44 deployment verification
+
+Production and development. Third `system` tab slice: health and metrics are
+their own components, and the release check is shared through
+`useReleaseCheck()`.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.44` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.44` on `1a1af46a` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `1a1af46a` |
+| Rollback | `opencyberrange-backend:pre-v5.65.44`, `ocr-frontend:pre-v5.65.44` on production |
+| Live check | UI smoke on production at 5.65.44: 10 checks in each of chromium, firefox, and webkit, 0 failed |
+| Panel verification | Fifteen component tests: the health fetch set, rendered status items with details and commands, the all-green inline state, `status-loaded`, `open-integrity`, the release panel and upgrade-path toggle, a failed HA check, the exposed refresh; metrics: default window, eight cards and values, sparkline points, window change, sample-then-reload, failed load, and one timer started and cleared. No before/after screenshot: both production administrators are MFA-gated |
+| Tests | 201 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 with 24 moved strings recorded in the baseline |
+| Scope | Frontend only; `Admin.vue` 15,316 → 14,620 lines |
+| Development deploy | `DEPLOY_TAG=v5.65.44 bash scripts/deploy-updates.sh --platform` as the deploy user; the systemd write is skipped without root and the running platform is unaffected (OP-08) |
+| Production deploy | `bash scripts/deploy-inplace.sh --tag v5.65.44`, preceded by a dry run; wiki rebuilt (14 sites) and lab tool metadata current |
+
 ## 5.65.43 deployment verification
 
 Production and development. Second `system` tab slice: data integrity is its
