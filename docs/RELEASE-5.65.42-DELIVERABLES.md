@@ -51,7 +51,7 @@ formatter cannot reintroduce it.
 
 ## Verification
 
-- `scripts/ui-smoke.mjs` exercised both branches against `https://ctfd.swocts.com`.
+- `scripts/ui-smoke.mjs` exercised both branches against the production origin.
 - Frontend build, lint, and unit tests pass.
 - `supply_chain.py --update` and the two-pass integrity manifest regenerated;
   lock check passes over 936 files.
