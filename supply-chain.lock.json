@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "f9fa57882633f786e23b650eec15805ff76d5a5c8312a2254cf7161f2d40fec7"
+      "sha256": "159cca4053577a2c0ee451d37629ce8d1be828bded17ce277760f74c7eef4864"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1687,7 +1687,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "fd3db0479646819793f7cc6d1b297a1769727430904979772113b48e5886638a"
+      "sha256": "19886d4e1fe24cbb11c9d8926ec49d2e8971f64958f8da3e8dd8c9f149177b77"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1729,10 +1729,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "11ac22d4ec63b6f846c1ba8db3cfa0a84dc5d027862c4f1c0d3bec044de1d320"
+      "sha256": "4e27da8c79e4fae1244280ee8e061895b85335d8239ab3f018849004b1aaac12"
     },
     "platform/frontend/package.json": {
-      "sha256": "feaaefd5c887379d4a98d594160ab40f490b6d889ecf40980327c252c321edaf"
+      "sha256": "d7e0e81024dec6f4a6ab48881062c0844d0141b05e0a72c7fbe72519c5101a43"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1756,7 +1756,7 @@
       "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
     },
     "platform/frontend/src/components/AdminSystemSoftwarePanel.vue": {
-      "sha256": "e396deb5679c704cefadbaf6fc2fc60620d62600ca1fd043f18295d3e12914f3"
+      "sha256": "86a6b02da82b856922c7052a78376635e9e40a39c287744a6b4282198598d8f1"
     },
     "platform/frontend/src/components/AdminUserEditModal.vue": {
       "sha256": "28e26cfda317695627e03df763ff58a467f53d7bcead0be709aa2bb8f44f34a4"
@@ -2785,7 +2785,7 @@
       "sha256": "c0aa880d9fc067d4146a7a058e0b1258a2d415874ab68c9ab54c1cc34411bd07"
     },
     "scripts/ui-smoke.mjs": {
-      "sha256": "50a938638b1522a3e51aac1bf0cffc9179ac67aa216468a17da9c754d34e5914"
+      "sha256": "4a55f35f6b3cd50240a57b8c7fce6d744d938a2cac3d413f38aba95957e0ac21"
     },
     "scripts/update-attack-catalog.py": {
       "sha256": "a88dd5173306d5bf8b340995f81a5ea4cce79eecf63b2c8830c65e6bab98873f"
@@ -2806,7 +2806,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "95fb0813e4e37db93959aff8fef4a8b21f21930ac041bafc9711ebf94fb56bab"
+      "sha256": "b762158a2569f1499146cd8d42f58ae80f2e4b56b0756598107d09b7331c975b"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4169,6 +4169,6 @@
       ]
     }
   },
-  "release": "5.65.41",
+  "release": "5.65.42",
   "schema": 1
 }

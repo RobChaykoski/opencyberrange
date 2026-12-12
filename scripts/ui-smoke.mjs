@@ -58,12 +58,25 @@ async function loginAs(username, password) {
   }
 }
 
+let loginRejected = false
 if (!TOKEN && USERNAME && PASSWORD) {
   const session = await loginAs(USERNAME, PASSWORD)
   if (session) TOKEN = session.token
+  else loginRejected = true
 }
 
 if (!TOKEN) {
+  // "Not configured" is a skip. "Configured but rejected" is a failure: the
+  // run would otherwise report green while exercising nothing, which is what
+  // happened after smoke_tester was deleted from production in November 2026.
+  if (loginRejected) {
+    console.error(
+      `UI smoke FAILED: ${BASE}/api/auth/login rejected UI_SMOKE_USERNAME. ` +
+        'Create the smoke account again, rotate the credentials, or remove the ' +
+        'secrets; a green run that tested nothing is worse than a skipped one.'
+    )
+    process.exit(1)
+  }
   console.log('UI smoke skipped: set UI_SMOKE_TOKEN or UI_SMOKE_USERNAME / UI_SMOKE_PASSWORD.')
   process.exit(0)
 }

@@ -32,6 +32,14 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.42
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.42` | SWOCTS Cyber Range Release 5.65.42 | UI smoke fails on rejected credentials instead of reporting a skip as success; software-integrity banner spacing fixed |
+
+Prepared 11 December 2026. See `docs/RELEASE-5.65.42-DELIVERABLES.md`.
+
 ## Release 5.65.41
 
 | Tag | Release | Status |

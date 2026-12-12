@@ -128,6 +128,11 @@ onMounted(fetchSoftwareIntegrity)
 </script>
 
 <style scoped>
+/* Vue drops a whitespace-only text node that spans a newline, so the banner
+   rendered "Verified223 of 223 labs". Keep the gap in CSS, not in the markup. */
+.integrity-banner strong {
+  margin-right: 0.4ch;
+}
 .panel-header {
   display: flex;
   justify-content: space-between;
