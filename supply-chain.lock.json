@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "159cca4053577a2c0ee451d37629ce8d1be828bded17ce277760f74c7eef4864"
+      "sha256": "429727fe22219d87afbb5f07fcc33de31b4a80ade847ebbf2bea075a6cffc2b8"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1687,7 +1687,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "19886d4e1fe24cbb11c9d8926ec49d2e8971f64958f8da3e8dd8c9f149177b77"
+      "sha256": "c62fb6c0ca8ce0f7c1b6986ad4f710f9a66e8982bccfd22d09e0c579e60a3ca1"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1729,10 +1729,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "4e27da8c79e4fae1244280ee8e061895b85335d8239ab3f018849004b1aaac12"
+      "sha256": "9922ae8e9ff3f891d2d230c22aff432a0ce134f0a143c230393cb5d9d719164d"
     },
     "platform/frontend/package.json": {
-      "sha256": "d7e0e81024dec6f4a6ab48881062c0844d0141b05e0a72c7fbe72519c5101a43"
+      "sha256": "bb9ce8f0e75bddf65b54573cf74d7188cee592fde5daa45fd4f3cdec68b08290"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1754,6 +1754,9 @@
     },
     "platform/frontend/src/components/AdminPendingTab.vue": {
       "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
+    },
+    "platform/frontend/src/components/AdminSystemIntegrityPanel.vue": {
+      "sha256": "f4655e03a3ae8c10490641644c3b778b0cf46d8409c2405f8b5597a18c973c4c"
     },
     "platform/frontend/src/components/AdminSystemSoftwarePanel.vue": {
       "sha256": "86a6b02da82b856922c7052a78376635e9e40a39c287744a6b4282198598d8f1"
@@ -2009,6 +2012,9 @@
     },
     "platform/frontend/src/components/__tests__/AdminAttentionPanel.test.js": {
       "sha256": "224a068eb0b65c4b102a13f2f75df73d418358f5e62274c1be5264c83442b4c3"
+    },
+    "platform/frontend/src/components/__tests__/AdminSystemIntegrityPanel.test.js": {
+      "sha256": "d889db782a6124aaed71d912708ca60c8351b12757c1ad5b28eb7d25ede4cd45"
     },
     "platform/frontend/src/components/__tests__/AdminUserEditModal.test.js": {
       "sha256": "d3e5aec13811baf634cca45774e055b37ca8f6842a560ab8cf6888d27439584e"
@@ -2362,7 +2368,7 @@
       "sha256": "3b18f5662a631180982ec97d4bf5b74fcb9d98607c5bf2963b15f75a4a7f3d37"
     },
     "platform/frontend/src/utils/timezone.js": {
-      "sha256": "683f9561039570a9fca063aa6c6de2ba9f499b1535172685f5860ea3b20fec30"
+      "sha256": "c7d1717540eef763284ef5dd0cd42743a25f35cb08d5e61680aa39cc8d2bbbb3"
     },
     "platform/frontend/src/utils/url.js": {
       "sha256": "65afac7a54baa399fda155c54a9732c8c74691f1ee4e13ce6b381b343a7c4046"
@@ -2383,7 +2389,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "b2ee1ee34e2eee229cd793d9a6c494efe1713f2d0c4401a2b6cf5acf9076ee69"
+      "sha256": "856c79e5bcfae1b571e1b971ae383a7e12b502943ea990b8745253e155df1061"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2806,7 +2812,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "b762158a2569f1499146cd8d42f58ae80f2e4b56b0756598107d09b7331c975b"
+      "sha256": "242839bc8aa2e89dda41ae1385f43440e470e7833e258f57f9c709c527e035e8"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4169,6 +4175,6 @@
       ]
     }
   },
-  "release": "5.65.42",
+  "release": "5.65.43",
   "schema": 1
 }

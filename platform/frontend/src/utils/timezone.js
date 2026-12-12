@@ -25,3 +25,17 @@ export function getUserTimeZone() {
 
   return 'UTC'
 }
+
+/**
+ * Render a timestamp in the user's timezone.
+ *
+ * The backend stores naive UTC, so a value without a zone suffix is treated as
+ * UTC rather than as local time.
+ */
+export function formatDate(dateStr) {
+  if (!dateStr) return '-'
+  const d = new Date(
+    dateStr.endsWith('Z') || dateStr.includes('+') ? dateStr : dateStr + 'Z'
+  )
+  return d.toLocaleString('en-US', { timeZone: getUserTimeZone() })
+}
