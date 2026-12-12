@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.43 deployment verification
+
+Production and development. Second `system` tab slice: data integrity is its
+own component, with its own state.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.43` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.43` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `06ea2a88` |
+| Rollback | `opencyberrange-backend:pre-v5.65.43`, `ocr-frontend:pre-v5.65.43` on production |
+| Live check | UI smoke on production at 5.65.43: 10 checks in each of chromium, firefox, and webkit, 0 failed |
+| Panel verification | Seven component tests cover the summary, the metrics, a form only for unreviewed rows, both validation gates, the successful POST and refetch, the failed load, and the header refresh. No before/after screenshot: both production administrators are MFA-gated, so the admin panel was not opened manually. Markup and styles moved verbatim |
+| Tests | 186 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 with the 46 moved strings recorded in the baseline |
+| Scope | Frontend only |
+
 ## 5.65.42 deployment verification
 
 Production and development. A CI-truth patch: the scheduled UI smoke now fails
