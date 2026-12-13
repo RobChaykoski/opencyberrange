@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.46 deployment verification
+
+Production and development. Fifth `system` tab slice: the stress tester
+extracted, with its poll reattaching on mount and cleared on unmount.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.46` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.46` on `884471ea` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `884471ea` |
+| Rollback | `opencyberrange-backend:pre-v5.65.46`, `ocr-frontend:pre-v5.65.46` on production |
+| Live check | UI smoke on production at 5.65.46: 10 checks in each of chromium, firefox, and webkit, 0 failed |
+| Panel verification | Eight component tests: last-run restore with the level-3 warning, reattachment to an active run, a full run with streamed lines and results, cancel, the PDF clearance reason, cleanup behind a confirmation, the level-4 warning, and the timer cleared on unmount. No live level-3/4 run: that spawns real containers and is disruptive |
+| Tests | 218 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 with 47 moved strings |
+| Scope | Frontend only; `Admin.vue` 14,058 → 13,751 lines |
+
 ## 5.65.45 deployment verification
 
 Production and development. Fourth `system` tab slice: backups extracted, and
