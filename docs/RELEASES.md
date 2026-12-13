@@ -40,6 +40,10 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 Prepared 13 December 2026. See `docs/RELEASE-5.65.48-DELIVERABLES.md`.
 
+Deployed to development and production on 13 December 2026. No database
+migration; Alembic remains `0081_webauthn`. Production rollback images are
+`pre-v5.65.48`. The admin capture identity exists on development only.
+
 ## Release 5.65.47
 
 | Tag | Release | Status |

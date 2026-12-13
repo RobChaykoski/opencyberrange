@@ -9,6 +9,36 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.48 deployment verification
+
+Production and development. Seventh `system` tab slice: the shell, plus the
+admin capture path that makes before/after verification possible.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.48` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.48` on `128699cc` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `128699cc` |
+| Rollback | `opencyberrange-backend:pre-v5.65.48`, `ocr-frontend:pre-v5.65.48` on production |
+| Live check | UI smoke on production at 5.65.48: 10 checks in each of chromium, firefox, and webkit, 0 failed |
+| Admin capture | Development, real browser, TOTP-logged-in administrator: **before** (5.65.47) 7/7 sub-tabs, **after** (5.65.48) 7/7 sub-tabs, no page errors in either run. Screenshots held outside the repository |
+| Panel verification | Five component tests: default health panel, one panel per sub-tab, the module gates hiding the tester and stress tabs, `notify` forwarding, and the selected sub-tab surviving a remount |
+| Tests | 232 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 with 8 moved strings |
+| Scope | Frontend only; `Admin.vue` 13,283 → 13,234 lines and no System view code remains |
+
+### Admin capture identity
+
+The gate that blocked before/after verification since 5.65.41 is closed on
+development without an exemption: `platform/frontend/scripts/admin-enroll.mjs`
+enrolled the existing `dummyadmin` account in TOTP (the restricted session may
+reach enrollment; the seed is stored outside the repository), and
+`platform/frontend/scripts/admin-capture.mjs` logs in with a computed code,
+acknowledges the privacy dialog, and fails when a sub-tab does not render.
+Production is untouched: its administrators remain MFA-gated with no stored
+seed, and the capture account exists only on development.
+
 ## 5.65.47 deployment verification
 
 Production and development. Sixth `system` tab slice: the exercise tester
