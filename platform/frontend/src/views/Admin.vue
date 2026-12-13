@@ -2931,295 +2931,14 @@ test:
 
 
       <!-- User Details Modal -->
-      <transition name="fade">
-        <div v-if="showUserDetailsModal" class="modal-overlay" v-modal-dialog="showUserDetailsModal = false" @click.self="showUserDetailsModal = false">
-          <div
-            class="modal modal--xlarge user-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="user-details-title"
-          >
-            <header class="user-modal__head">
-              <div class="user-modal__identity">
-                <span class="user-avatar" aria-hidden="true" :title="privacyMode ? 'Privacy mode on' : ''">{{ privacyMode ? '•' : userInitials(userDetails) }}</span>
-                <div class="user-modal__identity-text">
-                  <p class="user-modal__eyebrow">Account record</p>
-                  <h3 id="user-details-title" class="user-modal__title"><PrivacyText :value="displayName(userDetails)" /></h3>
-                  <p class="user-modal__handle">
-                    @<PrivacyText :value="userDetails?.username || ''" fallback="loading" />
-                    <span v-if="userDetails?.email"> · <PrivacyText :value="userDetails.email" type="email" /></span>
-                  </p>
-                  <div v-if="userDetails" class="user-modal__badges">
-                    <span class="status-badge" :class="userRoleBadgeClass(userDetails)">
-                      {{ userRoleLabel(userDetails) }}
-                    </span>
-                    <span class="status-badge" :class="userAccountBadgeClass(userDetails)">
-                      {{ userAccountStatusLabel(userDetails) }}
-                    </span>
-                    <span
-                      class="status-badge"
-                      :class="userDetails.vpn_registered ? 'status-badge--approved' : 'status-badge--pending'"
-                    >
-                      {{ userDetails.vpn_registered ? 'VPN ready' : 'VPN not set up' }}
-                    </span>
-                    <span v-if="userDetails.must_change_password" class="status-badge status-badge--pending">
-                      Password change required
-                    </span>
-                  </div>
-                </div>
-              </div>
-              <div class="user-modal__head-actions">
-                <button
-                  v-if="userDetails"
-                  type="button"
-                  class="btn btn--secondary btn--sm"
-                  @click="openEditUserFromDetails"
-                >
-                  Edit user
-                </button>
-                <button
-                  type="button"
-                  class="user-modal__close"
-                  aria-label="Close user details"
-                  @click="showUserDetailsModal = false"
-                >
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                    <path d="M18 6 6 18M6 6l12 12"/>
-                  </svg>
-                </button>
-              </div>
-            </header>
-
-            <div v-if="loadingUserDetails" class="user-modal__loading" aria-live="polite">
-              <div class="user-skeleton user-skeleton--hero"></div>
-              <div class="user-skeleton-row">
-                <div class="user-skeleton"></div>
-                <div class="user-skeleton"></div>
-                <div class="user-skeleton"></div>
-                <div class="user-skeleton"></div>
-              </div>
-              <div class="user-skeleton user-skeleton--table"></div>
-            </div>
-
-            <div v-else-if="!userDetails" class="user-empty">
-              <p>Could not load this account record.</p>
-              <button type="button" class="btn btn--secondary btn--sm" @click="openUserDetailsModal(userIdBeingViewed)">
-                Try again
-              </button>
-            </div>
-
-            <div v-else class="user-details-content">
-              <section class="user-stat-row" aria-label="Learning summary">
-                <article class="user-stat">
-                  <span class="user-stat__icon user-stat__icon--accent" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="user-stat__label">Exercises completed</span>
-                    <strong class="user-stat__value">{{ userDetails.total_labs_completed }}</strong>
-                    <span class="user-stat__hint">{{ userTrackCount }} track{{ userTrackCount === 1 ? '' : 's' }} covered</span>
-                  </div>
-                </article>
-                <article class="user-stat">
-                  <span class="user-stat__icon user-stat__icon--warning" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="user-stat__label">Flag attempts</span>
-                    <strong class="user-stat__value">{{ userDetails.total_flag_attempts }}</strong>
-                    <span class="user-stat__hint">Across this account</span>
-                  </div>
-                </article>
-                <article class="user-stat">
-                  <span class="user-stat__icon user-stat__icon--success" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12c.5.5 1 1.2 1 2h6c0-.8.5-1.5 1-2A7 7 0 0 0 12 2Z"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="user-stat__label">Hints used</span>
-                    <strong class="user-stat__value">{{ userDetails.total_hints_used }}</strong>
-                    <span class="user-stat__hint">{{ userHintsPerCompletion }} per completion</span>
-                  </div>
-                </article>
-                <article class="user-stat">
-                  <span class="user-stat__icon user-stat__icon--purple" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
-                    </svg>
-                  </span>
-                  <div>
-                    <span class="user-stat__label">Avg. time</span>
-                    <strong class="user-stat__value">
-                      {{ userDetails.average_time_per_lab ? `${userDetails.average_time_per_lab} min` : '—' }}
-                    </strong>
-                    <span class="user-stat__hint">Per completed exercise</span>
-                  </div>
-                </article>
-              </section>
-
-              <div class="user-details-grid">
-                <section class="user-panel">
-                  <header class="user-panel__head">
-                    <div>
-                      <h4>Account</h4>
-                      <p>Identity, access, and sign-in state.</p>
-                    </div>
-                  </header>
-                  <dl class="user-facts">
-                    <div class="user-fact">
-                      <dt>Username</dt>
-                      <dd><PrivacyText :value="userDetails.username" /></dd>
-                    </div>
-                    <div v-if="userDetails.first_name || userDetails.last_name" class="user-fact">
-                      <dt>Name</dt>
-                      <dd><PrivacyText :value="[userDetails.first_name, userDetails.last_name].filter(Boolean).join(' ')" /></dd>
-                    </div>
-                    <div class="user-fact">
-                      <dt>Email</dt>
-                      <dd class="user-fact__wrap"><PrivacyText :value="userDetails.email" type="email" /></dd>
-                    </div>
-                    <div v-if="userDetails.student_id" class="user-fact">
-                      <dt>Student ID</dt>
-                      <dd><PrivacyText :value="userDetails.student_id" /></dd>
-                    </div>
-                    <div class="user-fact">
-                      <dt>Role</dt>
-                      <dd>
-                        <span class="status-badge" :class="userRoleBadgeClass(userDetails)">
-                          {{ userRoleLabel(userDetails) }}
-                        </span>
-                      </dd>
-                    </div>
-                    <div class="user-fact">
-                      <dt>Account created</dt>
-                      <dd>{{ formatDate(userDetails.created_at) }}</dd>
-                    </div>
-                    <div class="user-fact">
-                      <dt>Last sign-in</dt>
-                      <dd>{{ userDetails.last_login_at ? formatDate(userDetails.last_login_at) : 'No sign-in recorded' }}</dd>
-                    </div>
-                    <div class="user-fact">
-                      <dt>Password</dt>
-                      <dd>{{ userDetails.must_change_password ? 'Change required at next sign-in' : 'Set by the user' }}</dd>
-                    </div>
-                    <div class="user-fact">
-                      <dt>VPN</dt>
-                      <dd>{{ userDetails.vpn_registered ? 'Registered' : 'Not registered' }}</dd>
-                    </div>
-                  </dl>
-                </section>
-
-                <section class="user-panel">
-                  <header class="user-panel__head">
-                    <div>
-                      <h4>Active sessions</h4>
-                      <p>Running lab environments for this account.</p>
-                    </div>
-                    <span class="user-panel__count">{{ userDetails.active_sessions?.length || 0 }}</span>
-                  </header>
-                  <div v-if="userDetails.active_sessions && userDetails.active_sessions.length" class="user-session-list">
-                    <article v-for="session in userDetails.active_sessions" :key="session.id" class="user-session">
-                      <div class="user-session__top">
-                        <strong>{{ session.lab_name }}</strong>
-                        <span class="session-status session-status--running">{{ session.status }}</span>
-                      </div>
-                      <div class="user-session__meta">
-                        <span>Started {{ formatDate(session.started_at) }}</span>
-                        <span v-if="session.expires_at">Expires {{ formatDate(session.expires_at) }}</span>
-                        <span v-if="session.targets?.length">{{ session.targets.length }} target{{ session.targets.length === 1 ? '' : 's' }}</span>
-                      </div>
-                    </article>
-                  </div>
-                  <div v-else class="user-panel__empty">
-                    <p>No active lab sessions.</p>
-                    <span>The account is not consuming a lab slot right now.</span>
-                  </div>
-                </section>
-              </div>
-
-              <section class="user-panel">
-                <header class="user-panel__head user-panel__head--stack">
-                  <div>
-                    <h4>Completed exercises</h4>
-                    <p>
-                      {{ filteredUserCompletions.length }} of {{ userDetails.completions?.length || 0 }} shown
-                    </p>
-                  </div>
-                  <label class="user-search">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
-                    </svg>
-                    <input
-                      v-model="userCompletionFilter"
-                      type="search"
-                      placeholder="Filter by exercise or track"
-                      aria-label="Filter completed exercises"
-                    />
-                  </label>
-                </header>
-
-                <div v-if="!userDetails.completions || userDetails.completions.length === 0" class="user-empty user-empty--inline">
-                  <p>No exercises completed yet.</p>
-                  <span>Completion evidence appears here after the first successful flag.</span>
-                </div>
-                <div v-else-if="filteredUserCompletions.length === 0" class="user-empty user-empty--inline">
-                  <p>No exercises match “{{ userCompletionFilter }}”.</p>
-                  <button type="button" class="user-link-btn" @click="userCompletionFilter = ''">Clear filter</button>
-                </div>
-                <div v-else class="table-container">
-                  <table class="data-table user-completions-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Exercise</th>
-                        <th scope="col">Track / level</th>
-                        <th scope="col">Completed</th>
-                        <th scope="col">Attempts</th>
-                        <th scope="col">Hints</th>
-                        <th scope="col">Time</th>
-                        <th class="cell-actions">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr v-for="completion in filteredUserCompletions" :key="completion.lab_id">
-                        <td class="cell-primary">{{ completion.lab_name }}</td>
-                        <td>
-                          <span class="user-track">{{ completion.track_name || 'Uncategorised' }}</span>
-                          <small v-if="completion.level_number" class="user-level">Level {{ completion.level_number }}</small>
-                        </td>
-                        <td>{{ formatDate(completion.completed_at) }}</td>
-                        <td>{{ completion.attempts }}</td>
-                        <td>{{ completion.hints_used }}</td>
-                        <td>{{ completion.time_spent_minutes ? `${completion.time_spent_minutes} min` : '—' }}</td>
-                        <td class="cell-actions">
-                          <button
-                            type="button"
-                            @click="resetLabForUser(userDetails.id, completion.lab_id, completion.lab_name)"
-                            class="btn btn--secondary btn--sm"
-                            :disabled="resettingLab"
-                            title="Reset this exercise for the user"
-                          >
-                            Reset
-                          </button>
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            </div>
-
-            <footer class="user-modal__foot">
-              <p>Read-only account preview. Resetting an exercise requires confirmation.</p>
-              <button type="button" @click="showUserDetailsModal = false" class="btn btn--secondary">Close</button>
-            </footer>
-          </div>
-        </div>
-      </transition>
+      <AdminUserDetailsModal
+        :open="showUserDetailsModal"
+        :user-id="userIdBeingViewed"
+        @close="showUserDetailsModal = false"
+        @edit="onUserDetailsEdit"
+        @refreshed="fetchAll"
+        @notify="showAlert"
+      />
 
       <!-- Launch As Student Modal -->
       <transition name="fade">
@@ -3281,13 +3000,13 @@ import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
 import AdminUserEditModal from '../components/AdminUserEditModal.vue'
+import AdminUserDetailsModal from '../components/AdminUserDetailsModal.vue'
 import AdminSystemTab from '../components/AdminSystemTab.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import { formatDate, getUserTimeZone } from '../utils/timezone'
 import { parseApiError } from '../utils/apiErrors'
 import { validatePasswordComplexity } from '../utils/passwordChecks'
-import { displayName, userAccountStatusLabel, userInitials } from '../utils/userDisplay'
 import { safeHttpUrl } from '../utils/url'
 import { requireExportReason } from '../utils/exportReason'
 import { downloadBlob, filenameFromDisposition } from '../utils/download'
@@ -3824,37 +3543,7 @@ const editLevelOptions = computed(() => {
 })
 
 const showUserDetailsModal = ref(false)
-const userDetails = ref(null)
-const loadingUserDetails = ref(false)
 const userIdBeingViewed = ref(null)
-const userCompletionFilter = ref('')
-
-const filteredUserCompletions = computed(() => {
-  const rows = userDetails.value?.completions || []
-  const query = userCompletionFilter.value.trim().toLowerCase()
-  if (!query) return rows
-  return rows.filter((row) =>
-    [row.lab_name, row.track_name]
-      .filter(Boolean)
-      .some((value) => String(value).toLowerCase().includes(query))
-  )
-})
-
-const userTrackCount = computed(() => {
-  const tracks = (userDetails.value?.completions || [])
-    .map((row) => row.track_name)
-    .filter(Boolean)
-  return new Set(tracks).size
-})
-
-const userHintsPerCompletion = computed(() => {
-  const total = userDetails.value?.total_labs_completed || 0
-  if (!total) return '—'
-  return ((userDetails.value?.total_hints_used || 0) / total).toFixed(1)
-})
-
-
-const resettingLab = ref(false)
 
 const syncing = ref(false)
 const activeLabTab = ref('enabled')
@@ -5815,27 +5504,6 @@ const confirmDeleteUser = async () => {
 
 const userRole = (user) => user?.role || (user?.is_admin ? 'admin' : 'student')
 
-const userRoleLabel = (user) => {
-  const role = userRole(user)
-  return role === 'admin' ? 'Admin' : role === 'instructor' ? 'Instructor' : 'Student'
-}
-
-const userRoleBadgeClass = (user) => {
-  const role = userRole(user)
-  if (role === 'admin') return 'status-badge--admin'
-  if (role === 'instructor') return 'status-badge--instructor'
-  return 'status-badge--approved'
-}
-
-
-const userAccountBadgeClass = (user) => {
-  if (!user) return 'status-badge--pending'
-  if (user.is_locked) return 'status-badge--locked'
-  if (!user.is_approved) return 'status-badge--pending'
-  if (user.is_active === false) return 'status-badge--locked'
-  return 'status-badge--approved'
-}
-
 const showEditUserModal = ref(false)
 const editUser = ref(null)
 
@@ -5844,49 +5512,17 @@ const openEditUserModal = (user) => {
   showEditUserModal.value = true
 }
 
-const openEditUserFromDetails = () => {
-  if (!userDetails.value) return
-  showUserDetailsModal.value = false
-  openEditUserModal(userDetails.value)
-}
-const openUserDetailsModal = async (userId) => {
+const openUserDetailsModal = (userId) => {
   userIdBeingViewed.value = userId
-  userCompletionFilter.value = ''
   showUserDetailsModal.value = true
-  loadingUserDetails.value = true
-  userDetails.value = null
-
-  try {
-    const { data } = await axios.get(`/admin/users/${userId}/details`)
-    userDetails.value = data
-  } catch (e) {
-    showAlert(e.response?.data?.detail || 'Failed to load user details', 'error')
-    userDetails.value = null
-  } finally {
-    loadingUserDetails.value = false
-  }
 }
 
-const resetLabForUser = async (userId, labId, labName) => {
-  if (!confirm(`Are you sure you want to reset "${labName}" for this user? This will:\n\n- Delete the completion record\n- Clear all flag attempts and hint requests\n- Stop any active session for this exercise\n\nThe user will be able to replay this exercise from the beginning.`)) {
-    return
-  }
-  
-  resettingLab.value = true
-  try {
-    const { data } = await axios.post(`/admin/users/${userId}/labs/${labId}/reset`)
-    showAlert(data.message || 'Exercise reset successfully', 'success')
-    // Refresh user details
-    await openUserDetailsModal(userId)
-    // Refresh main user list
-    fetchAll()
-  } catch (e) {
-    showAlert(e.response?.data?.detail || 'Failed to reset exercise', 'error')
-  } finally {
-    resettingLab.value = false
-  }
+const onUserDetailsEdit = (user) => {
+  showUserDetailsModal.value = false
+  openEditUserModal(user)
 }
 
+// The modal owns the reset and its refetch; this just refreshes the table.
 // Password reset is a separate privileged action. It is deliberately not part
 // of the normal profile update: it requires re-authentication, revokes target
 // sessions, and forces a password change.

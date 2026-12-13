@@ -150,6 +150,32 @@ async function main() {
     }
   }
 
+  // Users tab and the user-details modal. The modal is where the users split
+  // finishes, so it gets its own capture: opening it must stay a click on the
+  // table row, and the modal must render the account summary.
+  await page.goto(`${BASE}/admin?tab=users`, { waitUntil: 'domcontentloaded' })
+  try {
+    await page.getByRole('table').first().waitFor({ timeout: 20000 })
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: path.join(OUT, 'users-table.png'), fullPage: true })
+    results.push({ tab: 'users-table', status: 'ok' })
+
+    const view = page.getByRole('button', { name: 'View details', exact: true }).first()
+    await view.waitFor({ timeout: 15000 })
+    await view.click()
+    await page.locator('#user-details-title').waitFor({ timeout: 15000 })
+    await page.waitForTimeout(600)
+    await page.screenshot({ path: path.join(OUT, 'user-details.png'), fullPage: true })
+    results.push({ tab: 'user-details', status: 'ok' })
+
+    const close = page.getByRole('button', { name: 'Close', exact: true })
+    if (await close.count()) await close.last().click()
+    await page.locator('#user-details-title').waitFor({ state: 'detached', timeout: 10000 }).catch(() => {})
+  } catch (err) {
+    await page.screenshot({ path: path.join(OUT, 'users-failed.png'), fullPage: true }).catch(() => {})
+    results.push({ tab: 'user-details', status: 'failed', reason: String(err).split('\n')[0] })
+  }
+
   await browser.close()
 
   const captured = results.filter((r) => r.status === 'ok').length
