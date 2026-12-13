@@ -1773,6 +1773,9 @@
     "platform/frontend/src/components/AdminSystemStressPanel.vue": {
       "sha256": "84993e04315d7a370e167b644c63991da631d129829d8c6ca1083e167169f1a5"
     },
+    "platform/frontend/src/components/AdminSystemTab.vue": {
+      "sha256": "c68f9c9cef6368681892414fdbbb964087443f2ae94af7fd9af6feee58e21894"
+    },
     "platform/frontend/src/components/AdminSystemTesterPanel.vue": {
       "sha256": "156c4e08f6361fcc6605af2c7c4cd98f5f62d05e3884cf15867451584643f0cd"
     },
@@ -2043,6 +2046,9 @@
     "platform/frontend/src/components/__tests__/AdminSystemStressPanel.test.js": {
       "sha256": "0b3bb833c4d05c763a3361f5735430ce4f2ea9c49ad51ad4f9a598d1194b99b5"
     },
+    "platform/frontend/src/components/__tests__/AdminSystemTab.test.js": {
+      "sha256": "0c38a6611b381dc5937365981eaee2a1187ef8799213060ea234aa4677a33257"
+    },
     "platform/frontend/src/components/__tests__/AdminSystemTesterPanel.test.js": {
       "sha256": "6ef196583707a16ca74f7d24d7b73b95873dbcb62fec1c43d3f5a500cfb6c334"
     },
@@ -2298,6 +2304,9 @@
     "platform/frontend/src/composables/useReleaseCheck.js": {
       "sha256": "d11af0bb830d5b5082b6fd7e5206ed642b9037136b59a406b082d839d729a46a"
     },
+    "platform/frontend/src/composables/useSystemTab.js": {
+      "sha256": "647ca189fb3c38d14e31d41a0e675357d29f32b07d4ec1993d0b95ce691d00ab"
+    },
     "platform/frontend/src/composables/useTheme.js": {
       "sha256": "21dad621cc32142a0cde5d494f5c69d49396956068f78d323143612ad412dd49"
     },
@@ -2428,7 +2437,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "f34b020f47a96d8c5f8d13d5117f13f88642bcd36e1473f5173ecb76fecb6dd8"
+      "sha256": "2e2bc7afff32df43131d94fb487a6657f67136af4365911bd2bddfd323d84194"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"

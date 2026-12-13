@@ -2315,57 +2315,14 @@
         </div>
 
         <!-- System Tab -->
-        <div v-if="activeTab === 'system'" class="panel">
-          <h2 class="panel-title" style="margin-bottom: 1rem;">System</h2>
-          <div class="sub-tabs">
-            <button @click="systemSubTab = 'health'" :class="['sub-tab', { active: systemSubTab === 'health' }]">Health</button>
-            <button @click="systemSubTab = 'metrics'" :class="['sub-tab', { active: systemSubTab === 'metrics' }]">Metrics</button>
-            <button @click="systemSubTab = 'integrity'" :class="['sub-tab', { active: systemSubTab === 'integrity' }]">Integrity</button>
-            <button @click="systemSubTab = 'backups'" :class="['sub-tab', { active: systemSubTab === 'backups' }]">Backups</button>
-            <button @click="systemSubTab = 'software'" :class="['sub-tab', { active: systemSubTab === 'software' }]">Software</button>
-            <button v-if="exerciseTester" @click="systemSubTab = 'tester'" :class="['sub-tab', { active: systemSubTab === 'tester' }]">Exercise Tester</button>
-            <button v-if="stressTester" @click="systemSubTab = 'stress'" :class="['sub-tab', { active: systemSubTab === 'stress' }]">Stress Tester</button>
-          </div>
-
-          <!-- Health Sub-tab -->
-          <AdminSystemHealthPanel
-            v-if="systemSubTab === 'health'"
-            ref="systemHealthRef"
-            @open-integrity="openIntegrity"
-            @status-loaded="fetchDashboardHealth"
-            @notify="showAlert"
-          />
-
-          <!-- Metrics Sub-tab -->
-          <AdminSystemMetricsPanel v-if="systemSubTab === 'metrics'" />
-
-          <!-- Integrity Sub-tab -->
-          <AdminSystemIntegrityPanel v-if="systemSubTab === 'integrity'" />
-
-          <!-- Backups Sub-tab -->
-          <AdminSystemBackupsPanel
-            v-if="systemSubTab === 'backups'"
-            @notify="showAlert"
-            @refresh-health="onBackupHealthRefresh"
-          />
-
-          <!-- ===================== SOFTWARE INTEGRITY SUB-TAB ===================== -->
-          <AdminSystemSoftwarePanel v-if="systemSubTab === 'software'" />
-
-          <!-- Exercise Tester Sub-tab -->
-          <AdminSystemTesterPanel v-if="systemSubTab === 'tester'" />
-
-          <!-- Stress Tester Sub-tab -->
-          <AdminSystemStressPanel
-            v-if="systemSubTab === 'stress'"
-            ref="systemStressRef"
-            @notify="showAlert"
-          />
-
+        <AdminSystemTab
+          v-if="activeTab === 'system'"
+          ref="systemTabRef"
+          @notify="showAlert"
+          @status-loaded="fetchDashboardHealth"
+        />
 
         </div>
-
-      </div>
 
       <!-- Create Track Modal -->
       <transition name="fade">
@@ -3324,13 +3281,7 @@ import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
 import AdminUserTable from '../components/AdminUserTable.vue'
 import AdminUserEditModal from '../components/AdminUserEditModal.vue'
-import AdminSystemSoftwarePanel from '../components/AdminSystemSoftwarePanel.vue'
-import AdminSystemIntegrityPanel from '../components/AdminSystemIntegrityPanel.vue'
-import AdminSystemHealthPanel from '../components/AdminSystemHealthPanel.vue'
-import AdminSystemMetricsPanel from '../components/AdminSystemMetricsPanel.vue'
-import AdminSystemBackupsPanel from '../components/AdminSystemBackupsPanel.vue'
-import AdminSystemStressPanel from '../components/AdminSystemStressPanel.vue'
-import AdminSystemTesterPanel from '../components/AdminSystemTesterPanel.vue'
+import AdminSystemTab from '../components/AdminSystemTab.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import { formatDate, getUserTimeZone } from '../utils/timezone'
@@ -3347,6 +3298,7 @@ import { useModules } from '../composables/useModules'
 import { usePrivacy } from '../composables/usePrivacy'
 import { useReleaseCheck } from '../composables/useReleaseCheck'
 import { useExerciseTester } from '../composables/useExerciseTester'
+import { useSystemTab } from '../composables/useSystemTab'
 
 // Admin tabs and side panels load on demand. Keeping them out of the initial
 // admin chunk is the difference between a usable console on a laptop and a
@@ -3495,7 +3447,7 @@ const vmDefForm = reactive({
 })
 
 const exercisesSubTab = ref('manage')
-const systemSubTab = ref('health')
+const { subTab: systemSubTab } = useSystemTab()
 
 // Workbook management state
 const workbookChapters = ref([])
@@ -3664,7 +3616,7 @@ function openHealth() {
   systemSubTab.value = 'health'
   // The panel fetches when it mounts; this covers the case where it is already
   // showing, so "Check health" from the attention list still refreshes.
-  systemHealthRef.value?.refresh()
+  systemTabRef.value?.refreshHealth()
 }
 
 function openIntegrity() {
@@ -4387,8 +4339,7 @@ const eventTypeLabel = (et) => {
 // ref after backup and restore actions.
 const { releaseCheck, releasePanelOpen, fetchReleaseCheck } = useReleaseCheck()
 let releasePollTimer = null
-const systemHealthRef = ref(null)
-const systemStressRef = ref(null)
+const systemTabRef = ref(null)
 
 // Header system-health dot state (proactive, runs on mount)
 const dashboardHealthStatus = ref('')
@@ -4888,7 +4839,7 @@ const goToStressTester = () => {
   systemSubTab.value = 'stress'
   // The panel checks for an active run when it mounts; this covers the case
   // where it is already showing.
-  systemStressRef.value?.refresh()
+  systemTabRef.value?.refreshStress()
 }
 
 const sendTestMail = async () => {
@@ -5036,7 +4987,7 @@ const fetchDashboardHealth = async () => {
 // the header dot and the health panel rather than waiting for their polls.
 const onBackupHealthRefresh = () => {
   fetchDashboardHealth()
-  systemHealthRef.value?.refresh()
+  systemTabRef.value?.refreshHealth()
 }
 
 // Map the status 'ok' to the 'healthy' CSS class the card styling expects.
