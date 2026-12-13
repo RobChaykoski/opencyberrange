@@ -22,6 +22,7 @@ from app.models import User, Lab, LabSession, LabCompletion, CourseEnrollment, C
 from app.services.docker_manager import DockerManager, RangeBoxCapacityError, RangeBoxImageUnavailableError, rangebox_spawn_lock
 from app.services.network_validation import require_ip_literal
 from app.ratelimit import create_limiter, user_or_ip_key
+from app.services import rangebox_queue as launch_queue
 
 # A learner arriving while the pool is full waits for a slot rather than being
 # refused outright. The wait is bounded and the refusal is truthful: 503 with
@@ -239,6 +240,15 @@ async def standalone_rangebox_launch(
     lock every second for up to CAPACITY_WAIT_SECONDS. That absorbs a class
     arriving together without inventing a scheduler or pre-warming containers.
     """
+    # A queue exists only while someone is waiting: it keeps the order that the
+    # bounded hold alone cannot. Joining and polling are separate endpoints.
+    queue_state = launch_queue.status(str(current_user.id))
+    if queue_state["queued"] and not launch_queue.claim(str(current_user.id)):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail={"queued": True, **queue_state},
+        )
+
     deadline = time.monotonic() + CAPACITY_WAIT_SECONDS
     while True:
         try:
@@ -268,6 +278,8 @@ async def standalone_rangebox_launch(
                     "it can be used."
                 ),
             )
+    launch_queue.leave(str(current_user.id))
+
     if result is None:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -288,6 +300,36 @@ async def standalone_rangebox_launch(
         "container_id": result,
         "ip": docker_manager.get_standalone_rangebox_ip(current_user.id),
     }
+
+
+@router.get("/standalone/queue")
+async def standalone_queue_status(
+    current_user: User = Depends(get_current_active_user),
+):
+    """This learner's place in the launch line, if any."""
+    return launch_queue.status(str(current_user.id))
+
+
+@router.post("/standalone/queue")
+async def standalone_queue_join(
+    current_user: User = Depends(get_current_active_user),
+):
+    """Take a place in the launch line. Refused when the line is full."""
+    try:
+        return launch_queue.join(str(current_user.id))
+    except launch_queue.QueueFull as exc:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(exc),
+        )
+
+
+@router.delete("/standalone/queue")
+async def standalone_queue_leave(
+    current_user: User = Depends(get_current_active_user),
+):
+    """Leave the line: closing the page, or giving up."""
+    return launch_queue.leave(str(current_user.id))
 
 
 @router.delete("/standalone/destroy")

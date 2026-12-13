@@ -109,6 +109,26 @@ async def test_launch_refuses_truthfully_when_the_wait_expires(monkeypatch, no_l
 
 
 @pytest.mark.asyncio
+async def test_a_queued_learner_is_told_their_place(monkeypatch, no_lock):
+    from app.services import rangebox_queue as queue
+
+    queue.set_store(queue.MemoryStore())
+    queue.join("someone-else")
+    queue.join("7")  # the test user is second in line
+
+    manager = FakeManager(failures=0)
+    monkeypatch.setattr(router, "docker_manager", manager)
+
+    with pytest.raises(HTTPException) as caught:
+        await launch(request=None, current_user=user(), image=None)
+
+    assert caught.value.status_code == 409
+    assert caught.value.detail["queued"] is True
+    assert caught.value.detail["position"] == 2
+    assert manager.attempts == 0, "a queued learner must not race for a spawn"
+
+
+@pytest.mark.asyncio
 async def test_a_missing_image_still_fails_immediately(monkeypatch, no_sleep, no_lock):
     from app.services.docker_manager import RangeBoxImageUnavailableError
 
