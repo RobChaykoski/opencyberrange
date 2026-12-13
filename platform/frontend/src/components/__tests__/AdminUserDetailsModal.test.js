@@ -71,6 +71,16 @@ describe('AdminUserDetailsModal', () => {
     expect(wrapper.text()).toContain('Linux Basics')
   })
 
+  it('does not close itself while rendering', async () => {
+    const wrapper = mountModal()
+    await vi.waitFor(() => expect(wrapper.text()).toContain('Alex Chen'))
+
+    // The dialog directive takes a handler reference; an invocation in the
+    // template runs during render and closes the dialog immediately.
+    expect(wrapper.emitted('close')).toBeUndefined()
+    expect(wrapper.find('.modal-overlay').exists()).toBe(true)
+  })
+
   it('does not fetch while closed', async () => {
     mountModal({ open: false })
 

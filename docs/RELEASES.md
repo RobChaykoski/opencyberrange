@@ -32,11 +32,19 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.51
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.51` | SWOCTS Cyber Range Release 5.65.51 | Fixes 5.65.50: `v-modal-dialog="requestClose()"` invoked the handler during render and closed the dialog immediately; it now passes the reference |
+
+Prepared 13 December 2026. See `docs/RELEASE-5.65.51-DELIVERABLES.md`.
+
 ## Release 5.65.50
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.50` | SWOCTS Cyber Range Release 5.65.50 | Fixes 5.65.49: the user-details modal was missing its dialog base rules, so it rendered inline; the capture now fails when the overlay does not cover the viewport |
+| `v5.65.50` | SWOCTS Cyber Range Release 5.65.50 | **Development-only.** Restores the user-details dialog's base rules; superseded by 5.65.51, which fixes the self-closing directive binding |
 
 Prepared 13 December 2026. See `docs/RELEASE-5.65.50-DELIVERABLES.md`.
 

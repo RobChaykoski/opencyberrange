@@ -1,6 +1,6 @@
 <template>
       <transition name="fade">
-        <div v-if="open" class="modal-overlay" v-modal-dialog="requestClose()" @click.self="requestClose()">
+        <div v-if="open" class="modal-overlay" v-modal-dialog="requestClose" @click.self="requestClose()">
           <div
             class="modal modal--xlarge user-modal"
             role="dialog"
