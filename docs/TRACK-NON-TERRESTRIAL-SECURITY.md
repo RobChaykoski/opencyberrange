@@ -79,6 +79,27 @@ threat models, and the automotive benchtop guidance has no meaning for a
 spacecraft. The two tracks may share the *grading* discipline — evidence, method,
 a control stated with its limits — but not content.
 
+## Uniqueness and the expected NICE overlap
+
+The tracks are **unique in content, not in workforce mapping**. A learner who
+takes both should never do the same exercise twice; but both will legitimately
+attest some of the same NICE work roles, and that is not a defect.
+
+- **Unique means:** distinct slugs, distinct labs, distinct fixtures, and a
+  competency contract per lab. No lab is shared, cross-listed, or counted toward
+  both tracks.
+- **Overlap is expected:** roles such as Systems Security Analysis, Cyber Defense
+  Analysis, and Vulnerability Assessment are broad enough to be attested from a
+  CAN frame trace or from a telemetry stream. The role is the same; the evidence
+  is not.
+- **What distinguishes them** is the artifact a learner produces and the control
+  they defend — segmentation and IDS for a vehicle, command authentication and
+  ground-segment authorisation for a spacecraft.
+- **Guardrail:** each contract names one primary domain, and the NICE mapping is
+  derived per lab by the existing generator. If two labs attest the same role,
+  their evidence requirement must still differ; a reviewer who cannot tell the
+  two artifacts apart has found a content problem, not a mapping problem.
+
 ## Constraints
 
 - **Simulation only.** Bus, ground segment, and NTN access are modelled; no RF,
