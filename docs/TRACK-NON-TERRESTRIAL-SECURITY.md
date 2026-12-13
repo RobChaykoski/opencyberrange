@@ -109,14 +109,22 @@ attest some of the same NICE work roles, and that is not a defect.
   assets, and flags do not enter the tree. The ground library grants nothing.
 - **No learner data in exports.** Unchanged from the platform rule.
 
-## Open questions
+## Decisions
 
-1. Level names: age-neutral wording consistent with the Beginning Cybersecurity
-   rename — "Foundations / Practitioner / Analyst / Lead"?
-2. Does the NTN access lab model satellite 5G at the protocol level, or as a
-   trust decision with a simplified neighbour list? The latter is cheaper and
-   teaches the control; the former is more realistic and much larger.
-3. Does the capstone carry a certificate, or only evidence?
+Settled 13 December 2026, to unblock the build:
+
+1. **Level names:** Foundations / Practitioner / Analyst / Lead. Age-neutral, and
+   consistent with the Beginning Cybersecurity rename that removed school and
+   grade framing.
+2. **`ntn-3-1` models the trust decision, not the 5G stack.** A simplified
+   neighbour list with a handover policy teaches the control — who is trusted,
+   on what evidence, at what cost — in a fixture that stays small and
+   deterministic. Protocol-level satellite-5G modelling is a later stretch, and
+   would need its own scoping note.
+3. **The capstone carries evidence, not a certificate.** Certificates imply an
+   institutional issuer, wording, and a verification surface; those sit with the
+   open legal-readiness work (entity, certificate wording, minors) and should not
+   be invented by a lab.
 
 ## Sources
 
