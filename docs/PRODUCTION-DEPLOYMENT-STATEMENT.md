@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.47 deployment verification
+
+Production and development. Sixth `system` tab slice: the exercise tester
+extracted around a shared run, because the Exercises tab's quick-test row shows
+the same run.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.47` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.47` on `4517a18a` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `4517a18a` |
+| Rollback | `opencyberrange-backend:pre-v5.65.47`, `ocr-frontend:pre-v5.65.47` on production |
+| Live check | UI smoke on production at 5.65.47: 10 checks in each of chromium, firefox, and webkit, 0 failed |
+| Panel verification | Six panel tests (catalogue and saved results, search and track filters, a full run with streamed lines, cancel, the report clearance reason, Clear Output) and three composable tests (reattach a single-lab run and set `quickTestSlug`, start a quick run, refuse an empty selection). No live run: starting one spawns lab containers |
+| Deployed markup | The served `Admin-*.js` on both hosts contains `tester-lab-picker` and `ocr-exercise-tester`, so the extracted panel and the shared terminal label are in the deployed bundle |
+| Tests | 227 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 with 32 moved strings |
+| Scope | Frontend only; `Admin.vue` 13,751 → 13,283 lines |
+
 ## 5.65.46 deployment verification
 
 Production and development. Fifth `system` tab slice: the stress tester
