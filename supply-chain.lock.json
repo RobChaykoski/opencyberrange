@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "e0f1db273009c16cf6e5f4f2d9e93207a0b510e0964a552f34c922a2b8c74793"
+      "sha256": "6aa8bdd006b3614c9fb966ac7fe9148b61bc569df1c7c1c84dc3b4dbd40ae5c7"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1687,7 +1687,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "21a8dc006a28146a8253ea25bcdf2376edf2c0d6ef8a84f73e18d9eade8b5288"
+      "sha256": "231c46b4144b92f4c339a80a97bdccb2439e8239239a463708db285d58edcd7c"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1729,10 +1729,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "7621df2881151cabfd8f1e025ffe261bee412e5c0a8a8461e0a849149d2beaeb"
+      "sha256": "08c0ffaec64234d397ce5772dac1e0720bbb2876d13a21479d9a1fb51ee869eb"
     },
     "platform/frontend/package.json": {
-      "sha256": "9686e5cc3f558b2a1f1e78cb241dfd71335ddf6086c5e886395d013123e9dd2b"
+      "sha256": "39c8a57bcb6c206bdf83e2214ec5f0760704e9dfaf3186e542034a3410c8feae"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1780,7 +1780,7 @@
       "sha256": "156c4e08f6361fcc6605af2c7c4cd98f5f62d05e3884cf15867451584643f0cd"
     },
     "platform/frontend/src/components/AdminUserDetailsModal.vue": {
-      "sha256": "f00e008f5593cf482cbd9bed36058bfb45ff901185b690e4905f99f62fb391ad"
+      "sha256": "ee01ef806d9d1ac617392c4e3d22656cc665441a3b062f03d1f9d73fd3710785"
     },
     "platform/frontend/src/components/AdminUserEditModal.vue": {
       "sha256": "28e26cfda317695627e03df763ff58a467f53d7bcead0be709aa2bb8f44f34a4"
@@ -2866,7 +2866,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "98ec7de20a157f091f5c3509d499d6bde2d90a4494e94a23b9234cc11a4154e9"
+      "sha256": "601d7691a56ef86b6b95b079db68fdb2789850aa88479e03d5b43fb7e1e069eb"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4229,6 +4229,6 @@
       ]
     }
   },
-  "release": "5.65.52",
+  "release": "5.65.53",
   "schema": 1
 }

@@ -1282,4 +1282,7 @@ watch(
 .user-toggle--wide {
   width: 100%;
 }
+.modal.modal--xlarge {
+  max-width: 1100px;
+}
 </style>
