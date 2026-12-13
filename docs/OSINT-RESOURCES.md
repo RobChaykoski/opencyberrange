@@ -13,6 +13,7 @@ exercise into a live-internet investigation.
 | [OSINT Case](https://osintcase.com/) | GPL-3.0 | Organise subjects, links, timelines, and an evidence vault into a report | Reference only; learner installs it locally |
 | [Gephi](https://gephi.org/) | GPL-3.0 | Turn an entity graph into centrality and shortest-path findings | Reference only; learner installs it locally |
 | [Cytoscape](https://cytoscape.org/) | LGPL-2.1 (desktop); MIT (Cytoscape.js) | General graph platform for lab, network, metadata, and traffic maps | Reference only; Cytoscape.js for an in-app graph |
+| [OSINTNATOR](https://osint.churchofmalware.org/) | Proprietary, free hosted service (Church of Malware); no redistribution | Run one lookup per identifier across selectable public sources and keep each result's provenance | Reference only; instructor demonstration on their own or a consenting adult's footprint. Never a learner target or an assessment path |
 
 The licence, attribution, and redistribution record lives in
 `platform/backend/app/data/external-datasets.yaml`; the handling rules are in
@@ -95,6 +96,33 @@ is LGPL-2.1; Cytoscape.js is the MIT-licensed browser library.
 - **Licensing:** LGPL-2.1 for the desktop app, which permits use and linking with
   a notice and source access; Cytoscape.js is MIT and is the preferred option for
   an in-app graph.
+
+## OSINTNATOR
+
+A free, account-less, public-source research tool from the Church of Malware.
+Each filled identifier — name, username, email, phone, street address with
+city/state/ZIP, or website — becomes its own lookup across the sources the
+researcher selects, and every result carries its source. Results live in the
+session for 30 minutes; the service allows five searches per 10 minutes per
+visitor IP.
+
+- **Good fit:** `osint-1-1-public-footprint` (show how far one identifier
+  spreads), `osint-1-4-researcher-self-audit` (run it against your **own**
+  footprint, then decide what to remove), and the confirmed-versus-probable
+  discussion in `osint-2-4-public-profile`.
+- **Classroom rule:** it is a hosted service, so every input leaves the
+  institution. Never enter a learner's details, a real subject, or a lab
+  target. A demonstration uses the instructor's own footprint or a consenting
+  adult's, and the class discusses the output rather than collecting on a
+  third party. Our labs stay synthetic.
+- **Why it is not an assessment path:** live queries are rate-limited and
+  non-reproducible. If a result matters, capture it with ArchiveBox and attach
+  the hash and timestamp.
+- **Framing worth keeping:** the tool states that a public mention is evidence
+  to review and does not establish identity or ownership — the same rule our
+  evidence model applies to a correlation.
+- **Licensing:** proprietary hosted service, free to use, no licence to
+  redistribute or mirror. Link it; do not vendor it.
 
 ## Decision on new labs
 
