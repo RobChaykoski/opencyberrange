@@ -32,11 +32,19 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.50
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.50` | SWOCTS Cyber Range Release 5.65.50 | Fixes 5.65.49: the user-details modal was missing its dialog base rules, so it rendered inline; the capture now fails when the overlay does not cover the viewport |
+
+Prepared 13 December 2026. See `docs/RELEASE-5.65.50-DELIVERABLES.md`.
+
 ## Release 5.65.49
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.49` | SWOCTS Cyber Range Release 5.65.49 | The users split finishes: the user-details modal extracted to `AdminUserDetailsModal.vue`, and the capture script extended to the users table and the modal |
+| `v5.65.49` | SWOCTS Cyber Range Release 5.65.49 | **Development-only.** Users split finishes: the user-details modal extracted; superseded by 5.65.50, which restores the dialog's overlay, size, and fade styles |
 
 Prepared 13 December 2026. See `docs/RELEASE-5.65.49-DELIVERABLES.md`.
 

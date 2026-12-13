@@ -638,4 +638,88 @@ watch(
 .user-skeleton-row .user-skeleton {
   height: 72px;
 }
+.modal--large {
+  max-width: 900px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--hover-text) !important;
+  margin: 0 0 0.25rem 0;
+}
+.modal-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted) !important;
+  margin: 0 0 1rem 0;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+/* Transitions */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+.modal .form-input {
+  background: var(--bg-tertiary) !important;
+  border: 1px solid var(--nav-label) !important;
+  border-radius: 6px;
+  padding: 0.75rem 1rem;
+  color: var(--hover-text) !important;
+  font-size: 1rem;
+  width: 100%;
+}
+.modal .form-input:focus {
+  border-color: var(--accent) !important;
+}
+.modal-actions .btn {
+  padding: 0.625rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+}
+.modal-actions .btn--secondary {
+  background: var(--bg-tertiary) !important;
+  color: var(--hover-text) !important;
+}
+.modal-actions .btn--secondary:hover {
+  background: var(--nav-label) !important;
+}
+.modal-actions .btn--primary {
+  background: var(--accent) !important;
+  color: white !important;
+}
+.modal-actions .btn--primary:hover {
+  background: var(--accent) !important;
+}
+/* Modal */
+/* Global modal styles (not scoped to work with CSS variables) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal {
+  background: var(--bg-secondary) !important;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
 </style>

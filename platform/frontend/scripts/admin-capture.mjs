@@ -164,6 +164,16 @@ async function main() {
     await view.waitFor({ timeout: 15000 })
     await view.click()
     await page.locator('#user-details-title').waitFor({ timeout: 15000 })
+    // A dialog that renders without its overlay rules still has a visible title,
+    // which is how an unstyled modal passed this check once. Require the overlay
+    // to actually cover the viewport.
+    const overlay = page.locator('.modal-overlay').first()
+    await overlay.waitFor({ timeout: 15000 })
+    const box = await overlay.boundingBox()
+    const viewport = page.viewportSize()
+    if (!box || !viewport || box.width < viewport.width * 0.8 || box.height < viewport.height * 0.8) {
+      throw new Error(`modal overlay does not cover the viewport: ${JSON.stringify(box)}`)
+    }
     await page.waitForTimeout(600)
     await page.screenshot({ path: path.join(OUT, 'user-details.png'), fullPage: true })
     results.push({ tab: 'user-details', status: 'ok' })
