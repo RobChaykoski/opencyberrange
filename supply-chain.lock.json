@@ -2545,7 +2545,7 @@
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
-      "sha256": "12b58b25c0f1e0ad5f5a7e8446e33f7a82624b32d6d6ec9eeb5e94a17e91a7e6"
+      "sha256": "480aab8aebdec452a0c7c87add111f0c1ebbb05040bd474e29c0b2187f6e6ee7"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
       "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"

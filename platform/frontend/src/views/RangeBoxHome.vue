@@ -66,6 +66,12 @@
           {{ selectedImageLabel }} is not installed on this server. Choose Kali or Ubuntu, or ask an administrator to build the image.
         </p>
 
+        <p v-if="line" class="rangebox-error" role="status" aria-live="polite">
+          {{ inLineLabel }}
+          <template v-if="line.admitted">Launching now…</template>
+          <button type="button" class="btn btn--secondary btn--sm" @click="leaveQueue">Leave the line</button>
+        </p>
+
         <p v-if="waiting" class="rangebox-error" role="status" aria-live="polite">
           All RangeBoxes are in use ({{ waiting.inUse }} of {{ waiting.max }}).
           <template v-if="waiting.seconds > 0">Trying again in {{ waiting.seconds }}s.</template>
@@ -205,6 +211,49 @@ const fetchStatus = async () => {
   }
 }
 
+// A refused launch can also mean "queue is full": the server answers 409 with
+// a place in line, and the page polls until it is this learner's turn.
+const line = ref(null)
+let queuePoll = null
+
+const clearQueuePoll = () => {
+  if (queuePoll) { clearInterval(queuePoll); queuePoll = null }
+}
+
+const leaveQueue = () => {
+  clearQueuePoll()
+  line.value = null
+  axios.delete('/rangebox/standalone/queue').catch(() => {})
+}
+
+const pollQueue = async () => {
+  try {
+    const { data } = await axios.get('/rangebox/standalone/queue')
+    line.value = data.queued ? data : null
+    if (data.queued && data.admitted) {
+      clearQueuePoll()
+      launch(true)
+    }
+  } catch { /* keep the last known place until the next poll */ }
+}
+
+const joinQueue = async () => {
+  try {
+    const { data } = await axios.post('/rangebox/standalone/queue')
+    line.value = data
+  } catch { /* fall through to polling: the GET reports the truth */ }
+  clearQueuePoll()
+  queuePoll = setInterval(pollQueue, 3000)
+}
+
+const inLineLabel = computed(() => {
+  if (!line.value) return ''
+  const minutes = Math.max(1, Math.ceil((line.value.eta_seconds || 0) / 60))
+  return line.value.position === 1
+    ? 'You are next in line.'
+    : `You are ${line.value.position} in line — about ${minutes} minute${minutes === 1 ? '' : 's'}.`
+})
+
 // A launch refused for capacity is not a dead end: the page counts down to the
 // next attempt, retries a couple of times, then leaves it to the learner.
 const waiting = ref(null)
@@ -269,6 +318,10 @@ const launch = async (isRetry = false) => {
     console.error('Failed to launch RangeBox:', error)
     loading.value = false
     status.value = 'not_found'
+    if (error.response?.status === 409 && error.response?.data?.detail?.queued) {
+      await joinQueue()
+      return
+    }
     if (error.response?.status === 503) {
       // Capacity, not a fault: count down and try again shortly.
       const detail = error.response?.data?.detail
@@ -376,6 +429,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   clearWaiting()
+  clearQueuePoll()
+  if (line.value) axios.delete('/rangebox/standalone/queue').catch(() => {})
   if (launchPoll) {
     clearInterval(launchPoll)
     launchPoll = null
