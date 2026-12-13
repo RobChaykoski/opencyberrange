@@ -16,6 +16,23 @@ can run safely and what belongs in an optional, isolated benchtop guide.
 Both domains use the same teaching pattern: map the bus or link, replay a
 legitimate message, abuse a trust boundary, then design and prove a control.
 
+## Separation from the non-terrestrial track
+
+The **automotive** pathway is CAN and vehicle systems: in-vehicle arbitration,
+diagnostic services, gateway segmentation, and the benchtop `vcan` shape. It
+stays that way.
+
+Space, air, and NTN systems are a **separate track** with its own slug (`ntn`),
+its own ladder, and its own competency split — see
+[`TRACK-NON-TERRESTRIAL-SECURITY.md`](TRACK-NON-TERRESTRIAL-SECURITY.md). The two
+do not share labs, levels, or contracts: a vehicle has a physical bus you can
+attach to; a spacecraft has a telemetry stream and a link. Keeping them in one
+pathway would let a single track carry two unrelated threat models, and the
+automotive benchtop guidance (`vcan`, adapters) has no meaning for NTN.
+
+Aerospace material in this page is the *framing* (NISTIR 8441, SPD-5, CCSDS);
+the labs live in the `ntn` track.
+
 ## Hosted-range constraint
 
 Hosted labs are unprivileged containers. They do not receive host kernel

@@ -56,8 +56,22 @@ list because it needs hardware.
 Automotive is about a vehicle on the ground with a CAN bus and a diagnostic
 port. This is about a system you cannot touch, whose only observable is a
 telemetry stream and whose control plane is a link. The evidence discipline is
-the same; the mental model, the failure modes, and the controls are not. Folding
-it into aerospace would let one track carry two unrelated threat models.
+the same; the mental model, the failure modes, the controls, and even the
+tooling are not.
+
+| | Automotive (`auto`) | Non-terrestrial (`ntn`) |
+|---|---|---|
+| Physical access | CAN bus, OBD-II, adapters | None; telemetry and a link |
+| Core artifact | Frame traces, arbitration IDs, UDS | Housekeeping stream, command interface |
+| Typical flaw | Weak arbitration/IDS, gateway over-trust | Unauthenticated command, replay, ground-segment authorisation |
+| Controls | Segmentation, allowlist IDS, rate limits | Command authentication, nonce windows, role checks, FDIR |
+| Hosted shape | `vcan` plus `can-utils` | A simulated bus, no RF |
+| Sharing | **None.** Separate slugs, labs, and contracts | |
+
+Folding NTN into the automotive pathway would let one track carry two unrelated
+threat models, and the automotive benchtop guidance has no meaning for a
+spacecraft. The two tracks may share the *grading* discipline — evidence, method,
+a control stated with its limits — but not content.
 
 ## Constraints
 
