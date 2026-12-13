@@ -10424,7 +10424,7 @@ Stop and remove the standalone RangeBox.
 
 **Standalone Rangebox Launch**
 
-Launch a standalone RangeBox (not tied to any lab session).
+Launch a standalone RangeBox (not tied to any lab session).  A learner arriving while the pool is full waits briefly for a slot instead of being refused outright: the capacity check runs again inside the spawn lock every second for up to CAPACITY_WAIT_SECONDS. That absorbs a class arriving together without inventing a scheduler or pre-warming containers.
 
 **Authentication:** OAuth2PasswordBearer
 
