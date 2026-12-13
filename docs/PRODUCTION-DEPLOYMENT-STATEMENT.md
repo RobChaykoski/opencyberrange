@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.54 deployment verification
+
+Production and development. RangeBox capacity is a bounded hold instead of an
+immediate refusal.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.54` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.54` on `4f68bb22` |
+| CI | all seven gates green on `4f68bb22` |
+| Rollback | `pre-v5.65.54` on production |
+| Live check | UI smoke at 5.65.54: 10 checks in chromium, firefox, and webkit, 0 failed |
+| Hold | `tests/test_rangebox_launch_wait.py`: a slot freeing mid-wait succeeds after two one-second retries; an exhausted wait returns 503 with `Retry-After: 5` and `{in_use, max, retry_after}`; a missing image still fails immediately with 409 |
+| Not tested on a live host | Filling the pool would spawn real containers on a shared host; `MAX_CONCURRENT_RANGEBOXES` is derived from free memory, so the fake-manager tests are the evidence |
+| Known gap | The lab launch still starts without a RangeBox when at capacity (`rangebox_disabled = True`) instead of waiting |
+
 ## 5.65.53 deployment verification
 
 Production and development. The users split finishes: the user-details modal is
