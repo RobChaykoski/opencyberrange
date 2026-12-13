@@ -52,6 +52,7 @@ records. OpenIAM is fetched separately as its own compose stack.
 | Network detection | Suricata, Zeek, Security Onion | SOC02/SOC03/SOC08 labs | Detection-control evidence | Sensor detection evidence | Clinical network monitoring evidence |
 | Full packet capture / NSM | Arkime | network-2-7 indexed session triage lab | Aggregate session evidence and links; no PCAP or payload (OpenGRC ADR 0060) | Sensor context | Clinical network investigation reference |
 | Web/VM scanning | OpenVAS, Nessus, Nikto, OWASP ZAP | Web application security labs, the ZAP scan planner, and `web-11-11-zap-baseline-triage` | Vulnerability-management control evidence | Web service exposure evidence | Clinical web app vulnerability evidence |
+| Source attack-surface inventory | OWASP Noir | Source-side endpoint inventory for the `web-11-1-api-inventory` extension and code-review labs; instructor demo by default | Endpoint inventory to bound a connector review | Route list for test harnesses | Route inventory for a clinical app review |
 | Asset ownership | Ralph, NetBox | Asset ownership report | Asset/control scope | Data-source ownership | Clinical asset ownership |
 | Endpoint compliance | Fleet | Endpoint compliance report | Control evidence | Collector posture | Clinical device posture |
 | Containers/Kubernetes | Docker, Kubernetes, Cilium, Calico, Istio | PLAT01/PLAT02/PLAT06/PLAT07/PLAT08 labs | SDLC and platform control evidence | Collector deployment | Clinical service platform evidence |

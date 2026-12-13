@@ -83,6 +83,33 @@ manifest, and a container-backed exercise):
 - `web-11-9-supply-chain-integrity`
 - `web-11-10-modern-appsec-capstone`
 
+## Source-side inventory (external)
+
+[**OWASP Noir**](https://owasp-noir.github.io/noir/) is an MIT-licensed SAST tool
+that reads source and extracts the endpoints an application exposes — paths,
+methods, parameters, headers, cookies, and the file behind each — including
+routes nobody documented. One binary covers 277 frameworks across 32 languages,
+and it exports OpenAPI, SARIF, JSON, or a Postman collection.
+
+- **Good fit:** `web-11-1-api-inventory` as an instructor demonstration of how a
+  real inventory is derived before the learner does it by hand, and
+  `web-11-2-api-bola-bfla` as the reason an inventory must include shadow
+  routes. It is also the source-side complement to the ZAP planner in
+  [`ZAP-SCAN-PLANNER.md`](ZAP-SCAN-PLANNER.md): Noir finds the routes, ZAP then
+  scans what no page links to.
+- **Teaching caveat:** a static inventory is an interpretation, not an observed
+  surface. It misses dynamic registration, feature-flagged routes, and
+  runtime-only endpoints, so the lab still requires the learner to confirm each
+  route against the running service. That gap is the lesson.
+- **Classroom rule:** run it against the pinned lab source or the platform's own
+  public tree, never against a learner's repository without consent. It makes
+  no network requests unless an LLM fallback is enabled; keep that off in a
+  lab, because source would leave the host.
+- **Licensing:** MIT, single binary, Docker image available. Safe to bundle with
+  the notice; reference-only for now, like the other external tools.
+- **Not an assessment path:** the graded artifact is the learner's own inventory
+  and evidence, not Noir's output.
+
 ## Validation
 
 `platform/backend/tests/test_modern_appsec_pathway.py` checks ordering,
