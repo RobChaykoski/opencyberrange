@@ -38,12 +38,12 @@ all.
 The MFA gate has blocked before/after verification for seven releases. Two small
 scripts close that gap on development, with no policy exemption:
 
-- **`scripts/admin-enroll.mjs`** logs in with a password, calls
+- **`platform/frontend/scripts/admin-enroll.mjs`** logs in with a password, calls
   `/auth/mfa/enroll` on the restricted session (the gate allows enrollment),
   computes the TOTP code, confirms it, then proves a TOTP login works. It writes
   `{ base_url, username, password, totp_secret }` to a file the operator chooses,
   outside the repository.
-- **`scripts/admin-capture.mjs`** logs in with a computed code (retrying across a
+- **`platform/frontend/scripts/admin-capture.mjs`** logs in with a computed code (retrying across a
   TOTP step boundary, because the server refuses a replayed step), injects the
   tokens, acknowledges the privacy dialog for the automation account, then opens
   each System sub-tab, waits for a panel-specific selector, and screenshots it.
