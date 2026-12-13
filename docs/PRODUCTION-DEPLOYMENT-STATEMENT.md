@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.45 deployment verification
+
+Production and development. Fourth `system` tab slice: backups extracted, and
+the software-integrity panel's missing `v-if` restored.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.45` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration in this release) |
+| Signed tag | `v5.65.45` on `5bc5cb21` |
+| CI | CI, Quality checks, CodeQL, Trivy, Image vulnerability scan, Scorecard, and Security delta review passed on `5bc5cb21` |
+| Rollback | `opencyberrange-backend:pre-v5.65.45`, `ocr-frontend:pre-v5.65.45` on production |
+| Live check | UI smoke on production at 5.65.45: 10 checks in each of chromium, firefox, and webkit, 0 failed |
+| Defect fixed | `AdminSystemSoftwarePanel` lost its `v-if` in 5.65.41, so the software-integrity view rendered under every System sub-tab from 5.65.41 to 5.65.44. The gate is present once in the deployed tag's `Admin.vue`; the panel now fetches only when Software is selected |
+| Panel verification | Nine component tests: list load with sizes, failed load, create-then-refresh, the download reason gate, a download with the reason, restore behind two confirmations, delete behind a confirmation, upload with `restore_now`, and the heatmap's cells, labels, and count. No live restore: a restore replaces the database, so the destructive paths were exercised in tests only. No before/after screenshot: both production administrators are MFA-gated |
+| Tests | 210 frontend tests pass; lint reports 0 errors; UI-string budget unchanged at 5937 with 31 moved strings recorded in the baseline |
+| Scope | Frontend only; `Admin.vue` 14,620 → 14,058 lines |
+| Deployed markup | The served `Admin-*.js` contains the backups panel's heatmap and upload strings; the tag checkout on both hosts is `v5.65.45` |
+
 ## 5.65.44 deployment verification
 
 Production and development. Third `system` tab slice: health and metrics are
