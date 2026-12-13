@@ -32,11 +32,19 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.52
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.52` | SWOCTS Cyber Range Release 5.65.52 | Completes the user-details modal: the element rules (`.user-*__*`, badges, stat cards, grid) were missing from the style lift. First release that ships the modal to production |
+
+Prepared 13 December 2026. See `docs/RELEASE-5.65.52-DELIVERABLES.md`.
+
 ## Release 5.65.51
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.51` | SWOCTS Cyber Range Release 5.65.51 | Fixes 5.65.50: `v-modal-dialog="requestClose()"` invoked the handler during render and closed the dialog immediately; it now passes the reference |
+| `v5.65.51` | SWOCTS Cyber Range Release 5.65.51 | **Development-only.** Fixes the self-closing dialog binding; superseded by 5.65.52, which completes the modal's styles |
 
 Prepared 13 December 2026. See `docs/RELEASE-5.65.51-DELIVERABLES.md`.
 
