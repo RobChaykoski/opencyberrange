@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.53 deployment verification
+
+Production and development. The users split finishes: the user-details modal is
+its own component. **5.65.49 through 5.65.52 were development-only**; each fixed
+a defect the previous one exposed, and this is the first release that ships the
+modal.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.53` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.53` on `e5939523` |
+| CI | all seven gates green on `e5939523` |
+| Rollback | `pre-v5.65.53` on production |
+| Live check | UI smoke at 5.65.53: 10 checks in chromium, firefox, and webkit, 0 failed |
+| Admin capture | Development: **9 of 9 surfaces** — 7 System sub-tabs, users table, details modal; the modal renders with its backdrop, badge row, four stat cards across, and the two-column Account / Active sessions grid |
+| Chain | 5.65.49 styles missing → 5.65.50 base rules → 5.65.51 `v-modal-dialog` invoked the handler and closed the dialog → 5.65.52 element rules → 5.65.53 `.modal.modal--xlarge` restores 1100 px |
+| Guards added | The capture requires the overlay to cover the viewport and screenshots it; a component test asserts the dialog does not emit `close` on render; `Admin.vue` 13,234 → 12,870 lines |
+
 ## 5.65.48 deployment verification
 
 Production and development. Seventh `system` tab slice: the shell, plus the

@@ -1,4 +1,4 @@
-﻿# Release tags
+# Release tags
 
 This page maps the tags in the repository to the release they actually
 represent. It exists because the history contains several naming eras.
@@ -36,9 +36,13 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 | Tag | Release | Status |
 |---|---|---|
-| \5.65.53\ | SWOCTS Cyber Range Release 5.65.53 | Completes the user-details modal: \.modal.modal--xlarge\ width. First release shipping the modal to production; 5.65.49 through 5.65.52 are development-only |
+| `v5.65.53` | SWOCTS Cyber Range Release 5.65.53 | Completes the user-details modal: `.modal.modal--xlarge` width. First release shipping the modal to production; 5.65.49 through 5.65.52 are development-only |
 
-Prepared 13 December 2026. See \docs/RELEASE-5.65.53-DELIVERABLES.md\.
+Prepared 13 December 2026. See `docs/RELEASE-5.65.53-DELIVERABLES.md`.
+
+Deployed to development and production on 13 December 2026. No database
+migration; Alembic remains `0081_webauthn`. Production rollback images are
+`pre-v5.65.53`.
 
 ## Release 5.65.52
 
