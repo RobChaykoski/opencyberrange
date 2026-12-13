@@ -8,6 +8,12 @@ satellite access — rather than vehicle systems.
 Proposed slug: `ntn`. Working title for learners: **Non-Terrestrial Systems
 Security**.
 
+Lab slugs follow the **catalogue convention** — `{track}-{level}-{n}-{name}`, as
+`osint-1-1-public-footprint` and `linux-2-1` do — so this track uses
+`ntn-1-1-bus-telemetry-and-commands` through `ntn-4-2-…`. The `AUTO-01` style in
+the automotive pathway table is a planning label, not a catalogue slug; automotive
+slugs are assigned at build time like every other lab. Decided 13 December 2026.
+
 ## Scope
 
 | In scope | Out of scope |

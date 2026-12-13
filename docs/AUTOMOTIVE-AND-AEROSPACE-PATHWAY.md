@@ -20,7 +20,8 @@ legitimate message, abuse a trust boundary, then design and prove a control.
 
 The **automotive** pathway is CAN and vehicle systems: in-vehicle arbitration,
 diagnostic services, gateway segmentation, and the benchtop `vcan` shape. It
-stays that way.
+stays that way. `AUTO-01` and the rest are planning labels for this table, not
+catalogue slugs; a built lab takes the usual `{track}-{level}-{n}-{name}` form.
 
 Space, air, and NTN systems are a **separate track** with its own slug (`ntn`),
 its own ladder, and its own competency split — see
