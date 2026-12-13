@@ -1770,6 +1770,9 @@
     "platform/frontend/src/components/AdminSystemSoftwarePanel.vue": {
       "sha256": "86a6b02da82b856922c7052a78376635e9e40a39c287744a6b4282198598d8f1"
     },
+    "platform/frontend/src/components/AdminSystemStressPanel.vue": {
+      "sha256": "84993e04315d7a370e167b644c63991da631d129829d8c6ca1083e167169f1a5"
+    },
     "platform/frontend/src/components/AdminUserEditModal.vue": {
       "sha256": "28e26cfda317695627e03df763ff58a467f53d7bcead0be709aa2bb8f44f34a4"
     },
@@ -2033,6 +2036,9 @@
     },
     "platform/frontend/src/components/__tests__/AdminSystemMetricsPanel.test.js": {
       "sha256": "b8078f02313a060679712c5e948f5d8845b1ad6b576a7961a97e42c58dfa911a"
+    },
+    "platform/frontend/src/components/__tests__/AdminSystemStressPanel.test.js": {
+      "sha256": "0b3bb833c4d05c763a3361f5735430ce4f2ea9c49ad51ad4f9a598d1194b99b5"
     },
     "platform/frontend/src/components/__tests__/AdminUserEditModal.test.js": {
       "sha256": "d3e5aec13811baf634cca45774e055b37ca8f6842a560ab8cf6888d27439584e"
@@ -2410,7 +2416,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "4ff57cf64d3708a293f7171bac30a94ce7015971afbd2d93d42974633430bf51"
+      "sha256": "dba14126d8f7b3706ca3075234acba7a5e844a940287c4e2852ad31d1b6ae211"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
