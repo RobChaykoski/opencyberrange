@@ -662,6 +662,9 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/rangebox/capacity` | Rangebox Capacity | OAuth2PasswordBearer |
 | `DELETE` | `/api/rangebox/standalone/destroy` | Standalone Rangebox Destroy | OAuth2PasswordBearer |
 | `POST` | `/api/rangebox/standalone/launch` | Standalone Rangebox Launch | OAuth2PasswordBearer |
+| `DELETE` | `/api/rangebox/standalone/queue` | Standalone Queue Leave | OAuth2PasswordBearer |
+| `GET` | `/api/rangebox/standalone/queue` | Standalone Queue Status | OAuth2PasswordBearer |
+| `POST` | `/api/rangebox/standalone/queue` | Standalone Queue Join | OAuth2PasswordBearer |
 | `GET` | `/api/rangebox/standalone/status` | Standalone Rangebox Status | OAuth2PasswordBearer |
 | `GET` | `/api/rangebox/transport` | Rangebox Transport | OAuth2PasswordBearer |
 | `POST` | `/api/rangebox/ws-ticket` | Get Ws Ticket | OAuth2PasswordBearer |
@@ -10438,6 +10441,42 @@ Launch a standalone RangeBox (not tied to any lab session).  A learner arriving 
 
 - `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
+
+### `DELETE /api/rangebox/standalone/queue`
+
+**Standalone Queue Leave**
+
+Leave the line: closing the page, or giving up.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `GET /api/rangebox/standalone/queue`
+
+**Standalone Queue Status**
+
+This learner's place in the launch line, if any.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `POST /api/rangebox/standalone/queue`
+
+**Standalone Queue Join**
+
+Take a place in the launch line. Refused when the line is full.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
 
 ### `GET /api/rangebox/standalone/status`
 

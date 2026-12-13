@@ -8284,7 +8284,7 @@
   "info": {
     "description": "Cybersecurity training platform, powered by OpenCyberRange.",
     "title": "SWOCTS Cyber Range",
-    "version": "5.65.54"
+    "version": "5.65.55"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -33596,6 +33596,77 @@
           }
         ],
         "summary": "Standalone Rangebox Launch",
+        "tags": [
+          "RangeBox"
+        ]
+      }
+    },
+    "/api/rangebox/standalone/queue": {
+      "delete": {
+        "description": "Leave the line: closing the page, or giving up.",
+        "operationId": "standalone_queue_leave_api_rangebox_standalone_queue_delete",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Standalone Queue Leave",
+        "tags": [
+          "RangeBox"
+        ]
+      },
+      "get": {
+        "description": "This learner's place in the launch line, if any.",
+        "operationId": "standalone_queue_status_api_rangebox_standalone_queue_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Standalone Queue Status",
+        "tags": [
+          "RangeBox"
+        ]
+      },
+      "post": {
+        "description": "Take a place in the launch line. Refused when the line is full.",
+        "operationId": "standalone_queue_join_api_rangebox_standalone_queue_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Standalone Queue Join",
         "tags": [
           "RangeBox"
         ]

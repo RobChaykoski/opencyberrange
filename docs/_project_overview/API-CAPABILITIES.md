@@ -1,17 +1,17 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-13T22:10:30+00:00.
+Generated from the live FastAPI application on 2026-12-13T22:43:11+00:00.
 
 | Item | Value |
 |---|---|
-| Product | SWOCTS Cyber Range Release 5.65.54 (Powered by OpenCyberRange) |
-| Platform version | `5.65.54` |
+| Product | SWOCTS Cyber Range Release 5.65.55 (Powered by OpenCyberRange) |
+| Platform version | `5.65.55` |
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
-| API version | `5.65.54` |
-| Paths | 551 |
-| Operations | 615 |
-| Methods | DELETE 37, GET 322, PATCH 7, POST 215, PUT 34 |
+| API version | `5.65.55` |
+| Paths | 552 |
+| Operations | 618 |
+| Methods | DELETE 38, GET 323, PATCH 7, POST 216, PUT 34 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -821,6 +821,9 @@ share with an integrator.
 | GET | `/api/rangebox/capacity` | Rangebox Capacity | OAuth2PasswordBearer |
 | DELETE | `/api/rangebox/standalone/destroy` | Standalone Rangebox Destroy | OAuth2PasswordBearer |
 | POST | `/api/rangebox/standalone/launch` | Standalone Rangebox Launch | OAuth2PasswordBearer |
+| DELETE | `/api/rangebox/standalone/queue` | Standalone Queue Leave | OAuth2PasswordBearer |
+| GET | `/api/rangebox/standalone/queue` | Standalone Queue Status | OAuth2PasswordBearer |
+| POST | `/api/rangebox/standalone/queue` | Standalone Queue Join | OAuth2PasswordBearer |
 | GET | `/api/rangebox/standalone/status` | Standalone Rangebox Status | OAuth2PasswordBearer |
 | GET | `/api/rangebox/transport` | Rangebox Transport | OAuth2PasswordBearer |
 | POST | `/api/rangebox/ws-ticket` | Get Ws Ticket | OAuth2PasswordBearer |
@@ -1572,6 +1575,9 @@ the application and are documented here for completeness.
 | GET | /api/rangebox/capacity | Rangebox Capacity | OAuth2PasswordBearer |
 | DELETE | /api/rangebox/standalone/destroy | Standalone Rangebox Destroy | OAuth2PasswordBearer |
 | POST | /api/rangebox/standalone/launch | Standalone Rangebox Launch | OAuth2PasswordBearer |
+| DELETE | /api/rangebox/standalone/queue | Standalone Queue Leave | OAuth2PasswordBearer |
+| GET | /api/rangebox/standalone/queue | Standalone Queue Status | OAuth2PasswordBearer |
+| POST | /api/rangebox/standalone/queue | Standalone Queue Join | OAuth2PasswordBearer |
 | GET | /api/rangebox/standalone/status | Standalone Rangebox Status | OAuth2PasswordBearer |
 | GET | /api/rangebox/transport | Rangebox Transport | OAuth2PasswordBearer |
 | POST | /api/rangebox/ws-ticket | Get Ws Ticket | OAuth2PasswordBearer |
