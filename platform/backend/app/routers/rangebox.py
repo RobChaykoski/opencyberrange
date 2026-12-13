@@ -22,6 +22,11 @@ from app.services.docker_manager import DockerManager, RangeBoxCapacityError, Ra
 from app.services.network_validation import require_ip_literal
 from app.ratelimit import create_limiter, user_or_ip_key
 
+# A learner arriving while the pool is full waits for a slot rather than being
+# refused outright. The wait is bounded and the refusal is truthful: 503 with
+# Retry-After and the current usage, so the page can count down.
+CAPACITY_WAIT_SECONDS = 20
+CAPACITY_RETRY_AFTER_SECONDS = 5
 logger = logging.getLogger(__name__)
 router = APIRouter()
 limiter = create_limiter()
@@ -226,23 +231,42 @@ async def standalone_rangebox_launch(
     current_user: User = Depends(get_current_active_user),
     image: str = Query(default=None, description="Image shorthand: 'kali', 'ubuntu', or 'remnux'"),
 ):
-    """Launch a standalone RangeBox (not tied to any lab session)."""
-    try:
-        with rangebox_spawn_lock():
-            result = docker_manager.spawn_standalone_rangebox(current_user.id, image=image, username=current_user.username)
-    except RangeBoxCapacityError as e:
-        raise HTTPException(
-            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail=str(e),
-        )
-    except RangeBoxImageUnavailableError as e:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail=(
-                f"{e}. An administrator must build it on this server before "
-                "it can be used."
-            ),
-        )
+    """Launch a standalone RangeBox (not tied to any lab session).
+
+    A learner arriving while the pool is full waits briefly for a slot instead
+    of being refused outright: the capacity check runs again inside the spawn
+    lock every second for up to CAPACITY_WAIT_SECONDS. That absorbs a class
+    arriving together without inventing a scheduler or pre-warming containers.
+    """
+    deadline = time.monotonic() + CAPACITY_WAIT_SECONDS
+    while True:
+        try:
+            with rangebox_spawn_lock():
+                result = docker_manager.spawn_standalone_rangebox(current_user.id, image=image, username=current_user.username)
+            break
+        except RangeBoxCapacityError as e:
+            if time.monotonic() >= deadline:
+                running = docker_manager._count_running_rangeboxes()
+                maximum = docker_manager.MAX_CONCURRENT_RANGEBOXES
+                raise HTTPException(
+                    status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                    detail={
+                        "message": str(e),
+                        "in_use": running,
+                        "max": maximum,
+                        "retry_after": CAPACITY_RETRY_AFTER_SECONDS,
+                    },
+                    headers={"Retry-After": str(CAPACITY_RETRY_AFTER_SECONDS)},
+                )
+            await asyncio.sleep(1.0)
+        except RangeBoxImageUnavailableError as e:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail=(
+                    f"{e}. An administrator must build it on this server before "
+                    "it can be used."
+                ),
+            )
     if result is None:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

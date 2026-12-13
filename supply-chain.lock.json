@@ -1027,7 +1027,7 @@
       "sha256": "cd1eecc12625351c0470121bf7497f4d7d050be75a5fd4cceadf372cab99aeec"
     },
     "platform/backend/app/routers/rangebox.py": {
-      "sha256": "175a2226a60b47574c7b054684f0ef1ba3ddec1c1450dca933317e9411307581"
+      "sha256": "1fb9d295f2918a15e25af9aba7b3cec158ec0e9c5eed2cb5ef2728962e29b16b"
     },
     "platform/backend/app/routers/ransomware_activity.py": {
       "sha256": "6a6b44a15362803819b85fb8d8f537f93f1d414c2e7ef50dad082ca4f6115655"
@@ -2542,7 +2542,7 @@
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
-      "sha256": "9c6aebc98f482fdcf887b2390da4fd5846d3872e6ac2e652644ef4f1df411a8a"
+      "sha256": "12b58b25c0f1e0ad5f5a7e8446e33f7a82624b32d6d6ec9eeb5e94a17e91a7e6"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
       "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"

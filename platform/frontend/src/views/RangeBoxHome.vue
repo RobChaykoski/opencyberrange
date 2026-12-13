@@ -66,6 +66,13 @@
           {{ selectedImageLabel }} is not installed on this server. Choose Kali or Ubuntu, or ask an administrator to build the image.
         </p>
 
+        <p v-if="waiting" class="rangebox-error" role="status" aria-live="polite">
+          All RangeBoxes are in use ({{ waiting.inUse }} of {{ waiting.max }}).
+          <template v-if="waiting.seconds > 0">Trying again in {{ waiting.seconds }}s.</template>
+          <template v-else>Ready to try again.</template>
+          <button type="button" class="btn btn--secondary btn--sm" @click="retryNow">Try now</button>
+        </p>
+
         <div class="rangebox-card__actions">
           <button
             type="button"
@@ -198,7 +205,44 @@ const fetchStatus = async () => {
   }
 }
 
-const launch = async () => {
+// A launch refused for capacity is not a dead end: the page counts down to the
+// next attempt, retries a couple of times, then leaves it to the learner.
+const waiting = ref(null)
+let waitTimer = null
+let waitAttempts = 0
+
+const clearWaiting = () => {
+  if (waitTimer) { clearInterval(waitTimer); waitTimer = null }
+  waiting.value = null
+}
+
+const startWaiting = (info) => {
+  clearWaiting()
+  const seconds = Math.max(1, Number(info.retry_after) || 5)
+  waiting.value = {
+    seconds,
+    inUse: info.in_use ?? capacity.value.running,
+    max: info.max ?? capacity.value.max,
+  }
+  waitTimer = setInterval(() => {
+    if (!waiting.value) return
+    waiting.value.seconds -= 1
+    if (waiting.value.seconds > 0) return
+    const retry = waitAttempts < 3
+    clearWaiting()
+    if (retry) launch(true)
+  }, 1000)
+}
+
+const retryNow = () => {
+  waitAttempts = 0
+  clearWaiting()
+  launch(true)
+}
+
+const launch = async (isRetry = false) => {
+  if (!isRetry) waitAttempts = 0
+  waitAttempts += isRetry ? 1 : 0
   loading.value = true
   errorMessage.value = ''
   status.value = 'starting'
@@ -223,8 +267,14 @@ const launch = async () => {
     }, 2000)
   } catch (error) {
     console.error('Failed to launch RangeBox:', error)
-    status.value = 'not_found'
     loading.value = false
+    status.value = 'not_found'
+    if (error.response?.status === 503) {
+      // Capacity, not a fault: count down and try again shortly.
+      const detail = error.response?.data?.detail
+      startWaiting(typeof detail === 'object' && detail ? detail : {})
+      return
+    }
     // Show the server's actual reason. The old generic "pool may be full"
     // text hid missing images and other configuration faults.
     errorMessage.value = error.response?.data?.detail
@@ -296,14 +346,13 @@ const capacityClass = computed(() => {
 const primaryDisabled = computed(() =>
   loading.value
   || status.value === 'starting'
-  || (!capacity.value.available && status.value !== 'running')
   || (!selectedImageAvailable.value && status.value !== 'running')
 )
 
 const primaryButtonClass = computed(() => {
   if (status.value === 'running') return 'btn--stop'
   if (!selectedImageAvailable.value) return 'btn--disabled'
-  return capacity.value.available ? 'btn--rangebox' : 'btn--disabled'
+  return 'btn--rangebox'
 })
 
 const primaryButtonLabel = computed(() => {
@@ -326,6 +375,7 @@ onMounted(() => {
 })
 
 onUnmounted(() => {
+  clearWaiting()
   if (launchPoll) {
     clearInterval(launchPoll)
     launchPoll = null
