@@ -9,6 +9,7 @@ so the VNC server inside the container needs no password.
 import asyncio
 import json
 import logging
+import time
 import urllib.error
 import urllib.request
 

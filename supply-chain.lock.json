@@ -1027,7 +1027,7 @@
       "sha256": "cd1eecc12625351c0470121bf7497f4d7d050be75a5fd4cceadf372cab99aeec"
     },
     "platform/backend/app/routers/rangebox.py": {
-      "sha256": "1fb9d295f2918a15e25af9aba7b3cec158ec0e9c5eed2cb5ef2728962e29b16b"
+      "sha256": "fe0b031078fecee80f7438e5d5e03f173c35633a4dcc86f33af196e935af5599"
     },
     "platform/backend/app/routers/ransomware_activity.py": {
       "sha256": "6a6b44a15362803819b85fb8d8f537f93f1d414c2e7ef50dad082ca4f6115655"
