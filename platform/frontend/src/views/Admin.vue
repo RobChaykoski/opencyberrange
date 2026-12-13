@@ -2352,160 +2352,8 @@
           <!-- ===================== SOFTWARE INTEGRITY SUB-TAB ===================== -->
           <AdminSystemSoftwarePanel v-if="systemSubTab === 'software'" />
 
-          <!-- ===================== TESTER SUB-TAB ===================== -->
-          <div v-if="systemSubTab === 'tester'">
-            <div class="panel-header">
-              <h3 class="section-title">Exercise Tester</h3>
-            </div>
-
-          <!-- Controls row: filters + actions -->
-          <div class="tester-controls">
-            <div class="tester-filters">
-              <div class="tester-filter-row">
-                <select v-model="testerTrackFilter" class="form-select tester-track-select">
-                  <option value="">All Tracks</option>
-                  <option v-for="track in testerTracks" :key="track" :value="track">{{ track }}</option>
-                </select>
-                <select v-model="testerCategoryFilter" class="form-select tester-category-select">
-                  <option value="">All Categories</option>
-                  <option v-for="cat in testerCategories" :key="cat" :value="cat">{{ cat }}</option>
-                </select>
-                <select v-model="testerCourseFilter" class="form-select tester-course-select">
-                  <option value="">All Courses</option>
-                  <option v-for="course in testerCourses" :key="course.id" :value="course.id">{{ course.code }} - {{ course.name }}</option>
-                </select>
-                <select v-model="testerStatusFilter" class="form-select tester-status-select">
-                  <option value="">All Results</option>
-                  <option value="ok">Passed</option>
-                  <option value="warning">Warning</option>
-                  <option value="failed">Failed</option>
-                  <option value="untested">Untested</option>
-                </select>
-                <input
-                  v-model="testerSearchQuery"
-                  type="text"
-                  class="form-input tester-search"
-                  placeholder="Search labs..."
-                />
-                <span class="tester-selection-count">{{ testerLabSelection.filter(s => searchedTesterLabs.some(l => l.slug === s)).length }} selected</span>
-              </div>
-
-              <!-- Results summary bar -->
-              <div v-if="Object.keys(testerResults).length" class="tester-results-summary">
-                <span class="tester-summary-item tester-summary-item--ok" :title="testerSummaryPassed + ' passed'">
-                  <span class="tester-status-dot tester-status-dot--ok"></span> {{ testerSummaryPassed }} passed
-                </span>
-                <span v-if="testerSummaryWarned" class="tester-summary-item tester-summary-item--warning" :title="testerSummaryWarned + ' warnings'">
-                  <span class="tester-status-dot tester-status-dot--warning"></span> {{ testerSummaryWarned }} warning{{ testerSummaryWarned !== 1 ? 's' : '' }}
-                </span>
-                <span v-if="testerSummaryFailed" class="tester-summary-item tester-summary-item--error" :title="testerSummaryFailed + ' failed'">
-                  <span class="tester-status-dot tester-status-dot--error"></span> {{ testerSummaryFailed }} failed
-                </span>
-                <span class="tester-summary-item tester-summary-item--total">{{ Object.keys(testerResults).length }}/{{ testerLabList.length }} tested</span>
-              </div>
-
-              <!-- Checkbox lab picker -->
-              <div class="tester-lab-picker">
-                <template v-for="(lab, idx) in searchedTesterLabs" :key="lab.slug">
-                  <div
-                    v-if="testerCourseFilter && lab.week != null && (idx === 0 || searchedTesterLabs[idx - 1].week !== lab.week)"
-                    class="tester-week-divider"
-                  >Week {{ lab.week }}</div>
-                  <label
-                    class="tester-lab-item"
-                    :class="[
-                      testerLabSelection.includes(lab.slug) ? 'tester-lab-item--selected' : '',
-                      testerResults[lab.slug] ? 'tester-lab-item--' + testerResults[lab.slug].status : ''
-                    ]"
-                  >
-                    <input
-                      type="checkbox"
-                      :value="lab.slug"
-                      v-model="testerLabSelection"
-                      class="tester-lab-checkbox"
-                    />
-                    <span
-                      v-if="testerResults[lab.slug]"
-                      class="tester-status-dot"
-                      :class="'tester-status-dot--' + testerResults[lab.slug].status"
-                      :title="testerResults[lab.slug].status.toUpperCase() + ' - ' + (testerResults[lab.slug].date || '')"
-                    ></span>
-                    <span class="tester-lab-name">{{ lab.name }}</span>
-                    <button
-                      v-if="testerResults[lab.slug]"
-                      type="button"
-                      class="tester-badge tester-badge--report"
-                      :class="'tester-badge--report-' + testerResults[lab.slug].status"
-                      :title="'View report (' + testerResults[lab.slug].status + ')'"
-                      :aria-label="'View test report for ' + lab.name + ' (' + testerResults[lab.slug].status + ')'"
-                      @click.stop="generateTestReport(lab.slug)"
-                    >Report</button>
-                    <span v-if="lab.has_test_steps" class="tester-badge tester-badge--test" title="Has test steps">T</span>
-                    <span v-if="lab.has_flag" class="tester-badge tester-badge--flag" title="Has flag hash">F</span>
-                    <span class="tester-lab-track">{{ lab.track }}</span>
-                  </label>
-                </template>
-                <div v-if="!searchedTesterLabs.length" class="tester-lab-empty">
-                  No labs match your filters
-                </div>
-              </div>
-            </div>
-
-            <div class="tester-actions">
-              <button @click="runExerciseTest" class="btn btn--primary btn--sm" :disabled="testerRunning || testerLabSelection.length === 0">
-                {{ testerRunning ? 'Testing...' : 'Run Selected' }}
-              </button>
-              <button v-if="testerRunning" @click="cancelExerciseTest" class="btn btn--danger btn--sm" :disabled="testerCancelling">
-                {{ testerCancelling ? 'Cancelling...' : 'Cancel' }}
-              </button>
-              <button @click="testerLabSelection = searchedTesterLabs.map(l => l.slug)" class="btn btn--secondary btn--sm" :disabled="testerRunning">
-                Select All
-              </button>
-              <button @click="testerLabSelection = []" class="btn btn--secondary btn--sm" :disabled="testerRunning">
-                Deselect
-              </button>
-              <button @click="clearTesterResults" class="btn btn--secondary btn--sm" :disabled="testerRunning">
-                Clear Output
-              </button>
-            </div>
-          </div>
-
-          <!-- Terminal -->
-          <div class="diagnostics-terminal">
-            <div class="diagnostics-terminal-header">
-              <span class="diagnostics-terminal-dot" :class="{ 'diagnostics-terminal-dot--active': testerRunning }"></span>
-              <span class="diagnostics-terminal-label">ocr-exercise-tester</span>
-              <template v-if="testerRunning && testerProgress.total > 0">
-                <span class="tester-progress-text">{{ testerProgress.current }}/{{ testerProgress.total }}</span>
-                <div class="tester-progress-bar">
-                  <div class="tester-progress-fill" :style="{ width: testerProgress.pct + '%' }"></div>
-                </div>
-                <span class="tester-progress-pct">{{ testerProgress.pct }}%</span>
-              </template>
-            </div>
-            <div class="diagnostics-terminal-body" ref="testerTerminalRef" style="max-height: 600px;">
-              <div v-if="!testerSections.length && !testerRunning" class="diagnostics-empty">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
-                </svg>
-                <p>Select labs and click <strong>Run Tests</strong> to validate exercises end-to-end.</p>
-              </div>
-
-              <template v-for="(section, sIdx) in testerSections" :key="section.test_key">
-                <div class="diagnostics-section-header">-- {{ section.name }} --</div>
-                <div v-for="(line, lIdx) in section.lines" :key="sIdx + '-' + lIdx" class="diagnostics-line">
-                  <span class="diagnostics-line-time">{{ line.timestamp }}</span>
-                  <span class="diagnostics-line-level" :class="'diagnostics-level--' + line.level">
-                    [{{ line.level === 'ok' ? 'PASS' : line.level === 'error' ? 'FAIL' : line.level === 'warning' ? 'WARN' : 'INFO' }}]
-                  </span>
-                  <span class="diagnostics-line-msg">{{ line.message }}</span>
-                </div>
-              </template>
-
-              <div v-if="testerRunning" class="diagnostics-cursor">_</div>
-            </div>
-          </div>
-          </div>
+          <!-- Exercise Tester Sub-tab -->
+          <AdminSystemTesterPanel v-if="systemSubTab === 'tester'" />
 
           <!-- Stress Tester Sub-tab -->
           <AdminSystemStressPanel
@@ -3482,6 +3330,7 @@ import AdminSystemHealthPanel from '../components/AdminSystemHealthPanel.vue'
 import AdminSystemMetricsPanel from '../components/AdminSystemMetricsPanel.vue'
 import AdminSystemBackupsPanel from '../components/AdminSystemBackupsPanel.vue'
 import AdminSystemStressPanel from '../components/AdminSystemStressPanel.vue'
+import AdminSystemTesterPanel from '../components/AdminSystemTesterPanel.vue'
 import ConfirmDialog from '../components/ConfirmDialog.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import { formatDate, getUserTimeZone } from '../utils/timezone'
@@ -3497,6 +3346,7 @@ import axios from '../api/axios'
 import { useModules } from '../composables/useModules'
 import { usePrivacy } from '../composables/usePrivacy'
 import { useReleaseCheck } from '../composables/useReleaseCheck'
+import { useExerciseTester } from '../composables/useExerciseTester'
 
 // Admin tabs and side panels load on demand. Keeping them out of the initial
 // admin chunk is the difference between a usable console on a laptop and a
@@ -4579,82 +4429,27 @@ const importLevelOptions = computed(() => {
 })
 
 // â”€â”€ Exercise Tester state â”€â”€
-const testerLabList = ref([])
-const testerTracks = ref([])
-const testerCategories = ref([])
-const testerLabSelection = ref([])
-const testerTrackFilter = ref('')
-const testerCategoryFilter = ref('')
-const testerCourseFilter = ref('')
-const testerCourses = ref([])
-const testerSearchQuery = ref('')
-const testerStatusFilter = ref('')
-const testerRunning = ref(false)
-const testerCancelling = ref(false)
-const testerSections = ref([])
-const testerComplete = ref(null)
-const testerTerminalRef = ref(null)
-const testerResults = ref({})  // slug â†’ { status, date, labName, category, duration, sections }
-const testerRunId = ref(null)
-const quickTestSlug = ref(null)
+// The exercise tester is one run with two views: this page renders the inline
+// quick-test row, and AdminSystemTesterPanel renders the panel. Both read the
+// shared run from useExerciseTester; the parent aliases the names the row uses.
+const {
+    running: testerRunning,
+    cancelling: testerCancelling,
+    sections: testerSections,
+    progress: testerProgress,
+    quickTestSlug,
+    startQuickRun: runQuickTest,
+    cancel: cancelExerciseTest,
+    checkActive: checkActiveTestRun,
+    fetchResults: fetchTesterResults,
+    results: testerResults,
+    registerTerminal: registerTesterTerminal,
+    unregisterTerminal: unregisterTesterTerminal,
+    setNotifier: setTesterNotifier,
+    stopPolling: stopTesterPolling,
+} = useExerciseTester()
+
 const quickTestTerminalRef = ref(null)
-// (testerAbortController removed — polling-based now, no fetch to abort)
-
-// Progress tracking
-const testerProgressCurrent = ref(0)   // labs completed so far
-const testerProgressTotal = ref(0)     // total labs in this run
-const testerProgressStarted = ref(0)   // Date.now() when run started
-const testerLabDurations = ref([])     // durations of completed labs (seconds)
-
-const testerProgress = computed(() => {
-  const current = testerProgressCurrent.value
-  const total = testerProgressTotal.value
-  if (!total) return { current: 0, total: 0, pct: 0 }
-  const pct = Math.round((current / total) * 100)
-  return { current, total, pct }
-})
-
-const filteredTesterLabs = computed(() => {
-  let labs = testerLabList.value
-  if (testerTrackFilter.value) labs = labs.filter(l => l.track === testerTrackFilter.value)
-  if (testerCategoryFilter.value) labs = labs.filter(l => l.category === testerCategoryFilter.value)
-  if (testerCourseFilter.value) {
-    const cid = Number(testerCourseFilter.value)
-    labs = labs.filter(l => l.courses && l.courses.some(c => c.id === cid))
-  }
-  return labs
-})
-
-const testerSummaryPassed = computed(() =>
-  Object.values(testerResults.value).filter(r => r.status === 'ok').length
-)
-const testerSummaryWarned = computed(() =>
-  Object.values(testerResults.value).filter(r => r.status === 'warning').length
-)
-const testerSummaryFailed = computed(() =>
-  Object.values(testerResults.value).filter(r => r.status === 'error' || r.status === 'cancelled').length
-)
-
-const searchedTesterLabs = computed(() => {
-  let labs = filteredTesterLabs.value
-  const sf = testerStatusFilter.value
-  if (sf === 'ok') labs = labs.filter(l => testerResults.value[l.slug]?.status === 'ok')
-  else if (sf === 'warning') labs = labs.filter(l => testerResults.value[l.slug]?.status === 'warning')
-  else if (sf === 'failed') labs = labs.filter(l => testerResults.value[l.slug]?.status === 'error' || testerResults.value[l.slug]?.status === 'cancelled')
-  else if (sf === 'untested') labs = labs.filter(l => !testerResults.value[l.slug])
-  const q = testerSearchQuery.value.toLowerCase().trim()
-  if (q) labs = labs.filter(l => l.name.toLowerCase().includes(q) || l.slug.toLowerCase().includes(q))
-  // Sort by week when a course filter is active
-  if (testerCourseFilter.value) {
-    labs = [...labs].sort((a, b) => (a.week ?? 999) - (b.week ?? 999))
-  }
-  return labs
-})
-
-// Clear lab selections when filters change so hidden checked labs don't silently run
-watch([testerStatusFilter, testerTrackFilter, testerCategoryFilter, testerCourseFilter], () => {
-  testerLabSelection.value = []
-})
 
 // Container logs state
 const sessionLogs = ref({})
@@ -5325,263 +5120,6 @@ const dashboardHealthTip = computed(() => {
 
 // â”€â”€ Exercise Tester functions â”€â”€
 
-const fetchTesterLabs = async () => {
-  try {
-    const { data } = await axios.get('/admin/exercise-test/labs')
-    testerLabList.value = data
-    const tracks = new Set(data.map(l => l.track).filter(Boolean))
-    testerTracks.value = [...tracks].sort()
-    const cats = new Set(data.map(l => l.category).filter(Boolean))
-    testerCategories.value = [...cats].sort()
-    // Extract unique courses from lab data
-    const courseMap = {}
-    for (const lab of data) {
-      for (const c of (lab.courses || [])) {
-        courseMap[c.id] = c
-      }
-    }
-    testerCourses.value = Object.values(courseMap).sort((a, b) => a.name.localeCompare(b.name))
-  } catch {}
-}
-
-const fetchTesterResults = async () => {
-  // Editions without the exercise tester do not ship these routes, so calling
-  // them 404s on every visit and leaves the panel dead. The backend already
-  // reports availability; ask it instead of guessing.
-  if (!exerciseTester.value) return
-  try {
-    const { data } = await axios.get('/admin/exercise-test/results')
-    // Always apply DB results so status badges stay current after re-tests
-    const merged = { ...testerResults.value }
-    for (const [slug, result] of Object.entries(data)) {
-      merged[slug] = result
-    }
-    testerResults.value = merged
-  } catch {}
-}
-
-const clearTesterResults = async () => {
-  testerSections.value = []
-  testerComplete.value = null
-  testerResults.value = {}
-  // Also clear from backend
-  if (!exerciseTester.value) return
-  try { await axios.delete('/admin/exercise-test/results') } catch {}
-}
-
-const runExerciseTestAll = () => {
-  testerLabSelection.value = searchedTesterLabs.value.map(l => l.slug)
-  nextTick(() => runExerciseTest())
-}
-
-let _testerPollTimer = null
-
-const _processTestEvents = (events, ctx) => {
-  for (const event of events) {
-    if (event.type === 'started' && event.run_id) {
-      testerRunId.value = event.run_id
-      testerProgressTotal.value = event.total_labs || 0
-      if (!testerProgressStarted.value) testerProgressStarted.value = Date.now()
-    } else if (event.type === 'lab_start') {
-      ctx.currentLabSlug = event.lab_slug
-      ctx.currentLabName = event.lab_name
-      ctx.labSections[ctx.currentLabSlug] = []
-      const sep = { name: `Lab ${event.lab_index}/${event.total_labs}: ${event.lab_name}`, test_key: `_lab_${event.lab_slug}`, status: 'running', lines: [] }
-      ctx.sectionMap[sep.test_key] = sep
-      testerSections.value.push(sep)
-    } else if (event.type === 'section_start') {
-      const section = { name: event.name, test_key: event.test_key, status: 'running', lines: [] }
-      ctx.sectionMap[event.test_key] = section
-      testerSections.value.push(section)
-      if (ctx.currentLabSlug && ctx.labSections[ctx.currentLabSlug]) {
-        ctx.labSections[ctx.currentLabSlug].push(section)
-      }
-    } else if (event.type === 'line') {
-      const sec = ctx.sectionMap[event.test_key]
-      if (sec) {
-        sec.lines.push({ timestamp: event.timestamp, level: event.level, message: event.message })
-        testerSections.value = [...testerSections.value]
-      }
-    } else if (event.type === 'section_end') {
-      const sec = ctx.sectionMap[event.test_key]
-      if (sec) sec.status = event.status
-      testerSections.value = [...testerSections.value]
-    } else if (event.type === 'lab_end') {
-      testerProgressCurrent.value++
-      testerLabDurations.value.push(event.duration_seconds || 0)
-      const sep = ctx.sectionMap[`_lab_${event.lab_slug}`]
-      if (sep) {
-        sep.status = event.status
-        sep.lines.push({ timestamp: '', level: event.status === 'ok' ? 'ok' : 'error', message: `Completed in ${event.duration_seconds}s -- ${event.status.toUpperCase()}` })
-        testerSections.value = [...testerSections.value]
-      }
-      const labInfo = testerLabList.value.find(l => l.slug === event.lab_slug)
-      testerResults.value = {
-        ...testerResults.value,
-        [event.lab_slug]: {
-          status: event.status,
-          date: new Date().toLocaleString(),
-          labName: ctx.currentLabName || event.lab_slug,
-          category: labInfo?.category || '',
-          duration: event.duration_seconds,
-          sections: JSON.parse(JSON.stringify(ctx.labSections[event.lab_slug] || []))
-        }
-      }
-    } else if (event.type === 'complete') {
-      testerComplete.value = event
-    }
-  }
-  // Auto-scroll terminal(s)
-  nextTick(() => {
-    if (testerTerminalRef.value) {
-      testerTerminalRef.value.scrollTop = testerTerminalRef.value.scrollHeight
-    }
-    if (quickTestTerminalRef.value) {
-      quickTestTerminalRef.value.scrollTop = quickTestTerminalRef.value.scrollHeight
-    }
-  })
-}
-
-const _startPolling = (runId) => {
-  if (_testerPollTimer) { clearTimeout(_testerPollTimer); _testerPollTimer = null }
-  let afterIdx = 0
-  const ctx = { sectionMap: {}, labSections: {}, currentLabSlug: null, currentLabName: null }
-
-  const poll = async () => {
-    try {
-      const res = await axios.get(`/admin/exercise-test/events/${runId}`, { params: { after: afterIdx } })
-      const { events, status, labs_completed, event_count } = res.data
-      testerProgressCurrent.value = labs_completed
-      if (events && events.length) {
-        _processTestEvents(events, ctx)
-      }
-      afterIdx = event_count
-      if (status !== 'running') {
-        testerRunning.value = false
-        testerCancelling.value = false
-        _testerPollTimer = null
-        await fetchTesterResults()
-        return
-      }
-    } catch (e) {
-      console.error('Test poll error:', e)
-    }
-    _testerPollTimer = setTimeout(poll, 2000)
-  }
-  poll()
-}
-
-const runQuickTest = async (lab) => {
-  quickTestSlug.value = lab.slug
-  testerRunning.value = true
-  testerCancelling.value = false
-  testerRunId.value = null
-  testerSections.value = []
-  testerComplete.value = null
-  testerProgressCurrent.value = 0
-  testerProgressTotal.value = 0
-  testerProgressStarted.value = Date.now()
-  testerLabDurations.value = []
-  try {
-    const res = await axios.post('/admin/exercise-test', { lab_slugs: [lab.slug] })
-    const { run_id, total_labs } = res.data
-    testerRunId.value = run_id
-    testerProgressTotal.value = total_labs
-    _startPolling(run_id)
-  } catch (e) {
-    showAlert(`Exercise tester failed: ${e.response?.data?.detail || e.message}`, 'error')
-    testerRunning.value = false
-  }
-}
-
-const runExerciseTest = async () => {
-  if (testerLabSelection.value.length === 0) return
-  testerRunning.value = true
-  testerCancelling.value = false
-  testerRunId.value = null
-  testerSections.value = []
-  testerComplete.value = null
-  testerProgressCurrent.value = 0
-  testerProgressTotal.value = 0
-  testerProgressStarted.value = Date.now()
-  testerLabDurations.value = []
-
-  // Send all selected labs (selection is cleared on filter change, so stale picks are not possible)
-  const slugsToTest = [...testerLabSelection.value]
-  if (slugsToTest.length === 0) { testerRunning.value = false; return }
-  const payload = { lab_slugs: slugsToTest }
-  try {
-    const res = await axios.post('/admin/exercise-test', payload)
-    const { run_id, total_labs } = res.data
-    testerRunId.value = run_id
-    testerProgressTotal.value = total_labs
-    _startPolling(run_id)
-  } catch (e) {
-    showAlert(`Exercise tester failed: ${e.response?.data?.detail || e.message}`, 'error')
-    testerRunning.value = false
-  }
-}
-
-const cancelExerciseTest = async () => {
-  testerCancelling.value = true
-  if (testerRunId.value) {
-    try {
-      await axios.post('/admin/exercise-test/cancel', { run_id: testerRunId.value })
-    } catch (e) {
-      console.error('Cancel request failed', e)
-    }
-  }
-  // Polling will detect status change and stop automatically.
-  // Fetch persisted results after a short delay for reports.
-  setTimeout(async () => {
-    await fetchTesterResults()
-  }, 3000)
-}
-
-const checkActiveTestRun = async () => {
-  if (!exerciseTester.value) return
-  try {
-    const res = await axios.get('/admin/exercise-test/active')
-    if (res.data.run_id && res.data.status === 'running') {
-      testerRunning.value = true
-      testerRunId.value = res.data.run_id
-      testerProgressTotal.value = res.data.total_labs
-      testerProgressCurrent.value = res.data.labs_completed
-      testerProgressStarted.value = Date.now()
-      testerSections.value = []
-      testerComplete.value = null
-      testerLabDurations.value = []
-      // Restore inline quick-test panel for single-lab runs
-      const slugs = res.data.lab_slugs || []
-      if (slugs.length === 1 && !quickTestSlug.value) {
-        quickTestSlug.value = slugs[0]
-      }
-      _startPolling(res.data.run_id)
-    }
-  } catch {}
-}
-
-const generateTestReport = async (slug) => {
-  const result = testerResults.value[slug]
-  if (!result) return
-  const reason = requireExportReason('Why are you exporting this exercise test report?')
-  if (!reason) return
-
-  try {
-    const res = await axios.post('/admin/exercise-test/report', result, {
-      params: { reason },
-      responseType: 'blob'
-    })
-    const safeName = result.labName.replace(/[^a-zA-Z0-9_-]/g, '_').toLowerCase()
-    downloadBlob(new Blob([res.data], { type: 'application/pdf' }), `exercise_test_${safeName}.pdf`)
-  } catch (e) {
-    console.error('Failed to download exercise test report', e)
-    showAlert('Failed to generate report PDF', 'error')
-  }
-}
-
-// â”€â”€ Stress Tester â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
-
 const closeVmTerminal = (vmName) => {
   const term = vmTerminals.value[vmName]
   if (term?.eventSource) term.eventSource.close()
@@ -6172,6 +5710,8 @@ const onAdminVisibilityChange = () => {
 }
 
 onMounted(async () => {
+  setTesterNotifier(showAlert)
+  registerTesterTerminal(quickTestTerminalRef)
   await fetchAll()
   fetchDashboardHealth()
   fetchReleaseCheck()
@@ -6187,7 +5727,8 @@ onUnmounted(() => {
   if (releasePollTimer) { clearInterval(releasePollTimer); releasePollTimer = null }
   if (registrationPollTimer) { clearInterval(registrationPollTimer); registrationPollTimer = null }
   document.removeEventListener('visibilitychange', onAdminVisibilityChange)
-  if (_testerPollTimer) { clearTimeout(_testerPollTimer); _testerPollTimer = null }
+  unregisterTesterTerminal(quickTestTerminalRef)
+  stopTesterPolling()
   if (_provisionEventSource) { _provisionEventSource.close(); _provisionEventSource = null }
 })
 
@@ -7629,15 +7170,6 @@ watch(activeTab, (tab) => {
     if (!niceCoverage.value) loadNiceCoverage()
     if (!testerRunning.value) checkActiveTestRun()
     if (Object.keys(testerResults.value).length === 0) fetchTesterResults()
-  }
-  if (tab === 'system') {
-    // Every System sub-tab component fetches on mount; only the tester's lazy
-    // lists still live here.
-    if (systemSubTab.value === 'tester') {
-      if (testerLabList.value.length === 0) fetchTesterLabs()
-      if (Object.keys(testerResults.value).length === 0) fetchTesterResults()
-      if (!testerRunning.value) checkActiveTestRun()
-    }
   }
 }, { immediate: true })
 

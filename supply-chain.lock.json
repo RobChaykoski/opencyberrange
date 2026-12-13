@@ -1773,6 +1773,9 @@
     "platform/frontend/src/components/AdminSystemStressPanel.vue": {
       "sha256": "84993e04315d7a370e167b644c63991da631d129829d8c6ca1083e167169f1a5"
     },
+    "platform/frontend/src/components/AdminSystemTesterPanel.vue": {
+      "sha256": "156c4e08f6361fcc6605af2c7c4cd98f5f62d05e3884cf15867451584643f0cd"
+    },
     "platform/frontend/src/components/AdminUserEditModal.vue": {
       "sha256": "28e26cfda317695627e03df763ff58a467f53d7bcead0be709aa2bb8f44f34a4"
     },
@@ -2040,6 +2043,9 @@
     "platform/frontend/src/components/__tests__/AdminSystemStressPanel.test.js": {
       "sha256": "0b3bb833c4d05c763a3361f5735430ce4f2ea9c49ad51ad4f9a598d1194b99b5"
     },
+    "platform/frontend/src/components/__tests__/AdminSystemTesterPanel.test.js": {
+      "sha256": "6ef196583707a16ca74f7d24d7b73b95873dbcb62fec1c43d3f5a500cfb6c334"
+    },
     "platform/frontend/src/components/__tests__/AdminUserEditModal.test.js": {
       "sha256": "d3e5aec13811baf634cca45774e055b37ca8f6842a560ab8cf6888d27439584e"
     },
@@ -2238,6 +2244,9 @@
     "platform/frontend/src/components/icons/trackIcons.js": {
       "sha256": "b0640ca871c92def53f69cf234602736e17b91491e30a30433932b4cac60f4f8"
     },
+    "platform/frontend/src/composables/__tests__/useExerciseTester.test.js": {
+      "sha256": "501655481dc5f5473b74e998454a4774ed367e2ea310234a51f53f295a3fead9"
+    },
     "platform/frontend/src/composables/__tests__/useImpersonation.test.js": {
       "sha256": "e31e802d010795819811d0b51e027396587c462710f424a6e4e6e3b713a05b0d"
     },
@@ -2258,6 +2267,9 @@
     },
     "platform/frontend/src/composables/useClipboard.js": {
       "sha256": "d4fe089cf18f4c1b2229a88e5c5b8c8f0a73a0d538da2d796d3b7ab1ff4e8b92"
+    },
+    "platform/frontend/src/composables/useExerciseTester.js": {
+      "sha256": "ccfdaccc2ef3604e1ff47cc1ad3341c28c3b618869c469ebb31d6a44af64e5f0"
     },
     "platform/frontend/src/composables/useGpsAnswers.js": {
       "sha256": "84ab81cc447195fdacb9e182ad087d4c65163093e0cafe78c41d97d0f4ac17be"
@@ -2416,7 +2428,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "dba14126d8f7b3706ca3075234acba7a5e844a940287c4e2852ad31d1b6ae211"
+      "sha256": "f34b020f47a96d8c5f8d13d5117f13f88642bcd36e1473f5173ecb76fecb6dd8"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
