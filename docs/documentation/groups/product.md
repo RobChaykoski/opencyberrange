@@ -175,7 +175,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 6 scope: competency, evidence, scale, and federation](../../RELEASE-6-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6.5 - long-term evidence retention](../../RELEASE-6.5-EVIDENCE-RETENTION.md) | `release` | internal | unreviewed |  | unset |
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |
-| [Releases](../../RELEASES.md) | `reference` | internal | unreviewed |  | unset |
+| [Release tags](../../RELEASES.md) | `reference` | internal | unreviewed |  | unset |
 | [Services audit — 2026-11-30](../../SERVICES-AUDIT-2026-11-30.md) | `reference` | internal | unreviewed |  | unset |
 | [TLS renewal](../../TLS-RENEWAL.md) | `reference` | internal | unreviewed |  | unset |
 | [Token storage rationale](../../TOKEN-STORAGE-RATIONALE.md) | `reference` | internal | unreviewed |  | unset |

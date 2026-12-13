@@ -8517,7 +8517,7 @@ documents:
     evidence: true
     retention: R0
 - path: docs/RELEASES.md
-  title: Releases
+  title: Release tags
   group: product
   doc_type: reference
   audience:
