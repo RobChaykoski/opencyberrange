@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.55 deployment verification
+
+Production and development. The RangeBox launch queue.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.55` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.55` on `4f889418` |
+| CI | all seven gates green on `4f889418` |
+| Rollback | `pre-v5.65.55` on production |
+| Live check | UI smoke at 5.65.55: 10 checks in chromium, firefox, and webkit, 0 failed |
+| API surface | `552 paths / 618 operations` after the three queue endpoints |
+| Queue tests | Twelve: order, one ticket per learner, head-only admission, hand-off, reservation clearing, the bound, age-out, the route's 409-with-position, and the hold's freed/exhausted/missing-image cases |
+| Not covered | The line state in a browser, and any live pool squeeze. Both require filling the RangeBox pool; the states are proved by logic and backend tests, not seen |
+
 ## 5.65.54 deployment verification
 
 Production and development. RangeBox capacity is a bounded hold instead of an
