@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-185 document(s) in this group.
+186 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -179,6 +179,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |
 | [Release tags](../../RELEASES.md) | `reference` | internal | unreviewed |  | unset |
 | [Services audit — 2026-11-30](../../SERVICES-AUDIT-2026-11-30.md) | `reference` | internal | unreviewed |  | unset |
+| [Space systems resources](../../SPACE-SYSTEMS-RESOURCES.md) | `reference` | internal | unreviewed |  | unset |
 | [TLS renewal](../../TLS-RENEWAL.md) | `reference` | internal | unreviewed |  | unset |
 | [Token storage rationale](../../TOKEN-STORAGE-RATIONALE.md) | `reference` | internal | unreviewed |  | unset |
 | [Topology enforcement report](../../TOPOLOGY-ENFORCEMENT-REPORT.md) | `reference` | internal | unreviewed |  | unset |
