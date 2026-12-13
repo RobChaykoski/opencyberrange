@@ -1,0 +1,83 @@
+# Track: Non-Terrestrial Systems Security
+
+Status: **proposed track, agreed 13 December 2026.** Separate from the aerospace
+framing in the automotive strand: this track owns the space, air, and
+non-terrestrial network (NTN) attack surface — bus, ground segment, TT&C, and
+satellite access — rather than vehicle systems.
+
+Proposed slug: `ntn`. Working title for learners: **Non-Terrestrial Systems
+Security**.
+
+## Scope
+
+| In scope | Out of scope |
+|---|---|
+| Satellite bus and payload command paths (simulated) | Live spacecraft, real ground stations |
+| Ground-segment authentication and authorisation | RF transmission of any kind |
+| Telemetry and housekeeping as evidence | Orbit mechanics beyond a plotted ground track |
+| TT&C replay, spoofing and command injection (against a simulator) | Jamming, or anything that emits |
+| NTN access security: satellite 5G, HAPS, UAV links (modelled) | Flight hardware, SDR work, benchtop RF |
+
+The boundary is the same one the platform already holds for OT and automotive:
+the learner reasons about the system from its data, and nothing in a lab
+transmits or touches a real device.
+
+## Ladder
+
+Four levels, two labs each. `buildable` means the fixture is a container plus
+scripted data; `reading` means the topic is taught through a case and a reading
+list because it needs hardware.
+
+| Level | Lab | Shape | State |
+|---|---|---|---|
+| 1 | `ntn-1-1-bus-telemetry-and-commands` | Stuck reaction wheel plus an unauthenticated `set_mode`; triage from telemetry, then a fix with its limits | Scoped — see [`LAB-SCOPE-SATELLITE-BUS.md`](LAB-SCOPE-SATELLITE-BUS.md) |
+| 1 | `ntn-1-2-housekeeping-integrity` | Telemetry that lies: a field rewritten between the bus and the ground archive; find the discontinuity and prove which copy is authentic | Buildable |
+| 2 | `ntn-2-1-ttc-replay` | A command accepted twice; a nonce and a window are the control, and both have failure modes to state | Buildable |
+| 2 | `ntn-2-2-ground-segment-authorisation` | One operator account can reach a command another role should not; policy vs behaviour, proven from the ground log | Buildable |
+| 3 | `ntn-3-1-ntn-access-handover` | A satellite-5G handover that trusts an unverified neighbour; model the trust decision and its cost | Buildable |
+| 3 | `ntn-3-2-payload-data-boundary` | Payload telemetry crossing into housekeeping; a data-boundary case with a written classification decision | Buildable |
+| 4 | `ntn-4-1-mission-resilience-case` | A full incident: fault, weak command, operator error, and a recovery plan judged against FDIR expectations | Buildable (capstone) |
+| 4 | `ntn-4-2-constellation-and-supply-chain` | Ground software update path and key custody across a constellation; reading and case, no code | Reading |
+
+## Competency and evidence
+
+- **Primary:** systems security — reasoning about a machine from its telemetry,
+  and stating a control with what it does not cover.
+- **Secondary:** network defence — access control at the ground segment, replay
+  and authentication at the link.
+- Evidence is the analyst note plus the captured demonstration, submitted through
+  `lab_submissions`; the capstone adds a recovery plan with a stated residual
+  risk.
+- Contracts are **not** written yet; each lab gets one at build time, in the same
+  batch style as the existing 223.
+
+## Why a separate track
+
+Automotive is about a vehicle on the ground with a CAN bus and a diagnostic
+port. This is about a system you cannot touch, whose only observable is a
+telemetry stream and whose control plane is a link. The evidence discipline is
+the same; the mental model, the failure modes, and the controls are not. Folding
+it into aerospace would let one track carry two unrelated threat models.
+
+## Constraints
+
+- **Simulation only.** Bus, ground segment, and NTN access are modelled; no RF,
+  no flight hardware, no live service.
+- **Deterministic.** A seed reproduces the telemetry and the fault.
+- **Nothing copied.** The MIT Hack-A-Sat material may inform structure; its text,
+  assets, and flags do not enter the tree. The ground library grants nothing.
+- **No learner data in exports.** Unchanged from the platform rule.
+
+## Open questions
+
+1. Level names: age-neutral wording consistent with the Beginning Cybersecurity
+   rename — "Foundations / Practitioner / Analyst / Lead"?
+2. Does the NTN access lab model satellite 5G at the protocol level, or as a
+   trust decision with a simplified neighbour list? The latter is cheaper and
+   teaches the control; the former is more realistic and much larger.
+3. Does the capstone carry a certificate, or only evidence?
+
+## Sources
+
+[`SPACE-SYSTEMS-RESOURCES.md`](SPACE-SYSTEMS-RESOURCES.md) — reference-only, with
+the licence position of each.

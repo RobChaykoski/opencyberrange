@@ -8,7 +8,7 @@ Authentication, authorization, tenancy, consent enforcement, threat and vulnerab
 - **NIST SP 800-53 Rev. 5:** AC-3, AC-6, AU-2, CA-7, RA-5, SC-7, SI-4, IR-4
 - **Owner:** Security lead
 
-27 document(s) in this group.
+28 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -32,6 +32,7 @@ Authentication, authorization, tenancy, consent enforcement, threat and vulnerab
 | [Supply-chain verification](../../SUPPLY-CHAIN.md) | `reference` | internal | unreviewed |  | unset |
 | [Tenant isolation status](../../TENANT-ISOLATION-STATUS.md) | `reference` | internal | unreviewed |  | unset |
 | [Threat-awareness operations](../../THREAT-AWARENESS-OPERATIONS.md) | `procedure` | internal | unreviewed |  | unset |
+| [Track: Non-Terrestrial Systems Security](../../TRACK-NON-TERRESTRIAL-SECURITY.md) | `reference` | internal | unreviewed |  | unset |
 | [SWOCTS Cyber Range: V2 security evidence record](../../V2-SECURITY-EVIDENCE.md) | `reference` | internal | unreviewed |  | unset |
 | [SWOCTS Cyber Range: V2 security baseline (OWASP Top 10)](../../V2-SECURITY-OWASP-TOP-10.md) | `reference` | internal | unreviewed |  | unset |
 | [Windows artifact policy](../../WINDOWS-ARTIFACT-POLICY.md) | `standard` | internal | unreviewed |  | unset |
