@@ -1,20 +1,25 @@
 # Space systems resources
 
 Status: **reference register for a proposed aerospace strand.** Nothing here is
-vendored, none of it is required by an existing lab, and **no licence has been
-verified** — every entry is reference-only until somebody checks it.
+vendored, none of it is required by an existing lab, and the licence position is
+stated per source below — two of them grant nothing at all.
 
 The platform teaches with deterministic, offline evidence. Space systems are a
 real curriculum gap: the catalogue has automotive framing but no ground-segment
 or telemetry work. These sources are listed so an instructor can scope that
 strand before any lab is written.
 
-| Source | What it is | Licence | Handling |
+## Licence check, 13 December 2026
+
+Checked through the GitHub API (`license` field) per repository. Re-check before
+copying anything into the tree; an archived repository can be deleted.
+
+| Source | What it is | Licence (checked) | Handling |
 |---|---|---|---|
-| [HAS-Qualifier-Challenges](https://github.com/deptofdefense/HAS-Qualifier-Challenges) | DEF CON Hack-A-Sat qualifier challenges: attack and defence against a simulated satellite bus | **Unverified** (US Government work; check before any use) | Reference only. Strongest candidate for a hosted lab: software against a simulated bus |
-| [hack-a-sat-library](https://github.com/deptofdefense/hack-a-sat-library) | Ground-station and flatsat library from the same programme | **Unverified** | Reference first; design material for a simulator, not a dependency |
-| [Open Source Satellite](https://www.opensourcesatellite.org/) | Open-source microsatellite platform: architecture, S-band TT&C, link authentication, FDIR | **Unverified** (design material is published; terms not read) | Curriculum reading. No code to run, no hardware |
-| [naruto](https://github.com/deptofdefense/naruto) (archived) | A counter-UAS toolkit that **transmits** WiFi beacon frames to create fake drone targets | **Unverified**, and the fork is an archived copy | **Never executed, never installed.** It is an RF-interference tool, not a lab |
+| [HAS-Qualifier-Challenges](https://github.com/deptofdefense/HAS-Qualifier-Challenges) | DEF CON Hack-A-Sat qualifier challenges: attack and defence against a simulated satellite bus | **MIT** (GitHub-reported), archived | Reference only for now. The one source that could be vendored with its notice; still wants a scoping decision first |
+| [hack-a-sat-library](https://github.com/deptofdefense/hack-a-sat-library) | Ground-station and flatsat library from the same programme | **No licence** — grants nothing | Reference only. Do not copy; all rights reserved by default |
+| [Open Source Satellite](https://www.opensourcesatellite.org/) | Open-source microsatellite platform: architecture, S-band TT&C, link authentication, FDIR | **No licence statement located** | Reading only. A written permission request is the path, as with the upstream licence question |
+| [naruto](https://github.com/deptofdefense/naruto) (archived) | A counter-UAS toolkit that **transmits** WiFi beacon frames to create fake drone targets | **No licence** — grants nothing | **Never executed, never installed.** It is an RF-interference tool, not a lab |
 
 ## Why naruto is excluded outright
 
