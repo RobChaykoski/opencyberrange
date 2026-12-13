@@ -1542,6 +1542,9 @@
     "platform/backend/app/services/rangebox_capacity.py": {
       "sha256": "286ee170ba1e57ad300502053de5821ee88dc43c35b5e7739d3d5965bf0f8913"
     },
+    "platform/backend/app/services/rangebox_queue.py": {
+      "sha256": "9481bf0bfe319bbcb3681da1c1fab731e9b9dc5652b84ac951b6e4ed91ac3dcd"
+    },
     "platform/backend/app/services/ransomware_activity.py": {
       "sha256": "c1500de7173abedc350cba10fe1ad0d01f0ff0d8b1935d36883a86573d6de27f"
     },
