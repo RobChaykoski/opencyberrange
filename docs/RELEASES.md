@@ -32,6 +32,14 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.56
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.56` | SWOCTS Cyber Range Release 5.65.56 | First non-terrestrial lab (`ntn-1-1-bus-telemetry-and-commands`), the `space` category across schema, metadata, NICE and Skill DNA, and the chapter workbook |
+
+Prepared 14 December 2026. See `docs/RELEASE-5.65.56-DELIVERABLES.md`.
+
 ## Release 5.65.55
 
 | Tag | Release | Status |
