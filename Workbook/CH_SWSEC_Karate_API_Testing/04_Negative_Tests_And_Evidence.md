@@ -113,6 +113,12 @@ failing run report. The flag alone is not the finding.
 
 ## Step 4 — write the finding
 
+!!! note "Submit it in the Evidence notebook"
+    This lab asks for an **Evidence notebook** on its page. Put the finding table
+    below in the notebook, attach the feature file and report path, and submit
+    it. The failing BOLA scenario is the evidence; the notebook is where your
+    instructor grades the write-up.
+
 Use this structure:
 
 | Field | Value |

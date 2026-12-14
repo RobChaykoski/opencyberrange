@@ -137,6 +137,11 @@ means. Confidence is how strongly the evidence supports that interpretation.
 
 Copy the full token, including `OCR{` and `}`, and submit it in the platform.
 
+!!! note "Submit the evidence notebook too"
+    This lab asks for an **Evidence notebook** on its page. Copy your completed
+    confidence table into it and submit it. The flag shows you reached the
+    request; the notebook is what an instructor grades.
+
 ## Analysis Questions
 
 **1. What makes the repeated 404 requests stand out from the normal traffic?**

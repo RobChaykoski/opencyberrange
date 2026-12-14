@@ -1,6 +1,12 @@
 # Lab submission object
 
-Status: **design.** Every lab review in `CURRICULUM-REVIEW-BACKLOG.md` converges
+Status: **pilot.** Implemented and in use for three labs:
+`beginning-cybersecurity-2-5-rangebox-log-review`,
+`beginning-cybersecurity-3-1-rangebox-log-detective`, and
+`software-security-3-4-negative-tests-and-evidence`. Each opts in with
+`analyst_finding_required: true`; other labs stay flag-only until they opt in.
+
+Every lab review in `CURRICULUM-REVIEW-BACKLOG.md` converges
 on this: the automated tests prove the sample is solvable, but nothing collects
 or grades the reasoning the lab claims to teach.
 

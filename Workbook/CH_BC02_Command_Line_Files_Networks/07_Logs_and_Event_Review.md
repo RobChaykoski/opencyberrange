@@ -252,6 +252,9 @@ events before you draw a conclusion.
 
 ## Record Your Evidence
 
+!!! note "Where this goes"
+    This lab asks for an **Evidence notebook** on its page. Complete the table below, then copy it into the notebook and submit it. The flag shows the sample is solvable; the notebook is what an instructor grades and what counts as evidence of the skill.
+
 | Field | Your answer |
 |---|---|
 | Source URL | `http://events.lab:8080/access.log` |
