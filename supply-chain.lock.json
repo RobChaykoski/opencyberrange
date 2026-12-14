@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "9b0d06a896c66f6401775935bde843e60f57f74cce5507bcce2281067f032843"
+      "sha256": "5209dcd0cccd385d14746d84aa44b89ead89231f5e2f32dd95e910e241cc062e"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1690,7 +1690,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "604831df47180fc971503e7866f034cfbcce8969a8b5beafefb50e2fc75bc5d2"
+      "sha256": "5cb8701502e7fcf1cd87666443a5d6bcb3dffdde9d611988f2a26996ecebcf81"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1732,10 +1732,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "5ad76b1e05425f773b8321cebaab3b932fba992995ba6533ab414c91d31f2063"
+      "sha256": "8eff389ae42028065e933b31555368304da4f685cb1f8e7a448eaf618ddc56f8"
     },
     "platform/frontend/package.json": {
-      "sha256": "28b4574ae95850ae61a1034fb57a6d9e87d8b0ad50531f116b85e0ed48b38479"
+      "sha256": "f92573e0f6507f1ef1b642f18b2f2ed73a063f443bac8097a4a87ad8c7ac80e8"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2872,7 +2872,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "3af7c699313bd38b52274385caad282b313a093edacdf748c45b8145290e7135"
+      "sha256": "ca923de93eb7f731fa764e72a8ac38df4d3b183c7d82e38787bdd375a2ec827d"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -2981,7 +2981,7 @@
       ]
     },
     "beginning-cybersecurity-2-5-rangebox-log-review": {
-      "content_hash": "c36107f98ea9ca1334d8fa1ff965454ad2a13563a0aaed2dc8e7c85a1024a689",
+      "content_hash": "0493ea91d56b0924f411b1eb656d9e4c9ba4fab6b427125eeb8cebc9bea990c3",
       "services": [
         "events"
       ]
@@ -2993,7 +2993,7 @@
       ]
     },
     "beginning-cybersecurity-3-1-rangebox-log-detective": {
-      "content_hash": "944d148f23f26ab26389adb3a2209d9c3086a62fcb92de4d24cd39e394bae743",
+      "content_hash": "6e89f8e9b56a56edbec5e9f17b6695b2eecd2c798b49d68f6a81e88644aba434",
       "services": [
         "logs"
       ]
@@ -3667,7 +3667,7 @@
       ]
     },
     "software-security-3-4-negative-tests-and-evidence": {
-      "content_hash": "9f5f27c645a0861a2d800a0714371fe41342a4728b9e26c8a9456ab7e0541d94",
+      "content_hash": "8600f021229afb9a857960c1b18cede33775dc776676e37d3e2d93bade562edb",
       "services": [
         "api"
       ]
@@ -4241,6 +4241,6 @@
       ]
     }
   },
-  "release": "5.65.64",
+  "release": "5.65.65",
   "schema": 1
 }

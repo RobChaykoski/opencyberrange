@@ -18,9 +18,9 @@
     "beginning-cybersecurity-2-2-rangebox-browser-and-source": "aada3ce509f78f7c79af505050983a1673a4c7bbbc17e3ee12238ca017cd9009",
     "beginning-cybersecurity-2-3-email-metadata": "7f00cda027ec45b945fba356945731c1c09f72e522c1d6b12f47495a999aa358",
     "beginning-cybersecurity-2-4-mfa-lost-phone": "40b9910507791ee406b84b7455815ba6edc12ab8eed227a1e7d9a1a0199217e6",
-    "beginning-cybersecurity-2-5-rangebox-log-review": "c36107f98ea9ca1334d8fa1ff965454ad2a13563a0aaed2dc8e7c85a1024a689",
+    "beginning-cybersecurity-2-5-rangebox-log-review": "0493ea91d56b0924f411b1eb656d9e4c9ba4fab6b427125eeb8cebc9bea990c3",
     "beginning-cybersecurity-2-6-rangebox-beginner-challenge": "6ab6e3628aa56dd01288a91cdeb1daa4c5549e00a235575b90dacf787156009f",
-    "beginning-cybersecurity-3-1-rangebox-log-detective": "944d148f23f26ab26389adb3a2209d9c3086a62fcb92de4d24cd39e394bae743",
+    "beginning-cybersecurity-3-1-rangebox-log-detective": "6e89f8e9b56a56edbec5e9f17b6695b2eecd2c798b49d68f6a81e88644aba434",
     "beginning-cybersecurity-3-2-media-provenance": "458e06f9b1938d4a5217df56dfc5dde7cceb3741329f5cd194af71e11ac78bf2",
     "beginning-cybersecurity-4-1-devfest-community-portal": "691c2912ef761511ba78aa75a520866a24e83e87a5ab953695fbc1468e0c473e",
     "beginning-cybersecurity-4-2-crypto-rug-pull": "a56f8fd129f719659216aaeaaf5a7fc331e5a3a10ef5c9c7b1c71b6b550029d9",
@@ -132,7 +132,7 @@
     "software-security-3-1-first-karate-feature": "d5d8a0d1b3a5daf7ede3c8bf8b8cf83e53bf63d8a91e0f176133b12b0f4a553f",
     "software-security-3-2-assertions-and-examples": "77c18758838be7bbfbf09a0810c910c1b6750b5532277601e034acae9037b455",
     "software-security-3-3-authentication-and-reuse": "7d2ae0ba8da81d5eb0dc4bb7a406a8d4ee50587d84d96902e962dbcffb125cbe",
-    "software-security-3-4-negative-tests-and-evidence": "9f5f27c645a0861a2d800a0714371fe41342a4728b9e26c8a9456ab7e0541d94",
+    "software-security-3-4-negative-tests-and-evidence": "8600f021229afb9a857960c1b18cede33775dc776676e37d3e2d93bade562edb",
     "web-1-1-basic-directory-enumeration": "f307b479b546f14f2deb4449fd88dcfd0a4f49e8ea6d8118ed3180a2b176b426",
     "web-1-2-technology-identification": "670de753e71d1bc6876f968c53f008e9f3cfa4bd3a728cbe5f6aa08e64eca3ae",
     "web-1-3-http-methods-enumeration": "5fb36a04807966ebe934494b6bafb9c54ca382f982fb28fd297839edc5e55f9d",
@@ -226,7 +226,7 @@
     "windows-9-2-multi-service-exploitation": "54db020e813b3c37ce8c0b43fab3dde156b42ec79d846832e3a0bf7bad011109",
     "windows-9-3-complete-windows-penetration-test": "d0eb049a07d730ad0340f6ec4710025ecf74eb45e605342fc7c05699524de7d9"
   },
-  "release": "5.65.64",
+  "release": "5.65.65",
   "schema": 1,
   "source_lock": "supply-chain.lock.json"
 }
