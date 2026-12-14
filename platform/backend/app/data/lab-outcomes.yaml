@@ -5886,52 +5886,36 @@ labs:
     expected_duration_minutes: 45
     workbook: wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/
     skills_earned:
-    - id: NET-031
-      name: Protocol Identification
-      weight: 0.15
     - id: NET-035
       name: Log Correlation
-      weight: 0.2
+      weight: 0.3
     - id: OT-009
       name: Industrial Network Monitoring
-      weight: 0.2
+      weight: 0.25
     - id: WEB-007
       name: Authentication Security
-      weight: 0.2
-    - id: IR-003
-      name: Evidence Collection
-      weight: 0.15
+      weight: 0.25
     - id: PROF-010
       name: Report Writing
-      weight: 0.1
+      weight: 0.2
     competencies_proven:
-    - id: NET-031
-      name: Protocol Identification
-      weight: 0.15
-      category: Network Analysis
     - id: NET-035
       name: Log Correlation
-      weight: 0.2
+      weight: 0.3
       category: Network Analysis
     - id: OT-009
       name: Industrial Network Monitoring
-      weight: 0.2
+      weight: 0.25
       category: OT Protocols
     - id: WEB-007
       name: Authentication Security
-      weight: 0.2
+      weight: 0.25
       category: Web Security
-    - id: IR-003
-      name: Evidence Collection
-      weight: 0.15
-      category: Response Process
     - id: PROF-010
       name: Report Writing
-      weight: 0.1
+      weight: 0.2
       category: Professional Practice
     knowledge_domains:
-    - id: IR
-      label: Incident Response
     - id: NET
       label: Networking
     - id: OT

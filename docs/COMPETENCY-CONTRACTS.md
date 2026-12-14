@@ -157,7 +157,7 @@ Ranked by recorded completions in the production database on 2026-11-16.
 | - | - | `network-2-5-attack-chain-analysis` | Network | intermediate | 90 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
 | - | - | `network-2-6-wstunnel-c2-tunneling` | Network | intermediate | 60 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
 | - | - | `network-2-7-arkime-session-triage` | Network | advanced | 120 | `NET-029` 0.40, `NET-030` 0.30, `NET-031` 0.20, `NET-032` 0.10 | medium (0.65) |
-| - | - | `ntn-1-1-bus-telemetry-and-commands` | Space | beginner | 45 | `NET-031` 0.15, `NET-035` 0.20, `OT-009` 0.20, `WEB-007` 0.20, `IR-003` 0.15, `PROF-010` 0.10 | medium (0.70) |
+| - | - | `ntn-1-1-bus-telemetry-and-commands` | Space | beginner | 45 | `NET-035` 0.30, `OT-009` 0.25, `WEB-007` 0.25, `PROF-010` 0.20 | medium (0.70) |
 | - | - | `osint-1-1-public-footprint` | OSINT | beginner | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
 | - | - | `osint-1-2-image-intelligence` | OSINT | intermediate | 45 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |
 | - | - | `osint-1-3-exif-metadata` | OSINT | beginner | 35 | `OSINT-001` 0.40, `OSINT-002` 0.30, `OSINT-003` 0.20, `OSINT-005` 0.10 | medium (0.65) |

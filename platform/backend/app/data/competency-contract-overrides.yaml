@@ -9638,18 +9638,14 @@ labs:
     # mapping below follows the lab's declared outcomes: telemetry triage,
     # protocol reading, command authentication, evidence collection, reporting.
     competency_ids:
-    - id: NET-031
-      weight: 0.15
     - id: NET-035
-      weight: 0.2
+      weight: 0.3
     - id: OT-009
-      weight: 0.2
+      weight: 0.25
     - id: WEB-007
-      weight: 0.2
-    - id: IR-003
-      weight: 0.15
+      weight: 0.25
     - id: PROF-010
-      weight: 0.1
+      weight: 0.2
     assessment_reliability:
       level: medium
       score: 0.7
