@@ -18,6 +18,7 @@
  * one optional login, one temporary privacy-default toggle that is restored,
  * and screenshot captures.
  */
+import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import { chromium, firefox, request, webkit } from 'playwright'
@@ -28,6 +29,39 @@ const USERNAME = process.env.UI_SMOKE_USERNAME || ''
 const PASSWORD = process.env.UI_SMOKE_PASSWORD || ''
 const PRIVACY_USERNAME = process.env.UI_PRIVACY_USERNAME || ''
 const PRIVACY_PASSWORD = process.env.UI_PRIVACY_PASSWORD || ''
+const PRIVACY_TOTP_SECRET = process.env.UI_PRIVACY_TOTP_SECRET || ''
+// The privacy identity lives on development, where enrolling an automation
+// admin is safe; production keeps its MFA gate and a CI-held seed stays out of
+// it. Defaults to the smoke's own base so nothing changes when unset.
+const PRIVACY_BASE = (process.env.UI_PRIVACY_BASE_URL || BASE).replace(/\/$/, '')
+
+const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
+
+function totpCode(secret, digits = 6, step = 30) {
+  let bits = 0
+  let value = 0
+  const key = []
+  for (const ch of secret.replace(/=+$/g, '').toUpperCase()) {
+    const idx = BASE32.indexOf(ch)
+    if (idx < 0) continue
+    value = (value << 5) | idx
+    bits += 5
+    if (bits >= 8) {
+      key.push((value >>> (bits - 8)) & 0xff)
+      bits -= 8
+    }
+  }
+  const counter = Buffer.alloc(8)
+  counter.writeBigInt64BE(BigInt(Math.floor(Date.now() / 1000 / step)))
+  const digest = crypto.createHmac('sha1', Buffer.from(key)).update(counter).digest()
+  const offset = digest[digest.length - 1] & 0x0f
+  const binary =
+    ((digest[offset] & 0x7f) << 24) |
+    (digest[offset + 1] << 16) |
+    (digest[offset + 2] << 8) |
+    digest[offset + 3]
+  return String(binary % 10 ** digits).padStart(digits, '0')
+}
 const EXPECTED = process.env.UI_EXPECTED_VERSION || ''
 const OUT = process.env.UI_ARTIFACT_DIR || 'ui-smoke-artifacts'
 const STARTED_AT = new Date().toISOString()
@@ -38,11 +72,13 @@ if (!BASE) {
   process.exit(0)
 }
 
-async function loginAs(username, password) {
-  const loginApi = await request.newContext({ baseURL: BASE, ignoreHTTPSErrors: true })
+async function loginAs(username, password, { base = BASE, totpSecret = '' } = {}) {
+  const loginApi = await request.newContext({ baseURL: base, ignoreHTTPSErrors: true })
   try {
+    const form = { username, password }
+    if (totpSecret) form.totp_code = totpCode(totpSecret)
     const login = await loginApi.post('/api/auth/login', {
-      form: { username, password },
+      form,
     })
     if (!login.ok()) return null
     const body = await login.json()
@@ -100,7 +136,7 @@ await api.dispose()
 let privacyToken = TOKEN
 let privacyMe = me
 if (PRIVACY_USERNAME && PRIVACY_PASSWORD) {
-  const privacySession = await loginAs(PRIVACY_USERNAME, PRIVACY_PASSWORD)
+  const privacySession = await loginAs(PRIVACY_USERNAME, PRIVACY_PASSWORD, { base: PRIVACY_BASE, totpSecret: PRIVACY_TOTP_SECRET })
   if (privacySession) {
     privacyToken = privacySession.token
     privacyMe = privacySession.user
@@ -192,7 +228,7 @@ if (privacyMe.role === 'admin') {
   let setDefault = null
   try {
     privacyApi = await request.newContext({
-      baseURL: BASE,
+      baseURL: PRIVACY_BASE,
       ignoreHTTPSErrors: true,
       extraHTTPHeaders: { Authorization: `Bearer ${privacyToken}` },
     })
@@ -212,7 +248,7 @@ if (privacyMe.role === 'admin') {
     )
 
     const openSettings = async (page) => {
-      await page.goto(`${BASE}/admin?tab=settings`, { waitUntil: 'networkidle', timeout: 45000 })
+      await page.goto(`${PRIVACY_BASE}/admin?tab=settings`, { waitUntil: 'networkidle', timeout: 45000 })
       await page.getByText('Platform Settings', { exact: true }).waitFor({ timeout: 20000 })
       await page.locator('.setting-row', { hasText: 'Privacy Mode (this browser)' }).waitFor({ timeout: 20000 })
       await page.locator('.setting-row', { hasText: 'Default Privacy Mode' }).waitFor({ timeout: 20000 })
