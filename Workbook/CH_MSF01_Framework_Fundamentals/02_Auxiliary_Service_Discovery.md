@@ -66,6 +66,18 @@ Recording results as you go makes the final report reproducible.
 8. **Rank the findings.** Decide which service you would investigate first and write down the reason. The ranking is a judgement call, not a scan result.
 9. **Locate the assessment file.** The flag is not at a guessable path. Check what the web service advertises (`curl http://target/robots.txt`) and enumerate the directory it discloses. Record the exact URL.
 
+## Evidence to record
+
+Use the same five-part record for every exercise in this track:
+
+| Field | What to write |
+|---|---|
+| Command and output | The exact command you ran and the lines that support your conclusion |
+| Target and workspace | The assigned target address and the Metasploit workspace name |
+| Interpretation | What the output shows, in one or two sentences |
+| Supporting evidence | Which other observation confirms it (scanner result, service table, session output) |
+| Defensive recommendation | One control that would have prevented or detected the finding |
+
 ## Flag
 
 Submit the flag exactly as it appears in the lab. In your notes, record the

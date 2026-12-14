@@ -84,6 +84,18 @@ The four module families are worth separating now:
 9. **Review the database.** Run `services`. The target and port 22 should now be recorded in the current workspace.
 10. **Locate the assessment file.** The flag is not at a guessable path. From a Kali terminal, run `curl http://target/robots.txt` and follow the directory it discloses. Record the exact URL and the flag.
 
+## Evidence to record
+
+Use the same five-part record for every exercise in this track:
+
+| Field | What to write |
+|---|---|
+| Command and output | The exact command you ran and the lines that support your conclusion |
+| Target and workspace | The assigned target address and the Metasploit workspace name |
+| Interpretation | What the output shows, in one or two sentences |
+| Supporting evidence | Which other observation confirms it (scanner result, service table, session output) |
+| Defensive recommendation | One control that would have prevented or detected the finding |
+
 ## Flag
 
 Submit the flag exactly as it appears in the lab. In your notes, record the
