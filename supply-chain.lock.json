@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "fead3c7a969d27ee691d69cb735aec6186142ba07ff4d4add56dbbb7290ff2d2"
+      "sha256": "932bbf5602fd4ea03b094c70c4bece237a8d0d6c1633f57009df6d57cc599cfe"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3535,7 +3535,7 @@
       ]
     },
     "ntn-1-1-bus-telemetry-and-commands": {
-      "content_hash": "8044ad05521ef74bea86ad63130121f0d108995ff537d4142812533cec66eb3f",
+      "content_hash": "9090e45dc497752d1d93089ce03f2d492b0269967b32bd81aac3b03d83cc3264",
       "services": [
         "bus"
       ]

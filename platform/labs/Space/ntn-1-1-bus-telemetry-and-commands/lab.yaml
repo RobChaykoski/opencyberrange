@@ -43,6 +43,8 @@ mitre_attack:
     technique_name: Unauthorized Command Message
     detection: Alert on mode changes with no authenticated command record, and on repeated identical commands inside one telemetry window.
 
+workbook: "wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/"
+
 owner: "OpenCyberRange Curriculum"
 content_version: "0.1.0"
 reviewed_at: "2026-12-13"
