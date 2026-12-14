@@ -24,10 +24,12 @@ requested path, then look for repeats.
 ### `curl`
 
 ```bash
-curl http://logs.lab:8080/access.log
+curl --fail --show-error --silent http://logs.lab:8080/access.log -o access.log
 ```
 
-Downloads the log and prints it in the terminal.
+Downloads the log and saves it as `access.log`. `--fail` makes curl exit with an
+error if the server answers with an HTTP error, instead of quietly saving an
+error page as your evidence.
 
 ### `grep`
 
@@ -56,10 +58,21 @@ RangeBox, or open the lab browser.
 In a terminal:
 
 ```bash
-curl http://logs.lab:8080/access.log -o access.log
+curl --fail --show-error --silent http://logs.lab:8080/access.log -o access.log
+ls -l access.log
+head -n 3 access.log
+sha256sum access.log
 ```
 
 Or open `http://logs.lab:8080/access.log` in the lab browser and save the page.
+
+**Why the extra lines:** `--fail` refuses to save an HTTP error page as the log,
+`head` shows that what you received looks like a log before you analyse it, and
+the SHA-256 hash records the file you actually downloaded so you can show later
+that it has not changed.
+
+**If curl exits with error 22:** the server returned an HTTP error. Do not
+analyse the file; check that the lab is running and the address is right.
 
 ### Step 3: Separate normal traffic from failures
 
@@ -89,13 +102,19 @@ returned **200** and includes an unusual query string.
 grep "<source_address>" access.log
 ```
 
+Replace `<source_address>` with the address you found in Step 3 — copy it, do not
+guess. Keep in mind that the address in a web log is the one the server saw: if a
+proxy, load balancer, or gateway sits in front of the service, that address may
+belong to the intermediary rather than the original client.
+
 The successful request carries a training token in `OCR{...}` format.
 
 **Record:** the path and query string from that request.
 
-### Step 5: Capture the flag
+### Step 5: Complete the evidence record
 
-Copy the full token, including `OCR{` and `}`, and submit it in the platform.
+Fill in the confidence table below before you submit anything. The token shows
+you found the request; the table shows what you can say about it.
 
 ## Confidence and Alternative Explanation
 
@@ -113,6 +132,10 @@ it. Complete the table in your notes:
 
 The observation is what the log says. The interpretation is what you think it
 means. Confidence is how strongly the evidence supports that interpretation.
+
+### Step 6: Capture the flag
+
+Copy the full token, including `OCR{` and `}`, and submit it in the platform.
 
 ## Analysis Questions
 

@@ -33,15 +33,20 @@ record.
 
 ### 2. Status codes tell you what happened
 
-A **200** response means the request succeeded. A **404** means the server could
-not find the requested page. Repeated 404s from one address can be a sign that
-someone is guessing at paths.
+A **200** response means the server handled the HTTP request successfully. It
+does not, on its own, prove that a login worked, that the reader was authorised,
+or that the action behind the request completed. A **404** means the server could
+not find the requested page.
+
+Repeated 404s from one address can suggest someone is guessing at paths, but the
+reading depends on what was requested, who asked, when, and what the application
+normally does. A run of failures ending in a 200 is a reason to investigate, not
+a conclusion.
 
 ### 3. Patterns matter more than single lines
 
 One failed request is usually noise. A burst of failures from one source,
-followed by a successful request that should not exist, is a pattern worth
-explaining.
+followed by an unusual successful response, is a pattern worth explaining.
 
 ## Activities
 
