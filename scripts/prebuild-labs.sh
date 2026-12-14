@@ -120,7 +120,15 @@ fi
 # competing for the same image tags and disk. The deploy script relies on this
 # lock rather than wrapping the call, so a manual `--all` is protected too.
 if [ "$DRY_RUN" = false ] && command -v flock >/dev/null 2>&1; then
-    exec 9>/tmp/ocr-lab-prebuild.lock
+    # A lock left behind by a root-run deploy is root-owned, so a learner or
+    # instructor running this by hand cannot open it. Fall back to a per-user
+    # lock rather than dying with "Permission denied".
+    if ! ( exec 9>/tmp/ocr-lab-prebuild.lock ) 2>/dev/null; then
+        exec 9>"${TMPDIR:-/tmp}/ocr-lab-prebuild.$(id -u).lock" || {
+            echo "Cannot create a prebuild lock; refusing to run unguarded."
+            exit 1
+        }
+    fi
     if ! flock -n 9; then
         echo "Another lab prebuild is running; exiting."
         exit 0

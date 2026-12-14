@@ -75,3 +75,26 @@ def test_disk_usage_reports_unavailable_without_a_client():
     assert DockerManager.get_disk_usage(_manager(None)) == {
         "error": "Docker client not available"
     }
+
+def test_disk_usage_uses_unique_layer_size_for_images():
+    """Per-image Size counts shared layers once per image.
+
+    Summing it reported 408 GB of images on a 195 GB disk, which is what made
+    the admin Disk Management panel look broken.
+    """
+    usage = DockerManager.get_disk_usage(
+        _manager(
+            _FakeClient(
+                {
+                    "LayersSize": 195_000_000_000,
+                    "Images": [
+                        {"Size": 100_000, "Containers": 1},
+                        {"Size": 400_000, "Containers": 0},
+                    ],
+                }
+            )
+        )
+    )
+
+    assert usage["images"]["total_bytes"] == 195_000_000_000
+    assert usage["images"]["reclaimable_bytes"] <= usage["images"]["total_bytes"]

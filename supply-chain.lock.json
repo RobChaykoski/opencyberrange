@@ -1351,7 +1351,7 @@
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
     },
     "platform/backend/app/services/docker_manager.py": {
-      "sha256": "a980483eac0b57fcf59a42992f8404a56512a876a64319dd5a98b60876570789"
+      "sha256": "82100356f7997a2f93f336bffec599f67e4d79c67782b13771fb8f1ceefc79c4"
     },
     "platform/backend/app/services/erasure.py": {
       "sha256": "2436962fd1bb645bcbeebd2c4df627797efbb235ff98981c08dcecb6739f53e1"
@@ -2824,7 +2824,7 @@
       "sha256": "848fe80351fa862b50bcf0868ca60836d9567cf4c53e7f1e9853ea0fa43ad76b"
     },
     "scripts/prebuild-labs.sh": {
-      "sha256": "4a01e9dd696fd1c2c05aa9c38c573285bb73a22f2e4bee46b817ea9066ad5233"
+      "sha256": "0a09402bdd926acb91ed00ef54e97e265b6f589d8f1554013932543732670897"
     },
     "scripts/retention-dispose.py": {
       "sha256": "fd91d9945cbe434c054844dad21fe326d5d42ca4a8122e31c741fbc3edaca169"

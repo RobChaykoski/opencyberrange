@@ -4534,13 +4534,21 @@ fi
         try:
             usage = self.client.df()
 
-            # Images
+            # Images. Per-image Size counts shared layers once per image, so
+            # summing it reported 408 GB of images on a 195 GB disk. LayersSize
+            # is the unique on-disk figure the daemon reports.
             images = usage.get("Images") or []
-            img_total = sum(i.get("Size", 0) for i in images)
-            # Reclaimable = images not referenced by any container
-            img_reclaimable = sum(
-                i.get("Size", 0) for i in images
-                if i.get("Containers", 0) == 0
+            img_total = usage.get("LayersSize") or 0
+            if not img_total:
+                img_total = sum(i.get("Size", 0) for i in images)
+            # Reclaimable = images not referenced by any container, capped at the
+            # unique total so shared layers cannot inflate it.
+            img_reclaimable = min(
+                sum(
+                    i.get("Size", 0) for i in images
+                    if i.get("Containers", 0) == 0
+                ),
+                img_total,
             )
 
             # Containers
