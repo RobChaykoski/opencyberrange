@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-14T06:28:36+00:00.
+Generated from the live FastAPI application on 2026-12-14T18:50:46+00:00.
 
 | Item | Value |
 |---|---|

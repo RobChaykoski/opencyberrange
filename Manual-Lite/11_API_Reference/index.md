@@ -1096,13 +1096,20 @@ Remove Docker build cache to free disk space.  Future image builds will take lon
 
 **Prune All Images**
 
-Remove all unused Docker images not referenced by running containers.  Exercises will rebuild their images on the next student launch.
+Remove dangling images and superseded digest tags.  ``:latest`` tags, ``pre-*`` rollback tags, and images referenced by a container are kept. The caller must pass ``confirm=true`` because the action is destructive and cannot be undone.
 
 **Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `confirm` | query | boolean | no |  |
 
 **Responses**
 
 - `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ### `POST /api/admin/impersonate/disconnect`
 

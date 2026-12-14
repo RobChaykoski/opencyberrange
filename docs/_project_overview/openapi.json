@@ -9901,8 +9901,20 @@
     },
     "/api/admin/docker/prune-images": {
       "post": {
-        "description": "Remove all unused Docker images not referenced by running containers.\n\nExercises will rebuild their images on the next student launch.",
+        "description": "Remove dangling images and superseded digest tags.\n\n``:latest`` tags, ``pre-*`` rollback tags, and images referenced by a\ncontainer are kept. The caller must pass ``confirm=true`` because the\naction is destructive and cannot be undone.",
         "operationId": "prune_all_images_api_admin_docker_prune_images_post",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "confirm",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Confirm",
+              "type": "boolean"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -9911,6 +9923,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "security": [
