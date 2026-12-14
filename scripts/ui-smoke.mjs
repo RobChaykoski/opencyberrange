@@ -34,6 +34,10 @@ const PRIVACY_TOTP_SECRET = process.env.UI_PRIVACY_TOTP_SECRET || ''
 // admin is safe; production keeps its MFA gate and a CI-held seed stays out of
 // it. Defaults to the smoke's own base so nothing changes when unset.
 const PRIVACY_BASE = (process.env.UI_PRIVACY_BASE_URL || BASE).replace(/\/$/, '')
+// The identity belongs to development. Without an explicit privacy base the
+// smoke must not try it against production, where it would rightly be rejected
+// and turn a healthy run red.
+const PRIVACY_CONFIGURED = Boolean(process.env.UI_PRIVACY_BASE_URL)
 
 const BASE32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567'
 
@@ -135,7 +139,7 @@ await api.dispose()
 
 let privacyToken = TOKEN
 let privacyMe = me
-if (PRIVACY_USERNAME && PRIVACY_PASSWORD) {
+if (PRIVACY_CONFIGURED && PRIVACY_USERNAME && PRIVACY_PASSWORD) {
   const privacySession = await loginAs(PRIVACY_USERNAME, PRIVACY_PASSWORD, { base: PRIVACY_BASE, totpSecret: PRIVACY_TOTP_SECRET })
   if (privacySession) {
     privacyToken = privacySession.token
@@ -372,7 +376,7 @@ if (privacyMe.role === 'admin') {
     if (fresh?.context) await fresh.context.close()
   }
 } else {
-  console.log('Privacy checks skipped: set UI_PRIVACY_USERNAME / UI_PRIVACY_PASSWORD to an admin account.')
+  console.log('Privacy checks skipped: set UI_PRIVACY_BASE_URL, UI_PRIVACY_USERNAME, UI_PRIVACY_PASSWORD and UI_PRIVACY_TOTP_SECRET.')
 }
 
 check('no page errors', errors.length === 0, errors.slice(0, 3).join(' | '))
