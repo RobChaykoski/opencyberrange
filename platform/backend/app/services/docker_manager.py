@@ -5,6 +5,7 @@ Handles creation, management, and cleanup of Docker containers and networks
 
 import docker
 import ipaddress
+import re
 import shlex
 import yaml
 import logging
@@ -4661,35 +4662,82 @@ fi
         return result
 
     def prune_all_images(self) -> dict:
-        """Remove all unused Docker images (not referenced by running containers).
+        """Remove images that are safe to remove, keeping what a deploy needs.
 
-        Returns the number of images removed and space reclaimed.
+        Only two kinds of image are removed:
+
+        * untagged images (dangling layers from an interrupted or superseded build);
+        * superseded digest tags, where the repository still has a ``:latest``.
+
+        ``:latest`` tags, ``pre-*`` rollback tags, and anything a container
+        references are kept. The earlier behaviour pruned every unused image,
+        which on a host with a prebuilt lab catalog deleted all 224 lab images
+        and every rollback tag in one click.
+
+        Returns the number of images removed, the space reported freed, and how
+        many were preserved on purpose.
         """
         if not self.client:
             return {"error": "Docker client not available"}
 
         try:
-            # Pruning every unused image on a host with a large lab catalog can
-            # take longer than the Docker client's default 60s timeout.
-            api = getattr(self.client, "api", None)
-            previous_timeout = getattr(api, "timeout", None)
-            try:
-                if api is not None:
-                    api.timeout = max(previous_timeout or 0, 300)
-                result = self.client.images.prune(filters={"dangling": False})
-            finally:
-                if api is not None and previous_timeout is not None:
-                    api.timeout = previous_timeout
-            deleted = result.get("ImagesDeleted") or []
-            space = result.get("SpaceReclaimed", 0)
-            return {
-                "images_removed": len([d for d in deleted if d.get("Untagged")]),
-                "layers_removed": len([d for d in deleted if d.get("Deleted")]),
-                "bytes_freed": space,
-            }
+            images = self.client.images.list()
         except Exception as e:
-            logger.error(f"Failed to prune images: {e}")
+            logger.error(f"Failed to list images for prune: {e}")
             return {"error": str(e)}
+
+        hex_tag = re.compile(r"^[0-9a-f]{12,64}$")
+        latest_repos = set()
+        for img in images:
+            for tag in img.tags or []:
+                repo, _, name = tag.rpartition(":")
+                if name == "latest":
+                    latest_repos.add(repo)
+
+        removed = 0
+        preserved = 0
+        bytes_freed = 0
+
+        for img in images:
+            tags = list(img.tags or [])
+
+            if tags:
+                keep = any(
+                    tag.rpartition(":")[2] == "latest"
+                    or tag.rpartition(":")[2].startswith("pre-")
+                    for tag in tags
+                )
+                if keep:
+                    preserved += 1
+                    continue
+                # Only superseded content-digest tags, and only where the repo
+                # still has a :latest to fall back to.
+                if not all(hex_tag.match(tag.rpartition(":")[2]) for tag in tags):
+                    preserved += 1
+                    continue
+                if not any(tag.rpartition(":")[0] in latest_repos for tag in tags):
+                    preserved += 1
+                    continue
+
+            try:
+                size = (img.attrs or {}).get("Size", 0)
+                self.client.images.remove(img.id, force=False, noprune=False)
+                removed += 1
+                bytes_freed += size
+            except Exception as e:
+                # In use by a container, or already gone. Neither is an error
+                # for a cleanup run.
+                logger.info(
+                    "Skipped image %s during prune: %s",
+                    getattr(img, "id", "?"),
+                    e,
+                )
+
+        return {
+            "images_removed": removed,
+            "bytes_freed": bytes_freed,
+            "preserved": preserved,
+        }
 
     def prune_build_cache(self) -> dict:
         """Remove Docker build cache.

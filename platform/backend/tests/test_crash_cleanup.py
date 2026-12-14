@@ -41,13 +41,28 @@ class _FakeContainers:
         return self.rows
 
 
+class _FakeImage:
+    def __init__(self, image_id, tags=b"", size=100):
+        self.id = image_id
+        self.tags = list(tags)
+        self.attrs = {"Size": size}
+
+
 class _FakeImages:
     def __init__(self):
-        self.pruned = 0
+        self.rows = []
+        self.removed = 0
 
-    def prune(self, filters=None):
-        self.pruned += 1
-        return {"ImagesDeleted": [{"Untagged": "repo:tag"}], "SpaceReclaimed": 1024}
+    def list(self):
+        return list(self.rows)
+
+    def remove(self, image_id, force=False, noprune=False):
+        for row in list(self.rows):
+            if row.id == image_id:
+                self.rows.remove(row)
+                self.removed += 1
+                return
+        raise RuntimeError("not found")
 
 
 class _FakeDocker:
@@ -116,9 +131,10 @@ def test_orphaned_container_is_removed_and_live_session_is_preserved(live_sessio
     assert stopped_old.removed is True
 
 
-def test_image_prune_reports_reclaimed_space():
+def test_image_prune_removes_dangling_and_reports_space():
     manager = _manager([])
+    manager.client.images.rows = [_FakeImage("dangling-image", [])]
     result = manager.prune_all_images()
     assert result["images_removed"] == 1
-    assert result["bytes_freed"] == 1024
-    assert manager.client.images.pruned == 1
+    assert result["bytes_freed"] == 100
+    assert manager.client.images.removed == 1

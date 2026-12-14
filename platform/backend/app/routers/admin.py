@@ -2857,12 +2857,24 @@ def delete_lab_images(
 @limiter.limit("2/minute")
 def prune_all_images(
     request: Request,
+    confirm: bool = False,
     admin: User = Depends(get_current_admin_user)
 ):
-    """Remove all unused Docker images not referenced by running containers.
+    """Remove dangling images and superseded digest tags.
 
-    Exercises will rebuild their images on the next student launch.
+    ``:latest`` tags, ``pre-*`` rollback tags, and images referenced by a
+    container are kept. The caller must pass ``confirm=true`` because the
+    action is destructive and cannot be undone.
     """
+    if not confirm:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Pass confirm=true to prune. This removes dangling images and "
+                "superseded digest tags; :latest and pre-* tags are kept."
+            ),
+        )
+
     result = docker_manager.prune_all_images()
     if "error" in result:
         raise HTTPException(status_code=500, detail=result["error"])
@@ -2878,7 +2890,11 @@ def prune_all_images(
     )
 
     return {
-        "message": f"Pruned {result['images_removed']} image(s), freed {_format_bytes(result['bytes_freed'])}",
+        "message": (
+            f"Removed {result['images_removed']} image(s), freed "
+            f"{_format_bytes(result['bytes_freed'])}; kept "
+            f"{result.get('preserved', 0)} pinned image(s)"
+        ),
         **result,
     }
 

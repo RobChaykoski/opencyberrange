@@ -907,7 +907,7 @@
       "sha256": "901b001f658a5331ef8e3bedc642fccdfd05b21841a7f0f38e15120132402f4b"
     },
     "platform/backend/app/routers/admin.py": {
-      "sha256": "7106601f743642527d49e0f17506595df72dd30bcca5503626d2f37591589178"
+      "sha256": "ec35504e15a165b8ee7d0e2e1954fdb7579c55ea3e35199c0f959a212921b12f"
     },
     "platform/backend/app/routers/analytics.py": {
       "sha256": "c97598bb515f86c89edd7c2415b61c8ec05fddc5d77de84167149c87c9d34e69"
@@ -1351,7 +1351,7 @@
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
     },
     "platform/backend/app/services/docker_manager.py": {
-      "sha256": "82100356f7997a2f93f336bffec599f67e4d79c67782b13771fb8f1ceefc79c4"
+      "sha256": "01d6096db62aa65010a28f60df4a56163de6d4179345bd4daf84aad52c88744e"
     },
     "platform/backend/app/services/erasure.py": {
       "sha256": "2436962fd1bb645bcbeebd2c4df627797efbb235ff98981c08dcecb6739f53e1"
@@ -2446,7 +2446,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "5b35f543e2a27b0877bc7814668bdb99ae59614dc5be60348013bd1ce19c5f5f"
+      "sha256": "5489b6a5f68477839b03d8a94fca555d509e0f84e50b1d54927a97f4b9853081"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"

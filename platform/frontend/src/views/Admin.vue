@@ -2468,8 +2468,8 @@
             <div style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
               <div class="disk-action-row">
                 <div>
-                  <strong>Prune Unused Images</strong>
-                  <div class="disk-action-desc">Remove all images not used by running containers. Exercises rebuild on next launch.</div>
+                  <strong>Clean Up Superseded Images</strong>
+                  <div class="disk-action-desc">Removes dangling images and old digest tags. <code>:latest</code> images, rollback tags, and images in use are kept.</div>
                 </div>
                 <button @click="pruneImages" :disabled="pruningImages" class="btn btn--danger btn--sm">
                   {{ pruningImages ? 'Pruning...' : 'Prune Images' }}
@@ -5632,10 +5632,10 @@ const openDiskManagement = () => {
 }
 
 const pruneImages = async () => {
-  if (!confirm('Remove all unused Docker images?\n\nExercises will rebuild their images on next student launch (1-3 minute delay).')) return
+  if (!confirm('Remove dangling images and superseded digest tags?\n\n:latest images, rollback tags, and images in use are kept. This cannot be undone.')) return
   pruningImages.value = true
   try {
-    const { data } = await axios.post('/admin/docker/prune-images')
+    const { data } = await axios.post('/admin/docker/prune-images?confirm=true')
     showAlert(data.message)
     fetchDiskUsage()
   } catch (e) {
