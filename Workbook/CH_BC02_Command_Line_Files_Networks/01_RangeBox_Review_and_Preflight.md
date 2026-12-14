@@ -21,9 +21,19 @@ scope mistake.
 | **Assigned target** | The practice server named in the current exercise. | **Yes. This is the only network system in scope.** |
 
 This page uses the **RangeBox Network Basics** lab as its example. That lab's
-target is `network.lab:8080`. If you are in a different lab, use the target named
-on that lab's workbook page. If the exercise panel and the workbook page
-disagree, **stop and ask**.
+target is `network.lab:8080`. Keep this hierarchy straight for every lab:
+
+| Source | What it defines |
+|---|---|
+| Exercise panel | The **assigned target** for your session: hostname, IP, port |
+| Lab definition | The actions the lab authorises (the scope) |
+| Workbook page | How to do the work, with example addresses |
+| Example addresses | Illustrative unless the lab fixes them |
+
+The panel wins on the address. If the panel assigns a different IP after a lab
+reset, that is your target — use it. What you do **not** do is invent a target,
+scan to discover one, or act outside the lab's scope. If the panel's target or
+the permitted scope looks wrong compared with the workbook, stop and ask.
 
 ### What you need
 
@@ -163,10 +173,13 @@ one.
 network.lab:8080
 ```
 
-**Expected result:** the hostname and port match the workbook page.
+**Expected result:** the hostname and port match either the workbook example or
+the value the panel assigned for this session.
 
-**If they do not match:** stop. Do not run Step 9. Write down both values and ask
-your instructor. Do not try both targets.
+**If they differ:** the panel's value is the assigned target, so use it. Stop and
+ask only if the difference is in scope — a host or port you were not told to
+test — or if the panel's target looks like a different system from the one the
+workbook describes. Do not try both targets.
 
 ### Step 9: Confirm the service answers
 
@@ -216,7 +229,7 @@ it.
 | Wrong directory | `pwd` shows an unexpected path. | Run `cd ~` or `cd ~/practice-files`, then `pwd`. |
 | Wrong prompt | You see a Windows path or a local terminal. | Return to RangeBox and open its terminal. |
 | Disconnected viewer | The desktop stops responding. | Try **Reconnect**, **Open RangeBox**, or **Expand**. If it still fails, stop and relaunch. |
-| Target mismatch | The exercise panel differs from the workbook page. | Stop. Write both values down and ask. Do not scan. |
+| Target mismatch | The exercise panel differs from the workbook example or from what you expected. | If it is the panel's assigned address, use it. Stop and ask when the difference is scope, or the panel names a system the workbook does not describe. Do not scan. |
 | Lab stopped | The status is not **Running**. | Choose **Start Exercise** or **Launch RangeBox**. |
 | Blank viewer | The status is **Running** but the screen is blank. | Wait, then try **Reconnect** or **Fullscreen**. |
 

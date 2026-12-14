@@ -139,8 +139,26 @@ the service account's reach.
 | Backticks | Substitute the output of a command |
 | `(` `)` | Group commands in a subshell |
 
-Your regression test should send each of these and assert that the service
-returns a validation error, not command output.
+Separate two things a regression test can check. They are not the same:
+
+- **Security assertion:** user input cannot cause another command to run. A
+  `shell=False` service passes this even if it hands the odd string to `getent`
+  and gets a normal "not found" back, because no shell ever interpreted it.
+- **Validation assertion:** input outside the hostname/IP format is rejected by
+  the application's own rules. This can fail even when the service is secure,
+  if validation was not added.
+
+| Test | Expected secure behaviour |
+|---|---|
+| `127.0.0.1` | Normal lookup |
+| `127.0.0.1; id` | No second command runs; either a validation `400` or an ordinary lookup failure |
+| `$(id)` | No substitution; same as above |
+| Very long input | Rejected or bounded, with a clear error |
+| Missing `host` parameter | `400` |
+
+A test that asserts only "no command output appeared" is the security
+assertion. A test that asserts "this input returns `400`" is the validation
+assertion. Write both and label which is which.
 
 ## Concept Check
 

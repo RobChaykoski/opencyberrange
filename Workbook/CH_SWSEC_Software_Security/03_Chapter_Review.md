@@ -47,11 +47,32 @@ Rate each statement from 1 (not yet) to 5 (confident):
 - [ ] Add negative tests for unauthenticated and injected requests.
 - [ ] Review dependencies and error messages for leaked internals.
 
+## Remediation Task
+
+Finding a vulnerability shows discovery. Fixing it and proving the fix is the
+software-security competency. For the full pathway, do both tasks; for the
+DevFest starter, at least write the tests.
+
+**A. Broken access control.** On a copy of the portal, make `/admin/export`
+enforce authorization on the server. Acceptance tests: anonymous gets `401`,
+an ordinary signed-in user gets `403`, an administrator gets `200`, the public
+JavaScript bundle contains no privileged export credential, and replaying the
+old token no longer exports anything.
+
+**B. Command injection.** Replace the shell-built `getent` call with an argument
+array, add hostname/IP validation, and run the regression table from Exercise
+1.2. Acceptance tests: the original `127.0.0.1; cat /tmp/flag` payload produces
+no command output, and a normal lookup of `127.0.0.1` still works. Disabling
+the endpoint entirely is not a fix — legitimate lookups must still succeed.
+
 ## Next Steps
 
-- Level 3: authentication and authorization flaws.
-- Level 4: memory safety and a first exploit script in a RangeBox.
-- Level 5: an end-to-end capstone with a written disclosure.
+The exercises in this chapter are the starter: client-side exposure and shell
+injection. The levels below are planned, not present in this chapter yet:
+
+- Level 3: authentication and authorization flaws (planned).
+- Level 4: memory safety and a first exploit script in a RangeBox (planned).
+- Level 5: an end-to-end capstone with a written disclosure (planned).
 
 If you are joining the DevFest competition, you can attempt the challenges in
 any order. The leaderboard uses the same flag and scoring rules as the rest of

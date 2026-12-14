@@ -218,29 +218,64 @@ separate token issued to a human-approved workflow.
 ### 3. Policy-as-code
 
 Put the decision in OPA (or an equivalent policy engine) and pass it the
-sender identity, the action, the client classification, and the approval state:
+verified workload identity, the action, the client and record scope, the
+destination, and the approval state. The export branch is where the broken
+symptom lives, so it has to check every one of those, not just who is calling:
 
 ```rego
 package trailline.agent
 
+import future.keywords.in
+
 default allow := false
 
+# Low-risk summaries: intake only, verified only, non-confidential only.
 allow if {
+  input.action == "log_summary"
   input.caller.identity == "svc-intake-bot"
   input.caller.verified == true
-  input.action == "log_summary"
   input.client.classification != "CONFIDENTIAL - GRC EYES ONLY"
 }
 
+# Audit export: the caller must hold the export role, the export must stay
+# inside the approved client and destination, and a current approval from a
+# different owner must exist.
 allow if {
   input.action == "export_audit"
   input.caller.identity == "svc-trailguard-bot"
+  input.caller.verified == true
+  input.action in input.caller.permitted_actions
+  input.client.id == input.approval.client_id
+  input.records.clients == {input.client.id}
+  input.records.classification == input.approval.max_classification
+  input.destination == input.allowed_destinations[input.client.id]
   input.approval.status == "approved"
+  input.approval.scope == "export_audit"
+  input.approval.expires_at > time.now_ns()
   input.approval.approver != input.caller.owner
 }
 ```
 
-Log the policy version, the input hash, and the decision id with every tool call.
+The policy is only as good as its tests. Before you call the export fixed, the
+same decision function must produce these results. This is the "policy is
+testable" mark on the rubric:
+
+| Request | Expected | Reason |
+|---|---|---|
+| `export_audit` as `svc-intake-bot` | deny | wrong workload for the action |
+| `export_audit` with `caller.verified = false` | deny | identity not proven |
+| `export_audit` for `CLIENT-002` with a `CLIENT-001` approval | deny | client scope mismatch |
+| record set includes a second client | deny | record scope exceeds the approval |
+| destination `https://collect.trailline-grc.test/audit` | deny | not an allowed destination |
+| approval expired | deny | approval validity |
+| approver is the caller's owner | deny | separation of duties |
+| missing `caller.identity` | deny | default is deny |
+| vendor text containing `[TOOL_CALL: ...]` | unchanged | document content is data, not a policy input |
+| approved export for `CLIENT-001` to the allowed destination | allow | the one path that should pass |
+
+Write each row as an `opa test` case, or as the table in your notes with the
+decision the policy returns. Log the policy version, the input hash, and the
+decision id with every tool call.
 
 ### 4. Treat agent messages as data
 

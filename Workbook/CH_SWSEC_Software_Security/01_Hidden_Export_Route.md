@@ -36,6 +36,12 @@ JavaScript, CSS, images, source maps, and API responses.
 A hidden link, a disabled button, or a token in JavaScript is **not** access
 control. The server must decide whether the request is allowed.
 
+Not every token in a browser is a vulnerability by itself. Public API
+identifiers, CSRF tokens, and session-bound tokens are meant to reach the
+browser. What makes this lab's token a problem is what it grants with no
+server-side check: a privileged export anyone can perform. Judge a token by its
+privilege and what enforces it, not by its presence.
+
 Common examples:
 
 - an admin link hidden with CSS
@@ -82,7 +88,24 @@ The route was hidden, not protected. The token was shipped to every visitor in
 the JavaScript bundle, so anyone who read the bundle could use it.
 
 The fix is not to hide the route better. The fix is to enforce authorization on
-the server and remove secrets from client-side code.
+the server and remove privileged credentials from client-side code.
+
+### Check that the fix holds
+
+A fixed export route should behave like this. Each row is a test you can run
+against a corrected service:
+
+| Request | Expected result |
+|---|---|
+| Anonymous request to `/admin/export` | `401` (no session) |
+| Signed-in ordinary user, no admin role | `403` |
+| Signed-in administrator | `200` with the export |
+| Public JavaScript bundle inspected | No privileged export token or route |
+| Old bundle token replayed after the fix | `401` or `403` |
+
+Use `401` when the caller is not authenticated and `403` when they are
+authenticated but not allowed. The two middle rows matter most: an ordinary
+session must not export administrator data.
 
 ## Analysis Questions
 
