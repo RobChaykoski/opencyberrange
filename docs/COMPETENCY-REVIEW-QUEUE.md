@@ -14,16 +14,18 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 
 | Measure | Value |
 |---|---:|
-| Contracts | **223** |
+| Contracts | **224** |
 | Reviewed | **223** |
-| Awaiting review | **0** |
-| Review coverage | **100.0%** |
+| Awaiting review | **1** |
+| Review coverage | **99.6%** |
 
 | Track | Awaiting review |
 |---|---:|
+| Space | 1 |
 
 | Contract status | Count |
 |---|---:|
+| `baseline_derived` | 1 |
 
 ## Review campaign
 
@@ -61,6 +63,7 @@ Per-track worksheets: [`docs/reviews/competency/`](reviews/competency/README.md)
 
 | Lab | Track | Difficulty | Visibility | Minutes | Competencies | Evidence | Status |
 |---|---|---|---|---:|---|---|---|
+| `ntn-1-1-bus-telemetry-and-commands` Orbital Relay - Bus Telemetry and Command Authentication | Space | beginner | draft | 45 | NET-001, NET-002, NET-003, NET-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 
 ## Review rule
 

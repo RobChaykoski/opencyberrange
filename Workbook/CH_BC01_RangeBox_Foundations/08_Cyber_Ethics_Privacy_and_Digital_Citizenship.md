@@ -138,7 +138,7 @@ what happened. Match the concern to the channel:
 | A security incident on a real account or device | The designated IT or security contact |
 | Private information exposed | The privacy officer, or the organisation's reporting channel |
 | Someone is in immediate danger | Emergency services |
-| A personal safety worry | A trusted adult or support person |
+| A personal safety worry | A trusted person or a support service |
 
 In a lab, tell your instructor first. If the person you would normally tell is
 involved, use the next channel up rather than staying silent.
