@@ -32,6 +32,18 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.58
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.58` | SWOCTS Cyber Range Release 5.65.58 | Disk Management reports real sizes, the image prune keeps lab and rollback images, and the lab prebuild lock no longer fails on a root-owned file |
+
+Fixes found while clearing production from 8.6 GB free to 49 GB:
+
+- `GET /admin/docker/disk-usage` summed each image's `Size`, counting shared layers once per image, so production reported 408 GB of images on a 195 GB disk. Uses the daemon's `LayersSize` and caps reclaimable at it.
+- `POST /admin/docker/prune-images` removed every unused image, including all 224 prebuilt lab images and every `pre-*` rollback tag. Now removes only dangling images and superseded digest tags where `:latest` still exists, keeps `pre-*` and in-use images, and requires `confirm=true`.
+- `scripts/prebuild-labs.sh` opened `/tmp/ocr-lab-prebuild.lock` directly, so a manual run after a root-run deploy died with `Permission denied`. Falls back to a per-user lock.
+
 ## Release 5.65.57
 
 | Tag | Release | Status |
