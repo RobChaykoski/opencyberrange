@@ -1249,7 +1249,7 @@ def skill_branch_for_lab(lab: Lab | None) -> str:
         "malware",
     }:
         return "investigator"
-    if category in {"network-analysis", "ot"} or track_slug in {"network", "ot"}:
+    if category in {"network-analysis", "ot", "space"} or track_slug in {"network", "ot", "space"}:
         return "defender"
     if category in BUILDER_CATEGORIES:
         return "builder"

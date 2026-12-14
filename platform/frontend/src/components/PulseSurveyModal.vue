@@ -132,6 +132,7 @@ const topicOptions = [
   { value: 'ai', label: 'AI Security' },
   { value: 'cloud', label: 'Cloud Security' },
   { value: 'network', label: 'Network Security' },
+  { value: 'space', label: 'Space Systems' },
   { value: 'software-security', label: 'Software Security' },
   { value: 'career', label: 'Career skills' },
 ]
