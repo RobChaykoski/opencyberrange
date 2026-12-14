@@ -103,6 +103,16 @@ pwd
 **Expected result:** `/home/kali/permission-practice`, or the same path under
 your home folder.
 
+**If you have run this activity before**, the folder already exists and holds
+older files. List them rather than deleting them:
+
+```bash
+ls -la ~/permission-practice
+```
+
+Use a fresh folder name (`permission-practice-2`) if older contents would confuse
+the exercise. Do not delete files you did not create.
+
 **If `cd` fails:** run `pwd` and `ls`, then repeat `mkdir -p permission-practice`
 and `cd permission-practice`.
 
@@ -241,17 +251,30 @@ fail even though the owner can read the folder's name.
 
 **Expected result:** `drw-------` and `Permission denied`.
 
-Return to the practice folder and restore the folder:
+A failed `cd` does not change your directory, so you are still in
+`~/permission-practice`. Restore the folder with a full path rather than a
+relative one — otherwise `chmod 700 folder` runs from the wrong directory and
+fails:
 
 ```bash
-cd ..
-chmod 700 folder
-cd folder
 pwd
-cd ..
+chmod 700 ~/permission-practice/folder
+ls -ld ~/permission-practice/folder
 ```
 
-**Expected result:** you can enter the folder again.
+**Expected result:** `drwx------`.
+
+Now confirm you can enter it again:
+
+```bash
+cd ~/permission-practice/folder
+pwd
+cd ~/permission-practice
+pwd
+```
+
+**Expected result:** the first `pwd` ends in `/folder`, the second ends in
+`/permission-practice`.
 
 ### Step 9: Explain the difference
 
@@ -263,6 +286,13 @@ Write one sentence for each:
 A strong answer says that execute on a file allows the system to run it, while
 execute on a folder allows a user to pass through or enter it. Reading a folder
 only lists names; it does not let you enter.
+
+!!! note "Permission bits are not the whole picture"
+    `chmod` controls the standard Unix permission bits. Access can also depend on
+    access control lists (ACLs), the permissions on parent directories, mount
+    options such as `noexec`, the privileges of the process, and mandatory access
+    controls such as SELinux or AppArmor. In this activity the bits are the whole
+    story; in a real investigation they are one input among several.
 
 ### Step 10: Restore and clean up
 

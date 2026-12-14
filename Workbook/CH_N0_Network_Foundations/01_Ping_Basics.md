@@ -47,6 +47,22 @@ ICMP is a helper protocol, not a transport protocol like TCP or UDP. It carries
 diagnostic messages. A reply tells you the host's network stack is alive; it does
 not tell you that a web server, database, or application is healthy.
 
+### A failed ping is not proof that a host is down
+
+No reply can mean several different things:
+
+| Cause | What you would see |
+|---|---|
+| Host is off, or there is no route | `100% packet loss`, sometimes `Destination Host Unreachable` |
+| A firewall or ACL drops ICMP | `100% packet loss` while TCP services on the same host still work |
+| Rate limiting or ICMP filtering on a router | Intermittent loss, or replies from only some hops |
+| Congestion or a path problem | High and variable `time=`, or partial loss |
+| Wrong address | Loss, or replies from a host you did not expect |
+
+A failed ping tells you to test differently, not to conclude the host is dead.
+ICMP is commonly filtered on purpose, which is why "ping is blocked" and "the
+service is down" are separate findings.
+
 ## Tool Primer
 
 ### Linux and macOS
@@ -108,9 +124,11 @@ ping -c 4 <target>
 | Packet loss | |
 | Round-trip time (avg) | |
 
-**Checkpoint.** You should see four replies and a summary with `0% packet loss`.
-If you see `100% packet loss`, stop and check that the lab is **Running**, the
-target is copied exactly, and you are in the RangeBox or VPN terminal. Do not
+**Checkpoint.** In the reference lab you should see four replies and a summary
+with `0% packet loss`. That is the expected baseline here, not a universal rule —
+a healthy host can still drop ICMP (see below). If you see `100% packet loss`,
+check that the lab is **Running**, that the target is copied exactly, and that
+you are working in the Range shell, RangeBox, or the VPN-connected VM. Do not
 guess the flag.
 
 ### Step 2: Interpret the result
@@ -132,13 +150,23 @@ or open `http://<target>/` in a browser.
 **Record:** what does the page say about host reachability versus service
 availability?
 
-### Step 4: Capture the flag
+### Step 4: Check your evidence, then capture the flag
+
+Before you submit anything, confirm you can state in your own words:
+
+- how many packets were sent and received, and the loss percentage;
+- the average round-trip time;
+- what the ping proved — the host's network stack answers ICMP;
+- what it did not prove — that the web service, or any other service, is healthy.
+
+Then retrieve the flag:
 
 ```bash
 curl -s http://<target>/ | grep -o 'OCR{[^}]*}'
 ```
 
-Submit the flag in the platform.
+Submit it in the platform. The flag confirms you reached the page; your recorded
+measurements and analysis answers are what show you can interpret the result.
 
 ## Analysis Questions
 

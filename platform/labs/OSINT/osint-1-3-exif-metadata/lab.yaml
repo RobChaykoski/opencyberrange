@@ -131,7 +131,7 @@ hints:
 
   - text: |
       The flag is stored in the `UserComment` field. The GPS coordinates are
-      0°0'0"N, 0°0'0"E. Convert them to decimal with `exiftool -c "%.6f"`
+      42°19'2.3"N, 83°2'16.1"W. Convert them to decimal with `exiftool -c "%.6f"`
       and explain why publishing the original file leaks the camera location.
     unlock_after_minutes: 20
 

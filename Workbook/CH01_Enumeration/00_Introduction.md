@@ -3,7 +3,7 @@
 <!-- BEGIN GENERATED CHAPTER POSITION -->
 !!! note "Curriculum position"
     **Chapter:** `WIN01` — Enumeration
-    **Prerequisites:** None
+    **Prerequisites:** `NET00` — Network Foundations
     **Recommended next:** `WIN02` — SMB Reconnaissance
 <!-- END GENERATED CHAPTER POSITION -->
 

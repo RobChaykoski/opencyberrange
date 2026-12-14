@@ -65,9 +65,23 @@ Your job is to confirm what is open.
 
 ## Background: What Does a Port Scan Actually Do?
 
-When Nmap scans a target, it sends a **SYN packet** (the first step of a normal
-TCP connection) to each port it wants to check. What happens next depends on
-whether anything is listening on that port:
+When Nmap scans a target with a TCP SYN scan, it sends a **SYN packet** (the
+first step of a normal TCP connection) to each port it wants to check. Nmap can
+only send raw SYN probes when it has the privilege to do so — normally root on
+Linux. Without that privilege it falls back to a **TCP connect scan**, which
+completes the full handshake through the operating system instead.
+
+| Scan | Flag | What Nmap sends | Needs root? |
+|---|---|---|---|
+| TCP SYN ("half-open") | `-sS`, the default when privileged | SYN; resets a handshake it never completes | Yes |
+| TCP connect | `-sT`, the default when unprivileged; also what Nmap uses on Windows without Npcap | A full connection per port | No |
+
+Both find the same open ports. The SYN scan is faster and quieter; the connect
+scan is more likely to appear in the service's own logs. If a scan behaves
+differently from these notes, name the scan type explicitly with `-sS` or `-sT`
+and compare.
+
+What happens next depends on whether anything is listening on that port:
 
 ```mermaid
 graph LR
@@ -108,7 +122,12 @@ you what is reachable. It does not prove that the service is exploitable.
 
 Nmap discovers hosts, ports, services, and operating-system details. It does not
 exploit them. A scan is an observation step: you send probes and interpret the
-responses. Exploitation, if it happens later in an authorized exercise, uses a
+responses.
+
+A default Nmap scan covers **TCP only**. UDP services such as DNS on 53 or SNMP
+on 161 need `-sU`, and their results are weaker evidence: a UDP port that never
+replies looks the same whether it is closed, filtered, or simply ignoring the
+probe. "No UDP ports found" is not the same statement as "no UDP services". Exploitation, if it happens later in an authorized exercise, uses a
 separate tool and a separate decision. Keeping those steps separate prevents you
 from treating “port open” as “system compromised.”
 
@@ -261,6 +280,15 @@ Knowing which services are open tells you how to connect. In this exercise, port
 **share** (a folder or resource exposed over SMB) named `public` that holds a
 `flag.txt` file.
 
+List the shares first, so that reading `public` is a conclusion you reached
+rather than a path you were handed:
+
+```bash
+smbclient -L //<target_ip> -N
+```
+
+Look for the share name in that output before you open it.
+
 !!! kali "Read the flag from the SMB public share"
     Use `smbclient` to connect to the `public` share without a password and print
     `flag.txt` to your terminal:
@@ -290,7 +318,7 @@ below and ask your instructor if the lab does not match the scenario.
 Before you submit the flag, make sure you have:
 
 - the exact command you ran, with the real target IP;
-- the full scan output, or a faithful copy of the relevant lines;
+- the scan output, or a faithful copy of the relevant lines;
 - one sentence explaining what each open port means;
 - one sentence explaining why an open port is not automatically a vulnerability;
 - the command and output that produced the flag, so you can explain how you

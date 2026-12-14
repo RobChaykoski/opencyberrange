@@ -99,8 +99,8 @@ information.
 | Situation | Privacy question | Safe habit |
 |---|---|---|
 | A shared laptop is still signed in to another learner's account. | Whose messages and files are these? | Do not read or copy them. Tell the instructor, who can secure the device. |
-| A group chat contains a screenshot of a another learner's private message. | Did the another learner consent to sharing it? | Do not forward it. Tell someone you trust. |
-| A message contains a another learner's password. | Is this a credential that could let someone else in? | Do not repeat it. Tell the another learner and someone you trust. |
+| A group chat contains a screenshot of another learner's private message. | Did the other learner consent to sharing it? | Do not forward it. Tell someone you trust. |
+| A message contains another learner's password. | Is this a credential that could let someone else in? | Do not repeat it. Tell the other learner and someone you trust. |
 | A learner accidentally uploads a file with personal information to a shared folder. | Who can see it now? | Do not download or copy it. Tell the instructor. |
 | A another learner asks for your password to "fix" your account. | Is this a safe request? | Do not share it. Use the official reset process. |
 
@@ -129,9 +129,19 @@ chat.
 
 ### 3. Tell
 
-Tell someone you trust. In a lab, tell your instructor. For a work account or device,
-tell your instructor or IT support. If the person you would normally tell is
-involved, tell another someone you trust.
+"Tell someone you trust" is good personal advice, but the right channel depends on
+what happened. Match the concern to the channel:
+
+| Concern | Who to tell |
+|---|---|
+| Something in a lab exercise, or the platform misbehaving | Your instructor, or OpenCyberRange support |
+| A security incident on a real account or device | The designated IT or security contact |
+| Private information exposed | The privacy officer, or the organisation's reporting channel |
+| Someone is in immediate danger | Emergency services |
+| A personal safety worry | A trusted adult or support person |
+
+In a lab, tell your instructor first. If the person you would normally tell is
+involved, use the next channel up rather than staying silent.
 
 ### 4. Describe
 
@@ -206,7 +216,7 @@ message, or a person's name.
 | | Mistake | Intentional harm |
 |---|---|---|
 | **What it looks like** | An accidental upload, a wrong link, a screen left open, a file shared with the wrong group. | Choosing to read, copy, share, or damage something that belongs to someone else, or ignoring a clear stop. |
-| **What to do first** | Stop, tell someone you trust, fix what can be fixed, and learn from it. | Stop, report it, and preserve evidence for the someone you trust. Do not confront the person alone. |
+| **What to do first** | Stop, tell someone you trust, fix what can be fixed, and learn from it. | Stop, report it, and preserve evidence for the person you report to. Do not confront the person alone. |
 | **How to respond to the person** | Do not shame them. Help them correct the mistake. | Follow the organization's safety process. Do not share the details widely. |
 | **What it means** | A mistake is not the same as a plan to harm. | Intent and pattern matter. A repeated choice is different from an accident. |
 
@@ -223,8 +233,8 @@ fictional details here. Do not investigate a real person.
 | Scenario | What is the authorization or privacy issue? | What do you do first? | Who do you tell? | What do you not copy or share? |
 |---|---|---|---|---|
 | 1. A shared laptop is signed in to the previous learner's account. | | | | |
-| 2. A group chat contains a screenshot of a another learner's private message. | | | | |
-| 3. A message contains a another learner's password. | | | | |
+| 2. A group chat contains a screenshot of another learner's private message. | | | | |
+| 3. A message contains another learner's password. | | | | |
 | 4. A learner accidentally uploads a file with personal information to a shared folder. | | | | |
 | 5. You notice a workplace website page that may expose files it should not. | | | | |
 | 6. A friend asks for your password to "fix" your account. | | | | |
@@ -241,7 +251,7 @@ and the reporting step.
    group chat. Tell someone you trust. If the reviewer needs evidence, share it only
    through the approved channel.
 3. **Password in a message:** do not repeat the password. Do not screenshot it
-   for the group. Tell the another learner to change it through the official process,
+   for the group. Tell the other learner to change it through the official process,
    and tell someone you trust if it is a work account.
 4. **Accidental upload:** do not download or copy the file. Tell the instructor so
    access can be removed. Do not shame the learner; this is a mistake.
@@ -273,7 +283,7 @@ Use these rules when a situation is not clear:
 - If you are unsure whether you are allowed, **stop and ask before acting**.
 - If you are unsure whether something is private, **treat it as private**.
 - If you are unsure who to tell, **tell your instructor**. If the instructor is
-  involved, tell another someone you trust.
+  involved, use the next channel up.
 - If you are unsure whether a detail is personal information, **leave it out** of
   your description.
 - If you are unsure whether a file or link is safe, **do not open or forward

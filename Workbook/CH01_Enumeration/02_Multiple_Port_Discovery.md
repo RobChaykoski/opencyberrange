@@ -45,9 +45,12 @@ run the broader scan against the assigned target.
 ### Where the commands run
 
 Run every command inside the **RangeBox** terminal (the browser-based lab
-desktop) or your own **VPN** (Virtual Private Network)-connected Kali Linux VM.
-Do not run them in the OpenCyberRange web page, on the platform server, or on
-the target itself.
+desktop), the lightweight **Range shell** this lab provides at
+`http://shell.lab:7681` (login `learner` / `trailguard`), or your own **VPN**
+(Virtual Private Network)-connected Kali Linux VM. The Range shell is a small
+container inside the lab network with `nmap` and `curl` already installed.
+Whichever you use, do not run the commands in the OpenCyberRange web page, on
+the platform server, or on the target itself.
 
 ### What you need
 
@@ -131,6 +134,16 @@ form of the same range. Do not put spaces around the comma or the hyphen:
 Port numbers are conventions, not guarantees. A service can listen on any port.
 A full scan checks the whole TCP space; it does not tell you that every open port
 is important or vulnerable.
+
+`-p-` covers **TCP only**. UDP services such as DNS on 53 or SNMP on 161 need
+`-sU`, and their results are weaker evidence: a UDP port that never replies looks
+the same whether it is closed, filtered, or ignoring the probe. A full TCP scan
+is not a complete inventory of every service on the host.
+
+Nor does the `SERVICE` column identify software. That column is Nmap's
+port-number-to-name mapping, not a probe result. The `VERSION` column from `-sV`
+is what actually queries the service, and even that is an inference from what the
+service chose to reveal.
 
 ### More ports is not automatically better
 
@@ -259,10 +272,11 @@ this exercise; the goal is to understand **which ports** you selected, not how
 fast the scan runs.
 
 **Success indicator for this step:** The scan completes, reports `Host is up`,
-and prints a port table that includes everything from your baseline plus any
-additional open ports the broader range found. A result with no additional ports
-is still a valid result; it means the default scan was sufficient for this
-target.
+and prints a port table that includes everything from your baseline plus the
+additional open port the broader range found. In this lab that is **8081/tcp**,
+a backup console banner the default 1,000 ports never touch. On another target, a
+result with no additional ports is still a valid result: it means the default
+scan was sufficient for that host.
 
 **Normal uncertainty:** a port may be `filtered`, a service label may be a guess,
 or the scan may take longer than expected. Record what happened instead of
@@ -278,8 +292,9 @@ After the broader scan, answer these questions in your notes:
 - Was the extra time and noise justified for this target? Why or why not?
 
 This comparison is the point of the exercise. A broader scan that finds nothing
-new is not a failed scan; it is evidence that the baseline was adequate for this
-target.
+new is not a failed scan; it is evidence that the baseline was adequate for that
+target. Here it should find something, and the difference between the two port
+tables is the finding you record.
 
 ### Step 4: Find and submit the flag
 

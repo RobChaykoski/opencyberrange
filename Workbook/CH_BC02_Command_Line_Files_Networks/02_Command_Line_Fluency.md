@@ -321,11 +321,22 @@ Type part of a command, then press `Ctrl` + `C`.
 
 ## Reset This Activity
 
-From `~/cli-practice`, remove only the files you created:
+From `~/cli-practice`, remove only the files you created. Check the location
+first, and do not run `rm` until the check passes:
 
 ```bash
 pwd
 ls
+```
+
+**Required check:** `pwd` must end in `cli-practice`, and `ls` must show only
+files you created. If either check fails, run `cd ~/cli-practice` and look again.
+Removing files from the wrong folder is the one mistake this activity exists to
+prevent.
+
+Then remove them:
+
+```bash
 rm note.txt "my note.txt" error.txt
 ls
 cd ..

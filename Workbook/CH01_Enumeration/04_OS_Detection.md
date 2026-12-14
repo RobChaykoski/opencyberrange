@@ -167,12 +167,12 @@ incomplete.
 Nmap scan report for 10.100.13.10
 PORT    STATE SERVICE
 139/tcp open  netbios-ssn
-445/tcp open  microsoft-ds
+445/tcp open  netbios-ssn
 
 Device type: general purpose
-Running: Microsoft Windows 2019
-OS details: Microsoft Windows Server 2019
-OS CPE: cpe:/o:microsoft:windows_server_2019
+Running: Linux 5.X
+OS CPE: cpe:/o:linux:linux_kernel:5
+OS details: Linux 5.4 - 5.15
 Network Distance: 1 hop
 ```
 
@@ -181,11 +181,16 @@ Annotated reading:
 | Field | Example value | What it is | How to record it |
 |---|---|---|---|
 | Device type | `general purpose` | Nmap's broad device classification. | Observation |
-| Running | `Microsoft Windows 2019` | A candidate OS family and version. | Tentative conclusion |
-| OS details | `Microsoft Windows Server 2019` | Nmap's best guess at the platform. | Tentative conclusion |
-| OS CPE | `cpe:/o:microsoft:windows_server_2019` | A standardized identifier for research. | Observation |
-| Network Distance | `1 hop` | The scanner is on the same local network segment. | Observation |
+| Running | `Linux 5.X` | A candidate OS family and version. | Tentative conclusion |
+| OS details | `Linux 5.4 - 5.15` | Nmap's best guess at the platform. | Tentative conclusion |
+| OS CPE | `cpe:/o:linux:linux_kernel:5` | A standardized identifier for research. | Observation |
+| Network Distance | `1 hop` | One hop between scanner and target: a hint, not proof that both are on the same segment. | Observation |
 | Confidence | not shown in this example | A match score, if Nmap prints one. | Observation, or “not shown” |
+
+This output is from the lab as it is actually built. The same scan's
+`smb-os-discovery` result reports the server comment `Windows Server 2019 DC …`
+because that is the string Samba is configured to announce. Two observations, two
+different sources, one disagreement — and the disagreement is the finding.
 
 ### Source-grounded ambiguous example
 

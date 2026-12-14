@@ -46,8 +46,8 @@ The important fields are:
 |---|---|
 | `Make` / `Model` | Canon / EOS R6 |
 | `DateTimeOriginal` | 2026:10:24 14:32:11 |
-| `GPSLatitude` | 0° 0' 0" N |
-| `GPSLongitude` | 0° 0' 0" E |
+| `GPSLatitude` | 42° 19' 2.3" N |
+| `GPSLongitude` | 83° 2' 16.1" W |
 | `ImageDescription` | Loading bay camera 3, frame 0042 |
 | `UserComment` | `<flag>` |
 

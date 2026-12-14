@@ -222,7 +222,7 @@ workbook: "wiki/range/winpt/CH01_Enumeration/02_Multiple_Port_Discovery/"
 hostnames:
   - ip_offset: "10"
     hostname: "windows-target.lab"
-    description: "FinanceCorp service simulator (HTTP 80, SMB 445, RDP 3389)"
+    description: "FinanceCorp service simulator (HTTP 80, SMB 445, RDP 3389, backup console 8081)"
   - ip_offset: "11"
     hostname: "shell.lab"
     description: "Browser terminal with nmap, curl, and ping (HTTP 7681)"
@@ -233,7 +233,7 @@ topology:
       label: "FinanceCorp Windows target"
       type: "server"
       ip_offset: "10"
-      ports: [80, 445, 3389]
+      ports: [80, 445, 3389, 8081]
       services: ["http", "smb", "rdp"]
       x: 1
       y: 1

@@ -64,11 +64,15 @@ By the end of this activity, you will be able to:
 | Trying to log in with a username and password | No | That is authentication. |
 | Running an exploit | No | That is exploitation. |
 | Claiming a service is vulnerable because of its version | No | That is an unsupported conclusion. |
-| Scanning a whole subnet or many ports | No | That is broad discovery and is outside this activity. |
+| Scanning a whole subnet or many ports | No | That is broad discovery. It is still enumeration — it is just outside the scope this activity authorizes. |
 | Reading a service banner and recording uncertainty | **Yes** | It records an observation without overclaiming. |
 
 A service being **open** means it accepted a connection. It does not mean the
 service is unsafe, unpatched, or authorized for more testing.
+
+Authorization limits what you may do; it does not redefine the technique.
+Scanning a subnet *is* enumeration. It is out of scope here because this activity
+authorizes one host and one port, not because the method changes.
 
 ## The One Command
 

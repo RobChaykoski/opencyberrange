@@ -163,6 +163,7 @@ tool.
 | **Lost target** | The lab restarted, the target changed, or you are in the wrong exercise. | Check **Your targets:** and **Target Hostnames** in the exercise panel. Compare with your Target Card. | If the hostname or port differs from the workbook example, stop and ask. If the lab restarted, recheck the target before continuing. Do not scan. |
 | **Disconnected session** | The viewer lost its connection or your platform session expired. | Look for **Reconnect**. Check the status and whether you are still signed in. | Use **Reconnect**. If it does not return, use **Open RangeBox**. If the session expired, sign in again. Then use Level 5 if needed. |
 | **Unsaved notes** | Notes were written only inside the temporary desktop or an open window. | Check whether the notes are still visible. Copy the text to your notes file outside RangeBox. | Save before any reset. If the lab already reset, reconstruct what you can from memory and the terminal history. You may not be able to recover the original. Keep notes outside RangeBox next time. |
+| **All desktops in use** | The server has reached its RangeBox limit. On the standalone page the card counts down and retries by itself. | Watch the countdown. It retries three times, then says the desktop is still at capacity. | Wait a few minutes and choose **Launch RangeBox** again, or ask your instructor. Do not open several tabs to try to get a place in line. |
 
 ## After Each Recovery Step
 

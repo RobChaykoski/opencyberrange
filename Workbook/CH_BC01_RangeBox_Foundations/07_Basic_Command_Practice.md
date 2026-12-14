@@ -127,16 +127,22 @@ run `mkdir` in an unknown folder.
 - [ ] Run:
 
 ```bash
-mkdir -p command-practice
+mkdir -p ~/command-practice
 ```
 
 **Why:** a separate workspace keeps this activity away from your other files. The
-option `-p` means "create the folder if it is missing, and do not treat an
-existing folder as an error". This activity creates only the folder, because the
-Target Card belongs in your persistent notes file. Later labs will put files
-here.
+`~` at the start means your home folder, so the command creates the same folder
+wherever you happen to be standing. The option `-p` means "create the folder if
+it is missing, and do not treat an existing folder as an error". This activity
+creates only the folder, because the Target Card belongs in your persistent notes
+file. Later labs will put files here.
 
-**Expected result:** the command finishes without an error.
+**Expected result:** the command finishes silently, with no output and no error.
+That silence is success, including when the folder already existed.
+
+**If you see `File exists`:** `mkdir -p` should not produce that message. Read the
+line rather than assuming it is harmless: it usually means `-p` was left off, so
+the folder was not created. Check the command you typed before continuing.
 
 - [ ] Verify with:
 
@@ -154,7 +160,7 @@ to Step 4.
 - [ ] Run:
 
 ```bash
-cd command-practice
+cd ~/command-practice
 pwd
 ```
 
@@ -290,7 +296,7 @@ pwd
 - [ ] Check whether the workspace is empty:
 
 ```bash
-ls command-practice
+ls ~/command-practice
 ```
 
 **Expected result:** no files are listed.
@@ -298,7 +304,7 @@ ls command-practice
 - [ ] If the folder is empty, remove it:
 
 ```bash
-rmdir command-practice
+rmdir ~/command-practice
 ```
 
 **Why:** this removes only the empty folder you created. It does not touch your
@@ -320,7 +326,7 @@ whole environment for a wrong note, a wrong folder, or a failed check.
 |---|---|
 | Wrong note entry | Start a new Target Card section. Keep the old one as evidence. |
 | Wrong folder | Run `cd ~/command-practice` or `cd ~`. Check with `pwd`. |
-| Workspace folder missing | Run `mkdir -p command-practice` again. |
+| Workspace folder missing | Run `mkdir -p ~/command-practice` again. |
 | Workspace folder not empty | Do not delete unknown files. Leave it and ask your instructor. |
 | Connectivity check failed | Read the error, check the target and lab status, then try the same check once more. Do not try other hosts or ports. |
 | The command hangs | Press `Ctrl` + `C` to cancel. You do not need to restart. |

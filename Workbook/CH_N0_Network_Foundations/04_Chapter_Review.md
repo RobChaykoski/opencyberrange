@@ -1,4 +1,4 @@
-# CH N0 -- Chapter Review
+# NET00 -- Chapter Review
 
 ## What You Learned
 
@@ -10,6 +10,23 @@
 - Troubleshooting works down the layers: **name -> host -> service**.
 - Every tool answers a different question, and no single tool answers all of
   them.
+
+## Practical Assessment
+
+The self-assessment below tests recall. This section tests whether you can
+perform the work. Do it without the walkthrough open, then check your answers
+against the evidence you recorded.
+
+| Task | What you must demonstrate |
+|---|---|
+| 1. DNS investigation | Given a name that returns an unexpected address, identify which record is wrong and what its correct value should be |
+| 2. Failure classification | Given `100% packet loss`, state at least two explanations and the next test that would separate them |
+| 3. Service verification | Prove that a service answers for a specific name, not just for an IP address |
+| 4. Communication | In five sentences or fewer, explain the cause and the recommended action to a non-technical user |
+
+A score of **80%** across these four tasks is the chapter's proficiency
+threshold, and task 1 and task 2 must both be correct: a plausible conclusion
+reached from evidence you cannot interpret does not count.
 
 ## Self-Assessment
 
@@ -71,7 +88,7 @@ Write two or three sentences answering:
 
 ## Next Chapter
 
-**CH N1 -- Log Analysis** shows how the events you generated in these labs appear
+**NET01 -- Log Analysis** shows how the events you generated in these labs appear
 in firewall and DNS logs.
 
 ## Free practice and certification next steps

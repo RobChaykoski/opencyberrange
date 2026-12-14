@@ -20,6 +20,43 @@ A DNS query usually goes to a **resolver**, which may answer from cache or ask a
 **authoritative** server for the zone. In this lab, the target is the
 authoritative server for `range.local`, so you will query it directly.
 
+### Two kinds of answer
+
+A query sent with `@<server>` goes straight to that server. Ask the same question
+without `@<server>` and your configured resolver answers instead — from its cache
+if it has one, or by asking upstream. Compare the two:
+
+```bash
+dig portal.range.local A              # your configured resolver
+dig @<target> portal.range.local A    # the lab server, authoritative for the zone
+```
+
+In `dig` output the `status:` field is the response code, and the `flags:` line
+shows `aa` when the answer is authoritative. The `SERVER:` field tells you which
+server answered, which is not always the one you named.
+
+### When DNS goes wrong
+
+DNS failures are not interchangeable. Learn to tell these apart:
+
+| Symptom | `dig` shows | What it usually means |
+|---|---|---|
+| Name does not exist | `status: NXDOMAIN` | The name is not in the zone — often a typo or a deleted record |
+| Name exists, record type does not | `status: NOERROR`, empty `ANSWER` | The name is fine; that record type is not published |
+| Server could not answer | `status: SERVFAIL` | The server failed internally or an upstream dependency timed out |
+| Server did not answer | `connection timed out`, no reply | Wrong server address, blocked path, or the service is down |
+| Answer is unexpected | An address you did not expect | Stale cache, the wrong zone, or a record someone changed |
+
+Try two of them against the lab server before moving on:
+
+```bash
+dig @<target> does-not-exist.range.local A    # NXDOMAIN: the name is absent
+dig @<target> portal.range.local MX           # NOERROR, empty answer: no MX here
+```
+
+"No such name" and "no record of that type" are different problems with
+different fixes.
+
 ## Record Types
 
 | Record | Purpose | Example |
@@ -129,7 +166,8 @@ The TXT value is the flag. Submit it in the platform.
 - A, CNAME, MX, and TXT are common record types with different jobs.
 - TTL controls caching.
 - DNS is not encrypted by default.
-- The authoritative server for a zone is the source of truth for that zone.
+- An authoritative server is the source of truth for its zone inside DNS, which
+  is not the same as being correct or trustworthy.
 
 ## Next Step
 

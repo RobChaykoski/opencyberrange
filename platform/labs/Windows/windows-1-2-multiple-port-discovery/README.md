@@ -17,8 +17,9 @@
 5. Submit the flag.
 
 The full `nmap -p-` comparison in the longer walkthrough is optional. The target
-is a deterministic service simulator: port 80 serves the flag, while 445 and
-3389 are open for discovery practice.
+is a deterministic service simulator: port 80 serves the flag, 445 and 3389 are
+open for discovery practice, and 8081 runs a backup console that only the
+full-range scan finds.
 
 ## Learning Objectives
 

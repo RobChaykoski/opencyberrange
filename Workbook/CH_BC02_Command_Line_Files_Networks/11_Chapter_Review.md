@@ -117,8 +117,12 @@ LISTEN  0.0.0.0:8080         0.0.0.0:*
 ### D. Scan output
 
 ```text
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for portal.range.local (198.51.100.10)
+Host is up (0.0021s latency).
+
 PORT     STATE SERVICE VERSION
-8080/tcp open  http    <service version>
+8080/tcp open  http    nginx 1.24.0
 ```
 
 1. Which host and port were scanned?
@@ -130,7 +134,7 @@ PORT     STATE SERVICE VERSION
 ### E. Log line
 
 ```text
-SOURCE_IP - - [18/Mar/2026:09:12:10 +0000] "GET /admin HTTP/1.1" 404 189 "-" "sqlmap/1.8"
+192.0.2.25 - - [18/Mar/2026:09:12:10 +0000] "GET /admin HTTP/1.1" 404 189 "-" "sqlmap/1.8"
 ```
 
 1. Who made the request?
@@ -170,7 +174,7 @@ You run `cd folder` and see `Permission denied`. `ls -ld folder` shows
 
 ### Scenario 4: One failed event
 
-A log shows one `404` request from an unknown source. A another learner says, "That
+A log shows one `404` request from an unknown source. Another learner says, "That
 proves an attack."
 
 ### Scenario 5: Screenshot
@@ -179,7 +183,7 @@ You want to screenshot a terminal that contains a password and a token.
 
 ### Scenario 6: Open port
 
-A scan shows `8080/tcp open http`. A another learner says, "The server is hacked."
+A scan shows `8080/tcp open http`. Another learner says, "The server is hacked."
 
 ### Scenario 7: Authorization
 
@@ -237,7 +241,7 @@ Redactions:
 | PID | The number that identifies a process. |
 | Service | A program that provides something, often over a network. |
 | Listener | A socket waiting for connections. |
-| Port | A number that identifies a service. |
+| Port | A number that identifies a transport endpoint. A port does not identify an application by itself; the service on it may be one of many. |
 | Enumeration | Observing what a service exposes. |
 | Log | A record of events. |
 | Evidence | Information that supports a statement. |
@@ -340,10 +344,11 @@ there is no socket state or port.
 **C.** `LISTEN`; port `8080`; it is a listener, not a client connection. It does
 not prove a vulnerability.
 
-**D.** One host and port `8080`; state `open`; service `http`; the service
-answered. You cannot conclude that it is vulnerable from the state and label.
+**D.** Host `portal.range.local` (`198.51.100.10`), port `8080`; state `open`;
+service label `http`, version `nginx 1.24.0`; the service answered. You cannot
+conclude that it is vulnerable from the state and label.
 
-**E.** Source is `SOURCE_IP`; request `/admin`; time `18/Mar/2026:09:12:10
+**E.** Source is `192.0.2.25`; request `/admin`; time `18/Mar/2026:09:12:10
 +0000`; result `404`. One line does not prove an attack; it could be a typo, a
 broken link, a scanner, or a retry.
 

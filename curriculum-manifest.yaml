@@ -23,7 +23,7 @@ tracks:
         directory: CH01_Enumeration
         display_name: "Enumeration"
         difficulty: "beginner"
-        prerequisites: []
+        prerequisites: [NET00]
         exercises: 5
         estimated_minutes: 600
         recommended_next: WIN02
@@ -352,11 +352,15 @@ tracks:
         display_name: "Web Reconnaissance"
         difficulty: "beginner"
         prerequisites: [NET00]
-        exercises: 6
+        exercises: 7
         estimated_minutes: 720
         recommended_next: WEB01B
         status: published
         intro: CH_WEB01_Web_Reconnaissance/00_Introduction.md
+        # 7, not 6: web-2-1-http-status-trust maps its workbook link to the
+        # W1.2 orientation page inside this directory. The extra lab is counted
+        # here because the generator counts lab.yaml workbook links by chapter
+        # directory.
       - id: WEB01B
         directory: CH_WEB01B_Advanced_Recon
         display_name: "Advanced Recon and Traversal"

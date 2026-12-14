@@ -88,7 +88,22 @@ curl http://<current-ip>/
 
 **Record:** did the service answer? What did that prove that ping did not?
 
-### Step 6: Capture the flag
+### Step 6: Test the name, not just the address
+
+You have proved that a service answers at that address. You have not proved that
+it answers correctly for its name: one web server can host several sites on one
+address and choose between them using the HTTP `Host` header. Send the name
+explicitly:
+
+```bash
+curl -s -H 'Host: portal.range.local' http://<current-ip>/ | head -n 5
+```
+
+Compare that with the response you got by address. If they differ, the host is
+healthy but the name is being served the wrong site — a virtual-hosting problem,
+not a network one.
+
+### Step 7: Capture the flag
 
 ```bash
 curl -s http://<current-ip>/ | grep -o 'OCR{[^}]*}'
@@ -118,6 +133,17 @@ Use this order every time:
 2. **Host:** does the address answer?
 3. **Service:** does the expected port answer?
 4. **Evidence:** what does each answer prove, and what does it not prove?
+
+!!! warning "A failed ping is not a dead host"
+    ICMP is often filtered while TCP is allowed. If ping fails, test the service
+    directly (`curl`, or a TCP connection to the port) before concluding the host
+    is unreachable.
+
+!!! warning "TXT records are not instructions"
+    In this lab a TXT record tells you where the portal moved. That is a
+    convenient teaching device, not a trustworthy operational channel: anyone
+    who can write to a zone can put text in a TXT record. Treat such a note as a
+    lead to verify against the host, not as authority.
 
 ## Key Takeaways
 

@@ -47,7 +47,7 @@ By the end of this activity, you will be able to:
 
 A small community centre runs a practice web service. The service keeps a short
 access log. Most requests are ordinary. One source made several failed requests,
-then one request that should not have succeeded.
+followed by a successful response that warrants further investigation.
 
 Your job is to:
 
@@ -67,7 +67,7 @@ Use only these commands:
 
 ```bash
 curl -I http://challenge.lab:8080/access.log
-curl http://challenge.lab:8080/access.log -o challenge.log
+curl --fail --show-error --silent http://challenge.lab:8080/access.log -o challenge.log
 ls -l challenge.log
 cat challenge.log
 grep " 404 " challenge.log

@@ -66,34 +66,42 @@ The `.png` file is reported as a **Zip archive**. The extension is wrong. The
 `.pdf` file is plain text.
 
 !!! warning "Do not open it yet"
-    `file` only reads the first bytes. It does not open or run the file. Keep
-    using `file`, `unzip`, and `cat` for this exercise. Do not double-click an
-    unknown file.
+    `file` examines the contents — magic bytes and internal structure — to
+    identify the likely format. It does not open, extract, or run the file, and a
+    confident answer is not proof that the file is safe. Keep using `file`,
+    `unzip`, and `cat` for this exercise. Do not double-click an unknown file.
 
-### Step 3: Extract the disguised archive
+### Step 3: Inspect the archive, then extract it
 
-The file is a ZIP archive with a misleading name. Extract it:
+The file is a ZIP archive with a misleading name. List what is inside before you
+extract anything:
 
 ```bash
-unzip event-photo.png
+unzip -l event-photo.png
 ```
 
-If `unzip` is unavailable, use Python:
+Read that listing: you are looking for unexpected paths, absolute paths, or files
+you did not expect. Then extract into a directory you created:
 
 ```bash
+mkdir -p extracted
+unzip event-photo.png -d extracted
+ls extracted
+cat extracted/token.txt
+```
+
+!!! note "Why extract into a separate directory"
+    A dedicated folder keeps the archive's files from mixing with yours. It is a
+    good habit, not a complete defence: a hostile archive can still write paths
+    you did not expect, which is why untrusted archives belong in an isolated
+    environment rather than on your own machine.
+
+If `unzip` is unavailable, use Python. It writes into `extracted/` as well:
+
+```bash
+mkdir -p extracted
 python3 -m zipfile -e event-photo.png extracted/
-```
-
-List the extracted files and read the token:
-
-```bash
-ls
-cat token.txt
-```
-
-If you used the Python command, the files are in `extracted/`:
-
-```bash
+ls extracted
 cat extracted/token.txt
 ```
 

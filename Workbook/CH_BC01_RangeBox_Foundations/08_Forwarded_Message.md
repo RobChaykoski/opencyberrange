@@ -44,30 +44,33 @@ mirror address:
 http://capstone.lab:8080
 ```
 
-### Step 2: Decode the link
+### Step 2: Read the URL before you decode it
 
-Open CyberChef and add **URL Decode**. Paste the notice into the input.
-
-The link looks like this before decoding:
+Parse the link as it is written. Decoding the whole URL first is not a reliable
+analysis step: percent-encoding can carry structural meaning, so decoding before
+parsing can change what the parts appear to be.
 
 ```text
 https://communitycentre.example@grant-portal-secure.example/review?next=%2Ffiles%2Fgrant-pack.png
 ```
 
-After decoding, the `next` value becomes a path:
+| Part | Value |
+|---|---|
+| Scheme | `https` |
+| Userinfo (before `@`) | `communitycentre.example` |
+| Host | `grant-portal-secure.example` |
+| Path | `/review` |
+| Query parameter | `next=%2Ffiles%2Fgrant-pack.png` |
+
+Now decode **only the query value**, not the URL as a whole. In CyberChef, paste
+the value of `next` and apply **URL Decode**:
 
 ```text
 /files/grant-pack.png
 ```
 
-Identify the parts before you continue:
-
-| Part | Value |
-|---|---|
-| Userinfo (before `@`) | `communitycentre.example` |
-| Host (after `@`) | `grant-portal-secure.example` |
-| Path | `/review` |
-| Decoded `next` | `/files/grant-pack.png` |
+That decoded value is the attachment path. The host you just identified does not
+change because you decoded a parameter.
 
 The real host is a lookalike. The practice mirror is not that host; it is the
 local address your instructor provided. Use only the decoded path on the
@@ -97,10 +100,14 @@ file grant-pack.png
 
 It should report a **Zip archive**, even though the name ends in `.png`.
 
-Extract it:
+Extract it the same way you did in the previous exercise: list the contents
+first, then extract into a directory you created.
 
 ```bash
-unzip grant-pack.png
+unzip -l grant-pack.png
+mkdir -p extracted
+unzip grant-pack.png -d extracted
+cat extracted/token.txt
 ```
 
 If `unzip` is unavailable:
@@ -135,8 +142,12 @@ clues justify stopping.
 
 ## If You Do Not Have a Terminal
 
-1. Decode the notice with CyberChef **URL Decode**.
-2. Open the decoded path on the practice mirror in the lab browser.
+1. Read the URL as written and identify the host: the text before `@` is
+   userinfo, and the host is the part after it. Parsing is more reliable than
+   looking for the `@` alone, because real URLs can also carry a port or an IPv6
+   address in brackets.
+2. Decode only the `next` query value with CyberChef **URL Decode**.
+3. Open the decoded path on the practice mirror in the lab browser.
 3. Save the file.
 4. Drag it into CyberChef and add **Detect File Type**, then **Unzip**.
 5. Read `token.txt` in the output.

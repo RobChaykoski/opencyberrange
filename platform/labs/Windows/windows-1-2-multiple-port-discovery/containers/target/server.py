@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Synthetic Windows service surface for the Multiple Port Discovery lab.
 
-The lab teaches port discovery, not SMB or RDP exploitation. Three listeners
+The lab teaches port discovery, not SMB or RDP exploitation. Four listeners
 make the target deterministic and fast to build:
 
     80/tcp    HTTP index and /flag.txt
     445/tcp   SMB-like banner
     3389/tcp  RDP-like banner
+    8081/tcp  Backup console banner, outside Nmap's default 1,000 ports
 """
 
 from __future__ import annotations
@@ -73,6 +74,9 @@ def main() -> None:
     for port, banner in (
         (445, b"SMB simulated service\r\n"),
         (3389, b"RDP simulated service\r\n"),
+        # Deliberately outside Nmap's default 1,000-port set, so the full-range
+        # scan in Exercise 1.2 actually finds something the default scan missed.
+        (8081, b"FinanceCorp backup console\r\n"),
     ):
         threading.Thread(
             target=banner_server, args=(port, banner), daemon=True

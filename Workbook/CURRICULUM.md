@@ -15,7 +15,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 |---|---|---|---|---|---:|---|---|---|---|---|
 | `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 18 | 7h 00m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 22 | 19h 45m | RangeBox with terminal, browser, and network lab targets | `webpt` | Network Defender; SOC Analyst; Network Engineer | published |
-| `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 27 | 38h 35m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
+| `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 28 | 38h 35m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | RangeBox with browser and software-security lab targets | `malware` | Secure Developer; Application Security Engineer; Penetration Tester | published |
 | `malware` | Malware Analysis | Intermediate learners with networking and forensic evidence experience. | intermediate | NET02, FOR01 | 10 | 7h 25m | RangeBox with terminal and isolated malware-analysis targets | `forensics` | Malware Analyst; Incident Responder; Threat Intelligence Analyst | published |
 | `forensics` | Digital Forensics | Intermediate learners who want to investigate memory, disk, endpoint, email, browser, and network evidence. | intermediate | NET02 | 5 | 4h 35m | RangeBox with forensic evidence images, PCAPs, and the synthetic DFIR evidence pack | `osint` | Digital Forensics Examiner; Incident Responder; Threat Intelligence Analyst | published |
@@ -45,7 +45,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `NET02` | PCAP Forensics | `CH_NET02_PCAP_Forensics` | intermediate | NET01B | 6 | 6h 30m | `NET03` | published |
 | `NET03` | Firewalls and Network Policy | `CH_NETSY12_Firewalls` | intermediate | NET02 | 2 | 2h 15m | `NET04` | published |
 | `NET04` | Device Topology and Routed Paths | `CH_NET12_Device_Topology` | intermediate | NET03 | 5 | 4h 45m | `WEB01` | published |
-| `WEB01` | Web Reconnaissance | `CH_WEB01_Web_Reconnaissance` | beginner | NET00 | 6 | 12h 00m | `WEB01B` | published |
+| `WEB01` | Web Reconnaissance | `CH_WEB01_Web_Reconnaissance` | beginner | NET00 | 7 | 12h 00m | `WEB01B` | published |
 | `WEB01B` | Advanced Recon and Traversal | `CH_WEB01B_Advanced_Recon` | intermediate | WEB01 | 2 | 1h 15m | `WEB02` | published |
 | `WEB02` | SQL Injection and Web Exploitation | `CH_WEB02_Web_Exploitation` | intermediate | WEB01B | 1 | 2h 00m | `WEB02B` | published |
 | `WEB02B` | API and Injection | `CH_WEB02B_API_And_Injection` | intermediate | WEB02 | 4 | 2h 50m | `WEB03` | published |
@@ -76,7 +76,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `OT02` | S7comm and PLC Data Blocks | `CH_OT02_S7comm_Data_Blocks` | intermediate | OT01 | 1 | 45m | `AI01` | published |
 | `AI01` | AI Security Foundations | `CH_AI01_AI_Foundations` | intermediate | WEB02 | 3 | 1h 50m | `AI02` | published |
 | `AI02` | Agentic AI Security | `CH_AI02_Agentic_AI_Security` | intermediate | AI01, WEB02 | 2 | 2h 25m | `WIN01` | published |
-| `WIN01` | Enumeration | `CH01_Enumeration` | beginner | None | 5 | 10h 00m | `WIN02` | published |
+| `WIN01` | Enumeration | `CH01_Enumeration` | beginner | NET00 | 5 | 10h 00m | `WIN02` | published |
 | `WIN02` | SMB Reconnaissance | `CH02_SMB_Reconnaissance` | beginner | WIN01 | 8 | 16h 00m | `WIN03` | published |
 | `WIN03` | SMB Credential Attacks | `CH03_SMB_Credential_Attacks` | intermediate | WIN02 | 5 | 10h 00m | `WIN04` | published |
 | `WIN04` | RDP Exploitation | `CH04_RDP_Exploitation` | intermediate | WIN03 | 6 | 12h 00m | `WIN05` | published |
@@ -180,7 +180,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** Intermediate learners who can use a terminal and understand HTTP basics.
 - **Difficulty:** intermediate
 - **Track prerequisites:** NET00, NET01
-- **Exercises:** 27
+- **Exercises:** 28
 - **Estimated duration:** 38h 35m
 - **Required environment:** RangeBox with browser, terminal, and web lab targets
 - **Recommended next track:** `software-security`
@@ -340,7 +340,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 | Chapter | Directory | Prerequisites | Recommended next |
 |---|---|---|---|
-| `WIN01` — Enumeration | `CH01_Enumeration` | None | `WIN02` |
+| `WIN01` — Enumeration | `CH01_Enumeration` | NET00 | `WIN02` |
 | `WIN02` — SMB Reconnaissance | `CH02_SMB_Reconnaissance` | WIN01 | `WIN03` |
 | `WIN03` — SMB Credential Attacks | `CH03_SMB_Credential_Attacks` | WIN02 | `WIN04` |
 | `WIN04` — RDP Exploitation | `CH04_RDP_Exploitation` | WIN03 | `WIN05` |

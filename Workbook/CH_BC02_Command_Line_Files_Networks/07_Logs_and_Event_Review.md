@@ -93,16 +93,26 @@ service that wrote the log. The **result** is the status code.
 ### Step 1: Download the log
 
 ```bash
-curl http://events.lab:8080/access.log -o access.log
+curl --fail --show-error --silent \
+  http://events.lab:8080/access.log \
+  -o access.log
 ls -l access.log
+file access.log
+head -n 3 access.log
+sha256sum access.log
 ```
 
-**Why:** saving the log lets you search it without fetching it again.
+**Why:** saving the log lets you search it without fetching it again. `--fail`
+makes curl exit with an error instead of saving an error page as your evidence,
+and `file` plus `head` confirm you received a log before you analyse it. The hash
+records what you actually downloaded.
 
-**Expected result:** a file named `access.log` with several lines.
+**Expected result:** a file named `access.log` with several lines, identified as
+ASCII or UTF-8 text, beginning with client addresses and request paths. Record
+the hash in your notes: it is how you show later that the file has not changed.
 
-**If the file is empty:** check that the lab is running and the target is
-`events.lab:8080`. Do not try another host.
+**If curl exits with error 22:** the server answered with an HTTP error. Do not
+analyse the file. Check the lab status and the target name.
 
 ### Step 2: Read the first few lines
 
@@ -124,6 +134,11 @@ grep -c " 404 " access.log
 
 **Why:** `grep -c` counts matching lines. The spaces around `200` and `404` make
 the match more specific.
+
+This works because this log puts the status code in a fixed position, between
+spaces. It is not a general log parser: a `200` appearing in a path or a
+user-agent string would be counted too. `awk '$9 == 200'` addresses the field
+directly, which is the safer habit once the format is known.
 
 **Expected result:** two numbers. A normal page view returns `200`; a missing
 page returns `404`.
@@ -200,6 +215,12 @@ Ask:
 A log excerpt is not the whole story. One failed event does not prove an attack.
 One successful event does not prove compromise.
 
+**What `200` does and does not mean.** `200 OK` says the server returned a
+successful HTTP response. It does not establish that authentication succeeded,
+that the request was authorized, that sensitive data was returned, or that an
+attacker achieved anything. Read the method, the path, and the surrounding
+events before you draw a conclusion.
+
 ## Time Zones and Repeated Events
 
 - The example timestamp ends with `+0000`, which means UTC.
@@ -233,6 +254,11 @@ One successful event does not prove compromise.
 
 | Field | Your answer |
 |---|---|
+| Source URL | `http://events.lab:8080/access.log` |
+| Downloaded at (date and time) | |
+| SHA-256 | |
+| Complete, or an excerpt? | |
+| Changes you made to the file | None — analysis was read-only |
 | Target | `events.lab:8080` |
 | Log file | `access.log` |
 | Who (source) | |

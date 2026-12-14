@@ -8,6 +8,6 @@ WORKDIR /srv
 
 COPY server.py /srv/server.py
 
-EXPOSE 80 445 3389
+EXPOSE 80 445 3389 8081
 
 CMD ["python", "/srv/server.py"]

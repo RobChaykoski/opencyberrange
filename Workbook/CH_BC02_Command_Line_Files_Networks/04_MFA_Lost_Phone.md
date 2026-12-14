@@ -26,11 +26,26 @@ the account.
 
 ## Background
 
-| Method | Strength | Main weakness |
+| Method | Phishing resistance | Main weakness |
 |---|---|---|
-| SMS code | Weakest common factor | SIM swap and interception |
-| Authenticator app (TOTP) | Better; works offline | Phone loss, backup and recovery |
-| Hardware key / passkey | Strongest common factor | Device loss, enrollment and recovery |
+| SMS code | Low: a code can be relayed or intercepted | SIM swap, interception, number recycling |
+| Authenticator app (TOTP) | Medium: a real-time phishing page can relay the code | Phone loss, backup and recovery |
+| Hardware key / passkey | High when bound to the site's origin | Device loss, enrollment and recovery |
+
+There is no single ranking that holds everywhere, so compare four things rather
+than memorising an order:
+
+| Property | Question to ask |
+|---|---|
+| Phishing resistance | Can the factor be replayed to a lookalike site? |
+| Recovery risk | If the factor is lost, what does it take to get back in? |
+| Deployment cost | Can the organisation hand it out and support it? |
+| Availability | What happens when the device is lost, replaced, or out of battery? |
+
+TOTP is a real improvement over SMS, but it is not phishing-proof: a live attacker
+can ask for the code and use it immediately. Passkeys reduce that risk; they also
+differ in whether they are bound to one device or synchronised across several,
+which changes the recovery story.
 
 The order matters: a strong factor with a weak recovery question is only as
 strong as the question. A recovery answer that is public, guessable, or stable
@@ -87,13 +102,21 @@ way back in.
 
 ### Step 7: Write the lost-phone plan
 
-Write five steps the centre should follow when a volunteer loses a phone:
+Write the order the centre should follow when a volunteer loses a phone. For a
+lost device where compromise is not suspected:
 
-1. Revoke the old sessions.
-2. Re-enroll MFA on the new device.
-3. Use a pre-generated recovery code or a second enrolled authenticator.
-4. Notify the account owner and the coordinator.
-5. Record the event and check for unusual sign-ins.
+1. Verify the account owner's identity through an approved process.
+2. Decide whether the lost device may have been compromised: was it unlocked, and
+   did it leave your possession?
+3. Revoke the old sessions.
+4. Enroll a replacement authenticator using a pre-generated recovery code or a
+   second enrolled device.
+5. Notify the account owner and the coordinator.
+6. Review authentication logs and record the event.
+
+For **suspected compromise**, containment moves to the front: revoke sessions and
+remove the lost authenticator first, then recover access. Ordinary recovery can
+wait a few minutes; an active attacker cannot.
 
 ## What Just Happened?
 
@@ -108,7 +131,7 @@ Write five steps the centre should follow when a volunteer loses a phone:
 | Problem | Fix |
 |---|---|
 | Public recovery answer | Use pre-generated recovery codes or a second enrolled authenticator |
-| Codes stored in the same account | Store them offline, in a password manager or a sealed envelope |
+| Codes stored in the same account | Store recovery codes as sensitive credentials: offline or in a password manager, separate from the primary device. Never as screenshots or unsecured cloud notes, and replace them after use. |
 | Recovery bypasses MFA | Require a second channel or an administrator-approved reset |
 | No alert after recovery | Notify the account owner and revoke old sessions |
 | No recovery plan | Document the lost-phone steps before an incident |

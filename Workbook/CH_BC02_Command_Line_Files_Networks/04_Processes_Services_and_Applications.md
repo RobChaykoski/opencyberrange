@@ -156,11 +156,21 @@ the process name is blank or `-`, that is normal for processes you do not own.
 ss -tn
 ```
 
-**Why:** this shows TCP sockets, including established client connections.
-`-t` means TCP and `-n` means numeric addresses.
+**Why:** this shows TCP sockets, and `-t` means TCP while `-n` means numeric
+addresses. It lists every TCP state you have, not only established connections.
+
+To see only established connections:
+
+```bash
+ss -tn state established
+```
 
 **Expected result:** zero or more lines. If you have a browser tab open to a
-service, you may see an established connection with a local and remote address.
+service locally, you may see an established connection with a local and remote
+address.
+
+An established TCP connection means the transport-level handshake completed. It
+says nothing about whether the application behind it is healthy.
 
 **If no connections appear:** that is normal when nothing is connected. Open no
 new sites just to create one.
@@ -178,6 +188,21 @@ for a service.
 
 **Why:** the table makes the relationship visible. It also shows what you did
 **not** observe.
+
+!!! warning "Four different things, four different kinds of evidence"
+    Keep these apart, because they are easy to blur once you start scanning other
+    hosts:
+
+    | Thing | Evidence comes from |
+    |---|---|
+    | Local process | `ps` inside your shell |
+    | Local listening socket | `ss -tulnp` inside your shell |
+    | Remote service | A scan or request aimed at the target, from this lab |
+    | Observed client connection | `ss -tn state established` on the host making the request |
+
+    A listener visible inside RangeBox says nothing about what is running on the
+    remote target. That distinction is the whole of the next chapter's
+    enumeration work.
 
 **Expected result:** at least two completed rows, with "not visible" or
 "example only" where appropriate.

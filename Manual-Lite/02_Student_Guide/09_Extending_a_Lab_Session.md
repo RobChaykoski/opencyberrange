@@ -23,6 +23,9 @@ A lab session runs for two hours by default. When you need more time, the **+1 H
 
 ## Notes and edge cases
 
+!!! note "Standalone desktops are not extended"
+    The **RangeBox** page (the standalone desktop, launched without an exercise) has no session timer and no **Extend session** action. When that desktop ends, start a new one from the RangeBox page. Only an exercise's Active Lab panel offers **+1 Hour**.
+
 !!! warning "Extend before the session expires"
     The platform extends only a session that is still running. Once a session expires, the environment is reclaimed and "+1 Hour" returns an error because there is no active session to extend. A background sweep reclaims expired sessions every couple of minutes, so do not count on a grace period after the timer hits zero. See [Time Limits and Expiration](../06_Lab_Workflow_Reference/05_Time_Limits_and_Expiration.md).
 

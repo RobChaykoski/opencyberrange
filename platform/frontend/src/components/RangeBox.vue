@@ -163,6 +163,7 @@
           Your lab time ran out. Work you completed before the timer ended is saved.
         </p>
         <button
+          v-if="!standalone"
           type="button"
           class="rangebox__btn rangebox__btn--primary"
           :disabled="extending"
@@ -170,6 +171,9 @@
         >
           {{ extending ? 'Extending...' : 'Extend session' }}
         </button>
+        <p v-else class="rangebox__disconnected-hint">
+          Start a new desktop from the RangeBox page when you are ready.
+        </p>
         <p v-if="connectionMessage" class="rangebox__disconnected-hint">{{ connectionMessage }}</p>
       </div>
     </div>

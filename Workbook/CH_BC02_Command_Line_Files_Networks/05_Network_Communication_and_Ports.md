@@ -90,13 +90,25 @@ request and response are in progress.
 
 ## Connection States
 
+Two different vocabularies get mixed up easily. Keep them apart.
+
+**TCP socket states** are what your own kernel reports (`ss`):
+
 | State | Plain meaning | What it does not prove |
 |---|---|---|
-| **LISTEN** | A service is waiting for connections on a port. | That the service is vulnerable, or that you may connect. |
-| **ESTABLISHED** | A connection is active. | That the traffic is safe or malicious. |
-| **CLOSED** | No connection is open on that port. | That the host is down or the service never existed. |
-| **FILTERED** | No response arrived; something may be blocking it. | That a firewall is present, or that the port is closed. |
-| **UNREACHABLE** | The host or network could not be reached. | That the target is vulnerable or safe. |
+| **LISTEN** | A service on this host is waiting for connections on a port. | That the service is vulnerable, or that you may connect. |
+| **ESTABLISHED** | A connection is open and has completed the handshake. | That the traffic is safe, or the application healthy. |
+| **CLOSED** (or `TIME_WAIT`) | No connection is open on that port, or a closed one is winding down. | That the host is down or the service never existed. |
+
+**Scan and reachability outcomes** are conclusions drawn from what came back:
+
+| Outcome | Plain meaning | What it does not prove |
+|---|---|---|
+| **Open** | Something answered on the port. | That the software is vulnerable. |
+| **Filtered** | No response arrived; something may be blocking it. | That a firewall is present, or that the port is closed. |
+| **Unreachable / timed out** | The host or network could not be reached within the limit. | That the target is down; ICMP and TCP may be treated differently. |
+
+"Filtered" is a scanner's classification, not a TCP state your machine holds.
 
 An **open port is not a vulnerability**. It only means a service accepts
 connections. A vulnerability depends on the software, version, configuration,
@@ -133,7 +145,8 @@ JSON body. The `X-OCR-Token` header contains the lab flag.
 
 **What to notice:**
 
-- `* Trying ...:8080` shows the remote port.
+- `* Trying ...:8080` is the address and port curl is dialling — the **server**
+  side, not yours.
 - `* Connected to network.lab ... port 8080` confirms the destination.
 - Lines starting with `>` are the request.
 - Lines starting with `<` are the response.
@@ -149,12 +162,24 @@ Write down:
 | Field | Your answer |
 |---|---|
 | Client host | RangeBox |
-| Client IP | the address shown in the `Trying` line |
+| Client IP | your local address — see the command below |
 | Server hostname | `network.lab` |
 | Server port | `8080` |
-| Protocol | HTTP over TCP |
+| Protocol | HTTP over TCP (HTTP/3 uses QUIC over UDP) |
 | Direction of request | client to server |
 | Direction of response | server to client |
+
+The `Trying` line names the **destination**, so it cannot tell you your own
+address. Ask curl to report both ends of the connection:
+
+```bash
+curl -s -o /dev/null \
+  -w 'local %{local_ip} -> remote %{remote_ip}:%{remote_port}\n' \
+  http://network.lab:8080/status.json
+```
+
+If your curl is older and rejects `%{local_ip}`, use `hostname -I` instead; the
+first address it prints is the interface the lab network uses.
 
 **Uncertainty:** the client IP and remote IP may be private lab addresses. Do
 not copy them into public notes or share them outside class.

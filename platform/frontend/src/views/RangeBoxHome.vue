@@ -230,7 +230,14 @@ const pollQueue = async () => {
   try {
     const { data } = await axios.get('/rangebox/standalone/queue')
     line.value = data.queued ? data : null
-    if (data.queued && data.admitted) {
+    if (!data.queued) {
+      // The entry expired, was dropped, or the server restarted. Stop asking;
+      // an interval that outlives the queue would poll every three seconds for
+      // the life of the tab while the page showed nothing.
+      clearQueuePoll()
+      return
+    }
+    if (data.admitted) {
       clearQueuePoll()
       launch(true)
     }
@@ -279,7 +286,14 @@ const startWaiting = (info) => {
     if (waiting.value.seconds > 0) return
     const retry = waitAttempts < 3
     clearWaiting()
-    if (retry) launch(true)
+    if (retry) {
+      launch(true)
+      return
+    }
+    // Out of automatic retries. Say so, otherwise the countdown disappears and
+    // the card looks idle even though the launch failed.
+    status.value = 'not_found'
+    errorMessage.value = 'RangeBox is still at capacity. Try again in a few minutes, or ask your instructor.'
   }, 1000)
 }
 
@@ -310,6 +324,7 @@ const launch = async (isRetry = false) => {
         if (status.value === 'running') {
           fetchCapacity()
         } else {
+          status.value = 'not_found'
           errorMessage.value = 'RangeBox did not start in time. Try again or contact an administrator.'
         }
       }

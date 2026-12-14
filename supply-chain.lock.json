@@ -751,7 +751,7 @@
       "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
     },
     "platform/backend/app/data/opengrc-training-map.json": {
-      "sha256": "3dd00a645a476f519bd5df4ea03a4120e581e7b290c41f407e92c7192aa0865a"
+      "sha256": "7c0429291eaf6886ef7afb3de5dae6a76091cd5f22591ab707d80a70d0067e64"
     },
     "platform/backend/app/data/owasp-security-baseline.yaml": {
       "sha256": "a67628fe072235c02aeecb19b468f5c71fd4e5d66163f6a3a2c4c3c19caa3fc4"
@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "66df53d688b387dd359ee92480ec67562229fa6edf29bb9333d6f65c1a535021"
+      "sha256": "08742b1972d287f4fa91514f1ab28e8c635fadd988c0011034d41fcd0269b1a3"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1975,7 +1975,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "471d122e5fb0b3bdd35135f628af7e55356ee26612a46ff2062793d536081989"
+      "sha256": "ab58468343de6d5572d8ccf1d5acc78b9c6b3288c61c44eef69fda9ed5c2a593"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "8515016fa7695429fb7cf493fa7b060e21b8fac864ed57c90672912db8fbf777"
@@ -2350,7 +2350,7 @@
       "sha256": "33fa5f3f28f681a231e4a046296e96f2ce42aedce07f1c2121680b4e14e7705d"
     },
     "platform/frontend/src/router/index.js": {
-      "sha256": "54a303e2a5cf136e5d9dc4d5b3f2887e2bc6e0a35ecf22bf560bd76324d660cf"
+      "sha256": "b6886e61b1c96706a3747de04b38d1e7d3c914f487b4fd67a58417e46b7dc4f2"
     },
     "platform/frontend/src/shield_check.svg": {
       "sha256": "3a9997b6fdd9dfe303e94911dfb1fb2e5e7e30881b12cbbf0c55212c1ad0c51a"
@@ -2545,7 +2545,7 @@
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
-      "sha256": "480aab8aebdec452a0c7c87add111f0c1ebbb05040bd474e29c0b2187f6e6ee7"
+      "sha256": "9a2191c74685099e5c393c8af4a045643a82cd87e7a1aa52667a8151a7f71d79"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
       "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"
@@ -2609,6 +2609,9 @@
     },
     "platform/frontend/src/views/__tests__/MyEvidence.test.js": {
       "sha256": "07fd00000ede59a7a5660080282cd44acb72f6cc3f9aa20a16db753b461ecbc3"
+    },
+    "platform/frontend/src/views/__tests__/RangeBoxHome.test.js": {
+      "sha256": "d7cc5612816c99bcebee01fbfe24b72e9377691a9ed4b30bfa5cf8b0d5290bf3"
     },
     "platform/frontend/src/views/__tests__/SubmissionQueue.test.js": {
       "sha256": "a232e90492d5edcc9d5f23b9eb1cc5e627f8af7bf4381eafc792276a5fdce472"
@@ -3553,7 +3556,7 @@
       ]
     },
     "osint-1-3-exif-metadata": {
-      "content_hash": "527de41d1ab6afdeaedf6ce282915eb8ba20a79e68ad245d7af8e7a58eebc493",
+      "content_hash": "01721a1ca64a643a730fa9439743c342199fb2343cfaad6083e31edc2756da66",
       "services": [
         "archive"
       ]
@@ -3852,7 +3855,7 @@
       ]
     },
     "windows-1-2-multiple-port-discovery": {
-      "content_hash": "3a45dc48fff12ef916e44ce3991b8be06f6103de6a8b4c4940dfeffba5377584",
+      "content_hash": "7428229956e96ceb5435b85e7d89a63d1fa7d2ee0082bd50861a2c0abbadf63c",
       "services": [
         "shell",
         "target"

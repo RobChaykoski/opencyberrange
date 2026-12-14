@@ -27,6 +27,16 @@ ls
 They have no replaceable values and no options. Run them in the RangeBox
 terminal, not on your learner device.
 
+Later sections add two other kinds of command, and they are not diagnostics:
+
+| Kind | Commands | Where it appears |
+|---|---|---|
+| Read-only diagnostics | `pwd`, `whoami`, `ls`, `ls -l` | Every step |
+| Authorized navigation | `cd ~/folder` | Recovery steps only |
+| Carefully controlled cleanup | `rm FILE`, `rmdir FOLDER` | The cleanup section only, after checking `pwd` and `ls` |
+
+If a command is outside its listed purpose, stop and ask.
+
 ### What you will be able to do
 
 - recover from a wrong prompt, incorrect path, command error, permission denied,
@@ -113,7 +123,8 @@ Check:
 
 Stop and ask if:
 
-- two safe steps did not fix the problem;
+- two appropriate safe steps did not fix the problem — the ladder is a menu, not a
+  checklist you must finish; do not keep resetting the environment to climb it;
 - the target differs from the workbook;
 - you see another learner's data;
 - a credential may be exposed;
@@ -177,8 +188,10 @@ Do not use `rm *`, `rm -r`, or `rm -rf`. Do not delete unknown files.
 - Remove pasted passwords or personal data from your notes.
 - If you copied a secret, overwrite the clipboard with harmless text.
 - Do not post terminal output or screenshots in a group chat.
-- If a credential was exposed, tell someone you trust and change it through the
+- If a credential was exposed, tell your instructor and change it through the
   official process.
+- Report exposed data the same way you reported a credential: to your instructor
+  or the platform support contact. Do not investigate it yourself.
 
 ## If You Are Unsure
 
@@ -186,8 +199,9 @@ Do not use `rm *`, `rm -r`, or `rm -rf`. Do not delete unknown files.
 - Unsure whether the target is correct? Stop and ask.
 - Unsure whether a browser change is safe? Do not make it.
 - Unsure whether the lab stopped? Check the status.
-- See another learner's data? Stop, do not copy it, and tell someone you trust.
-- A credential exposed? Tell someone you trust early.
+- See another learner's data? Stop, do not copy it, and tell your instructor or
+  OpenCyberRange support.
+- A credential exposed? Tell your instructor or the designated IT contact early.
 
 ## What Success Looks Like
 

@@ -382,15 +382,20 @@ let setupChecked = false
 let setupComplete = true
 
 router.beforeEach(async (to, from, next) => {
-  // Check setup status once per session
+  // Check setup status once per session. A failed request must not count as
+  // checked: a transient backend blip on first load used to skip the setup
+  // redirect for the rest of the session, so it is retried on the next
+  // navigation instead.
   if (!setupChecked && to.path !== '/setup') {
     try {
       const res = await fetch('/api/setup/status')
-      const data = await res.json()
-      setupComplete = data.setup_complete
-      setupChecked = true
+      if (res.ok) {
+        const data = await res.json()
+        setupComplete = data.setup_complete
+        setupChecked = true
+      }
     } catch {
-      setupChecked = true
+      // Leave setupChecked false and try again on the next navigation.
     }
   }
 

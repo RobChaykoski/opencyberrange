@@ -37,6 +37,23 @@ The three labs in this chapter teach those ideas in order. Each one gives you a
 small, safe target and asks you to explain what your evidence does and does not
 prove.
 
+## What You Will Be Able to Do
+
+By the end of this chapter you can:
+
+| Outcome | Where you demonstrate it |
+|---|---|
+| Identify an IPv4 address and explain what it identifies | 0.1, 0.2 |
+| Explain the difference between an address, a name, and a service | 0.1, 0.3 |
+| Run an ICMP reachability test and read packet loss and latency | 0.1 |
+| Query A, CNAME, MX, and TXT records from the command line | 0.2 |
+| Tell a DNS failure apart from a reachability failure | 0.3 |
+| Explain what each test proves and what it does not prove | 0.1–0.3 |
+| Record evidence and justify a troubleshooting conclusion in writing | Chapter Review |
+
+Submitting a flag shows you reached the target. The analysis questions and the
+Chapter Review are where you show that you can explain the result.
+
 ## The Three Labs
 
 | Lab | Question it answers | Main tools |

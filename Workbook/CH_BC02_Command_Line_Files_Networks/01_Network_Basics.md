@@ -61,8 +61,11 @@ Copy the value after `X-OCR-Token:` into the flag box.
 
 ## What Just Happened?
 
-The token was never in the page body. It was in a response header, which the
-browser normally hides in its developer tools.
+The token was never in the page body. It was returned in an HTTP response header.
+A browser renders the page content, not the headers, so the token is invisible on
+screen — but the headers are not hidden from you. Developer tools show them under
+**Network → (the request) → Response Headers**, and they are exactly what
+`curl -i` printed.
 
 Response headers can reveal:
 
@@ -78,7 +81,7 @@ incident triage.
 
 **1. What is the difference between a status line, a header, and a body?**
 
-**2. Why might a browser hide response headers from a normal user?**
+**2. Why does a token in a response header stay invisible to a normal user, even though the browser receives it?**
 
 **3. What does `curl -i` add to the output?**
 
