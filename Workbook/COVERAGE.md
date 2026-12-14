@@ -17,9 +17,10 @@ links.
 | OSINT | 10 |
 | OT | 4 |
 | Software Security | 6 |
+| Space | 1 |
 | Web | 28 |
 | Windows | 62 |
-| **Total** | **212** |
+| **Total** | **213** |
 
 ## Labs
 
@@ -147,6 +148,7 @@ links.
 | Software Security | Hidden Export Route (`software-security-1-1-hidden-export-route`) | `wiki/range/software-security/CH_SWSEC_Software_Security/01_Hidden_Export_Route/` |
 | Software Security | Karate 101: Your First API Test (`software-security-3-1-first-karate-feature`) | `wiki/range/software-security/CH_SWSEC_Karate_API_Testing/01_First_Karate_Feature/` |
 | Software Security | Negative Tests and Evidence Reports (`software-security-3-4-negative-tests-and-evidence`) | `wiki/range/software-security/CH_SWSEC_Karate_API_Testing/04_Negative_Tests_And_Evidence/` |
+| Space | Orbital Relay - Bus Telemetry and Command Authentication (`ntn-1-1-bus-telemetry-and-commands`) | `wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/` |
 | Web | API Security: BOLA and BFLA (`web-11-2-api-bola-bfla`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/02_BOLA_and_BFLA/` |
 | Web | API Security: GraphQL (`web-11-3-graphql-security`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/03_GraphQL_Security/` |
 | Web | API Security: Inventory and Attack Surface Mapping (`web-11-1-api-inventory`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/01_API_Inventory/` |
