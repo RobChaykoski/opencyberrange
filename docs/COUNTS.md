@@ -5,17 +5,17 @@ when updating the README, release notes, or a deployment record.
 
 | Count | Value | Source |
 |---|---:|---|
-| Lab definitions | **223** | every `platform/labs/**/lab.yaml` |
-| Unique lab slugs | **223** | directory name of each `lab.yaml` |
-| Tester manifests | **223** | `platform/tester/manifests/*.yaml` |
-| Competency contracts | **223** | `platform/backend/app/data/competency-contracts.yaml` |
+| Lab definitions | **224** | every `platform/labs/**/lab.yaml` |
+| Unique lab slugs | **224** | directory name of each `lab.yaml` |
+| Tester manifests | **224** | `platform/tester/manifests/*.yaml` |
+| Competency contracts | **224** | `platform/backend/app/data/competency-contracts.yaml` |
 | Labs with a workbook link | **212** | non-empty `workbook:` in `lab.yaml` |
-| Labs without a workbook link | **11** | remaining `lab.yaml` files |
+| Labs without a workbook link | **12** | remaining `lab.yaml` files |
 | Registered labs (production) | **223** | `labs` table after discovery |
 | Registered labs (development) | **232** | `labs` table; development keeps extra test rows |
 | Public catalogue labs | **176** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
-| Tracks | **13** | track folders under `platform/labs` |
+| Tracks | **14** | track folders under `platform/labs` |
 
 The badge and headline should use **223 lab definitions** and, when referring
 to workbook coverage, **212 workbook-mapped labs**. A deployment record should

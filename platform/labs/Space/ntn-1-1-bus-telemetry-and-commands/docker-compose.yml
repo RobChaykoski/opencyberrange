@@ -1,0 +1,14 @@
+services:
+  bus:
+    build:
+      context: ./containers/bus
+      dockerfile: Dockerfile
+    hostname: bus
+    environment:
+      BUS_SEED: "1"
+      BUS_WINDOW_SECONDS: "1800"
+    mem_limit: 256m
+    cpus: 0.25
+    labels:
+      ip_offset: "60"
+    restart: unless-stopped

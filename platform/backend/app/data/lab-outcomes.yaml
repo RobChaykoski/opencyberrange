@@ -5880,6 +5880,58 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  ntn-1-1-bus-telemetry-and-commands:
+    track: Space
+    difficulty: beginner
+    expected_duration_minutes: 45
+    workbook: wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/
+    skills_earned:
+    - id: NET-032
+      name: Traffic Baseline Analysis
+      weight: 0.4
+    - id: NET-035
+      name: Log Correlation
+      weight: 0.3
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.2
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: NET-032
+      name: Traffic Baseline Analysis
+      weight: 0.4
+      category: Network Analysis
+    - id: NET-035
+      name: Log Correlation
+      weight: 0.3
+      category: Network Analysis
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.2
+      category: Network Analysis
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.55
+      level: medium
+      basis: First lab in the space strand. The fixture is deterministic and the automated steps prove
+        the fault and the command flaw, but no live walkthrough or analyst-answer moderation has happened,
+        so the contract is provisional and carries no flag weight.
+    review_status: baseline_derived
+    reviewed_at: null
   osint-1-1-public-footprint:
     track: OSINT
     difficulty: beginner

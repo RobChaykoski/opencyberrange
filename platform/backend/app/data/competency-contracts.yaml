@@ -12569,3 +12569,47 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  ntn-1-1-bus-telemetry-and-commands:
+    lab_id: ntn-1-1-bus-telemetry-and-commands
+    track: Space
+    difficulty: beginner
+    expected_duration_minutes: 45
+    prerequisites: []
+    workbook: wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/
+    competency_ids:
+    - id: NET-032
+      weight: 0.4
+    - id: NET-035
+      weight: 0.3
+    - id: NET-031
+      weight: 0.2
+    - id: NET-034
+      weight: 0.1
+    evidence:
+    - type: validation_step
+      weight: 0.5
+      source: platform/tester/manifests/ntn-1-1-bus-telemetry-and-commands.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.3
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.2
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.55
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: First lab in the space strand. The fixture is deterministic and the automated steps prove the fault and the command flaw, but no live walkthrough or analyst-answer moderation has happened, so the contract is provisional and carries no flag weight.
+    assessment_criteria:
+    - Name the failed subsystem and cite the telemetry fields that support it.
+    - Demonstrate the unauthenticated mode change with the request, the response, and the bus state afterwards.
+    - State a command-authentication control and what it does not cover.

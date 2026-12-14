@@ -1,0 +1,33 @@
+# Generated from platform/labs/Space/ntn-1-1-bus-telemetry-and-commands/lab.yaml by scripts/generate-lab-manifests.py.
+# Do not edit by hand; change the lab definition or the generator.
+lab_id: ntn-1-1-bus-telemetry-and-commands
+track: Space
+difficulty: beginner
+source: platform/labs/Space/ntn-1-1-bus-telemetry-and-commands/lab.yaml
+expected_services:
+- port: 80
+  protocol: tcp
+- port: 8080
+  protocol: tcp
+health_timeout_seconds: 60
+solver:
+  image: ocr-tester:latest
+  command: /tests/ntn-1-1-bus-telemetry-and-commands.sh
+  steps:
+  - name: Telemetry endpoint serves the window
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.bus}:8080/telemetry',timeout=10).read();print('ok' if len(d)>1000 else 'short')"
+    expect: ok
+  - name: The stuck wheel is visible as a plateau
+    command: python3 -c "import json,statistics,urllib.request;rows=json.load(urllib.request.urlopen('http://{target.bus}:8080/telemetry',timeout=20));v=[r['value'] for r in rows if r['subsystem']=='rw2' and r['field']=='speed_rpm'];h=len(v)//2;print('ok' if statistics.pstdev(v[:h])>5 and statistics.pstdev(v[h:])<1 else 'flat')"
+    expect: ok
+  - name: The ground interface accepts an unauthenticated mode change
+    command: python3 -c "import json,urllib.request;req=urllib.request.Request('http://{target.bus}:8080/command',data=json.dumps({'command':'set_mode','mode':'safe'}).encode(),headers={'Content-Type':'application/json'});r=json.load(urllib.request.urlopen(req,timeout=10));print('ok' if r.get('accepted') else 'rejected')"
+    expect: ok
+expected_flag_count: 1
+expected_flag: '{flag}'
+forbidden_networks:
+- control-plane
+- database
+- other-learners
+max_memory_mb: 512
+max_cpu: 0.5

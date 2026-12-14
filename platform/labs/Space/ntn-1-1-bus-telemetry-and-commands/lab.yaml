@@ -1,0 +1,124 @@
+title: Orbital Relay - Bus Telemetry and Command Authentication
+category: network
+difficulty: beginner
+estimated_time: 45
+prerequisites: []
+learning_outcomes:
+  - Read a housekeeping telemetry stream and separate the signal from the noise
+  - Identify a failed attitude-control wheel from three corroborating fields
+  - Show that the ground command interface accepts a state change without authentication
+  - State a command-authentication control and the limits of that control
+mapped_skills:
+  - network_systems
+assessment_criteria:
+  - Submit a triage note that names the subsystem and cites the telemetry that supports it.
+  - Demonstrate the unauthenticated command with the request, the response, and the bus behaviour after it.
+  - Recommend command authentication and replay protection, and say what each does not cover.
+learning_concepts:
+  - satellite housekeeping telemetry
+  - reaction-wheel attitude control
+  - ground-segment command authentication
+  - command replay
+competency_tags:
+  - ntn.telemetry_triage
+  - ntn.command_authentication
+  - ntn.ground_segment_authorisation
+defensive_skills:
+  - authenticate_ground_commands
+  - bind_commands_to_a_nonce_and_window
+  - alert_on_mode_changes_outside_a_plan
+  - separate_housekeeping_from_payload_data
+evidence_required:
+  - triage_note
+  - command_demonstration
+  - control_rationale
+report_questions:
+  - Which subsystem failed, and which telemetry fields support that?
+  - Which fields argue against your conclusion, and how did you rule them out?
+  - What does the command interface accept that the stated policy forbids?
+  - What does your proposed control stop, and what does it leave open?
+mitre_attack:
+  - tactic: Impair Process Control
+    technique: T0855
+    technique_name: Unauthorized Command Message
+    detection: Alert on mode changes with no authenticated command record, and on repeated identical commands inside one telemetry window.
+
+owner: "OpenCyberRange Curriculum"
+content_version: "0.1.0"
+reviewed_at: "2026-12-13"
+review_status: "proposed; static fixture verified locally, live walkthrough pending"
+flag: "OCR{stuck_wheel_and_unauthenticated_commands}"
+
+description: "A simulated satellite bus serves 30 minutes of housekeeping telemetry and a small ground command interface. One reaction wheel is stuck, and one command is accepted without a credential. Triage the fault from the data, prove the command flaw, and state a control with its limits."
+visibility: draft
+
+tools:
+  - python3
+  - curl
+
+scenario: |
+  Orbital Relay is a small satellite operated from a ground segment that keeps a
+  simple rule: every command is authenticated and none can be replayed. The bus
+  is modelled in this lab, and it has been serving housekeeping for half an hour.
+
+  Two things are wrong and only one of them is in the telemetry. A reaction wheel
+  has stopped responding, and the ground interface accepts a state change without
+  asking who sent it.
+
+troubleshooting: "If the telemetry endpoint is unreachable, confirm the lab is running and use the hostname shown in the exercise. The stream is generated from a fixed seed, so every run shows the same shape; if it does not, the container is not the one this lab shipped."
+defensive_takeaways: "Authenticate ground commands and bind each to a nonce and a validity window. Alert on mode changes that have no command record. Treat housekeeping as a data boundary: payload and telemetry should not share a channel by accident. A quiet bus is not a healthy bus — the fault was visible in three fields before any alarm."
+difficulty_evidence: "Static fixture verified locally: the wheel plateau, attitude-growth, and heater-cycling signatures are present and reproducible from the seed. No live student walkthrough."
+difficulty_evidence_source: "author_review"
+difficulty_evidence_sample: 1
+difficulty_evidence_quality: "provisional"
+difficulty_evidence_reviewed_at: "2026-12-13"
+
+hostnames:
+  - ip_offset: "60"
+    hostname: "bus"
+    description: "Orbital Relay bus simulator (telemetry and ground commands)"
+
+topology:
+  nodes:
+    - id: "bus"
+      label: "Relay bus"
+      type: "server"
+      ip_offset: "60"
+      ports: [8080]
+      services: ["http"]
+      x: 1
+      y: 1
+
+hints:
+  - text: |
+      Fetch the stream and look at it before filtering:
+      curl -s http://<bus_ip>:8080/telemetry > telemetry.json
+      python3 -c "import json;rows=json.load(open('telemetry.json'));print(len(rows));print(rows[:3])"
+    unlock_after_minutes: 5
+  - text: |
+      Group by subsystem and field, then compare the first half of the window
+      with the second. A field that stops moving is as interesting as one that
+      moves too much.
+    unlock_after_minutes: 12
+  - text: |
+      The ground notes state the policy. Read them, then send a mode change and
+      see whether the bus applies the same rule.
+      curl -s http://<bus_ip>:8080/ground/notes
+    unlock_after_minutes: 20
+
+test:
+  steps:
+    - name: "Telemetry endpoint serves the window"
+      command: "python3 -c \"import urllib.request;d=urllib.request.urlopen('http://{target.bus}:8080/telemetry',timeout=10).read();print('ok' if len(d)>1000 else 'short')\""
+      expect: "ok"
+      timeout: 20
+
+    - name: "The stuck wheel is visible as a plateau"
+      command: "python3 -c \"import json,statistics,urllib.request;rows=json.load(urllib.request.urlopen('http://{target.bus}:8080/telemetry',timeout=20));v=[r['value'] for r in rows if r['subsystem']=='rw2' and r['field']=='speed_rpm'];h=len(v)//2;print('ok' if statistics.pstdev(v[:h])>5 and statistics.pstdev(v[h:])<1 else 'flat')\""
+      expect: "ok"
+      timeout: 40
+
+    - name: "The ground interface accepts an unauthenticated mode change"
+      command: "python3 -c \"import json,urllib.request;req=urllib.request.Request('http://{target.bus}:8080/command',data=json.dumps({'command':'set_mode','mode':'safe'}).encode(),headers={'Content-Type':'application/json'});r=json.load(urllib.request.urlopen(req,timeout=10));print('ok' if r.get('accepted') else 'rejected')\""
+      expect: "ok"
+      timeout: 20
