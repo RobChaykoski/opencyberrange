@@ -29,7 +29,7 @@ VALID_CATEGORIES = {
     "ai", "assessment", "authentication", "credential-attacks", "crypto",
     "enumeration", "exploitation", "forensics", "general", "network",
     "network-analysis", "osint", "ot", "post-exploitation", "privesc",
-    "privilege-escalation", "reconnaissance", "web",
+    "privilege-escalation", "reconnaissance", "space", "web",
 }
 # Standard: {track}-{level}-{lab}-{name}. Midterm/final: {track}-{midterm|final}-{lab}-{name}
 # Track prefix may be multi-word (e.g., windows-server).

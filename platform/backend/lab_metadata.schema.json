@@ -46,6 +46,7 @@
         "privesc",
         "privilege-escalation",
         "reconnaissance",
+        "space",
         "web"
       ],
       "description": "Lab category; must match scripts/validate-lab.py."

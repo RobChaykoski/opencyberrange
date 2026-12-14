@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "932bbf5602fd4ea03b094c70c4bece237a8d0d6c1633f57009df6d57cc599cfe"
+      "sha256": "c53b3c358b3afed86099808655fcb231bcace808ce37a57d3205b81e28f042e9"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1696,7 +1696,7 @@
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
     },
     "platform/backend/lab_metadata.schema.json": {
-      "sha256": "91886d34c242cac24ff0a4d3265bc504d672a327fbc03c32b09e3f6f6873d4d9"
+      "sha256": "2bc7b30eb77e9c66d0545544f2d08441d90ea4d7707bf94efc257664ed490750"
     },
     "platform/backend/pyproject.toml": {
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
@@ -2857,7 +2857,7 @@
       "sha256": "dd683f41011e70eb206109cdec991afab687afcbb8a768f9b9b653ae23d6a383"
     },
     "scripts/validate-lab.py": {
-      "sha256": "51cb470ee28b811b58f501fa7e032598e9bfadaa19850f6be5f4653492431c2e"
+      "sha256": "e7033813f37f1d6d4ac75369631dbbb4543f7d6bfce1ece694d31004b9c4d9ef"
     },
     "scripts/validate_lab_metadata.py": {
       "sha256": "6d0cad12c5c6277a02a512b7ee6703def024aa1008a5621a38b2203cd2f3cd20"
@@ -3535,7 +3535,7 @@
       ]
     },
     "ntn-1-1-bus-telemetry-and-commands": {
-      "content_hash": "9090e45dc497752d1d93089ce03f2d492b0269967b32bd81aac3b03d83cc3264",
+      "content_hash": "8d7e601265ba7051282381ad9641c3233b945677aef5a4130b96788088bb54c4",
       "services": [
         "bus"
       ]

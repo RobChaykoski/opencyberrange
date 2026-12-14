@@ -56,6 +56,7 @@ CATEGORY_ROLES = {
     "enumeration": ["PD-WRL-007", "IO-WRL-004"],
     "network": ["IO-WRL-004", "PD-WRL-004"],
     "network-analysis": ["PD-WRL-001", "IO-WRL-004"],
+"space": ["PD-WRL-001", "IO-WRL-004", "IO-WRL-002"],
     "credential-attacks": ["PD-WRL-001", "IO-WRL-005"],
     "authentication": ["PD-WRL-001", "IO-WRL-005"],
     "privilege-escalation": ["PD-WRL-001", "PD-WRL-007"],
