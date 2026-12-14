@@ -10,8 +10,10 @@ access, pivoting, and cleanup.
 - **Attacker:** Kali RangeBox supplied by the platform.
 - **Target:** a deliberately vulnerable Metasploitable 2 guest, packaged as
   `ocr-metasploitable2:latest` and started with a read-only disk overlay.
-- **KVM:** required. The target runs under QEMU/KVM and is refused on hosts
-  without `/dev/kvm`.
+- **KVM:** used when available. The target runs under QEMU and uses `/dev/kvm`
+  acceleration on hosts that expose it. Without `/dev/kvm` it falls back to TCG
+  software emulation, so the first boot can take several minutes instead of
+  being refused.
 - **Network:** the target has no outbound Internet access. It is reachable only
   from the lab network.
 
