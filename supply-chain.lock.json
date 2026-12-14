@@ -730,7 +730,7 @@
       "sha256": "ce04dde4b6218e9a2635bc2885767d0ecce2f19c3b47803c50ac7cdd8ab4d081"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "daea69e9e2c8ef95119bd5e0960a7b44c371ea3a654149c434ccf831d200c16e"
+      "sha256": "ead9f86be96bbcbdc53a68882d4012ca7c4efe6a1e76a23da6cfc6298ca88ae7"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "08742b1972d287f4fa91514f1ab28e8c635fadd988c0011034d41fcd0269b1a3"
+      "sha256": "5fefda7d172c89ab34721c417510e8ebe04d5258d0d4b8a7f15083b258005696"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3538,7 +3538,7 @@
       ]
     },
     "ntn-1-1-bus-telemetry-and-commands": {
-      "content_hash": "8d7e601265ba7051282381ad9641c3233b945677aef5a4130b96788088bb54c4",
+      "content_hash": "f89c25487b5673719f69c4e9a01ba55ace9457d90450f3f53504087ce5fe7df1",
       "services": [
         "bus"
       ]

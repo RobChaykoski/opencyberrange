@@ -3,6 +3,7 @@ category: space
 difficulty: beginner
 estimated_time: 45
 prerequisites: []
+# By completion learners will be able to:
 learning_outcomes:
   - Read a housekeeping telemetry stream and separate the signal from the noise
   - Identify a failed attitude-control wheel from three corroborating fields
