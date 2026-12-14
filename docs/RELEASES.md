@@ -7,6 +7,15 @@ represent. It exists because the history contains several naming eras.
 
 Run from the repository root before tagging:
 
+Step 0: the checklist is for the machine doing the tag, not for the deployed
+hosts. Deploying a tag is a layout decision:
+- in-place host (`platform/docker-compose.prod.yml` present, no root
+  `docker-compose.yml`): `bash scripts/deploy-inplace.sh` — no sudo; it verifies
+  the tag and lock, backs up, tags rollback images, rebuilds, refreshes changed
+  lab images. `deploy-updates.sh` detects this layout and hands over to it, so
+  the older command works too.
+- split layout (root `docker-compose.yml`): `sudo bash scripts/deploy-updates.sh`.
+
 0. `python scripts/release-preflight.py` — fails unless the tree is clean, the
    version strings agree, the lock names the release and verifies against the
    pinned key, the integrity manifest is current, and CI for HEAD is green.
@@ -31,6 +40,20 @@ without it.
 Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
+
+## Release 5.65.60
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.60` | SWOCTS Cyber Range Release 5.65.60 | `deploy-updates.sh` detects the in-place `platform/` layout and hands over to `deploy-inplace.sh`, dropping root under sudo |
+
+The production host runs the in-place layout, so the older command failed at
+preflight with `docker-compose.yml not found`. It now recognises the layout and
+executes `scripts/deploy-inplace.sh` with the same `--dry-run`, `--force`,
+`--canary` and `DEPLOY_TAG` intent. Under sudo it drops to `$SUDO_USER`, because
+the in-place updater runs as the checkout owner so the build and checkout do not
+leave root-owned files behind. `--list-backups` still lists `.backups/` on both
+layouts.
 
 ## Release 5.65.59
 

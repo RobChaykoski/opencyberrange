@@ -120,6 +120,36 @@ if [ "$DEPLOY_PLATFORM" = false ]; then
     DEPLOY_PLATFORM=true
 fi
 
+# In-place layout hand-off. When the checkout carries platform/docker-compose.prod.yml
+# and no root docker-compose.yml, this host is the in-place production install.
+# This script targets the older split layout and would fail its preflight, so
+# run the matching updater with the same intent. Under sudo it drops privileges:
+# deploy-inplace.sh deliberately runs as the checkout owner so the build and the
+# git checkout do not leave root-owned files behind.
+if [ -f "$REPO_DIR/platform/docker-compose.prod.yml" ] && [ ! -f "$PLATFORM_DIR/docker-compose.yml" ]; then
+    if [ "$LIST_BACKUPS" = true ]; then
+        ls -1dt "$BACKUP_DIR"/* 2>/dev/null | head -20
+        exit 0
+    fi
+    INPLACE="$REPO_DIR/scripts/deploy-inplace.sh"
+    if [ -f "$INPLACE" ]; then
+        echo -e "${YELLOW}[warn] This host uses the in-place platform/ layout."
+        echo "  deploy-updates.sh targets the older split layout; handing over to scripts/deploy-inplace.sh."
+        inplace_args=()
+        [ "$DRY_RUN" = true ] && inplace_args+=(--dry-run)
+        [ "$FORCE" = true ] && inplace_args+=(--force)
+        [ "$CANARY" = true ] && inplace_args+=(--canary)
+        [ -n "${DEPLOY_TAG:-}" ] && inplace_args+=(--tag "$DEPLOY_TAG")
+        if [ -n "${SUDO_USER:-}" ] && [ "$(id -u)" -eq 0 ]; then
+            exec sudo -u "$SUDO_USER" -H bash "$INPLACE" "${inplace_args[@]+"${inplace_args[@]}"}"
+        else
+            exec bash "$INPLACE" "${inplace_args[@]+"${inplace_args[@]}"}"
+        fi
+    fi
+    echo -e "${RED}[error] This host uses the in-place platform/ layout but scripts/deploy-inplace.sh is missing.${NC}"
+    exit 1
+fi
+
 # Logging function
 log() {
     echo -e "$1" | tee -a "$LOG_FILE"
