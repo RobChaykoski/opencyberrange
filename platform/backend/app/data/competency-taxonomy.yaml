@@ -463,3 +463,19 @@ domains:
           - {id: PROF-008, name: Ethical Decision Making}
           - {id: PROF-009, name: Executive Communication}
           - {id: PROF-010, name: Report Writing}
+
+  - id: NTN
+    label: Space Systems Security
+    description: Spacecraft telemetry, ground-segment command paths, and their authentication.
+    categories:
+      - id: NTN-OPS
+        label: Spacecraft Operations
+        competencies:
+          - {id: NTN-001, name: Telemetry Triage}
+          - {id: NTN-002, name: Spacecraft Subsystem Recognition}
+      - id: NTN-CMD
+        label: Ground-Segment Command Security
+        competencies:
+          - {id: NTN-003, name: Ground Command Interface Security}
+          - {id: NTN-004, name: Command Authentication and Replay Protection}
+          - {id: NTN-005, name: Ground-Segment Segmentation}

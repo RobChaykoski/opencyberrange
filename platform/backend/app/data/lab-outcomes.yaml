@@ -5886,44 +5886,38 @@ labs:
     expected_duration_minutes: 45
     workbook: wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/
     skills_earned:
-    - id: NET-035
-      name: Log Correlation
-      weight: 0.3
-    - id: OT-009
-      name: Industrial Network Monitoring
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.35
+    - id: NTN-002
+      name: Spacecraft Subsystem Recognition
+      weight: 0.2
+    - id: NTN-003
+      name: Ground Command Interface Security
       weight: 0.25
-    - id: WEB-007
-      name: Authentication Security
-      weight: 0.25
-    - id: PROF-010
-      name: Report Writing
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
       weight: 0.2
     competencies_proven:
-    - id: NET-035
-      name: Log Correlation
-      weight: 0.3
-      category: Network Analysis
-    - id: OT-009
-      name: Industrial Network Monitoring
-      weight: 0.25
-      category: OT Protocols
-    - id: WEB-007
-      name: Authentication Security
-      weight: 0.25
-      category: Web Security
-    - id: PROF-010
-      name: Report Writing
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.35
+      category: Spacecraft Operations
+    - id: NTN-002
+      name: Spacecraft Subsystem Recognition
       weight: 0.2
-      category: Professional Practice
+      category: Spacecraft Operations
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.25
+      category: Ground-Segment Command Security
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.2
+      category: Ground-Segment Command Security
     knowledge_domains:
-    - id: NET
-      label: Networking
-    - id: OT
-      label: ICS/OT Security
-    - id: PROF
-      label: Professional Skills
-    - id: WEB
-      label: Web Technologies
+    - id: NTN
+      label: Space Systems Security
     practice_axes:
     - Network systems
     evidence_artifacts:

@@ -33,6 +33,8 @@ tracks:
     domains: [WEB, PROF]
   beginning-cybersecurity:
     domains: [NET, LIN, WIN, WEB, OSINT, PROF]
+  space:
+    domains: [NTN, NET, IR, PROF]
 
 # Chapter-level mapping. IDs follow the workbook chapter display IDs.
 chapters:
@@ -71,6 +73,7 @@ chapters:
   IAM01: [WIN-009, WIN-012, WIN-013, WEB-007, WEB-010, WEB-011, CLD-002, CLD-003, PROF-003]
 
   OT01: [OT-001, OT-002, OT-003, OT-004, OT-006, OT-009, OT-010, PROF-003]
+  NTN01: [NTN-001, NTN-002, NTN-003, NTN-004, NTN-005, PROF-010]
 
   AI01: [AI-001, AI-002, AI-003, AI-004, AI-005, AI-006, AI-007, AI-008, AI-010, PROF-003]
 

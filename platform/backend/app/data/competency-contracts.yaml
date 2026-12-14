@@ -6208,13 +6208,13 @@ labs:
     prerequisites: []
     workbook: wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/
     competency_ids:
-    - id: NET-035
-      weight: 0.3
-    - id: OT-009
+    - id: NTN-001
+      weight: 0.35
+    - id: NTN-002
+      weight: 0.2
+    - id: NTN-003
       weight: 0.25
-    - id: WEB-007
-      weight: 0.25
-    - id: PROF-010
+    - id: NTN-004
       weight: 0.2
     evidence:
     - type: flag

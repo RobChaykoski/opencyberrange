@@ -9631,20 +9631,20 @@ labs:
     reviewer_role: admin
 
   ntn-1-1-bus-telemetry-and-commands:
-    # Curated mapping recorded at the maintainer's request on 2026-12-14.
-    # The generated baseline mapped this lab to NET-001..NET-004 (OSI model,
-    # TCP/IP model, encapsulation, topologies) because the Space track has no
-    # taxonomy domain. Those competencies do not describe the exercise. The
-    # mapping below follows the lab's declared outcomes: telemetry triage,
-    # protocol reading, command authentication, evidence collection, reporting.
+    # Curated mapping in the Space Systems (NTN) domain added on 2026-12-15.
+    # The generated baseline had mapped this lab to NET-001..NET-004 (OSI model,
+    # TCP/IP model, encapsulation, topologies) because the Space track had no
+    # taxonomy domain. The mapping follows the lab's declared outcomes:
+    # telemetry triage, subsystem recognition, the unauthenticated ground
+    # command interface, and command authentication with replay protection.
     competency_ids:
-    - id: NET-035
-      weight: 0.3
-    - id: OT-009
+    - id: NTN-001
+      weight: 0.35
+    - id: NTN-002
+      weight: 0.2
+    - id: NTN-003
       weight: 0.25
-    - id: WEB-007
-      weight: 0.25
-    - id: PROF-010
+    - id: NTN-004
       weight: 0.2
     assessment_reliability:
       level: medium

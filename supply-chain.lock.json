@@ -598,19 +598,19 @@
       "sha256": "07302c05358ebc6b147894ad28f66dcbc2fd40764754cac911d07c9ff26b808f"
     },
     "platform/backend/app/data/competency-contract-overrides.yaml": {
-      "sha256": "545a17d29818555a47a10b62e0c3f144f088581a400e88441a94636fc65492c1"
+      "sha256": "5c62c386d4add2eaf11948d6e48bb62bdb8f4c0c4bf835d5ce701425d6091af7"
     },
     "platform/backend/app/data/competency-contract.schema.json": {
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "2821e4d13866f15c41b0d6f34f2b29d21eb0b82f976b64e2506ce48358506697"
+      "sha256": "4ef1c7224df43c25c23299ec96f0f019c38c9e893d76b8f652a39d507d09287d"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
-      "sha256": "d5bb6961a92c60de5a7806ff2f29506a3f7db2d25c9a04d85f93aa96dc1299e5"
+      "sha256": "4aadffab7b6cf192dd33fb3e9eedef6063db5c621c58da1810621ff797f0e83a"
     },
     "platform/backend/app/data/competency-taxonomy.yaml": {
-      "sha256": "c8b608b0ef494aca07395987421de15ea873947ec05ce31d81ea4df0e0418fd7"
+      "sha256": "7c2d95d9d7394799c9802667d67affe7530d07baa1e793a17ca25782d71ebd69"
     },
     "platform/backend/app/data/consent-statements.yaml": {
       "sha256": "bb8bc7e20ec5b6a17c34980a11d40ecb6b203bb8fe5a9bc86610f0809c75be38"
@@ -730,7 +730,7 @@
       "sha256": "ce04dde4b6218e9a2635bc2885767d0ecce2f19c3b47803c50ac7cdd8ab4d081"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "7e3c3654e4eb58a6dd5a0fd0ed6036617290e97f50a7e6fb2332193eaa5e49e9"
+      "sha256": "89c9d1e44b98bc1c3ec7bc87cd0a6788ef09567618e60f83eb99cdd0f2c08bd9"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
