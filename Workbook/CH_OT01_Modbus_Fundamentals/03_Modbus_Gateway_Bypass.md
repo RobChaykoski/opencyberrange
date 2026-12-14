@@ -105,7 +105,19 @@ PY
 The interlock trips, the pump stops, and the controller writes the marker into
 registers 40 and up. Submit the decoded marker as the flag.
 
-### Step 5: Restore the Process (Optional)
+### Step 5: Restore the Process and Verify the Baseline
+
+This step is required. You changed a simulated process through the gateway and
+tripped its interlock.
+
+1. Record the baseline from before your write and the fault state after it:
+   setpoint, measured value, alarm, pump state.
+2. Reset the simulator through the lab controls: stop the exercise and start it
+   again. That rebuilds the controller from its initial state. Do not try to
+   clear the interlock with a Modbus write.
+3. After the restart, read holding register 10 and confirm the setpoint is back
+   at the baseline, then confirm the marker registers are empty. Record both
+   readings.
 
 The interlock stays tripped until the controller restarts. On a real line,
 recovery needs a physical or supervisory reset, not another Modbus write.

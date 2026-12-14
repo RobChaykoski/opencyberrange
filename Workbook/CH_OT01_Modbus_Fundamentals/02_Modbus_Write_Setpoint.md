@@ -12,13 +12,19 @@
 Trailline Industrial Controls runs the TIC-2400 controller you triaged in
 exercise 1.1. This time it is wired to a simulated process line:
 
-| Register | Meaning |
-|----------|---------|
-| 10 | Temperature setpoint (starts at 20) |
-| 11 | Measured temperature |
-| 12 | Alarm threshold (200) |
-| 13 | Pump speed percentage |
-| 40+ | Maintenance marker (empty until the interlock trips) |
+| Register | Meaning | Units / notes |
+|----------|---------|---------------|
+| 10 | Temperature setpoint | Degrees C, whole integer. Starts at 20; the interlock trips at 250 or above |
+| 11 | Measured temperature | Degrees C, whole integer. `999` is a simulator fault sentinel, not a real reading |
+| 12 | Alarm threshold | Degrees C, whole integer (200) |
+| 13 | Pump speed percentage | Whole integer, 0 to 100 |
+| 40+ | Maintenance marker | ASCII, one character per register, empty until the interlock trips |
+
+These are simulator values: one register holds one 0–65535 integer, temperature
+is unsigned degrees C with no scaling, and the ASCII encoding is one character
+per register. Real controllers may use signed values, 0.1-degree scaling, or two
+characters per register with a different byte order, so always read the
+controller's register map before interpreting raw numbers.
 
 Modbus has no authentication and no authorization. A master that can reach
 TCP 502 can write a setpoint as easily as it can read one. Your job is to prove
@@ -98,9 +104,27 @@ PY
 
 Submit the decoded marker as the flag.
 
-### Step 5: Restore the Process (Optional)
+### Step 5: Restore the Process and Verify the Baseline
 
-Write the setpoint back to a safe value:
+This step is required, not optional. You changed a simulated process that is now
+tripped; an operator who walks away from a tripped controller has not finished
+the job.
+
+1. Record the original state before you write. From Step 1 you have the baseline:
+   setpoint `20`, pump running, alarm clear.
+2. Record the fault state: setpoint `250` or above, measured value `999`, alarm
+   raised, pump stopped.
+3. Reset the simulator through the lab controls: stop the exercise and start it
+   again. That rebuilds the controller from its initial state. Do not try to
+   clear the interlock by writing the old setpoint back — the controller model
+   does not allow it, and on a real line recovery needs a physical or supervisory
+   reset.
+4. After the restart, verify the baseline: read holding register 10 and confirm
+   it is `20` again, then check that the interlock marker registers are empty.
+   Record both readings.
+
+Write the setpoint back to a safe value first if you want to see the attempt
+fail; then reset through the controls:
 
 ```bash
 mbpoll -m tcp -p 502 -t 4 -r 10 <plc_ip> 20

@@ -24,39 +24,66 @@ should never have returned.
 
 ## Step 1 — read your own account
 
+Log in as the analyst first. The test needs a token: without one, a `200` on the
+manager's account would show an unauthenticated exposure, not broken object-level
+authorization.
+
 ```bash
-curl -s http://api.lab:8080/api/v1/accounts/1001
+TOKEN=$(curl -s -X POST http://api.lab:8080/api/v1/login \
+  -H 'Content-Type: application/json' \
+  -d '{"username":"analyst","password":"karate-demo-2026"}' | jq -r .token)
+
+curl -s -H "Authorization: Bearer $TOKEN" http://api.lab:8080/api/v1/accounts/1001
 ```
 
-You should see the analyst's account. Now request the manager's account:
+You should see the analyst's account. Now request the manager's account with the
+same token:
 
 ```bash
-curl -s http://api.lab:8080/api/v1/accounts/1002
+curl -s -H "Authorization: Bearer $TOKEN" http://api.lab:8080/api/v1/accounts/1002
 ```
 
 The correct response is `403`. The actual response is `200` with the other
-account's data. That is the bug.
+account's data. That is the bug: an authenticated analyst reached another
+account's object.
 
 ## Step 2 — write the test you expect to pass
 
-Create `features/accounts.feature`:
+Create `features/accounts.feature`. It reuses `features/login.feature` from
+Exercise 3.3 so every scenario runs as the authenticated analyst:
 
 ```gherkin
 Feature: Northwind account authorization
 
+  Background:
+    * def auth = karate.callSingle('login.feature')
+    * url 'http://api.lab:8080'
+    * header Authorization = 'Bearer ' + auth.token
+
+  @security @own-account
+  Scenario: an analyst can read their own account
+    * path 'api/v1/accounts/1001'
+    * method get
+    * status 200
+
   @security @bola
   Scenario: another user's account is forbidden
-    * url 'http://api.lab:8080'
     * path 'api/v1/accounts/1002'
     * method get
     * status 403
 
   @security @not-found
   Scenario: a missing account returns 404
-    * url 'http://api.lab:8080'
     * path 'api/v1/accounts/9999'
     * method get
     * status 404
+
+  @security @anonymous
+  Scenario: an unsigned request is rejected
+    * header Authorization = null
+    * path 'api/v1/accounts/1001'
+    * method get
+    * status 401
 ```
 
 Run it:
@@ -65,10 +92,19 @@ Run it:
 java -jar karate.jar -t @security features/accounts.feature
 ```
 
-The first scenario fails with `status code was: 200, expected: 403`. Do not
-change the expectation. The failure is the evidence. The second scenario
-passes and proves the endpoint distinguishes a missing object from a forbidden
-one.
+What to expect:
+
+- **own account** passes with `200`, so the endpoint works for the analyst's own
+  object and a failure below is not just a broken route;
+- **another user's account** fails with `status code was: 200, expected: 403`.
+  Do not change the expectation. The failure is the evidence;
+- **missing account** passes with `404`. That shows the endpoint answers
+  differently for a nonexistent id; it does not prove authorization is enforced,
+  because some applications deliberately return `404` for forbidden objects too;
+- **anonymous** passes with `401`, so authentication itself is enforced.
+
+The first two scenarios together are what demonstrate BOLA: the caller is
+authenticated, and the object belongs to someone else.
 
 ## Step 3 — capture the flag
 

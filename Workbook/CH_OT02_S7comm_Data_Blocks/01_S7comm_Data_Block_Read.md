@@ -140,9 +140,14 @@ client. In a real plant the same path is available to anyone who reaches TCP
 
 ## Key Takeaways
 
-- S7comm exposes data blocks over TCP 102 with no authentication.
-- Rack 0, slot 1 is the common compact-controller address; a successful
-  connect is the first proof of exposure.
+- Legacy S7 communication exposes data blocks over TCP 102 without modern
+  authentication; what a particular controller allows depends on its model,
+  firmware, and protection settings.
+- A successful TCP connection is only network reachability: it does not prove the
+  endpoint is a Siemens PLC, that S7 negotiation succeeded, or that a data block
+  can be read.
+- Rack 0, slot 1 is this simulator's setting. Check a real controller's hardware
+  configuration rather than assuming it.
 - Data blocks are application-defined, so record the DB number and offset.
 - Segmentation, a monitored boundary, and an engineering-access broker are the
   controls that actually hold.

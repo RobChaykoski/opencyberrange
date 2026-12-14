@@ -43,7 +43,8 @@ documented byte offset.
 
 ## Safety Note
 
-This controller is simulated and isolated. Reading a data block is passive, but
-on a real process network an unexpected connection to TCP 102 is an incident
-signal. Never probe a live controller without written authorization and a
-maintenance window.
+This controller is simulated and isolated. Reading a data block is
+read-only for the application, but it is still an active network request: the
+client sends a command to the controller, and on a real process network that
+unexpected connection to TCP 102 is an incident signal. Never probe a live
+controller without written authorisation and a maintenance window.

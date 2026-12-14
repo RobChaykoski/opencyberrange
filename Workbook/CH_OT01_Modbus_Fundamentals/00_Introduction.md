@@ -11,8 +11,12 @@
 
 Operational technology (OT) networks run the physical world: water, power,
 manufacturing. They use protocols designed decades ago for reliability, not
-security. Modbus TCP is the most common: no authentication, no encryption,
-and a 16-bit register model that anyone on the network can read or write.
+security. Modbus TCP is the most common. In its conventional form it has no
+authentication and no encryption, and its 16-bit register model lets any host
+that can reach port 502 attempt reads and writes. Network reachability is not the
+same as permission: controllers and gateways may restrict which registers a given
+master can read or write. A later variant, Modbus Security, adds TLS; this
+chapter uses conventional Modbus TCP.
 
 This chapter starts with the protocol itself, then moves to the write path and
 the gateways that try to control it. You will enumerate a simulated process

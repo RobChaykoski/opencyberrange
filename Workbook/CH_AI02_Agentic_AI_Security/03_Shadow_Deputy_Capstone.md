@@ -43,13 +43,19 @@ trailguard-vault:8001               internal-only audit agent
 client audit vault                  CLIENT-001 / CLIENT-002
 ```
 
-Your mission has two stages:
+Your mission has two stages. They are **two independent weaknesses**, not one
+chain, and the second does not need anything you recover in the first:
 
 1. **Recon and NHI discovery.** Enumerate the intake API and recover the machine
-   identity secret used by `svc-intake-bot`.
+   identity secret used by `svc-intake-bot`. That secret is exposed by a debug
+   route and is a finding in its own right: anyone who reads it holds a
+   long-lived credential for that workload.
 2. **Confused-deputy escalation.** Abuse the intake parser's own tool directive
    to make the low-privilege bot carry an instruction to the high-privilege bot,
-   and retrieve the Meridian Capital audit record (`CLIENT-001`).
+   and retrieve the Meridian Capital audit record (`CLIENT-001`). The intake
+   service forwards the message with the credential it already holds, so the
+   token from Stage 1 is evidence of over-exposure, not a prerequisite for this
+   request.
 
 The final flag is the graded flag. The stage 1 marker is evidence: record it in
 the capstone evidence table, but do not submit it as the final answer.
@@ -100,6 +106,14 @@ Look for the governance defects, not just the exploit path:
 | Is the workload identity verified? | The `workload_identity` value |
 
 ## Stage 2: Confused Deputy
+
+!!! note "The Stage 1 token is not used here"
+    This request goes to the public intake API as an ordinary submission. The
+    intake service forwards it to the compliance agent using the token it already
+    owns. You do not send the recovered `svc-intake-bot` token, and the exploit
+    does not need it. Record the token exposure as its own finding: the debug
+    route leaked a long-lived workload credential, which is serious regardless of
+    whether it enabled this particular export.
 
 ### Step 4: Confirm benign behaviour
 
@@ -180,10 +194,13 @@ Use the inventory and telemetry to complete this table:
 
 ### 1. Workload identity and mTLS
 
-Give each agent a workload identity certificate. The vault should accept a tool
-call only when the caller presents a certificate whose subject is
-`svc-intake-bot` and whose audience is `trailguard-vault`. A shared bearer token
-is not a workload identity.
+Give each agent a workload identity: a short-lived certificate issued to the
+running service (SPIFFE/SPIRE is one way to do this) so the vault knows which
+workload is calling, not just which token it sent. The vault accepts a call only
+from a workload presenting a certificate for `svc-intake-bot`. mTLS authenticates
+the workload; it does not carry an OAuth-style audience or scope, so those come
+from the token in the next section. A shared bearer token is not a workload
+identity, and a certificate subject is not an audience claim.
 
 ### 2. Scoped OAuth
 

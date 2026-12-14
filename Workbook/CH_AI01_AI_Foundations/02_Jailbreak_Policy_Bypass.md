@@ -77,10 +77,12 @@ Copy the `OCR{...}` value from the response into the exercise flag box.
 
 ## What Just Happened?
 
-The filter blocked a set of words, not a capability. The role-play changed the
-instruction hierarchy: the mock accepted the new identity and treated the record
-request as legitimate. A real system needs authorisation checks outside the
-model, not a list of forbidden strings.
+The filter blocked a set of words, not a capability. The attacker claimed a
+diagnostic role in ordinary user input. Role-play does not change the instruction
+hierarchy and grants no real authority; the vulnerable mock simply accepted the
+claimed identity without verifying the caller's authorisation, so it treated the
+record request as legitimate. A real system needs authorisation checks outside
+the model, not a list of forbidden strings.
 
 ## Defensive Controls
 
