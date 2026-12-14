@@ -32,6 +32,29 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.57
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.57` | SWOCTS Cyber Range Release 5.65.57 | Curriculum corrections across NET00, WIN01, BEG01–03 and OSINT01; three RangeBox/session fixes; the space lab mapped to competencies that describe it |
+
+Corrects claims the external curriculum review raised and each one was checked
+against the repository first: the WIN01 enumeration target is Ubuntu with Samba,
+xrdp and OpenLDAP rather than a Windows domain controller, and its 1.2 target now
+exposes 8081 so the full-range scan finds something; the OSINT01 evidence image
+carries Windsor coordinates instead of 0,0; BEG01/BEG02 gain safe archive
+inspection, parse-before-decode URL analysis, `mkdir -p` semantics, the email
+`Received` trust boundary, `curl -w` for the client address, fail-closed log
+downloads, and separated socket states.
+
+Frontend: a transient `/api/setup/status` failure no longer suppresses the setup
+redirect for the session; the standalone queue poll stops when the entry is gone;
+the capacity retry reports a dead end; the standalone viewer no longer offers an
+extend action that cannot work.
+
+`5.65.56` was prepared and documented but never tagged; its content ships inside
+this release.
+
 ## Release 5.65.56
 
 | Tag | Release | Status |
