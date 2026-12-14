@@ -32,6 +32,18 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.59
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.59` | SWOCTS Cyber Range Release 5.65.59 | Fixes the prebuild lock opened in 5.65.58, which closed its descriptor before `flock` and made every background lab-image refresh exit immediately |
+
+`5.65.58` probed the lock file in a subshell, so on success the main shell had no
+descriptor 9 and `flock -n 9` failed with `Bad file descriptor`, which the script
+read as "another prebuild is running". The chosen file is now opened in the main
+shell, and a lock failure other than contention exits with an explanation instead
+of a silent skip.
+
 ## Release 5.65.58
 
 | Tag | Release | Status |

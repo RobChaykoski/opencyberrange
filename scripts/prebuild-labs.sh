@@ -121,17 +121,25 @@ fi
 # lock rather than wrapping the call, so a manual `--all` is protected too.
 if [ "$DRY_RUN" = false ] && command -v flock >/dev/null 2>&1; then
     # A lock left behind by a root-run deploy is root-owned, so a learner or
-    # instructor running this by hand cannot open it. Fall back to a per-user
-    # lock rather than dying with "Permission denied".
-    if ! ( exec 9>/tmp/ocr-lab-prebuild.lock ) 2>/dev/null; then
+    # instructor running this by hand cannot open it. Probe in a subshell, then
+    # open the chosen file in THIS shell: a probe that runs in a subshell closes
+    # its descriptor on exit and leaves flock with a bad file descriptor.
+    if ( exec 9>/tmp/ocr-lab-prebuild.lock ) 2>/dev/null; then
+        exec 9>/tmp/ocr-lab-prebuild.lock
+    else
         exec 9>"${TMPDIR:-/tmp}/ocr-lab-prebuild.$(id -u).lock" || {
             echo "Cannot create a prebuild lock; refusing to run unguarded."
             exit 1
         }
     fi
-    if ! flock -n 9; then
+    flock -n 9
+    lock_rc=$?
+    if [ "$lock_rc" -eq 1 ]; then
         echo "Another lab prebuild is running; exiting."
         exit 0
+    elif [ "$lock_rc" -ne 0 ]; then
+        echo "Could not lock the prebuild lock file; refusing to run unguarded."
+        exit 1
     fi
 fi
 
