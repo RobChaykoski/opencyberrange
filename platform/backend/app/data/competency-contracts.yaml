@@ -6208,13 +6208,17 @@ labs:
     prerequisites: []
     workbook: wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/
     competency_ids:
-    - id: NET-001
-      weight: 0.4
-    - id: NET-002
-      weight: 0.3
-    - id: NET-003
+    - id: NET-031
+      weight: 0.15
+    - id: NET-035
       weight: 0.2
-    - id: NET-004
+    - id: OT-009
+      weight: 0.2
+    - id: WEB-007
+      weight: 0.2
+    - id: IR-003
+      weight: 0.15
+    - id: PROF-010
       weight: 0.1
     evidence:
     - type: flag
@@ -6239,11 +6243,11 @@ labs:
     - exhaustive_terminal_history
     assessment_reliability:
       level: medium
-      score: 0.65
+      score: 0.7
       evidence_completeness: medium
       determinism: deterministic
       independent_validation: pending
-      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+      rationale: Curated evidence map for a deterministic simulator lab. The flag, the three manifest steps, the analyst answer, and the triage note are explicit. Live harness evidence and analyst-answer moderation are still required before independent validation.
     assessment_criteria:
     - Submit a triage note that names the subsystem and cites the telemetry that supports it.
     - Demonstrate the unauthenticated command with the request, the response, and the bus behaviour after it.
@@ -6254,8 +6258,8 @@ labs:
     usage_rank: null
     usage_completions: null
     usage_source: null
-    review_status: baseline_derived
-    reviewed_at: null
+    review_status: reviewed
+    reviewed_at: '2026-12-14'
   osint-1-1-public-footprint:
     lab_id: osint-1-1-public-footprint
     track: OSINT

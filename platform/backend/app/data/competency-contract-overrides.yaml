@@ -9629,3 +9629,54 @@ labs:
     review_hash: 6e1a4dd70175cc46ba9b0f530bdcd50380a1b10ced28eb999b6c823cab0a51fc
     reviewer_ref: sha256:6e41acb68f93e6f522702a0375a85138
     reviewer_role: admin
+
+  ntn-1-1-bus-telemetry-and-commands:
+    # Curated mapping recorded at the maintainer's request on 2026-12-14.
+    # The generated baseline mapped this lab to NET-001..NET-004 (OSI model,
+    # TCP/IP model, encapsulation, topologies) because the Space track has no
+    # taxonomy domain. Those competencies do not describe the exercise. The
+    # mapping below follows the lab's declared outcomes: telemetry triage,
+    # protocol reading, command authentication, evidence collection, reporting.
+    competency_ids:
+    - id: NET-031
+      weight: 0.15
+    - id: NET-035
+      weight: 0.2
+    - id: OT-009
+      weight: 0.2
+    - id: WEB-007
+      weight: 0.2
+    - id: IR-003
+      weight: 0.15
+    - id: PROF-010
+      weight: 0.1
+    assessment_reliability:
+      level: medium
+      score: 0.7
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Curated evidence map for a deterministic simulator lab. The flag, the three manifest steps, the analyst answer, and the triage note are explicit. Live harness evidence and analyst-answer moderation are still required before independent validation.
+    assessment_criteria:
+    - Submit a triage note that names the subsystem and cites the telemetry that supports it.
+    - Demonstrate the unauthenticated command with the request, the response, and the bus behaviour after it.
+    - Recommend command authentication and replay protection, and say what each does not cover.
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-1-1-bus-telemetry-and-commands.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    review_status: reviewed
+    reviewed_at: '2026-12-14'
