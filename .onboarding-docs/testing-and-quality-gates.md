@@ -5,6 +5,20 @@ unit suite, content validators, and several CI workflows. Run the narrowest
 check that proves your change, then the full gate before you open a pull
 request.
 
+## Remotes and CI
+
+- `origin` is GitHub (`RobChaykoski/opencyberrange`). CI, CodeQL, signing, and
+  the release gates run there.
+- `forgejo` is the self-hosted mirror at
+  `https://git.swocts.com/swocts/opencyberrange-next.git`. Push the same branch
+  there so colleagues without GitHub access can review it.
+- Any change under `platform/backend/app`, `platform/backend/alembic`, or
+  `platform/frontend/src` needs a refreshed, signed `supply-chain.lock.json`
+  in the same commit; see the release guide for the signing step.
+
+See [Code hosting, SSO, and registries](code-hosting-and-sso.md) for clone URLs
+and access.
+
 ## Backend tests
 
 The backend suite lives in `platform/backend/tests/`. It uses an ephemeral

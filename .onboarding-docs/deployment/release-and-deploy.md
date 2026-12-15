@@ -70,9 +70,15 @@ Confirm `PASSED` before tagging.
 ```bash
 git tag -s vX.Y.Z -m "Release X.Y.Z"
 git push origin main --tags
+# Mirror the commit and tag to the self-hosted Forgejo copy as well:
+git push forgejo main --tags
 ```
 
 The tag is the release. CI must pass before the tag is considered valid.
+`origin` is the GitHub repository (`RobChaykoski/opencyberrange`) where CI and
+the signed-tag gates run; `forgejo`
+(`https://git.swocts.com/swocts/opencyberrange-next.git`) is the private mirror
+and does not trigger deployment.
 
 ## 6. Deploy on the host
 

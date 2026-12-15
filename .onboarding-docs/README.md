@@ -11,6 +11,7 @@ Start here, then open the subsystem that matches your task.
 |---|---|
 | Understand the product, users, and constraints | [Platform overview](platform-overview.md) |
 | See the whole system at a glance | [Platform technical architecture](platform-technical-architecture-diagram.md) |
+| Get repository access and clone the code | [Code hosting, SSO, and registries](code-hosting-and-sso.md) |
 | Run the platform on your machine | [Local development](local-development.md) |
 | Run tests and the quality gates | [Testing and quality gates](testing-and-quality-gates.md) |
 | Work on the API | [Backend](backend/subsystem-overview.md) |
@@ -28,6 +29,7 @@ Start here, then open the subsystem that matches your task.
 | Question | Authoritative source |
 |---|---|
 | Release and stack versions | [`versions.yaml`](../versions.yaml) |
+| Code hosting and SSO | `https://git.swocts.com` (Forgejo) and `https://auth.swocts.com` (Authentik) |
 | Runtime shape | [`platform/docker-compose.prod.yml`](../platform/docker-compose.prod.yml) |
 | Environment variables | [`platform/.env.example`](../platform/.env.example) |
 | Architecture decisions | [`docs/decisions/`](../docs/decisions/) |
@@ -69,7 +71,8 @@ opencyberrange-next/
 
 1. Read [Platform overview](platform-overview.md) and the
    [architecture diagram](platform-technical-architecture-diagram.md).
-2. Get the stack running with [Local development](local-development.md).
+2. Get the stack running with [Local development](local-development.md) and
+   confirm access through [Code hosting, SSO, and registries](code-hosting-and-sso.md).
 3. Run the backend and frontend tests in
    [Testing and quality gates](testing-and-quality-gates.md).
 4. Open your subsystem page and the feature pages you will touch.

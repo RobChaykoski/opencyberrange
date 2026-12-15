@@ -19,12 +19,25 @@ the images. You do need them for the fastest edit/test loop.
 
 ## 1. Clone and prepare
 
+Confirm repository access first ([Code hosting, SSO, and registries](code-hosting-and-sso.md)).
+The primary self-hosted copy is Forgejo; the public GitHub repository is a
+mirror.
+
 ```bash
-git clone https://github.com/RobChaykoski/opencyberrange.git opencyberrange
+git clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
+# If the temporary self-signed certificate is not trusted yet:
+# git -c http.sslVerify=false clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
+# SSH alternative (Unraid host, port 2222):
+# git clone ssh://git@172.16.16.8:2222/swocts/opencyberrange-next.git opencyberrange
 cd opencyberrange/platform
 cp .env.example .env
 chmod 600 .env
 ```
+
+Without internal access you can clone the public mirror with
+`git clone https://github.com/RobChaykoski/opencyberrange.git opencyberrange`;
+add the Forgejo remote when access is granted
+(`git remote add forgejo https://git.swocts.com/swocts/opencyberrange-next.git`).
 
 Generate the required secrets:
 
