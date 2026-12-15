@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 10 December 2026
+**Statement date:** 15 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,23 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.66 deployment verification
+
+Production and development. Fail-closed guest access settings, course-load
+error surfacing, prebuild dismissal persistence, and Forgejo/Authentik/Artifact
+Keeper onboarding documentation.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.66` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.66` on `9e0830fb` |
+| CI | all seven gates green on `9e0830fb` |
+| Rollback | `pre-v5.65.66` backend and frontend images on production |
+| Tests | backend 986 passed / 666 skipped; frontend 267 passed; docs, OpenAPI, publication, and Release 6 gates passed |
+| Notes | Follow-up `3ac36d96` adds the `.forgejo` Artifact Keeper smoke workflow and onboarding docs; no runtime change |
 
 ## 5.65.55 deployment verification
 
