@@ -21,6 +21,10 @@
 #   OCR_DB_IP       OCR_DB_PORT(=5432)
 #   OCR_SIEM_IP     OCR_SIEM_PORT(=9200)   (leave OCR_SIEM_IP empty to skip)
 #   OCR_PROBE_SUBNET(=10.100.250.0/24)     OCR_TENANT_IP (optional cross-tenant)
+#   OCR_REQUIRE_TENANT=1                   fail instead of skipping when
+#                                          OCR_TENANT_IP is unset (use this in
+#                                          a release run: a skip hides the one
+#                                          check that proves lab-to-lab isolation)
 #
 # Exit code: 0 = PASS (isolated), 1 = FAIL (management reachable), 2 = test error.
 #
@@ -37,6 +41,13 @@ BACKEND_IP="${OCR_BACKEND_IP:-$(first_ip ocr-backend)}"; BACKEND_PORT="${OCR_BAC
 DB_IP="${OCR_DB_IP:-$(first_ip ocr-db)}";               DB_PORT="${OCR_DB_PORT:-5432}"
 SIEM_IP="${OCR_SIEM_IP:-}";                              SIEM_PORT="${OCR_SIEM_PORT:-9200}"
 TENANT_IP="${OCR_TENANT_IP:-}"
+REQUIRE_TENANT="${OCR_REQUIRE_TENANT:-0}"
+
+if [ "$REQUIRE_TENANT" = "1" ] && [ -z "$TENANT_IP" ]; then
+  echo "[lab-isolation] ERROR: OCR_REQUIRE_TENANT=1 but OCR_TENANT_IP is unset." >&2
+  echo "                Start a lab as a second user and pass its address, or drop the flag." >&2
+  exit 2
+fi
 
 cleanup() { docker network rm "$NET" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
@@ -70,7 +81,11 @@ check "backend"          "$BACKEND_IP" "$BACKEND_PORT"
 check "database"         "$DB_IP"      "$DB_PORT"
 check "SIEM indexer"     "$SIEM_IP"    "$SIEM_PORT"
 check "host via gateway" "$GW"         "${OCR_HOST_SSH_PORT:-22}"
-[ -n "$TENANT_IP" ] && check "another tenant lab" "$TENANT_IP" "${OCR_TENANT_PORT:-22}"
+if [ -n "$TENANT_IP" ]; then
+  check "another tenant lab" "$TENANT_IP" "${OCR_TENANT_PORT:-22}"
+else
+  echo "  SKIP  another tenant lab (set OCR_TENANT_IP to prove cross-tenant isolation)"
+fi
 
 echo
 if [ "$fail" -eq 0 ]; then

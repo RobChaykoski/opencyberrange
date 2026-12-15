@@ -8,10 +8,10 @@
       </p>
       <p v-if="detail" class="error-boundary__detail">{{ detail }}</p>
       <div class="error-boundary__actions">
-        <button type="button" class="btn btn--primary" @click="reload">Reload page</button>
-        <button type="button" class="btn btn--secondary" @click="goHome">
+        <BaseButton variant="primary" @click="reload">Reload page</BaseButton>
+        <BaseButton variant="secondary" @click="goHome">
           Back to dashboard
-        </button>
+        </BaseButton>
       </div>
     </div>
   </div>
@@ -21,6 +21,8 @@
 <script setup>
 import { onErrorCaptured, onMounted, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+
+import BaseButton from './ui/BaseButton.vue'
 
 const router = useRouter()
 const failed = ref(false)

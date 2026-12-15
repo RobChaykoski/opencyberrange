@@ -1,23 +1,24 @@
 <template>
           <div class="panel-header">
             <h3 class="section-title">Software integrity</h3>
-            <button
-              @click="fetchSoftwareIntegrity"
+            <BaseButton
+              variant="secondary"
+              size="md"
               :disabled="softwareIntegrityLoading"
-              class="btn btn--secondary btn--sm"
+              @click="fetchSoftwareIntegrity"
             >
               {{ softwareIntegrityLoading ? 'Verifying...' : 'Verify now' }}
-            </button>
+            </BaseButton>
           </div>
           <p class="section-desc">
             Compares the lab content mounted on this server with the hashes
             recorded in the supply-chain lock at build time. A mismatch means
             the deployed exercises are not the reviewed release.
           </p>
-          <p v-if="softwareIntegrityLoading && !softwareIntegrity" class="empty-state">
+          <EmptyState v-if="softwareIntegrityLoading && !softwareIntegrity" as="p">
             Verifying the deployed lab content...
-          </p>
-          <p v-else-if="softwareIntegrityError" class="error-message">{{ softwareIntegrityError }}</p>
+          </EmptyState>
+          <Alert v-else-if="softwareIntegrityError">{{ softwareIntegrityError }}</Alert>
           <div v-else-if="softwareIntegrity">
             <div
               class="integrity-banner"
@@ -65,9 +66,9 @@
               packages are covered by the build-time supply-chain check.
             </p>
           </div>
-          <p v-else class="empty-state">
+          <EmptyState v-else as="p">
             Run a verification to compare this deployment with the release manifest.
-          </p>
+          </EmptyState>
 </template>
 
 <script setup>
@@ -77,6 +78,10 @@
 import { computed, onMounted, ref } from 'vue'
 
 import axios from '../api/axios'
+
+import Alert from './ui/Alert.vue'
+import BaseButton from './ui/BaseButton.vue'
+import EmptyState from './ui/EmptyState.vue'
 
 const softwareIntegrity = ref(null)
 const softwareIntegrityLoading = ref(false)
@@ -146,19 +151,6 @@ onMounted(fetchSoftwareIntegrity)
   margin: 0 0 1rem 0;
 }
 /* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
 .btn--secondary {
   background: var(--bg-tertiary);
   color: var(--text-primary);
@@ -173,25 +165,6 @@ onMounted(fetchSoftwareIntegrity)
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-/* Empty State */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem;
-  color: var(--text-muted);
-}
-.empty-state {
-  text-align: center;
-  padding: 3rem;
-  color: var(--text-muted);
-}
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  font-size: 0.9rem;
 }
 .integrity-table {
   width: 100%;

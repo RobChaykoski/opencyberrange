@@ -51,7 +51,7 @@
         <button class="btn btn--primary btn--sm" :disabled="saving">Add cohort</button>
       </form>
 
-      <div v-if="!planning?.cohorts?.length" class="empty-state">No cohorts yet.</div>
+      <EmptyState v-if="!planning?.cohorts?.length" variant="tight">No cohorts yet.</EmptyState>
       <article v-for="cohort in planning?.cohorts" :key="cohort.id" class="planning-card">
         <div class="planning-card__head">
           <div>
@@ -98,7 +98,7 @@
         <button class="btn btn--primary btn--sm" :disabled="saving">Add set</button>
       </form>
 
-      <div v-if="!planning?.exercise_sets?.length" class="empty-state">No exercise sets yet.</div>
+      <EmptyState v-if="!planning?.exercise_sets?.length" variant="tight">No exercise sets yet.</EmptyState>
       <article v-for="set in planning?.exercise_sets" :key="set.id" class="planning-card">
         <div class="planning-card__head">
           <div>
@@ -154,7 +154,7 @@
         <button class="btn btn--primary btn--sm" :disabled="saving">Add requirement</button>
       </form>
 
-      <div v-if="!planning?.coverage?.length" class="empty-state">No requirements yet.</div>
+      <EmptyState v-if="!planning?.coverage?.length" variant="tight">No requirements yet.</EmptyState>
       <div v-else class="table-container">
         <table class="data-table">
           <thead>
@@ -218,6 +218,7 @@
 import { onMounted, reactive, ref, watch } from 'vue'
 import axios from '../api/axios'
 import PrivacyText from './PrivacyText.vue'
+import EmptyState from './ui/EmptyState.vue'
 
 const props = defineProps({
   courseId: { type: Number, required: true },

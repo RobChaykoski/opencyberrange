@@ -185,11 +185,11 @@
             </li>
           </ol>
 
-          <div v-else class="empty-state">
-            <TrophyIcon class="empty-state__icon" />
-            <p class="empty-state__title">No wins on the wall yet.</p>
-            <p class="empty-state__hint">Capture the first flag and start the applause.</p>
-          </div>
+          <EmptyState v-else variant="card">
+            <template #icon><TrophyIcon class="empty-state__icon" /></template>
+            <template #title>No wins on the wall yet.</template>
+            <template #hint>Capture the first flag and start the applause.</template>
+          </EmptyState>
 
           <div v-if="recent.length" class="feed-footer">
             <span><b>{{ stats.first_bloods || 0 }}</b> first bloods</span>
@@ -223,9 +223,9 @@
                 </span>
               </li>
             </ol>
-            <p v-else class="empty-state empty-state--compact">
+            <EmptyState v-else as="p" variant="card" style="padding: 0.9rem;">
               No celebrations yet. Be the first to applaud a win.
-            </p>
+            </EmptyState>
           </section>
 
           <section class="card wall-nudge">
@@ -272,9 +272,9 @@
             </div>
           </article>
         </div>
-        <p v-else class="empty-state">
+        <EmptyState v-else as="p" variant="card">
           No badges have been awarded yet. The first one is up for grabs.
-        </p>
+        </EmptyState>
       </section>
     </template>
   </div>
@@ -285,6 +285,7 @@ import { computed, onMounted, ref } from 'vue'
 import axios from '../api/axios'
 import { usePoll } from '../composables/usePoll'
 import TrophyIcon from '../components/icons/TrophyIcon.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 import UserAvatar from '../components/UserAvatar.vue'
 
 const wall = ref({
@@ -1145,40 +1146,6 @@ const relativeTime = (iso) => {
 @keyframes trophy-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.empty-state--compact {
-  padding: 0.9rem;
-}
-
-.empty-state__icon {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 0.35rem;
-  color: var(--text-muted);
-}
-
-.empty-state__title {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.empty-state__hint {
-  margin: 0;
-  font-size: 0.74rem;
-  color: var(--text-muted);
 }
 
 .error-card {

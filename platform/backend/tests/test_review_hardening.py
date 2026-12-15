@@ -127,6 +127,15 @@ def test_lab_egress_has_no_cross_lab_accept():
     assert any("ESTABLISHED,RELATED" in spec for spec in specs)
 
 
+def test_lab_subnet_lists_stay_in_sync():
+    # Adding an allocator range in one list but not the others silently leaves
+    # that range out of the host-LAN, inbound, or egress rule set.
+    assert set(DockerManager._EGRESS_SOURCES) == set(DockerManager._LAB_SUBNETS)
+    assert set(DockerManager._PROTECTED_SUBNETS) - {"10.150.0.0/24"} == set(
+        DockerManager._LAB_SUBNETS
+    )
+
+
 def test_rangebox_entrypoint_limits_vnc_to_proxy_network():
     from pathlib import Path
 

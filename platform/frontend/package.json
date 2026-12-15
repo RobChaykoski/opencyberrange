@@ -13,6 +13,7 @@
     "test:watch": "vitest",
     "check:bundle": "node scripts/check-bundle-size.mjs",
     "check:i18n": "node scripts/check-ui-strings.mjs",
+    "check:a11y": "node scripts/check-a11y-baseline.mjs",
     "gen:api": "openapi-typescript ../../docs/_project_overview/openapi.json -o src/api/schema.d.ts",
     "check:api": "npm run gen:api && git diff --exit-code -- src/api/schema.d.ts"
   },
@@ -33,6 +34,7 @@
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.15.0",
     "eslint-plugin-vue": "^10.12.1",
+    "eslint-plugin-vuejs-accessibility": "^2.6.3",
     "globals": "^17.13.0",
     "jsdom": "^31.0.1",
     "openapi-typescript": "^7.13.0",

@@ -601,6 +601,7 @@
             v-if="workspaceMode && !wideWorkspace"
             class="workspace-tabs"
             role="tablist"
+            tabindex="-1"
             aria-label="Exercise workspace"
             @keydown.left.prevent="focusWorkspaceTab(-1)"
             @keydown.right.prevent="focusWorkspaceTab(1)"

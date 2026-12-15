@@ -1419,9 +1419,11 @@ fi
     def ensure_lab_network_isolation(self) -> list:
         """
         Add iptables DOCKER-USER rules that block lab / RangeBox subnets
-        from reaching the host management LAN, while still allowing
-        internet access for tool downloads etc.
+        from reaching the host management LAN.
 
+        This is the host-LAN half only. Internet egress is a separate policy:
+        ensure_lab_egress_isolation() applies a default-deny for the same
+        ranges, so a lab cannot reach the internet or another lab's network.
         Auto-detects the host LAN (or reads HOST_NETWORK env var).
 
         Returns a list of result dicts:

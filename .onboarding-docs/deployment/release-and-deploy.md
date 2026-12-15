@@ -98,7 +98,7 @@ curl -fsS http://127.0.0.1:8000/health
 Update:
 
 - `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`
-- `docs/RELEASE-X.Y.Z-DELIVERABLES.md`
+- `docs/archive/release-deliverables/RELEASE-X.Y.Z-DELIVERABLES.md`
 - the project overview pack if the API or infrastructure changed
 
 ## 8. Rollback

@@ -39,7 +39,7 @@
     </form>
 
     <h4 class="badge-admin__title">Recent credentials</h4>
-    <div v-if="!credentials.length" class="empty-state">No credentials issued yet.</div>
+    <EmptyState v-if="!credentials.length" variant="tight">No credentials issued yet.</EmptyState>
     <div v-else class="table-container">
       <table class="data-table">
         <thead>
@@ -79,6 +79,7 @@
 import { onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
 import PrivacyText from './PrivacyText.vue'
+import EmptyState from './ui/EmptyState.vue'
 
 const settings = ref(null)
 const credentials = ref([])

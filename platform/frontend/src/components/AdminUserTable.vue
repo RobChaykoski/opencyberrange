@@ -73,14 +73,14 @@
         user{{ filteredUsers.length !== 1 ? 's' : '' }}
         <span v-if="userFiltersActive"> (filtered)</span>
       </span>
-      <button
+      <BaseButton
         v-if="userViewAdjusted"
-        type="button"
-        class="btn btn--secondary btn--sm"
+        variant="secondary"
+        size="sm"
         @click="clearUserFilters"
       >
         Clear filters
-      </button>
+      </BaseButton>
     </div>
   </div>
 
@@ -227,9 +227,9 @@
     </table>
   </div>
   <div v-if="userTotalPages > 1" class="user-pagination">
-    <button type="button" @click="userPage = userPage - 1" :disabled="userPage <= 1" class="btn btn--secondary btn--sm">Prev</button>
+    <BaseButton variant="secondary" size="sm" :disabled="userPage <= 1" @click="userPage = userPage - 1">Prev</BaseButton>
     <span class="pagination__status">Page {{ userPage }} of {{ userTotalPages }}</span>
-    <button type="button" @click="userPage = userPage + 1" :disabled="userPage >= userTotalPages" class="btn btn--secondary btn--sm">Next</button>
+    <BaseButton variant="secondary" size="sm" :disabled="userPage >= userTotalPages" @click="userPage = userPage + 1">Next</BaseButton>
   </div>
 </template>
 
@@ -240,6 +240,7 @@
 import { computed, ref, watch } from 'vue'
 
 import PrivacyText from './PrivacyText.vue'
+import BaseButton from './ui/BaseButton.vue'
 import { getUserTimeZone } from '../utils/timezone'
 
 const props = defineProps({
@@ -463,20 +464,6 @@ watch(
 
 <style scoped>
 /* Buttons (the panel's own copy of the admin button scale) */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
 .btn--secondary {
   background: var(--bg-tertiary);
   color: var(--text-primary);

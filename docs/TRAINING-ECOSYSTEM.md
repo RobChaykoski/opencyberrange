@@ -31,6 +31,21 @@ It is not a production integration. It is not a data pipeline. It is a lab.
 | `endpoint` | Fleet | 8082 | Device posture and endpoint compliance |
 | external | OpenIAM | - | Identity governance, access review, certification |
 
+### Artifact Keeper (local dev, separate checkout)
+
+A local Artifact Keeper instance is used for testing and authoring supply-chain
+labs. It runs from its own checkout, not from `deploy/ecosystem-test/`, and is
+never deployed to production.
+
+- UI: `https://localhost:30443` (self-signed), HTTP: `http://localhost:30080`
+- Version: backend `1.13.1`, web `1.12.2`
+- Repositories: `pypi-proxy`, `npm-proxy`, `docker-proxy`, `pypi-local`,
+  `generic-local`, and `pypi-all` (virtual, local first then proxy)
+- Credentials live in the checkout's `.env` (`ADMIN_PASSWORD`); treat them as
+  lab credentials and never reuse them
+- Reset with `docker compose down -v` then `docker compose up -d`
+- Use synthetic packages and lab data only; no learner or production data
+
 OpenIAM publishes its own multi-service compose stack. Fetch it separately and
 keep it on the dev host:
 

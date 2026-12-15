@@ -193,7 +193,7 @@ const isBareRoute = computed(() => route.meta.bare === true)
 const { applyPrivacyDefaultForRole } = usePrivacy()
 const { theme, nextThemeLabel, toggleTheme } = useTheme()
 const { fetchModules, isModuleEnabled, resetModules } = useModules()
-const { isImpersonating } = useImpersonation()
+const { isImpersonating, resetImpersonation } = useImpersonation()
 const { isMobile } = useMobileView()
 
 const sidebarCollapsed = ref(false)
@@ -581,6 +581,7 @@ const logout = async () => {
     // Token may already be expired; continue with the local logout.
   }
   clearSession()
+  resetImpersonation()
   if (postLogoutUrl) {
     // Navigate to the IdP before any in-app request can hit a revoked token and
     // win the race with the 401 interceptor's /login redirect.
@@ -761,6 +762,9 @@ body {
 .btn--danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.1); }
 .btn--outline { background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary); }
 .btn--outline:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+/* The admin panels settled on a slightly larger scale than the default. Name it
+   so converted buttons can keep their current size instead of drifting. */
+.btn--md { padding: 0.625rem 1rem; font-size: 0.875rem; }
 .btn--sm { padding: 0.375rem 0.75rem; font-size: 0.75rem; }
 .btn--xs { padding: 0.25rem 0.5rem; font-size: 0.6875rem; }
 

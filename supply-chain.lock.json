@@ -4,7 +4,7 @@
       "sha256": "ff442fa83f123d460e1116ed4ddc1b79bd7ff1f739e3cd18cd3c431a0435cb7f"
     },
     ".github/workflows/ci.yml": {
-      "sha256": "99386cb287dd07bc80976ef18b869086ed71aa31e36e4b42037d9c4934a10195"
+      "sha256": "e3fb32b80228004174264e177662036bfead0f33e01b895e5aa95369f1e5abd7"
     },
     ".github/workflows/codeql.yml": {
       "sha256": "6164f8001e6787c9f6401bb35ae931f97f01794fa2e1cb93bf9160755b03d6c0"
@@ -25,7 +25,7 @@
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
     },
     ".github/workflows/ui-smoke.yml": {
-      "sha256": "e7995642bcbbe5597021290c432c85f999b2ae2c701e48a2193caa1230db1a1a"
+      "sha256": "df7f11fa1c1073675b7c0e0e7f81096206a1991e58118fec426ed1d48359cf20"
     },
     ".trivyignore.yaml": {
       "sha256": "5fc1cdffada725d1dabd6a2d55d9b53e9821390175544bdf86807eb5b1ec37dd"
@@ -463,7 +463,7 @@
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
     },
     "platform/backend/app/data/about/licenses/BRANDING.md": {
-      "sha256": "c2457d64bd76d72ecb91efdb69693600a14b3e95dda1904e2bc63f9333741f77"
+      "sha256": "afd134e3e29ac35f22c71b1d89ffdc62e07a0441eaee85d58976a076d38d328c"
     },
     "platform/backend/app/data/about/licenses/BSD-3-Clause.txt": {
       "sha256": "ecaa026db5c7e9173ec07ee98ad14903fd6517f14be3ff8651720e07f37550ae"
@@ -1351,7 +1351,7 @@
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
     },
     "platform/backend/app/services/docker_manager.py": {
-      "sha256": "01d6096db62aa65010a28f60df4a56163de6d4179345bd4daf84aad52c88744e"
+      "sha256": "2cc2fbbfe5bc8fd3d8ab225ae22728d13a6cbd01417980eb615a176230f627ec"
     },
     "platform/backend/app/services/erasure.py": {
       "sha256": "2436962fd1bb645bcbeebd2c4df627797efbb235ff98981c08dcecb6739f53e1"
@@ -1732,16 +1732,16 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "8eff389ae42028065e933b31555368304da4f685cb1f8e7a448eaf618ddc56f8"
+      "sha256": "090b2c7682ed8e1833db4e97a53f78c7866703e6e9af296c5eab45448ce4c8be"
     },
     "platform/frontend/package.json": {
-      "sha256": "f92573e0f6507f1ef1b642f18b2f2ed73a063f443bac8097a4a87ad8c7ac80e8"
+      "sha256": "77d16f5502d3f8f9a7a7064e87b6c71cf2d4f8c86c8e1d5a0f6382946afdbab1"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "60f4c01a2cd0c15ee67d205130fef7b8de0ebac5a74460661d981f2af43843e1"
+      "sha256": "6d06e501d42e66915670dd2437594177660bad398ea89bbd551a236786df6100"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -1756,22 +1756,22 @@
       "sha256": "478d548e276455b67430afc6fe7489cecb8fcc361f89ff35a754792910b79550"
     },
     "platform/frontend/src/components/AdminPendingTab.vue": {
-      "sha256": "ea9a93c2759e898f4f469ada2e6f5d83bf95516ecc687e074424f950a34facb0"
+      "sha256": "924f2b6c6d912b94f26ff102e0e8eb7dd79ddf92a970e538c560c4adfe24f5cb"
     },
     "platform/frontend/src/components/AdminSystemBackupsPanel.vue": {
-      "sha256": "2d77d8e3caa189ebdad05d9f846b5a18995f94c5b17384a05452125cba884d78"
+      "sha256": "cb31210c33dfa0939770b739503706c7fa1d25ea0948273455297ebfd1d10cf3"
     },
     "platform/frontend/src/components/AdminSystemHealthPanel.vue": {
-      "sha256": "c344bd85793bd3adfd00d05a5835dbcb9c46ac580fa5508c65451f720fa59377"
+      "sha256": "0ff302488b628803aeed0d48b0e5425fdfa5abb0ac646ecad26deb4100ef6851"
     },
     "platform/frontend/src/components/AdminSystemIntegrityPanel.vue": {
-      "sha256": "f4655e03a3ae8c10490641644c3b778b0cf46d8409c2405f8b5597a18c973c4c"
+      "sha256": "a27f2b962adfebd73004dd39f72677a5d5ddc74f7e4b23025dd879d3b65feb0b"
     },
     "platform/frontend/src/components/AdminSystemMetricsPanel.vue": {
-      "sha256": "4835ac95ce0e9a7d63de207c32df880917ca9913ce997db5dd15a6b8b8032281"
+      "sha256": "196eb843f8fe8a30851548cb25a6816a00cda8e5135f69a97f3cb722669ab47b"
     },
     "platform/frontend/src/components/AdminSystemSoftwarePanel.vue": {
-      "sha256": "86a6b02da82b856922c7052a78376635e9e40a39c287744a6b4282198598d8f1"
+      "sha256": "e2b774f46cfb5c50b6324f83e8667087f0ca7b9ec76427c25886eddc0783b5c6"
     },
     "platform/frontend/src/components/AdminSystemStressPanel.vue": {
       "sha256": "84993e04315d7a370e167b644c63991da631d129829d8c6ca1083e167169f1a5"
@@ -1783,19 +1783,19 @@
       "sha256": "156c4e08f6361fcc6605af2c7c4cd98f5f62d05e3884cf15867451584643f0cd"
     },
     "platform/frontend/src/components/AdminUserDetailsModal.vue": {
-      "sha256": "ee01ef806d9d1ac617392c4e3d22656cc665441a3b062f03d1f9d73fd3710785"
+      "sha256": "54ce0f3a9144b429f6cbd80121c45311c57c49a4dcdcf643da75d3df90338bee"
     },
     "platform/frontend/src/components/AdminUserEditModal.vue": {
-      "sha256": "28e26cfda317695627e03df763ff58a467f53d7bcead0be709aa2bb8f44f34a4"
+      "sha256": "62d93bf15884294e94312464314112be267a40b6915d8c74e3bc507af83a170e"
     },
     "platform/frontend/src/components/AdminUserTable.vue": {
-      "sha256": "0bd9a68fe3064d6fbd8283b6d3b5bbeaeca1c046f76ee8543ba2dd7b6a60381b"
+      "sha256": "e54334f13bc66f591a5db7979bfc742cb9c760ee89073a212e1b95e694d7aea8"
     },
     "platform/frontend/src/components/AdminUserTransferPanel.vue": {
       "sha256": "13493035bb3a7c0e7710bca0db9e6d6880e67dd99768d3bec868ac02c764e468"
     },
     "platform/frontend/src/components/AppErrorBoundary.vue": {
-      "sha256": "1d49c2e39adf155252c6c3a50e349ab05917a981519805a752edfd6e73d46ad9"
+      "sha256": "37e93289ff21a47eb4aa2531bde86b1a80cccf93ce764a89874649615310655a"
     },
     "platform/frontend/src/components/AppSidebar.vue": {
       "sha256": "487291615f585ba30a55291a0a51c92de00e2139dcd1beb7fb8e53bdbe1301e8"
@@ -1816,7 +1816,7 @@
       "sha256": "edd72ef0f5533699fdaf2b6dafd3e2f4aa23c543a16fb3efee47f567c6fdb607"
     },
     "platform/frontend/src/components/CommandPalette.vue": {
-      "sha256": "5473168ef572a3b8a146341f51e8daf8d31a74926d83bcae2b8b952b4ee6f229"
+      "sha256": "277dbfe0db2ea3da90d35fba632d110b9a242ee0b386c4b20a6f47e87b80379a"
     },
     "platform/frontend/src/components/CommunityEventsCalendar.vue": {
       "sha256": "6ce665137148faec5bab09d2d69ace90e935e5e073955bc6695b4fb2477269da"
@@ -1828,7 +1828,7 @@
       "sha256": "c3e661b1919bbc7b391837359d2cd455ddd230e87440178e4890735d6f64a466"
     },
     "platform/frontend/src/components/ConfirmDialog.vue": {
-      "sha256": "9e433d4f0060d1066c160cf150e4e1f34f0ed991abb04df1a0672c3cf9b22960"
+      "sha256": "7e8bb01eeb9078c2014aa0c3c60fa4d4e2d7b66e82d1972f755cab71d9d609e5"
     },
     "platform/frontend/src/components/ConsentPanel.vue": {
       "sha256": "9f2bc78557f3064d262e82c22be72f08ad1737087bb9d1c640bc118d2ad43148"
@@ -1849,7 +1849,7 @@
       "sha256": "e536c926b55b843708ac96fdd221cbd59b23bf94eaeb0222c624f228634112ce"
     },
     "platform/frontend/src/components/CoursePlanningPanel.vue": {
-      "sha256": "6a4368acca59b90603ff0640e6b555336bb39c7ce615e9375cc96622caf58b05"
+      "sha256": "0665c1e2a96f268642d3204b739e6ee685105f1621bb793095b84028ecd8ed31"
     },
     "platform/frontend/src/components/CurriculumDemand.vue": {
       "sha256": "d029e9e93ebebde87358e4c339fd213e4f0974a4d3a10e229189160dee826963"
@@ -1896,9 +1896,6 @@
     "platform/frontend/src/components/HaStatusCard.vue": {
       "sha256": "dc66273374e93ed8c9c87fd55dc3671fdeb40db1a71909fa4af951745f0e6646"
     },
-    "platform/frontend/src/components/IcsCoveragePanel.vue": {
-      "sha256": "59c43950663ad0c1b323e9f59c98b4d2fb28b25e5defba88f59ef929a9b97bc7"
-    },
     "platform/frontend/src/components/IdentityProvidersPanel.vue": {
       "sha256": "5d2fcf0b5b554e72c20eaa0a13530a3c2620b3d2f28262460e7d8eb4353da858"
     },
@@ -1936,7 +1933,7 @@
       "sha256": "9885d47526abc3d0f08189569bfa1f83c7919c2dd4d9d5594ce85192e2f5fb71"
     },
     "platform/frontend/src/components/OpenBadgesPanel.vue": {
-      "sha256": "e1636eb17d4c5de056bd947cf89001a8d814398a77aed55ff42f33a4993e95e6"
+      "sha256": "90e4c2aaee5876c5c91621d7e538d62ad52956807d6ae2e40bd0279c1288811a"
     },
     "platform/frontend/src/components/PeriodFilter.vue": {
       "sha256": "0289b7a14b8dfc3a4218c063bcdd73170677df1ece2c03b1410bab3fcf6e27c7"
@@ -2011,13 +2008,10 @@
       "sha256": "6a11731753aed098dbeae17793ea68b877ae3ac2b2ba7ccf7979f4879bf53d4f"
     },
     "platform/frontend/src/components/ThreatMap.vue": {
-      "sha256": "5d6ba57d5a3af57de19fb590090917fa30c7c71de469b16bd20b9fa4c83680be"
+      "sha256": "fcb5b3087dda0c51143410acccfd28e5ed16cebb8e1d7ef301300b0ffe22fb86"
     },
     "platform/frontend/src/components/ThreatMapQuiz.vue": {
       "sha256": "67c9e3bb0d35918be4439b4f2935ffb757e1904a2522b9f1817a7ef253c66c0f"
-    },
-    "platform/frontend/src/components/TicketPanel.vue": {
-      "sha256": "8912468caa16e51150cc1511444feaabf243f3340f46204b0fc5d4182c5fff91"
     },
     "platform/frontend/src/components/Toast.vue": {
       "sha256": "a64cee745744d94daf3bcaf12714d7469902809363b842b3b1aadd34b5c1bb87"
@@ -2026,7 +2020,7 @@
       "sha256": "72c036bb0a243f1a477e121ed6295c9c55ddcf271c83e2eed8bba31002645175"
     },
     "platform/frontend/src/components/ToolPanel.vue": {
-      "sha256": "f3c22c6e4d2f92be7e0204a274e871c02db59f28bcdc024d1be97d6171ce3f8d"
+      "sha256": "887f08586c1bc8f707111c89dfad9f27688bfc45aeba6d5b3c5435df98a95627"
     },
     "platform/frontend/src/components/UsageDashboard.vue": {
       "sha256": "25f801f4ef427133b4c1b4ed1ff8860ac4386f0f867dcb54fad2d6b0bb098bcb"
@@ -2038,7 +2032,7 @@
       "sha256": "224a068eb0b65c4b102a13f2f75df73d418358f5e62274c1be5264c83442b4c3"
     },
     "platform/frontend/src/components/__tests__/AdminSystemBackupsPanel.test.js": {
-      "sha256": "c7224ed99481cbb141bbe21be4a85c9644f1d431f5585049e90495a42e8be64f"
+      "sha256": "e9c316c1e5cb1cbb8bdf4a40884feb401211f0396a7987ab1a137a34ca32a685"
     },
     "platform/frontend/src/components/__tests__/AdminSystemHealthPanel.test.js": {
       "sha256": "b46af0651ba2aaf24f02ab5ebf579a4b824781e6f4acc70459b20da96106cfc1"
@@ -2259,11 +2253,29 @@
     "platform/frontend/src/components/icons/trackIcons.js": {
       "sha256": "b0640ca871c92def53f69cf234602736e17b91491e30a30433932b4cac60f4f8"
     },
+    "platform/frontend/src/components/ui/Alert.vue": {
+      "sha256": "3dd7e6fcc7be6ed0de20b5b39b13dadd692473c4eaa75b9ebaf8148aae42062c"
+    },
+    "platform/frontend/src/components/ui/BaseButton.vue": {
+      "sha256": "ae0fc2e12c4f49c7a57604b585a782f755b513b2d584f37bb3169ce6294cc3a3"
+    },
+    "platform/frontend/src/components/ui/EmptyState.vue": {
+      "sha256": "1955ac38cc9b52ec88abcc57cf9f9dd687a5517270f1cfd89c0518740077fd59"
+    },
+    "platform/frontend/src/components/ui/__tests__/Alert.test.js": {
+      "sha256": "0e70af64b4e70cf8728df332ae9ffb1aed8d927c2a3602f86ac3effd5e1bf2c4"
+    },
+    "platform/frontend/src/components/ui/__tests__/BaseButton.test.js": {
+      "sha256": "341271747b709870bf80cbafd75370ac64beb81bc84f23e4ff4d690252ea8ab5"
+    },
+    "platform/frontend/src/components/ui/__tests__/EmptyState.test.js": {
+      "sha256": "bb69f58b25f98ab1642e45db00b14065ad0fd532c39c1f028a3151dfb9456ea1"
+    },
     "platform/frontend/src/composables/__tests__/useExerciseTester.test.js": {
       "sha256": "501655481dc5f5473b74e998454a4774ed367e2ea310234a51f53f295a3fead9"
     },
     "platform/frontend/src/composables/__tests__/useImpersonation.test.js": {
-      "sha256": "e31e802d010795819811d0b51e027396587c462710f424a6e4e6e3b713a05b0d"
+      "sha256": "e5797d842936bccf5565f48e8072dc682c01ca5f5cc663704b56700ae0b60609"
     },
     "platform/frontend/src/composables/__tests__/useKasmClipboard.test.js": {
       "sha256": "b514e081c63856e9697d01a9e3f6dc93af742d62e6634d0da01f56f8e3166bbc"
@@ -2290,7 +2302,7 @@
       "sha256": "84ab81cc447195fdacb9e182ad087d4c65163093e0cafe78c41d97d0f4ac17be"
     },
     "platform/frontend/src/composables/useImpersonation.js": {
-      "sha256": "54e0cffbbe1c467653d86762ae330efe6ea4abce377a433ebac81d8be2103f01"
+      "sha256": "c934136b6645c268c91b01eb08dfe62c3b86ada2d7cb66888f2f77419f12676e"
     },
     "platform/frontend/src/composables/useKasmClipboard.js": {
       "sha256": "36bd8c6a9a9ccb23d1d1c3b644c80bd6410f31af836e03e183f16fc6685901d5"
@@ -2446,7 +2458,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "5489b6a5f68477839b03d8a94fca555d509e0f84e50b1d54927a97f4b9853081"
+      "sha256": "7e14185bf9f269583872843eec1a1a2257273fa92f9bc551e5f5eb783bfb91df"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2458,7 +2470,7 @@
       "sha256": "fdedbc9aa173b15d32fa57984d1fa6ab2ccb3e0f05e3413892190ec1c3e75f45"
     },
     "platform/frontend/src/views/Celebrations.vue": {
-      "sha256": "361b827e54958c5b923b2fdb91867802e9a6ab8e2927a4883e785d7de282839e"
+      "sha256": "f13b275d6aaed1d83d2afbd000081e64493c2e248379b348b09a8b1a6a4907a1"
     },
     "platform/frontend/src/views/Certificate.vue": {
       "sha256": "bb2898c1a5b54e0fc07cf0288e06dbc70f52260bd3f06e7b3719e53b819b8a74"
@@ -2470,19 +2482,19 @@
       "sha256": "eac69ca602459e8ea15d57a1fd1670dd7679b057bbbd338be8763a4a71db527c"
     },
     "platform/frontend/src/views/Competitions.vue": {
-      "sha256": "8963ddd15d47b315c6fd1018a6fc0d06309eb44f80cc0907f823e28081800e61"
+      "sha256": "9c1060daee28fdbb0c7c0a92900663e5427565e4408faaa2e002e79728daeac4"
     },
     "platform/frontend/src/views/ContractReview.vue": {
       "sha256": "91b85bad473e6b70472a70c09e0f4cf0935c88b5c401523dae705cb925ef46a3"
     },
     "platform/frontend/src/views/Course.vue": {
-      "sha256": "ec80b3b0e238d5afb453cb15b99b2a66cd7545de6e39f2d7ef3601e6667688cb"
+      "sha256": "0ec55c3663f9ee115576ed8755fe4fd056909881e7f2353e7bb4c0c97e5b2f9d"
     },
     "platform/frontend/src/views/CourseList.vue": {
-      "sha256": "15787052037f233a3463e647ecd5b675966f3cf3de97b3b80267a5f875bf3f90"
+      "sha256": "eb500b5b9014077a8324475818cb2320f9bcef7ace4df6281bbeeefda23dc91a"
     },
     "platform/frontend/src/views/Curriculum.vue": {
-      "sha256": "3a1a7212c94a1070dadd832008c6c9951bc03c5ffbc9d9f276373feb0f18b1a5"
+      "sha256": "77ddcd8ae94d9cec31b52cadb50436b16d097cbca2c60a7803baec2b0f6e1d36"
     },
     "platform/frontend/src/views/Dashboard.vue": {
       "sha256": "051e3c9c7478875394cb025ae9c84b1cc1decaa59476d715801a4ade4debf0ef"
@@ -2518,7 +2530,7 @@
       "sha256": "3d546642c35a1c2f71c1050b1df62ae63000f0f678240c92f817318dc645db3c"
     },
     "platform/frontend/src/views/InstructorPanel.vue": {
-      "sha256": "9673dfd2edf9c705dd1149b6f82c6133b7ceb2f037d9a9fd50568beaf3c3da38"
+      "sha256": "8dbb291535bb27059611a00b634b2b92e65ca352ca779dd6014236c638d2a6c0"
     },
     "platform/frontend/src/views/Journey.vue": {
       "sha256": "640d8480dd8fea7acad4d00cd77c8f094ad75e02691ee1add386da3e47ffa9ac"
@@ -2566,7 +2578,7 @@
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
     },
     "platform/frontend/src/views/StudentDashboard.vue": {
-      "sha256": "b158ae666a56da4fc00c095b33e8181f47edfe6129e042e99bef0e3e68a3c9c5"
+      "sha256": "569bb440af420cd7c4fc8ec2bfda5dfee2a07520996ebb392d4c4352e7d15ee1"
     },
     "platform/frontend/src/views/SubmissionQueue.vue": {
       "sha256": "a31a1a17e3a3c2ea96ae8939c33462329f6cc8cc2ff91844aa9d378d7d9481c6"
@@ -2581,7 +2593,7 @@
       "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "2599b2fd6c5d5dd0258bc35205f628e8850552b9b203948689774f8931b8cb79"
+      "sha256": "d1cb0f49e45dd455142bba936c7a8a8e2727f8d0b71aa17c9c189d8aed6f5208"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "5711e5fbc4761c2e1dc0bef5809fa5c26817e556cb62f99e69c36254dd3eda66"
@@ -2851,7 +2863,7 @@
       "sha256": "c0aa880d9fc067d4146a7a058e0b1258a2d415874ab68c9ab54c1cc34411bd07"
     },
     "scripts/ui-smoke.mjs": {
-      "sha256": "fc849ef5a06617d056f5e61713c877354c1d15a011ef68a3416c7d2697a0a999"
+      "sha256": "af6c2f5515479395b6599ee5ab7be659dfc9175e867c21b0b6e91bd0136cd9c4"
     },
     "scripts/update-attack-catalog.py": {
       "sha256": "a88dd5173306d5bf8b340995f81a5ea4cce79eecf63b2c8830c65e6bab98873f"
@@ -2872,7 +2884,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "ca923de93eb7f731fa764e72a8ac38df4d3b183c7d82e38787bdd375a2ec827d"
+      "sha256": "94a55841e01c9af59ab6cea80c16005f7b1224b5113dbbd15d49873f12e9d14c"
     }
   },
   "generator": "scripts/supply_chain.py",

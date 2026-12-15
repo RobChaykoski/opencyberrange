@@ -12,6 +12,8 @@
                 <span class="user-avatar user-avatar--sm" aria-hidden="true" :title="privacyMode ? 'Privacy mode on' : ''">{{ privacyMode ? '•' : userInitials(user) }}</span>
                 <div class="user-modal__identity-text">
                   <p class="user-modal__eyebrow">Edit account</p>
+                  <!-- The accessible name comes from PrivacyText (a component child the rule cannot see). -->
+                  <!-- eslint-disable-next-line vuejs-accessibility/heading-has-content -->
                   <h3 id="edit-user-title" class="user-modal__title"><PrivacyText :value="displayName(user)" /></h3>
                   <p class="user-modal__handle">
                     @<PrivacyText :value="user?.username || ''" fallback="user" />
@@ -225,14 +227,15 @@
                     </div>
                   </div>
 
-                  <button
+                  <BaseButton
                     v-if="!showPasswordReset"
-                    type="button"
-                    class="btn btn--secondary user-reset-open"
+                    variant="secondary"
+                    size="md"
+                    class="user-reset-open"
                     @click="openPasswordReset"
                   >
                     Reset password
-                  </button>
+                  </BaseButton>
 
                   <div v-else class="user-reset-panel">
                     <div class="user-form-grid">
@@ -354,17 +357,17 @@
                     </p>
 
                     <div class="user-reset-actions">
-                      <button type="button" class="btn btn--secondary" @click="cancelPasswordReset">
+                      <BaseButton variant="secondary" size="md" @click="cancelPasswordReset">
                         Cancel
-                      </button>
-                      <button
-                        type="button"
-                        class="btn btn--danger"
+                      </BaseButton>
+                      <BaseButton
+                        variant="danger"
+                        size="md"
                         :disabled="passwordResetLoading"
                         @click="submitPasswordReset"
                       >
                         {{ passwordResetLoading ? 'Resetting...' : 'Reset password' }}
-                      </button>
+                      </BaseButton>
                     </div>
                   </div>
 
@@ -380,11 +383,11 @@
               <footer class="user-modal__foot user-modal__foot--sticky">
                 <p>Changes are audited. The user is not notified automatically.</p>
                 <div class="user-modal__foot-actions">
-                  <button type="button" @click="close" class="btn btn--secondary">Cancel</button>
-                  <button type="submit" :disabled="editLoading" class="btn btn--primary">
+                  <BaseButton variant="secondary" size="md" @click="close">Cancel</BaseButton>
+                  <BaseButton type="submit" variant="primary" size="md" :disabled="editLoading">
                     <span v-if="editLoading">Saving...</span>
                     <span v-else>Save changes</span>
-                  </button>
+                  </BaseButton>
                 </div>
               </footer>
             </form>
@@ -398,6 +401,7 @@ import { computed, nextTick, reactive, ref, watch } from 'vue'
 
 import axios from '../api/axios'
 import PrivacyText from './PrivacyText.vue'
+import BaseButton from './ui/BaseButton.vue'
 import { usePrivacy } from '../composables/usePrivacy'
 import { parseApiError } from '../utils/apiErrors'
 import { validatePasswordComplexity } from '../utils/passwordChecks'
@@ -675,19 +679,6 @@ async function submitPasswordReset() {
 
 <style scoped>
 /* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
 .btn--primary {
   background: var(--accent);
   color: white;

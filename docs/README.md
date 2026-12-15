@@ -104,7 +104,7 @@ scale, federation, then the AI mentor.
 
 - [Release 6 scope](RELEASE-6-SCOPE.md)
 - [Next steps](NEXT-STEPS.md) — the open work and the blockers
-- [Release 5.65.7 deliverables](RELEASE-5.65.2-DELIVERABLES.md) - current signed release
+- [Release deliverables archive](archive/release-deliverables/README.md) — per-release notes for 5.39.0 through 5.65.56
 - [Journey tickets: support as the first ticket type](JOURNEY-TICKETS.md)
 - [Pilot 2 readiness](PILOT-2-READINESS.md), [operations](PILOT-2-OPERATIONS.md), and [checklist](PILOT-2-CHECKLIST.md)
 - [Lab tool coverage and audit](LAB-TOOL-AUDIT.md)

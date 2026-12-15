@@ -6,7 +6,21 @@
 
 const js = require('@eslint/js');
 const pluginVue = require('eslint-plugin-vue');
+const pluginVueA11y = require('eslint-plugin-vuejs-accessibility');
 const globals = require('globals');
+
+// Accessibility rules start as warnings for the same reason as the i18n
+// baseline: the codebase predates the plugin. Only the four rule families with
+// a large existing backlog are downgraded here; every other recommended rule
+// is an error, and scripts/check-a11y-baseline.mjs fails CI when the four
+// backlog counts grow.
+const a11yBacklogRules = [
+  'vuejs-accessibility/label-has-for',
+  'vuejs-accessibility/form-control-has-label',
+  'vuejs-accessibility/no-static-element-interactions',
+  'vuejs-accessibility/click-events-have-key-events',
+];
+const a11yBaseline = Object.fromEntries(a11yBacklogRules.map((rule) => [rule, 'warn']));
 
 module.exports = [
   {
@@ -24,6 +38,13 @@ module.exports = [
   // vue/essential catches real errors (bad v-for keys, duplicate attrs,
   // unused components) without the stylistic churn of flat/recommended.
   ...pluginVue.configs['flat/essential'],
+
+  // Accessibility template rules (clickable divs, missing labels, ARIA roles).
+  ...pluginVueA11y.configs['flat/recommended'],
+  {
+    files: ['**/*.vue'],
+    rules: a11yBaseline,
+  },
 
   {
     files: ['**/*.js', '**/*.vue'],

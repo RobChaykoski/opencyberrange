@@ -1987,12 +1987,6 @@ onMounted(() => {
 }
 
 .loading-text,
-.empty-state {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  padding: 0.5rem 0;
-}
-
 .data-table-nested {
   width: 100%;
   border-collapse: collapse;

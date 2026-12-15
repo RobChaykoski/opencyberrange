@@ -160,11 +160,11 @@
           :date-label="formatAwardDate(achievement.awarded_at)"
         />
       </div>
-      <div v-else class="empty-state">
-        <TrophyIcon class="empty-state__icon" />
-        <p class="empty-state__title">Your trophy case is ready for its first badge.</p>
-        <p class="empty-state__hint">Capture a flag to start the collection.</p>
-      </div>
+      <EmptyState v-else variant="card">
+        <template #icon><TrophyIcon class="empty-state__icon" /></template>
+        <template #title>Your trophy case is ready for its first badge.</template>
+        <template #hint>Capture a flag to start the collection.</template>
+      </EmptyState>
 
       <div class="next-badges">
         <h3 class="next-badges__title">Next up</h3>
@@ -229,7 +229,7 @@
             </span>
           </router-link>
         </div>
-        <p v-else class="empty-state empty-state--compact">Start an exercise to see your track progress.</p>
+        <EmptyState v-else as="p" variant="card" style="padding: 1rem;">Start an exercise to see your track progress.</EmptyState>
       </section>
 
       <section class="card">
@@ -249,7 +249,7 @@
             </span>
           </li>
         </ol>
-        <p v-else class="empty-state empty-state--compact">Your first capture will show up here.</p>
+        <EmptyState v-else as="p" variant="card" style="padding: 1rem;">Your first capture will show up here.</EmptyState>
       </section>
     </div>
 
@@ -361,6 +361,7 @@ import { computed, markRaw, onMounted, ref } from 'vue'
 import axios from '../api/axios'
 import { getTrackIcon } from '../components/icons/trackIcons.js'
 import AchievementMedallion from '../components/AchievementMedallion.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 import CyberDnaBand from '../components/CyberDnaBand.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
 import LearningAnalytics from '../components/LearningAnalytics.vue'
@@ -1526,40 +1527,6 @@ onMounted(async () => {
 }
 
 /* Empty and error states */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 1.5rem 1rem;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.empty-state--compact {
-  padding: 1rem;
-}
-
-.empty-state__icon {
-  width: 34px;
-  height: 34px;
-  margin-bottom: 0.35rem;
-  color: var(--text-muted);
-}
-
-.empty-state__title {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.empty-state__hint {
-  margin: 0;
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
-
 .error-card {
   display: flex;
   align-items: center;

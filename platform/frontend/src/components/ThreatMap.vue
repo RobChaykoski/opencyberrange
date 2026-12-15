@@ -59,6 +59,7 @@
           role="group"
           aria-labelledby="threat-map-svg-title threat-map-svg-desc"
           @mouseleave="hoveredCode = null"
+          @focusout="hoveredCode = null"
         >
           <title id="threat-map-svg-title">Reported hostile addresses by country</title>
           <desc id="threat-map-svg-desc">
@@ -279,6 +280,8 @@
               @click="select(row)"
               @mouseenter="hoveredCode = row.code"
               @mouseleave="hoveredCode = null"
+              @focusin="hoveredCode = row.code"
+              @focusout="hoveredCode = null"
             >
               <span class="threat-map__rank">{{ row.rank }}</span>
               <span class="threat-map__name">{{ row.label }} <small>{{ row.code }}</small></span>

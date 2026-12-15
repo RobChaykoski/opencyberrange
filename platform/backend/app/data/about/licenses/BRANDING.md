@@ -15,12 +15,12 @@ from SWOCTS.
 Brand assets in this repository include:
 
 - `platform/frontend/public/swocts-cyber-range-mark.png`
-- `platform/frontend/public/swocts-cyber-range-mark-dark.png`
-- `platform/frontend/public/swocts-cyber-range-mark-light.png`
-- `platform/frontend/public/swocts_logo.jpg`
+- `brand/swocts-cyber-range-mark-dark.png`
+- `brand/swocts-cyber-range-mark-light.png`
+- `brand/swocts_logo.jpg`
 - `platform/frontend/public/favicon.svg`
 - `platform/frontend/public/favicon.ico`
-- `platform/frontend/public/favicon-256.png`
+- `brand/favicon-256.png`
 - `platform/frontend/public/apple-touch-icon.png`
 - the mirrored copies under `Workbook/assets/` and `Manual-Lite/assets/`
 

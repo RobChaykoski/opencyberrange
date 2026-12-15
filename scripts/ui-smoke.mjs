@@ -17,10 +17,15 @@
  * The script is safe to run against a live deployment: it only performs GETs,
  * one optional login, one temporary privacy-default toggle that is restored,
  * and screenshot captures.
+ *
+ * Dependencies: npm install --no-save playwright axe-core (the UI smoke
+ * workflow does this; axe is injected through CDP, not a <script> tag, because
+ * the deployed CSP does not allow inline scripts).
  */
 import crypto from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
+import axe from 'axe-core'
 import { chromium, firefox, request, webkit } from 'playwright'
 
 const BASE = (process.env.UI_BASE_URL || '').replace(/\/$/, '')
@@ -128,6 +133,37 @@ const check = (name, ok, detail = '') => {
   console.log(`${ok ? 'PASS' : 'FAIL'}: ${name}${detail ? ' - ' + detail : ''}`)
 }
 
+// Inject axe through the CDP evaluate path, not a <script> tag: the deployed
+// nginx CSP does not allow inline scripts, so addScriptTag would be blocked.
+// Only serious and critical findings fail the smoke; moderate and minor are
+// written to the artifact so they can be triaged without breaking the daily run.
+async function runAxe(page, label) {
+  await page.evaluate(axe.source)
+  const violations = await page.evaluate(async () => {
+    const result = await window.axe.run(document, {
+      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] },
+    })
+    return result.violations.map((violation) => ({
+      id: violation.id,
+      impact: violation.impact,
+      help: violation.help,
+      nodes: violation.nodes.slice(0, 5).map((node) => node.target.join(' ')),
+    }))
+  })
+  const file = `axe-${label}.json`
+  fs.writeFileSync(path.join(OUT, file), `${JSON.stringify(violations, null, 2)}\n`)
+  ARTIFACTS.push(file)
+  const blocking = violations.filter(
+    (violation) => violation.impact === 'serious' || violation.impact === 'critical'
+  )
+  check(
+    `a11y ${label}`,
+    blocking.length === 0,
+    blocking.map((violation) => `${violation.id} (${violation.impact}, ${violation.nodes.length})`).join(', ')
+  )
+  return violations
+}
+
 const api = await request.newContext({
   baseURL: BASE,
   ignoreHTTPSErrors: true,
@@ -205,6 +241,7 @@ check(
 )
 const isStudent = me.role === 'student'
 check('student bottom tabs', !isStudent || await mobile.page.locator('.mobile-tabbar').isVisible())
+await runAxe(mobile.page, 'dashboard-mobile')
 await mobile.page.screenshot({ path: path.join(OUT, 'mobile-dashboard.png') })
 ARTIFACTS.push('mobile-dashboard.png')
 await mobile.context.close()
@@ -214,15 +251,30 @@ await desktop.page.goto(`${BASE}/profile?tab=overview`, { waitUntil: 'networkidl
 await desktop.page.waitForTimeout(900)
 const profileTabCount = await desktop.page.locator('[role="tab"]').count()
 check('profile tabs', profileTabCount === 5 || profileTabCount === 6, `${profileTabCount} tabs`)
+await runAxe(desktop.page, 'profile')
 await desktop.page.goto(`${BASE}/events`, { waitUntil: 'networkidle', timeout: 45000 })
 await desktop.page.waitForTimeout(600)
 check('events page', /events/i.test(await desktop.page.locator('body').innerText()))
+await runAxe(desktop.page, 'events')
 await desktop.page.goto(`${BASE}/rangebox`, { waitUntil: 'networkidle', timeout: 45000 })
 await desktop.page.waitForTimeout(600)
 check('RangeBox tab', (await desktop.page.locator('body').innerText()).toLowerCase().includes('standalone desktop'))
+await runAxe(desktop.page, 'rangebox')
 await desktop.page.screenshot({ path: path.join(OUT, 'desktop-rangebox.png') })
 ARTIFACTS.push('desktop-rangebox.png')
 await desktop.context.close()
+
+// The sign-in screen is the one page the authenticated contexts never render.
+const anonymous = await browser.newContext({
+  ignoreHTTPSErrors: true,
+  viewport: { width: 1280, height: 900 },
+})
+const loginPage = await anonymous.newPage()
+loginPage.on('pageerror', e => errors.push(String(e)))
+await loginPage.goto(`${BASE}/login`, { waitUntil: 'networkidle', timeout: 45000 })
+await loginPage.waitForTimeout(600)
+await runAxe(loginPage, 'login')
+await anonymous.close()
 
 if (privacyMe.role === 'admin') {
   let privacyApi = null

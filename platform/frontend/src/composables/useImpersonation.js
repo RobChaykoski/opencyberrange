@@ -106,13 +106,7 @@ export function useImpersonation() {
     const returnPath = saved.returnPath || '/dashboard'
 
     // Clean up impersonation state
-    sessionStorage.removeItem(ORIGINAL_SESSION_KEY)
-    sessionStorage.removeItem(IMPERSONATION_KEY)
-    sessionStorage.removeItem('ocr_imp_meta')
-    localStorage.removeItem('ocr_impersonation_active')
-
-    impersonating.value = false
-    impersonationMeta.value = null
+    resetImpersonation()
 
     if (exitFailed) {
       // A failed exit must not quietly restore the admin session: that hides a
@@ -135,6 +129,21 @@ export function useImpersonation() {
   }
 
   /**
+   * Drop the impersonation state and its storage keys. Called on exit and on a
+   * local sign-out: clearSession() removes the storage keys, but without
+   * resetting the module-level refs the "Viewing as" banner and the app-root
+   * offset survive on the login screen until a full reload.
+   */
+  function resetImpersonation() {
+    sessionStorage.removeItem(ORIGINAL_SESSION_KEY)
+    sessionStorage.removeItem(IMPERSONATION_KEY)
+    sessionStorage.removeItem('ocr_imp_meta')
+    localStorage.removeItem('ocr_impersonation_active')
+    impersonating.value = false
+    impersonationMeta.value = null
+  }
+
+  /**
    * Check if a 403 response is an impersonation block.
    * Useful in API call error handlers to show a toast.
    */
@@ -147,6 +156,7 @@ export function useImpersonation() {
     impersonationMeta,
     startImpersonation,
     exitImpersonation,
+    resetImpersonation,
     isImpersonationBlock,
   }
 }

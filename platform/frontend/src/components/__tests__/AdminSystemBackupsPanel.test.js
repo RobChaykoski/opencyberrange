@@ -33,13 +33,15 @@ const backups = [
   { filename: 'ocr-20261211.sql', size_bytes: 1536 * 1024, created: recently(1) },
 ]
 
+const lastActivity = recently(1)
+
 const calendar = {
   days: {
     [dayKey(-1)]: {
       backups: 1,
       changes: 4,
-      last_backup_ts: recently(1),
-      last_change_ts: recently(1),
+      last_backup_ts: lastActivity,
+      last_change_ts: lastActivity,
     },
   },
 }

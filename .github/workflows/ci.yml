@@ -131,6 +131,10 @@ jobs:
         working-directory: platform/frontend
         run: npm run check:i18n
 
+      - name: Check accessibility lint baseline
+        working-directory: platform/frontend
+        run: npm run check:a11y
+
       # Types are generated, not committed: the source of truth is the exported
       # OpenAPI document, which the backend job verifies. Generating here proves
       # the generator still works against the current schema and keeps the

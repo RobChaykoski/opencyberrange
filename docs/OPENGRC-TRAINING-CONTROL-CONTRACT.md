@@ -63,6 +63,15 @@ Example entry:
 Top-level fields are `schema`, `source`, `status`, `catalogue_owner`,
 `proposed_by`, `catalogue`, `controls`, `coverage`, and `boundary`.
 
+## Artifact registry evidence
+
+Artifact Keeper supplies artifact-level evidence for secure-development
+controls (proposed `SMALLBIZ-07`): scan grade, policy decision, quarantine
+state, and SHA-256 per artifact. Example 4 in
+[evidence examples](OPENGRC-EVIDENCE-EXAMPLES.md) is the payload shape. OpenGRC
+owns the control instance and the decision to accept it; OCR sends no learner
+rows, submitter identities, or raw vulnerability exports.
+
 ## What never crosses
 
 - learner identities, emails, cohorts, or submission content;

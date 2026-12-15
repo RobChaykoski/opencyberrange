@@ -29,6 +29,7 @@ records. OpenIAM is fetched separately as its own compose stack.
 | **OWASP Threat Dragon** | Threat modeling | STRIDE and LINDDUN diagrams, trust boundaries, data flows, versioned threat-model files |
 | **Cloud Custodian** | Cloud guardrails and remediation | Policy-as-code filters/actions, lab-account TTL, tag enforcement, public-exposure remediation, dry-run evidence |
 | **Sigstore / Cosign** | Supply-chain trust | Keyless artifact signing, provenance attestations, transparency-log evidence, release verification |
+| **Artifact Keeper** | Artifact registry and supply-chain cache | Local, proxy, and virtual repositories for Docker, PyPI, npm, and 40+ formats; Trivy/Grype scan and quarantine records; supply-chain lab target |
 | **OpenMetadata** | Metadata authority | Classification, ownership, lineage, jurisdiction, retention, controls, policy context |
 | **OPA** | Policy decision engine | Versioned policy bundles, allow/deny/mask/approval decisions, decision audit records |
 | **OpenEMR / DRButler** | Clinical operations | PHI protection, identity, endpoint compliance, vendor risk, HIPAA evidence, clinician workflow |
@@ -68,6 +69,7 @@ records. OpenIAM is fetched separately as its own compose stack.
 | Endpoint DFIR and hunting | Velociraptor, Wazuh, Fleet | DFIR labs, VQL hunts, artifact collection | Forensic evidence and control testing | Endpoint evidence for data exposure | Clinical endpoint DFIR |
 | Cloud guardrails and remediation | Cloud Custodian, OPA | Cloud lab guardrails, TTL, and cleanup | Cloud control evidence and exceptions | Cloud data-source protection context | Cloud-hosted PHI guardrails |
 | Supply-chain trust | Sigstore, Cosign, Syft | Release signing and verification labs | Build and release control evidence | Collector and policy-bundle verification | Vendor artifact and image verification |
+| Artifact registry and cache | Artifact Keeper | Dev mirror for Docker/PyPI/npm and the supply-chain labs; scan and quarantine evidence | Evidence for SMALLBIZ-07 (scan grades, SBOM and artifact hashes) | Registry source for detector and policy artifacts | Vendor image and package verification |
 | Metadata and policy context | OpenMetadata, OPA, Authentik | Learner and lab metadata context | Decision evidence and policy version | Classification and policy context | PHI policy context and access decisions |
 | Privacy and reporting | Shared role model | Privacy office and auditor dashboards | Evidence requests and audit packs | Classification and discovery reports | PHI access and retention evidence |
 | Graph and topology visualization | Cytoscape, Cytoscape.js, Gephi | Lab and network topology maps; OSINT link analysis | Data and metadata connection maps; AI call graphs | Source and traffic context | Clinical data-flow maps |

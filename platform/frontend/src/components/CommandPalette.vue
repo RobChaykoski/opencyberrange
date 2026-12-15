@@ -27,10 +27,12 @@
           v-for="(item, index) in filtered"
           :key="item.path"
           role="option"
+          tabindex="-1"
           :aria-selected="index === active"
           class="cmdk__item"
           :class="{ 'cmdk__item--active': index === active }"
           @mouseenter="active = index"
+          @focus="active = index"
           @click="go(item)"
         >
           <span class="cmdk__item-label">{{ item.label }}</span>

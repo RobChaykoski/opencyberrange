@@ -154,7 +154,7 @@
     </div>
 
     <!-- Empty State -->
-    <div v-if="!loading && tracks.length === 0" class="empty-state">
+    <EmptyState v-if="!loading && tracks.length === 0" variant="large">
       <p v-if="viewMode === 'focused' && totalTracks">
         No active tracks match {{ selectedRoleTitle }} right now.
       </p>
@@ -167,7 +167,7 @@
       >
         Show all tracks
       </button>
-    </div>
+    </EmptyState>
 
     <!-- Loading -->
     <div v-if="loading" class="loading-overlay">
@@ -187,6 +187,7 @@ import { getTrackIcon } from '../components/icons/trackIcons.js'
 import ChevronRightIcon from '../components/icons/ChevronIcon.vue'
 import PrebuildBanner from '../components/PrebuildBanner.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 import { useCareerGoal } from '../composables/useCareerGoal'
 import { useCareerRoles } from '../composables/useCareerRoles'
 import {
@@ -802,13 +803,6 @@ onMounted(async () => {
 }
 
 /* Empty State */
-.empty-state {
-  text-align: center;
-  padding: 4rem 2rem;
-  color: var(--text-secondary);
-  font-size: 1.1rem;
-}
-
 /* Loading */
 .loading-overlay {
   position: fixed;

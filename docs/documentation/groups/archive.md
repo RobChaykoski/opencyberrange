@@ -8,7 +8,7 @@ Superseded plans, completed migrations, and historical records kept for provenan
 - **NIST SP 800-53 Rev. 5:** SI-12, MP-6
 - **Owner:** Records custodian
 
-16 document(s) in this group.
+135 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -28,5 +28,124 @@ Superseded plans, completed migrations, and historical records kept for provenan
 | [Wave A — dependency security patches](../../archive/WAVE-A-DEPENDENCIES.md) | `archive` | internal | unreviewed |  | unset |
 | [Wave B — auth and crypto consolidation](../../archive/WAVE-B-AUTH.md) | `archive` | internal | unreviewed |  | unset |
 | [Wave C — framework and runtime majors](../../archive/WAVE-C-FRAMEWORKS.md) | `archive` | internal | unreviewed |  | unset |
+| [Release deliverables](../../archive/release-deliverables/README.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.39.0 deliverables](../../archive/release-deliverables/RELEASE-5.39.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.40.0 deliverables](../../archive/release-deliverables/RELEASE-5.40.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.41.0 deliverables](../../archive/release-deliverables/RELEASE-5.41.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.42.0 deliverables](../../archive/release-deliverables/RELEASE-5.42.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.43.0 deliverables](../../archive/release-deliverables/RELEASE-5.43.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.43.1 deliverables](../../archive/release-deliverables/RELEASE-5.43.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.44.0 deliverables](../../archive/release-deliverables/RELEASE-5.44.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.45.0 deliverables](../../archive/release-deliverables/RELEASE-5.45.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.46.0 deliverables](../../archive/release-deliverables/RELEASE-5.46.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.46.1 deliverables](../../archive/release-deliverables/RELEASE-5.46.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.46.2 deliverables](../../archive/release-deliverables/RELEASE-5.46.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.47.0 deliverables](../../archive/release-deliverables/RELEASE-5.47.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.48.0 deliverables](../../archive/release-deliverables/RELEASE-5.48.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.49.0 deliverables](../../archive/release-deliverables/RELEASE-5.49.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.50.0 deliverables](../../archive/release-deliverables/RELEASE-5.50.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.50.1 deliverables](../../archive/release-deliverables/RELEASE-5.50.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.51.0 deliverables](../../archive/release-deliverables/RELEASE-5.51.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.51.1 deliverables](../../archive/release-deliverables/RELEASE-5.51.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.51.2 deliverables](../../archive/release-deliverables/RELEASE-5.51.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.0 deliverables](../../archive/release-deliverables/RELEASE-5.52.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.1 deliverables](../../archive/release-deliverables/RELEASE-5.52.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.10 deliverables](../../archive/release-deliverables/RELEASE-5.52.10-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.2 deliverables](../../archive/release-deliverables/RELEASE-5.52.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.3 deliverables](../../archive/release-deliverables/RELEASE-5.52.3-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.4 deliverables](../../archive/release-deliverables/RELEASE-5.52.4-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.5 deliverables](../../archive/release-deliverables/RELEASE-5.52.5-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.6 deliverables](../../archive/release-deliverables/RELEASE-5.52.6-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.7 deliverables](../../archive/release-deliverables/RELEASE-5.52.7-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.8 deliverables](../../archive/release-deliverables/RELEASE-5.52.8-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.52.9 deliverables](../../archive/release-deliverables/RELEASE-5.52.9-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.53.0 deliverables](../../archive/release-deliverables/RELEASE-5.53.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.53.1 deliverables](../../archive/release-deliverables/RELEASE-5.53.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.54.0 deliverables](../../archive/release-deliverables/RELEASE-5.54.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.54.1 deliverables](../../archive/release-deliverables/RELEASE-5.54.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.54.2 deliverables](../../archive/release-deliverables/RELEASE-5.54.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.55.0 deliverables](../../archive/release-deliverables/RELEASE-5.55.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.55.1 deliverables](../../archive/release-deliverables/RELEASE-5.55.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.55.2 deliverables](../../archive/release-deliverables/RELEASE-5.55.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.56.0 deliverables](../../archive/release-deliverables/RELEASE-5.56.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.56.1 deliverables](../../archive/release-deliverables/RELEASE-5.56.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.56.2 deliverables](../../archive/release-deliverables/RELEASE-5.56.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.56.3 deliverables](../../archive/release-deliverables/RELEASE-5.56.3-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.56.4 deliverables](../../archive/release-deliverables/RELEASE-5.56.4-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.57.0 deliverables](../../archive/release-deliverables/RELEASE-5.57.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.58.0 deliverables](../../archive/release-deliverables/RELEASE-5.58.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.58.1 deliverables](../../archive/release-deliverables/RELEASE-5.58.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.59.0 deliverables](../../archive/release-deliverables/RELEASE-5.59.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.60.0 deliverables](../../archive/release-deliverables/RELEASE-5.60.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.61.0 deliverables](../../archive/release-deliverables/RELEASE-5.61.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.61.1 deliverables](../../archive/release-deliverables/RELEASE-5.61.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.61.2 deliverables](../../archive/release-deliverables/RELEASE-5.61.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.61.3 deliverables](../../archive/release-deliverables/RELEASE-5.61.3-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.61.4 deliverables](../../archive/release-deliverables/RELEASE-5.61.4-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.61.5 deliverables](../../archive/release-deliverables/RELEASE-5.61.5-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.62.0 deliverables](../../archive/release-deliverables/RELEASE-5.62.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.63.0 deliverables](../../archive/release-deliverables/RELEASE-5.63.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.63.10 deliverables](../../archive/release-deliverables/RELEASE-5.63.10-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.63.11 deliverables](../../archive/release-deliverables/RELEASE-5.63.11-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.63.12 deliverables](../../archive/release-deliverables/RELEASE-5.63.12-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.63.13 deliverables](../../archive/release-deliverables/RELEASE-5.63.13-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.63.14 deliverables](../../archive/release-deliverables/RELEASE-5.63.14-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.64.0 deliverables](../../archive/release-deliverables/RELEASE-5.64.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.64.1 deliverables](../../archive/release-deliverables/RELEASE-5.64.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.0 deliverables](../../archive/release-deliverables/RELEASE-5.65.0-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.1 deliverables](../../archive/release-deliverables/RELEASE-5.65.1-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.10 deliverables](../../archive/release-deliverables/RELEASE-5.65.10-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.12 deliverables](../../archive/release-deliverables/RELEASE-5.65.12-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.13 deliverables](../../archive/release-deliverables/RELEASE-5.65.13-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.14 deliverables](../../archive/release-deliverables/RELEASE-5.65.14-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.15 deliverables](../../archive/release-deliverables/RELEASE-5.65.15-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.16 deliverables](../../archive/release-deliverables/RELEASE-5.65.16-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.17 deliverables](../../archive/release-deliverables/RELEASE-5.65.17-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.18 deliverables](../../archive/release-deliverables/RELEASE-5.65.18-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.19 deliverables](../../archive/release-deliverables/RELEASE-5.65.19-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.2 deliverables](../../archive/release-deliverables/RELEASE-5.65.2-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.20 deliverables](../../archive/release-deliverables/RELEASE-5.65.20-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.21 deliverables](../../archive/release-deliverables/RELEASE-5.65.21-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.22 deliverables](../../archive/release-deliverables/RELEASE-5.65.22-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.23 deliverables](../../archive/release-deliverables/RELEASE-5.65.23-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.24 deliverables](../../archive/release-deliverables/RELEASE-5.65.24-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.25 deliverables](../../archive/release-deliverables/RELEASE-5.65.25-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.26 deliverables](../../archive/release-deliverables/RELEASE-5.65.26-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.27 deliverables](../../archive/release-deliverables/RELEASE-5.65.27-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.28 deliverables](../../archive/release-deliverables/RELEASE-5.65.28-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.29 deliverables](../../archive/release-deliverables/RELEASE-5.65.29-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.3 deliverables](../../archive/release-deliverables/RELEASE-5.65.3-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.30 deliverables](../../archive/release-deliverables/RELEASE-5.65.30-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.31 deliverables](../../archive/release-deliverables/RELEASE-5.65.31-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.32 deliverables](../../archive/release-deliverables/RELEASE-5.65.32-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.33 deliverables](../../archive/release-deliverables/RELEASE-5.65.33-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.34 deliverables](../../archive/release-deliverables/RELEASE-5.65.34-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.35 deliverables](../../archive/release-deliverables/RELEASE-5.65.35-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.36 deliverables](../../archive/release-deliverables/RELEASE-5.65.36-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.37 deliverables](../../archive/release-deliverables/RELEASE-5.65.37-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.38 deliverables](../../archive/release-deliverables/RELEASE-5.65.38-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.39 deliverables](../../archive/release-deliverables/RELEASE-5.65.39-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.4 deliverables](../../archive/release-deliverables/RELEASE-5.65.4-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.40 deliverables](../../archive/release-deliverables/RELEASE-5.65.40-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.41 deliverables](../../archive/release-deliverables/RELEASE-5.65.41-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.42 deliverables](../../archive/release-deliverables/RELEASE-5.65.42-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.43 deliverables](../../archive/release-deliverables/RELEASE-5.65.43-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.44 deliverables](../../archive/release-deliverables/RELEASE-5.65.44-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.45 deliverables](../../archive/release-deliverables/RELEASE-5.65.45-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.46 deliverables](../../archive/release-deliverables/RELEASE-5.65.46-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.47 deliverables](../../archive/release-deliverables/RELEASE-5.65.47-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.48 deliverables](../../archive/release-deliverables/RELEASE-5.65.48-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.49 deliverables](../../archive/release-deliverables/RELEASE-5.65.49-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.5 deliverables](../../archive/release-deliverables/RELEASE-5.65.5-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.50 deliverables](../../archive/release-deliverables/RELEASE-5.65.50-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.51 deliverables](../../archive/release-deliverables/RELEASE-5.65.51-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.52 deliverables](../../archive/release-deliverables/RELEASE-5.65.52-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.53 deliverables](../../archive/release-deliverables/RELEASE-5.65.53-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.54 deliverables](../../archive/release-deliverables/RELEASE-5.65.54-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.55 deliverables](../../archive/release-deliverables/RELEASE-5.65.55-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.56 deliverables](../../archive/release-deliverables/RELEASE-5.65.56-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.6 deliverables](../../archive/release-deliverables/RELEASE-5.65.6-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.7 deliverables](../../archive/release-deliverables/RELEASE-5.65.7-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.8 deliverables](../../archive/release-deliverables/RELEASE-5.65.8-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).

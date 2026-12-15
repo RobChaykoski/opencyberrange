@@ -32,6 +32,13 @@ matrix. `MOVE-TO-OPENCYBER-NEXT.md` was merged into the cutover record and
 deleted. Heavily referenced V2/V3 program history stays in place and is listed
 in the archive index.
 
+The 118 per-release `RELEASE-*-DELIVERABLES.md` notes (5.39.0 to 5.65.56) moved
+to [`docs/archive/release-deliverables/`](archive/release-deliverables/README.md)
+with their own index. The practice stopped after 5.65.56; later releases are
+recorded in `CHANGELOG.md`, `RELEASES.md`, and the deployment statement. Their
+relative links were rebased for the new depth, and `RELEASES.md`, the deployment
+statement, and the onboarding guide point at the new paths.
+
 ## Images and screenshots
 
 - The manual images were audited. The sampled admin, activity, session, course,
@@ -62,6 +69,20 @@ each before removal:
   `generate-review-html.py`, `generate-review-pdfs.py` — one-off generators.
 - `platform/scripts/harden-firewall.sh`, `init_database.sh`, `manage-users.sh`
   — manual operations helpers; keep unless the runbook stops using them.
+
+## Removed dead code
+
+Deleted on 15 December 2026: three components with no reference anywhere in
+`src/` (only the string baseline, supply-chain lock, and documentation mentioned
+them). The lock and both lint baselines were regenerated in the same change.
+
+- `src/components/GradingReport.vue` (124 lines)
+- `src/components/IcsCoveragePanel.vue` (399 lines)
+- `src/components/TicketPanel.vue` (508 lines)
+
+`python scripts/supply_chain.py --update` and `node
+scripts/check-ui-strings.mjs --update` / `check-a11y-baseline.mjs --update` are
+required with any future deletion under `platform/frontend/src`.
 
 ## Residual test accounts
 

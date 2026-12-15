@@ -5,7 +5,6 @@
         v-if="isOpen && activeTool"
         class="tool-panel"
         :class="{ 'tool-panel--expanded': expanded }"
-        role="region"
         :aria-label="`${activeTool.title} panel`"
       >
         <header class="tool-panel__head">

@@ -676,10 +676,10 @@
                   <button @click="showCreateTrackModal = true" class="btn btn--success btn--sm">+ Create Track</button>
                 </div>
 
-                <div v-if="curriculumLoading" class="empty-state">Loading curriculum...</div>
-                <div v-else-if="curriculumTracks.length === 0" class="empty-state">
+                <EmptyState v-if="curriculumLoading">Loading curriculum...</EmptyState>
+                <EmptyState v-else-if="curriculumTracks.length === 0">
                   No tracks yet. Click "+ Create Track" to get started.
-                </div>
+                </EmptyState>
                 <div v-else class="curriculum-list">
                   <div v-for="track in curriculumTracks" :key="track.id" class="lab-category-section">
                     <button @click="toggleCurriculumTrack(track.id)" class="lab-category-header">
@@ -711,7 +711,7 @@
                           </div>
                         </div>
                       </div>
-                      <p v-else class="empty-state" style="padding: 0.5rem;">No levels in this track.</p>
+                      <EmptyState v-else as="p" style="padding: 0.5rem;">No levels in this track.</EmptyState>
                     </div>
                   </div>
                 </div>
@@ -780,10 +780,10 @@
                 </div>
 
                 <!-- Chapters List -->
-                <div v-if="workbookChaptersLoading" class="empty-state">Loading chapters...</div>
-                <div v-else-if="workbookChapters.length === 0" class="empty-state">
+                <EmptyState v-if="workbookChaptersLoading">Loading chapters...</EmptyState>
+                <EmptyState v-else-if="workbookChapters.length === 0">
                   No workbook chapters found. Upload a ZIP to get started.
-                </div>
+                </EmptyState>
                 <div v-else>
                   <h3 style="margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 600;">Chapters ({{ workbookChapters.length }})</h3>
                   <div class="workbook-chapters-list">
@@ -832,8 +832,8 @@
             This is the current coverage from
             <code>competency-contracts.yaml</code>; it is not a learner score.
           </p>
-          <div v-if="competencyCoverageLoading" class="empty-state">Loading coverage...</div>
-          <div v-else-if="competencyCoverageError" class="empty-state" role="alert">{{ competencyCoverageError }}</div>
+          <EmptyState v-if="competencyCoverageLoading">Loading coverage...</EmptyState>
+          <EmptyState v-else-if="competencyCoverageError" role="alert">{{ competencyCoverageError }}</EmptyState>
           <template v-else-if="competencyCoverage">
             <div class="capacity-grid">
               <div class="capacity-stat">
@@ -922,14 +922,14 @@
               </div>
             </div>
 
-            <div v-if="!sessionsHealth.sessions || sessionsHealth.sessions.length === 0" class="empty-state">
+            <EmptyState v-if="!sessionsHealth.sessions || sessionsHealth.sessions.length === 0">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="empty-icon">
                 <circle cx="12" cy="12" r="10"/>
                 <line x1="12" y1="8" x2="12" y2="12"/>
                 <line x1="12" y1="16" x2="12.01" y2="16"/>
               </svg>
               <p>No active sessions</p>
-            </div>
+            </EmptyState>
 
             <div v-else class="sessions-health-grid">
               <div 
@@ -1042,7 +1042,7 @@
                   <h3 class="modal-title">Container Logs — Session #{{ viewingLogsSessionId }}</h3>
                   <button @click="closeSessionLogs" class="modal-close">&times;</button>
                 </div>
-                <div v-if="sessionLogsLoading" class="empty-state">Loading logs...</div>
+                <EmptyState v-if="sessionLogsLoading">Loading logs...</EmptyState>
                 <div v-else>
                   <div v-for="(info, name) in sessionLogs" :key="name" style="margin-bottom: 1.5rem;">
                     <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
@@ -1085,7 +1085,7 @@
                   <input type="datetime-local" v-model="sessionsCustomEnd" class="form-input form-input--sm" @change="fetchSessionHistory(1)" />
                 </div>
               </div>
-              <div v-if="sessionHistoryLoading" class="empty-state" style="padding: 1.5rem;">Loading sessions...</div>
+              <EmptyState v-if="sessionHistoryLoading" style="padding: 1.5rem;">Loading sessions...</EmptyState>
               <div v-else>
                 <div class="table-container">
                   <table class="data-table data-table--compact">
@@ -1405,8 +1405,8 @@
                 <input type="datetime-local" v-model="activityCustomEnd" class="form-input form-input--sm" @change="fetchActivity(1)" />
               </div>
             </div>
-            <div v-if="activityLoading" class="empty-state">Loading activity...</div>
-            <div v-else-if="activityEvents.length === 0" class="empty-state">No activity events found.</div>
+            <EmptyState v-if="activityLoading">Loading activity...</EmptyState>
+            <EmptyState v-else-if="activityEvents.length === 0">No activity events found.</EmptyState>
             <div v-else>
               <div class="table-container">
                 <table class="data-table data-table--compact">
@@ -1522,9 +1522,9 @@
           </div>
 
           <!-- Course List -->
-          <div v-if="adminCourses.length === 0 && !showAdminCreateCourse" class="empty-state">
+          <EmptyState v-if="adminCourses.length === 0 && !showAdminCreateCourse">
             No courses yet. Click "+ Create Course" above to get started.
-          </div>
+          </EmptyState>
 
           <div class="table-container" v-if="sortedFilteredCourses.length > 0">
             <table class="data-table">
@@ -1597,9 +1597,9 @@
               </tbody>
             </table>
           </div>
-          <div v-else-if="adminCourses.length > 0 && sortedFilteredCourses.length === 0" class="empty-state">
+          <EmptyState v-else-if="adminCourses.length > 0 && sortedFilteredCourses.length === 0">
             No courses match the current filter.
-          </div>
+          </EmptyState>
 
           <!-- Manage Course Panel (slim - platform oversight only) -->
           <div v-if="managingCourse" class="course-manage-section">
@@ -1933,7 +1933,7 @@
           >
           <!-- Custom Modules panel with save buttons -->
           <div v-if="activeSettingsCategory === 'modules'" class="settings-form">
-            <div v-if="settingsLoading" class="empty-state">Loading settings...</div>
+            <EmptyState v-if="settingsLoading">Loading settings...</EmptyState>
             <template v-else>
               <div v-for="mod in moduleCards" :key="mod.key" class="module-card" :class="{ 'module-card--enabled': mod.staged }">
                 <div class="module-card__header">
@@ -2013,7 +2013,7 @@
 
           <!-- Generic settings form for other categories -->
           <div v-else class="settings-form">
-            <div v-if="settingsLoading" class="empty-state">Loading settings...</div>
+            <EmptyState v-if="settingsLoading">Loading settings...</EmptyState>
             <template v-else>
               <p v-if="activeSettingsCategory === 'email'" class="section-desc">
                 Configure the SMTP relay used for registration and test email.
@@ -2277,9 +2277,9 @@
                   </div>
                 </div>
               </template>
-              <div v-if="visibleSettingRows.length === 0" class="empty-state">
+              <EmptyState v-if="visibleSettingRows.length === 0">
                 No settings in this category.
-              </div>
+              </EmptyState>
             </template>
             <div class="form-actions form-actions--sticky">
               <button
@@ -2995,6 +2995,7 @@ test:
 
 <script setup>
 import InfoTip from '../components/InfoTip.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 import CopyCode from '../components/CopyCode.vue'
 import Toast, { showToast } from '../components/Toast.vue'
 import PrivacyText from '../components/PrivacyText.vue'
@@ -7793,14 +7794,6 @@ watch(activeTab, (tab) => {
 .event-badge--session-error     { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
 
 /* Empty State */
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem;
-  color: var(--text-muted);
-}
-
 .empty-icon {
   width: 48px;
   height: 48px;
@@ -8287,12 +8280,6 @@ watch(activeTab, (tab) => {
 .category-toggle-btn {
   margin-left: auto;
   margin-right: 0.5rem;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 3rem;
-  color: var(--text-muted);
 }
 
 /* Session History */
@@ -9576,17 +9563,6 @@ watch(activeTab, (tab) => {
 .report-description {
   color: var(--text-muted);
   font-size: 0.85rem;
-}
-
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  font-size: 0.9rem;
-}
-
-.empty-state--error {
-  color: var(--danger);
 }
 
 /* === Exercises Catalog Layout (sidebar + table) === */

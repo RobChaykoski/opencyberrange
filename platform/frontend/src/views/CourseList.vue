@@ -71,10 +71,10 @@
       <div v-if="loading" class="loading">Loading courses...</div>
 
       <!-- Empty state -->
-      <div v-else-if="courses.length === 0" class="empty-state">
+      <EmptyState v-else-if="courses.length === 0" variant="page">
         <p v-if="isStaff">No courses are available yet. Create a course from the instructor workspace.</p>
         <p v-else>You are not enrolled in any courses. Enter an invite code above to join.</p>
-      </div>
+      </EmptyState>
 
       <!-- Course Cards (student view) -->
       <template v-else>
@@ -156,6 +156,7 @@
 import { computed, ref, onMounted, onBeforeUnmount } from 'vue'
 import axios from '../api/axios'
 import ProgrammeOverview from '../components/ProgrammeOverview.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 
 const currentUser = ref({})
 try {
@@ -428,13 +429,6 @@ onBeforeUnmount(() => {
   color: var(--text-secondary);
   text-align: center;
   padding: 3rem;
-}
-
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 3rem;
-  font-size: 0.95rem;
 }
 
 /* Course Grid */

@@ -12,6 +12,8 @@
                 <span class="user-avatar" aria-hidden="true" :title="privacyMode ? 'Privacy mode on' : ''">{{ privacyMode ? '•' : userInitials(userDetails) }}</span>
                 <div class="user-modal__identity-text">
                   <p class="user-modal__eyebrow">Account record</p>
+                  <!-- The accessible name comes from PrivacyText (a component child the rule cannot see). -->
+                  <!-- eslint-disable-next-line vuejs-accessibility/heading-has-content -->
                   <h3 id="user-details-title" class="user-modal__title"><PrivacyText :value="displayName(userDetails)" /></h3>
                   <p class="user-modal__handle">
                     @<PrivacyText :value="userDetails?.username || ''" fallback="loading" />

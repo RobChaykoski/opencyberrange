@@ -1,13 +1,15 @@
 <template>
   <div class="panel">
     <h2 class="panel-title">Pending Approvals</h2>
-    <div v-if="users.length === 0" class="empty-state">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="empty-icon">
-        <polyline points="20 6 9 17 4 12"/>
-      </svg>
+    <EmptyState v-if="users.length === 0" layout="stacked">
+      <template #icon>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="empty-icon">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </template>
       <p><strong>You’re all caught up</strong></p>
       <p>No registrations are waiting for approval.</p>
-    </div>
+    </EmptyState>
     <div v-else class="pending-list">
       <div v-for="user in users" :key="user.id" class="pending-item">
         <div class="pending-info">
@@ -15,8 +17,8 @@
           <p class="pending-details"><PrivacyText :value="user.email" type="email" /></p>
         </div>
         <div class="pending-actions">
-          <button @click="$emit('approve', user.id)" class="btn btn--success btn--sm">Approve</button>
-          <button @click="$emit('reject', user.id)" class="btn btn--danger btn--sm">Reject</button>
+          <BaseButton variant="success" size="md" @click="$emit('approve', user.id)">Approve</BaseButton>
+          <BaseButton variant="danger" size="md" @click="$emit('reject', user.id)">Reject</BaseButton>
         </div>
       </div>
     </div>
@@ -30,6 +32,8 @@
 // reject handlers), the tab receives data via props and asks for actions via
 // emits, and cross-cutting helpers (privacy reveal) come from components.
 import PrivacyText from './PrivacyText.vue'
+import BaseButton from './ui/BaseButton.vue'
+import EmptyState from './ui/EmptyState.vue'
 
 defineProps({
   users: { type: Array, required: true }
@@ -54,14 +58,6 @@ defineEmits(['approve', 'reject'])
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem;
-  color: var(--text-muted);
 }
 
 .empty-icon {
@@ -102,20 +98,6 @@ defineEmits(['approve', 'reject'])
 .pending-actions {
   display: flex;
   gap: 0.5rem;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .btn--success {

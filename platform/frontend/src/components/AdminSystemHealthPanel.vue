@@ -95,7 +95,7 @@
     {{ systemStatusLoading ? 'Checking...' : 'Refresh' }}
   </button>
 </div>
-<div v-if="systemStatusLoading && !systemStatus.items" class="empty-state">Checking status...</div>
+<EmptyState v-if="systemStatusLoading && !systemStatus.items">Checking status...</EmptyState>
 <div v-else-if="systemStatus.items">
   <div v-if="systemStatus.overall === 'ok'" class="health-inline">
     <span class="health-dot health-dot--green"></span>
@@ -145,6 +145,7 @@ import { safeHttpUrl } from '../utils/url'
 import HaStatusCard from './HaStatusCard.vue'
 import InstanceStatusCard from './InstanceStatusCard.vue'
 import SecuritySignalsCard from './SecuritySignalsCard.vue'
+import EmptyState from './ui/EmptyState.vue'
 
 const emit = defineEmits(['open-integrity', 'status-loaded', 'notify'])
 
@@ -234,13 +235,6 @@ onMounted(refresh)
   color: var(--text-secondary);
   margin: 0 0 1rem 0;
 }
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  font-size: 0.9rem;
-}
-
 .release-panel {
   display: grid;
   gap: 0.65rem;

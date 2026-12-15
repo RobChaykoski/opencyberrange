@@ -24,6 +24,7 @@ guidance. For the current state use the
 - [Security review 5.0.1](SECURITY-REVIEW-5.0.1.md)
 - [Hardening 2026-11](HARDENING-2026-11.md)
 - [Release 5 local stack](RELEASE-5-LOCAL.md)
+- [Release deliverables 5.39.0–5.65.56](release-deliverables/README.md) — 118 per-release notes
 - [Production deployment validation matrix](PROD-DEPLOYMENT-VALIDATION-MATRIX.md)
 
 ## Retained in place

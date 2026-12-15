@@ -138,7 +138,7 @@ this release.
 |---|---|---|
 | `v5.65.56` | SWOCTS Cyber Range Release 5.65.56 | First non-terrestrial lab (`ntn-1-1-bus-telemetry-and-commands`), the `space` category across schema, metadata, NICE and Skill DNA, and the chapter workbook |
 
-Prepared 14 December 2026. See `docs/RELEASE-5.65.56-DELIVERABLES.md`.
+Prepared 14 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.56-DELIVERABLES.md`.
 
 ## Release 5.65.55
 
@@ -146,7 +146,7 @@ Prepared 14 December 2026. See `docs/RELEASE-5.65.56-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.55` | SWOCTS Cyber Range Release 5.65.55 | The RangeBox launch queue: FIFO with reservations and a bound, three endpoints, and a page that shows the learner their place and launches them when admitted |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.55-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.55-DELIVERABLES.md`.
 
 ## Release 5.65.54
 
@@ -154,7 +154,7 @@ Prepared 13 December 2026. See `docs/RELEASE-5.65.55-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.54` | SWOCTS Cyber Range Release 5.65.54 | RangeBox capacity is a bounded hold: the launch re-checks for up to 20 s, then refuses with `Retry-After` and usage, and the page counts down instead of saying "Unavailable" |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.54-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.54-DELIVERABLES.md`.
 
 Deployed to development and production on 13 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -166,7 +166,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.53` | SWOCTS Cyber Range Release 5.65.53 | Completes the user-details modal: `.modal.modal--xlarge` width. First release shipping the modal to production; 5.65.49 through 5.65.52 are development-only |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.53-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.53-DELIVERABLES.md`.
 
 Deployed to development and production on 13 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -178,7 +178,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.52` | SWOCTS Cyber Range Release 5.65.52 | Completes the user-details modal: the element rules (`.user-*__*`, badges, stat cards, grid) were missing from the style lift. First release that ships the modal to production |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.52-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.52-DELIVERABLES.md`.
 
 ## Release 5.65.51
 
@@ -186,7 +186,7 @@ Prepared 13 December 2026. See `docs/RELEASE-5.65.52-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.51` | SWOCTS Cyber Range Release 5.65.51 | **Development-only.** Fixes the self-closing dialog binding; superseded by 5.65.52, which completes the modal's styles |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.51-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.51-DELIVERABLES.md`.
 
 ## Release 5.65.50
 
@@ -194,7 +194,7 @@ Prepared 13 December 2026. See `docs/RELEASE-5.65.51-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.50` | SWOCTS Cyber Range Release 5.65.50 | **Development-only.** Restores the user-details dialog's base rules; superseded by 5.65.51, which fixes the self-closing directive binding |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.50-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.50-DELIVERABLES.md`.
 
 ## Release 5.65.49
 
@@ -202,7 +202,7 @@ Prepared 13 December 2026. See `docs/RELEASE-5.65.50-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.49` | SWOCTS Cyber Range Release 5.65.49 | **Development-only.** Users split finishes: the user-details modal extracted; superseded by 5.65.50, which restores the dialog's overlay, size, and fade styles |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.49-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.49-DELIVERABLES.md`.
 
 ## Release 5.65.48
 
@@ -210,7 +210,7 @@ Prepared 13 December 2026. See `docs/RELEASE-5.65.49-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.48` | SWOCTS Cyber Range Release 5.65.48 | Seventh `system` tab slice: the shell extracted to `AdminSystemTab.vue` with the sub-tab in `useSystemTab()`, plus the admin capture path (`admin-enroll.mjs`, `admin-capture.mjs`) that makes before/after verification possible |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.48-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.48-DELIVERABLES.md`.
 
 Deployed to development and production on 13 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -222,7 +222,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.47` | SWOCTS Cyber Range Release 5.65.47 | Sixth `system` tab slice: the exercise tester extracted around `useExerciseTester()`, because the Exercises tab's quick-test row shows the same run |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.47-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.47-DELIVERABLES.md`.
 
 Deployed to development and production on 13 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -234,7 +234,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.46` | SWOCTS Cyber Range Release 5.65.46 | Fifth `system` tab slice: stress tester extracted to `AdminSystemStressPanel.vue`, with the event poll reattaching on mount and cleared on unmount |
 
-Prepared 13 December 2026. See `docs/RELEASE-5.65.46-DELIVERABLES.md`.
+Prepared 13 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.46-DELIVERABLES.md`.
 
 Deployed to development and production on 13 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -246,7 +246,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.45` | SWOCTS Cyber Range Release 5.65.45 | Fourth `system` tab slice: backups extracted to `AdminSystemBackupsPanel.vue`, and the software-integrity panel's missing `v-if` (shipped in 5.65.41) restored |
 
-Prepared 12 December 2026. See `docs/RELEASE-5.65.45-DELIVERABLES.md`.
+Prepared 12 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.45-DELIVERABLES.md`.
 
 Deployed to development and production on 13 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -258,7 +258,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.44` | SWOCTS Cyber Range Release 5.65.44 | Third `system` tab slice: health and metrics extracted to `AdminSystemHealthPanel.vue` and `AdminSystemMetricsPanel.vue`, with the release check shared through `useReleaseCheck()` |
 
-Prepared 12 December 2026. See `docs/RELEASE-5.65.44-DELIVERABLES.md`.
+Prepared 12 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.44-DELIVERABLES.md`.
 
 Deployed to development and production on 12 December 2026. No database
 migration; Alembic remains `0081_webauthn`. Production rollback images are
@@ -270,7 +270,7 @@ migration; Alembic remains `0081_webauthn`. Production rollback images are
 |---|---|---|
 | `v5.65.43` | SWOCTS Cyber Range Release 5.65.43 | Second `system` tab slice: data integrity extracted to `AdminSystemIntegrityPanel.vue` with its own state, review forms, and fetch |
 
-Prepared 12 December 2026. See `docs/RELEASE-5.65.43-DELIVERABLES.md`.
+Prepared 12 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.43-DELIVERABLES.md`.
 
 ## Release 5.65.42
 
@@ -278,7 +278,7 @@ Prepared 12 December 2026. See `docs/RELEASE-5.65.43-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.42` | SWOCTS Cyber Range Release 5.65.42 | UI smoke fails on rejected credentials instead of reporting a skip as success; software-integrity banner spacing fixed |
 
-Prepared 11 December 2026. See `docs/RELEASE-5.65.42-DELIVERABLES.md`.
+Prepared 11 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.42-DELIVERABLES.md`.
 
 ## Release 5.65.41
 
@@ -286,7 +286,7 @@ Prepared 11 December 2026. See `docs/RELEASE-5.65.42-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.41` | SWOCTS Cyber Range Release 5.65.41 | First `system` tab slice: software integrity extracted to `AdminSystemSoftwarePanel.vue` with its own state and fetch |
 
-Prepared 11 December 2026. See `docs/RELEASE-5.65.41-DELIVERABLES.md`.
+Prepared 11 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.41-DELIVERABLES.md`.
 
 ## Release 5.65.40
 
@@ -294,7 +294,7 @@ Prepared 11 December 2026. See `docs/RELEASE-5.65.41-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.40` | SWOCTS Cyber Range Release 5.65.40 | Tenancy decision recorded as ADR 0016, CI now verifies the OpenAPI export and generates types from it, and Dependabot is reduced to security-only |
 
-Prepared 11 December 2026. See `docs/RELEASE-5.65.40-DELIVERABLES.md`.
+Prepared 11 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.40-DELIVERABLES.md`.
 
 ## Release 5.65.39
 
@@ -302,7 +302,7 @@ Prepared 11 December 2026. See `docs/RELEASE-5.65.40-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.39` | SWOCTS Cyber Range Release 5.65.39 | Threat register gains owners, review dates, and expiring acceptances; health view gains four control-effectiveness signals (failed MFA rate, revocation latency, wiki auth subrequests, pool saturation) |
 
-Prepared 11 December 2026. See `docs/RELEASE-5.65.39-DELIVERABLES.md`.
+Prepared 11 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.39-DELIVERABLES.md`.
 
 ## Release 5.65.38
 
@@ -310,7 +310,7 @@ Prepared 11 December 2026. See `docs/RELEASE-5.65.39-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.38` | SWOCTS Cyber Range Release 5.65.38 | Load baseline published, saturated pool now answers 503 with Retry-After, and the pool checkout timeout drops from 30 s to a configurable 5 s |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.38-DELIVERABLES.md` and
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.38-DELIVERABLES.md` and
 `docs/LOAD-TEST-BASELINE.md`.
 
 ## Release 5.65.37
@@ -319,7 +319,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.38-DELIVERABLES.md` and
 |---|---|---|
 | `v5.65.37` | SWOCTS Cyber Range Release 5.65.37 | Edit-user modal extracted to `AdminUserEditModal.vue`, shared display/error/password helpers moved to utils, and the users tab's dead styles removed |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.37-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.37-DELIVERABLES.md`.
 
 ## Release 5.65.36
 
@@ -327,7 +327,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.37-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.36` | SWOCTS Cyber Range Release 5.65.36 | Account deletion uses `ConfirmDialog` with a typed-username gate instead of `window.prompt` |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.36-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.36-DELIVERABLES.md`.
 
 ## Release 5.65.35
 
@@ -335,7 +335,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.36-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.35` | SWOCTS Cyber Range Release 5.65.35 | Admin users table extracted into `AdminUserTable.vue` (search, filters, table, pagination), with view state kept in the session and the search field spanning its column |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.35-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.35-DELIVERABLES.md`.
 
 ## Release 5.65.34
 
@@ -343,7 +343,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.35-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.34` | SWOCTS Cyber Range Release 5.65.34 | Development deploy builds the wiki-builder image before running it, so a builder change cannot ship as a silent no-op |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.34-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.34-DELIVERABLES.md`.
 
 ## Release 5.65.33
 
@@ -351,7 +351,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.34-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.33` | SWOCTS Cyber Range Release 5.65.33 | Workbook figures load lazily below the fold (the chapter's lead figure stays eager), applied by the wiki builder at publish time |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.33-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.33-DELIVERABLES.md`.
 
 ## Release 5.65.32
 
@@ -359,7 +359,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.33-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.32` | SWOCTS Cyber Range Release 5.65.32 | Route prefetch on pointer or focus intent: a lazily imported view's chunk starts downloading before the click, once per route, and stays quiet on metered connections |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.32-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.32-DELIVERABLES.md`.
 
 ## Release 5.65.31
 
@@ -367,7 +367,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.32-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.31` | SWOCTS Cyber Range Release 5.65.31 | Edge load and abuse: cache the per-asset wiki auth subrequest keyed by session cookie, and rate-limit `/api/auth/login` at the edge above the backend allowance |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.31-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.31-DELIVERABLES.md`.
 
 ## Release 5.65.30
 
@@ -375,7 +375,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.31-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.30` | SWOCTS Cyber Range Release 5.65.30 | Recovery codes in Profile → Security: generate, one-time display, download, and a required acknowledgement |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.30-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.30-DELIVERABLES.md`.
 
 ## Release 5.65.29
 
@@ -383,7 +383,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.30-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.29` | SWOCTS Cyber Range Release 5.65.29 | Identity revalidation: open tabs refresh the account every five minutes and on return, so roles and the impersonation banner stay truthful |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.29-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.29-DELIVERABLES.md`.
 
 ## Release 5.65.28
 
@@ -391,7 +391,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.29-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.28` | SWOCTS Cyber Range Release 5.65.28 | Admin users split, first slice: the Import/Export panel is its own async component, and import confirmation uses ConfirmDialog |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.28-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.28-DELIVERABLES.md`.
 
 ## Release 5.65.27
 
@@ -399,7 +399,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.28-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.27` | SWOCTS Cyber Range Release 5.65.27 | Admin: the Needs attention landing with the legacy stats strip hidden on it (`5.65.26` was development-only) |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.27-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.27-DELIVERABLES.md`.
 
 ## Release 5.65.26
 
@@ -407,7 +407,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.27-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.26` | SWOCTS Cyber Range Release 5.65.26 | **Development-only.** The Needs attention landing; the legacy stats strip still showed, fixed in 5.65.27 |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.26-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.26-DELIVERABLES.md`.
 
 ## Release 5.65.25
 
@@ -415,7 +415,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.26-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.25` | SWOCTS Cyber Range Release 5.65.25 | Reliability: a global error boundary and uncaught-error handler, with reload and dashboard recovery |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.25-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.25-DELIVERABLES.md`.
 
 ## Release 5.65.24
 
@@ -423,7 +423,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.25-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.24` | SWOCTS Cyber Range Release 5.65.24 | Multi-tab authentication: one refresh leader across tabs, token adoption instead of concurrent rotation, and no silent impersonation in a new tab |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.24-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.24-DELIVERABLES.md`.
 
 ## Release 5.65.23
 
@@ -431,7 +431,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.24-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.23` | SWOCTS Cyber Range Release 5.65.23 | Navigation: a shorter default sidebar with a More toggle, and a role-aware Ctrl+K command palette |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.23-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.23-DELIVERABLES.md`.
 
 ## Release 5.65.22
 
@@ -439,7 +439,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.23-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.22` | SWOCTS Cyber Range Release 5.65.22 | RangeBox polish: a connecting overlay for Kasm, a reload action, reconnect on tab return, a remembered mobile bypass, and a safer lab dock |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.22-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.22-DELIVERABLES.md`.
 
 ## Release 5.65.21
 
@@ -447,7 +447,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.22-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.21` | SWOCTS Cyber Range Release 5.65.21 | Learner experience: the student dashboard's analytics, surveys, and completion matrix are collapsed, and the sidebar accessible name matches its visible text |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.21-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.21-DELIVERABLES.md`.
 
 ## Release 5.65.20
 
@@ -455,7 +455,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.21-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.20` | SWOCTS Cyber Range Release 5.65.20 | UI patch: visible keyboard focus, keyboard-operable headers, a queued toast channel, and a distinct RangeBox session-ended state with extension |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.20-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.20-DELIVERABLES.md`.
 
 ## Release 5.65.19
 
@@ -463,7 +463,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.20-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.19` | SWOCTS Cyber Range Release 5.65.19 | Security patch: mandatory MFA enrollment for local admin and instructor sessions, plus opt-in passkey sign-in |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.19-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.19-DELIVERABLES.md`.
 
 ## Release 5.65.18
 
@@ -471,7 +471,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.19-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.18` | SWOCTS Cyber Range Release 5.65.18 | Ops patch: an explicit offsite ssh identity for the monitor, and supply-chain coverage for the root-run monitor and its units |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.18-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.18-DELIVERABLES.md`.
 
 ## Release 5.65.17
 
@@ -479,7 +479,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.18-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.17` | SWOCTS Cyber Range Release 5.65.17 | The Cyber GPS to Career GPS rename across the UI, documents, workbook, and manual; the stored identifier stays `cyber_gps` |
 
-Prepared 10 December 2026. See `docs/RELEASE-5.65.17-DELIVERABLES.md`.
+Prepared 10 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.17-DELIVERABLES.md`.
 
 ## Release 5.65.16
 
@@ -487,7 +487,7 @@ Prepared 10 December 2026. See `docs/RELEASE-5.65.17-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.16` | SWOCTS Cyber Range Release 5.65.16 | Career GPS navigation contract (position, routes, pivot), and the Release 6 chart scope |
 
-Prepared 8 December 2026. See `docs/RELEASE-5.65.16-DELIVERABLES.md`.
+Prepared 8 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.16-DELIVERABLES.md`.
 
 ## Release 5.65.15
 
@@ -495,7 +495,7 @@ Prepared 8 December 2026. See `docs/RELEASE-5.65.16-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.15` | SWOCTS Cyber Range Release 5.65.15 | Dependency majors, memory ceilings for the legacy install, and the external learning-resource register |
 
-Prepared 8 December 2026. See `docs/RELEASE-5.65.15-DELIVERABLES.md`.
+Prepared 8 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.15-DELIVERABLES.md`.
 
 ## Release 5.65.14
 
@@ -503,7 +503,7 @@ Prepared 8 December 2026. See `docs/RELEASE-5.65.15-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.14` | SWOCTS Cyber Range Release 5.65.14 | Dependency advisories cleared, in-range currency pass, restore drill fixed for append-only tables |
 
-Prepared 8 December 2026. See `docs/RELEASE-5.65.14-DELIVERABLES.md`.
+Prepared 8 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.14-DELIVERABLES.md`.
 
 ## Release 5.65.13
 
@@ -511,7 +511,7 @@ Prepared 8 December 2026. See `docs/RELEASE-5.65.14-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.13` | SWOCTS Cyber Range Release 5.65.13 | Upload sanitisation and limits, SAML/LDAP email linking opt-in, link-local IdP fetch guard, deploy safety net, container memory ceilings, journey-ticket tenancy |
 
-Prepared 7 December 2026. See `docs/RELEASE-5.65.13-DELIVERABLES.md`.
+Prepared 7 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.13-DELIVERABLES.md`.
 
 ## Release 5.65.12
 
@@ -519,7 +519,7 @@ Prepared 7 December 2026. See `docs/RELEASE-5.65.13-DELIVERABLES.md`.
 |---|---|---|
 | `v5.65.12` | SWOCTS Cyber Range Release 5.65.12 | Lab compose allowlist, SSO link hardening, egress cleanup, KasmVNC 6080 restriction, Web lab content pass |
 
-Prepared 6 December 2026. See `docs/RELEASE-5.65.12-DELIVERABLES.md`.
+Prepared 6 December 2026. See `docs/archive/release-deliverables/RELEASE-5.65.12-DELIVERABLES.md`.
 
 ## Release 5.65.11
 
@@ -536,7 +536,7 @@ for the identity guard only.
 |---|---|---|
 | `v5.65.10` | SWOCTS Cyber Range Release 5.65.10 | Boot watchdog, failover identity in the admin UI, instance-aware monitoring, and the Authentik access gate |
 
-Deliverables: [Release 5.65.10 deliverables](RELEASE-5.65.10-DELIVERABLES.md).
+Deliverables: [Release 5.65.10 deliverables](archive/release-deliverables/RELEASE-5.65.10-DELIVERABLES.md).
 
 Deployed to production and development on 6 December 2026. The boot units still
 need one `sudo` install on each host.
@@ -553,8 +553,8 @@ need one `sudo` install on each host.
 |---|---|---|
 | `v5.65.8` | SWOCTS Cyber Range Release 5.65.8 | Signed annotated tag: RangeBox Firefox profile seed, the deploy guard fix, and the critical-infrastructure catalogue map |
 
-Deliverables: [Release 5.65.7 deliverables](RELEASE-5.65.7-DELIVERABLES.md) plus
-[Release 5.65.8 deliverables](RELEASE-5.65.8-DELIVERABLES.md).
+Deliverables: [Release 5.65.7 deliverables](archive/release-deliverables/RELEASE-5.65.7-DELIVERABLES.md) plus
+[Release 5.65.8 deliverables](archive/release-deliverables/RELEASE-5.65.8-DELIVERABLES.md).
 
 Deployed to production on 5 December 2026; the wiki build sanitized 389 Markdown
 sources, and both RangeBox images were rebuilt on the host.
@@ -569,7 +569,7 @@ running container, so an error session cannot block a maintenance window again.
 |---|---|---|
 | `v5.65.7` | SWOCTS Cyber Range Release 5.65.7 | Signed annotated tag: workbook Markdown sanitisation before the wiki build, frontend hardening from the audit, and the pilot and learner documentation |
 
-Deliverables: [Release 5.65.7 deliverables](RELEASE-5.65.7-DELIVERABLES.md).
+Deliverables: [Release 5.65.7 deliverables](archive/release-deliverables/RELEASE-5.65.7-DELIVERABLES.md).
 
 Tagged 5 December 2026. Not deployed: the production release guard refused on
 active lab networks, and the sanitizer needs the wiki-builder image rebuilt on
@@ -591,7 +591,7 @@ Superseded by `v5.65.8`.
 |---|---|---|
 | `v5.65.4` | SWOCTS Cyber Range Release 5.65.4 | Signed annotated tag: PostgreSQL 17, event card extraction, doctor script, and the release-process fixes from the December debt review |
 
-Deliverables: [Release 5.65.4 deliverables](RELEASE-5.65.4-DELIVERABLES.md).
+Deliverables: [Release 5.65.4 deliverables](archive/release-deliverables/RELEASE-5.65.4-DELIVERABLES.md).
 
 Deployed to production on 5 December 2026; development remains on 5.65.3 with
 PostgreSQL 15 until it moves to the platform layout. No schema migration;
@@ -603,7 +603,7 @@ Alembic remains `0080_beginning_level_names`.
 |---|---|---|
 | `v5.65.3` | SWOCTS Cyber Range Release 5.65.3 | Signed annotated tag: events highlight and past-event archive, trilingual glossary and OQLF import, unmeasured-export fix, and a password-generation retry |
 
-Deliverables: [Release 5.65.3 deliverables](RELEASE-5.65.3-DELIVERABLES.md).
+Deliverables: [Release 5.65.3 deliverables](archive/release-deliverables/RELEASE-5.65.3-DELIVERABLES.md).
 
 Deployed to development and production on 5 December 2026. No database
 migration; Alembic remains `0080_beginning_level_names`.
@@ -622,7 +622,7 @@ Not deployed to any host. No migration.
 |---|---|---|
 | `v5.65.1` | SWOCTS Cyber Range Release 5.65.1 | Signed annotated tag: documentation-only patch — regenerated curriculum inventory, consolidated review, ICTC taxonomy, CyberTitan proposal, responsible AI module and exercise, i18n plan and glossary |
 
-Deliverables: [Release 5.65.1 deliverables](RELEASE-5.65.1-DELIVERABLES.md).
+Deliverables: [Release 5.65.1 deliverables](archive/release-deliverables/RELEASE-5.65.1-DELIVERABLES.md).
 
 Deployed to development and production on 5 December 2026. No database
 migration; Alembic remains `0080_beginning_level_names`.
@@ -633,7 +633,7 @@ migration; Alembic remains `0080_beginning_level_names`.
 |---|---|---|
 | `v5.65.0` | SWOCTS Cyber Range Release 5.65.0 | Signed annotated tag: replaces the operator user-management script with the application's own hashing, policy, session revocation, and audit. |
 
-Deliverables: [Release 5.65.0 deliverables](RELEASE-5.65.0-DELIVERABLES.md).
+Deliverables: [Release 5.65.0 deliverables](archive/release-deliverables/RELEASE-5.65.0-DELIVERABLES.md).
 
 Deployed to development and production on 3 December 2026. No database
 migration; Alembic remains `0080_beginning_level_names`.
@@ -644,7 +644,7 @@ migration; Alembic remains `0080_beginning_level_names`.
 |---|---|---|
 | `v5.64.1` | SWOCTS Cyber Range Release 5.64.1 | Signed annotated tag: restores the first-run onboarding label and brings the learner dashboard back inside the i18n string budget. |
 
-Deliverables: [Release 5.64.1 deliverables](RELEASE-5.64.1-DELIVERABLES.md).
+Deliverables: [Release 5.64.1 deliverables](archive/release-deliverables/RELEASE-5.64.1-DELIVERABLES.md).
 
 Deployed to development and production on 3 December 2026. No database
 migration; Alembic remains `0080_beginning_level_names`.
@@ -655,7 +655,7 @@ migration; Alembic remains `0080_beginning_level_names`.
 |---|---|---|
 | `v5.64.0` | SWOCTS Cyber Range Release 5.64.0 | Signed annotated tag: closes the disaster-recovery trust-chain bypass, hashes the backend and frontend source shipped to production, and puts one next action at the top of the learner home page. |
 
-Deliverables: [Release 5.64.0 deliverables](RELEASE-5.64.0-DELIVERABLES.md).
+Deliverables: [Release 5.64.0 deliverables](archive/release-deliverables/RELEASE-5.64.0-DELIVERABLES.md).
 
 Deployed to development and production on 3 December 2026. No database
 migration; Alembic remains `0080_beginning_level_names`.
@@ -666,7 +666,7 @@ migration; Alembic remains `0080_beginning_level_names`.
 |---|---|---|
 | `v5.63.14` | SWOCTS Cyber Range Release 5.63.14 | Signed annotated tag: recover a tab left open across a deploy so lazy-route chunks from the previous build cannot turn every button into a 404. |
 
-Deliverables: [Release 5.63.14 deliverables](RELEASE-5.63.14-DELIVERABLES.md).
+Deliverables: [Release 5.63.14 deliverables](archive/release-deliverables/RELEASE-5.63.14-DELIVERABLES.md).
 
 Deployed to development and production on 30 November 2026. No database
 migration; Alembic remains `0080_beginning_level_names`.
@@ -677,7 +677,7 @@ migration; Alembic remains `0080_beginning_level_names`.
 |---|---|---|
 | `v5.62.0` | SWOCTS Cyber Range Release 5.62.0 | Signed annotated tag: the 6.5 evidence/consent/retention/research milestone and the 7.1 journey contract. |
 
-Deliverables: [Release 5.62.0 deliverables](RELEASE-5.62.0-DELIVERABLES.md).
+Deliverables: [Release 5.62.0 deliverables](archive/release-deliverables/RELEASE-5.62.0-DELIVERABLES.md).
 
 ## Release 5.61.5
 
@@ -685,7 +685,7 @@ Deliverables: [Release 5.62.0 deliverables](RELEASE-5.62.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.61.5` | SWOCTS Cyber Range Release 5.61.5 | Signed annotated tag: exam mode, ATT&CK validation, notebook guidance, the submit fix, and the curriculum revision gate. |
 
-Deliverables: [Release 5.61.5 deliverables](RELEASE-5.61.5-DELIVERABLES.md).
+Deliverables: [Release 5.61.5 deliverables](archive/release-deliverables/RELEASE-5.61.5-DELIVERABLES.md).
 
 ## Release 5.61.4
 
@@ -693,7 +693,7 @@ Deliverables: [Release 5.61.5 deliverables](RELEASE-5.61.5-DELIVERABLES.md).
 |---|---|---|
 | `v5.61.4` | SWOCTS Cyber Range Release 5.61.4 | Signed annotated tag: SWOCTS wallpaper in the Kali RangeBox, with a fast image refresh overlay. |
 
-Deliverables: [Release 5.61.4 deliverables](RELEASE-5.61.4-DELIVERABLES.md).
+Deliverables: [Release 5.61.4 deliverables](archive/release-deliverables/RELEASE-5.61.4-DELIVERABLES.md).
 
 ## Release 5.61.3
 
@@ -701,7 +701,7 @@ Deliverables: [Release 5.61.4 deliverables](RELEASE-5.61.4-DELIVERABLES.md).
 |---|---|---|
 | `v5.61.3` | SWOCTS Cyber Range Release 5.61.3 | Signed annotated tag: the EICAR flag source and hint fix. |
 
-Deliverables: [Release 5.61.3 deliverables](RELEASE-5.61.3-DELIVERABLES.md).
+Deliverables: [Release 5.61.3 deliverables](archive/release-deliverables/RELEASE-5.61.3-DELIVERABLES.md).
 
 ## Release 5.61.2
 
@@ -709,7 +709,7 @@ Deliverables: [Release 5.61.3 deliverables](RELEASE-5.61.3-DELIVERABLES.md).
 |---|---|---|
 | `v5.61.2` | SWOCTS Cyber Range Release 5.61.2 | Signed annotated tag: the Kasm clipboard bridge, so learners can paste into and copy out of the desktop. |
 
-Deliverables: [Release 5.61.2 deliverables](RELEASE-5.61.2-DELIVERABLES.md).
+Deliverables: [Release 5.61.2 deliverables](archive/release-deliverables/RELEASE-5.61.2-DELIVERABLES.md).
 
 ## Release 5.61.1
 
@@ -717,7 +717,7 @@ Deliverables: [Release 5.61.2 deliverables](RELEASE-5.61.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.61.1` | SWOCTS Cyber Range Release 5.61.1 | Signed annotated tag: the lab-launch flag fix, 223 imported contract reviews with the hash/RLS export fixes, the topology contract gate, and the hint/ATT&CK corrections. |
 
-Deliverables: [Release 5.61.1 deliverables](RELEASE-5.61.1-DELIVERABLES.md).
+Deliverables: [Release 5.61.1 deliverables](archive/release-deliverables/RELEASE-5.61.1-DELIVERABLES.md).
 
 ## Release 5.61.0
 
@@ -725,7 +725,7 @@ Deliverables: [Release 5.61.1 deliverables](RELEASE-5.61.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.61.0` | SWOCTS Cyber Range Release 5.61.0 | Signed annotated tag: evidence notebook and instructor grading, the status-code trust lab, the lab-count gate, and host-script/backup/TLS/monitoring hardening. |
 
-Deliverables: [Release 5.61.0 deliverables](RELEASE-5.61.0-DELIVERABLES.md).
+Deliverables: [Release 5.61.0 deliverables](archive/release-deliverables/RELEASE-5.61.0-DELIVERABLES.md).
 
 ## Release 5.60.0
 
@@ -733,7 +733,7 @@ Deliverables: [Release 5.61.0 deliverables](RELEASE-5.61.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.60.0` | SWOCTS Cyber Range Release 5.60.0 | Signed annotated tag: tester flag redaction and timeout hardening, analytics minor-exclusion fix, admin threadpool correction, host-script trust and secret-hygiene hardening, and an automated privacy audit gate. |
 
-Deliverables: [Release 5.60.0 deliverables](RELEASE-5.60.0-DELIVERABLES.md).
+Deliverables: [Release 5.60.0 deliverables](archive/release-deliverables/RELEASE-5.60.0-DELIVERABLES.md).
 
 ## Release 5.59.0
 
@@ -741,7 +741,7 @@ Deliverables: [Release 5.60.0 deliverables](RELEASE-5.60.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.59.0` | SWOCTS Cyber Range Release 5.59.0 | Signed annotated tag: Capstone Builder editor and Markdown/PDF exports, per-session flags for 149 of 222 labs with replace mode, a runtime flag verifier, and the flag-exposure Quality gate. |
 
-Deliverables: [Release 5.59.0 deliverables](RELEASE-5.59.0-DELIVERABLES.md).
+Deliverables: [Release 5.59.0 deliverables](archive/release-deliverables/RELEASE-5.59.0-DELIVERABLES.md).
 
 ## Release 5.58.1
 
@@ -749,7 +749,7 @@ Deliverables: [Release 5.59.0 deliverables](RELEASE-5.59.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.58.1` | SWOCTS Cyber Range Release 5.58.1 | Signed annotated tag: documentation-only patch — landing-page README, aligned current claims, historical labels, browse-by-intent docs index, and repaired punctuation. |
 
-Deliverables: [Release 5.58.1 deliverables](RELEASE-5.58.1-DELIVERABLES.md).
+Deliverables: [Release 5.58.1 deliverables](archive/release-deliverables/RELEASE-5.58.1-DELIVERABLES.md).
 
 ## Release 5.58.0
 
@@ -757,7 +757,7 @@ Deliverables: [Release 5.58.1 deliverables](RELEASE-5.58.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.58.0` | SWOCTS Cyber Range Release 5.58.0 | Signed annotated tag: per-session flags for baked labs (112 of 222), LAB_FLAG for runtime labs, digest-pinned lab base images, and lab friction plus LMS gradebook reports. |
 
-Deliverables: [Release 5.58.0 deliverables](RELEASE-5.58.0-DELIVERABLES.md).
+Deliverables: [Release 5.58.0 deliverables](archive/release-deliverables/RELEASE-5.58.0-DELIVERABLES.md).
 
 ## Release 5.57.0
 
@@ -765,7 +765,7 @@ Deliverables: [Release 5.58.0 deliverables](RELEASE-5.58.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.57.0` | SWOCTS Cyber Range Release 5.57.0 | Signed annotated tag: shared metadata across all 222 labs, lab quality gate, instructor friction report, copyable workspace context, and per-session flags for environment-driven labs. |
 
-Deliverables: [Release 5.57.0 deliverables](RELEASE-5.57.0-DELIVERABLES.md).
+Deliverables: [Release 5.57.0 deliverables](archive/release-deliverables/RELEASE-5.57.0-DELIVERABLES.md).
 
 ## Release 5.56.4
 
@@ -773,7 +773,7 @@ Deliverables: [Release 5.57.0 deliverables](RELEASE-5.57.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.56.4` | SWOCTS Cyber Range Release 5.56.4 | Signed annotated tag: test, API manual, and i18n baseline alignment for the 5.56.3 security release. Runtime unchanged. |
 
-Deliverables: [Release 5.56.4 deliverables](RELEASE-5.56.4-DELIVERABLES.md).
+Deliverables: [Release 5.56.4 deliverables](archive/release-deliverables/RELEASE-5.56.4-DELIVERABLES.md).
 
 ## Release 5.56.3
 
@@ -781,7 +781,7 @@ Deliverables: [Release 5.56.4 deliverables](RELEASE-5.56.4-DELIVERABLES.md).
 |---|---|---|
 | `v5.56.3` | SWOCTS Cyber Range Release 5.56.3 | Signed annotated tag: analytics minor-exclusion, pseudonymous survey responses, RBAC course-staff scope and drift report, break-glass approval default, TOTP replay protection, and Argon2id recovery codes. |
 
-Deliverables: [Release 5.56.3 deliverables](RELEASE-5.56.3-DELIVERABLES.md).
+Deliverables: [Release 5.56.3 deliverables](archive/release-deliverables/RELEASE-5.56.3-DELIVERABLES.md).
 
 ## Release 5.56.2
 
@@ -789,7 +789,7 @@ Deliverables: [Release 5.56.3 deliverables](RELEASE-5.56.3-DELIVERABLES.md).
 |---|---|---|
 | `v5.56.2` | SWOCTS Cyber Range Release 5.56.2 | Signed annotated tag: Karate API-testing labs, documentation governance, developer onboarding, and the blackbox security suite. |
 
-Deliverables: [Release 5.56.2 deliverables](RELEASE-5.56.2-DELIVERABLES.md).
+Deliverables: [Release 5.56.2 deliverables](archive/release-deliverables/RELEASE-5.56.2-DELIVERABLES.md).
 
 ## Release 5.56.1
 
@@ -797,7 +797,7 @@ Deliverables: [Release 5.56.2 deliverables](RELEASE-5.56.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.56.1` | SWOCTS Cyber Range Release 5.56.1 | Signed annotated tag: regenerated competency, lab-outcome, and NICE records for the 218-lab catalogue. |
 
-Deliverables: [Release 5.56.1 deliverables](RELEASE-5.56.1-DELIVERABLES.md).
+Deliverables: [Release 5.56.1 deliverables](archive/release-deliverables/RELEASE-5.56.1-DELIVERABLES.md).
 
 ## Release 5.56.0
 
@@ -805,7 +805,7 @@ Deliverables: [Release 5.56.1 deliverables](RELEASE-5.56.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.56.0` | SWOCTS Cyber Range Release 5.56.0 | Signed annotated tag: the researcher self-audit OSINT lab, workbook remediation exercise, and generated tester/competency records. |
 
-Deliverables: [Release 5.56.0 deliverables](RELEASE-5.56.0-DELIVERABLES.md).
+Deliverables: [Release 5.56.0 deliverables](archive/release-deliverables/RELEASE-5.56.0-DELIVERABLES.md).
 
 ## Release 5.55.2
 
@@ -813,7 +813,7 @@ Deliverables: [Release 5.56.0 deliverables](RELEASE-5.56.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.55.2` | SWOCTS Cyber Range Release 5.55.2 | Signed annotated tag: canonical pathway-to-track mapping so Penetration Tester and the other career pathways show every available core track. |
 
-Deliverables: [Release 5.55.2 deliverables](RELEASE-5.55.2-DELIVERABLES.md).
+Deliverables: [Release 5.55.2 deliverables](archive/release-deliverables/RELEASE-5.55.2-DELIVERABLES.md).
 
 ## Release 5.55.1
 
@@ -821,7 +821,7 @@ Deliverables: [Release 5.55.2 deliverables](RELEASE-5.55.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.55.1` | SWOCTS Cyber Range Release 5.55.1 | Signed annotated tag: URL-backed exercise focus, server-side career-pathway narrowing, and least-privilege filtering after the existing visibility checks. |
 
-Deliverables: [Release 5.55.1 deliverables](RELEASE-5.55.1-DELIVERABLES.md).
+Deliverables: [Release 5.55.1 deliverables](archive/release-deliverables/RELEASE-5.55.1-DELIVERABLES.md).
 
 ## Release 5.55.0
 
@@ -829,7 +829,7 @@ Deliverables: [Release 5.55.1 deliverables](RELEASE-5.55.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.55.0` | SWOCTS Cyber Range Release 5.55.0 | Signed annotated tag: career-focused exercise catalogue with a Cybersecurity Foundations default, a switchable career target, and a dashboard track list that follows the same focus. |
 
-Deliverables: [Release 5.55.0 deliverables](RELEASE-5.55.0-DELIVERABLES.md).
+Deliverables: [Release 5.55.0 deliverables](archive/release-deliverables/RELEASE-5.55.0-DELIVERABLES.md).
 
 ## Release 5.54.2
 
@@ -837,7 +837,7 @@ Deliverables: [Release 5.55.0 deliverables](RELEASE-5.55.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.54.2` | SWOCTS Cyber Range Release 5.54.2 | Signed annotated tag: build the split-layout wiki with the shared one-shot `wiki-builder`, with no root `mkdocs.yml` dependency. |
 
-Deliverables: [Release 5.54.2 deliverables](RELEASE-5.54.2-DELIVERABLES.md).
+Deliverables: [Release 5.54.2 deliverables](archive/release-deliverables/RELEASE-5.54.2-DELIVERABLES.md).
 
 ## Release 5.54.1
 
@@ -845,7 +845,7 @@ Deliverables: [Release 5.54.2 deliverables](RELEASE-5.54.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.54.1` | SWOCTS Cyber Range Release 5.54.1 | Signed annotated tag: keep the briefing pop-out workbook link reactive to the wiki origin loaded from `/api/config/public`. |
 
-Deliverables: [Release 5.54.1 deliverables](RELEASE-5.54.1-DELIVERABLES.md).
+Deliverables: [Release 5.54.1 deliverables](archive/release-deliverables/RELEASE-5.54.1-DELIVERABLES.md).
 
 ## Release 5.54.0
 
@@ -853,7 +853,7 @@ Deliverables: [Release 5.54.1 deliverables](RELEASE-5.54.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.54.0` | SWOCTS Cyber Range Release 5.54.0 | Signed annotated tag: read-only exercise briefing tab and pop-out, rendered from the same sanitized markdown path with no flag or learner data. |
 
-Deliverables: [Release 5.54.0 deliverables](RELEASE-5.54.0-DELIVERABLES.md).
+Deliverables: [Release 5.54.0 deliverables](archive/release-deliverables/RELEASE-5.54.0-DELIVERABLES.md).
 
 ## Release 5.53.1
 
@@ -861,7 +861,7 @@ Deliverables: [Release 5.54.0 deliverables](RELEASE-5.54.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.53.1` | SWOCTS Cyber Range Release 5.53.1 | Signed annotated tag: mount the host collector's `/var/lib/ocr-ha` snapshot read-only in the production and development compose. |
 
-Deliverables: [Release 5.53.1 deliverables](RELEASE-5.53.1-DELIVERABLES.md).
+Deliverables: [Release 5.53.1 deliverables](archive/release-deliverables/RELEASE-5.53.1-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -871,7 +871,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.53.0` | SWOCTS Cyber Range Release 5.53.0 | Signed annotated tag: read-only HA status endpoint and Admin card, with replication/witness attention entries; the witness endpoint and host collector reference are in the HA repository. |
 
-Deliverables: [Release 5.53.0 deliverables](RELEASE-5.53.0-DELIVERABLES.md).
+Deliverables: [Release 5.53.0 deliverables](archive/release-deliverables/RELEASE-5.53.0-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -881,7 +881,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.52.10` | SWOCTS Cyber Range Release 5.52.10 | Signed annotated tag: RangeBox proxy lookup fails closed instead of falling back to the base `.2` address, with tests for missing networks, missing subnets, and the legacy `/30` layout. |
 
-Deliverables: [Release 5.52.10 deliverables](RELEASE-5.52.10-DELIVERABLES.md).
+Deliverables: [Release 5.52.10 deliverables](archive/release-deliverables/RELEASE-5.52.10-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -891,7 +891,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.52.9` | SWOCTS Cyber Range Release 5.52.9 | Signed annotated tag: split-layout deploy keeps `run-state`, plus the weekly threat-feed refresh helper and reviewed cadence. |
 
-Deliverables: [Release 5.52.9 deliverables](RELEASE-5.52.9-DELIVERABLES.md).
+Deliverables: [Release 5.52.9 deliverables](archive/release-deliverables/RELEASE-5.52.9-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -901,7 +901,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.52.8` | SWOCTS Cyber Range Release 5.52.8 | Signed annotated tag: curated DShield, Blocklist.de, abuse.ch Feodo Tracker, OffSeq Mirage, and IPsum feeds in the threat-awareness snapshot, plus the split-layout release-data sync fix. |
 
-Deliverables: [Release 5.52.8 deliverables](RELEASE-5.52.8-DELIVERABLES.md).
+Deliverables: [Release 5.52.8 deliverables](archive/release-deliverables/RELEASE-5.52.8-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -911,7 +911,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.52.7` | SWOCTS Cyber Range Release 5.52.7 | Signed annotated tag: refreshed threat-awareness snapshots from FireHOL (DB-IP Lite 2026-11) and RansomLook, with a shorter RansomLook refresh cadence. |
 
-Deliverables: [Release 5.52.7 deliverables](RELEASE-5.52.7-DELIVERABLES.md).
+Deliverables: [Release 5.52.7 deliverables](archive/release-deliverables/RELEASE-5.52.7-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -921,7 +921,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.52.6` | SWOCTS Cyber Range Release 5.52.6 | Signed annotated tag: backend proxy reattach on the allocated `/29`, automatic TLS `:8443` workbook origin when `wiki_origin` is empty, dynamic `frame-ancestors` for enrolled and admin course wikis, regenerated API manual, and publication-audit cleanup. |
 
-Deliverables: [Release 5.52.6 deliverables](RELEASE-5.52.6-DELIVERABLES.md).
+Deliverables: [Release 5.52.6 deliverables](archive/release-deliverables/RELEASE-5.52.6-DELIVERABLES.md).
 
 Deployed to development and production on 26 November 2026.
 
@@ -931,7 +931,7 @@ Deployed to development and production on 26 November 2026.
 |---|---|---|
 | `v5.52.5` | SWOCTS Cyber Range Release 5.52.5 | Signed annotated tag: RangeBox proxy-network allocator that survives a rapid stop/start or a second lab, subnet-derived VNC peer addresses, tests for the allocator, and the production workbook origin split on 8443. |
 
-Deliverables: [Release 5.52.5 deliverables](RELEASE-5.52.5-DELIVERABLES.md).
+Deliverables: [Release 5.52.5 deliverables](archive/release-deliverables/RELEASE-5.52.5-DELIVERABLES.md).
 
 ## Release 5.52.4
 
@@ -939,7 +939,7 @@ Deliverables: [Release 5.52.5 deliverables](RELEASE-5.52.5-DELIVERABLES.md).
 |---|---|---|
 | `v5.52.4` | SWOCTS Cyber Range Release 5.52.4 | Signed annotated tag: workbook "Open in new tab" opens synchronously instead of being treated as a blocked popup, plus the workspace regression now confirms Stop and verifies framed workbook content. |
 
-Deliverables: [Release 5.52.4 deliverables](RELEASE-5.52.4-DELIVERABLES.md).
+Deliverables: [Release 5.52.4 deliverables](archive/release-deliverables/RELEASE-5.52.4-DELIVERABLES.md).
 
 ## Release 5.52.3
 
@@ -947,7 +947,7 @@ Deliverables: [Release 5.52.4 deliverables](RELEASE-5.52.4-DELIVERABLES.md).
 |---|---|---|
 | `v5.52.3` | SWOCTS Cyber Range Release 5.52.3 | Signed annotated tag: warning-text contrast token, Exercises heading level, and the evidence from a three-role automated accessibility pass at desktop and mobile widths. |
 
-Deliverables: [Release 5.52.3 deliverables](RELEASE-5.52.3-DELIVERABLES.md).
+Deliverables: [Release 5.52.3 deliverables](archive/release-deliverables/RELEASE-5.52.3-DELIVERABLES.md).
 
 ## Release 5.52.2
 
@@ -955,7 +955,7 @@ Deliverables: [Release 5.52.3 deliverables](RELEASE-5.52.3-DELIVERABLES.md).
 |---|---|---|
 | `v5.52.2` | SWOCTS Cyber Range Release 5.52.2 | Signed annotated tag: workbook beside the desktop with the lower pane matching the RangeBox width, workbook iframe auth ordering, feedback held until completion, a single Tools menu, and column scope on admin/instructor tables. |
 
-Deliverables: [Release 5.52.2 deliverables](RELEASE-5.52.2-DELIVERABLES.md).
+Deliverables: [Release 5.52.2 deliverables](archive/release-deliverables/RELEASE-5.52.2-DELIVERABLES.md).
 
 ## Release 5.52.1
 
@@ -963,7 +963,7 @@ Deliverables: [Release 5.52.2 deliverables](RELEASE-5.52.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.52.1` | SWOCTS Cyber Range Release 5.52.1 | Signed annotated tag: WireGuard route-verifier fix and peer resync, a global visible focus ring, and the accent hero/contrast treatment for administrator and instructor dashboards. Deployed to development and production on 26 November 2026; VPN verification passed for 11 clients across 217 labs. |
 
-Deliverables: [Release 5.52.1 deliverables](RELEASE-5.52.1-DELIVERABLES.md).
+Deliverables: [Release 5.52.1 deliverables](archive/release-deliverables/RELEASE-5.52.1-DELIVERABLES.md).
 
 ## Release 5.52.0
 
@@ -971,7 +971,7 @@ Deliverables: [Release 5.52.1 deliverables](RELEASE-5.52.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.52.0` | SWOCTS Cyber Range Release 5.52.0 | Signed annotated tag: consistent quiz navigation and final-submission flow across exercise knowledge checks and level quizzes, shared `QuizQuestionDots` / `QuizNavigation` / `QuizSubmitPanel` components, component tests, and a new student-guide page covering both quiz types. Deployed to development and production on 25 November 2026; 217 registered labs, production wiki rebuilt, and pre/post backups recorded. |
 
-Deliverables: [Release 5.52.0 deliverables](RELEASE-5.52.0-DELIVERABLES.md).
+Deliverables: [Release 5.52.0 deliverables](archive/release-deliverables/RELEASE-5.52.0-DELIVERABLES.md).
 
 ## Release 5.51.2
 
@@ -979,7 +979,7 @@ Deliverables: [Release 5.52.0 deliverables](RELEASE-5.52.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.51.2` | SWOCTS Cyber Range Release 5.51.2 | Signed annotated tag: learner UI clarity for practice-exam navigation and final submission, a searchable track-grouped analyst-answer library, theme-safe Journey & mission panels with a fuller current-mission card, and matching manual/README/SECURITY/LICENSING updates. Deployed to development and production on 25 November 2026; 217 registered labs, production wiki rebuilt, and pre/post backups recorded. |
 
-Deliverables: [Release 5.51.2 deliverables](RELEASE-5.51.2-DELIVERABLES.md).
+Deliverables: [Release 5.51.2 deliverables](archive/release-deliverables/RELEASE-5.51.2-DELIVERABLES.md).
 
 ## Release 5.51.1
 
@@ -987,7 +987,7 @@ Deliverables: [Release 5.51.2 deliverables](RELEASE-5.51.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.51.1` | SWOCTS Cyber Range Release 5.51.1 | Signed annotated tag: the 5.51.0 navigation, tools, threat-map and lab release, with the tools catalogue moved from `/tools` to `/toolbox` after nginx served the static `/tools/` directory as a 403. Deployed to development and production on 25 November 2026; 217 labs registered, post-deploy backup, restore drill and restore-drift gate at `0` passed. |
 
-Deliverables: [Release 5.51.1 deliverables](RELEASE-5.51.1-DELIVERABLES.md).
+Deliverables: [Release 5.51.1 deliverables](archive/release-deliverables/RELEASE-5.51.1-DELIVERABLES.md).
 
 ## Release 5.51.0
 
@@ -995,7 +995,7 @@ Deliverables: [Release 5.51.1 deliverables](RELEASE-5.51.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.51.0` | SWOCTS Cyber Range Release 5.51.0 | Signed annotated tag: regrouped learner/instructor/admin navigation, the shared `/tools` catalogue with the OWASP ZAP scan planner, an interactive privacy-safe threat map, the Arkime DET-08 lab, and the `web-11-11-zap-baseline-triage` Web lab. Development-only; superseded by 5.51.1 before production because `/tools` collided with the static tool directory. |
 
-Deliverables: [Release 5.51.0 deliverables](RELEASE-5.51.0-DELIVERABLES.md).
+Deliverables: [Release 5.51.0 deliverables](archive/release-deliverables/RELEASE-5.51.0-DELIVERABLES.md).
 
 ## Release 5.50.1
 
@@ -1003,7 +1003,7 @@ Deliverables: [Release 5.51.0 deliverables](RELEASE-5.51.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.50.1` | SWOCTS Cyber Range Release 5.50.1 | Signed annotated tag: live FireHOL snapshot with DB-IP Lite country attribution (`469,828` entries across `148` countries), the `--require-geoip` guard, and the threat-awareness operations runbook. Deployed to development and production on 24 November 2026; restore drill and zero-drift gate passed. |
 
-Deliverables: [Release 5.50.1 deliverables](RELEASE-5.50.1-DELIVERABLES.md).
+Deliverables: [Release 5.50.1 deliverables](archive/release-deliverables/RELEASE-5.50.1-DELIVERABLES.md).
 
 ## Release 5.50.0
 
@@ -1011,7 +1011,7 @@ Deliverables: [Release 5.50.1 deliverables](RELEASE-5.50.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.50.0` | SWOCTS Cyber Range Release 5.50.0 | Signed annotated tag: tenant-isolation audit and two-tenant pilot tooling, the competency campaign plan with production drafts, the `ocr-labd` status/stop harness, and a live RansomLook snapshot. Deployed to development and production on 24 November 2026; tenant audit, restore drill, and zero-drift gate passed. |
 
-Deliverables: [Release 5.50.0 deliverables](RELEASE-5.50.0-DELIVERABLES.md).
+Deliverables: [Release 5.50.0 deliverables](archive/release-deliverables/RELEASE-5.50.0-DELIVERABLES.md).
 
 ## Release 5.49.0
 
@@ -1019,7 +1019,7 @@ Deliverables: [Release 5.50.0 deliverables](RELEASE-5.50.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.49.0` | SWOCTS Cyber Range Release 5.49.0 | Signed annotated tag: migration `0067_course_content_rls` scopes the six course-owned content tables to the tenant with forced RLS and the four policies, bringing the enforced set to 47 tables. Deployed to development and production on 24 November 2026; restore drill and zero-drift gate passed. |
 
-Deliverables: [Release 5.49.0 deliverables](RELEASE-5.49.0-DELIVERABLES.md).
+Deliverables: [Release 5.49.0 deliverables](archive/release-deliverables/RELEASE-5.49.0-DELIVERABLES.md).
 
 ## Release 5.48.0
 
@@ -1027,7 +1027,7 @@ Deliverables: [Release 5.49.0 deliverables](RELEASE-5.49.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.48.0` | SWOCTS Cyber Range Release 5.48.0 | Signed annotated tag: migration `0066_tenant_baseline` moves the 20 runtime `institution_id` columns and indexes into the migration graph, the models declare the missing columns, and Alembic drift reaches **0** with the restore-drift gate defaulting to 0. Deployed to development and production on 24 November 2026; post-deploy backup, restore drill, and restore-drift gate at 0 passed. |
 
-Deliverables: [Release 5.48.0 deliverables](RELEASE-5.48.0-DELIVERABLES.md).
+Deliverables: [Release 5.48.0 deliverables](archive/release-deliverables/RELEASE-5.48.0-DELIVERABLES.md).
 
 ## Release 5.47.0
 
@@ -1035,7 +1035,7 @@ Deliverables: [Release 5.48.0 deliverables](RELEASE-5.48.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.47.0` | SWOCTS Cyber Range Release 5.47.0 | Signed annotated tag: `ocr-labd` read-only status plus an opt-in stop, aggregated ransomware activity from RansomLook with ADR 0009, and model alignment that reduces Alembic drift from 48 to 38 operations. Deployed to development and production on 24 November 2026; post-deploy backup, restore drill, and restore-drift gate passed. |
 
-Deliverables: [Release 5.47.0 deliverables](RELEASE-5.47.0-DELIVERABLES.md).
+Deliverables: [Release 5.47.0 deliverables](archive/release-deliverables/RELEASE-5.47.0-DELIVERABLES.md).
 
 ## Release 5.46.2
 
@@ -1043,7 +1043,7 @@ Deliverables: [Release 5.47.0 deliverables](RELEASE-5.47.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.46.2` | SWOCTS Cyber Range Release 5.46.2 | Signed annotated tag: regenerates the runtime integrity manifest for the current release and adds the release-preparation checklist. Deployed to development and production on 24 November 2026. |
 
-Deliverables: [Release 5.46.2 deliverables](RELEASE-5.46.2-DELIVERABLES.md).
+Deliverables: [Release 5.46.2 deliverables](archive/release-deliverables/RELEASE-5.46.2-DELIVERABLES.md).
 
 ## Release 5.46.1
 
@@ -1051,7 +1051,7 @@ Deliverables: [Release 5.46.2 deliverables](RELEASE-5.46.2-DELIVERABLES.md).
 |---|---|---|
 | `v5.46.1` | SWOCTS Cyber Range Release 5.46.1 | Signed annotated tag: threat-awareness panel alignment with the OpenCyberRange design tokens, accessible progress bars, empty/loading/error states, and dark/light/high-contrast verification. Deployed to development and production on 24 November 2026. |
 
-Deliverables: [Release 5.46.1 deliverables](RELEASE-5.46.1-DELIVERABLES.md).
+Deliverables: [Release 5.46.1 deliverables](archive/release-deliverables/RELEASE-5.46.1-DELIVERABLES.md).
 
 ## Release 5.46.0
 
@@ -1059,7 +1059,7 @@ Deliverables: [Release 5.46.1 deliverables](RELEASE-5.46.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.46.0` | SWOCTS Cyber Range Release 5.46.0 | Signed annotated tag: the `ocr-labd` host-agent spike, the first-party aggregated Threat Awareness panel with ADR 0008, the restore-drift gate, the weekly dependency-currency report, the 25 seeded legacy contract drafts, and the `psycopg 3.3.9` / `redis 8.2.0` patch bump. Deployed to development and production on 24 November 2026. |
 
-Deliverables: [Release 5.46.0 deliverables](RELEASE-5.46.0-DELIVERABLES.md).
+Deliverables: [Release 5.46.0 deliverables](archive/release-deliverables/RELEASE-5.46.0-DELIVERABLES.md).
 
 ## Release 5.45.0
 
@@ -1067,7 +1067,7 @@ Deliverables: [Release 5.46.0 deliverables](RELEASE-5.46.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.45.0` | SWOCTS Cyber Range Release 5.45.0 | Signed annotated tag: database schema alignment with migrations `0063`-`0065`, removal of 24 redundant `id` index declarations, the 10 missing FK indexes, WebSocket ticket table ownership, legacy Kali column removal, descending index alignment, and the Docker host-isolation ADR and Alembic drift inventory. Deployed to development and production on 24 November 2026; post-deploy backup and restore drill passed. |
 
-Deliverables: [Release 5.45.0 deliverables](RELEASE-5.45.0-DELIVERABLES.md).
+Deliverables: [Release 5.45.0 deliverables](archive/release-deliverables/RELEASE-5.45.0-DELIVERABLES.md).
 
 ## Release 5.44.0
 
@@ -1075,7 +1075,7 @@ Deliverables: [Release 5.45.0 deliverables](RELEASE-5.45.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.44.0` | SWOCTS Cyber Range Release 5.44.0 | Signed annotated tag: shared login-failure throttling through Valkey/Redis with a bounded memory fallback, cross-tenant admin scoping regression tests, and the Alembic autogenerate guard with the baseline drift guide. Deployed to development and production on 24 November 2026; post-deploy backup and restore drill passed. |
 
-Deliverables: [Release 5.44.0 deliverables](RELEASE-5.44.0-DELIVERABLES.md).
+Deliverables: [Release 5.44.0 deliverables](archive/release-deliverables/RELEASE-5.44.0-DELIVERABLES.md).
 
 ## Release 5.43.1
 
@@ -1083,7 +1083,7 @@ Deliverables: [Release 5.44.0 deliverables](RELEASE-5.44.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.43.1` | SWOCTS Cyber Range Release 5.43.1 | Signed annotated tag: patch that makes the in-place deploy and installer run the pinned `ocr-lab/netprobe:1.0` helper build by path with bash, and marks the build script executable. Deployed to development and production on 24 November 2026; post-deploy backup and restore drill passed. |
 
-Deliverables: [Release 5.43.1 deliverables](RELEASE-5.43.1-DELIVERABLES.md).
+Deliverables: [Release 5.43.1 deliverables](archive/release-deliverables/RELEASE-5.43.1-DELIVERABLES.md).
 
 ## Release 5.43.0
 
@@ -1091,7 +1091,7 @@ Deliverables: [Release 5.43.1 deliverables](RELEASE-5.43.1-DELIVERABLES.md).
 |---|---|---|
 | `v5.43.0` | SWOCTS Cyber Range Release 5.43.0 | Signed annotated tag: FastAPI 0.165.0, SQLAlchemy 2.1.9, Pydantic 2.14.4, and pydantic-settings 2.16.3, plus the pinned `ocr-lab/netprobe:1.0` helper image that removes runtime package installation from the privileged network helpers. Deployed to development and production; superseded by 5.43.1 for the helper build path. |
 
-Deliverables: [Release 5.43.0 deliverables](RELEASE-5.43.0-DELIVERABLES.md).
+Deliverables: [Release 5.43.0 deliverables](archive/release-deliverables/RELEASE-5.43.0-DELIVERABLES.md).
 
 ## Release 5.42.0
 
@@ -1099,7 +1099,7 @@ Deliverables: [Release 5.43.0 deliverables](RELEASE-5.43.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.42.0` | SWOCTS Cyber Range Release 5.42.0 | Signed annotated tag: learner-visible competency contract status on exercises and My Evidence, the signed-review export manifest and offline gate, the workbook cookie fix, security hardening for run state, Fernet keys, and topology input, and migrations `0061` and `0062` for index hygiene. Deployed to development and production on 24 November 2026; post-deploy backup and restore drill passed. |
 
-Deliverables: [Release 5.42.0 deliverables](RELEASE-5.42.0-DELIVERABLES.md).
+Deliverables: [Release 5.42.0 deliverables](archive/release-deliverables/RELEASE-5.42.0-DELIVERABLES.md).
 
 ## Release 5.41.0
 
@@ -1107,7 +1107,7 @@ Deliverables: [Release 5.42.0 deliverables](RELEASE-5.42.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.41.0` | SWOCTS Cyber Range Release 5.41.0 | Signed annotated tag: the instructor contract-review dashboard with sign-off and a 6/12/24-month review cycle, the competency catalogue endpoint, evidence-review analytics and decision-flow corrections, lab framing and console fixes, and migration `0060_competency_reviews`. Deployed to development and production on 24 November 2026; post-deploy backup and restore drill passed. |
 
-Deliverables: [Release 5.41.0 deliverables](RELEASE-5.41.0-DELIVERABLES.md).
+Deliverables: [Release 5.41.0 deliverables](archive/release-deliverables/RELEASE-5.41.0-DELIVERABLES.md).
 
 ## Release 5.40.0
 
@@ -1115,7 +1115,7 @@ Deliverables: [Release 5.41.0 deliverables](RELEASE-5.41.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.40.0` | SWOCTS Cyber Range Release 5.40.0 | Signed annotated tag: Release 6 object coverage audit, quiz competency mappings, learner-visible unmeasured rule, competency review packets, and the deterministic Capstone Builder with saved plans, versioning, and approval. Includes migration `0059_capstone_plans`. Deployed to development and production on 24 November 2026; post-deploy backup and restore drill passed. |
 
-Deliverables: [Release 5.40.0 deliverables](RELEASE-5.40.0-DELIVERABLES.md).
+Deliverables: [Release 5.40.0 deliverables](archive/release-deliverables/RELEASE-5.40.0-DELIVERABLES.md).
 
 ## Release 5.39.0
 
@@ -1123,7 +1123,7 @@ Deliverables: [Release 5.40.0 deliverables](RELEASE-5.40.0-DELIVERABLES.md).
 |---|---|---|
 | `v5.39.0` | SWOCTS Cyber Range Release 5.39.0 | Signed annotated tag: evidence appeals, learner journeys and the eight traditions, the Cyber Legacy contribution ledger and recognition, the Living Archive, standalone certification practice, and the expanded evidence operations summary. Includes migrations `0054`-`0058` and 158 reviewed question-bank items. Deployed to development and production on 24 November 2026; post-deploy backup, restore drill, and smoke tests passed. |
 
-Deliverables: [Release 5.39.0 deliverables](RELEASE-5.39.0-DELIVERABLES.md).
+Deliverables: [Release 5.39.0 deliverables](archive/release-deliverables/RELEASE-5.39.0-DELIVERABLES.md).
 
 ## Release 5.38.0
 

@@ -105,8 +105,8 @@
   </div>
 </div>
 
-<div v-if="backupsLoading" class="empty-state">Loading snapshots...</div>
-<div v-else-if="backups.length === 0" class="empty-state">No snapshots available. Click "Create Snapshot" to create your first backup.</div>
+<EmptyState v-if="backupsLoading">Loading snapshots...</EmptyState>
+<EmptyState v-else-if="backups.length === 0">No snapshots available. Click "Create Snapshot" to create your first backup.</EmptyState>
 <div v-else class="table-container">
   <table class="data-table data-table--compact">
     <thead>
@@ -168,6 +168,8 @@ import api from '../api/axios'
 import { parseApiError } from '../utils/apiErrors'
 import { downloadBlob } from '../utils/download'
 import { formatDate } from '../utils/timezone'
+
+import EmptyState from './ui/EmptyState.vue'
 
 const emit = defineEmits(['notify', 'refresh-health'])
 
@@ -438,13 +440,6 @@ onMounted(() => {
   margin-bottom: 1.25rem;
   line-height: 1.5;
 }
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  font-size: 0.9rem;
-}
-
 .panel-section {
   margin-bottom: 1.5rem;
 }

@@ -86,7 +86,7 @@
         <p v-if="overviewStudentId" class="overview-note">
           Showing the selected learner's own progress in this course. Other learners are not included.
         </p>
-        <div v-if="overviewLoading && !overview" class="empty-state">Loading overview...</div>
+        <EmptyState v-if="overviewLoading && !overview" variant="tight" space-paragraphs>Loading overview...</EmptyState>
         <template v-else-if="overview">
           <div class="overview-grid">
             <article v-for="card in overviewCards" :key="card.key" class="overview-card">
@@ -156,7 +156,7 @@
               </tbody>
             </table>
           </div>
-          <div v-else class="empty-state">No courses are assigned to you yet.</div>
+          <EmptyState v-else variant="tight" space-paragraphs>No courses are assigned to you yet.</EmptyState>
         </template>
       </div>
     </div>
@@ -169,9 +169,9 @@
         </div>
 
         <div v-if="coursesLoading" class="loading">Loading courses...</div>
-        <div v-else-if="courses.length === 0" class="empty-state">
+        <EmptyState v-else-if="courses.length === 0" variant="tight" space-paragraphs>
           <p>No courses assigned yet. Contact your administrator to create a course.</p>
-        </div>
+        </EmptyState>
         <template v-else-if="courses.length > 0">
           <!-- Course Filter & Sort Controls -->
           <div class="course-controls" style="margin-top: 0.75rem">
@@ -269,9 +269,9 @@
             </div>
           </div>
         </div>
-        <div v-else-if="courses.length > 0 && sortedFilteredCourses.length === 0" class="empty-state">
+        <EmptyState v-else-if="courses.length > 0 && sortedFilteredCourses.length === 0" variant="tight" space-paragraphs>
           No courses match the current filter.
-        </div>
+        </EmptyState>
 
         <!-- Inline Course Management Panel -->
         <div v-if="managingCourse" class="course-manage-section">
@@ -388,11 +388,11 @@
                   <span class="enroll-user-name">{{ u.username || 'Deleted learner' }}</span>
                   <span class="enroll-user-detail">{{ u.student_id || u.email || '' }}</span>
                 </label>
-                <div v-if="filteredEnrollableUsers.length === 0" class="empty-state">
+                <EmptyState v-if="filteredEnrollableUsers.length === 0" variant="tight" space-paragraphs>
                   No users match "{{ enrollSearch }}"
-                </div>
+                </EmptyState>
               </div>
-              <p v-else class="empty-state">All users are already enrolled.</p>
+              <EmptyState v-else as="p" variant="tight" space-paragraphs>All users are already enrolled.</EmptyState>
             </div>
             <div v-else class="students-note">
               Students are enrolled by an administrator. You can view progress, download reports, and remove students.
@@ -472,7 +472,7 @@
                       <td colspan="4">
                         <div class="student-labs-detail">
                           <div v-if="studentLabDetails[s.id] === 'loading'" class="loading-text">Loading exercise details...</div>
-                          <div v-else-if="studentLabDetails[s.id].length === 0" class="empty-state">No exercises assigned.</div>
+                          <EmptyState v-else-if="studentLabDetails[s.id].length === 0" variant="tight" space-paragraphs>No exercises assigned.</EmptyState>
                           <table v-else class="data-table data-table--nested">
                             <thead>
                               <tr>
@@ -519,7 +519,7 @@
                               <tr v-if="attemptsKey(s.id, lab.lab_id) in studentAttempts" class="attempts-row">
                                 <td colspan="6">
                                   <div v-if="studentAttempts[attemptsKey(s.id, lab.lab_id)] === 'loading'" class="loading-text">Loading attempts...</div>
-                                  <div v-else-if="!studentAttempts[attemptsKey(s.id, lab.lab_id)].length" class="empty-state">No attempts recorded.</div>
+                                  <EmptyState v-else-if="!studentAttempts[attemptsKey(s.id, lab.lab_id)].length" variant="tight" space-paragraphs>No attempts recorded.</EmptyState>
                                   <table v-else class="data-table data-table--nested attempts-table">
                                     <thead>
                                       <tr><th>#</th><th>When</th><th>Gap</th><th>Submitted</th><th>Result</th></tr>
@@ -550,7 +550,7 @@
                 </tbody>
               </table>
             </div>
-            <p v-else class="empty-state">No students enrolled yet.</p>
+            <EmptyState v-else as="p" variant="tight" space-paragraphs>No students enrolled yet.</EmptyState>
           </div>
 
           <!-- Exercises sub-tab -->
@@ -642,7 +642,7 @@
                   </div>
                 </div>
               </div>
-              <p v-else class="empty-state" style="margin-top: 0.5rem;">No exercises assigned yet.</p>
+              <EmptyState v-else as="p" variant="tight" space-paragraphs style="margin-top: 0.5rem;">No exercises assigned yet.</EmptyState>
             </div>
 
             <div class="section-divider"></div>
@@ -678,7 +678,7 @@
                   </div>
                 </div>
               </div>
-              <p v-if="assignLevelKeys.length === 0" class="empty-state" style="margin-top: 0.5rem;">All exercises have been assigned to this course.</p>
+              <EmptyState v-if="assignLevelKeys.length === 0" as="p" variant="tight" space-paragraphs style="margin-top: 0.5rem;">All exercises have been assigned to this course.</EmptyState>
               <button v-else @click="assignSelectedLabs" :disabled="selectedLabIds.length === 0" class="btn btn--success assign-selected-btn">
                 Assign Selected ({{ selectedLabIds.length }})
               </button>
@@ -740,9 +740,9 @@
             </div>
 
             <!-- Assignment cards -->
-            <div v-if="courseAssignments.length === 0 && !showCreateAssignment" class="empty-state">
+            <EmptyState v-if="courseAssignments.length === 0 && !showCreateAssignment" variant="tight" space-paragraphs>
               <p>No assignments yet. Create one to group exercises with due dates.</p>
-            </div>
+            </EmptyState>
             <div v-for="(asn, asnIdx) in courseAssignments" :key="asn.id"
                  class="assignment-card"
                  :class="{ 'assignment-card--expanded': expandedAssignment === asn.id, 'assignment-card--dragging': dragIndex === asnIdx, 'assignment-card--drag-over': dragOverIndex === asnIdx }"
@@ -873,10 +873,10 @@
 
           <!-- Reports sub-tab -->
           <div v-if="courseManageTab === 'reports'" class="sub-tab-content">
-            <div v-if="reportCatalogLoading" class="empty-state">Loading the report library...</div>
-            <div v-else-if="reportCatalogError" class="empty-state empty-state--error" role="alert">
+            <EmptyState v-if="reportCatalogLoading" variant="tight" space-paragraphs>Loading the report library...</EmptyState>
+            <EmptyState v-else-if="reportCatalogError" variant="tight" space-paragraphs role="alert">
               {{ reportCatalogError }}
-            </div>
+            </EmptyState>
             <template v-else>
               <section v-for="group in reportGroups" :key="group.name" class="report-group">
                 <h4 class="report-group__title">{{ group.name }}</h4>
@@ -976,9 +976,9 @@
             </p>
             <p v-if="reviewsLoading" class="loading-text">Loading review requests...</p>
             <p v-else-if="reviewsError" class="form-error" role="alert">{{ reviewsError }}</p>
-            <div v-else-if="!courseReviews.length" class="empty-state">
+            <EmptyState v-else-if="!courseReviews.length" variant="tight" space-paragraphs>
               No pending review requests.
-            </div>
+            </EmptyState>
             <div v-else class="table-container">
               <table class="data-table">
                 <thead>
@@ -1052,9 +1052,9 @@
     <!-- MY EXERCISES TAB -->
     <div v-if="activeTab === 'labs'" class="tab-content">
       <div v-if="labsLoading" class="loading">Loading exercises...</div>
-      <div v-else-if="labs.length === 0" class="empty-state">
+      <EmptyState v-else-if="labs.length === 0" variant="tight" space-paragraphs>
         <p>No exercises available. Contact an administrator to add exercises to the platform.</p>
-      </div>
+      </EmptyState>
       <div v-else class="catalog-layout">
 
         <!-- LEFT: Topic Sidebar -->
@@ -1590,6 +1590,7 @@ import { ref, computed, onMounted, watch, nextTick, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import axios from '../api/axios'
 import PrivacyText from '../components/PrivacyText.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
 import PeriodFilter from '../components/PeriodFilter.vue'
 import AuditHistory from '../components/AuditHistory.vue'
@@ -5017,9 +5018,6 @@ onUnmounted(() => {
 
 /* States */
 .loading { text-align: center; padding: 3rem; color: var(--text-muted); }
-.empty-state { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; }
-.empty-state p { margin-bottom: 0.5rem; }
-
 /* Inline rename */
 .form-input--inline {
   flex: 1;

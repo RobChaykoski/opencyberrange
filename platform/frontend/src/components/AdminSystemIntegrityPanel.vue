@@ -1,9 +1,9 @@
 <template>
 <div class="panel-header">
   <h3 class="section-title">Data integrity</h3>
-  <button @click="fetchDataIntegrity" :disabled="dataIntegrityLoading" class="btn btn--secondary btn--sm">
+  <BaseButton variant="secondary" size="md" :disabled="dataIntegrityLoading" @click="fetchDataIntegrity">
     {{ dataIntegrityLoading ? 'Checking...' : 'Refresh' }}
-  </button>
+  </BaseButton>
 </div>
 <p class="section-desc">
   The append-only ledger records application writes to
@@ -30,12 +30,12 @@
   </p>
 </div>
 
-<div v-if="dataIntegrityLoading && !dataIntegrity" class="empty-state">
+<EmptyState v-if="dataIntegrityLoading && !dataIntegrity">
   Checking the integrity ledger...
-</div>
-<div v-else-if="dataIntegrityError" class="empty-state empty-state--error" role="alert">
+</EmptyState>
+<EmptyState v-else-if="dataIntegrityError" variant="error" role="alert">
   {{ dataIntegrityError }}
-</div>
+</EmptyState>
 <template v-else-if="dataIntegrity">
   <div
     class="integrity-summary"
@@ -158,13 +158,14 @@
                   />
                   <span>I confirm this review is accurate and within my authority.</span>
                 </label>
-                <button
+                <BaseButton
                   type="submit"
-                  class="btn btn--secondary btn--xs"
+                  variant="secondary"
+                  size="md"
                   :disabled="reviewSaving === reviewKey(row)"
                 >
                   {{ reviewSaving === reviewKey(row) ? 'Recording...' : 'Record review' }}
-                </button>
+                </BaseButton>
               </form>
             </td>
           </tr>
@@ -172,7 +173,7 @@
       </table>
     </div>
     <p v-if="reviewMessage" class="success-message" role="status">{{ reviewMessage }}</p>
-    <p v-if="reviewError" class="error-message" role="alert">{{ reviewError }}</p>
+    <Alert v-if="reviewError">{{ reviewError }}</Alert>
   </div>
 
   <div class="integrity-schedule">
@@ -204,6 +205,10 @@ import { onMounted, reactive, ref } from 'vue'
 
 import axios from '../api/axios'
 import { formatDate } from '../utils/timezone'
+
+import Alert from './ui/Alert.vue'
+import BaseButton from './ui/BaseButton.vue'
+import EmptyState from './ui/EmptyState.vue'
 
 const dataIntegrity = ref(null)
 const dataIntegrityLoading = ref(false)
@@ -589,19 +594,6 @@ onMounted(fetchDataIntegrity)
   margin-bottom: 1.25rem;
   line-height: 1.5;
 }
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.625rem 1rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  border-radius: 6px;
-  border: none;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
 .btn--secondary {
   background: var(--bg-tertiary);
   color: var(--text-primary);
@@ -621,27 +613,6 @@ onMounted(fetchDataIntegrity)
 .btn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-}
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 3rem;
-  color: var(--text-muted);
-}
-.empty-state {
-  text-align: center;
-  padding: 3rem;
-  color: var(--text-muted);
-}
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  font-size: 0.9rem;
-}
-.empty-state--error {
-  color: var(--danger);
 }
 .form-input {
   background: var(--bg-secondary);

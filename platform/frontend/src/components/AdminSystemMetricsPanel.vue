@@ -17,7 +17,7 @@
   </div>
 </div>
 <p v-if="metricsError" class="form-error" role="alert">{{ metricsError }}</p>
-<div v-if="metricsLoading && !systemMetrics" class="empty-state">Loading metrics...</div>
+<EmptyState v-if="metricsLoading && !systemMetrics">Loading metrics...</EmptyState>
 <template v-else-if="systemMetrics">
   <div class="metrics-grid">
     <article v-for="card in metricCards" :key="card.key" class="metric-card">
@@ -50,6 +50,8 @@
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 
 import api from '../api/axios'
+
+import EmptyState from './ui/EmptyState.vue'
 
 const systemMetrics = ref(null)
 const metricsLoading = ref(false)
@@ -213,12 +215,6 @@ onUnmounted(() => {
   color: var(--text-muted);
   margin-bottom: 1.25rem;
   line-height: 1.5;
-}
-.empty-state {
-  color: var(--text-muted);
-  text-align: center;
-  padding: 2rem;
-  font-size: 0.9rem;
 }
 .metrics-actions {
   display: flex;

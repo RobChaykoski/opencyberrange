@@ -25,18 +25,16 @@
             />
           </label>
           <div class="confirm__actions">
-            <button ref="cancelButton" type="button" class="btn btn--secondary" @click="cancel">
+            <BaseButton ref="cancelButton" variant="secondary" @click="cancel">
               {{ cancelLabel }}
-            </button>
-            <button
-              type="button"
-              class="btn"
-              :class="danger ? 'btn--danger' : 'btn--primary'"
+            </BaseButton>
+            <BaseButton
+              :variant="danger ? 'danger' : 'primary'"
               :disabled="busy || !canConfirm"
               @click="$emit('confirm')"
             >
               {{ busy ? busyLabel : confirmLabel }}
-            </button>
+            </BaseButton>
           </div>
         </div>
       </div>
@@ -46,6 +44,8 @@
 
 <script setup>
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+
+import BaseButton from './ui/BaseButton.vue'
 
 const props = defineProps({
   open: { type: Boolean, default: false },

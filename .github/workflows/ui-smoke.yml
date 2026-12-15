@@ -46,7 +46,7 @@ jobs:
             echo "UI smoke skipped: set UI_SMOKE_TOKEN or UI_SMOKE_USERNAME / UI_SMOKE_PASSWORD."
             exit 0
           fi
-          npm install --no-save playwright
+          npm install --no-save playwright axe-core
           npx playwright install --with-deps "$UI_BROWSER"
           node scripts/ui-smoke.mjs
 

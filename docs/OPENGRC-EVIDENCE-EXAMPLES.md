@@ -127,6 +127,44 @@ A tabletop's after-action report maps naturally to OpenGRC remediation tasks.
 Owners are roles, not names. Dates are ISO. The actions are proposals; OpenGRC
 remains where they are accepted, assigned, and tracked.
 
+## Example 4 — artifact registry evidence for secure development
+
+Maps registry scan and quarantine decisions to a secure-development control.
+Use repository keys, artifact names, versions, and hashes; never include learner
+or submitter identities.
+
+```json
+{
+  "schema": "ocr.artifact-registry-evidence/1",
+  "period": {"start": "2026-12-01", "end": "2026-12-15"},
+  "control": {
+    "framework": "SMALLBIZ",
+    "id": "SMALLBIZ-07",
+    "title": "Secure Software Development"
+  },
+  "registry": {
+    "tool": "artifact-keeper",
+    "version": "1.13.1",
+    "repositories": ["pypi-local", "pypi-all", "docker-proxy"]
+  },
+  "aggregate": {
+    "artifacts_scanned": 18,
+    "quarantined": 2,
+    "unsigned_releases": 0,
+    "policy_failures": 1
+  },
+  "artifacts": [
+    {"name": "acme-utils", "version": "1.4.0", "sha256": "sha256:...", "scan_grade": "A", "policy": "pass"},
+    {"name": "acme-utilz", "version": "1.4.1", "sha256": "sha256:...", "scan_grade": "F", "policy": "quarantined"}
+  ],
+  "generated_at": "2026-12-15T18:00:00Z"
+}
+```
+
+`quarantined` counts artifacts the policy blocked, not findings. Scan grades and
+policy decisions are artifact-level evidence for the control; they do not prove
+the control operates for every release.
+
 ## Framework mapping examples
 
 | Training evidence | Typical control | Caveat |

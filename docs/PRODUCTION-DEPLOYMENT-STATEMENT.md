@@ -716,7 +716,7 @@ from `OCR_INSTANCE_NODE`.
 ## 5.65.10 deployment verification
 
 Production and development. A boot-recovery and instance-identity release. See
-[Release 5.65.10 deliverables](RELEASE-5.65.10-DELIVERABLES.md).
+[Release 5.65.10 deliverables](archive/release-deliverables/RELEASE-5.65.10-DELIVERABLES.md).
 
 | Check | Result |
 |---|---|

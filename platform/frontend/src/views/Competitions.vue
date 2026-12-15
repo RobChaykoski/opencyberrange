@@ -212,13 +212,13 @@
 
     <div v-if="loading" class="muted-note">Loading events...</div>
 
-    <div v-else-if="!competitions.length" class="empty-state">
-      <TrophyIcon class="empty-state__icon" />
-      <p class="empty-state__title">No events yet.</p>
-      <p class="empty-state__hint">
+    <EmptyState v-else-if="!competitions.length" variant="card-page">
+      <template #icon><TrophyIcon class="empty-state__icon" /></template>
+      <template #title>No events yet.</template>
+      <template #hint>
         {{ isInstructor ? 'Create a short event for your learners.' : 'Check back when an instructor opens an event.' }}
-      </p>
-    </div>
+      </template>
+    </EmptyState>
 
     <div v-else class="competitions-layout">
       <section class="competition-list" aria-label="Events">
@@ -422,6 +422,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
 import TrophyIcon from '../components/icons/TrophyIcon.vue'
 import ClockIcon from '../components/icons/ClockIcon.vue'
+import EmptyState from '../components/ui/EmptyState.vue'
 import SponsorShowcase from '../components/SponsorShowcase.vue'
 import CommunityEventsCalendar from '../components/CommunityEventsCalendar.vue'
 import { COMMUNITY_EVENTS, COMMUNITY_EVENT_SOURCES, mergeCommunityEvents } from '../data/communityEvents'
@@ -1582,36 +1583,6 @@ onMounted(async () => {
   margin: 0;
   color: var(--text-muted);
   font-size: 0.78rem;
-}
-
-.empty-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 3rem 1rem;
-  text-align: center;
-  color: var(--text-secondary);
-}
-
-.empty-state__icon {
-  width: 36px;
-  height: 36px;
-  margin-bottom: 0.35rem;
-  color: var(--text-muted);
-}
-
-.empty-state__title {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.empty-state__hint {
-  margin: 0;
-  font-size: 0.74rem;
-  color: var(--text-muted);
 }
 
 .error-card {
