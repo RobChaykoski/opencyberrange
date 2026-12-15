@@ -38,7 +38,8 @@ services:
       FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
       FORGEJO__oauth2__ENABLED: "true"
       FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION: "true"
-      FORGEJO__oauth2_client__USERNAME: "preferred_username"
+      # Forgejo 10 accepts nickname, email, or userid (not preferred_username).
+      FORGEJO__oauth2_client__USERNAME: "nickname"
     volumes:
       - /mnt/cache/appdata/forgejo:/data
       - /etc/timezone:/etc/timezone:ro

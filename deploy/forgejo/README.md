@@ -82,13 +82,15 @@ ENABLED = true
 
 [oauth2_client]
 ENABLE_AUTO_REGISTRATION = true
-USERNAME = preferred_username
+USERNAME = nickname
 ```
 
-or with the `FORGEJO__oauth2__ENABLED=true`,
+`USERNAME` accepts `nickname`, `email`, or `userid` in Forgejo 10 (anything
+else logs a warning and falls back to `nickname`). Use the
+`FORGEJO__oauth2__ENABLED=true`,
 `FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION=true` and
-`FORGEJO__oauth2_client__USERNAME=preferred_username` container environment
-variables, then restart the container. `[service] ENABLE_AUTO_REGISTRATION` is
+`FORGEJO__oauth2_client__USERNAME=nickname` container environment variables,
+then restart the container. `[service] ENABLE_AUTO_REGISTRATION` is
 a different setting and does not control OAuth provisioning. Use **Sign in with
 Authentik** on the login page; an unknown Authentik user is created in Forgejo
 on first sign-in. Do not use the local sign-in box to link an Authentik account
