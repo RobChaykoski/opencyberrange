@@ -1,0 +1,48 @@
+# Forgejo on Unraid (Docker Compose Manager / Community Apps).
+#
+# Appdata lives on the SSD cache pool; keep it off the array for fsync-heavy
+# Git operations. Put the reverse proxy (Nginx Proxy Manager / SWAG) in front
+# of port 3000 and publish SSH clone on 2222.
+#
+# Run from the Unraid terminal:
+#   mkdir -p /mnt/user/appdata/forgejo
+#   docker compose -f docker-compose.yml up -d
+
+name: forgejo
+
+services:
+  forgejo:
+    image: codeberg.org/forgejo/forgejo:10
+    container_name: forgejo
+    restart: unless-stopped
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      TZ: "America/Toronto"
+      FORGEJO__server__DOMAIN: "git.swocts.com"
+      FORGEJO__server__ROOT_URL: "https://git.swocts.com/"
+      FORGEJO__server__SSH_DOMAIN: "git.swocts.com"
+      FORGEJO__server__SSH_PORT: "2222"
+      FORGEJO__server__START_SSH_SERVER: "true"
+      FORGEJO__server__LFS_START_SERVER: "true"
+      FORGEJO__database__DB_TYPE: "sqlite3"
+      # First visit completes the setup wizard and writes SECRET_KEY; the lock
+      # is set automatically afterwards. Keep registration disabled.
+      FORGEJO__security__INSTALL_LOCK: "false"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
+      FORGEJO__oauth2__ENABLED: "true"
+    volumes:
+      - /mnt/user/appdata/forgejo:/data
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+    ports:
+      - "3000:3000"
+      - "2222:22"
+    mem_limit: 2g
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:3000/api/healthz >/dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
