@@ -86,6 +86,21 @@ only; ask an administrator for the host); the local training instance is
 [Forgejo deployment kit](../deploy/forgejo/README.md) for the server layout and
 the backup script.
 
+### Forgejo Actions publishing
+
+A Forgejo Actions runner is registered with the dedicated `ak-smoke` label. It
+runs the manually dispatched `.forgejo/workflows/artifact-keeper-smoke.yml`
+workflow, which uploads a small artifact to Artifact Keeper's `generic-local`
+hosted repository and reads it back. Repository configuration:
+
+- variable `AK_URL`: the Artifact Keeper base URL (ask an administrator)
+- secret `AK_TOKEN`: service-account token restricted to `generic-local` and
+  `docker-local` (read/write); rotate it through Artifact Keeper
+
+Artifact Keeper also has a private `docker-local` repository for images built
+by Forgejo Actions. The CI service account (`svc-forgejo-ci`) holds read/write
+permission on `generic-local` and `docker-local` only.
+
 ## Operational notes
 
 - Forgejo runs on Unraid under `/mnt/cache/appdata/forgejo` (SSD cache pool),
@@ -95,5 +110,8 @@ the backup script.
   off the Unraid host and test a restore before relying on it.
 - The reverse proxy is Nginx Proxy Manager; its `git.swocts.com` proxy host
   forwards to the Forgejo host on port 3000.
+- The Forgejo Actions runner runs on the Unraid host under
+  `/mnt/cache/appdata/forgejo-runner` with only the `ak-smoke` label, so it does
+  not pick up GitHub-hosted `ubuntu-latest` jobs from mirrored repositories.
 - Never put real credentials, learner data, or production secrets in a
   repository, a commit message, or a CI variable visible to forks.

@@ -1,0 +1,46 @@
+name: Artifact Keeper publish smoke
+
+on:
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ak-smoke
+    steps:
+      - name: Publish smoke artifact to Artifact Keeper
+        shell: sh
+        env:
+          AK_URL: ${{ vars.AK_URL }}
+          AK_TOKEN: ${{ secrets.AK_TOKEN }}
+        run: |
+          set -eu
+          if [ -z "${AK_URL:-}" ] || [ -z "${AK_TOKEN:-}" ]; then
+            echo "AK_URL variable and AK_TOKEN secret must be configured on the repository" >&2
+            exit 1
+          fi
+          apk add --no-cache curl >/dev/null
+          sha="${GITHUB_SHA:-unknown}"
+          short_sha=$(printf '%s' "$sha" | cut -c1-12)
+          run_id="${GITHUB_RUN_ID:-manual}"
+          artifact="smoke/forgejo-actions-${short_sha}-${run_id}.txt"
+          work=$(mktemp -d)
+          {
+            echo "Published by Forgejo Actions"
+            echo "repository: ${GITHUB_REPOSITORY:-unknown}"
+            echo "workflow: ${GITHUB_WORKFLOW:-artifact-keeper-smoke}"
+            echo "sha: $sha"
+            echo "run: $run_id"
+            echo "date: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } > "$work/body.txt"
+          status=$(curl -sS -k -o "$work/upload.json" -w '%{http_code}' \
+            -X PUT \
+            -H "Authorization: Bearer $AK_TOKEN" \
+            -H "Content-Type: text/plain" \
+            --data-binary @"$work/body.txt" \
+            "$AK_URL/api/v1/repositories/generic-local/artifacts/$artifact")
+          echo "upload status: $status"
+          cat "$work/upload.json"
+          echo
+          [ "$status" = "201" ]
+          curl -sS -k -f -H "Authorization: Bearer $AK_TOKEN" \
+            "$AK_URL/api/v1/repositories/generic-local/artifacts/$artifact"

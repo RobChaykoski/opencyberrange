@@ -122,11 +122,16 @@ database, repositories, attachments, and LFS objects.
 
 ## 5. CI and Artifact Keeper
 
-- Use a separate **act_runner** container for Gitea Actions; do not mount the
-  Unraid Docker socket into Forgejo. Prefer rootless/Kaniko builds.
+- Use a separate **forgejo-runner** container for Forgejo Actions; do not mount
+  the Unraid Docker socket into Forgejo. Give it a dedicated label such as
+  `ak-smoke` so it only runs workflows written for this host, not mirrored
+  GitHub `ubuntu-latest` jobs. Prefer rootless/Kaniko builds.
 - Push built images to `<artifact-keeper-host>:19443/docker-local/<name>:<tag>`
   on Artifact Keeper and let it scan them; do not enable a second registry in
-  Forgejo.
+  Forgejo. The `generic-local` and `docker-local` repositories are reached by
+  repository variable `AK_URL` and secret `AK_TOKEN` (a repo-scoped service
+  account token). The smoke workflow is
+  `.forgejo/workflows/artifact-keeper-smoke.yml`.
 - Pull Python and npm dependencies through the `pypi-proxy` and `npm-proxy`
   repositories.
 - Mirror `opencyberrange` from GitHub with a scheduled `git push --mirror`
