@@ -1,12 +1,12 @@
-# Forgejo on Unraid (Docker Compose Manager / Community Apps).
+# Forgejo on Unraid.
 #
 # Appdata lives on the SSD cache pool; keep it off the array for fsync-heavy
 # Git operations. Put the reverse proxy (Nginx Proxy Manager / SWAG) in front
 # of port 3000 and publish SSH clone on 2222.
 #
-# Run from the Unraid terminal:
-#   mkdir -p /mnt/user/appdata/forgejo
-#   docker compose -f docker-compose.yml up -d
+# Unraid has no Compose plugin by default; either install Docker Compose
+# Manager or run the equivalent `docker run` command. On the deployed host the
+# container is started by /mnt/cache/appdata/forgejo-stack/run.sh.
 
 name: forgejo
 
@@ -21,19 +21,24 @@ services:
       TZ: "America/Toronto"
       FORGEJO__server__DOMAIN: "git.swocts.com"
       FORGEJO__server__ROOT_URL: "https://git.swocts.com/"
-      FORGEJO__server__SSH_DOMAIN: "git.swocts.com"
+      FORGEJO__server__SSH_DOMAIN: "172.16.16.8"
       FORGEJO__server__SSH_PORT: "2222"
-      FORGEJO__server__START_SSH_SERVER: "true"
+      # Use the image's OpenSSH on container port 22 mapped to 2222.
+      FORGEJO__server__START_SSH_SERVER: "false"
+      FORGEJO__server__HTTP_PORT: "3000"
       FORGEJO__server__LFS_START_SERVER: "true"
       FORGEJO__database__DB_TYPE: "sqlite3"
-      # First visit completes the setup wizard and writes SECRET_KEY; the lock
-      # is set automatically afterwards. Keep registration disabled.
+      # First visit completes the setup wizard and writes SECRET_KEY/INTERNAL_TOKEN
+      # to app.ini. For a headless install, set INSTALL_LOCK=true and provide
+      # SECRET_KEY/INTERNAL_TOKEN from your secret store.
       FORGEJO__security__INSTALL_LOCK: "false"
+      # Local registration stays off; OAuth users are provisioned on first login.
       FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__service__ENABLE_AUTO_REGISTRATION: "true"
       FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
       FORGEJO__oauth2__ENABLED: "true"
     volumes:
-      - /mnt/user/appdata/forgejo:/data
+      - /mnt/cache/appdata/forgejo:/data
       - /etc/timezone:/etc/timezone:ro
       - /etc/localtime:/etc/localtime:ro
     ports:

@@ -15,20 +15,26 @@ the registry and scanner; Forgejo is source, reviews, issues, and webhooks.
 
 ## 1. Install
 
-On the Unraid terminal:
+On the Unraid terminal (no Compose plugin is installed on the current host;
+use `docker run` or the **Docker Compose Manager** plugin):
 
 ```bash
-mkdir -p /mnt/user/appdata/forgejo
-# Copy docker-compose.yml from this directory first, then:
+mkdir -p /mnt/cache/appdata/forgejo
+# Copy docker-compose.yml from this directory first, then either use Compose
+# Manager or translate it to a `docker run` script such as
+# /mnt/cache/appdata/forgejo-stack/run.sh on the deployed host.
 docker compose -f docker-compose.yml up -d
 ```
 
-Or create the same stack in the Unraid **Docker Compose Manager** plugin. The
-image is `codeberg.org/forgejo/forgejo:10`; bump the tag deliberately and read
-the release notes first.
+The deployed host keeps the stack in `/mnt/cache/appdata/forgejo-stack/run.sh`
+and data in `/mnt/cache/appdata/forgejo`. The image is
+`codeberg.org/forgejo/forgejo:10`; bump the tag deliberately and read the
+release notes first.
 
 Add the reverse proxy host: `git.swocts.com` → `http://<unraid-ip>:3000`, with
-TLS. Do not expose port 3000 directly to the internet.
+TLS. On the current deployment the reverse proxy is Nginx Proxy Manager at
+`172.16.16.11` (proxy host 64). Do not expose port 3000 directly to the
+internet.
 
 ## 2. First run
 
@@ -50,31 +56,41 @@ rm authentik_oidc.py   # it prints the client secret; keep the output in a secre
 
 The helper creates the `Forgejo` provider and application with callback
 `https://git.swocts.com/user/oauth2/authentik/callback`, issuer
-`https://auth.swocts.com/application/o/forgejo/`.
+`https://auth.swocts.com/application/o/forgejo/`, and the
+`authorization_code`/`refresh_token` grant types. Register the source in
+Forgejo with the CLI (the provider block in `app.ini` is not loaded by
+Forgejo 10 when the source lives in the database):
 
-Add to `/mnt/user/appdata/forgejo/gitea/conf/app.ini` (replace the client
-values with the script output), then restart the container:
-
-```ini
-[oauth2]
-ENABLED = true
-
-[oauth2_client]
-ENABLE_AUTO_REGISTRATION = true
-USERNAME = preferred_username
-UPDATE_AVATAR = true
-ACCOUNT_LINKING = auto
-
-[oauth2_client.authentik]
-PROVIDER = openidConnect
-CLIENT_ID = <client_id>
-CLIENT_SECRET = <client_secret>
-OPENID_CONNECT_URL = https://auth.swocts.com/application/o/forgejo/
-SCOPES = openid profile email
+```bash
+docker exec -u git forgejo forgejo admin auth add-oauth \
+  --name authentik --provider openidConnect \
+  --key <client_id> --secret <client_secret> \
+  --auto-discover-url https://auth.swocts.com/application/o/forgejo/.well-known/openid-configuration \
+  --scopes openid --scopes profile --scopes email \
+  --group-claim-name groups --admin-group swocts-platform-admins
 ```
 
-Sign out and log in with Authentik. Admin elevation is assigned in Forgejo to
-the `swocts` account (or an Authentik group mapped by a later sync job).
+Enable OAuth account creation while keeping local registration off, either in
+`/mnt/cache/appdata/forgejo/gitea/conf/app.ini`:
+
+```ini
+[service]
+DISABLE_REGISTRATION = true
+ENABLE_AUTO_REGISTRATION = true
+
+[oauth2]
+ENABLED = true
+```
+
+or with the `FORGEJO__service__ENABLE_AUTO_REGISTRATION=true` and
+`FORGEJO__oauth2__ENABLED=true` container environment variables, then restart
+the container. Use **Sign in with Authentik** on the login page; an unknown
+Authentik user is created in Forgejo on first sign-in. Do not use the local
+sign-in box to link an Authentik account — that form expects a local Forgejo
+password.
+
+Admin elevation is assigned in Forgejo to the `swocts` account (or via the
+`swocts-platform-admins` Authentik group mapping).
 
 ## 4. Backups
 

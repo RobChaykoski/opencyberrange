@@ -78,6 +78,9 @@ def main() -> None:
             "invalidation_flow": template["invalidation_flow"],
             "signing_key": template["signing_key"],
             "client_type": "confidential",
+            "grant_types": template.get(
+                "grant_types", ["authorization_code", "refresh_token"]
+            ),
             "property_mappings": template["property_mappings"],
             "sub_mode": "user_uuid",
             "redirect_uris": [
