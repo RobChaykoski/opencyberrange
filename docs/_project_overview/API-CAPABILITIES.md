@@ -1,14 +1,14 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-15T06:19:05+00:00.
+Generated from the live FastAPI application on 2026-12-15T06:59:25+00:00.
 
 | Item | Value |
 |---|---|
-| Product | SWOCTS Cyber Range Release 5.65.68 (Powered by OpenCyberRange) |
-| Platform version | `5.65.68` |
+| Product | SWOCTS Cyber Range Release 5.65.69 (Powered by OpenCyberRange) |
+| Platform version | `5.65.69` |
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
-| API version | `5.65.68` |
+| API version | `5.65.69` |
 | Paths | 552 |
 | Operations | 618 |
 | Methods | DELETE 38, GET 323, PATCH 7, POST 216, PUT 34 |
