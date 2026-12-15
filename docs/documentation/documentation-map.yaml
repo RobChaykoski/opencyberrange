@@ -10791,6 +10791,31 @@ documents:
     published: false
     evidence: false
     retention: R5
+- path: docs/archive/release-deliverables/RELEASE-5.65.69-DELIVERABLES.md
+  title: Release 5.65.69 deliverables
+  group: archive
+  doc_type: archive
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: false
+    evidence: false
+    retention: R5
 - path: docs/archive/release-deliverables/RELEASE-5.65.7-DELIVERABLES.md
   title: Release 5.65.7 deliverables
   group: archive

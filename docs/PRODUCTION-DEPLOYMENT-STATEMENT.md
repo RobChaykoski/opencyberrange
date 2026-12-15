@@ -9,6 +9,21 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.69 deployment verification
+
+Production and development. Career GPS 2D charts on the navigation contract.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.69` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.69` on `27b19785` |
+| CI | all 7 triggered gates green on `27b19785` |
+| Rollback | `pre-v5.65.69` backend and frontend images on production |
+| Tests | backend 989 passed / 666 skipped; frontend suite passed including 3 new Career GPS chart tests; lint, a11y, i18n, publication/docs gates passed |
+| Feature | Position map, route chart, and transfer chart render in the learner Profile Career GPS tab with destination/pace controls, unmeasured and consent-off states |
+
 ## 5.65.68 deployment verification
 
 Production and development. Seeds the Non-Terrestrial Systems (`ntn`) track and
