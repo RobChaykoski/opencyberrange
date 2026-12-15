@@ -80,39 +80,68 @@ amara:staff
 The cookie is not a random session identifier. It is a username and role that
 the client can read and change.
 
-### Step 4: Change the role
+### Step 4: Change the role, not the identity
 
-Replace the role with `admin` and encode it again:
+Keep `amara` as the user and change only the role:
+
+```bash
+printf 'amara:admin' | base64
+```
+
+Send the new value:
+
+```bash
+curl -s -H 'Cookie: session=YW1hcmE6YWRtaW4=' \
+  http://identity-auth.lab:8080/admin
+```
+
+### Step 5: Change the identity too
+
+Now change both fields:
 
 ```bash
 printf 'admin:admin' | base64
 ```
-
-The result is a new cookie value. In the browser, edit the `session` cookie. With
-`curl`, send it as a header:
 
 ```bash
 curl -s -H 'Cookie: session=YWRtaW46YWRtaW4=' \
   http://identity-auth.lab:8080/admin
 ```
 
-### Step 5: Recover the token
+Compare the two results.
 
-The admin console should now open. Copy the `OCR{...}` training token into the
-flag box.
+- `amara:admin` tests **privilege escalation**: the same user claims a role
+  they were not granted.
+- `admin:admin` tests **impersonation**: the client invents a different user.
 
-### Step 6: Explain why MFA did not help
+Both cross a trust boundary, but they are different failures. Record which one
+the portal accepted and what that tells you about how it looks up the user and
+the role. The portal's behaviour is the evidence, not the assumption that both
+must work.
+
+### Step 6: Recover the token
+
+If the admin console opens, copy the `OCR{...}` training token into the flag
+box.
+
+### Step 7: Explain why MFA did not help
 
 MFA was checked when the administrator signed in. It was **not** checked when a
 request arrived with a cookie claiming to be an administrator. The server
 trusted the claim. That is the core failure.
 
+MFA cannot compensate for a session whose integrity or authorization is broken.
+A secure design binds the authentication assurance to a trustworthy session and
+enforces authorization on the server for every request. Sensitive actions may
+also require step-up authentication or re-authentication.
+
 ## Which of These Are Problems?
 
-Compare the two session values you have seen:
+Compare the session values you have seen:
 
 ```text
-staff:staff
+amara:staff
+amara:admin
 admin:admin
 ```
 
@@ -142,6 +171,20 @@ authorization check on every request.
     edit the role, the server does not check a session record, the format is
     guessable, and there is no integrity validation.
 
+## Cookie Attributes Limit Different Threats
+
+The missing attributes are separate controls, not one control:
+
+| Attribute | What it limits | What it does not stop |
+|---|---|---|
+| `HttpOnly` | JavaScript reading the cookie through `document.cookie` | Replay by anyone who already has a copy of the value |
+| `Secure` | Sending the cookie over plain HTTP | Replay over HTTPS with a stolen value |
+| `SameSite` | Sending the cookie on cross-site requests, which helps against CSRF | Replay from the same site or by a client that already holds the cookie |
+
+None of them makes a stolen or forged session value trustworthy. They reduce
+exposure; a server-side session record and an authorization check are what make
+the session meaningful.
+
 ## What Just Happened?
 
 - The session cookie contained authorization data, not just an identifier.
@@ -167,6 +210,39 @@ Use `curl` for the whole flow. The login request prints the cookie; the admin
 request accepts the forged value. You can decode and encode Base64 with
 `base64 -d` and `base64`, or with CyberChef's **From Base64** and **To Base64**
 operations.
+
+## Investigate Password Storage
+
+The portal's password table is synthetic. Compare these three records:
+
+| Record | Stored value | Salt | Algorithm |
+|---|---|---|---|
+| A | `5f4dcc3b5aa765d61d8327deb882cf99` | none | MD5 |
+| B | `9f2c...` (same password as C, different output) | `amara-2026` | bcrypt |
+| C | `41d8...` (same password as B, different output) | `rowan-2026` | bcrypt |
+
+Answer:
+
+1. Why do B and C have different values for the same password?
+2. Why is record A fast to attack even if the password is long?
+3. What does a unique salt prevent, and what does it not prevent?
+4. Why does the work factor matter for bcrypt, scrypt, or Argon2id?
+5. What would you change first in a table that still uses MD5?
+
+A salt makes precomputed tables and identical-password comparisons useless. It
+does not make a fast hash suitable; the algorithm and work factor must also be
+appropriate.
+
+## Prove the Fix
+
+A fix is only demonstrated when you can show it rejects the attack and keeps the
+legitimate path working. Write these checks:
+
+- the legitimate `amara` session still reaches the staff pages;
+- `amara:admin` is rejected;
+- `admin:admin` is rejected;
+- the server looks up the role from its own record, not from the cookie;
+- a sensitive admin action requires a fresh authorization check.
 
 ## Analysis Questions
 

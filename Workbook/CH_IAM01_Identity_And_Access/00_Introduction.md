@@ -13,13 +13,14 @@ Identity is the control plane for almost everything else. If an attacker can
 become another user, borrow a session, or reuse a leaver's token, the rest of
 the security stack may never see a break-in.
 
-This short course covers three parts of identity and access management:
+This short course covers four parts of identity and access management:
 
 | Lab | Theme | What you will do |
 |---|---|---|
 | 1 | Secure authentication | Decode a session cookie, forge an admin session, and explain the fixes |
 | 2 | OAuth and OpenID Connect | Send an authorization code to the wrong callback and read a victim profile |
 | 3 | Identity lifecycle | Review a directory, find a leaver's active token, and write the offboarding fix |
+| 4 | Non-human identity | Find a leaked service token in debug logs, replay it, and redesign the workload's credentials |
 
 You do **not** need prior identity experience. You do need to be comfortable
 opening a browser's developer tools or running a short `curl` command. Each lab
@@ -33,6 +34,21 @@ offers both paths.
   session handling, MFA, federation, token validation, and offboarding.
 - **For everyone:** the person who leaves an organisation is still in the
   directory until someone removes them.
+
+## What you will be able to do
+
+By the end of IAM01 you should be able to:
+
+- distinguish authentication, authorization, and session management;
+- identify an insecure session design and explain how it can bypass authorization;
+- explain what MFA does and does not protect;
+- identify unsafe OAuth redirect configurations;
+- explain how `state` and PKCE protect an authorization flow;
+- identify invalid or untrusted identity tokens;
+- recommend identity lifecycle controls for people and workloads;
+- recommend fixes and describe how you would prove they work.
+
+Each outcome maps to an activity and to evidence you record in the labs.
 
 ## The three questions to keep asking
 
@@ -55,6 +71,20 @@ claims to be an administrator.
 - Never use a real session cookie, API token, or password in a lab.
 - If you find a real secret outside the lab, stop and tell your instructor.
 
+## Preparation (about 10 minutes)
+
+If any of these are new, review them before starting:
+
+- an HTTP request and response, including methods and status codes;
+- cookies and the `Set-Cookie` header;
+- URL query parameters and percent-encoding;
+- HTTP redirects (`3xx`) and the `Location` header;
+- JSON objects and arrays;
+- bearer tokens and the `Authorization: Bearer` header.
+
+The first lab shows each one in context. You do not need to memorise them
+first.
+
 ## How to work
 
 1. **Read** the scenario and the goal.
@@ -70,4 +100,5 @@ Using hints is allowed. The first hint is a starting point, not a penalty.
 - [Secure Authentication](01_Secure_Authentication.md)
 - [OAuth and OpenID Connect](02_OAuth_OIDC.md)
 - [Identity Lifecycle](03_Identity_Lifecycle.md)
+- [Non-Human Identity](04_NHI_Token_Leak.md)
 - [Chapter Review](05_Chapter_Review.md)

@@ -19,9 +19,10 @@ A community centre has started using **Community ID**, a fictional single
 sign-on provider, for a new volunteer portal. The portal team registered the
 client in a hurry.
 
-The client accepts any redirect URI, does not require a `state` value, and does
-not use PKCE. Your job is to see where the authorization code can be delivered,
-exchange it for an access token, and read the victim's profile.
+The client accepts any redirect URI, includes a predictable `state` value, and
+does not validate that the returned `state` belongs to the request it started.
+It also does not use PKCE. Your job is to see where the authorization code can
+be delivered, exchange it for an access token, and read the victim's profile.
 
 ## Background
 
@@ -63,8 +64,9 @@ Choose **Continue**. Look at the address bar. The provider URL contains:
 &state=demo-state
 ```
 
-The debug panel on the page shows that the client accepts any `redirect_uri`
-and does not require `state` or PKCE.
+The debug panel on the page shows that the client accepts any `redirect_uri`,
+sends a fixed `state` value, does not check the returned value, and does not use
+PKCE.
 
 ### Step 2: Change the callback
 
@@ -88,8 +90,9 @@ allowlist.
 The attacker page receives a code and displays it. The code was issued for the
 victim, `amara`, but delivered to a callback the client did not intend to trust.
 
-This is the core failure: the provider trusted the client's redirect URI, and
-the client never tied the callback to its original request with `state`.
+This is the core failure: the provider trusted the client's redirect URI. The
+client also sent a `state` value but never checked that the callback carried the
+value it expected for this request.
 
 ### Step 4: Exchange the code
 
@@ -117,15 +120,54 @@ http://identity-oauth.lab:8080/me?access_token=ACCESS-TOKEN-amara-7f3a
 The profile contains the training token. Copy the `OCR{...}` value into the flag
 box.
 
+!!! warning "A token in a URL is not a safe transport"
+    This lab deliberately accepts `?access_token=...` so the failure is easy to
+    see. Real clients must not put tokens in URLs: URLs land in browser history,
+    proxy and server logs, `Referer` headers, and screenshots. Use the
+    `Authorization: Bearer` header instead:
+
+    ```bash
+    curl -s -H 'Authorization: Bearer ACCESS-TOKEN-amara-7f3a' \
+      http://identity-oauth.lab:8080/me
+    ```
+
+    The header keeps the credential out of the URL. It does not make a stolen
+    token safe; short lifetimes, audience restriction, and proof-of-possession
+    still matter.
+
 ### Step 6: Name the missing controls
 
 The flow succeeded because:
 
 - the provider accepted an unregistered redirect URI;
-- the client did not send or verify a `state` value;
+- the client sent a predictable `state` value and did not verify the returned
+  value;
 - the client did not use PKCE;
 - the code was not bound tightly to the client and callback;
 - the access token was accepted without a client-session check.
+
+## Isolate the Failures
+
+The full attack combines several weaknesses. Run each experiment separately so
+you can name the control that failed rather than treating every weakness as
+interchangeable.
+
+| Experiment | Change | Expected observation | Control that failed |
+|---|---|---|---|
+| A | Send the same request with a registered callback and then with the attacker callback | The provider sends a code to the attacker callback | Redirect URI allowlist |
+| B | Intercept a code and redeem it without the PKCE verifier | The token endpoint accepts a code it should reject | PKCE and code binding |
+| C | Send a callback with a different `state` value | The client accepts a callback it did not initiate | State validation |
+
+For each experiment, record:
+
+1. the request you sent;
+2. the component that made the decision;
+3. the missing or failed control;
+4. the security consequence.
+
+Experiment A does not require a missing `state`. Experiment B does not replace
+redirect URI validation. Experiment C is not fixed by PKCE. Keeping them
+separate is the point.
 
 ## ID Token Validation
 
@@ -146,6 +188,32 @@ A token can be validly signed and still be wrong for this client. Signature
 verification is necessary but not sufficient. Check `iss`, `aud`, `exp`, and
 `nonce` on every login.
 
+### Guided validation exercise
+
+Four synthetic ID tokens are shown by claim only. For each, decide whether the
+client must accept or reject it, and name the check that decides.
+
+| Token | `iss` | `aud` | `exp` | `nonce` | Signature |
+|---|---|---|---|---|---|
+| 1 | Community ID | `community-portal` | in 5 minutes | matches the request | valid, trusted key |
+| 2 | Community ID | `community-portal` | 10 minutes ago | matches the request | valid, trusted key |
+| 3 | Community ID | `another-client` | in 5 minutes | matches the request | valid, trusted key |
+| 4 | Community ID | `community-portal` | in 5 minutes | matches the request | valid, unknown key |
+
+Expected: token 1 is accepted; token 2 fails `exp`; token 3 fails `aud`; token 4
+fails signature verification against the issuer's published keys.
+
+Signature verification means:
+
+1. read the `kid` from the token header;
+2. fetch the issuer's JWKS over HTTPS and select that key;
+3. reject an unexpected algorithm, including `none`;
+4. verify the signature before reading any claim;
+5. then apply the `iss`, `aud`, `exp`, `iat`, and `nonce` checks.
+
+Never accept a key embedded in the token, and never skip verification because
+the payload "looks right".
+
 ## Concept Check
 
 ??? question "Which claim binds the ID token to this client?"
@@ -163,7 +231,7 @@ verification is necessary but not sufficient. Check `iss`, `aud`, `exp`, and
 | Problem | Fix |
 |---|---|
 | Any redirect URI accepted | Register an exact allowlist and reject everything else, including lookalike hosts and open redirects |
-| No request binding | Send a random `state` value and verify it on the callback |
+| Predictable or unchecked `state` | Generate a random, single-use `state` value and verify it on the callback |
 | Public client code theft | Use PKCE (`code_challenge` / `code_verifier`) |
 | Reusable codes | Make codes short-lived and one-time, and bind them to the client |
 | Token misuse | Validate issuer, audience, expiry, and scope; keep tokens out of URLs and scripts |
@@ -183,6 +251,10 @@ curl -s 'http://identity-oauth.lab:8080/token?code=AUTH-CODE-7f3a&client_id=comm
 
 # Read the profile
 curl -s 'http://identity-oauth.lab:8080/me?access_token=ACCESS-TOKEN-amara-7f3a'
+
+# Prefer the header in any real client
+curl -s -H 'Authorization: Bearer ACCESS-TOKEN-amara-7f3a' \
+  http://identity-oauth.lab:8080/me
 ```
 
 ## Analysis Questions
@@ -204,6 +276,12 @@ bind?**
 **7. Why is `nonce` needed when `state` already exists?**
 
 **8. Where should a browser-based client store tokens, and where should it not?**
+
+**9. Why is an access token in a URL less safe than the same token in an
+`Authorization` header?**
+
+**10. Which experiment in this lab isolates the redirect URI control from
+`state` and PKCE, and why?**
 
 ## Accessibility
 

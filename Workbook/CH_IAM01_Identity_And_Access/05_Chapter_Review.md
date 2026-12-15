@@ -1,21 +1,23 @@
 # Chapter Review: The Community Centre Identity Incident
 
-This review combines the three labs. There is no new target and no new flag.
+This review combines the four labs. There is no new target and no new flag.
 The goal is to show that you can read identity evidence, name the failed
 control, and choose a fix that addresses the cause rather than the symptom.
 
 ## Scenario
 
 A community centre asked for an identity review after a volunteer reported
-strange behaviour in the staff portal. The review found three separate problems:
+strange behaviour in the staff portal. The review found four separate problems:
 
 1. A staff session cookie was Base64 of `user:role`, so a staff member could
    edit the cookie and become an administrator.
-2. The portal's Community ID client accepted any redirect URI and did not use
-   `state` or PKCE, so an authorization code could be delivered to another
-   callback.
+2. The portal's Community ID client accepted any redirect URI and sent a
+   `state` value it never validated, so an authorization code could be
+   delivered to another callback.
 3. A volunteer coordinator left 14 months ago, but the account was still active
    and its `reports:admin` token still worked.
+4. The TrailGuard worker's debug logs recorded a live service token, and the
+   audit API accepted that token from any workload.
 
 No customer data was changed. The centre wants a short, honest report and a
 fix plan.
@@ -30,6 +32,7 @@ finding.
 | 1. Forgeable session | Access review, session management, federation trust |
 | 2. Open redirect | Session management, federation trust, password hashing |
 | 3. Stale token | Access review, federation trust, cookie attributes |
+| 4. Leaked service token | Workload identity, log redaction, token lifecycle |
 
 ## Part B: Evidence to preserve
 
@@ -40,6 +43,8 @@ Consider:
 - the full `/authorize` URL, including `redirect_uri` and `state`;
 - the authorization code, token response, and `/me` response;
 - the directory row with status, last login, role, token, and scope;
+- the redacted log line that exposed the service token;
+- the service token's audience, scopes, and use records;
 - authentication and API logs for the affected account;
 - the date and owner of the last access review.
 
@@ -50,9 +55,11 @@ explain the first one:
 
 1. Disable the leaver account and revoke its tokens.
 2. Replace client-side session state with a server-side session store.
-3. Register an exact redirect URI allowlist and require `state` and PKCE.
-4. Add MFA re-checks for sensitive administrator actions.
-5. Schedule a quarterly access review with a named reviewer.
+3. Register an exact redirect URI allowlist and require a random, validated
+   `state` and PKCE.
+4. Revoke the leaked service token and preserve the log evidence.
+5. Add MFA re-checks for sensitive administrator actions.
+6. Schedule a quarterly access review with a named reviewer.
 
 Consider which action reduces the most immediate risk, and which actions depend
 on each other.
@@ -81,6 +88,9 @@ the volunteer who reported the issue.
 2. **Federation trust.** The provider accepted an unregistered callback, and the
    client did not bind the request with `state` or PKCE.
 3. **Access review.** The leaver account and its token were never removed.
+4. **Workload identity and token lifecycle.** The logs exposed a bearer token,
+   the API did not bind it to the TrailGuard workload, and the token carried
+   more scope than the task needed.
 
 ### Part B
 
@@ -91,14 +101,16 @@ scope, the account's authentication/API logs, and the last review record.
 ### Part C
 
 A strong order starts with **disable the leaver and revoke the token**, because
-that closes an active path with no legitimate owner. Then replace the session
-design, then fix the federation controls, then add re-authentication and a
-review schedule. Some teams fix the session and federation issues first if the
-leaver token has already been revoked; the important part is to explain why.
+that closes an active path with no legitimate owner. Revoking the leaked service
+token and preserving its log evidence belongs in the same first wave. Then
+replace the session design, then fix the federation controls, then add
+re-authentication and a review schedule. Some teams fix the session and
+federation issues first if the leaver token has already been revoked; the
+important part is to explain why.
 
 ### Part D
 
-A strong summary is short, factual, and names the three causes without exposing
+A strong summary is short, factual, and names the four causes without exposing
 credentials. It should say what changed first and what remains.
 
 ## Self-Assessment
@@ -109,6 +121,8 @@ credentials. It should say what changed first and what remains.
 - [ ] I can explain redirect URI allowlisting, `state`, and PKCE.
 - [ ] I can explain why a disabled account is not enough if its token works.
 - [ ] I can describe a joiner, mover, and leaver process.
+- [ ] I can explain why a leaked service token needs audience restriction,
+  workload binding, and revocation.
 - [ ] I can write a short incident summary without exposing secrets.
 
 ## Next Steps

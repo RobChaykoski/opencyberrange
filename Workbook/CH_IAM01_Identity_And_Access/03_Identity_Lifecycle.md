@@ -44,6 +44,11 @@ Service accounts are easy to forget because no person signs in to them. Give
 each one a named owner, a documented purpose, a minimal scope, and a rotation
 plan.
 
+**Disabling is not revocation.** Disabling an account stops interactive sign-in.
+Access tokens, refresh tokens, and API keys that were already issued can keep
+working until they expire or are revoked. A leaver checklist must do both, and
+must confirm that the old credential is rejected afterwards.
+
 ## Walkthrough
 
 ### Step 1: Open the directory
@@ -60,7 +65,10 @@ last login, API token, and scope.
 ### Step 2: Find the account that should not be active
 
 Compare `status` with `last_login`. One account is still **active** but has not
-signed in for more than a year. That is the leaver.
+signed in for more than a year. That is a **candidate leaver**, not proof:
+inactivity can also mean a volunteer on leave or a shared account nobody uses.
+Confirm the departure against the authoritative roster or HR record the exercise
+provides before you disable anything.
 
 The same account has the `reports:admin` scope. A volunteer who left should not
 still hold an administrator token.
@@ -86,6 +94,19 @@ curl -s 'http://identity-life.lab:8080/api/reports?token=tok_rowan_9f2c'
 
 The export opens and contains the training token. Copy the `OCR{...}` value into
 the flag box.
+
+!!! warning "The lab accepts a token in the URL; a real client must not"
+    The `?token=` form is deliberate so the exposure is visible. URLs are
+    recorded in browser history, proxy and server logs, and `Referer` headers.
+    A real client sends the credential in a header:
+
+    ```bash
+    curl -s -H 'Authorization: Bearer tok_rowan_9f2c' \
+      http://identity-life.lab:8080/api/reports
+    ```
+
+    The header keeps the token out of the URL. Revocation is still what stops a
+    leaked token from working.
 
 ### Step 5: Find the mover
 
@@ -132,6 +153,28 @@ Write a short checklist for the coordinator:
 5. Record the review and the date.
 ```
 
+### Step 7: Record the access-review evidence
+
+A review that leaves no record cannot be audited. Record one row per decision:
+
+| Field | Example |
+|---|---|
+| Account | `rowan` |
+| Permission or scope | `reports:admin` |
+| Owner | Volunteer coordinator |
+| Decision | Remove |
+| Date | 2026-12-15 |
+| Evidence | Directory row and the token test result |
+| Remediation | Account disabled, token revoked, ticket closed |
+
+## Prove the Fix
+
+- the leaver cannot sign in;
+- the old administrator token returns `401`;
+- `priya` no longer has `finance:read`;
+- a current account's token still works;
+- the review row names the owner, decision, and date.
+
 ## What Just Happened?
 
 - The account was never disabled, so it remained a valid identity.
@@ -140,7 +183,6 @@ Write a short checklist for the coordinator:
 - The quarterly review did not catch the gap.
 - The 403 versus 200 response showed the difference between read and admin
   scope.
-
 ## The Fixes
 
 | Problem | Fix |

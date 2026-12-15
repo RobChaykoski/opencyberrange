@@ -1,4 +1,4 @@
-# Exercise 1.4: Leaked TrailGuard Service Token
+# Non-Human Identity: Leaked TrailGuard Service Token
 
 ## Before You Begin
 
@@ -26,7 +26,8 @@ should have been designed.
 - Open the debug logs and find the leaked bearer token
 - Call the audit API without a token and confirm the refusal
 - Use the leaked token to read the audit records and capture the flag
-- Name the logging, scoping, binding, and rotation controls that failed
+- Distinguish audience restriction from workload binding
+- Name the logging, scoping, and rotation controls that failed
 
 ## Background: Why a Leaked Token Matters
 
@@ -89,10 +90,17 @@ only needed read access.
 This is a **non-human identity** incident. The missing controls are:
 
 - secret redaction in logs;
-- audience and workload binding;
+- **audience restriction**, so only the intended API accepts the token;
+- **workload binding**, so the API can tell the TrailGuard worker from any
+  other client presenting the same string;
 - least-privilege scopes;
 - short lifetimes and automatic rotation;
 - alerting on unexpected token use.
+
+Audience restriction and workload binding are not the same control. An
+audience-restricted token is still a bearer token: anyone who steals it can
+replay it to that audience. Workload identity, mTLS, or a proof-of-possession
+token such as DPoP binds the credential to the client that should use it.
 
 ## What Should Happen After Discovery?
 
@@ -100,15 +108,18 @@ Finding the token is the start of an incident, not the end. Use this lifecycle:
 
 | Step | Action | Why |
 |---|---|---|
-| 1 | **Revoke the token** | Stops the current credential from working, including any copy an attacker holds |
-| 2 | **Issue a replacement** | Restores the worker with a new credential and only the scopes it needs |
-| 3 | **Rotate automatically** | Removes the stale secret and prevents the same long-lived token from recurring |
-| 4 | **Review logs for use** | Shows whether the token was used, from where, and what was accessed |
-| 5 | **Reduce scopes** | Limits the blast radius if the next credential leaks |
+| 1 | **Preserve evidence and contain the exposure** | Snapshot the log line, the access records, and the token metadata; stop the leak before it grows |
+| 2 | **Revoke the token** | Stops the current credential from working, including any copy an attacker holds |
+| 3 | **Determine what was accessed** | Establishes scope, affected records, and whether the token was replayed |
+| 4 | **Issue a least-privilege replacement** | Restores the worker with only the scopes it needs |
+| 5 | **Restore service and rotate automatically** | Removes the long-lived secret and prevents recurrence |
+| 6 | **Fix the design** | Add log redaction, workload authentication, and credential lifecycle controls |
+| 7 | **Verify the old token fails** | Proves the revocation and the replacement took effect |
 
-Revocation contains the incident. Log review establishes scope. Replacement and
-rotation recover the service. Scope reduction prevents a repeat. Do not skip
-straight to “change the password” and leave the old token valid.
+Containment and evidence preservation come first; revocation is immediate after
+that. Replacement and rotation recover the service. Log review, redaction, and
+workload binding prevent a repeat. Do not skip straight to “change the password”
+and leave the old token valid, and do not delete the logs you need as evidence.
 
 ## Concept Check
 
@@ -126,15 +137,20 @@ straight to “change the password” and leave the old token valid.
 
 - **Redact at the logging layer.** Strip `Authorization`, cookies, and
   token-shaped values before they reach disk or a log aggregator.
-- **Bind the token.** Use workload identity, mTLS, or a proof-of-possession
-  token so a copied string is not enough.
+- **Restrict the audience.** Set the token's audience to the audit API so no
+  other service accepts it.
+- **Bind the token to the workload.** Use workload identity, mTLS, or a
+  proof-of-possession token so a copied string is not enough. Audience
+  restriction alone does not stop replay to the intended API.
 - **Scope the identity.** Grant only the API and action the worker needs. Do not
   reuse a broad deployment token for a read-only review.
 - **Keep lifetimes short.** Issue a token per task and rotate on a schedule.
 - **Alert on anomalies.** A token used from a new workload, a new network, or
   outside the scheduled export window is suspicious.
-- **Rotate on exposure.** Treat a leaked token as a credential incident: revoke,
-  reissue, and review the audit log.
+- **Rotate on exposure.** Treat a leaked token as a credential incident: preserve
+  evidence, revoke, reissue, and review the audit log.
+- **Verify the fix.** Confirm the old token returns `401` and the replacement
+  works only from the intended workload.
 
 ## Review Questions
 
@@ -144,3 +160,6 @@ straight to “change the password” and leave the old token valid.
 3. Which scope removal would have prevented the export?
 4. What evidence would prove whether the token was used by TrailGuard or by an
    attacker?
+5. What is the difference between an audience-restricted token and a
+   sender-constrained token?
+6. How would you prove that the leaked token no longer works after remediation?
