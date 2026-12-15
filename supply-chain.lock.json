@@ -1132,7 +1132,7 @@
       "sha256": "c44aa6f8bbb6d055aee806b5467536b6ac05c35a5041882f43899818c4a6dfeb"
     },
     "platform/backend/app/scripts/seed_curriculum.py": {
-      "sha256": "a9af58bdeff39a58faa89a050d9cf54c51d038ae7500138db31733eaf646e9de"
+      "sha256": "61c35f181ea81920035010892b12e392782628373070ec13fb639e22ef4c954b"
     },
     "platform/backend/app/scripts/seed_demo_class.py": {
       "sha256": "6915f64adf916a6715607a0bf3c4d7609ff91fe8ca7a3c5488a368ad2a68d781"
@@ -1893,6 +1893,9 @@
     "platform/frontend/src/components/GradingReport.vue": {
       "sha256": "9becc46ce7dfd066bbec3a802c0feb1992d9e2d121cbc6f6ff16fd841fdabe14"
     },
+    "platform/frontend/src/components/GuestLabAllowlist.vue": {
+      "sha256": "d491708271feedaf1de5d8a4d5cfcb5775d3c3b26c0f71f86a80fbf7213689db"
+    },
     "platform/frontend/src/components/GuidedTour.vue": {
       "sha256": "e661ed29b1f86ce106525de03ab551910da612ba0dd7b5dd597416817de74a28"
     },
@@ -2099,6 +2102,9 @@
     },
     "platform/frontend/src/components/__tests__/ExerciseBrief.test.js": {
       "sha256": "1e9168602e616ad125a2c92559fcc555b8195178b74ec77d4b5b8d89ef922fd1"
+    },
+    "platform/frontend/src/components/__tests__/GuestLabAllowlist.test.js": {
+      "sha256": "83836bd58db3d76ef6335c39e1898f4250361734de13c2bad3baa0abbe84732c"
     },
     "platform/frontend/src/components/__tests__/HaStatusCard.test.js": {
       "sha256": "dbb0905df3367c62846b81309e2e5f2d4534a2ee10331568ce56e040a7d56eb6"
@@ -2461,7 +2467,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "51bbfc34e19bb51027fa3d569cf552bf34bd260feb8495733deb4c3dc5e9f59d"
+      "sha256": "06715b524de7dbccb7ab33cccb442c2ca7318baab3fef6c2c852b2c097d78844"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"

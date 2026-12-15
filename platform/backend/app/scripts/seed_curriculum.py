@@ -169,7 +169,11 @@ TRACKS = [   {   'name': 'Windows Penetration Testing',
                           'description': 'Modbus TCP enumeration and register decoding'},
                       {   'level_number': 2,
                           'name': 'S7comm and PLC Data Blocks',
-                          'description': 'S7comm enumeration and data-block reads'}]},
+                          'description': 'S7comm enumeration and data-block reads'},
+                      {   'level_number': 3,
+                          'name': 'ICS Protocol Forensics',
+                          'description': 'TRITON, Industroyer2, and GOOSE traffic '
+                                         'analysis from packet captures'}]},
     {   'name': 'AI Hacking',
         'slug': 'ai',
         'description': 'Attack and defend large language model applications: prompt '
@@ -315,7 +319,33 @@ TRACKS = [   {   'name': 'Windows Penetration Testing',
                       {   'level_number': 2,
                           'name': 'Exploitation and Post-Exploitation',
                           'description': 'Meterpreter, database access, '
-                                         'pivoting, persistence, and reporting'}]}]
+                                         'pivoting, persistence, and reporting'}]},
+    {   'name': 'Non-Terrestrial Systems Security',
+        'slug': 'ntn',
+        'description': 'Space, air, and non-terrestrial network attack '
+                       'surface: bus telemetry, ground segment, TT&C, and '
+                       'satellite access, using simulated systems only.',
+        'icon': 'network',
+        'color': '#0EA5E9',
+        'sort_order': 14,
+        'levels': [   {   'level_number': 1,
+                          'name': 'Bus Telemetry and Command Trust',
+                          'description': 'Read housekeeping telemetry, '
+                                         'separate fault from control failure, '
+                                         'and test command authentication'},
+                      {   'level_number': 2,
+                          'name': 'TT&C and Ground Segment',
+                          'description': 'Command replay, nonce windows, and '
+                                         'ground-segment authorisation'},
+                      {   'level_number': 3,
+                          'name': 'NTN Access and Data Boundaries',
+                          'description': 'Satellite-5G handover trust and '
+                                         'payload/housekeeping data boundaries'},
+                      {   'level_number': 4,
+                          'name': 'Mission Resilience and Supply Chain',
+                          'description': 'Incident response, FDIR '
+                                         'expectations, and constellation '
+                                         'update/key custody'}]}]
 
 # Additional levels not part of the main track definitions
 # (e.g., midterm/assessment levels inserted at non-sequential positions)

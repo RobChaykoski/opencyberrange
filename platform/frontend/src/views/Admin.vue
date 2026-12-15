@@ -2254,6 +2254,9 @@
                         <span class="setting-unit">%</span>
                       </div>
                     </template>
+                    <template v-else-if="row.key === 'guest_lab_allowlist'">
+                      <GuestLabAllowlist v-model="settingsEdits[row.key]" :labs="labs" />
+                    </template>
                     <template v-else-if="row.key === 'data_collection_mode'">
                       <span class="settings-readonly" title="Changed only by the one-way production cutover.">
                         {{ row.value }}
@@ -3035,6 +3038,7 @@ const AdminUserTransferPanel = defineAsyncComponent(() => import('../components/
 const AdminAttentionPanel = defineAsyncComponent(() => import('../components/AdminAttentionPanel.vue'))
 const AchievementStudio = defineAsyncComponent(() => import('../components/AchievementStudio.vue'))
 const QuestionBankAdmin = defineAsyncComponent(() => import('../components/QuestionBankAdmin.vue'))
+const GuestLabAllowlist = defineAsyncComponent(() => import('../components/GuestLabAllowlist.vue'))
 const SupportQueue = defineAsyncComponent(() => import('../components/SupportQueue.vue'))
 const IdentityProvidersPanel = defineAsyncComponent(() => import('../components/IdentityProvidersPanel.vue'))
 const OpenBadgesPanel = defineAsyncComponent(() => import('../components/OpenBadgesPanel.vue'))
