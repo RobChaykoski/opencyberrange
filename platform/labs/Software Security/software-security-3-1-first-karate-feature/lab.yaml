@@ -36,6 +36,7 @@ defensive_skills:
   - "assert_the_status"
   - "the_shape"
   - "keep_the_test_small"
+analyst_finding_required: true
 evidence_required:
   - "flag"
   - "request_and_response"

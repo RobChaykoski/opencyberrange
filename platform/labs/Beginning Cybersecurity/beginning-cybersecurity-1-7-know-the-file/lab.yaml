@@ -32,6 +32,7 @@ defensive_skills:
   - do_not_trust_extensions
   - report_suspicious_files
   - preserve_evidence
+analyst_finding_required: true
 evidence_required:
   - file_type_output
   - extracted_token

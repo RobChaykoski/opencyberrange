@@ -32,6 +32,7 @@ defensive_skills:
   - seek_independent_corroboration
   - state_what_evidence_does_not_prove
   - avoid_publishing_synthetic_people
+analyst_finding_required: true
 evidence_required:
   - supported_statement
   - unsupported_statement

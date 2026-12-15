@@ -29,6 +29,7 @@ defensive_skills:
   - sanitize_before_publication
   - keep_original_in_a_controlled_archive
   - publish_a_sanitized_copy
+analyst_finding_required: true
 evidence_required:
   - metadata_fields
   - gps_location

@@ -31,6 +31,7 @@ defensive_skills:
   - recognise_weak_obfuscation
   - verify_sender_through_second_channel
   - choose_reviewed_cryptography
+analyst_finding_required: true
 evidence_required:
   - decoded_message
   - concept_check_answer

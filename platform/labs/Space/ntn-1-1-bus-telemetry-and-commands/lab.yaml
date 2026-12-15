@@ -29,6 +29,7 @@ defensive_skills:
   - bind_commands_to_a_nonce_and_window
   - alert_on_mode_changes_outside_a_plan
   - separate_housekeeping_from_payload_data
+analyst_finding_required: true
 evidence_required:
   - triage_note
   - command_demonstration

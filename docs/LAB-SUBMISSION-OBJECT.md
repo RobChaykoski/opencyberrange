@@ -1,10 +1,14 @@
 # Lab submission object
 
-Status: **pilot.** Implemented and in use for three labs:
+Status: **soft-gate rollout.** Implemented across **44 labs** (15 December
+2026), starting from the three pilot labs
 `beginning-cybersecurity-2-5-rangebox-log-review`,
 `beginning-cybersecurity-3-1-rangebox-log-detective`, and
-`software-security-3-4-negative-tests-and-evidence`. Each opts in with
-`analyst_finding_required: true`; other labs stay flag-only until they opt in.
+`software-security-3-4-negative-tests-and-evidence`. A further 33 labs whose
+existing assessment criteria already required a non-flag finding, report, or
+evidence artifact now opt in with `analyst_finding_required: true`. The
+remaining labs stay flag-only until they opt in or carry a reviewed opt-out
+reason.
 
 Every lab review in `CURRICULUM-REVIEW-BACKLOG.md` converges
 on this: the automated tests prove the sample is solvable, but nothing collects

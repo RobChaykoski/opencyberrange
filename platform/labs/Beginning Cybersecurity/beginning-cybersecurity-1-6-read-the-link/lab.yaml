@@ -32,6 +32,7 @@ defensive_skills:
   - verify_via_known_site
   - report_without_forwarding
   - avoid_reply_to_sender
+analyst_finding_required: true
 evidence_required:
   - url_analysis
   - concept_check_answer

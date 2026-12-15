@@ -32,6 +32,7 @@ defensive_skills:
   - use_opaque_identifiers
   - validate_integrity
   - rotate_sessions
+analyst_finding_required: true
 evidence_required:
   - decoded_cookie
   - session_problems

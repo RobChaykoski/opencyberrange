@@ -22,10 +22,13 @@ the curriculum matches the labs it runs on.
 
 State on 15 December 2026: 224 of 224 contracts reviewed; the evidence notebook
 is live as a **soft-gate pilot** on three labs — BEG02 Logs and Event Review,
-BEG03 Log Detective, and SWSEC02 Negative Tests and Evidence. Capstone Builder,
-Career GPS charts, instructor dashboards, HA/Kubernetes, federation, AI Mentor
-and the French UI are **non-goals for this release**; they stay in the 6.1–6.5
-train below.
+BEG03 Log Detective, and SWSEC02 Negative Tests and Evidence — and has been
+expanded to **44 labs** whose assessment criteria already require a non-flag
+finding, report, or evidence artifact. The remaining 180 labs stay flag-only
+until a reviewed opt-in or opt-out decision. Capstone Builder, Career GPS
+charts, instructor dashboards, HA/Kubernetes, federation, AI Mentor and the
+French UI are **non-goals for this release**; they stay in the 6.1–6.5 train
+below.
 
 ## 6.5 merge
 

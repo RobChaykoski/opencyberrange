@@ -29,6 +29,7 @@ defensive_skills:
   - read_output_before_the_next_command
   - stay_within_scope
   - keep_command_notes
+analyst_finding_required: true
 evidence_required:
   - terminal_orientation
   - command_output

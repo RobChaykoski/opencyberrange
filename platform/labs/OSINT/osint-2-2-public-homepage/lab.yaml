@@ -32,6 +32,7 @@ defensive_skills:
   - remove_unnecessary_author_and_generator_fields
   - treat_source_as_public
   - review_social_preview_data
+analyst_finding_required: true
 evidence_required:
   - metadata_inventory
   - most_useful_field

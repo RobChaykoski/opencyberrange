@@ -35,6 +35,7 @@ defensive_skills:
   - prioritise_remediation_by_score
   - assign_owner_and_due_date
   - verify_remediation
+analyst_finding_required: true
 evidence_required:
   - findings_with_risk
   - exposure_score

@@ -41,6 +41,7 @@ defensive_skills:
   - "unsupported_samba_versions"
   - "restrict_file_sharing_to_trusted_networks"
   - "alert_on_unexpected_outbound_reverse_connections_from_file_servers"
+analyst_finding_required: true
 evidence_required:
   - "flag"
   - "request_or_command_output"

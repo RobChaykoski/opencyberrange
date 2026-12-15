@@ -35,6 +35,7 @@ defensive_skills:
   - "a_negative_example_proves_the_boundary"
   - "keep_the_table_small_enough_to_review"
   - "make_each_row_explain_a_real_input_class"
+analyst_finding_required: true
 evidence_required:
   - "flag"
   - "request_and_response"
