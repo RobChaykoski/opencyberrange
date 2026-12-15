@@ -9,7 +9,7 @@
 # docs/decisions/0004-single-platform-release-version.md.
 platform:
   name: "SWOCTS Cyber Range"
-  version: "5.65.66"
+  version: "5.65.67"
   status: "release"
   date: "2026-12-15"
 
@@ -41,12 +41,12 @@ maintenance_lines:
     note: "Existing single-host teaching installs; new installs use the Release 5 tree with the Community / Academic profile."
 
 release:
-  version: "5.65.66"
+  version: "5.65.67"
   status: "release"
   date: "2026-12-15"
 
 development:
-  version: "5.65.66"
+  version: "5.65.67"
   focus: "Release 6 goal: completion means demonstrated competency — evidence notebook rollout from the three-lab pilot"
 
 policy:

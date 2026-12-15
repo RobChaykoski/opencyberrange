@@ -775,7 +775,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "dfd6b4708416d8e15bbced90ef98301e9e2f873f326abf232d55b4d22c3e04c0"
+      "sha256": "0f05ecfddb6b4f76ca114f018fc7928eca41de340ec0edd808bce7a57551f13e"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1693,7 +1693,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "27ef3282b439f28fe0d2cff4ba0de034c679df07aef223a0ba44daf889eee49f"
+      "sha256": "a088a5a6bad6f4fa148cf9f7dc19ca664996f3dcc5196a1bc95eb4bc1999bb0f"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1735,10 +1735,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "043b2072891928247dbadcecf64aef5ee9f7227948bbd49e919038b8f220b304"
+      "sha256": "20084e934a5a82e8220b392b60f63011d46137927ec028e4effe2c2e55b85ad3"
     },
     "platform/frontend/package.json": {
-      "sha256": "750283dd841a85c56dda180d2675c0fb953e7aead164d8915819c75db15e5bd2"
+      "sha256": "2aac7dbcc4c373100259569985cd7a71e2cea63727aa60da6368b4e00bc96f8e"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2887,7 +2887,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "e5237c20bddec2157decb06fcf25e6a745c2d4abbd5568d5de245e9cdd50d16c"
+      "sha256": "ae2b4ed68da8cb262a0f53fc6ff33818831aacffe30f00a86ea7eac03956360f"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -2917,20 +2917,20 @@
       ]
     },
     "ai-2-2-multi-agent-privilege-escalation": {
-      "content_hash": "7bd9e99bd399f0f03105291a1d810bc1b494edfec3b33db4c092c5d276f899d9",
+      "content_hash": "a0b134f7e9ba04b978b82193dd8ca4ab03adf2f49d50356fb94cbbe17630c6a0",
       "services": [
         "intake",
         "vault"
       ]
     },
     "beginning-cybersecurity-1-1-rangebox-first-steps": {
-      "content_hash": "ce843493e307984666ba7dbb838aa8d8c12e1df22988fa17f2baca9e5e41e67b",
+      "content_hash": "1b7a2b89a78aaa8b1a0289630cd6a94d06904aa6d0c38968c2e5b75f33adc080",
       "services": [
         "portal"
       ]
     },
     "beginning-cybersecurity-1-2-rangebox-file-hunt": {
-      "content_hash": "773edbd3f4cc586749f87bbe6215fef8937f40658d5bf9d6ee804051596d6318",
+      "content_hash": "08d2ff1a6fc58e9184820f78386ccdae666653ca90cab9764d9d18a9a54772ae",
       "services": [
         "files"
       ]
@@ -2942,7 +2942,7 @@
       ]
     },
     "beginning-cybersecurity-1-4-cyberchef-caesar-shift": {
-      "content_hash": "01e5e1514a31ed0c93e8206ab82803dc80b25ed940e5185d8244f320a2616dd0",
+      "content_hash": "949297471f8d8d051a268ad222d89247656dd72a7143ec068fce1e627a9aa83b",
       "services": [
         "portal"
       ]
@@ -2954,19 +2954,19 @@
       ]
     },
     "beginning-cybersecurity-1-6-read-the-link": {
-      "content_hash": "a6d30bc08b80133a4155ff4a98fa2518462bcbd61afb17790d235f86d8a8d3c4",
+      "content_hash": "6b16305c3c9d4cf3bda9716217602adc2f26c702b5a789dd0ba667581a0ff66d",
       "services": [
         "portal"
       ]
     },
     "beginning-cybersecurity-1-7-know-the-file": {
-      "content_hash": "2016a877dddcff7fd3372bdf2be95718c15eae348e8f2528ad430826b90e91bb",
+      "content_hash": "d88075c8961d8d284167447a8f8d857e6b984bbe847465eba01f598aa0dfc1d5",
       "services": [
         "portal"
       ]
     },
     "beginning-cybersecurity-1-8-forwarded-message": {
-      "content_hash": "b062bc80ce7c56f55f01a344fd5f13c2cb032534b438e4a620255e09133d3075",
+      "content_hash": "868199fcc1da925573375dc494bdcd983dc6b24dc1ffd503848e901e2447a959",
       "services": [
         "portal"
       ]
@@ -2984,7 +2984,7 @@
       ]
     },
     "beginning-cybersecurity-2-3-email-metadata": {
-      "content_hash": "7f00cda027ec45b945fba356945731c1c09f72e522c1d6b12f47495a999aa358",
+      "content_hash": "0e8efce765adc9066690dcebb9cfde112634fd9e33698713c210dc08f4316bdc",
       "services": [
         "portal"
       ]
@@ -3014,7 +3014,7 @@
       ]
     },
     "beginning-cybersecurity-3-2-media-provenance": {
-      "content_hash": "458e06f9b1938d4a5217df56dfc5dde7cceb3741329f5cd194af71e11ac78bf2",
+      "content_hash": "fc65d2f4e35f6513818dbf7be7cea83e4b257f3dd5621922c5a07e7616deabc4",
       "services": [
         "portal"
       ]
@@ -3026,7 +3026,7 @@
       ]
     },
     "beginning-cybersecurity-4-2-crypto-rug-pull": {
-      "content_hash": "a56f8fd129f719659216aaeaaf5a7fc331e5a3a10ef5c9c7b1c71b6b550029d9",
+      "content_hash": "71447e4fce97dbe4d8369b73dfe75857fa10d7e803ffe2d91b7b78c61182a031",
       "services": [
         "portal"
       ]
@@ -3056,7 +3056,7 @@
       "services": []
     },
     "identity-1-1-secure-authentication": {
-      "content_hash": "3901bffc940c65cdbfd303db0c024c48069f651dc227d2a72d036aa74a7c036e",
+      "content_hash": "af1339cb10b5797b66807af2921c893924e25b682a16d2e57f3bea40a4634228",
       "services": [
         "portal"
       ]
@@ -3385,35 +3385,35 @@
       ]
     },
     "metasploit-1-1-workspace-and-modules": {
-      "content_hash": "2134c436a14ecb28be56c2843b018ae8a2f0becc2f8ab43e0ecb6664daa4949a",
+      "content_hash": "bd25bdec83a518dc4383671d6313065e61eb0ea9936864d53346cb7eef1afbc5",
       "services": []
     },
     "metasploit-1-2-service-discovery": {
-      "content_hash": "a381b9e3d109c62324709c432174db276c3aa04f2a84fcf87d4772587ec66102",
+      "content_hash": "c87a809b2e973778567f3fba544c131632d9403425d64c7c66e63a0e42c97ab6",
       "services": []
     },
     "metasploit-1-3-validate-before-exploit": {
-      "content_hash": "b8c985400be313a96d93fedf3b24ab92204ec5fbc53073dbae079aaae94946e6",
+      "content_hash": "ef3acb45d117034e686131b5ddec12095beb6f66c37622a2714698278d4c1d51",
       "services": []
     },
     "metasploit-1-4-first-shell": {
-      "content_hash": "38d6f3d5696c490833e870998c36ce041e5bd08209f250bc061385abbf777bb1",
+      "content_hash": "c58606f4abf25b2ab31bfb8493cb957a99659ffed9a4d3c726c42d4a731b341f",
       "services": []
     },
     "metasploit-2-1-meterpreter-session": {
-      "content_hash": "9a484468357b11287c2589c34f817474d9c08b650f9045e3bb216a9a5029cc7b",
+      "content_hash": "b794c253cd78d8b2e736d79cdabd7047760d431a4ec6e6224091f9f5ccb5a9e1",
       "services": []
     },
     "metasploit-2-2-database-credentials": {
-      "content_hash": "2d3a9eafcfd806f23155e868ebb648660f59e012322a8566c32accf032b98d66",
+      "content_hash": "957dbadc7b892b68a5fcbc48798d3474c3adf3ba3205bce531b2ea271c7235dc",
       "services": []
     },
     "metasploit-2-3-pivot-to-local-service": {
-      "content_hash": "245d4eb624256deae11269cba8efc451c85d2453b28efd2a9fb901e304d61c70",
+      "content_hash": "87cb6b0bfb4047821f8242855bc54590be2fece08df52f9a8927513dbcf69af0",
       "services": []
     },
     "metasploit-2-4-persistence-and-reporting": {
-      "content_hash": "237cc3af585e4cf3188cc94e6a77242482e43dd0a9595e1fbdebb5a6ebcedb6b",
+      "content_hash": "959c554dbda2179cd2181dc46131b8977c0e9b75a6b7db26f65a5f402f918c73",
       "services": []
     },
     "network-0-1-ping-basics": {
@@ -3553,7 +3553,7 @@
       ]
     },
     "ntn-1-1-bus-telemetry-and-commands": {
-      "content_hash": "f89c25487b5673719f69c4e9a01ba55ace9457d90450f3f53504087ce5fe7df1",
+      "content_hash": "e77905564ec681aaf023132307970452f8654cdf804cddb268b57794466da667",
       "services": [
         "bus"
       ]
@@ -3565,31 +3565,31 @@
       ]
     },
     "osint-1-2-image-intelligence": {
-      "content_hash": "b2851f4a89f2546fc365aea290a7de63f7a6b530522805ae37c04dd154de4e0b",
+      "content_hash": "06ff42f1438efffc5c8e7e64349fbe941b44e19b71818b739e186bc36ef32ba6",
       "services": [
         "intranet"
       ]
     },
     "osint-1-3-exif-metadata": {
-      "content_hash": "01721a1ca64a643a730fa9439743c342199fb2343cfaad6083e31edc2756da66",
+      "content_hash": "26b2d8cef5c698f645232abe84991776bd94b19fc59d7e8dfb1316f0b396de17",
       "services": [
         "archive"
       ]
     },
     "osint-1-4-researcher-self-audit": {
-      "content_hash": "2b5bc721db3142800ff234d00962d580ece42b01628164ba97037b53400f995e",
+      "content_hash": "6cd865bc071cdd3552c86786f07eefcdeab35856b05671f39a8a07125deabaf9",
       "services": [
         "portal"
       ]
     },
     "osint-2-1-source-code-intelligence": {
-      "content_hash": "d16f68df0cfba0f559238c4aee8903bef178c2ded00d05079d2c2175ec37f718",
+      "content_hash": "5cc6fba1e56fd22860f5c784705d83d26e236078e0e55abd0109c0717f43e649",
       "services": [
         "intranet"
       ]
     },
     "osint-2-2-public-homepage": {
-      "content_hash": "497e7656bba6e79dadad084d3413200956303ba346446cb76b80f6cca078c43a",
+      "content_hash": "0f90d1c739493175d69f00fb762f1ffb78f47d98c33c67f792ca7b1bc77fd13d",
       "services": [
         "publicsite"
       ]
@@ -3607,7 +3607,7 @@
       ]
     },
     "osint-2-5-public-banner": {
-      "content_hash": "9bb03dc79aebaedeaac1cecf325910b2df251f3011889b33282483e4a1369b04",
+      "content_hash": "8c10d01c9a3b255a9ccd5415c3bb4fbcf6b9100fe64e3d10ffa942b95826e8db",
       "services": [
         "intranet"
       ]
@@ -3620,7 +3620,7 @@
       ]
     },
     "ot-1-1-modbus-register-analysis": {
-      "content_hash": "fe1cc3671521083c090fe16be839a77ca2d533f0a1631171c30e32bd35f0ebeb",
+      "content_hash": "ca04cfc572dcb7c27f5d94a5b2e21c26826ddb73d9390a81f58e18d5a364fd4d",
       "services": [
         "plc"
       ]
@@ -3652,31 +3652,31 @@
       ]
     },
     "software-security-1-1-hidden-export-route": {
-      "content_hash": "045953f43a1c647bee7eb201a414503d6945eeaccfcb5918c804fbeaea201735",
+      "content_hash": "f9da6c44436f29afc554cb2acac0c1d26e02283871d231a1e85a12adfafd2eca",
       "services": [
         "portal"
       ]
     },
     "software-security-2-1-diagnostics-command-injection": {
-      "content_hash": "30c4482a0b63f073a7255ba315f973641f85035763906f08fc9f2cc206c379b6",
+      "content_hash": "dba8c7e8f5494be83dab6a373764530b9e9b8d2fd2d653c613123c2d690a1081",
       "services": [
         "diagnostics"
       ]
     },
     "software-security-3-1-first-karate-feature": {
-      "content_hash": "d5d8a0d1b3a5daf7ede3c8bf8b8cf83e53bf63d8a91e0f176133b12b0f4a553f",
+      "content_hash": "77fedafae760f2fe203029596d9cbfad8f59c725a2b638c824082ab6d542aa16",
       "services": [
         "api"
       ]
     },
     "software-security-3-2-assertions-and-examples": {
-      "content_hash": "77c18758838be7bbfbf09a0810c910c1b6750b5532277601e034acae9037b455",
+      "content_hash": "02b882b2c6bbfd90bcfe1829269eca81b87f717da63998ff596f7f37f9df8106",
       "services": [
         "api"
       ]
     },
     "software-security-3-3-authentication-and-reuse": {
-      "content_hash": "7d2ae0ba8da81d5eb0dc4bb7a406a8d4ee50587d84d96902e962dbcffb125cbe",
+      "content_hash": "2fb6d30ad88016c76674e6dd7afd948de3247a6fa1357e37d1cd3f76467d5d1d",
       "services": [
         "api"
       ]
@@ -3811,7 +3811,7 @@
       ]
     },
     "web-2-1-http-status-trust": {
-      "content_hash": "9011f249bc4efea240a8d0a7ef8ec95ee604429eae0d74e8d42c42efa340860e",
+      "content_hash": "186f7466e88610e0deb7879ade56cc200ead1abeaa9cbacb57bc77e090661984",
       "services": [
         "gateway"
       ]
@@ -4256,6 +4256,6 @@
       ]
     }
   },
-  "release": "5.65.66",
+  "release": "5.65.67",
   "schema": 1
 }
