@@ -1,5 +1,5 @@
 {
-  "total": 5916,
+  "total": 5917,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -90,7 +90,7 @@
     "src/components/icons/MasaIcon.vue": 1,
     "src/components/icons/NetsecIcon.vue": 1,
     "src/views/About.vue": 82,
-    "src/views/Admin.vue": 656,
+    "src/views/Admin.vue": 657,
     "src/views/BadgeViewer.vue": 11,
     "src/views/Campaign.vue": 34,
     "src/views/CapstoneBuilder.vue": 60,

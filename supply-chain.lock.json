@@ -1416,6 +1416,9 @@
     "platform/backend/app/services/growth_velocity.py": {
       "sha256": "6676bae75af0d0d2189cbc148cc8595393c0992a3170b8edcd92fa513c21a338"
     },
+    "platform/backend/app/services/guest_access.py": {
+      "sha256": "fa615ef3831340d85893a2889bfe4bbf542af5426d400229172ebbb8559bcecc"
+    },
     "platform/backend/app/services/ha_status.py": {
       "sha256": "6df69a92f2e6288b01da3bbe3320a235ec208c8f3119a5d3c129dde8b5ea4cac"
     },
@@ -1603,7 +1606,7 @@
       "sha256": "6549ee0794cc304adc74b3347e64e1df76a3170928ce493acde7502d89717c3f"
     },
     "platform/backend/app/services/settings_service.py": {
-      "sha256": "88bec6e8035610578105aab842b855d0cbd594bc14d9dbd07c263d1713054cb5"
+      "sha256": "c9ebaa22152228066fd277528e7f722254f37412ae28d5b2454d4cb875f905fc"
     },
     "platform/backend/app/services/skill_dna.py": {
       "sha256": "4e861ed800cc46c91a935ad54d40a22db09cce349f4d5570023d3554b1a5f729"
@@ -2458,7 +2461,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "7e14185bf9f269583872843eec1a1a2257273fa92f9bc551e5f5eb783bfb91df"
+      "sha256": "51bbfc34e19bb51027fa3d569cf552bf34bd260feb8495733deb4c3dc5e9f59d"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"

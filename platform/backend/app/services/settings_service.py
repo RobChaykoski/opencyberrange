@@ -62,6 +62,16 @@ DEFAULT_SETTINGS = [
     {"key": "data_label_role_max_rank", "value": "", "category": "exports",
      "description": "Optional JSON object of per-role ceilings, for example {\"student\":2,\"instructor\":2,\"admin\":3}. RBAC permissions are checked first; this is an additional institution ceiling.", "is_secret": False},
 
+    # --- Guest access ---
+    {"key": "guest_access_enabled", "value": "false", "category": "guest",
+     "description": "Allow unauthenticated visitors to launch allowlisted labs. Off by default; turn on only on a demo or training host with capacity headroom.", "is_secret": False},
+    {"key": "guest_lab_allowlist", "value": "", "category": "guest",
+     "description": "Comma- or newline-separated lab slugs guests may launch (for example beginning-cybersecurity-1-1-rangebox-first-steps). Empty means no lab, even when guest access is on.", "is_secret": False},
+    {"key": "guest_session_minutes", "value": "45", "category": "guest",
+     "description": "Maximum guest lab session in minutes, clamped to 5-120. Guests keep the normal session warning and end state.", "is_secret": False},
+    {"key": "guest_max_concurrent", "value": "5", "category": "guest",
+     "description": "Maximum concurrent guest lab sessions, clamped to 1-100. Protects the lab pool; queued guests see the busy state rather than a failure.", "is_secret": False},
+
     # --- Email ---
     {"key": "mail_enabled", "value": "false", "category": "email",
      "description": "Send account and test email through the configured SMTP relay", "is_secret": False},

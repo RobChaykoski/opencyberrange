@@ -2015,6 +2015,13 @@
           <div v-else class="settings-form">
             <EmptyState v-if="settingsLoading">Loading settings...</EmptyState>
             <template v-else>
+              <p v-if="activeSettingsCategory === 'guest'" class="section-desc">
+                Guest access lets unauthenticated visitors launch only the labs
+                listed here. It is off by default and fails closed: an empty
+                allowlist means no lab, even when access is on. Session and
+                concurrency caps protect the lab pool; use this on demo or
+                training hosts, not production learner data.
+              </p>
               <p v-if="activeSettingsCategory === 'email'" class="section-desc">
                 Configure the SMTP relay used for registration and test email.
                 Save the settings before sending a test.
@@ -3574,7 +3581,7 @@ const settingsCategories = computed(() => {
   // Only show a category tab if it has at least one visible setting (so an
   // emptied category -- e.g. General after platform_name/deployment_mode were
   // removed -- doesn't render as a blank tab).
-  const order = ['general', 'exports', 'security', 'wiki', 'labs', 'vpn', 'email', 'notifications', 'email-templates', 'features']
+  const order = ['general', 'exports', 'security', 'wiki', 'labs', 'vpn', 'guest', 'email', 'notifications', 'email-templates', 'features']
   const populated = new Set(
     Object.entries(allSettings.value)
       .filter(([key]) => !hiddenSettingKeys.value.has(key))
