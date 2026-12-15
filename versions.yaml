@@ -47,7 +47,7 @@ release:
 
 development:
   version: "5.65.65"
-  focus: "Career GPS charts on the navigation contract, and evidence tiers behind the confidence band"
+  focus: "Release 6 goal: completion means demonstrated competency — evidence notebook rollout from the three-lab pilot"
 
 policy:
   name: latest-supported-ga

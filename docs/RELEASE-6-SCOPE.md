@@ -6,6 +6,27 @@ localization remain. This page is the scope contract for the release; the signed
 tag and [`versions.yaml`](../versions.yaml) remain the source of truth for the
 current release.
 
+## Release 6 goal
+
+**Completion means demonstrated competency.** Every published lab's completion is
+backed by a reviewed competency contract and a record a human can defend — and
+the curriculum matches the labs it runs on.
+
+| # | Outcome | Measure |
+|---|---|---|
+| 1 | Evidence everywhere | Every public lab either sets `analyst_finding_required: true` or is listed in a reviewed opt-out with a reason |
+| 2 | Flagged is not assessed | UI, gradebook and exports show both; a course can require *assessed*; Cyber DNA counts only graded evidence at or above the threshold |
+| 3 | Curriculum is true | Every lab contract reviewed; content gates green; every lab changed this cycle runtime-verified on production |
+| 4 | Pilot measured | Of learners who earn the flag on the pilot labs, at least 60% submit the evidence notebook; median time to first working lab 15 minutes or less |
+| 5 | No regressions | All gates green at tag, signed supply-chain lock, rollback tags on production |
+
+State on 15 December 2026: 224 of 224 contracts reviewed; the evidence notebook
+is live as a **soft-gate pilot** on three labs — BEG02 Logs and Event Review,
+BEG03 Log Detective, and SWSEC02 Negative Tests and Evidence. Capstone Builder,
+Career GPS charts, instructor dashboards, HA/Kubernetes, federation, AI Mentor
+and the French UI are **non-goals for this release**; they stay in the 6.1–6.5
+train below.
+
 ## 6.5 merge
 
 Long-term evidence retention is a **6.x increment**, not Release 7. It gives the
@@ -78,8 +99,8 @@ Release 6 builds on shipped pieces; it is not a blank page.
 
 | Foundation | Current state |
 |---|---|
-| Competency taxonomy | 241 competencies in 16 domains (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 223 labs mapped; **223 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
+| Competency taxonomy | 246 competencies in 16 domains (`app/data/competency-taxonomy.yaml`) |
+| Lab contracts | 224 labs mapped; **224 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
 | Scoring model | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Rubric registry | Three versioned rubrics: blue-team timeline, vulnerability report, capstone brief (`app/data/rubrics/`) |
 | Pathways | 13 curriculum roles, including SOC Analyst, Incident Responder, and Detection Engineer |
