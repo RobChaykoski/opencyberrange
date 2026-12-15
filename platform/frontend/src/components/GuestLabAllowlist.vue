@@ -38,8 +38,9 @@
     </p>
     <ul v-else class="guest-allowlist__list">
       <li v-for="lab in filtered" :key="lab.slug">
-        <label class="guest-allowlist__item">
+        <label class="guest-allowlist__item" :for="`guest-allowed-${lab.slug}`">
           <input
+            :id="`guest-allowed-${lab.slug}`"
             type="checkbox"
             :checked="selectedSet.has(lab.slug)"
             :aria-label="`Allow guest access to ${lab.name}`"

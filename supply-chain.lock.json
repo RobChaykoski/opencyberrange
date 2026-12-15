@@ -1894,7 +1894,7 @@
       "sha256": "9becc46ce7dfd066bbec3a802c0feb1992d9e2d121cbc6f6ff16fd841fdabe14"
     },
     "platform/frontend/src/components/GuestLabAllowlist.vue": {
-      "sha256": "d491708271feedaf1de5d8a4d5cfcb5775d3c3b26c0f71f86a80fbf7213689db"
+      "sha256": "91b7d45961553bd5499b49579d19c791df2b2bb3bef5bf38b7e40b52799704be"
     },
     "platform/frontend/src/components/GuidedTour.vue": {
       "sha256": "e661ed29b1f86ce106525de03ab551910da612ba0dd7b5dd597416817de74a28"
