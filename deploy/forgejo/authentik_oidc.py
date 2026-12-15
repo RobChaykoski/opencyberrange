@@ -47,6 +47,11 @@ def main() -> None:
         "--authentik-url",
         default=os.environ.get("AUTHENTIK_URL", "http://127.0.0.1:9000"),
     )
+    ap.add_argument(
+        "--authentik-public-url",
+        default=os.environ.get("AUTHENTIK_PUBLIC_URL", "https://sso.example.com"),
+        help="Public Authentik base URL used for the OIDC issuer",
+    )
     ap.add_argument("--token", default=os.environ.get("AUTHENTIK_TOKEN", ""))
     args = ap.parse_args()
 
@@ -117,7 +122,7 @@ def main() -> None:
                 "provider_pk": provider["pk"],
                 "client_id": provider.get("client_id"),
                 "client_secret": provider.get("client_secret"),
-                "issuer": f"https://auth.swocts.com/application/o/{APP_SLUG}/",
+                "issuer": f"{args.authentik_public_url.rstrip('/')}/application/o/{APP_SLUG}/",
                 "redirect_uri": f"https://{args.hostname}/user/oauth2/{PROVIDER_SLUG}/callback",
             },
             indent=2,

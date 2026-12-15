@@ -1,6 +1,10 @@
 import { chromium, request } from 'playwright'
 
-const BASE = (process.env.UI_BASE_URL || 'https://ocr.swocts.com').replace(/\/$/, '')
+const BASE = (process.env.UI_BASE_URL || '').replace(/\/$/, '')
+if (!BASE) {
+  console.error('UI_BASE_URL is required')
+  process.exit(1)
+}
 const TOKEN = process.env.UI_TOKEN || ''
 
 if (!TOKEN) {

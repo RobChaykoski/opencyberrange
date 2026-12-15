@@ -29,7 +29,7 @@ Start here, then open the subsystem that matches your task.
 | Question | Authoritative source |
 |---|---|
 | Release and stack versions | [`versions.yaml`](../versions.yaml) |
-| Code hosting and SSO | `https://git.swocts.com` (Forgejo) and `https://auth.swocts.com` (Authentik) |
+| Code hosting and SSO | `https://git.swocts.com` (Forgejo) and the Authentik sign-in host from your administrator |
 | Runtime shape | [`platform/docker-compose.prod.yml`](../platform/docker-compose.prod.yml) |
 | Environment variables | [`platform/.env.example`](../platform/.env.example) |
 | Architecture decisions | [`docs/decisions/`](../docs/decisions/) |

@@ -7,7 +7,7 @@
  * workbook in a new tab, Request Hint, flag error handling, and Stop.
  *
  * Required environment:
- *   UI_BASE_URL                 e.g. https://ctfd.swocts.com
+ *   UI_BASE_URL                 e.g. https://<production-host>
  *   UI_STUDENT_USERNAME         dedicated test student account
  *   UI_STUDENT_PASSWORD
  *

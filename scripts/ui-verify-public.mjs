@@ -14,7 +14,7 @@
  * screenshots. No account, token, learner record, or secret is used.
  *
  * Usage:
- *   UI_VERIFY_URLS=https://ctfd.swocts.com,https://<development-host> \
+ *   UI_VERIFY_URLS=https://<production-host>,https://<development-host> \
  *   node scripts/ui-verify-public.mjs
  *
  * Environment:
@@ -41,10 +41,14 @@ try {
   process.exit(2)
 }
 
-const BASES = (process.env.UI_VERIFY_URLS || 'https://ctfd.swocts.com')
+const BASES = (process.env.UI_VERIFY_URLS || '')
   .split(',')
   .map((value) => value.trim().replace(/\/+$/, ''))
   .filter(Boolean)
+if (!BASES.length) {
+  console.error('UI_VERIFY_URLS is required')
+  process.exit(2)
+}
 const ARTIFACT_DIR = process.env.UI_ARTIFACT_DIR || 'ui-verify-artifacts'
 const VIEWPORTS = [
   { name: 'desktop', width: 1280, height: 900 },

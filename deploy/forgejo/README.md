@@ -49,13 +49,14 @@ Run the helper on the Authentik host (it reuses the existing authorization
 flows and signing key):
 
 ```bash
-python3 authentik_oidc.py --hostname git.swocts.com
+python3 authentik_oidc.py --hostname git.swocts.com \
+  --authentik-public-url https://<authentik-host>
 rm authentik_oidc.py   # it prints the client secret; keep the output in a secret manager
 ```
 
 The helper creates the `Forgejo` provider and application with callback
 `https://git.swocts.com/user/oauth2/authentik/callback`, issuer
-`https://auth.swocts.com/application/o/forgejo/`, and the
+`https://<authentik-host>/application/o/forgejo/`, and the
 `authorization_code`/`refresh_token` grant types. Register the source in
 Forgejo with the CLI (the provider block in `app.ini` is not loaded by
 Forgejo 10 when the source lives in the database):
@@ -64,7 +65,7 @@ Forgejo 10 when the source lives in the database):
 docker exec -u git forgejo forgejo admin auth add-oauth \
   --name authentik --provider openidConnect \
   --key <client_id> --secret <client_secret> \
-  --auto-discover-url https://auth.swocts.com/application/o/forgejo/.well-known/openid-configuration \
+  --auto-discover-url https://<authentik-host>/application/o/forgejo/.well-known/openid-configuration \
   --scopes openid --scopes profile --scopes email \
   --group-claim-name groups --admin-group swocts-platform-admins
 ```

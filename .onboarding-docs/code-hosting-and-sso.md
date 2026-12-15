@@ -9,7 +9,7 @@ stores packages and container images in **Artifact Keeper**.
 | Service | URL | How you sign in |
 |---|---|---|
 | Forgejo (Git) | https://git.swocts.com | **Authentik** button, or a local account issued by an administrator |
-| Authentik (SSO) | https://auth.swocts.com | your institution account |
+| Authentik (SSO) | `https://<authentik-host>` (ask an administrator) | your institution account |
 | Artifact Keeper (production) | `https://<artifact-keeper-host>:19443` (ask an administrator for the host) | Authentik, or the admin credentials on the host |
 | Artifact Keeper (training/dev) | https://localhost:30443 | local admin (developer workstation only) |
 
