@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.67 deployment verification
+
+Production and development. Evidence notebook soft-gate rollout expanded from
+three pilot labs to 44 labs whose existing assessment criteria require
+non-flag work, plus a rollout rubric gate.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.67` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.67` on `729510a0` |
+| CI | all seven gates green on `729510a0` |
+| Rollback | `pre-v5.65.67` backend and frontend images on production |
+| Tests | backend 988 passed / 666 skipped; frontend 267 passed; lab lint 0 errors, 224 labs schema-valid; docs, publication, OpenAPI, and Release 6 gates passed |
+| Rollout | 44 labs set `analyst_finding_required: true`; every opt-in lab has prompts and a non-flag rubric row; 180 labs remain flag-only pending review |
+
 ## 5.65.66 deployment verification
 
 Production and development. Fail-closed guest access settings, course-load
