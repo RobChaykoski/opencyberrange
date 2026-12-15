@@ -9,6 +9,25 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.68 deployment verification
+
+Production and development. Seeds the Non-Terrestrial Systems (`ntn`) track and
+OT level 3 so lab discovery imports `ntn-1-1-bus-telemetry-and-commands`, adds
+a searchable checkbox picker for the guest lab allowlist, and syncs production
+curriculum/question-bank/achievement data.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.68` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.68` on `ebe2571b` |
+| CI | all triggered gates green on `ebe2571b` |
+| Rollback | `pre-v5.65.68` backend and frontend images on production |
+| Tests | backend 989 passed / 666 skipped; DB-backed suite against scratch PostgreSQL 1650 passed / 4 skipped; frontend 271 passed; a11y/i18n/lab/docs gates passed |
+| Curriculum | production: 14 tracks / 65 levels / 224 labs, NTN lab imported (draft visibility); dev: 17 tracks / 68 levels / 233 labs |
+| Data sync | `seed_curriculum`, `discover_labs`, `seed_achievements`, `seed_level_quizzes` run on production; custom achievements 25, level quizzes 4 / 18 questions, question reviews 0 match development |
+
 ## 5.65.67 deployment verification
 
 Production and development. Evidence notebook soft-gate rollout expanded from
