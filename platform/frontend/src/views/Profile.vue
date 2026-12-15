@@ -553,6 +553,7 @@
           aria-labelledby="profile-tab-careers"
         >
           <CareerGps />
+          <CareerGpsCharts />
           <CareerAtlas
             v-if="summary?.skill_dna?.career_atlas"
             :atlas="summary.skill_dna.career_atlas"
@@ -1465,6 +1466,7 @@ import PortfolioPanel from '../components/PortfolioPanel.vue'
 import RoleReadinessPanel from '../components/RoleReadinessPanel.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
 import CareerGps from '../components/CareerGps.vue'
+import CareerGpsCharts from '../components/CareerGpsCharts.vue'
 import CareerAssessmentPanel from '../components/CareerAssessmentPanel.vue'
 import CompetencyTaxonomy from '../components/CompetencyTaxonomy.vue'
 import ExpandableSection from '../components/ExpandableSection.vue'

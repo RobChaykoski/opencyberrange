@@ -25,8 +25,10 @@ is live as a **soft-gate pilot** on three labs — BEG02 Logs and Event Review,
 BEG03 Log Detective, and SWSEC02 Negative Tests and Evidence — and has been
 expanded to **44 labs** whose assessment criteria already require a non-flag
 finding, report, or evidence artifact. The remaining 180 labs stay flag-only
-until a reviewed opt-in or opt-out decision. Capstone Builder, Career GPS
-charts, instructor dashboards, HA/Kubernetes, federation, AI Mentor and the
+until a reviewed opt-in or opt-out decision. The Career GPS 2D charts
+(position, route, transfer) are implemented in the learner profile on the
+navigation contract; the 3D constellation remains lazy/opt-in. Capstone
+Builder, instructor dashboards, HA/Kubernetes, federation, AI Mentor and the
 French UI are **non-goals for this release**; they stay in the 6.1–6.5 train
 below.
 
@@ -150,7 +152,7 @@ proof, authentication hardening, and the release rehearsal.
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
 | Career GPS navigation contract (6.1) | **Shipped, post-5.65.15** | `GET /api/navigation/position` and `/route/{role_id}`: position, ranked destinations, territory, ordered gaps with one lab each, and a four-factor pivot. Consent-gated on `cyber_gps`. See [Navigation contract](NAVIGATION-CONTRACT.md) |
-| Career GPS charts (6.1) | **Not started** | The four map views below. The contract they consume exists; no renderer does |
+| Career GPS charts (6.1) | **Partial (2D)** | Position map, route chart, and transfer chart render on the navigation contract; the 3D constellation opt-in view remains |
 | Six instructor dashboards (6.1) | **Not started** | Definitions exist; the evidence operations summary is not the class-competency dashboard |
 | HA and Kubernetes (6.2) | **Not started** | Single-host Compose remains the reference; no HA control plane or lab node pool |
 | Monitoring (6.2) | **Partial** | The external dashboard exists; the dead-man switch and lab-host agents are blocked on access and a ping URL |

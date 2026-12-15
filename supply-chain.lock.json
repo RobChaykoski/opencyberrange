@@ -1818,6 +1818,9 @@
     "platform/frontend/src/components/CareerGps.vue": {
       "sha256": "edd72ef0f5533699fdaf2b6dafd3e2f4aa23c543a16fb3efee47f567c6fdb607"
     },
+    "platform/frontend/src/components/CareerGpsCharts.vue": {
+      "sha256": "79c1b3547aa6b1c59a8078797868d1c7ee18617c2b181ee6f67790576037edfd"
+    },
     "platform/frontend/src/components/CommandPalette.vue": {
       "sha256": "277dbfe0db2ea3da90d35fba632d110b9a242ee0b386c4b20a6f47e87b80379a"
     },
@@ -2078,6 +2081,9 @@
     },
     "platform/frontend/src/components/__tests__/CareerAtlas.test.js": {
       "sha256": "c83ac62de367eba7432bcef954ad0d8989f79b9ee12cbd371c00a28124688c82"
+    },
+    "platform/frontend/src/components/__tests__/CareerGpsCharts.test.js": {
+      "sha256": "576b27c578fc251d1e075a933289bc89c0ebcd7bd5f54c1b6238da5557511d36"
     },
     "platform/frontend/src/components/__tests__/CommunityEventsCalendar.test.js": {
       "sha256": "0e0943204ea8f9b642bfae62a407fbf1409b5c16ffc37a56254dcf865efe3f1b"
@@ -2560,7 +2566,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "55c4af9af95d040baf52d3dc7f64d2c63028419903090d8c75042230f78684e0"
+      "sha256": "88b78eb3328db2fd7a5d14e39834a1ae49200ff1752d05d6f85c5d7be3a937c3"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
