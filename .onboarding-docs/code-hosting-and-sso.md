@@ -10,7 +10,7 @@ stores packages and container images in **Artifact Keeper**.
 |---|---|---|
 | Forgejo (Git) | https://git.swocts.com | **Authentik** button, or a local account issued by an administrator |
 | Authentik (SSO) | https://auth.swocts.com | your institution account |
-| Artifact Keeper (production) | https://172.16.16.88:19443 | Authentik, or the admin credentials on the host |
+| Artifact Keeper (production) | `https://<artifact-keeper-host>:19443` (ask an administrator for the host) | Authentik, or the admin credentials on the host |
 | Artifact Keeper (training/dev) | https://localhost:30443 | local admin (developer workstation only) |
 
 Forgejo self-registration is disabled. Ask an administrator to add your
@@ -27,11 +27,11 @@ HTTPS works on the internal network with a public Let's Encrypt certificate:
 git clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
 ```
 
-SSH clone uses the Unraid host address and port `2222`; `git.swocts.com` does
-not forward that port:
+SSH clone uses the Forgejo host address (ask an administrator) on port `2222`;
+`git.swocts.com` does not forward that port:
 
 ```bash
-git clone ssh://git@172.16.16.8:2222/swocts/opencyberrange-next.git opencyberrange
+git clone ssh://git@<forgejo-host>:2222/swocts/opencyberrange-next.git opencyberrange
 ```
 
 The public GitHub repository remains a mirror for OpenCyberRange releases. The
@@ -60,12 +60,11 @@ upstream `artifact-keeper-dev` checkout is not mirrored.
 
 ## Forgejo TLS
 
-`git.swocts.com` uses a Let's Encrypt certificate managed by Nginx Proxy
-Manager (proxy host 64). `git.swocts.com` is a public DNS record pointing at the
-WAN IP, which forwards to the proxy; if the WAN IP changes, update the
-Cloudflare A record or Let's Encrypt HTTP-01 renewals will fail. The file-wall
-is internal, so clients on the LAN rely on the internal DNS record returning
-`172.16.16.11`.
+`git.swocts.com` uses a Let's Encrypt certificate managed by the reverse proxy.
+`git.swocts.com` is a public DNS record pointing at the WAN IP, which forwards
+to the proxy; if the WAN IP changes, the DNS A record must be updated or Let's
+Encrypt HTTP-01 renewals will fail. Clients on the LAN rely on the internal DNS
+record resolving to the reverse proxy.
 
 ## Artifact Keeper
 
@@ -81,8 +80,9 @@ a second registry.
 | `generic-local` | SBOMs, checksums, generic artifacts |
 | `pypi-all` | virtual repo: `pypi-local` first, then `pypi-proxy` |
 
-Production is `https://172.16.16.88:19443` (self-signed, internal only); the
-local training instance is `https://localhost:30443`. See the
+Production is `https://<artifact-keeper-host>:19443` (self-signed, internal
+only; ask an administrator for the host); the local training instance is
+`https://localhost:30443`. See the
 [Forgejo deployment kit](../deploy/forgejo/README.md) for the server layout and
 the backup script.
 
@@ -93,7 +93,7 @@ the backup script.
   `codeberg.org/forgejo/forgejo:10` container capped at 2 GiB.
 - Nightly backups use `deploy/forgejo/backup.sh`; copy the dump and `app.ini`
   off the Unraid host and test a restore before relying on it.
-- The reverse proxy is Nginx Proxy Manager on `172.16.16.11`; proxy host 64
-  forwards `git.swocts.com` to `172.16.16.8:3000`.
+- The reverse proxy is Nginx Proxy Manager; its `git.swocts.com` proxy host
+  forwards to the Forgejo host on port 3000.
 - Never put real credentials, learner data, or production secrets in a
   repository, a commit message, or a CI variable visible to forks.

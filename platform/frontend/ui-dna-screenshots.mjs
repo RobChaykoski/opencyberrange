@@ -1,7 +1,7 @@
 /**
  * Capture Cyber DNA and Cyber GPS screenshots from a dev deployment.
  *
- *   UI_BASE_URL=https://172.16.16.44 \
+ *   UI_BASE_URL=https://<development-host> \
  *   UI_SMOKE_USERNAME=... UI_SMOKE_PASSWORD=... \
  *   node platform/frontend/ui-dna-screenshots.mjs
  */

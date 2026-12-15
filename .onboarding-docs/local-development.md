@@ -25,8 +25,8 @@ mirror.
 
 ```bash
 git clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
-# SSH alternative (Unraid host, port 2222):
-# git clone ssh://git@172.16.16.8:2222/swocts/opencyberrange-next.git opencyberrange
+# SSH alternative (Forgejo host from your administrator, port 2222):
+# git clone ssh://git@<forgejo-host>:2222/swocts/opencyberrange-next.git opencyberrange
 cd opencyberrange/platform
 cp .env.example .env
 chmod 600 .env

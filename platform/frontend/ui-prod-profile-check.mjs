@@ -1,6 +1,6 @@
 import { chromium, request } from 'playwright'
 
-const BASE = (process.env.UI_BASE_URL || 'https://172.16.16.41').replace(/\/$/, '')
+const BASE = (process.env.UI_BASE_URL || 'https://ocr.swocts.com').replace(/\/$/, '')
 const TOKEN = process.env.UI_TOKEN || ''
 
 if (!TOKEN) {

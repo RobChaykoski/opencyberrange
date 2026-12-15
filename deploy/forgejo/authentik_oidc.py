@@ -45,7 +45,7 @@ def main() -> None:
     ap.add_argument("--hostname", default="git.swocts.com")
     ap.add_argument(
         "--authentik-url",
-        default=os.environ.get("AUTHENTIK_URL", "http://172.16.16.41:9000"),
+        default=os.environ.get("AUTHENTIK_URL", "http://127.0.0.1:9000"),
     )
     ap.add_argument("--token", default=os.environ.get("AUTHENTIK_TOKEN", ""))
     args = ap.parse_args()

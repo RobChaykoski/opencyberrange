@@ -14,7 +14,7 @@
  * screenshots. No account, token, learner record, or secret is used.
  *
  * Usage:
- *   UI_VERIFY_URLS=https://ctfd.swocts.com,https://172.16.16.44 \
+ *   UI_VERIFY_URLS=https://ctfd.swocts.com,https://<development-host> \
  *   node scripts/ui-verify-public.mjs
  *
  * Environment:

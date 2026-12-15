@@ -2,7 +2,7 @@
  * Capture and refresh the SWOCTS Cyber Range user-manual screenshots.
  *
  * Usage:
- *   UI_BASE_URL=https://172.16.16.44 \
+ *   UI_BASE_URL=https://<development-host> \
  *   UI_STUDENT_USERNAME=... UI_STUDENT_PASSWORD=... \
  *   UI_INSTRUCTOR_USERNAME=... UI_INSTRUCTOR_PASSWORD=... \
  *   UI_ADMIN_USERNAME=... UI_ADMIN_PASSWORD=... \

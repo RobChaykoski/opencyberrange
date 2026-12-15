@@ -32,8 +32,7 @@ and data in `/mnt/cache/appdata/forgejo`. The image is
 release notes first.
 
 Add the reverse proxy host: `git.swocts.com` → `http://<unraid-ip>:3000`, with
-TLS. On the current deployment the reverse proxy is Nginx Proxy Manager at
-`172.16.16.11` (proxy host 64). Do not expose port 3000 directly to the
+TLS (for example Nginx Proxy Manager). Do not expose port 3000 directly to the
 internet.
 
 ## 2. First run
@@ -124,8 +123,8 @@ database, repositories, attachments, and LFS objects.
 
 - Use a separate **act_runner** container for Gitea Actions; do not mount the
   Unraid Docker socket into Forgejo. Prefer rootless/Kaniko builds.
-- Push built images to `172.16.16.88:19443/docker-local/<name>:<tag>` on
-  Artifact Keeper and let it scan them; do not enable a second registry in
+- Push built images to `<artifact-keeper-host>:19443/docker-local/<name>:<tag>`
+  on Artifact Keeper and let it scan them; do not enable a second registry in
   Forgejo.
 - Pull Python and npm dependencies through the `pypi-proxy` and `npm-proxy`
   repositories.
