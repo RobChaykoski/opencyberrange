@@ -3,7 +3,7 @@
     <div v-if="prebuild.active && !dismissed" class="prebuild-banner">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex:none;"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
       <span>Lab environments are finishing setup<template v-if="prebuild.total"> ({{ prebuild.done }}/{{ prebuild.total }} ready)</template>. Exercises not yet built will show &ldquo;preparing&rdquo; for a few minutes.</span>
-      <button @click="dismissed = true" class="prebuild-banner__x" aria-label="Dismiss">&times;</button>
+      <button @click="dismiss" class="prebuild-banner__x" aria-label="Dismiss">&times;</button>
     </div>
   </transition>
 </template>
@@ -19,6 +19,27 @@ const prebuild = ref({ active: false, total: 0, done: 0 })
 const dismissed = ref(false)
 let timer = null
 
+// A dismissal lasts a day. A per-visit dismissal returns on the next page and
+// becomes noise during a build that takes several minutes.
+const DISMISS_KEY = 'ocr_prebuild_dismissed_until'
+const dismiss = () => {
+  dismissed.value = true
+  try {
+    localStorage.setItem(DISMISS_KEY, String(Date.now() + 24 * 60 * 60 * 1000))
+  } catch {
+    // Storage can be unavailable (private mode); the dismissal still applies now.
+  }
+}
+const restoreDismissal = () => {
+  try {
+    const until = Number(localStorage.getItem(DISMISS_KEY) || 0)
+    if (until > Date.now()) dismissed.value = true
+    else localStorage.removeItem(DISMISS_KEY)
+  } catch {
+    // No stored preference.
+  }
+}
+
 const fetchStatus = async () => {
   try {
     const { data } = await axios.get('/labs/prebuild-status')
@@ -28,6 +49,7 @@ const fetchStatus = async () => {
 }
 
 onMounted(() => {
+  restoreDismissal()
   fetchStatus()
   timer = setInterval(fetchStatus, 15000)
 })

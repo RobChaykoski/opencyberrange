@@ -70,6 +70,14 @@
       <!-- Loading -->
       <div v-if="loading" class="loading">Loading courses...</div>
 
+      <!-- Load failure: do not show "not enrolled" when the request failed -->
+      <div v-else-if="loadError" class="load-error" role="alert">
+        <p>Could not load your courses. Check your connection and try again.</p>
+        <button type="button" class="btn btn--secondary btn--sm" @click="fetchCourses()">
+          Retry
+        </button>
+      </div>
+
       <!-- Empty state -->
       <EmptyState v-else-if="courses.length === 0" variant="page">
         <p v-if="isStaff">No courses are available yet. Create a course from the instructor workspace.</p>
@@ -168,6 +176,7 @@ const isStaff = computed(() => ['admin', 'instructor'].includes(currentUser.valu
 
 const courses = ref([])
 const loading = ref(true)
+const loadError = ref(false)
 const inviteCode = ref('')
 const joining = ref(false)
 const joinMessage = ref('')
@@ -206,10 +215,12 @@ function trackLabel(course) {
 
 async function fetchCourses({ silent = false } = {}) {
   if (!silent) loading.value = true
+  loadError.value = false
   try {
     const res = await axios.get('/courses/')
     courses.value = res.data.courses
   } catch (e) {
+    loadError.value = true
     console.error('Failed to fetch courses', e)
   } finally {
     if (!silent) loading.value = false
@@ -402,7 +413,7 @@ onBeforeUnmount(() => {
 }
 
 .join-btn:hover:not(:disabled) {
-  background: #2563eb;
+  background: var(--accent);
 }
 
 .join-btn:disabled {
@@ -429,6 +440,14 @@ onBeforeUnmount(() => {
   color: var(--text-secondary);
   text-align: center;
   padding: 3rem;
+}
+.load-error {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  color: var(--danger);
+  text-align: center;
 }
 
 /* Course Grid */

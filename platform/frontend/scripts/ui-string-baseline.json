@@ -1,5 +1,5 @@
 {
-  "total": 5914,
+  "total": 5916,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -101,7 +101,7 @@
     "src/views/Competitions.vue": 61,
     "src/views/ContractReview.vue": 61,
     "src/views/Course.vue": 18,
-    "src/views/CourseList.vue": 17,
+    "src/views/CourseList.vue": 19,
     "src/views/Curriculum.vue": 28,
     "src/views/Dashboard.vue": 155,
     "src/views/DeepLinkPicker.vue": 8,

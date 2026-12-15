@@ -1942,7 +1942,7 @@
       "sha256": "f27b2fd7860eb9caab3d7296bbdb3e900635d0dc13e287759a6ce4741761a221"
     },
     "platform/frontend/src/components/PrebuildBanner.vue": {
-      "sha256": "11c3691617031b5e140b8ca6741490496d7642f38c14e5e100ab5327f4bce2dc"
+      "sha256": "254a0f58cb3e162c3f62372db90661b0e46663cca7d545f9e123d525973ef11d"
     },
     "platform/frontend/src/components/PrivacyAcknowledgement.vue": {
       "sha256": "dcba3d94995695204c496cf4ea91513cf1300d474ea15aec9ab2cb44fd58c3c2"
@@ -2491,7 +2491,7 @@
       "sha256": "0ec55c3663f9ee115576ed8755fe4fd056909881e7f2353e7bb4c0c97e5b2f9d"
     },
     "platform/frontend/src/views/CourseList.vue": {
-      "sha256": "eb500b5b9014077a8324475818cb2320f9bcef7ace4df6281bbeeefda23dc91a"
+      "sha256": "22a79db09eea5915cf1c6575a7e5ab7d3e0efec8d53c740f51ed0bf34d91cebd"
     },
     "platform/frontend/src/views/Curriculum.vue": {
       "sha256": "77ddcd8ae94d9cec31b52cadb50436b16d097cbca2c60a7803baec2b0f6e1d36"
