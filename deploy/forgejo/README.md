@@ -76,18 +76,23 @@ Enable OAuth account creation while keeping local registration off, either in
 ```ini
 [service]
 DISABLE_REGISTRATION = true
-ENABLE_AUTO_REGISTRATION = true
 
 [oauth2]
 ENABLED = true
+
+[oauth2_client]
+ENABLE_AUTO_REGISTRATION = true
+USERNAME = preferred_username
 ```
 
-or with the `FORGEJO__service__ENABLE_AUTO_REGISTRATION=true` and
-`FORGEJO__oauth2__ENABLED=true` container environment variables, then restart
-the container. Use **Sign in with Authentik** on the login page; an unknown
-Authentik user is created in Forgejo on first sign-in. Do not use the local
-sign-in box to link an Authentik account — that form expects a local Forgejo
-password.
+or with the `FORGEJO__oauth2__ENABLED=true`,
+`FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION=true` and
+`FORGEJO__oauth2_client__USERNAME=preferred_username` container environment
+variables, then restart the container. `[service] ENABLE_AUTO_REGISTRATION` is
+a different setting and does not control OAuth provisioning. Use **Sign in with
+Authentik** on the login page; an unknown Authentik user is created in Forgejo
+on first sign-in. Do not use the local sign-in box to link an Authentik account
+— that form expects a local Forgejo password.
 
 Admin elevation is assigned in Forgejo to the `swocts` account (or via the
 `swocts-platform-admins` Authentik group mapping).

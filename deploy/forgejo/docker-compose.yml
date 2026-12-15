@@ -32,11 +32,13 @@ services:
       # to app.ini. For a headless install, set INSTALL_LOCK=true and provide
       # SECRET_KEY/INTERNAL_TOKEN from your secret store.
       FORGEJO__security__INSTALL_LOCK: "false"
-      # Local registration stays off; OAuth users are provisioned on first login.
+      # Local registration stays off; OAuth users are provisioned on first login
+      # via the [oauth2_client] setting (not [service] ENABLE_AUTO_REGISTRATION).
       FORGEJO__service__DISABLE_REGISTRATION: "true"
-      FORGEJO__service__ENABLE_AUTO_REGISTRATION: "true"
       FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
       FORGEJO__oauth2__ENABLED: "true"
+      FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION: "true"
+      FORGEJO__oauth2_client__USERNAME: "preferred_username"
     volumes:
       - /mnt/cache/appdata/forgejo:/data
       - /etc/timezone:/etc/timezone:ro
