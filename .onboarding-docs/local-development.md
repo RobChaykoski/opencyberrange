@@ -25,8 +25,6 @@ mirror.
 
 ```bash
 git clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
-# If the temporary self-signed certificate is not trusted yet:
-# git -c http.sslVerify=false clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
 # SSH alternative (Unraid host, port 2222):
 # git clone ssh://git@172.16.16.8:2222/swocts/opencyberrange-next.git opencyberrange
 cd opencyberrange/platform

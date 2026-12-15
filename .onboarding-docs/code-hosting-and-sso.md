@@ -21,8 +21,7 @@ on Unraid; it lives only in `/mnt/cache/appdata/forgejo-stack/admin.txt`.
 
 ## Clone a repository
 
-HTTPS works on the internal network and requires the certificate warning to be
-accepted (see below):
+HTTPS works on the internal network with a public Let's Encrypt certificate:
 
 ```bash
 git clone https://git.swocts.com/swocts/opencyberrange-next.git opencyberrange
@@ -59,18 +58,14 @@ Personal and supporting repositories (for example `opencyberrange-ha`,
 and were migrated from the local workspace with all branches and tags. The
 upstream `artifact-keeper-dev` checkout is not mirrored.
 
-## Forgejo certificate
+## Forgejo TLS
 
-`git.swocts.com` currently uses a self-signed certificate in Nginx Proxy
-Manager because Let's Encrypt HTTP-01 cannot reach the internal origin. Git
-clients will fail until the certificate is trusted or verified once:
-
-```bash
-# Trust the certificate, or for a single command:
-git -c http.sslVerify=false clone https://git.swocts.com/swocts/opencyberrange-next.git
-```
-
-Prefer the SSH remote while the certificate is temporary.
+`git.swocts.com` uses a Let's Encrypt certificate managed by Nginx Proxy
+Manager (proxy host 64). `git.swocts.com` is a public DNS record pointing at the
+WAN IP, which forwards to the proxy; if the WAN IP changes, update the
+Cloudflare A record or Let's Encrypt HTTP-01 renewals will fail. The file-wall
+is internal, so clients on the LAN rely on the internal DNS record returning
+`172.16.16.11`.
 
 ## Artifact Keeper
 
