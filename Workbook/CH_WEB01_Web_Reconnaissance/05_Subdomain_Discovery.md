@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-- Connect with RangeBox or the VPN, then confirm you can reach the lab network.
+- Use RangeBox (the browser-delivered practice desktop) to reach the assigned target, then confirm you can reach it. Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves.
 - You should have completed Labs W1.1 through W1.4 and be comfortable with nmap and curl.
 - No credentials are needed: subdomain discovery in this lab uses a subnet sweep and HTTP requests.
 

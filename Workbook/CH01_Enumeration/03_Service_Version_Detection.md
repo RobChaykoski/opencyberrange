@@ -424,7 +424,7 @@ what can you not conclude?**
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
-| The scan times out or all ports are filtered | VPN not connected, target not ready, or a firewall is blocking the path. | Check the platform's VPN status, confirm the lab is **Running**, and try again. If using RangeBox, confirm the desktop is connected. |
+| The scan times out or all ports are filtered | VPN not connected, target not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
 | `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add options by guessing; follow the course guidance. |
 | VERSION is empty or says `unknown` | The service did not expose enough information, or the signature did not match. | Record the uncertainty. Do not invent a product or version. Use the other evidence available. |
 | The scan reports `tcpwrapped` | The service accepted a connection but did not reveal enough to identify itself. | Record it as incomplete evidence. Do not treat it as “secure” or “no service.” |

@@ -18,8 +18,10 @@ it, and when to stop.
 | **RangeBox terminal** | The text window inside RangeBox. | Only if you choose to try a reference command. |
 | **Assigned target** | A target named in an exercise. | **This review has no target of its own.** Use only the target in your current exercise. |
 
-This review has **no required commands** and **no flag**. The reference at the
-end is for your notes and later practice.
+This review has **no new required commands** and **no new flag**. The reference
+at the end is for your notes and later practice. The practical readiness
+demonstration in Part 9 uses the Guided Cybersecurity Challenge from earlier in
+this chapter.
 
 ### How this review works
 
@@ -29,6 +31,8 @@ end is for your notes and later practice.
 - **Evidence classification:** decide whether a statement is observation,
   interpretation, or unsupported.
 - **Scenario:** choose a safe action.
+- **Practical readiness demonstration:** show the skills using your Guided
+  Cybersecurity Challenge evidence.
 - **Remediation:** the page to revisit if a skill is not ready.
 
 No trick questions. If something is unclear, write what you would check or who
@@ -66,15 +70,16 @@ Put these in order.
 
 ### B. Safe recovery
 
-Put these in order, from least to most disruptive.
+Put these in a safe order, from least to most disruptive. Asking for help can
+happen once two appropriate safe steps have failed, before resetting the lab.
 
 | Order | Step |
 |---|---|
 | | Read the error and check `pwd`, `whoami`, and `ls`. |
-| | Save notes outside RangeBox. |
+| | Save notes outside RangeBox before any reset. |
 | | Try **Reconnect** or **Open RangeBox**. |
-| | Use **Stop Exercise** or **Stop RangeBox**, then relaunch. |
-| | Ask your instructor after two safe steps fail. |
+| | Ask your instructor after two safe steps fail, before resetting. |
+| | Use **Stop Exercise**, then relaunch, only if needed. |
 
 ## Part 3: Command Interpretation
 
@@ -115,6 +120,9 @@ LISTEN  0.0.0.0:8080         0.0.0.0:*
 4. Does this prove a vulnerability?
 
 ### D. Scan output
+
+Sample output for interpretation only — this is a fictional example, not a live
+RangeBox target and not authorization to contact that address.
 
 ```text
 Starting Nmap 7.94 ( https://nmap.org )
@@ -211,8 +219,8 @@ finished.
 | Count matches | `grep -c "TEXT" FILE` | `-c` counts lines. |
 | Show my shell process | `ps -o pid,ppid,comm -p $$` | Nothing. |
 | List listening sockets | `ss -tuln` | `-t` TCP, `-u` UDP, `-l` listening, `-n` numeric. |
-| Check one service | `curl -I http://TARGET:PORT/PATH` | `-I` is headers only. |
-| Bounded service check | `nmap -sV -p PORT TARGET` | One host, one port. |
+| Check one service | `curl -I http://TARGET:PORT/PATH` | `-I` sends HEAD: headers only, no body. A HEAD failure does not prove the service is unavailable; use `curl -i` for a GET when HEAD is not supported. |
+| Bounded service check | `nmap -sV -p PORT TARGET` | One host, one port. Service detection may send several probes and may include host discovery; use only when the lab authorizes Nmap. |
 | Change a practice file mode | `chmod 600 FILE` | Only in your practice folder. |
 | Remove one file | `rm FILE` | Exact name only. |
 | Remove one empty folder | `rmdir FOLDER` | Empty only. |
@@ -227,6 +235,7 @@ Timestamp:
 Target:
 Action:
 Result:
+Evidence source / artifact ID:
 Meaning:
 Next step:
 Confidence:
@@ -299,6 +308,26 @@ Not staged. Mark one box for each statement.
 - [ ] I know how to save notes and clean up.
 - [ ] I know how to stop the lab and log out on a shared device.
 - [ ] I have not shared a password or real personal information.
+- [ ] I completed the practical readiness demonstration in Part 9.
+
+## Part 9: Practical Readiness Demonstration
+
+Use the Guided Cybersecurity Challenge you completed in
+[Guided Cybersecurity Challenge](09_Guided_Cybersecurity_Challenge.md) as your
+short practical demonstration. Show your instructor, or record in your notes,
+the evidence below. No additional lab or tool is required.
+
+| Competency | Required evidence |
+|---|---|
+| Authorization | Correctly identify the assigned target from the exercise panel and Target Card. |
+| Environment | Confirm the RangeBox session is running and you are in a fresh workspace. |
+| Technical operation | Execute an approved command from the challenge. |
+| Observation | Identify a relevant log entry. |
+| Interpretation | Explain what the entry supports and what it does not prove. |
+| Confidence | State your confidence level with a reason. |
+| Alternative explanation | Identify another plausible cause. |
+| Communication | Produce a reproducible evidence note with the artifact SHA-256. |
+| Safety | Stop appropriately and ask when uncertain or when a target or action is outside scope. |
 
 ## Remediation Pointers
 
@@ -329,9 +358,10 @@ Cover this section until you finish Parts 1–5.
 **A. Command cycle:** 1 — Predict. 2 — Execute. 3 — Verify. 4 — Correct.
 
 **B. Safe recovery:** 1 — Read the error and check context. 2 — Try
-**Reconnect** or **Open RangeBox**. 3 — Save notes before a reset. 4 — Stop and
-relaunch. 5 — Ask your instructor. Saving notes can happen before or during the
-recovery; the key is to save before the reset.
+**Reconnect** or **Open RangeBox**. 3 — Ask your instructor after two safe steps
+fail, **before** resetting. 4 — Save notes before a reset. 5 — Stop and relaunch
+only if needed. Asking for help is always available and comes before a reset;
+saving notes can happen earlier, but must happen before any reset.
 
 ### Part 3: Command interpretation
 
@@ -387,9 +417,12 @@ You can show:
 - one explanation of why an open port is not a vulnerability;
 - one explanation of why one log line is not a conclusion;
 - one evidence note or example;
-- a completed readiness checklist and confidence reflection.
+- a completed readiness checklist and confidence reflection;
+- the Part 9 practical readiness demonstration evidence from the Guided
+  Cybersecurity Challenge.
 
-This review has **no flag**. Your evidence is your answers and explanations.
+This review has **no new flag**. Your evidence is your answers, explanations,
+and practical demonstration.
 
 ## Key Takeaways
 

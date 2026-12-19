@@ -147,6 +147,8 @@ processes you own.
 
 **Expected result:** the same listeners with a process name where available. If
 the process name is blank or `-`, that is normal for processes you do not own.
+A missing process name is **not** a failed exercise: record what is visible and
+move on.
 
 **Do not** use `sudo` to see more. Stop with what you have.
 
@@ -178,16 +180,20 @@ new sites just to create one.
 ### Step 6: Build the relationship table
 
 Copy this table into your notes and fill in one row for your shell and one row
-for a service.
+for a service. Keep **application**, **process**, **service**, **listener**, and
+**client connection** in separate columns so they are not blurred together.
 
-| Application | Process | Service | Port | Purpose | Evidence |
-|---|---|---|---|---|---|
-| RangeBox terminal | shell process | none | none | Type commands | `ps -o pid,ppid,comm -p $$` |
-| RangeBox browser | browser process | client connection | local port + remote port | View a page | `ss -tn` |
-| Network Basics target | server process (on the target) | HTTP | 8080 | Return a status page | `network.lab:8080` from the lab page |
+| Application | Process | Service | Listener | Client connection | Port | Purpose | Evidence |
+|---|---|---|---|---|---|---|---|
+| RangeBox terminal | shell process | none | none | none | none | Type commands | `ps -o pid,ppid,comm -p $$` |
+| RangeBox browser | browser process | none: the browser is a client, not a service | none | browser to a remote web server | local port + remote port | View a page | `ss -tn` |
+| Network Basics target (documented example only, not contacted here) | server process (on the target, not observed) | HTTP | documented listener on port 8080 (not observed) | none from this activity | 8080 | Return a status page | lab page example; `network.lab:8080` is not evidence observed here |
 
 **Why:** the table makes the relationship visible. It also shows what you did
-**not** observe.
+**not** observe. A client connection is communication with a service, not a
+service itself. The `network.lab:8080` row is a **documented example only**:
+this activity does not contact that target, and its appearance in the workbook
+does not show that a remote service is running.
 
 !!! warning "Four different things, four different kinds of evidence"
     Keep these apart, because they are easy to blur once you start scanning other
@@ -262,8 +268,9 @@ You are ready to continue when you can show:
 - one shell process and its parent;
 - one listener, or a clear note that none was visible;
 - one client connection, or a clear note that none was visible;
-- a relationship table with application, process, service, port, purpose, and
-  evidence;
+- a relationship table separating application, process, service, listener,
+  client connection, port, purpose, and evidence, with examples marked as not
+  observed;
 - a clear statement that you did not stop, kill, or change anything.
 
 This activity has **no flag**. Your evidence is your table and your explanation.

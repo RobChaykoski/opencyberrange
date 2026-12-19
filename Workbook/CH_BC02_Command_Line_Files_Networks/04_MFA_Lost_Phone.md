@@ -8,6 +8,8 @@
 - [ ] You know you can use hints at any time
 - [ ] You will use only the fictional demo account
 - [ ] You will not enter a real password, recovery answer, or authenticator code
+- [ ] The demo account and password exist only in this isolated lab; never reuse
+  them outside the exercise
 
 !!! note "Recovery is part of MFA"
     A second factor only helps if the recovery path is at least as strong as the
@@ -93,9 +95,14 @@ Now that recovery succeeded, compare the path you used with the alternatives:
 | Security question | Weak | The answer may be public, guessable, or stable for life. It is often weaker than the password it resets. |
 | Recovery codes | Stronger | Pre-generated, single-use, and usable offline. They do not depend on a public profile or a phone number. |
 | Secondary authenticator | Stronger | A second enrolled app or device keeps a possession factor when the first device is lost. |
-| Hardware security key | Strongest common option | It is bound to the site's origin and requires physical possession, so a lookalike site cannot replay it. |
+| Hardware security key / passkey | Phishing-resistant when correctly implemented | It is bound to the site's origin and requires physical possession, so a lookalike site cannot replay it; security still depends on implementation, recovery design, and account configuration. |
 
-The hierarchy is not a licence to skip recovery design. The strongest setup
+Treat this as emphasis on **phishing resistance**, not a universal ranking of
+methods. FIDO2/WebAuthn passkeys and hardware security keys are appropriate
+examples of phishing-resistant authentication when properly implemented, but no
+single factor is automatically secure in every deployment.
+
+The comparison is not a licence to skip recovery design. The strongest setup
 combines a phishing-resistant primary factor, a second enrolled authenticator,
 and recovery codes stored offline. A security question should not be the only
 way back in.
@@ -108,15 +115,17 @@ lost device where compromise is not suspected:
 1. Verify the account owner's identity through an approved process.
 2. Decide whether the lost device may have been compromised: was it unlocked, and
    did it leave your possession?
-3. Revoke the old sessions.
-4. Enroll a replacement authenticator using a pre-generated recovery code or a
+3. Revoke the lost authenticator so it can no longer be used for this account.
+4. Review and revoke potentially compromised sessions.
+5. Enroll a replacement authenticator using a pre-generated recovery code or a
    second enrolled device.
-5. Notify the account owner and the coordinator.
-6. Review authentication logs and record the event.
+6. Notify the account owner and the coordinator.
+7. Review authentication logs and document the recovery event, including who
+   approved it, what was revoked, and what was enrolled.
 
 For **suspected compromise**, containment moves to the front: revoke sessions and
-remove the lost authenticator first, then recover access. Ordinary recovery can
-wait a few minutes; an active attacker cannot.
+remove the lost authenticator first, notify the account owner, then recover
+access. Ordinary recovery can wait a few minutes; an active attacker cannot.
 
 ## What Just Happened?
 

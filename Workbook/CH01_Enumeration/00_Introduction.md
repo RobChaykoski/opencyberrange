@@ -101,18 +101,20 @@ By the end of this chapter, you will be able to:
 
 ### Environment
 
-You need one of these two environments:
+Use **RangeBox** for this chapter. It is the browser-delivered practice desktop
+that is already on the exercise network:
 
-1. **RangeBox:** launch the exercise with a RangeBox desktop, open its
-   terminal, and work there. The RangeBox is already on the exercise network.
-2. **Your own Kali Linux VM over VPN:** Kali Linux is a Linux distribution that
-   ships with security tools. Connect with RangeBox or the VPN, open a terminal, and
-   confirm the platform shows the VPN as connected.
+1. Launch the exercise and open its **RangeBox** desktop.
+2. Open the terminal inside RangeBox and work there.
 
-Commands in this chapter run **inside the RangeBox terminal or your own
-VPN-connected Kali VM**. They do not run in the OpenCyberRange web page, on the
-platform server, or on the target itself. The RangeBox is your workstation; the
-target is a separate, disposable lab container.
+Direct VPN access to a lab network is an **optional advanced method** for
+explicitly authorized learners who know their way around networking and
+tunnels. Beginners do not need a VPN to complete this chapter; use it only if
+your instructor approves it.
+
+Commands in this chapter run **inside the RangeBox terminal**. They do not run
+in the OpenCyberRange web page, on the platform server, or on the target itself.
+RangeBox is your workstation; the target is a separate, disposable lab container.
 
 ![How you reach the lab](../assets/lab-access-paths.svg)
 

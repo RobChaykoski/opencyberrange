@@ -91,32 +91,37 @@ Add the numbers for each triple:
 
 ## Walkthrough
 
-### Step 1: Create the practice folder
+### Step 1: Check for an existing folder, then create the practice folder
+
+Before creating anything, check whether the folder already exists and inspect
+its contents:
 
 ```bash
 cd ~
-mkdir -p permission-practice
-cd permission-practice
-pwd
+ls -la ~/permission-practice 2>/dev/null || echo "permission-practice does not exist yet"
 ```
 
-**Expected result:** `/home/kali/permission-practice`, or the same path under
-your home folder.
+- If the folder **does not exist**, create it and enter it:
 
-**If you have run this activity before**, the folder already exists and holds
-older files. List them rather than deleting them:
+  ```bash
+  mkdir permission-practice
+  cd ~/permission-practice
+  pwd
+  ```
 
-```bash
-ls -la ~/permission-practice
-```
+- If the folder **already exists**, read the listing. If it contains only
+  practice files you created earlier, you may reuse it. If it contains anything
+  unexpected, stop and use a fresh folder name such as `permission-practice-2`.
+  Wherever this walkthrough uses `permission-practice`, substitute your chosen
+  folder name consistently. Do not delete files you did not create.
 
-Use a fresh folder name (`permission-practice-2`) if older contents would confuse
-the exercise. Do not delete files you did not create.
+**Expected result:** `pwd` shows `/home/kali/permission-practice`, or the same
+path under your home folder using your chosen folder name.
 
-**If `cd` fails:** run `pwd` and `ls`, then repeat `mkdir -p permission-practice`
-and `cd permission-practice`.
+**If `cd` fails:** run `pwd` and `ls ~`, check that the folder name matches the
+one you chose, then repeat `cd ~/<your-folder-name>`.
 
-### Step 2: Create disposable content
+### Step 2: Create disposable content and record original modes
 
 ```bash
 echo "permission practice" > note.txt
@@ -124,6 +129,7 @@ mkdir folder
 echo '#!/bin/sh' > hello.sh
 echo 'echo hello from the script' >> hello.sh
 ls -l
+ls -ld folder
 ```
 
 **Why:** you need one file, one folder, and one small script to compare
@@ -131,6 +137,11 @@ permissions.
 
 **Expected result:** three entries. The first column of each starts with `-`
 for files or `d` for the folder.
+
+Before changing anything, **write down the original permission mode** shown in
+the first column for `note.txt`, `hello.sh`, and `folder`. You will restore
+those modes in Step 10. Common defaults are `-rw-r--r--` (`644`) for files and
+`drwxr-xr-x` (`755`) for the folder, but your system may differ.
 
 ### Step 3: Predict before you test
 
@@ -167,6 +178,13 @@ drwxr-xr-x  2 kali kali 4096 Nov 11 10:05 folder
 
 Read the owner, group, and other triples. The owner usually has `rwx`: list,
 create, and enter.
+
+**About the permission tests below:** as an ordinary unprivileged user, removing
+your own access normally produces `Permission denied`. Results can differ when
+ACLs, parent-directory permissions, mount options such as `noexec`, elevated
+process privileges, or mandatory access controls such as SELinux or AppArmor
+apply. If a result surprises you, record what you observed and do **not** use
+`sudo`, `chown`, or additional privileges to force a result.
 
 ### Step 5: Change one file to owner-only
 
@@ -251,10 +269,10 @@ fail even though the owner can read the folder's name.
 
 **Expected result:** `drw-------` and `Permission denied`.
 
-A failed `cd` does not change your directory, so you are still in
-`~/permission-practice`. Restore the folder with a full path rather than a
-relative one — otherwise `chmod 700 folder` runs from the wrong directory and
-fails:
+A failed `cd` does not change your directory, so you are still in your practice
+folder. Restore the folder with a full path rather than a relative one —
+otherwise `chmod 700 folder` runs from the wrong directory and fails. Substitute
+your chosen folder name if you used a different one:
 
 ```bash
 pwd
@@ -294,22 +312,29 @@ only lists names; it does not let you enter.
     controls such as SELinux or AppArmor. In this activity the bits are the whole
     story; in a real investigation they are one input among several.
 
-### Step 10: Restore and clean up
+### Step 10: Restore original modes and clean up
+
+Restore the modes you recorded in Step 2 before removing anything. Replace the
+example modes below with your recorded values:
 
 ```bash
 pwd
 ls -l
-chmod 600 note.txt
-chmod 700 hello.sh
-chmod 700 folder
+# Replace 644 and 755 with the original modes you recorded in Step 2.
+chmod 644 note.txt
+chmod 644 hello.sh
+chmod 755 folder
+ls -l
+ls -ld folder
 rm note.txt hello.sh
 rmdir folder
 cd ..
 rmdir permission-practice
 ```
 
-**Why:** this restores the practice files and removes only the disposable
-folder.
+**Why:** this restores the recorded original modes, then removes only the
+disposable folder. If you chose a different folder name in Step 1, use that name
+in the `cd ..` and `rmdir` lines.
 
 **If `rmdir` says the folder is not empty:** run `ls permission-practice` and
 remove only files you created. If you are unsure, leave the folder and ask. Do
@@ -355,7 +380,7 @@ You are ready to continue when you can show:
 - a numeric mode explained;
 - one prediction that matched and one that surprised you;
 - a file read test, a script execute test, and a folder traversal test;
-- restored permissions and a clean practice folder;
+- original modes recorded and restored before the practice folder was removed;
 - a clear explanation of why execute differs for files and folders.
 
 This activity has **no flag**. Your evidence is your notes and your restored

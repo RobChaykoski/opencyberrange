@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-Credential discovery exercises test whether known or guessed credentials grant access to network services. Before starting the lab, confirm that your Kali Linux virtual machine (VM) is connected to the SWOCTS Cyber Range environment through the WireGuard VPN tunnel. You should be able to reach the lab target at its assigned IP address before proceeding.
+Credential discovery exercises test whether known or guessed credentials grant access to network services. Before starting the lab, connect to the assigned target through RangeBox (the browser-delivered practice desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. You should be able to reach the lab target at its assigned IP address before proceeding.
 
 Make sure you have the following tools available on your Kali VM:
 

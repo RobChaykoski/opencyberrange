@@ -8,7 +8,7 @@ retrieve the flag.
 
 ## Before You Begin
 
-- Launch the exercise and connect with RangeBox or the VPN.
+- Launch the exercise and connect through RangeBox (VPN is optional for advanced, explicitly authorized learners).
 - The appliance management address is shown in the exercise panel.
 - Sign in to the appliance with the credentials shown in the exercise.
 

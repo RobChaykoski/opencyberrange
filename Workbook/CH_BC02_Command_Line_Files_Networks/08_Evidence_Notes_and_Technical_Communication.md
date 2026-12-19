@@ -61,6 +61,7 @@ Timestamp:
 Target:
 Action:
 Result:
+Evidence source / artifact ID:
 Meaning:
 Next step:
 Confidence:
@@ -73,6 +74,7 @@ Redactions:
 | **Target** | The hostname and port, or "local RangeBox" for a local action. |
 | **Action** | The exact command or step, with replaceable values filled in. |
 | **Result** | The relevant output, copied as text when possible. |
+| **Evidence source / artifact ID** | Optional: the source filename and SHA-256 value when the evidence is a downloaded artifact, such as `access.log` from the Log Review activity. |
 | **Meaning** | What the result shows, in one or two sentences. |
 | **Next step** | The next safe action, or "ask instructor" if uncertain. |
 | **Confidence** | Low, medium, or high, with a reason. |
@@ -83,8 +85,9 @@ Redactions:
 ```text
 Timestamp: 2026-11-11 10:20 UTC
 Target: network.lab:8080
-Action: curl -I http://network.lab:8080/status.json
-Result: HTTP/1.1 200 OK; Content-Type: application/json
+Action: curl -i http://network.lab:8080/status.json
+Result: HTTP/1.1 200 OK; Content-Type: application/json; response body returned
+Evidence source / artifact ID: live command output; no downloaded artifact
 Meaning: The target accepted the connection and returned a successful response.
 Next step: Record the status and submit the lab flag if not already submitted.
 Confidence: High for "the service answered"; not enough to claim a vulnerability.
@@ -104,9 +107,14 @@ Redactions: None; no credentials or personal data were present.
 
 **Confidence** is not a feeling. Give a reason:
 
-- **High:** direct output from the assigned target, repeated, and consistent.
+- **High:** direct, relevant output from the assigned target, repeated and
+  consistent, with known limitations considered.
 - **Medium:** one clear observation, but missing context.
 - **Low:** a clue, a guess, or evidence that could have another explanation.
+
+Repeated observations strengthen confidence, but repetition alone does not
+guarantee correctness. Consider the quality, independence, and limitations of the
+evidence as well as how many times you saw it.
 
 ## Reproducible Steps
 

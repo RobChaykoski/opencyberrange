@@ -15,6 +15,11 @@ Service enumeration is not a single step. A basic port scan tells you a door exi
 
 In a real engagement, incomplete enumeration leads to missed vulnerabilities. A server running an outdated FTP daemon on a non-standard port will not appear in a default scan. A custom banner containing credentials will not show up in version detection output. The progression in this chapter ensures you never stop at the surface.
 
+> **Prerequisite note:** The curriculum map lists `WIN01` — Enumeration as the
+> prerequisite. Learners who completed `BEG02` and demonstrated bounded Nmap
+> service observation have an equivalent foundation for this chapter; an
+> instructor may accept that demonstrated competency in place of `WIN01`.
+
 ## What You Will Learn
 
 The six labs in this chapter progress from simple to thorough:
@@ -51,7 +56,12 @@ These port assignments are defaults defined by the Internet Assigned Numbers Aut
 
 Nmap (Network Mapper) is an open-source tool for network discovery and security auditing. If you completed the Windows track, you already used Nmap to scan Windows services. The same tool works against Linux targets; the commands are identical, but the services you discover will differ. Linux hosts typically expose SSH instead of Remote Desktop Protocol (RDP), Apache or Nginx instead of Internet Information Services (IIS), and vsftpd instead of Windows FTP.
 
-Nmap runs on Linux, Windows, and macOS. Throughout this chapter, you will run Nmap from your Kali Linux attack machine, but the syntax is the same on any platform. Beyond port scanning, Nmap includes the Nmap Scripting Engine (NSE); a library of scripts that perform targeted enumeration tasks like retrieving SSH host keys or listing supported authentication methods. You will use NSE in Exercise L1.5.
+Nmap runs on Linux, Windows, and macOS. Throughout this chapter, run Nmap from
+the terminal in the RangeBox Kali desktop (or the instructor-approved Linux
+environment for your lab); the syntax is the same on any platform. Beyond port
+scanning, Nmap includes the Nmap Scripting Engine (NSE); a library of scripts
+that perform targeted enumeration tasks like retrieving SSH host keys or listing
+supported authentication methods. You will use NSE in Exercise L1.5.
 
 Nmap is pre-installed on Kali Linux. You can verify your installation at any time:
 
@@ -85,11 +95,52 @@ graph LR
 
 Notice the progression: each exercise asks a deeper question about the same types of services. By the final lab, you will chain version detection with vulnerability research to produce actionable findings.
 
+## Access Model: RangeBox First
+
+Use the browser-delivered **RangeBox** desktop for every exercise in this
+chapter. RangeBox is already connected to the exercise network and runs the
+Kali tooling; learners do not need to understand Docker networking, VPN routing,
+or container orchestration to complete these activities.
+
+Direct VPN access to isolated lab networks is an **optional advanced method** for
+experienced, explicitly authorized learners. Use it only when your instructor
+approves it. Choosing RangeBox does not reduce what you can learn: you still run
+Nmap, inspect SSH banners, interact with FTP and HTTP services, and perform the
+authorized full-port enumeration in L1.4.
+
+VPN-free access does not mean unrestricted access. Only the assigned exercise
+target and authorized ports are in scope; target isolation, outbound
+connectivity, session expiration, cleanup, and learner separation are enforced
+by the platform.
+
+## Authorization and Scanning Boundaries
+
+These exercises use more active enumeration than the beginner chapter. Before
+each scan, establish and record:
+
+- the **assigned target** from the exercise panel and your Target Card — never
+  scan a subnet, another learner's target, or a public address;
+- the **permitted destination ports**: port 22 in L1.1, the default top-1000 TCP
+  set in L1.2, and the full port range only where L1.4 explicitly authorizes it;
+- the **permitted technique**: version detection (`-sV`) as specified, with NSE
+  scripts (`--script`) only where L1.5 authorizes them; do not add `-A`, OS
+  detection, or extra options on your own;
+- any **timing or rate restrictions** stated in the exercise panel or by your
+  instructor;
+- the **stop conditions**: target mismatch, unexpected scope, a request to reach
+  another host, or uncertainty about whether an action is authorized.
+
+If the exercise panel and workbook disagree unexpectedly, stop and ask before
+scanning. Only the target and scope assigned to the current exercise are
+authorized.
+
 ## Before You Start
 
 Confirm the following before launching your first exercise:
 
-- [ ] VPN connection to the lab environment is active
+- [ ] You can reach the assigned lab target from the RangeBox Kali desktop (or
+      the instructor-approved environment; use VPN only if your instructor
+      directs it)
 - [ ] Terminal open and ready for commands
 - [ ] Nmap installed and accessible (type `nmap --version` to confirm)
 - [ ] FTP client available (type `ftp --help` to confirm)

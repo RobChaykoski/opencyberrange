@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-- Confirm your VPN connection to the lab environment is active
+- Connect to the lab environment through RangeBox (VPN is an optional advanced method for explicitly authorized learners)
 - Open a terminal window with SSH client available
 - Complete Exercises L2.1 and L2.2 before starting
 

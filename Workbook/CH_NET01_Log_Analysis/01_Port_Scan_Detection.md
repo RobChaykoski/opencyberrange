@@ -4,7 +4,7 @@
 
 Exercise 1.1 is the first exercise in the Network Log Analysis track. Before you start, confirm the following:
 
-- Your VPN connection to the lab environment is active.
+- You are connected to the lab environment through RangeBox (or an instructor-approved VPN for advanced access).
 - You have a terminal open and ready for command input.
 - You can reach exercise targets by pinging the gateway or running a quick connectivity check.
 

@@ -2,9 +2,17 @@
 
 ## Before You Begin
 
-- Connect with RangeBox or the VPN, then confirm you can reach the lab network.
+- Use the RangeBox Kali desktop and terminal (or the instructor-approved
+  environment; use VPN only if your instructor directs it), then confirm you can
+  reach the assigned target.
+- Scan only the target IP and port shown in the exercise panel; permitted scope
+  for this lab is TCP port 22 on that one host. Stop and ask if the target or
+  scope is unclear.
 - No credentials are needed for scanning; you will observe the service from the outside.
 - You should be comfortable running commands in a Linux terminal.
+- Commands below use `<target_ip>` as a placeholder. Replace it with the IP
+  address from the exercise panel before running a command; a placeholder is a
+  template, not a ready-to-run command.
 
 ## Scenario
 
@@ -28,26 +36,29 @@ SSH (Secure Shell) provides encrypted remote access to a system. When an SSH ser
 sequenceDiagram
     participant C as Your Machine
     participant S as SSH Server (port 22)
-    C->>S: TCP SYN (connection request)
-    S->>C: TCP SYN-ACK
-    C->>S: TCP ACK
-    S->>C: SSH-2.0-OpenSSH_8.9p1 (banner)
+    C->>S: TCP connection request
+    S->>C: Connection accepted
+    S->>C: SSH-2.0-OpenSSH_8.2p1 (version banner)
     C->>S: SSH-2.0-client_version
     Note over C,S: Key exchange begins
 ```
 
-That version banner is exactly what Nmap reads during a version scan. The server volunteers the information; no authentication required. The banner follows a standard format: the protocol version (SSH-2.0), a hyphen, and the software identifier (OpenSSH_8.9p1).
+This diagram is a simplified illustration of the SSH version exchange. Nmap's
+actual discovery and service-detection behaviour depends on privileges, scan
+type, and options; version detection may establish additional connections and
+send probes. The server does volunteer its version banner before authentication,
+following the format: protocol version (`SSH-2.0`), a hyphen, and the software
+identifier (`OpenSSH_8.2p1`), sometimes with extra text.
 
 ## Tool Primer: Nmap Version Scan
 
 The `-sV` flag tells Nmap to probe open ports and identify the service and version running behind them. Combined with `-p`, you can target a specific port.
 
-!!! kali "Version scan syntax"
-    The general form of the version scan is shown below. You will fill in the port and the target IP from your own lab session in the steps that follow.
+The general form of the version scan is shown below. You will fill in the port and the target IP from your own lab session in the steps that follow. A placeholder in angle brackets is a template, not a ready-to-run command.
 
-    ```bash
-    nmap -p <port> -sV <target_ip>
-    ```
+```bash
+nmap -p <port> -sV <target_ip>
+```
 
 **Key flags:**
 
@@ -62,7 +73,7 @@ The `-sV` flag tells Nmap to probe open ports and identify the service and versi
 
 ```
 PORT   STATE SERVICE VERSION
-22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.1
+22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu-4ubuntu0.5 (Ubuntu Linux; protocol 2.0; flag: OCR{...})
 ```
 
 The output tells you the port number, its state, the service name, and the exact version string. Each field provides a different piece of the puzzle.
@@ -79,29 +90,35 @@ Write down the IP address. You will use it in every command that follows.
 
 ### Step 2: Verify Connectivity
 
-!!! kali "Verify connectivity to the target"
-    Before scanning, confirm you can reach the target. The `-c 3` flag sends three ICMP echo requests and then stops.
+Before scanning, confirm you can reach the target. The `-c 3` flag sends three
+ICMP echo requests and then stops. Replace `<target_ip>` with the address from
+Step 1 before running it.
 
-    ```bash
-    ping -c 3 <target_ip>
-    ```
+```bash
+ping -c 3 <target_ip>
+```
 
-    You should see replies indicating the host is reachable. If the ping times out, check your VPN connection.
+You should see replies indicating the host is reachable. If the ping times out,
+check the RangeBox lab status, the target address, and (if your instructor
+directed it) the connection method before continuing.
 
 ### Step 3: Run a Targeted SSH Scan
 
-!!! kali "Scan port 22 for the SSH version"
-    Open your terminal and run a version scan against port 22. The `-p 22` flag limits the scan to a single port, and `-sV` probes that port for the service banner.
+Open your terminal and run a version scan against port 22. The `-p 22` flag
+limits the scan to a single port, and `-sV` probes that port for the service
+banner. Replace `<target_ip>` with the IP address from Step 1.
 
-    ```bash
-    nmap -p 22 -sV <target_ip>
-    ```
+```bash
+nmap -p 22 -sV <target_ip>
+```
 
-    Replace `<target_ip>` with the IP address from Step 1. A line reading `22/tcp open ssh` confirms the service is reachable, and the VERSION column reveals the exact OpenSSH build.
+A line reading `22/tcp open ssh` confirms the service is reachable, and the
+VERSION column reveals the exact OpenSSH build and training flag.
 
 ### Step 4: Read the Output
 
-Your output should look similar to the following:
+Your output should look similar to the following. `OCR{...}` is a placeholder
+for the complete training flag in your own output.
 
 ```
 Starting Nmap 7.94 ( https://nmap.org )
@@ -109,7 +126,7 @@ Nmap scan report for <target_ip>
 Host is up (0.023s latency).
 
 PORT   STATE SERVICE VERSION
-22/tcp open  ssh     OpenSSH 8.9p1 Ubuntu 3ubuntu0.1
+22/tcp open  ssh     OpenSSH 8.2p1 Ubuntu-4ubuntu0.5 (Ubuntu Linux; protocol 2.0; flag: OCR{...})
 
 Service detection performed.
 Nmap done: 1 IP address (1 host up) scanned in 2.31 seconds
@@ -124,24 +141,28 @@ Break down what each column means:
 
 ### Step 5: Understand What Happened
 
-Nmap completed three actions during the scan:
-
-1. Sent a TCP SYN packet to port 22 to check if the port is open
-2. Completed the TCP handshake when the port responded
-3. Read the SSH version banner the server sent back
+During this scan, Nmap checked whether port 22 was reachable, then used its
+service-detection probes to interact with the service and identify its version
+from the responses and SSH version banner. Depending on privileges, scan type,
+and options, Nmap may use different packet sequences or open additional
+connections; this exercise treats the observed network responses and banner as
+service-detection evidence rather than assuming one fixed packet exchange.
 
 No password or authentication was needed. The SSH server freely shares its version with any client that connects. Understanding why is important: the SSH protocol specification requires version exchange before the encrypted channel is established.
 
 ### Step 6: Save Your Output (Optional)
 
-!!! kali "Save the scan results to a file"
-    For documentation, you can save the scan results to a file. The `-oN` flag mirrors the normal console output into the named text file.
+For documentation, you can save the scan results to a file. The `-oN` flag
+mirrors the normal console output into the named text file. Replace
+`<target_ip>` with the target from Step 1.
 
-    ```bash
-    nmap -p 22 -sV -oN ssh_scan.txt <target_ip>
-    ```
+```bash
+nmap -p 22 -sV -oN ssh_scan.txt <target_ip>
+```
 
-    The command writes `ssh_scan.txt` in your current directory. Building a habit of saving scan results now will serve you well in later exercises and real engagements.
+The command writes `ssh_scan.txt` in your current directory. Building a habit of
+saving scan results now will serve you well in later exercises and real
+engagements.
 
 ### Record Your Findings
 
@@ -157,11 +178,10 @@ No password or authentication was needed. The SSH server freely shares its versi
 
 ### Step 7: Record the Flag
 
-The flag for this exercise is:
-
-```
-OCR{________}
-```
+The training flag is embedded in the SSH version banner returned by your version
+scan: look for the complete `OCR{...}` value in the VERSION column or scan
+output, as shown by the placeholder above. Copy the complete value from your own
+scan output; do not guess or use the placeholder.
 
 Submit the flag on the OCR platform to mark the lab complete.
 

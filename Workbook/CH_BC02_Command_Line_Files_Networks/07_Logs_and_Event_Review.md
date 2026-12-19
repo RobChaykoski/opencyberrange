@@ -62,8 +62,8 @@ By the end of this activity, you will be able to:
 | **Source** | Where the event came from, such as an IP address or application. |
 | **User** | The account associated with an event, if one is recorded. |
 | **Process** | The program that produced or handled the event. |
-| **Success** | The action completed, often shown by a status such as `200`. |
-| **Failure** | The action did not complete, often shown by a status such as `404`. |
+| **Success** | An action completed as recorded by the system, such as an HTTP `200` response; it does not by itself prove authentication or authorization succeeded. |
+| **Failure** | An action did not complete as recorded; for HTTP, a `404` means the requested resource was not found, not necessarily an authentication or security failure. |
 | **False positive** | Something that looks suspicious but has a benign explanation. |
 
 ## Reading a Web Access Log
@@ -111,6 +111,10 @@ records what you actually downloaded.
 ASCII or UTF-8 text, beginning with client addresses and request paths. Record
 the hash in your notes: it is how you show later that the file has not changed.
 
+The SHA-256 hash is a reproducible fingerprint of the downloaded file. It helps
+show that the file has not changed since you hashed it, but it does not prove
+that the source is trustworthy or that the log is complete.
+
 **If curl exits with error 22:** the server answered with an HTTP error. Do not
 analyse the file. Check the lab status and the target name.
 
@@ -128,17 +132,15 @@ requests.
 ### Step 3: Count the status codes
 
 ```bash
-grep -c " 200 " access.log
-grep -c " 404 " access.log
+awk '$9 == 200 {count++} END {print count+0}' access.log
+awk '$9 == 404 {count++} END {print count+0}' access.log
 ```
 
-**Why:** `grep -c` counts matching lines. The spaces around `200` and `404` make
-the match more specific.
-
-This works because this log puts the status code in a fixed position, between
-spaces. It is not a general log parser: a `200` appearing in a path or a
-user-agent string would be counted too. `awk '$9 == 200'` addresses the field
-directly, which is the safer habit once the format is known.
+**Why:** in this documented access-log format, field 9 is the status code.
+Matching that field directly avoids counting `200` or `404` when the number
+appears in a request path or a user-agent string. This assumes the sample log
+consistently uses the demonstrated format; read the first lines first and do not
+blindly reuse the command on a different log layout.
 
 **Expected result:** two numbers. A normal page view returns `200`; a missing
 page returns `404`.

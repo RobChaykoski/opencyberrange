@@ -409,7 +409,7 @@ time justified?**
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `Failed to resolve` or `Name or service not known` | The IP or hostname was typed incorrectly. | Re-copy the target from the exercise panel. Do not use an example IP. |
-| The scan times out or all ports are filtered | VPN not connected, target not ready, or a firewall is blocking the path. | Check the platform's VPN status, confirm the lab is **Running**, and try again. If using RangeBox, confirm the desktop is connected. |
+| The scan times out or all ports are filtered | VPN not connected, target not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
 | `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add flags by guessing; follow the course guidance for the target. |
 | `-p 1 - 65535` does not behave as expected | Spaces split the range value. | Use `-p 1-65535` or `-p-` with no spaces. |
 | `-p 1,65535` scans only two ports | A comma creates a list, not a range. | Use a hyphen for a range: `-p 1-65535`. |

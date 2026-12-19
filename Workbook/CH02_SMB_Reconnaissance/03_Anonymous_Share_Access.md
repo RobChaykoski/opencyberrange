@@ -129,7 +129,7 @@ Open the platform in your browser and start the exercise environment.
     smbclient //<target_ip>/public -N
     ```
 
-    If the connection succeeds, your prompt changes to `smb: \>`. If it fails, you will see an error message; verify that the lab is running and that your VPN is connected.
+    If the connection succeeds, your prompt changes to `smb: \>`. If it fails, you will see an error message; verify that the lab is running and that RangeBox is connected (or, for advanced learners with instructor approval, that the VPN tunnel is up).
 
 ### Step 3: List the Contents
 

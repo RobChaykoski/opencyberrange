@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-- Confirm your VPN connection to the lab environment is active
+- Connect to the lab environment through RangeBox (VPN is an optional advanced method for explicitly authorized learners)
 - Open a terminal window on your attack machine
 - Verify SSH is available by running `ssh -V`
 - Have your notebook ready to record findings

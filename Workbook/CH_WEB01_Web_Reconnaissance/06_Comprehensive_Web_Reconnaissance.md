@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-- Connect with RangeBox or the VPN, then confirm you can reach the lab network.
+- Use RangeBox (the browser-delivered practice desktop) to reach the assigned target, then confirm you can reach it. Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves.
 - You should have completed Labs W1.1 through W1.5 and be comfortable with all reconnaissance tools.
 - The lab combines every technique from the chapter, so review your notes if needed.
 

@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-Cross-service credential reuse testing requires access to multiple protocols on the same target. Before starting, confirm that your Kali Linux virtual machine (VM) is connected to the SWOCTS Cyber Range network through the WireGuard VPN tunnel. Verify connectivity by pinging the target IP address shown on the lab dashboard.
+Cross-service credential reuse testing requires access to multiple protocols on the same target. Before starting, connect to the assigned target through RangeBox (the browser-delivered practice desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. Verify connectivity by pinging the target IP address shown on the lab dashboard.
 
 Ensure the following tools are installed on your Kali VM:
 

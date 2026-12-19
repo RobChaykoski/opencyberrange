@@ -408,7 +408,7 @@ secure the machine, what would you do?**
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `Failed to resolve` or `Name or service not known` | The IP or hostname was typed incorrectly. | Re-copy the target from the exercise panel. Do not use an example IP. |
-| All ports show `filtered`, or the scan times out | The VPN is not connected, the target is not ready, or a firewall is blocking the path. | Check the platform's VPN status, confirm the lab is **Running**, and try again. If you are using RangeBox, confirm the desktop is connected. |
+| All ports show `filtered`, or the scan times out | The VPN is not connected, the target is not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
 | `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add flags by guessing; follow the course guidance for the target. |
 | `nmap: command not found` | The command is running in the wrong environment. | Run it in the RangeBox terminal or your VPN-connected Kali VM, not in the platform page. |
 | `smbclient: command not found` | The command is running outside the lab desktop. | Use the RangeBox terminal or your Kali VM. |

@@ -42,7 +42,7 @@ If a command is outside its listed purpose, stop and ask.
 - recover from a wrong prompt, incorrect path, command error, permission denied,
   no network response, missing file, disconnected session, or unsaved work;
 - order checks from reading the error to verifying context, command, target,
-  network, application restart, and lab reset;
+  network, and application restart, asking for help before resetting the lab;
 - stop and ask instead of experimenting;
 - clean up notes, screenshots, credentials, downloaded files, terminal history,
   and active sessions.
@@ -60,7 +60,11 @@ If a command is outside its listed purpose, stop and ask.
 
 ## Recovery Ladder
 
-Try the lowest level first.
+Try the lowest level first. **Ask for help at any point** — it is not a step
+you must earn by climbing the ladder. Ask especially when two appropriate safe
+steps have failed, the assigned target is unclear, sensitive information appears,
+a browser security warning occurs, or you cannot tell whether a command is
+authorized. Resetting the lab is a last resort, not a prerequisite for asking.
 
 ### Level 1: Read the error
 
@@ -119,17 +123,20 @@ Check:
 - Use **Start Exercise** or **Launch RangeBox**.
 - Recheck the target; a fresh lab may have a new IP address.
 
-### Level 8: Ask for help
+### Ask for help — available at every level
 
 Stop and ask if:
 
 - two appropriate safe steps did not fix the problem — the ladder is a menu, not a
   checklist you must finish; do not keep resetting the environment to climb it;
-- the target differs from the workbook;
+- the assigned target differs from the exercise panel or is unclear;
 - you see another learner's data;
 - a credential may be exposed;
 - a browser security warning appears;
-- you are unsure whether an action is safe.
+- you are unsure whether an action is authorized or safe.
+
+Asking your instructor is always allowed before resetting. Reset the lab only
+when necessary and after saving your notes.
 
 ## Symptom Table
 
@@ -137,7 +144,7 @@ Stop and ask if:
 |---|---|---|---|
 | **Wrong prompt** | You are in a local terminal or a different account/folder. | Run `pwd` and `whoami`. A Windows path such as `C:\Users\...` is local. | Return to the RangeBox terminal. Do not run commands locally. |
 | **Incorrect path** | You are in the wrong folder, or a path has a typo or wrong case. | Run `pwd` and `ls`. | Use `cd` to the correct folder. Check case and spelling. |
-| **Command error** | Typo, wrong option, missing argument, or wrong command. | Read the error. Compare with the workbook. | Fix one thing and retry once. Press `Ctrl` + `C` to clear a line. |
+| **Command error** | Typo, wrong option, missing argument, or wrong command. | Read the error. Compare with the workbook. | Fix one thing and retry once. If a command is still running or a line is unfinished, press `Ctrl` + `C` to interrupt the foreground process or cancel the line; it is not a general editing shortcut. |
 | **Permission denied** | You do not have read, write, or execute permission. | Run `ls -l` on the exact file or folder. | Work only in your practice folder. Do not use `sudo`. Ask if unsure. |
 | **No network response** | Lab stopped, wrong target, wrong port, name resolution, timeout, or filter. | Check the status, target, port, and the exact error. | Use **Reconnect** or **Open RangeBox**. If the target differs, stop. |
 | **Missing file** | Wrong folder, not downloaded, or removed. | Run `pwd` and `ls`. | Re-download only from the assigned target, or ask. |
@@ -152,9 +159,11 @@ Stop and ask if:
 | **Logout** | Your OpenCyberRange login session. | Not automatically. Stop the lab first. |
 | **Disconnect** | The viewer connection. | Not necessarily. |
 | **Close an application** | One application window. | No. |
+| **Close RangeBox** | The viewer, returning you to the previous page. | No. The exercise keeps running. |
 | **Exit** | The exercise panel view. | No. The lab keeps running. |
 | **Close the browser tab** | Your local view. | Not necessarily. |
-| **Stop Exercise** / **Stop RangeBox** | The lab or desktop. | **Yes.** Unsaved work may be lost. |
+| **Stop Exercise** | The current exercise session, including its desktop and targets. | **Yes.** Unsaved work may be lost. |
+| **Stop RangeBox** | The standalone practice desktop on the RangeBox page. | Stops that standalone desktop only; it does not end an exercise session. Use **Stop Exercise** to end a running exercise. |
 | **Lab reset** | The lab environment. | **Yes.** It stops and starts fresh. |
 
 The safe habit: **save notes, stop the lab, close the view, then Logout** on a
@@ -209,6 +218,8 @@ You can show:
 
 - one symptom, likely cause, safe check, and next step;
 - one sentence explaining why you chose that recovery level;
+- one sentence explaining why asking for help can happen before resetting the
+  lab;
 - one sentence explaining the difference between closing the tab and stopping the
   lab;
 - a completed cleanup checklist;
