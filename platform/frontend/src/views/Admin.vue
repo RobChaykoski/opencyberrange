@@ -3019,6 +3019,7 @@ import { formatDate, getUserTimeZone } from '../utils/timezone'
 import { parseApiError } from '../utils/apiErrors'
 import { validatePasswordComplexity } from '../utils/passwordChecks'
 import { safeHttpUrl } from '../utils/url'
+import { buildSettingsPayload } from '../utils/settingsPayload'
 import { requireExportReason } from '../utils/exportReason'
 import { downloadBlob, filenameFromDisposition } from '../utils/download'
 import { ref, reactive, onMounted, onUnmounted, computed, watch, nextTick, defineAsyncComponent } from 'vue'
@@ -4417,6 +4418,15 @@ const saveSettings = async () => {
     return
   }
   if (!settingsDirty.value) return
+  const payload = buildSettingsPayload(
+    allSettings.value,
+    settingsEdits,
+    hiddenSettingKeys.value
+  )
+  if (!Object.keys(payload).length) {
+    showAlert('No editable settings were changed.', 'error')
+    return
+  }
   const summary = changeSummary.value
   const ticketText = changeTicket.value.trim()
   const confirmation = window.confirm(
@@ -4434,10 +4444,6 @@ const saveSettings = async () => {
 
   savingSettings.value = true
   try {
-    const payload = {}
-    for (const [key, val] of Object.entries(settingsEdits)) {
-      if (val !== '••••••••') payload[key] = val
-    }
     await axios.put('/settings/', {
       settings: payload,
       ticket_number: ticketText || null,

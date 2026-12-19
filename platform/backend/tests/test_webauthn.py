@@ -253,17 +253,24 @@ def test_removing_the_last_passkey_without_totp_is_refused(client, db_session):
     assert "last one" in response.json()["detail"]
 
 
-def test_stored_transport_strings_serialise(client, db_session):
+def test_login_begin_does_not_reveal_accounts_or_credentials(client, db_session):
     _enable_passkeys(db_session)
     user = _make_user(db_session, "instructor")
     _add_credential(db_session, user, transports='["internal"]')
 
-    response = client.post(
+    known = client.post(
         "/api/auth/webauthn/login/begin", json={"username": user.username}
     )
-    assert response.status_code == 200, response.text
-    allow = response.json()["options"]["allowCredentials"]
-    assert allow and allow[0]["transports"] == ["internal"]
+    unknown = client.post(
+        "/api/auth/webauthn/login/begin", json={"username": "no-such-account"}
+    )
+    assert known.status_code == 200, known.text
+    assert unknown.status_code == 200, unknown.text
+    known_options = known.json()["options"]
+    unknown_options = unknown.json()["options"]
+    assert known_options["allowCredentials"] == []
+    assert unknown_options["allowCredentials"] == []
+    assert set(known_options) == set(unknown_options)
 
 
 def test_counter_regression_is_refused(client, db_session, monkeypatch):

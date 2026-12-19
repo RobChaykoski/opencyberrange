@@ -270,27 +270,18 @@ def complete_registration(
 def begin_authentication(db: Session, username: str | None) -> dict:
     if not enabled(db):
         raise HTTPException(status_code=404, detail="Passkeys are not enabled on this deployment.")
-    user = None
-    if username:
-        user = db.query(User).filter(User.username == username).first()
-    credentials = []
-    if user is not None:
-        credentials = (
-            db.query(WebAuthnCredential)
-            .filter(
-                WebAuthnCredential.user_id == user.id,
-                WebAuthnCredential.disabled_at.is_(None),
-            )
-            .all()
-        )
+    # Never look up or echo the supplied username here. Returning the user's
+    # credential descriptors only for known accounts reveals which usernames
+    # have passkeys. Discoverable credentials identify the account by
+    # credential_id when the assertion is completed instead.
     options = generate_authentication_options(
         rp_id=rp_id(db),
-        allow_credentials=_descriptors(credentials),
+        allow_credentials=[],
         user_verification=UserVerificationRequirement.REQUIRED,
     )
     row = _create_challenge(
         db,
-        user=user,
+        user=None,
         session_id=None,
         purpose="authenticate",
         challenge=options.challenge,

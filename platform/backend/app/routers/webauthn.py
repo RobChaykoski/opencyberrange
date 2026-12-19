@@ -19,9 +19,12 @@ from app.config import settings
 from app.auth import create_access_token, get_current_active_user
 from app.database import get_db
 from app.models import User
+from app.ratelimit import create_limiter
 from app.services import auth_sessions, reauth as reauth_service, webauthn_service
+from app.services.event_burst import login_rate_limit
 
 router = APIRouter(prefix="/api/auth/webauthn", tags=["webauthn"])
+limiter = create_limiter()
 
 
 class CredentialPayload(BaseModel):
@@ -122,7 +125,9 @@ async def complete_registration(
 
 
 @router.post("/login/begin")
+@limiter.limit(login_rate_limit)
 async def begin_authentication(
+    request: Request,
     body: AuthenticationStart,
     db: Session = Depends(get_db),
 ):
@@ -130,6 +135,7 @@ async def begin_authentication(
 
 
 @router.post("/login/complete")
+@limiter.limit(login_rate_limit)
 async def complete_authentication(
     body: AuthenticationPayload,
     request: Request,

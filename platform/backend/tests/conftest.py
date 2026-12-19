@@ -57,6 +57,7 @@ from app.models import FlagAttempt, Lab, LabCompletion, User  # noqa: E402
 from app.routers import admin as admin_router_module  # noqa: E402
 from app.routers import auth as auth_router_module  # noqa: E402
 from app.routers import curriculum as curriculum_module
+from app.routers import webauthn as webauthn_router_module  # noqa: E402
 from app.consent import router as consent_router_module  # noqa: E402
 from app.routers import reports as reports_router_module  # noqa: E402
 
@@ -70,6 +71,7 @@ for _mod in (
     admin_router_module,
     auth_router_module,
     curriculum_module,
+    webauthn_router_module,
     reports_router_module,
     consent_router_module,
 ):

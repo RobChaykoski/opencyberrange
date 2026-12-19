@@ -167,7 +167,9 @@ describe('CommunityEventsCalendar', () => {
     expect(archive.find('summary').text()).toContain('Past events (1)')
     expect(archive.text()).toContain('Past meetup')
 
-    const html = wrapper.html()
+    // Check the event list, not the calendar grid: leading-month cells can
+    // contain the past event title earlier in the markup depending on the date.
+    const html = wrapper.find('.community-events__list').html()
     expect(html.indexOf('Upcoming meetup')).toBeLessThan(html.indexOf('Past meetup'))
     expect(wrapper.find('.community-events__archive .community-event--past').exists()).toBe(true)
   })

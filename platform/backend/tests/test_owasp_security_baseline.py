@@ -121,6 +121,10 @@ def test_auth_rate_limits_are_event_aware():
     auth = (ROOT / "platform/backend/app/routers/auth.py").read_text(encoding="utf-8")
     assert "@limiter.limit(login_rate_limit)" in auth
     assert "@limiter.limit(registration_rate_limit)" in auth
+    webauthn = (
+        ROOT / "platform/backend/app/routers/webauthn.py"
+    ).read_text(encoding="utf-8")
+    assert webauthn.count("@limiter.limit(login_rate_limit)") >= 2
     assert "EVENT_BURST_BUFFER_MINUTES" in (
         ROOT / "platform/backend/app/services/event_burst.py"
     ).read_text(encoding="utf-8")
