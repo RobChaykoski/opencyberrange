@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webapp
       dockerfile: Dockerfile
-    hostname: vertex-web
+    hostname: trailline-web
     labels:
       ip_offset: "16"
     restart: unless-stopped
@@ -18,7 +18,7 @@ services:
     build:
       context: ./containers/dbserver
       dockerfile: Dockerfile
-    hostname: vertex-db
+    hostname: trailline-db
     labels:
       ip_offset: "37"
     restart: unless-stopped

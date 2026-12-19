@@ -3,7 +3,7 @@ services:
     build:
       context: ./containers/firewall
       dockerfile: Dockerfile
-    hostname: meridian-fw
+    hostname: trailline-fw
     labels:
       ip_offset: "10"
     cap_add:
@@ -23,7 +23,7 @@ services:
     build:
       context: ./containers/traffic-gen
       dockerfile: Dockerfile
-    hostname: apex-dev
+    hostname: trailline-dev
     labels:
       ip_offset: "23"
     restart: unless-stopped
@@ -40,7 +40,7 @@ services:
     build:
       context: ./containers/web-server
       dockerfile: Dockerfile
-    hostname: meridian-web
+    hostname: trailline-web
     labels:
       ip_offset: "47"
     restart: unless-stopped

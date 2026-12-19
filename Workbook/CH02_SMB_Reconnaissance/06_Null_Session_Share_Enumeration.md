@@ -8,7 +8,7 @@ Your RangeBox desktop must be running and your terminal open (direct VPN access 
 
 ## Scenario
 
-Your null session connection to a FinanceCorp server was successful. James Mitchell, the engagement lead, wants to understand what information can be enumerated through null sessions, as this represents a significant security risk. Your task is to enumerate shares through the RPC interface and compare those results with what you found using `smbclient -L` earlier in the assessment.
+Your null session connection to a Trailline server was successful. James Mitchell, the engagement lead, wants to understand what information can be enumerated through null sessions, as this represents a significant security risk. Your task is to enumerate shares through the RPC interface and compare those results with what you found using `smbclient -L` earlier in the assessment.
 
 ## Your Objectives
 

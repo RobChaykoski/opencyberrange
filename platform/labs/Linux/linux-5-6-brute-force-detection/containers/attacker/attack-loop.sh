@@ -1,6 +1,6 @@
 #!/bin/sh
 # ──────────────────────────────────────────────────────────────────────
-# Automated brute-force attack simulation: Aegis Security Corp
+# Automated brute-force attack simulation: Trailline
 #
 # This script simulates a credential stuffing attack against the
 # authentication portal. It sends HTTP POST login requests with
@@ -9,7 +9,7 @@
 # with a campaign tracking marker.
 #
 # It also probes the corporate web portal with a distinctive
-# User-Agent string (AegisCracker/bl0ck).
+# User-Agent string (TraillineCracker/bl0ck).
 #
 # Attack cadence: ~3 second intervals
 # ──────────────────────────────────────────────────────────────────────
@@ -72,17 +72,17 @@ while true; do
     # Probes the corporate web portal with a distinctive User-Agent
     curl -s -m 5 \
         "http://${TARGET}/admin" \
-        -H "User-Agent: AegisCracker/bl0ck" \
+        -H "User-Agent: TraillineCracker/bl0ck" \
         > /dev/null 2>&1
 
     curl -s -m 5 \
         "http://${TARGET}/login?user=admin" \
-        -H "User-Agent: AegisCracker/bl0ck" \
+        -H "User-Agent: TraillineCracker/bl0ck" \
         > /dev/null 2>&1
 
     curl -s -m 5 \
         "http://${TARGET}/.env" \
-        -H "User-Agent: AegisCracker/bl0ck" \
+        -H "User-Agent: TraillineCracker/bl0ck" \
         > /dev/null 2>&1
 
     sleep 3

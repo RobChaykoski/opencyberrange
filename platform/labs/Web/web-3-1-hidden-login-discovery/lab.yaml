@@ -1,4 +1,4 @@
-title: NovaTech Solutions - Hidden Login Discovery
+title: Trailline - Hidden Login Discovery
 category: web
 difficulty: intermediate
 estimated_time: 60
@@ -23,7 +23,7 @@ learning_concepts:
   - "web application security"
   - "HTTP request and response"
   - "attack surface mapping"
-  - "novatech solutions - hidden login discovery"
+  - "trailline solutions - hidden login discovery"
   - "directory enumeration against the web application to"
 competency_tags:
   - "web.hidden_login_discovery"
@@ -55,7 +55,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "NovaTech Solutions appears to run a simple corporate website, but hidden administrative interfaces and an exposed database tell a different story. Enumerate, authenticate, and extract."
+description: "Trailline appears to run a simple corporate website, but hidden administrative interfaces and an exposed database tell a different story. Enumerate, authenticate, and extract."
 
 randomize_ip_offsets: true
 visibility: course
@@ -63,9 +63,8 @@ week: 10
 flag: "OCR{h1dd3n_d3f4ult_3xp0s3d}"
 
 scenario: |
-  NovaTech Solutions is a mid-size software development consultancy based in Austin,
-  Texas. They've recently launched a redesigned corporate website and hired your firm,
-  Blackridge Security, to perform a web application assessment before their SOC 2
+  Trailline is a mid-size software development consultancy based in Austin,
+  Texas. They've recently launched a redesigned corporate website and engaged your security team to perform a web application assessment before their SOC 2
   compliance audit next quarter.
 
   Your point of contact, Devon Harris (VP of Engineering), provided the following
@@ -85,10 +84,10 @@ scenario: |
 
 credentials:
   - username: "admin"
-    password: "NovaTech2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "staff"
     description: "Default staff portal credentials (discovered during assessment)"
-  - username: "novatech_app"
+  - username: "trailline_app"
     password: "Pr0d_DB_2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "db"
     description: "MySQL application credentials (leaked from staff portal config)"
@@ -168,7 +167,7 @@ test:
 
     - name: "Access hidden staff portal login page"
       command: "curl -s http://{target.webapp}/staff-portal/"
-      expect: "NovaTech Staff Portal"
+      expect: "Trailline Staff Portal"
 
     - name: "Extract token 1 from login page source comment"
       command: "curl -s http://{target.webapp}/staff-portal/ | grep -o 'Build: [a-z0-9]*' | awk '{print $2}'"
@@ -184,7 +183,7 @@ test:
       expect: "Pr0d_DB_2024#"
 
     - name: "Connect to MySQL and extract token 3"
-      command: "mysql -h {target.dbserver} -u {cred.db.user} -p'{cred.db.pass}' novatech -N -e 'SELECT token_value FROM audit_tokens WHERE token_name=\"assessment_marker\"' 2>&1"
+      command: "mysql -h {target.dbserver} -u {cred.db.user} -p'{cred.db.pass}' trailline -N -e 'SELECT token_value FROM audit_tokens WHERE token_name=\"assessment_marker\"' 2>&1"
       expect: "3xp0s3d"
       timeout: 20
 

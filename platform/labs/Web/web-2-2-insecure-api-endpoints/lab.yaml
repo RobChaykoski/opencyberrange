@@ -1,4 +1,4 @@
-title: Metro Transit - Insecure API Endpoints
+title: Trailline - Insecure API Endpoints
 category: web
 difficulty: intermediate
 estimated_time: 40
@@ -19,7 +19,7 @@ learning_concepts:
   - "web application security"
   - "HTTP request and response"
   - "attack surface mapping"
-  - "metro transit - insecure api endpoints"
+  - "trailline - insecure api endpoints"
   - "enumerate api endpoints through documentation and fuzzing"
 competency_tags:
   - "web.insecure_api_endpoints"
@@ -51,7 +51,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Metro Transit Authority's public API has broken access controls. Discover hidden endpoints, bypass authorization checks, and extract sensitive data from unprotected administrative APIs."
+description: "Trailline's public API has broken access controls. Discover hidden endpoints, bypass authorization checks, and extract sensitive data from unprotected administrative APIs."
 
 randomize_ip_offsets: true
 visibility: course
@@ -59,7 +59,7 @@ week: 5
 flag: "OCR{4p1_br0k3n_acc3ss}"
 
 scenario: |
-  Metro Transit Authority (MTA) in Seattle has launched a public-facing REST
+  Trailline in Seattle has launched a public-facing REST
   API for third-party developers to build transit apps. The API provides route
   information, schedules, and real-time arrival data.
 
@@ -103,7 +103,7 @@ workbook: "wiki/range/webpt/CH_WEB02B_API_And_Injection/01_Insecure_API_Endpoint
 topology:
   nodes:
     - id: "webapp"
-      label: "MTA API Server"
+      label: "Trailline API Server"
       type: "server"
       ip_offset: "20"
       ports: [80]

@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webapp
       dockerfile: Dockerfile
-    hostname: cascade-platform
+    hostname: trailline-platform
     labels:
       ip_offset: "21"
     restart: unless-stopped

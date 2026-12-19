@@ -18,7 +18,7 @@ Make sure you have:
 
 ## Scenario
 
-Halcyon Retail Group quarantined a workstation after EDR flagged a scheduled
+Trailline quarantined a workstation after EDR flagged a scheduled
 task pointing at an unsigned executable in a user profile. The host is offline
 and the file has been copied to the evidence server.
 
@@ -111,7 +111,7 @@ you can see how the format is assembled.
 
 !!! target "Download and fingerprint the evidence"
     ```bash
-    curl -s http://<evidence>/halcyon_agent.exe -o agent.exe
+    curl -s http://<evidence>/trailline_agent.exe -o agent.exe
     file agent.exe
     sha256sum agent.exe
     ```

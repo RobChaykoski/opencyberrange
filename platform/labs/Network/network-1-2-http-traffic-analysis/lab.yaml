@@ -56,9 +56,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: MediCare Regional Hospital captured suspicious network traffic showing cleartext HTTP authentication. Analyze the packet capture in Wireshark to find credentials transmitted insecurely.
+description: Trailline captured suspicious network traffic showing cleartext HTTP authentication. Analyze the packet capture in Wireshark to find credentials transmitted insecurely.
 scenario: |
-  You're a junior security analyst at MediCare Regional Hospital's Security Operations Center (SOC).
+  You're a junior security analyst at Trailline's Security Operations Center (SOC).
   Marcus Thompson, the CISO, has escalated a concerning incident to you. During a routine
   network security audit, the team captured traffic from the legacy medical records system.
 
@@ -256,7 +256,7 @@ hints:
       **Example of what you're looking for:**
       ```
       POST /api/login HTTP/1.1
-      Host: medical-records.medicare.local
+      Host: medical-records.trailline.local
       Content-Type: application/x-www-form-urlencoded
 
       username=dr.smith&password=OCR{...}
@@ -331,7 +331,7 @@ hints:
       **What you'll see in the stream:**
       ```
       POST /api/login HTTP/1.1
-      Host: medical.medicare.local
+      Host: medical.trailline.local
       Content-Type: application/x-www-form-urlencoded
       Content-Length: XX
 

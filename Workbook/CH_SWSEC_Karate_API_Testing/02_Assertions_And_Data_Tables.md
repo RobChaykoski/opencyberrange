@@ -36,7 +36,7 @@ The catalogue response has a `products` array.
 Create `features/catalogue.feature`:
 
 ```gherkin
-Feature: Northwind catalogue contract
+Feature: Trailline catalogue contract
 
   Scenario Outline: echo returns the value it was given
     * url 'http://api.lab:8080'

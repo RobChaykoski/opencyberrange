@@ -67,7 +67,7 @@ ldapsearch -x -H ldap://<target_ip> -b <base_dn> -s base
 
 ```bash
 ldapsearch -x -H ldap://<target_ip> \
-  -b "dc=financecorp,dc=local" \
+  -b "dc=trailline,dc=local" \
   "(objectClass=inetOrgPerson)" uid cn mail
 ```
 
@@ -75,8 +75,8 @@ ldapsearch -x -H ldap://<target_ip> \
 
 ```bash
 ldapsearch -x -H ldap://<target_ip> \
-  -b "dc=financecorp,dc=local" \
-  -D "cn=admin,dc=financecorp,dc=local" \
+  -b "dc=trailline,dc=local" \
+  -D "cn=admin,dc=trailline,dc=local" \
   -w password123 \
   "(objectClass=*)"
 ```
@@ -96,7 +96,7 @@ Each flag serves a specific purpose:
 
 | Term | Meaning |
 |------|---------|
-| Base DN | Root of the directory tree (e.g., `dc=financecorp,dc=local`) |
+| Base DN | Root of the directory tree (e.g., `dc=trailline,dc=local`) |
 | DN (Distinguished Name) | Full path to a specific entry in the tree |
 | objectClass | Defines what type of entry an object is (e.g., `inetOrgPerson`, `posixAccount`) |
 | Search filter | Expression that controls which entries are returned (e.g., `(uid=admin)`) |
@@ -148,7 +148,7 @@ Open the SWOCTS Cyber Range platform in your browser and start the exercise envi
       "(objectClass=*)"
     ```
 
-    Treat the LDAP step as proof that the service is reachable and that anonymous binds are accepted. The working username for this chain is `admin`, which you carried forward from Exercise 8.3, where you recovered the `admin:password123` pair on this same host class. In a fully populated directory, this is where `(objectClass=inetOrgPerson)` would hand you a list of usernames to test; Chapter 7 walks through that enumeration in depth against a seeded FinanceCorp directory.
+    Treat the LDAP step as proof that the service is reachable and that anonymous binds are accepted. The working username for this chain is `admin`, which you carried forward from Exercise 8.3, where you recovered the `admin:password123` pair on this same host class. In a fully populated directory, this is where `(objectClass=inetOrgPerson)` would hand you a list of usernames to test; Chapter 7 walks through that enumeration in depth against a seeded Trailline directory.
 
 ### Step 4: Use enum4linux for Full Enumeration
 

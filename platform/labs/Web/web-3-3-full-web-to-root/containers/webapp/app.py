@@ -1,5 +1,5 @@
 """
-MedCore Health Systems. Clinical Data Platform Web Application
+Trailline. Clinical Data Platform Web Application
 
 A deliberately vulnerable Flask application for the Full Web-to-Root lab.
 The admin portal login form uses string formatting for SQL queries (NOT
@@ -15,10 +15,10 @@ from flask import Flask, make_response, redirect, request
 
 app = Flask(__name__)
 
-DB_HOST = "medcore-db"
+DB_HOST = "trailline-db"
 DB_USER = "mdc_app"
 DB_PASS = "Mdc_App_2025#"
-DB_NAME = "medcore"
+DB_NAME = "trailline"
 
 
 def get_db():
@@ -90,7 +90,7 @@ STYLE = """
 
 NAV = """
 <nav class="nav">
-    <a href="/" class="brand">MedCore Health Systems</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/services">Services</a>
@@ -100,7 +100,7 @@ NAV = """
 
 FOOTER = """
 <div class="footer">
-    &copy; 2025 MedCore Health Systems, Inc. All rights reserved.<br>
+    &copy; 2025 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy Policy</a> &bull; <a href="/terms">Terms of Service</a><br>
     Portland, OR &bull; Seattle, WA &bull; Boise, ID
 </div>
@@ -115,11 +115,11 @@ FOOTER = """
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>MedCore Health Systems</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>MedCore Health Systems</h1>
+    <h1>Trailline</h1>
     <p>Clinical data exchange &bull; EHR interoperability &bull; HITRUST certified</p>
 </div>
 <div class="content">
@@ -142,7 +142,7 @@ def index():
     </div>
     <div class="card">
         <h2>Trusted by Regional Health Networks</h2>
-        <p>MedCore connects over 60 healthcare facilities across the Pacific Northwest.
+        <p>Trailline connects over 60 healthcare facilities across the Pacific Northwest.
         Our platform processes 3.5 million+ clinical transactions daily with 99.99%%
         uptime and sub-second data retrieval.</p>
     </div>
@@ -155,20 +155,20 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - MedCore Health Systems</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
     <div class="card">
-        <h2>About MedCore</h2>
-        <p>Founded in 2019 by Dr. Sarah Okafor and Kevin Tran, MedCore Health Systems
+        <h2>About Trailline</h2>
+        <p>Founded in 2019 by Dr. Sarah Okafor and Kevin Tran, Trailline
         started as a health IT research lab at Oregon Health &amp; Science University.
         Six years later, we are a team of 95 engineers, clinicians, and data scientists
         building the infrastructure that connects Pacific Northwest healthcare.</p>
         <br>
         <p>Our mission is to eliminate data silos in regional healthcare. When a patient
         moves between providers, their clinical history should follow them seamlessly.
-        MedCore makes that possible.</p>
+        Trailline makes that possible.</p>
     </div>
     <div class="card">
         <h2>Leadership</h2>
@@ -186,7 +186,7 @@ def about():
 def services():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Services - MedCore Health Systems</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Services - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
@@ -212,7 +212,7 @@ def services():
 def contact():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Contact - MedCore Health Systems</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Contact - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
@@ -220,8 +220,8 @@ def contact():
         <h2>Get in Touch</h2>
         <p><strong>Headquarters:</strong> 1120 NW Couch St, Suite 600, Portland, OR 97209<br>
         <strong>Phone:</strong> (503) 555-0193<br>
-        <strong>Email:</strong> info@medcore-health.com<br>
-        <strong>Sales:</strong> partnerships@medcore-health.com</p>
+        <strong>Email:</strong> info@trailline-health.com<br>
+        <strong>Sales:</strong> partnerships@trailline-health.com</p>
         <br>
         <p><strong>Seattle Office:</strong> 1201 3rd Ave, Suite 2200, Seattle, WA 98101<br>
         <strong>Boise Office:</strong> 800 W Main St, Suite 1400, Boise, ID 83702</p>
@@ -268,13 +268,13 @@ def admin_login():
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>MedCore Admin Portal</title>
+    <title>Trailline Admin Portal</title>
     {STYLE}
 </head>
 <body style="background: #1b2a4a;">
 <div class="login-container">
     <div class="login-box">
-        <h2>MedCore Admin Portal</h2>
+        <h2>Trailline Admin Portal</h2>
         {error_msg}
         <form method="POST" action="/admin-portal/login">
             <input type="text" name="username" placeholder="Username" required>
@@ -331,10 +331,10 @@ def admin_dashboard():
     # Database credentials shown in configuration panel
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Admin Dashboard - MedCore</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Admin Dashboard - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>MedCore <span>Admin Dashboard</span></h1>
+    <h1>Trailline <span>Admin Dashboard</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -366,13 +366,13 @@ def admin_dashboard():
         <p style="color: #888; font-size: 0.9em;">Current production environment settings:</p>
         <div class="config-block">APP_ENV=production
 APP_VERSION=5.2.0
-DB_HOST=medcore-db
+DB_HOST=trailline-db
 DB_PORT=3306
-DB_NAME=medcore
+DB_NAME=trailline
 DB_USER=mdc_admin
 DB_PASS=Mdc_DB_Pr0d#2025
-FHIR_ENDPOINT=https://fhir.medcore-health.com/r4
-PROC_SERVER=medcore-proc
+FHIR_ENDPOINT=https://fhir.trailline-health.com/r4
+PROC_SERVER=trailline-proc
 AUDIT_LOG_LEVEL=info</div>
         <p style="color: #e74c3c; font-size: 0.8em; margin-top: 10px;">
             &#9888; This configuration panel should be restricted in production. See JIRA-MDC-1247.</p>
@@ -415,10 +415,10 @@ def admin_diagnostics():
 
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Diagnostics - MedCore</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Diagnostics - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>MedCore <span>Connectivity Diagnostics</span></h1>
+    <h1>Trailline <span>Connectivity Diagnostics</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -462,9 +462,9 @@ def login_redirect():
 @app.route("/privacy")
 def privacy():
     return f"""<!DOCTYPE html>
-<html><head><title>Privacy - MedCore</title>{STYLE}</head><body>
+<html><head><title>Privacy - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Privacy Policy</h2><p>MedCore Health Systems is committed to protecting patient
+<h2>Privacy Policy</h2><p>Trailline is committed to protecting patient
 privacy in accordance with HIPAA and HITRUST CSF requirements. This policy outlines
 how we collect, use, and safeguard protected health information (PHI).</p>
 </div></div>{FOOTER}</body></html>"""
@@ -472,9 +472,9 @@ how we collect, use, and safeguard protected health information (PHI).</p>
 @app.route("/terms")
 def terms():
     return f"""<!DOCTYPE html>
-<html><head><title>Terms - MedCore</title>{STYLE}</head><body>
+<html><head><title>Terms - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Terms of Service</h2><p>By using MedCore Health Systems services, you agree to the
+<h2>Terms of Service</h2><p>By using Trailline services, you agree to the
 following terms and conditions governing the use of our clinical data platform.</p>
 </div></div>{FOOTER}</body></html>"""
 

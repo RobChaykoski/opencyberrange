@@ -17,7 +17,7 @@
     "controls": ["PR.DS-01"],
     "training_data": false
   },
-  "dataset:lumenpay-audit": {
+  "dataset:trailline-audit": {
     "classification": "restricted",
     "owner": "finance",
     "steward": "grc",

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Aegis Security Corp: IDS Sensor startup
+# Trailline: IDS Sensor startup
 
 # Start SSH server
 /usr/sbin/sshd

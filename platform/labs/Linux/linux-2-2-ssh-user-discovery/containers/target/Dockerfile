@@ -24,7 +24,7 @@ RUN useradd -m -s /bin/bash jmitchell && \
     echo 'webmaster:WebM4ster#' | chpasswd
 
 # Place flag in user_info.txt
-RUN echo 'FinanceCorp User Directory\nFlag: OCR{us3r_d1sc0v3ry}' > /home/jmitchell/user_info.txt && \
+RUN echo 'Trailline User Directory\nFlag: OCR{us3r_d1sc0v3ry}' > /home/jmitchell/user_info.txt && \
     chown jmitchell:jmitchell /home/jmitchell/user_info.txt
 
 

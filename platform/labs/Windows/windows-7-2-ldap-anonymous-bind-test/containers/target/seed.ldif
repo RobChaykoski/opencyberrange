@@ -1,19 +1,19 @@
-dn: ou=Users,dc=financecorp,dc=local
+dn: ou=Users,dc=trailline,dc=local
 objectClass: organizationalUnit
 ou: Users
-description: FinanceCorp user accounts
+description: Trailline user accounts
 
-dn: ou=Groups,dc=financecorp,dc=local
+dn: ou=Groups,dc=trailline,dc=local
 objectClass: organizationalUnit
 ou: Groups
-description: FinanceCorp security groups
+description: Trailline security groups
 
-dn: ou=ServiceAccounts,dc=financecorp,dc=local
+dn: ou=ServiceAccounts,dc=trailline,dc=local
 objectClass: organizationalUnit
 ou: ServiceAccounts
 description: Service and application accounts
 
-dn: uid=jmitchell,ou=Users,dc=financecorp,dc=local
+dn: uid=jmitchell,ou=Users,dc=trailline,dc=local
 objectClass: inetOrgPerson
 objectClass: posixAccount
 cn: James Mitchell
@@ -23,10 +23,10 @@ uidNumber: 1001
 gidNumber: 1000
 homeDirectory: /home/jmitchell
 loginShell: /bin/bash
-mail: jmitchell@financecorp.local
+mail: jmitchell@trailline.local
 description: Senior IT Administrator - Full system access
 
-dn: uid=schen,ou=Users,dc=financecorp,dc=local
+dn: uid=schen,ou=Users,dc=trailline,dc=local
 objectClass: inetOrgPerson
 objectClass: posixAccount
 cn: Sarah Chen
@@ -36,10 +36,10 @@ uidNumber: 1002
 gidNumber: 1001
 homeDirectory: /home/schen
 loginShell: /bin/bash
-mail: schen@financecorp.local
+mail: schen@trailline.local
 description: Lead Developer - Application team
 
-dn: uid=developer1,ou=Users,dc=financecorp,dc=local
+dn: uid=developer1,ou=Users,dc=trailline,dc=local
 objectClass: inetOrgPerson
 objectClass: posixAccount
 cn: Mike Johnson
@@ -49,10 +49,10 @@ uidNumber: 1003
 gidNumber: 1001
 homeDirectory: /home/developer1
 loginShell: /bin/bash
-mail: mjohnson@financecorp.local
+mail: mjohnson@trailline.local
 description: Junior Developer
 
-dn: uid=accountant1,ou=Users,dc=financecorp,dc=local
+dn: uid=accountant1,ou=Users,dc=trailline,dc=local
 objectClass: inetOrgPerson
 objectClass: posixAccount
 cn: Lisa Wang
@@ -62,10 +62,10 @@ uidNumber: 1004
 gidNumber: 1002
 homeDirectory: /home/accountant1
 loginShell: /bin/bash
-mail: lwang@financecorp.local
+mail: lwang@trailline.local
 description: Finance Department - Accounts Payable
 
-dn: uid=svc-backup,ou=ServiceAccounts,dc=financecorp,dc=local
+dn: uid=svc-backup,ou=ServiceAccounts,dc=trailline,dc=local
 objectClass: inetOrgPerson
 objectClass: posixAccount
 cn: Backup Service
@@ -77,14 +77,14 @@ homeDirectory: /var/lib/backup
 loginShell: /bin/false
 description: OCR{ldap_4n0n_b1nd}
 
-dn: cn=admins,ou=Groups,dc=financecorp,dc=local
+dn: cn=admins,ou=Groups,dc=trailline,dc=local
 objectClass: posixGroup
 cn: admins
 gidNumber: 1000
 memberUid: jmitchell
 description: Domain Administrators
 
-dn: cn=developers,ou=Groups,dc=financecorp,dc=local
+dn: cn=developers,ou=Groups,dc=trailline,dc=local
 objectClass: posixGroup
 cn: developers
 gidNumber: 1001
@@ -92,7 +92,7 @@ memberUid: schen
 memberUid: developer1
 description: Development Team
 
-dn: cn=finance,ou=Groups,dc=financecorp,dc=local
+dn: cn=finance,ou=Groups,dc=trailline,dc=local
 objectClass: posixGroup
 cn: finance
 gidNumber: 1002

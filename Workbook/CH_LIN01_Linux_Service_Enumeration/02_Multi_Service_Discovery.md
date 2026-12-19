@@ -17,7 +17,7 @@
 
 ## Scenario
 
-Dana Reeves at TechStart Inc is satisfied that SSH was found on the first server. Now she wants a broader picture. A second development server is suspected to run multiple services; not just SSH. Your job is to scan the host, discover the services exposed within the default top-1000 TCP port set, and interact with each one to gather information. The flag for this exercise is split across two services, so scanning alone will not be enough.
+Dana Reeves at Trailline is satisfied that SSH was found on the first server. Now she wants a broader picture. A second development server is suspected to run multiple services; not just SSH. Your job is to scan the host, discover the services exposed within the default top-1000 TCP port set, and interact with each one to gather information. The flag for this exercise is split across two services, so scanning alone will not be enough.
 
 ## Your Objectives
 

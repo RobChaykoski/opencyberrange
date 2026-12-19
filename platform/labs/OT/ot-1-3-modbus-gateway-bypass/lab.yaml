@@ -85,7 +85,7 @@ workbook: "wiki/range/ot/CH_OT01_Modbus_Fundamentals/03_Modbus_Gateway_Bypass/"
 hostnames:
   - ip_offset: "60"
     hostname: "gateway"
-    description: "Halcyon Modbus gateway (the only reachable device)"
+    description: "Trailline Modbus gateway (the only reachable device)"
 
 topology:
   nodes:

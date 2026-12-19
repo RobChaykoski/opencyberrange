@@ -11,7 +11,7 @@ services:
     environment:
       LAB_MODE: "code_intel"
       FLAG: "OCR{c0d3_c0mm3nts_l34k_s3cr3ts}"
-      COMPANY: "Kestrel Ridge"
+      COMPANY: "Trailline"
       PORT: "8080"
     read_only: true
     tmpfs:

@@ -51,7 +51,7 @@ def _ended_event(db, user, *, badges=(), sponsor=True):
         db.add(
             CompetitionSponsor(
                 competition_id=competition.id,
-                name="Northstar Bank",
+                name="Trailline",
                 tier="gold",
                 sort_order=0,
                 logo_data=TINY_PNG,
@@ -119,7 +119,7 @@ def test_event_participation_placement_and_trophy_certificates(
         assert certificate["award"] == "participation"
         assert certificate["recipient"] == test_user.display_name
         assert certificate["event_name"] == competition.name
-        assert certificate["sponsors"][0]["name"] == "Northstar Bank"
+        assert certificate["sponsors"][0]["name"] == "Trailline"
         assert certificate["certificate_id"].startswith("OCR-EVT-")
         assert certificate["public_verification"] is True
         assert certificate["verify_url"].endswith(

@@ -2,11 +2,11 @@
 
 ## Before You Begin
 
-In Exercises 7.1 through 7.5 you learned each step of LDAP enumeration individually; detecting the service, testing anonymous binds, discovering the Base DN, extracting users, and mapping groups. A real penetration tester executes all of these steps together as a single methodology. In this exercise you will combine every technique into one complete enumeration pass against the FinanceCorp LDAP directory.
+In Exercises 7.1 through 7.5 you learned each step of LDAP enumeration individually; detecting the service, testing anonymous binds, discovering the Base DN, extracting users, and mapping groups. A real penetration tester executes all of these steps together as a single methodology. In this exercise you will combine every technique into one complete enumeration pass against the Trailline LDAP directory.
 
 ## Scenario
 
-You are wrapping up the LDAP enumeration phase of the FinanceCorp penetration test. The engagement lead has asked you to produce a single, thorough report of everything the LDAP directory exposes to an unauthenticated attacker. Your deliverable is a full directory dump: the service version, Base DN, every organizational unit, every user account, every group and its members, and any sensitive data visible in the directory. Run the complete methodology from detection through extraction in one session.
+You are wrapping up the LDAP enumeration phase of the Trailline penetration test. The engagement lead has asked you to produce a single, thorough report of everything the LDAP directory exposes to an unauthenticated attacker. Your deliverable is a full directory dump: the service version, Base DN, every organizational unit, every user account, every group and its members, and any sensitive data visible in the directory. Run the complete methodology from detection through extraction in one session.
 
 ## Your Objectives
 
@@ -52,7 +52,7 @@ Two techniques form the core of a thorough enumeration: the ldapsearch wildcard 
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectclass=*)"
     ```
 
@@ -78,11 +78,11 @@ Two techniques form the core of a thorough enumeration: the ldapsearch wildcard 
 | Query Target | ldapsearch Command |
 |-------------|-------------------|
 | Root DSE | `ldapsearch -x -H ldap://<target_ip> -b "" -s base "(objectclass=*)"` |
-| All OUs | `ldapsearch -x -H ldap://<target_ip> -b "dc=financecorp,dc=local" "(objectClass=organizationalUnit)"` |
-| All Users | `ldapsearch -x -H ldap://<target_ip> -b "ou=Users,dc=financecorp,dc=local" "(objectClass=inetOrgPerson)"` |
-| All Groups | `ldapsearch -x -H ldap://<target_ip> -b "ou=Groups,dc=financecorp,dc=local" "(objectClass=posixGroup)"` |
-| Specific User | `ldapsearch -x -H ldap://<target_ip> -b "dc=financecorp,dc=local" "(uid=jmitchell)"` |
-| Specific Group | `ldapsearch -x -H ldap://<target_ip> -b "dc=financecorp,dc=local" "(cn=admins)"` |
+| All OUs | `ldapsearch -x -H ldap://<target_ip> -b "dc=trailline,dc=local" "(objectClass=organizationalUnit)"` |
+| All Users | `ldapsearch -x -H ldap://<target_ip> -b "ou=Users,dc=trailline,dc=local" "(objectClass=inetOrgPerson)"` |
+| All Groups | `ldapsearch -x -H ldap://<target_ip> -b "ou=Groups,dc=trailline,dc=local" "(objectClass=posixGroup)"` |
+| Specific User | `ldapsearch -x -H ldap://<target_ip> -b "dc=trailline,dc=local" "(uid=jmitchell)"` |
+| Specific Group | `ldapsearch -x -H ldap://<target_ip> -b "dc=trailline,dc=local" "(cn=admins)"` |
 
 ---
 
@@ -115,7 +115,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectclass=*)" \
       dn
     ```
@@ -140,7 +140,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=organizationalUnit)" \
       ou description
     ```
@@ -154,7 +154,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=inetOrgPerson)" \
       uid cn sn mail uidNumber gidNumber
     ```
@@ -168,7 +168,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=posixGroup)" \
       cn gidNumber memberUid
     ```
@@ -177,7 +177,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=groupOfNames)" \
       cn member
     ```
@@ -191,7 +191,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectclass=*)"
     ```
 
@@ -199,7 +199,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectclass=*)" | grep "OCR{"
     ```
 
@@ -271,7 +271,7 @@ The flag appears within the directory data in `OCR{<flag_here>}` format. Copy it
 
     A professional report would include a summary of findings (anonymous bind enabled, N users exposed, N groups enumerable), a risk rating for the anonymous bind misconfiguration, a complete user list table, a group membership matrix showing which users belong to which groups with privilege levels highlighted, and specific recommendations for remediation. The raw ldapsearch output would go into an appendix. The executive summary would focus on the business impact; an unauthenticated attacker can enumerate the entire directory.
 
-**3. What remediation steps would you recommend to the FinanceCorp team?**
+**3. What remediation steps would you recommend to the Trailline team?**
 
 ??? note "Reveal Answer"
 

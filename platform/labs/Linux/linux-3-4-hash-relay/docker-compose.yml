@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: blackrock-srv01
+    hostname: trailline-srv01
     labels:
       ip_offset: "31"
     restart: unless-stopped

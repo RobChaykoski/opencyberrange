@@ -6,7 +6,7 @@ Your Nmap scans in Chapter 1 found port 445 open and identified it as SMB. Until
 
 ## Scenario
 
-You are conducting a penetration test for FinanceCorp. During your initial enumeration in Chapter 1, you discovered SMB services running on their Windows server. The engagement lead, James Mitchell, wants to understand what information is exposed through SMB and whether anonymous access is permitted. Your job is to connect to the SMB service, list its shares, and report what you find.
+You are conducting a penetration test for Trailline. During your initial enumeration in Chapter 1, you discovered SMB services running on their Windows server. The engagement lead, James Mitchell, wants to understand what information is exposed through SMB and whether anonymous access is permitted. Your job is to connect to the SMB service, list its shares, and report what you find.
 
 ## Your Objectives
 
@@ -61,7 +61,7 @@ The `smbclient -L -N` command connects to the target and asks it to list all ava
 	Sharename       Type      Comment
 	---------       ----      -------
 	public          Disk      Public Files
-	IPC$            IPC       IPC Service (FinanceCorp SMB - OCR{<flag_here>})
+	IPC$            IPC       IPC Service (Trailline SMB - OCR{<flag_here>})
 ```
 
 **Reading the columns:**

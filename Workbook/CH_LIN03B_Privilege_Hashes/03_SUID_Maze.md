@@ -1,4 +1,4 @@
-# Cobalt Systems - SUID Maze
+# Trailline - SUID Maze
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-3-3-suid-maze/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Cobalt Systems - SUID Maze** in the platform
+- [ ] Launched **Trailline - SUID Maze** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **50 minutes** · Difficulty: **intermediate**
@@ -21,13 +21,13 @@
 
 ## Scenario
 
-Cobalt Systems, a defense contractor headquartered in Arlington, Virginia, has
+Trailline, a defense contractor headquartered in Arlington, Virginia, has
 engaged your red team for an internal security assessment. Phase 1 concluded with
 your team obtaining SSH credentials for the "analyst" account on one of their
 monitoring servers through a successful social engineering campaign.
 
 Phase 2 focuses on privilege escalation. The analyst account has standard user
-permissions, but Cobalt's IT department has installed several tools with elevated
+permissions, but Trailline's IT department has installed several tools with elevated
 permissions across the server. Your objective is to determine which - if any - of
 these tools can be leveraged to escalate to root and recover the system flag.
 
@@ -131,7 +131,7 @@ is to figure out which one is not.
 
 <details><summary>Hint 2 (unlocks after 25 minutes)</summary>
 
-Look at the file /opt/cobalt/readme.txt for context on which SUID binaries
+Look at the file /opt/trailline/readme.txt for context on which SUID binaries
 are standard system utilities and which are custom installations. One of the
 five is a well-known GTFOBins candidate. Cross-reference what you find with
 https://gtfobins.github.io/ to identify exploitation techniques.

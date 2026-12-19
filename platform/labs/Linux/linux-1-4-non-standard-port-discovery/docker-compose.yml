@@ -4,7 +4,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: techstart-nonstandard
+    hostname: trailline-nonstandard
     labels:
       ip_offset: "10"
     ports:

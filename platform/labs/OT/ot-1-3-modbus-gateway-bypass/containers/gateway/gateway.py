@@ -86,7 +86,7 @@ def main():
     server.bind(("0.0.0.0", LISTEN_PORT))
     server.listen(16)
     print(
-        f"Halcyon Modbus gateway listening on 0.0.0.0:{LISTEN_PORT}, "
+        f"Trailline Modbus gateway listening on 0.0.0.0:{LISTEN_PORT}, "
         f"upstream {PLC_HOST}:{PLC_PORT}",
         flush=True,
     )

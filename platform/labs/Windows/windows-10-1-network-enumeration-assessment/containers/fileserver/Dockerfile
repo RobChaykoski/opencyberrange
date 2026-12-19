@@ -54,7 +54,7 @@ RUN mkdir -p /var/run/sshd && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
 
 # Breadcrumb: email fragment in admin's home directory rewards SSH discovery
-RUN printf 'From: j.martinez@financecorp.com\nTo: admin@financecorp.com\nDate: Mon, 09 Dec 2024 14:23:00 -0500\nSubject: RE: FTP Server Migration\n\nHey,\n\nJust a heads up - the anonymous FTP access on this file server is still\nenabled. The audit files and deployment notes are sitting right in the\nFTP root. Can you make sure those get moved before the external pen test\nnext week?\n\nAlso, the DC team mentioned the SMB server string on the domain\ncontroller still has debug info baked in from the initial deployment.\nThey said they would fix it after the migration but I doubt they have.\nMight be worth flagging.\n\n- J\n' > /home/admin/migration_email.txt && \
+RUN printf 'From: j.martinez@trailline.com\nTo: admin@trailline.com\nDate: Mon, 09 Dec 2024 14:23:00 -0500\nSubject: RE: FTP Server Migration\n\nHey,\n\nJust a heads up - the anonymous FTP access on this file server is still\nenabled. The audit files and deployment notes are sitting right in the\nFTP root. Can you make sure those get moved before the external pen test\nnext week?\n\nAlso, the DC team mentioned the SMB server string on the domain\ncontroller still has debug info baked in from the initial deployment.\nThey said they would fix it after the migration but I doubt they have.\nMight be worth flagging.\n\n- J\n' > /home/admin/migration_email.txt && \
     chown admin:admin /home/admin/migration_email.txt
 
 EXPOSE 21 445 2222

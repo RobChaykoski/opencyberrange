@@ -76,7 +76,7 @@ tools:
   - python3
 
 scenario: |
-  Northwind Freight published an incident update after a warehouse outage.
+  Trailline published an incident update after a warehouse outage.
   The press page links to a "timeline" document. Unknown to the publisher, the
   link is a canary token managed by the security team.
 
@@ -98,15 +98,15 @@ workbook: "wiki/range/osint/CH_OSINT03_Canary_And_Deception/01_Noise_in_the_Nest
 hostnames:
   - ip_offset: "85"
     hostname: "portal.lab"
-    description: "Northwind Freight public incident page (HTTP 80)"
+    description: "Trailline public incident page (HTTP 80)"
   - ip_offset: "86"
     hostname: "canary.lab"
-    description: "Northwind Freight canary console (HTTP 80)"
+    description: "Trailline canary console (HTTP 80)"
 
 topology:
   nodes:
     - id: "portal"
-      label: "Northwind Freight Public Portal"
+      label: "Trailline Public Portal"
       type: "server"
       ip_offset: "85"
       ports: [80]

@@ -1,5 +1,5 @@
 """
-Apex Meridian Group. Corporate Web Server
+Trailline. Corporate Web Server
 
 A deliberately vulnerable Flask application with directory traversal on /download.
 The config directory contains SSH credentials for the backend server and an
@@ -45,7 +45,7 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">APEX MERIDIAN GROUP</a>
+    <a href="/" class="brand">TRAILLINE</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/services">Services</a>
@@ -54,7 +54,7 @@ NAV = """<nav class="nav">
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 Apex Meridian Group, LLC. All rights reserved.<br>
+    &copy; 2024 Trailline, LLC. All rights reserved.<br>
     <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a> &bull;
     <a href="/careers">Careers</a><br>
     Charlotte, NC &bull; Raleigh, NC &bull; Atlanta, GA &bull; Nashville, TN
@@ -65,11 +65,11 @@ FOOTER = """<div class="footer">
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Apex Meridian Group</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>APEX MERIDIAN GROUP</h1>
+    <h1>TRAILLINE</h1>
     <p>Management Consulting &bull; Digital Transformation &bull; Strategic Advisory</p>
 </div>
 <div class="content">
@@ -92,7 +92,7 @@ def index():
     </div>
     <div class="card">
         <h2>Trusted by Southeast Leaders</h2>
-        <p>Over 150 companies across the Southeast rely on Apex Meridian Group for
+        <p>Over 150 companies across the Southeast rely on Trailline for
         strategic guidance. From manufacturing to financial services, we deliver
         results that matter. Learn more about our <a href="/resources" style="color:#e94560;">resources and documentation</a>.</p>
     </div>
@@ -105,13 +105,13 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - Apex Meridian Group</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
-        <h2>About Apex Meridian Group</h2>
-        <p>Founded in 2016, Apex Meridian Group was established by a team of former
+        <h2>About Trailline</h2>
+        <p>Founded in 2016, Trailline was established by a team of former
         Big Four consultants who saw an underserved market: mid-size companies in
         the Southeast that needed world-class advisory without the overhead of a
         global firm. Our Charlotte headquarters anchors a regional practice spanning
@@ -138,13 +138,13 @@ def about():
 def services():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Services - Apex Meridian Group</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Services - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
         <h2>Our Services</h2>
-        <p>Apex Meridian Group offers a full spectrum of consulting services tailored
+        <p>Trailline offers a full spectrum of consulting services tailored
         to the needs of mid-market enterprises. Every engagement is led by a senior
         partner with deep industry expertise.</p>
     </div>
@@ -179,7 +179,7 @@ def services():
 def resources():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Resources - Apex Meridian Group</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Resources - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
@@ -203,7 +203,7 @@ def resources():
 def contact():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Contact - Apex Meridian Group</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Contact - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
@@ -211,13 +211,13 @@ def contact():
         <h2>Contact Us</h2>
         <p><strong>Headquarters:</strong> 400 S Tryon Street, Suite 1200, Charlotte, NC 28202<br>
         <strong>Phone:</strong> (704) 555-0192<br>
-        <strong>Email:</strong> info@apexmeridian.com</p>
+        <strong>Email:</strong> info@trailline.com</p>
         <br>
         <p><strong>Regional Offices:</strong></p>
         <p>Raleigh, NC &bull; Atlanta, GA &bull; Nashville, TN</p>
         <br>
         <p style="color:#888; font-size:0.85em;">For IT support or system access
-        requests, contact Daniel Reeves at d.reeves@apexmeridian.com.</p>
+        requests, contact Daniel Reeves at d.reeves@trailline.com.</p>
     </div>
 </div>
 {FOOTER}

@@ -15,7 +15,7 @@ RUN useradd -M -s /bin/false admin && echo "admin:admin" | chpasswd && \
 # NOTE: Do NOT manually define [IPC$] - Samba creates it automatically
 RUN echo "[global]" > /etc/samba/smb.conf && \
     echo "workgroup = WORKGROUP" >> /etc/samba/smb.conf && \
-    echo "server string = FinanceCorp SMB Server" >> /etc/samba/smb.conf && \
+    echo "server string = Trailline SMB Server" >> /etc/samba/smb.conf && \
     echo "security = user" >> /etc/samba/smb.conf && \
     echo "map to guest = Bad User" >> /etc/samba/smb.conf && \
     echo "guest account = nobody" >> /etc/samba/smb.conf && \

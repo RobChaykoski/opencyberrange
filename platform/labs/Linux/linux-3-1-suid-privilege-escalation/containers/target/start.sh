@@ -1,5 +1,5 @@
 #!/bin/bash
-# Meridian Data Corp: Build Server startup
+# Trailline: Build Server startup
 
 # Start SSH
 /usr/sbin/sshd

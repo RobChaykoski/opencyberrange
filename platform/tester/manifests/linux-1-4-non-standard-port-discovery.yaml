@@ -19,8 +19,8 @@ solver:
   command: /tests/linux-1-4-non-standard-port-discovery.sh
   steps:
   - name: Verify HTTP on non-standard port 34567
-    command: curl -s http://{target.target}:34567/ 2>&1 | grep -o 'TechStart Engineering'
-    expect: TechStart Engineering
+    command: curl -s http://{target.target}:34567/ 2>&1 | grep -o 'Trailline Engineering'
+    expect: Trailline Engineering
   - name: Verify SSH on non-standard port 22222
     command: nc -z -w 5 {target.target} 22222 && echo 'port_open'
     expect: port_open
@@ -28,7 +28,7 @@ solver:
     command: nmap -Pn -n -p 22222,34567 -sV {target.target} 2>&1
     expect: ssh
   - name: SSH login and retrieve flag
-    command: sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22222 {cred.ssh-user.user}@{target.target} 'cat /home/techstart/flag.txt' 2>&1
+    command: sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22222 {cred.ssh-user.user}@{target.target} 'cat /home/trailline/flag.txt' 2>&1
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

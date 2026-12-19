@@ -55,7 +55,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-11"
 review_status: "automated static proof; live walkthrough pending"
-description: "A synthetic Shodan-style mirror lists fictional public hosts for Kestrel Ridge. Use your phone to search the mirror, find the build server, and recover the flag from its verbose banner. The mirror never queries the real internet."
+description: "A synthetic Shodan-style mirror lists fictional public hosts for Trailline. Use your phone to search the mirror, find the build server, and recover the flag from its verbose banner. The mirror never queries the real internet."
 visibility: course
 audience: adult
 offline_only: true
@@ -73,17 +73,17 @@ tools:
   - browser
 
 scenario: |
-  Kestrel Ridge has a public build server. A synthetic Shodan-style mirror has
+  Trailline has a public build server. A synthetic Shodan-style mirror has
   indexed the fictional public hosts for this exercise. The build server leaks
   more than it should in its service banner.
 
-  Use your phone to open the mirror, search for Kestrel Ridge, and find the
+  Use your phone to open the mirror, search for Trailline, and find the
   build host. Read the banner and recover the marker.
 
   This is a synthetic mirror. It contains no real hosts and never queries the
   real internet or the real Shodan service.
 
-troubleshooting: "If the mirror shows no matches, use a broader query such as org:\"Kestrel Ridge\" or product:Jenkins. If the phone cannot reach the target, use the address shown in your Active Lab View."
+troubleshooting: "If the mirror shows no matches, use a broader query such as org:\"Trailline\" or product:Jenkins. If the phone cannot reach the target, use the address shown in your Active Lab View."
 defensive_takeaways: "Public scan data exposes banners, ports, and product versions. A version number is a lead for vulnerability research, not proof that the host is vulnerable. Reduce the banner, remove version and build metadata, remove default pages, and monitor your own public footprint."
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'beginner' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
@@ -112,7 +112,7 @@ hints:
   - text: |
       Start with a broad organisation query:
 
-      org:"Kestrel Ridge"
+      org:"Trailline"
 
       The mirror lists three fictional hosts for that organisation.
     unlock_after_minutes: 5
@@ -152,8 +152,8 @@ test:
       timeout: 20
 
     - name: "Organisation query returns the build host"
-      command: "curl -s 'http://{target.shodan}:8080/?q=org:%22Kestrel%20Ridge%22' | grep -o 'build.kestrel-ridge.example'"
-      expect: "build.kestrel-ridge.example"
+      command: "curl -s 'http://{target.shodan}:8080/?q=org:%22Trailline%22' | grep -o 'build.trailline.example'"
+      expect: "build.trailline.example"
       timeout: 20
 
     - name: "Product query returns the flag banner"

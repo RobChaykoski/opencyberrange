@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/perimeter
       dockerfile: Dockerfile
-    hostname: nexus-web
+    hostname: trailline-web
     labels:
       ip_offset: "11"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/core
       dockerfile: Dockerfile
-    hostname: nexus-core
+    hostname: trailline-core
     labels:
       ip_offset: "36"
     restart: unless-stopped

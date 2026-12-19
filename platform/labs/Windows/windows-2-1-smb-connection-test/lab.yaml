@@ -58,17 +58,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: During your FinanceCorp assessment, you've discovered SMB services. The client wants to understand what information is exposed through SMB.
+description: During your Trailline assessment, you've discovered SMB services. The client wants to understand what information is exposed through SMB.
 scenario: |
-  During your penetration test for FinanceCorp, your reconnaissance has identified SMB 
+  During your penetration test for Trailline, your reconnaissance has identified SMB 
   services running on their Windows server. James Mitchell wants to understand what 
   information is exposed through SMB and whether the service is properly secured.
   
   SMB (Server Message Block) is commonly used for file sharing in Windows environments, 
   but misconfigurations can expose sensitive information or allow unauthorized access. 
-  FinanceCorp is particularly concerned about information disclosure through SMB.
+  Trailline is particularly concerned about information disclosure through SMB.
   
-  Your objective: Test connectivity to FinanceCorp's SMB service and determine if 
+  Your objective: Test connectivity to Trailline's SMB service and determine if 
   anonymous access is permitted. This initial connection test will guide your subsequent 
   enumeration activities.
 
@@ -93,7 +93,7 @@ hints:
       - **Common attack surface**: Often found on Windows servers
       - **Enumeration vector**: Can reveal users, shares, and system information
 
-      Your goal is to establish a connection to FinanceCorp's SMB service to begin your enumeration.
+      Your goal is to establish a connection to Trailline's SMB service to begin your enumeration.
     unlock_after_minutes: 0
 
   - text: |
@@ -155,7 +155,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To test SMB connectivity to FinanceCorp's server:
+      To test SMB connectivity to Trailline's server:
 
       ```bash
       smbclient -L //<target> -N

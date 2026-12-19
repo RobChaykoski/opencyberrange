@@ -6,7 +6,7 @@ Across six labs, you built a complete Linux service enumeration methodology; fro
 
 You started by detecting SSH on port 22 with a targeted version scan. You expanded to multi-service discovery, learning that a single host can expose multiple attack surfaces. Direct service interaction proved that automated scanners miss details that manual connections reveal. Full port scans showed why security through obscurity fails. NSE scripts gave you deep configuration insight beyond version strings. Vulnerability research connected detected versions to known exploits, completing the path from "what is running" to "what can be exploited."
 
-The TechStart Inc engagement demonstrated a realistic workflow. Real penetration tests follow the same progression: scan, enumerate, interact, research, report. The tools change as targets change, but the methodology stays consistent.
+The Trailline engagement demonstrated a realistic workflow. Real penetration tests follow the same progression: scan, enumerate, interact, research, report. The tools change as targets change, but the methodology stays consistent.
 
 Along the way, you learned that default scans miss non-standard ports, that automated tools truncate service banners, and that a version string is all you need to search vulnerability databases. These are not abstract lessons; they are mistakes that real assessments make when the tester stops too early.
 

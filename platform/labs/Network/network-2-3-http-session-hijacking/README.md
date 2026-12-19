@@ -8,7 +8,7 @@
 
 ### Scenario
 
-Marcus Thompson, MediCare Health Systems' Security Analyst, received an alert from the patient portal about suspicious activity. A patient reported seeing their medical records being accessed from an unfamiliar location. Marcus suspects **session hijacking** - someone may have stolen and reused a valid session cookie to impersonate the authenticated user.
+Marcus Thompson, Trailline's Security Analyst, received an alert from the patient portal about suspicious activity. A patient reported seeing their medical records being accessed from an unfamiliar location. Marcus suspects **session hijacking** - someone may have stolen and reused a valid session cookie to impersonate the authenticated user.
 
 Your task is to analyze the captured network traffic from the patient portal server to identify the session hijacking attack, find the stolen session cookie, and understand how the attacker gained unauthorized access.
 
@@ -36,7 +36,7 @@ Your task is to analyze the captured network traffic from the patient portal ser
    ```bash
    ssh analyst@<target_ip>
    ```
-   **Password**: `MediCare2024#`
+   **Password**: `Trailline2024#`
 
 3. **Verify the capture file exists**:
    ```bash
@@ -151,7 +151,7 @@ tshark -r captures/session-hijack.pcap -Y "ip.src == 10.0.1.87 and http" \
 ```
 
 You'll see the attacker:
-1. Makes DNS query for `portal.medicare.local`
+1. Makes DNS query for `portal.trailline.local`
 2. Establishes TCP connection to the server
 3. Uses the stolen SESSIONID cookie
 4. Accesses sensitive endpoints like `/api/medical-records`

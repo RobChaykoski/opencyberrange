@@ -16,7 +16,7 @@
 
 ## Scenario
 
-TechStart Inc, a growing SaaS startup, has hired your security team to audit their Linux infrastructure. Your project lead, **Dana Reeves**, wants to start simple: confirm whether a Secure Shell (SSH) service is running on one of the company's development servers. SSH is how the engineering team manages servers remotely, so verifying its presence and version is the first step in the assessment.
+Trailline, a growing SaaS startup, has hired your security team to audit their Linux infrastructure. Your project lead, **Dana Reeves**, wants to start simple: confirm whether a Secure Shell (SSH) service is running on one of the company's development servers. SSH is how the engineering team manages servers remotely, so verifying its presence and version is the first step in the assessment.
 
 ## Your Objectives
 

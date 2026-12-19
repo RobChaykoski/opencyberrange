@@ -66,7 +66,7 @@ reviewed_at: '2026-11-15'
 review_status: original content; live lab walkthrough pending
 description: Set up a Metasploit workspace, confirm database connectivity, and select the correct auxiliary module before touching the target.
 scenario: |-
-  Northwind Freight has asked your team to begin a small, authorised assessment of
+  Trailline has asked your team to begin a small, authorised assessment of
   one of its training systems. The project lead wants clean evidence from the
   first command: a named workspace, a working database connection, and a module
   chosen from its metadata rather than from a memorised name.

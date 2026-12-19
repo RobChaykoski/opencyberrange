@@ -55,7 +55,7 @@ description: "A help-desk ticket says the internal portal is down. Use ICMP echo
 visibility: public
 
 scenario: |
-  You are on the help desk at Northwind School Board. A teacher reports that the
+  You are on the help desk at Trailline School Board. A teacher reports that the
   internal portal is "down." Your first check is simple: can your workstation
   reach the server at all?
 

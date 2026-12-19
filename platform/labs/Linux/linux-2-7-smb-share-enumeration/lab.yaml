@@ -1,4 +1,4 @@
-title: Blackwell & Associates - SMB Share Enumeration
+title: Trailline - SMB Share Enumeration
 category: enumeration
 difficulty: beginner
 estimated_time: 35
@@ -20,7 +20,7 @@ learning_concepts:
   - "service enumeration"
   - "protocol identification"
   - "attack surface mapping"
-  - "blackwell & associates - smb share enumeration"
+  - "trailline - smb share enumeration"
   - "smb enumeration tools to discover available network"
 competency_tags:
   - "enumeration.smb_share_enumeration"
@@ -61,7 +61,7 @@ week: 2
 flag: "OCR{3num_sh4r3d}"
 
 scenario: |
-  Blackwell & Associates is a mid-size law firm in Richmond, Virginia. They
+  Trailline is a mid-size law firm in Richmond, Virginia. They
   recently migrated their internal file server to a new Linux-based system
   running Samba. The IT contractor who set it up assured the managing partner
   that "everything is properly locked down."
@@ -123,7 +123,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to blackwell & associates - smb share enumeration and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline - smb share enumeration and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SMB port is accessible"

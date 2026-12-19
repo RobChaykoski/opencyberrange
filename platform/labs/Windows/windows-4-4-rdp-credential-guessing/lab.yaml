@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test common credential combinations against FinanceCorp's RDP service to identify weak authentication.
+description: Test common credential combinations against Trailline's RDP service to identify weak authentication.
 scenario: |
-  Your RDP authentication testing for FinanceCorp has begun. James Mitchell wants to 
+  Your RDP authentication testing for Trailline has begun. James Mitchell wants to 
   understand if common or default credentials could provide unauthorized access, as 
   this is a frequent security issue.
   
   Credential guessing tests common username/password combinations that are frequently 
-  used in enterprise environments. FinanceCorp needs to know if their RDP services are 
+  used in enterprise environments. Trailline needs to know if their RDP services are 
   vulnerable to such attacks.
   
-  Your objective: Test multiple common credential combinations against FinanceCorp's 
+  Your objective: Test multiple common credential combinations against Trailline's 
   RDP service. Document any successful authentications and identify patterns in 
   weak credentials.
 
@@ -107,7 +107,7 @@ hints:
       | Account lockout  | Unlikely to trigger        | Likely to trigger        |
 
       In this lab, you will test common credential combinations against the
-      FinanceCorp RDP service to identify weak authentication.
+      Trailline RDP service to identify weak authentication.
     unlock_after_minutes: 0
 
   - text: |
@@ -168,7 +168,7 @@ hints:
       - Some xrdp setups use the same credentials as SSH
 
       **2. Organization context:**
-      - FinanceCorp is a financial services company
+      - Trailline is a financial services company
       - Common admin patterns in enterprises include "admin" accounts
       - IT teams often use simple passwords for service accounts
 

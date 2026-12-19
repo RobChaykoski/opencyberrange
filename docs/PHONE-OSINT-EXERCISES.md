@@ -60,7 +60,7 @@ only the fields the authenticated user may see, regardless of the client class.
 **Lab:** `platform/labs/OSINT/osint-2-4-public-profile`
 **Workbook:** `Workbook/CH_OSINT02_Mobile_OSINT/02_The_Public_Profile.md`
 
-The lab serves a **fictional** public profile for Riley Chen at Northstar
+The lab serves a **fictional** public profile for Riley Chen at Trailline
 Community Cloud. The marker is in the public About section. The assessed path is
 the local mirror; there is no live LinkedIn target, no QR code, and no phone
 requirement. The lab collects no personal data.
@@ -88,10 +88,10 @@ banner with a marker.
 Example queries:
 
 ```text
-org:"Kestrel Ridge"
+org:"Trailline"
 product:nginx
 port:8080
-hostname:build.kestrel-ridge.example
+hostname:build.trailline.example
 ```
 
 **ATT&CK:** T1596.005 Search Open Technical Databases: Scan Databases; T1590.005

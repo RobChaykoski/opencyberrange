@@ -51,15 +51,15 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Finalize your TechStart assessment by combining all reconnaissance techniques into a comprehensive security evaluation.
+description: Finalize your Trailline assessment by combining all reconnaissance techniques into a comprehensive security evaluation.
 scenario: |
-  You're completing the reconnaissance phase of your penetration test for TechStart Inc. 
+  You're completing the reconnaissance phase of your penetration test for Trailline. 
   Sarah Chen has requested a comprehensive security assessment report that combines 
   all the techniques you've been using: directory enumeration, technology identification, 
   HTTP method testing, header analysis, and subdomain discovery.
   
   This final reconnaissance exercise will demonstrate your ability to systematically 
-  assess a web application's attack surface. TechStart needs this information to 
+  assess a web application's attack surface. Trailline needs this information to 
   prioritize their security improvements before launch.
   
   Your objective: Perform a complete reconnaissance assessment of target.lab, 

@@ -55,9 +55,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: MediCare Regional Hospital's SSH server is experiencing unusual authentication failures. As a SOC analyst, investigate the SSH authentication logs to identify potential brute-force attacks and document your findings.
+description: Trailline's SSH server is experiencing unusual authentication failures. As a SOC analyst, investigate the SSH authentication logs to identify potential brute-force attacks and document your findings.
 scenario: |
-  You're a junior analyst at MediCare Regional Hospital's Security Operations Center (SOC).
+  You're a junior analyst at Trailline's Security Operations Center (SOC).
   Marcus Thompson, the CISO, has received automated alerts about an unusual number of failed
   SSH login attempts on one of the hospital's critical servers. SSH is commonly used by
   administrators and IT staff to remotely manage servers, making it a frequent target for
@@ -252,7 +252,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      **Solution Approach** for MediCare's SSH brute-force investigation:
+      **Solution Approach** for Trailline's SSH brute-force investigation:
 
       **Complete analysis workflow:**
 

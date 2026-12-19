@@ -40,7 +40,7 @@ def test_missing_token_is_rejected(client):
 
 def test_context_returns_metadata(client):
     response = client.post(
-        "/context", json=payload("dataset:lumenpay-audit"), headers=HEADERS
+        "/context", json=payload("dataset:trailline-audit"), headers=HEADERS
     )
     assert response.status_code == 200
     body = response.json()
@@ -58,7 +58,7 @@ def test_public_resource_is_allowed(client):
 
 def test_student_cannot_export_restricted(client):
     response = client.post(
-        "/decide", json=payload("dataset:lumenpay-audit"), headers=HEADERS
+        "/decide", json=payload("dataset:trailline-audit"), headers=HEADERS
     )
     body = response.json()
     assert body["decision"] == "deny"

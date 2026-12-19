@@ -13,7 +13,7 @@
 
 ## Scenario
 
-FinanceCorp published an incident update with a photo from the loading bay.
+Trailline published an incident update with a photo from the loading bay.
 The image looks harmless, but it was exported from the physical security
 archive without stripping metadata. The company wants to know what the file
 reveals before the update stays online.
@@ -137,7 +137,7 @@ your lab instance contains the real flag.
 ## What Just Happened?
 
 The visible pixels and the metadata are separate layers in the same file.
-FinanceCorp removed neither before publishing. The metadata revealed:
+Trailline removed neither before publishing. The metadata revealed:
 
 - the camera make and model;
 - the exact capture time;

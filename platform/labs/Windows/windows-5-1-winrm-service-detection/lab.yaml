@@ -59,18 +59,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp uses WinRM for remote management. Assess the security of their WinRM configuration and test for unauthorized access.
+description: Trailline uses WinRM for remote management. Assess the security of their WinRM configuration and test for unauthorized access.
 scenario: |
-  Your penetration test for FinanceCorp has identified Windows Remote Management 
+  Your penetration test for Trailline has identified Windows Remote Management 
   (WinRM) services on their infrastructure. James Mitchell is concerned about WinRM 
   security, as it's used for remote system management and could provide significant 
   access if compromised.
   
   WinRM allows remote PowerShell access to Windows systems, making it a valuable 
-  target for attackers. FinanceCorp wants to understand if their WinRM configuration 
+  target for attackers. Trailline wants to understand if their WinRM configuration 
   is properly secured and whether unauthorized access is possible.
   
-  Your objective: Identify and assess FinanceCorp's WinRM services. Begin by detecting 
+  Your objective: Identify and assess Trailline's WinRM services. Begin by detecting 
   WinRM on the network and gathering initial information about service availability 
   and configuration.
 

@@ -58,18 +58,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Final phase of your FinanceCorp assessment. Combine all techniques learned to perform a comprehensive penetration test, demonstrating the full attack chain from initial access to data exfiltration.
+description: Final phase of your Trailline assessment. Combine all techniques learned to perform a comprehensive penetration test, demonstrating the full attack chain from initial access to data exfiltration.
 scenario: |
-  You're entering the final phase of your penetration test for FinanceCorp. James 
+  You're entering the final phase of your penetration test for Trailline. James 
   Mitchell has requested a comprehensive network assessment that combines all the 
   techniques you've learned throughout the engagement.
   
   This comprehensive assessment will demonstrate your ability to systematically assess 
   a Windows network environment, from initial reconnaissance through service 
-  enumeration to credential discovery. FinanceCorp needs this complete picture to 
+  enumeration to credential discovery. Trailline needs this complete picture to 
   understand their overall security posture.
   
-  Your objective: Perform a complete enumeration of FinanceCorp's Windows network. 
+  Your objective: Perform a complete enumeration of Trailline's Windows network. 
   Combine all reconnaissance and enumeration techniques to create a comprehensive 
   network assessment report.
 

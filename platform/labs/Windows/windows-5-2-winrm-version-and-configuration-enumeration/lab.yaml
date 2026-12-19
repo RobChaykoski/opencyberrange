@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Enumerate WinRM version and configuration on FinanceCorp's systems to assess security posture.
+description: Enumerate WinRM version and configuration on Trailline's systems to assess security posture.
 scenario: |
-  Your detection of FinanceCorp's WinRM services has confirmed their presence. James 
+  Your detection of Trailline's WinRM services has confirmed their presence. James 
   Mitchell wants detailed information about the WinRM version and configuration, as 
   misconfigurations can expose systems to unauthorized access.
   
   WinRM configuration enumeration helps identify authentication methods, supported 
-  protocols, and potential security issues. FinanceCorp needs to understand if their 
+  protocols, and potential security issues. Trailline needs to understand if their 
   WinRM implementation is using secure configurations.
   
   Your objective: Enumerate the WinRM version, authentication methods, and configuration 
-  on FinanceCorp's systems. Document all security-relevant configuration details.
+  on Trailline's systems. Document all security-relevant configuration details.
 
 flag: "OCR{w1nrm_3num}"
 flag_path: "/home/admin/flag.txt"

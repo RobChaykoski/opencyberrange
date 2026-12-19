@@ -239,7 +239,7 @@
         "beginner": [
           {
             "slug": "linux-1-7-network-discovery",
-            "title": "Orion TechWorks - Network Discovery",
+            "title": "Trailline - Network Discovery",
             "track": "Linux",
             "track_slug": "linux",
             "difficulty": "beginner",
@@ -444,7 +444,7 @@
         "advanced": [
           {
             "slug": "web-3-3-full-web-to-root",
-            "title": "MedCore Health Systems: Full Web-to-Root Compromise",
+            "title": "Trailline: Full Web-to-Root Compromise",
             "track": "Web",
             "track_slug": "web",
             "difficulty": "advanced",
@@ -490,7 +490,7 @@
         "intermediate": [
           {
             "slug": "linux-9-2-cryptovault-recovery-operation",
-            "title": "CryptoVault: Recovery Operation",
+            "title": "Trailline: Recovery Operation",
             "track": "Linux",
             "track_slug": "linux",
             "difficulty": "intermediate",
@@ -604,7 +604,7 @@
         "intermediate": [
           {
             "slug": "linux-5-4-suricata-live-detection",
-            "title": "Sentinel Defense Corp - Live IDS Detection",
+            "title": "Trailline - Live IDS Detection",
             "track": "Linux",
             "track_slug": "linux",
             "difficulty": "intermediate",
@@ -638,7 +638,7 @@
         "advanced": [
           {
             "slug": "network-2-7-arkime-session-triage",
-            "title": "Helios Freight - Full Packet Capture Triage",
+            "title": "Trailline - Full Packet Capture Triage",
             "track": "Network",
             "track_slug": "network",
             "difficulty": "advanced",
@@ -796,7 +796,7 @@
         "intermediate": [
           {
             "slug": "linux-4-2-post-exploitation-data-harvest",
-            "title": "Redwood Analytics - Post-Exploitation Data Harvest",
+            "title": "Trailline - Post-Exploitation Data Harvest",
             "track": "Linux",
             "track_slug": "linux",
             "difficulty": "intermediate",
@@ -876,7 +876,7 @@
         "beginner": [
           {
             "slug": "malware-1-1-eicar-triage",
-            "title": "Northwind Health - Suspicious Attachment Triage",
+            "title": "Trailline - Suspicious Attachment Triage",
             "track": "Malware",
             "track_slug": "malware",
             "difficulty": "beginner",

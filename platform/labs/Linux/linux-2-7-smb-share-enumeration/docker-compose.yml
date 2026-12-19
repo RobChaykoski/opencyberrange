@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: blackwell-fs01
+    hostname: trailline-fs01
     labels:
       ip_offset: "22"
     restart: unless-stopped

@@ -61,17 +61,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Continuing your FinanceCorp assessment, you've found SMB services requiring authentication. Test credential attacks to gain access to protected shares.
+description: Continuing your Trailline assessment, you've found SMB services requiring authentication. Test credential attacks to gain access to protected shares.
 scenario: |
-  Continuing your penetration test for FinanceCorp, your SMB enumeration has revealed 
+  Continuing your penetration test for Trailline, your SMB enumeration has revealed 
   that some shares require authentication. James Mitchell wants to understand if weak 
   credentials could provide unauthorized access to protected resources.
   
   Credential testing is a critical component of penetration testing, as weak passwords 
-  are one of the most common security vulnerabilities. FinanceCorp needs to assess 
+  are one of the most common security vulnerabilities. Trailline needs to assess 
   whether their authentication mechanisms are properly secured.
   
-  Your objective: Test credential authentication against FinanceCorp's SMB service. 
+  Your objective: Test credential authentication against Trailline's SMB service. 
   Start with manual testing of common username/password combinations to identify if 
   weak credentials are in use.
 
@@ -185,7 +185,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To manually test credentials against FinanceCorp's SMB service:
+      To manually test credentials against Trailline's SMB service:
 
       ```bash
       smbclient //<target>/IPC$ -U administrator%password

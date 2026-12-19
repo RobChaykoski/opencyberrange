@@ -50,9 +50,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Expand your TechStart assessment by discovering all subdomains to map the complete attack surface.
+description: Expand your Trailline assessment by discovering all subdomains to map the complete attack surface.
 scenario: |
-  Your assessment of TechStart Inc. has revealed multiple components of their 
+  Your assessment of Trailline has revealed multiple components of their 
   infrastructure. Sarah Chen wants a complete picture of all publicly accessible 
   subdomains, as the development team has been rapidly deploying new services and 
   she's concerned some may have been overlooked in security reviews.
@@ -61,7 +61,7 @@ scenario: |
   less-secured subdomains like admin panels, staging environments, or API endpoints 
   can provide entry points that the main application doesn't.
   
-  Your objective: Discover all subdomains associated with TechStart's domain. Use 
+  Your objective: Discover all subdomains associated with Trailline's domain. Use 
   multiple enumeration techniques to ensure comprehensive coverage. Pay special 
   attention to any admin, staging, or development subdomains that might have 
   weaker security controls.
@@ -100,7 +100,7 @@ hints:
       - **API endpoints**: Backend services exposed on separate subdomains
       - **Information disclosure**: Subdomain names reveal infrastructure details
 
-      Your goal is to discover all subdomains for the TechStart domain to map the complete attack surface.
+      Your goal is to discover all subdomains for the Trailline domain to map the complete attack surface.
     unlock_after_minutes: 0
 
   - text: |
@@ -112,7 +112,7 @@ hints:
       4. **Search engines**: Google dorking and web scraping
       5. **Reverse DNS**: PTR record lookups
 
-      **Important for this lab:** the TechStart hosts in this environment have no DNS server in front of them. DNS-mode tools such as `gobuster dns`, `dnsrecon`, and `sublist3r` have nothing to query and will return no results. The reliable method here is to sweep the subnet for live web servers, then map each one to its hostname. The next hints walk through that workflow.
+      **Important for this lab:** the Trailline hosts in this environment have no DNS server in front of them. DNS-mode tools such as `gobuster dns`, `dnsrecon`, and `sublist3r` have nothing to query and will return no results. The reliable method here is to sweep the subnet for live web servers, then map each one to its hostname. The next hints walk through that workflow.
     unlock_after_minutes: 5
 
   - text: |
@@ -134,7 +134,7 @@ hints:
     unlock_after_minutes: 10
 
   - text: |
-      The sweep returns several live web servers on different addresses. Each one is a separate TechStart service. Fetch the front page of each to tell them apart.
+      The sweep returns several live web servers on different addresses. Each one is a separate Trailline service. Fetch the front page of each to tell them apart.
 
       ```bash
       curl -s http://10.X.Y.127/   # main site

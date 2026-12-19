@@ -66,7 +66,7 @@ tools:
   - java
 
 scenario: |
-  Northwind's account endpoint is supposed to return only the signed-in user's
+  Trailline's account endpoint is supposed to return only the signed-in user's
   account. The analyst account owns account 1001. Account 1002 belongs to a
   manager and should return 403.
 
@@ -90,12 +90,12 @@ workbook: "wiki/range/software-security/CH_SWSEC_Karate_API_Testing/04_Negative_
 hostnames:
   - ip_offset: "95"
     hostname: "api.lab"
-    description: "Northwind Training accounts API (HTTP 8080)"
+    description: "Trailline accounts API (HTTP 8080)"
 
 topology:
   nodes:
     - id: "api"
-      label: "Northwind Training accounts API"
+      label: "Trailline accounts API"
       type: "server"
       ip_offset: "95"
       ports: [8080]

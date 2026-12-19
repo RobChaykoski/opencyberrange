@@ -2,11 +2,11 @@
 
 ## Before You Begin
 
-Before you can query a directory, you need to confirm that LDAP is actually running on the target. Nmap can detect the LDAP service on port 389 and identify the specific software behind it. In the FinanceCorp lab, the target runs OpenLDAP's `slapd` daemon, which simulates the directory service you would find on a Windows Domain Controller.
+Before you can query a directory, you need to confirm that LDAP is actually running on the target. Nmap can detect the LDAP service on port 389 and identify the specific software behind it. In the Trailline lab, the target runs OpenLDAP's `slapd` daemon, which simulates the directory service you would find on a Windows Domain Controller.
 
 ## Scenario
 
-You are conducting a penetration test for FinanceCorp. During your scoping call, the client mentioned that their environment uses centralized directory services for authentication and access control. Your first task is to confirm that LDAP is running on the target server and identify the software version. The engagement lead, James Mitchell, wants you to document every exposed service before attempting any queries.
+You are conducting a penetration test for Trailline. During your scoping call, the client mentioned that their environment uses centralized directory services for authentication and access control. Your first task is to confirm that LDAP is running on the target server and identify the software version. The engagement lead, James Mitchell, wants you to document every exposed service before attempting any queries.
 
 ## Your Objectives
 
@@ -81,7 +81,7 @@ PORT    STATE SERVICE VERSION
 ```
 | ldap-rootdse:
 |   supportedLDAPVersion: 3
-|   namingContexts: dc=financecorp,dc=local
+|   namingContexts: dc=trailline,dc=local
 |_  subschemaSubentry: cn=Subschema
 ```
 
@@ -134,7 +134,7 @@ Open the platform in your browser and start the exercise environment.
 From the combined output, record the following details:
 
 - The LDAP service name and version (e.g., OpenLDAP / slapd)
-- The Base DN reported by the Root DSE (e.g., `dc=financecorp,dc=local`)
+- The Base DN reported by the Root DSE (e.g., `dc=trailline,dc=local`)
 - Any user or organizational data returned by the search script
 
 ---

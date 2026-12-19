@@ -1,14 +1,14 @@
 {
   "case_id": "DFIR-2026-044",
   "message_id": "<20261112090100.7a1c@mail-relay.example.org>",
-  "from": "Accounts Payable <ap@halcyon-retail.example>",
+  "from": "Accounts Payable <ap@trailline-retail.example>",
   "return_path": "bounce@mailer-relay.example",
-  "reply_to": "IT Service Desk <it-support@halcyon-retail.example>",
-  "to": "maya.chen@halcyon-retail.example",
+  "reply_to": "IT Service Desk <it-support@trailline-retail.example>",
+  "to": "maya.chen@trailline-retail.example",
   "subject": "Invoice INV-4471 overdue - action required",
   "date": "2026-11-12T09:01:00Z",
   "received_chain": [
-    "from mail-relay.example (mail-relay.example [203.0.113.47]) by mx.halcyon-retail.example"
+    "from mail-relay.example (mail-relay.example [203.0.113.47]) by mx.trailline-retail.example"
   ],
   "authentication": {
     "spf": "fail",
@@ -16,7 +16,7 @@
     "dmarc": "fail"
   },
   "urls": [
-    "http://portal.halcyon-retail.example/account/verify"
+    "http://portal.trailline-retail.example/account/verify"
   ],
   "attachment": {
     "filename": "Invoice_INV-4471.doc",

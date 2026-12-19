@@ -11,7 +11,7 @@ services:
     environment:
       LAB_MODE: "responsive_leak"
       FLAG: "OCR{m0b1l3_r3nd3r3r_l34k}"
-      COMPANY: "Kestrel Ridge"
+      COMPANY: "Trailline"
       PORT: "8080"
     read_only: true
     tmpfs:

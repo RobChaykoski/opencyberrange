@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp requires testing command execution capabilities. Execute specific commands after SSH authentication to gather system intelligence and discover hidden information.
+description: Trailline requires testing command execution capabilities. Execute specific commands after SSH authentication to gather system intelligence and discover hidden information.
 scenario: |
-  Your FinanceCorp penetration test continues with active system enumeration through
+  Your Trailline penetration test continues with active system enumeration through
   command execution. James Mitchell wants you to demonstrate what information can be
   gathered through authorized command execution.
 
@@ -83,7 +83,7 @@ scenario: |
   - `date` displays current time
   - Custom scripts generate dynamic output
 
-  Your objective: Authenticate to FinanceCorp's SSH server and execute specific
+  Your objective: Authenticate to Trailline's SSH server and execute specific
   commands to enumerate the system. Some commands may reveal information that isn't
   available through simple file reading.
 
@@ -519,7 +519,7 @@ hints:
       $ env | grep -i secret
       ```
 
-      **For FinanceCorp assessment:**
+      **For Trailline assessment:**
 
       **After SSH authentication:**
       ```bash
@@ -553,7 +553,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To enumerate the FinanceCorp system via command execution:
+      To enumerate the Trailline system via command execution:
 
       **Step 1: Authenticate**
       ```bash
@@ -632,7 +632,7 @@ hints:
 
       sysadmin@<target_ip>'s password: [SysAdmin2024#]
 
-      Welcome to FinanceCorp System Administration Server
+      Welcome to Trailline System Administration Server
       Last login: Thu Jan 3 14:52:33 2025 from 10.10.14.9
 
       sysadmin@fin-admin-01:~$ whoami
@@ -667,7 +667,7 @@ hints:
       SECURITY_ASSESSMENT_FLAG=OCR{...}
       DB_BACKUP_SERVER=10.10.10.110
       DB_PRIMARY_HOST=10.10.10.100
-      MONITORING_ENDPOINT=https://monitor.financecorp.local
+      MONITORING_ENDPOINT=https://monitor.trailline.local
       DEPLOYMENT_KEY=fc_deploy_abc123xyz789
 
       sysadmin@fin-admin-01:~$ echo $SECURITY_ASSESSMENT_FLAG
@@ -683,7 +683,7 @@ hints:
 
       sysadmin@fin-admin-01:~$ /usr/local/bin/system-check
       ================================================================================
-                        FinanceCorp System Health Check
+                        Trailline System Health Check
       ================================================================================
 
       System: fin-admin-01
@@ -720,7 +720,7 @@ hints:
       ================================================================================
 
       sysadmin@fin-admin-01:~$ /usr/local/bin/deployment-info
-      FinanceCorp Deployment Information
+      Trailline Deployment Information
       ==================================
       Environment: Production
       Deployment Version: 2.1.4
@@ -736,8 +736,8 @@ hints:
 
       Application Configuration:
         Database: 10.10.10.100:3306
-        API Endpoint: https://api.financecorp.local
-        Monitoring: https://monitor.financecorp.local
+        API Endpoint: https://api.trailline.local
+        Monitoring: https://monitor.trailline.local
 
       For detailed information, see /var/log/deployment.log
 
@@ -762,7 +762,7 @@ hints:
       ```bash
       DB_BACKUP_SERVER=10.10.10.110
       DB_PRIMARY_HOST=10.10.10.100
-      MONITORING_ENDPOINT=https://monitor.financecorp.local
+      MONITORING_ENDPOINT=https://monitor.trailline.local
       ```
 
       **Deployment credentials:**
@@ -845,7 +845,7 @@ hints:
       **Step 5: API exploitation**
       ```bash
       curl -H "Authorization: Bearer fc_deploy_abc123xyz789" \
-           https://api.financecorp.local/deploy
+           https://api.trailline.local/deploy
       ```
 
       **Professional penetration testing report:**

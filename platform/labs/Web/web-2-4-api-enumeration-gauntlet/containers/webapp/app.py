@@ -1,4 +1,4 @@
-"""Stonebridge Capital. Portfolio Management REST API (versioned endpoint leak)"""
+"""Trailline. Portfolio Management REST API (versioned endpoint leak)"""
 
 from flask import Flask, jsonify, request
 
@@ -47,15 +47,15 @@ STYLE = """<style>
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Stonebridge Capital. API</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline. API</title>{STYLE}</head>
 <body>
 <nav class="nav">
-    <a href="/" class="brand">Stonebridge Capital<span class="badge">API</span></a>
+    <a href="/" class="brand">Trailline<span class="badge">API</span></a>
     <a href="/">Home</a>
     <a href="/developers">Developers</a>
 </nav>
 <div class="hero">
-    <h1>Stonebridge Capital</h1>
+    <h1>Trailline</h1>
     <p>Portfolio Management API &bull; Institutional-Grade Infrastructure</p>
 </div>
 <div class="content">
@@ -90,17 +90,17 @@ def index():
     </div>
 
     <div class="card">
-        <h2>About Stonebridge Capital</h2>
-        <p>Founded in 2006, Stonebridge Capital is a Chicago-based private equity firm
+        <h2>About Trailline</h2>
+        <p>Founded in 2006, Trailline is a Chicago-based private equity firm
         specializing in mid-market acquisitions across technology, healthcare, and
         financial services. Our API provides programmatic access to portfolio data
         for authorized institutional partners.</p>
     </div>
 </div>
 <div class="footer">
-    &copy; 2024 Stonebridge Capital, LP. All rights reserved.<br>
+    &copy; 2024 Trailline, LP. All rights reserved.<br>
     <a href="/developers">Developer Portal</a> &bull;
-    Contact: api-support@stonebridgecap.com &bull; (312) 555-0180
+    Contact: api-support@traillinecap.com &bull; (312) 555-0180
 </div>
 </body></html>"""
 
@@ -109,34 +109,34 @@ def index():
 def developers():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Developers. Stonebridge Capital</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Developers. Trailline</title>{STYLE}</head>
 <body>
 <nav class="nav">
-    <a href="/" class="brand">Stonebridge Capital<span class="badge">API</span></a>
+    <a href="/" class="brand">Trailline<span class="badge">API</span></a>
     <a href="/">Home</a>
     <a href="/developers">Developers</a>
 </nav>
 <div class="content" style="margin-top:40px;">
     <div class="card">
         <h2>Developer Resources</h2>
-        <p>The Stonebridge Capital API (v1) provides secure access to portfolio data
+        <p>The Trailline API (v1) provides secure access to portfolio data
         for authorized partners. All requests must include a valid API key.</p>
         <br>
         <p><strong>Base URL:</strong> <code>/api/v1</code><br>
         <strong>Format:</strong> JSON<br>
         <strong>Authentication:</strong> <code>X-API-Key</code> header (required)<br>
         <strong>Rate Limit:</strong> 60 req/min per key<br>
-        <strong>Support:</strong> api-support@stonebridgecap.com</p>
+        <strong>Support:</strong> api-support@traillinecap.com</p>
     </div>
     <div class="card">
         <h2>Requesting Access</h2>
         <p>API keys are issued to verified institutional partners only. Contact your
-        Stonebridge account manager or email api-support@stonebridgecap.com with your
+        Trailline account manager or email api-support@traillinecap.com with your
         organization details and intended use case.</p>
     </div>
 </div>
 <div class="footer">
-    &copy; 2024 Stonebridge Capital, LP.<br>
+    &copy; 2024 Trailline, LP.<br>
     <a href="/">Home</a>
 </div>
 </body></html>"""
@@ -176,7 +176,7 @@ def v2_users():
                 "username": "mwebb",
                 "full_name": "Marcus Webb",
                 "role": "cto",
-                "email": "marcus.webb@stonebridgecap.com",
+                "email": "marcus.webb@traillinecap.com",
                 "last_login": "2024-10-12T09:15:00Z"
             },
             {
@@ -184,7 +184,7 @@ def v2_users():
                 "username": "jchen",
                 "full_name": "Jennifer Chen",
                 "role": "portfolio_manager",
-                "email": "jennifer.chen@stonebridgecap.com",
+                "email": "jennifer.chen@traillinecap.com",
                 "last_login": "2024-10-12T08:42:00Z"
             },
             {
@@ -192,7 +192,7 @@ def v2_users():
                 "username": "svc_internal",
                 "full_name": "Internal Service Account",
                 "role": "service",
-                "email": "noreply@stonebridgecap.com",
+                "email": "noreply@traillinecap.com",
                 "auth_token": "SB_tk_4p1_v3rs10n",
                 "last_login": "2024-10-12T00:00:00Z"
             },
@@ -201,7 +201,7 @@ def v2_users():
                 "username": "rpatterson",
                 "full_name": "Robert Patterson",
                 "role": "analyst",
-                "email": "robert.patterson@stonebridgecap.com",
+                "email": "robert.patterson@traillinecap.com",
                 "last_login": "2024-10-11T17:30:00Z"
             }
         ]
@@ -223,7 +223,7 @@ def v2_admin_config():
         "database": {
             "host": "sb-db",
             "port": 3306,
-            "db_name": "stonebridge",
+            "db_name": "trailline",
             "db_user": "sb_app",
             "db_pass": "St0n3br1dg3_DB#",
             "note": "Backend MySQL. resolve via internal hostname or scan the subnet"

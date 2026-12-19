@@ -47,7 +47,7 @@ In real-world penetration testing, servers typically run multiple services:
 
 ### Step 1: Understand the Target
 
-TechStart's Linux servers run multiple services for different purposes. Your goal is to identify ALL services and interact with them to gather complete information.
+Trailline's Linux servers run multiple services for different purposes. Your goal is to identify ALL services and interact with them to gather complete information.
 
 ### Step 2: Multi-Port Scan
 
@@ -112,15 +112,15 @@ cat readme.txt
 **Contents:**
 ```
 ========================================
-TechStart Inc. - File Transfer Server
+Trailline. - File Transfer Server
 ========================================
 
-Welcome to the TechStart FTP server.
+Welcome to the Trailline FTP server.
 For authorized file transfers only.
 
 Flag Part 1: OCR{mult1_
 
-Contact: admin@techstart.local
+Contact: admin@trailline.local
 ```
 
 **Found Part 1:** `OCR{mult1_`
@@ -137,10 +137,10 @@ curl http://10.10.{user_id}.10/
 ```html
 <!DOCTYPE html>
 <html>
-<head><title>TechStart Web Server</title></head>
+<head><title>Trailline Web Server</title></head>
 <body>
-<h1>Welcome to TechStart</h1>
-<p>This is the internal web server for TechStart Inc.</p>
+<h1>Welcome to Trailline</h1>
+<p>This is the internal web server for Trailline.</p>
 <!-- Development notes: Flag Part 2: s3rv1c3} -->
 </body>
 </html>

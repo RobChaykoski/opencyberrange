@@ -18,11 +18,11 @@ Victim Network Information: IP Addresses.
 
 ## Scenario
 
-Kestrel Ridge has a public build server. A synthetic Shodan-style mirror has
+Trailline has a public build server. A synthetic Shodan-style mirror has
 indexed the fictional public hosts for this exercise. The build server leaks more
 than it should in its service banner.
 
-Use your phone to open the mirror, search for Kestrel Ridge, and find the build
+Use your phone to open the mirror, search for Trailline, and find the build
 host. Read the banner and recover the marker.
 
 ## Objectives
@@ -61,7 +61,7 @@ filters: `org`, `hostname`, `port`, `product`, and `country`.
 Enter:
 
 ```text
-org:"Kestrel Ridge"
+org:"Trailline"
 ```
 
 The mirror returns three fictional hosts. Look for the build server.
@@ -80,7 +80,7 @@ or:
 port:8080
 ```
 
-The build host is `build.kestrel-ridge.example` on port `8080`.
+The build host is `build.trailline.example` on port `8080`.
 
 ### 4. Read the banner
 
@@ -141,7 +141,7 @@ Copy the marker exactly and submit it on the exercise page.
 
 ## If You Get Stuck
 
-- Start broad: `org:"Kestrel Ridge"`.
+- Start broad: `org:"Trailline"`.
 - If the query returns no matches, check the spelling and the quotes.
 - The marker is in the raw banner, not in the page heading.
 - If the phone cannot reach the target, use the address in your Active Lab View.

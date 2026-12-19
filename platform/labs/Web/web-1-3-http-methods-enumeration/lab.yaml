@@ -51,9 +51,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Your TechStart assessment has identified an API endpoint. Test HTTP methods to identify potential vulnerabilities and misconfigurations.
+description: Your Trailline assessment has identified an API endpoint. Test HTTP methods to identify potential vulnerabilities and misconfigurations.
 scenario: |
-  Your reconnaissance of TechStart Inc.'s infrastructure has revealed an API endpoint 
+  Your reconnaissance of Trailline's infrastructure has revealed an API endpoint 
   at api.lab. Sarah Chen is particularly concerned about API security, as their 
   application relies heavily on RESTful services for mobile and third-party 
   integrations.
@@ -65,7 +65,7 @@ scenario: |
   
   Your objective: Enumerate all allowed HTTP methods on the API endpoint and 
   identify any potentially dangerous methods that could be exploited. Document 
-  your findings for TechStart's development team.
+  your findings for Trailline's development team.
 
 difficulty_evidence: "Static student-tester walkthrough of the workbook and lab definition; live lab run not recorded; declared difficulty 'beginner' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"

@@ -56,9 +56,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Investigate a data exfiltration incident by analyzing email traffic captured from MediCare's network. Extract sensitive information sent via unencrypted SMTP.
+description: Investigate a data exfiltration incident by analyzing email traffic captured from Trailline's network. Extract sensitive information sent via unencrypted SMTP.
 scenario: |
-  You're investigating a potential data breach at MediCare Regional Hospital. The Data Loss
+  You're investigating a potential data breach at Trailline. The Data Loss
   Prevention (DLP) system flagged an outbound email containing suspicious keywords related
   to patient data. However, the email was sent before the DLP could block it.
 
@@ -73,7 +73,7 @@ scenario: |
   **Analyst Workstation Credentials:**
   - Host: 10.10.{user_id}.10
   - Username: analyst
-  - Password: MediCare2024#
+  - Password: Trailline2024#
   - PCAP Location: /home/analyst/captures/email-exfiltration.pcap
 
 flag: "OCR{smtp_d4t4_3xf1ltr4t10n}"
@@ -125,7 +125,7 @@ hints:
       **Step 1: SSH connection**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      Password: MediCare2024#
+      Password: Trailline2024#
       ```
 
       **Step 2: Verify PCAP file**
@@ -235,16 +235,16 @@ hints:
 
       **What you'll see in TCP Stream:**
       ```
-      220 mail.medicare.local ESMTP
+      220 mail.trailline.local ESMTP
       EHLO workstation.local
-      250-mail.medicare.local
-      MAIL FROM:<user@medicare.local>
+      250-mail.trailline.local
+      MAIL FROM:<user@trailline.local>
       250 OK
       RCPT TO:<attacker@external.com>
       250 OK
       DATA
       354 Start mail input; end with <CRLF>.<CRLF>
-      From: user@medicare.local
+      From: user@trailline.local
       To: attacker@external.com
       Subject: Patient Database Export
 
@@ -270,7 +270,7 @@ hints:
 
       **1. Download the PCAP:**
       ```bash
-      ssh analyst@10.10.{user_id}.10  # Password: MediCare2024#
+      ssh analyst@10.10.{user_id}.10  # Password: Trailline2024#
       # Verify file exists
       ls /home/analyst/captures/email-exfiltration.pcap
 
@@ -327,7 +327,7 @@ hints:
       **SSH and File Transfer:**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      # Password: MediCare2024#
+      # Password: Trailline2024#
 
       scp analyst@10.10.{user_id}.10:/home/analyst/captures/email-exfiltration.pcap .
       ```
@@ -376,7 +376,7 @@ workbook: "wiki/range/netfor/CH_NET02_PCAP_Forensics/02_SMTP_Email_Analysis/"
 
 credentials:
   - username: "analyst"
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "analyst"
     description: "Analyst workstation SSH credentials"
 

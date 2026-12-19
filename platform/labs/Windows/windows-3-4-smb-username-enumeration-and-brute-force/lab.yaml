@@ -58,18 +58,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Combine username enumeration with brute force attacks to test FinanceCorp's authentication security comprehensively.
+description: Combine username enumeration with brute force attacks to test Trailline's authentication security comprehensively.
 scenario: |
-  Your assessment of FinanceCorp's SMB authentication has revealed both enumeration 
+  Your assessment of Trailline's SMB authentication has revealed both enumeration 
   opportunities and credential testing vectors. James Mitchell wants a comprehensive 
   demonstration of how username enumeration combined with brute force attacks could 
   compromise their systems.
   
   The combination of username enumeration and brute forcing represents a complete 
-  credential attack chain. FinanceCorp needs to understand how these techniques work 
+  credential attack chain. Trailline needs to understand how these techniques work 
   together to assess their authentication security.
   
-  Your objective: Enumerate valid usernames on FinanceCorp's system, then perform 
+  Your objective: Enumerate valid usernames on Trailline's system, then perform 
   automated brute force attacks against discovered accounts. Document the complete 
   attack chain and demonstrate the security impact.
 
@@ -197,7 +197,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To perform combined enumeration and brute force on FinanceCorp:
+      To perform combined enumeration and brute force on Trailline:
 
       **Step 1: Enumerate usernames**
       ```bash

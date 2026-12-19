@@ -130,12 +130,12 @@ test:
       timeout: 20
 
     - name: "Training mirror names the fictional organisation"
-      command: "curl -s http://{target.profile}:8080/ | grep -o 'Northstar Community Cloud'"
-      expect: "Northstar Community Cloud"
+      command: "curl -s http://{target.profile}:8080/ | grep -o 'Trailline'"
+      expect: "Trailline"
       timeout: 20
 
     - name: "Profile exposes the public email and handle"
-      command: "curl -s http://{target.profile}:8080/ | grep -c 'riley.chen@northstar-community.example'"
+      command: "curl -s http://{target.profile}:8080/ | grep -c 'riley.chen@trailline-community.example'"
       expect: "1"
       timeout: 20
 

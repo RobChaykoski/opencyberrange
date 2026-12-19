@@ -10,17 +10,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Create a comprehensive FTP welcome banner with the flag
 RUN echo "======================================" > /etc/proftpd/welcome.txt && \
-    echo "Welcome to the TechStart file transfer service" >> /etc/proftpd/welcome.txt && \
+    echo "Welcome to the Trailline file transfer service" >> /etc/proftpd/welcome.txt && \
     echo "This server is for authorized use only" >> /etc/proftpd/welcome.txt && \
     echo "" >> /etc/proftpd/welcome.txt && \
     echo "Server: ProFTPD 1.3.5" >> /etc/proftpd/welcome.txt && \
     echo "Flag: OCR{ftp_1nt3r4ct}" >> /etc/proftpd/welcome.txt && \
     echo "" >> /etc/proftpd/welcome.txt && \
-    echo "For support contact: it@techstart.local" >> /etc/proftpd/welcome.txt && \
+    echo "For support contact: it@trailline.local" >> /etc/proftpd/welcome.txt && \
     echo "======================================" >> /etc/proftpd/welcome.txt
 
 # Configure ProFTPD with the custom banner
-RUN echo "ServerName \"TechStart FTP Server\"" > /etc/proftpd/proftpd.conf && \
+RUN echo "ServerName \"Trailline FTP Server\"" > /etc/proftpd/proftpd.conf && \
     echo "ServerType standalone" >> /etc/proftpd/proftpd.conf && \
     echo "DefaultServer on" >> /etc/proftpd/proftpd.conf && \
     echo "Port 21" >> /etc/proftpd/proftpd.conf && \

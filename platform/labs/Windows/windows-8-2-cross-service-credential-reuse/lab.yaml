@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test FinanceCorp credentials discovered on one service (SMB) against other services (RDP) to demonstrate cross-service credential reuse.
+description: Test Trailline credentials discovered on one service (SMB) against other services (RDP) to demonstrate cross-service credential reuse.
 scenario: |
-  Your credential testing for FinanceCorp has revealed successful authentications on 
+  Your credential testing for Trailline has revealed successful authentications on 
   SMB services. James Mitchell wants to understand if these same credentials work on 
   other services, as this represents a significant lateral movement risk.
   
   Cross-service credential reuse allows attackers to expand their access from one 
-  service to another using the same credentials. FinanceCorp needs to see concrete 
+  service to another using the same credentials. Trailline needs to see concrete 
   evidence of how credential reuse enables lateral movement.
   
   Your objective: Test SMB credentials discovered during your assessment against 
-  FinanceCorp's RDP services. Document successful cross-service authentications to 
+  Trailline's RDP services. Document successful cross-service authentications to 
   demonstrate lateral movement capabilities.
 
 flag: "OCR{cr3d_r3us3_cr0ss}"

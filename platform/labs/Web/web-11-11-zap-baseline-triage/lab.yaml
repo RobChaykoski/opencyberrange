@@ -1,4 +1,4 @@
-title: "Northshore Arts - ZAP Baseline Triage"
+title: "Trailline - ZAP Baseline Triage"
 category: web
 difficulty: intermediate
 estimated_time: 60
@@ -22,7 +22,7 @@ learning_concepts:
   - "web application security"
   - "HTTP request and response"
   - "attack surface mapping"
-  - "northshore arts - zap baseline triage"
+  - "trailline arts - zap baseline triage"
   - "authorised baseline scan against a practice web"
 competency_tags:
   - "web.zap_baseline_triage"
@@ -61,7 +61,7 @@ reviewed_at: "2026-11-25"
 review_status: "live harness 3/3 passed; ZAP baseline 11 warnings; instructor review pending"
 description: "Run a ZAP baseline scan, triage the report, confirm the directory-browsing finding, and recover the exposed assessment token."
 scenario: |
-  Northshore Community Arts is preparing a small public site for its 2026
+  Trailline is preparing a small public site for its 2026
   season. Before launch, the director asked for a quick scanner pass and a
   human read of the results. The site is a synthetic practice target; it has no
   real member, donor, or event data.
@@ -96,12 +96,12 @@ flag_mode: replace
 hostnames:
   - ip_offset: "20"
     hostname: "arts-practice.lab"
-    description: "Northshore Community Arts practice site (HTTP 80)"
+    description: "Trailline practice site (HTTP 80)"
 
 topology:
   nodes:
     - id: "webapp"
-      label: "Northshore Arts practice site"
+      label: "Trailline practice site"
       type: "server"
       ip_offset: "20"
       ports: [80]
@@ -141,8 +141,8 @@ test:
       protocol: tcp
   steps:
     - name: "Practice site responds"
-      command: "curl -fsS http://{target.webapp}/ | grep -o 'Northshore Community Arts' | head -1"
-      expect: "Northshore Community Arts"
+      command: "curl -fsS http://{target.webapp}/ | grep -o 'Trailline' | head -1"
+      expect: "Trailline"
       timeout: 30
 
     - name: "Shared directory is exposed"

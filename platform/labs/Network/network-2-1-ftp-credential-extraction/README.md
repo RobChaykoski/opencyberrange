@@ -28,7 +28,7 @@ This intermediate-level lab teaches packet capture analysis by having you SSH in
 
 ## Scenario
 
-You're analyzing captured traffic from MediCare's medical records server. The IDS flagged unusual FTP activity, and you need to determine what credentials were used to access sensitive patient data.
+You're analyzing captured traffic from Trailline's medical records server. The IDS flagged unusual FTP activity, and you need to determine what credentials were used to access sensitive patient data.
 
 ## Step-by-Step Solution
 
@@ -36,7 +36,7 @@ You're analyzing captured traffic from MediCare's medical records server. The ID
 
 ```bash
 ssh analyst@10.100.{user_id}.10
-Password: MediCare2024#
+Password: Trailline2024#
 ```
 
 ### Step 2: Verify PCAP File Exists
@@ -52,7 +52,7 @@ You should see `medical-records-ftp.pcap` (several MB).
 ```bash
 # From your Kali terminal (not SSH session)
 scp analyst@10.100.{user_id}.10:/home/analyst/captures/medical-records-ftp.pcap .
-# Enter password: MediCare2024#
+# Enter password: Trailline2024#
 ```
 
 ### Step 4: Get a Protocol Overview with tshark
@@ -121,7 +121,7 @@ tshark -r captures/medical-records-ftp.pcap -q -z follow,tcp,ascii,5
 This displays the entire FTP session in readable ASCII:
 
 ```
-220 MediCare Medical Records FTP Server Ready
+220 Trailline Medical Records FTP Server Ready
 USER medrecords
 331 Password required for medrecords
 PASS <flag>

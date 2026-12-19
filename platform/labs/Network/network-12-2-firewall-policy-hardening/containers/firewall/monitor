@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================================
-# Meridian Firewall Traffic Monitor
+# Trailline Firewall Traffic Monitor
 # Simulates a live traffic view by probing the web server on common ports
 # and showing whether each connection would be ALLOWED or DROPPED based on
 # the current iptables FORWARD chain rules.
@@ -23,9 +23,9 @@ FW_IP="${SUBNET_PREFIX}.10"
 # Box-drawn header
 echo ""
 echo " ┌───────────────────────────────────────────────┐"
-echo " │     Meridian Firewall - Traffic Monitor        │"
+echo " │     Trailline Firewall - Traffic Monitor        │"
 echo " ├───────────────────────────────────────────────┤"
-printf " │  Dev Server (Apex):  %-24s│\n" "$DEV_IP"
+printf " │  Dev Server (Trailline):  %-24s│\n" "$DEV_IP"
 printf " │  Web Server:         %-24s│\n" "$WEB_IP"
 printf " │  Firewall:           %-24s│\n" "$FW_IP"
 echo " ├───────────────────────────────────────────────┤"
@@ -90,7 +90,7 @@ check_verdict() {
     echo "ALLOW"
 }
 
-# Traffic pattern: ports the Apex dev server is "sending" to
+# Traffic pattern: ports the Trailline dev server is "sending" to
 # Mix of legitimate (80, 443) and suspicious (22, 3306, 4444, 8080)
 PORTS=(80 443 22 80 3306 4444 80 8080)
 DESCS=("HTTP request" "HTTPS request" "SSH connection attempt" "HTTP request" "MySQL database probe" "Reverse shell callback" "HTTP request" "Suspicious C2 traffic")

@@ -11,14 +11,14 @@ by risk to learning validity rather than by score.
 ## Progress
 
 - **2026-11-28 - Metadata corrections.** Suricata live detection now maps
-  T1190/T1059 instead of T1110; Meridian maps T1552; CryptoVault maps T1552 with
-  a recovery-controls detection; S7comm is 60 minutes, SSH basic login 20, and
-  Meridian 90.
+  T1190/T1059 instead of T1110; Trailline T1552 mappings cover the data-breach
+  and recovery-controls detections; S7comm is 60 minutes, SSH basic login 20, and
+  Trailline 90.
 - **2026-11-28 - Answer-key hints removed.** The capstone, both midterms, the
   practice final, and the guided labs no longer print the password, passphrase,
   payload, path, or command. Each keeps a process hint that names the phase and
   the evidence to record.
-- **2026-12-07 - Nine-lab review batch (MedCore + Metasploit track).** Applied
+- **2026-12-07 - Nine-lab review batch (Trailline + Metasploit track).** Applied
   the review findings to `web-3-3-full-web-to-root` and
   `metasploit-1-1` through `metasploit-2-4`:
   - `web-3-3` now enforces its own story: `x-ocr-enforce-topology`, `tier-db` and
@@ -72,14 +72,14 @@ changes only raise the scripting bar.
 
 | Lab | Score | Strength | Gap | Action |
 |---|---|---|---|---|
-| `malware-1-1-eicar-triage` (Northwind) | 8.9 | Evidence handling, EICAR safety | Linear walkthrough; flag-only grading | Decoy attachment, mail-gateway/proxy logs, incident ticket, timeline, IOC table |
+| `malware-1-1-eicar-triage` (Trailline) | 8.9 | Evidence handling, EICAR safety | Linear walkthrough; flag-only grading | Decoy attachment, mail-gateway/proxy logs, incident ticket, timeline, IOC table |
 | `malware-1-2-strings-static-analysis` | — | Static indicators | Not reviewed in this batch | — |
-| `malware-1-3-ghidra-static-reversing` (Halcyon) | 8.9 | Ghidra introduction, runtime vs. strings | Tests XOR the binary; no function-level evidence | Require function names, XOR key, call-path explanation, XREF question |
-| `malware-1-4-c2-pcap-wireshark` (Halcyon) | 9.1 | DFIR reconstruction, TLS noise | `strings` yields URI and flag | Base64 payload in JSON, stream reassembly, timeline, detection rule |
-| `malware-1-5-inetsim-c2-detection` (Halcyon) | 9.3 | Live capture, INetSim, tap topology | `strings` shortcut; reasoning unmeasured | Beacon characterisation, detection content, baseline question, timeline |
-| `malware-1-6-email-attachment-analysis` (Halcyon) | 9.4 | Multi-source correlation, MIME | SPF/DKIM/DMARC not assessed; no verdict | Analyst verdict schema, auth table, mail-gateway controls, user impact |
-| `malware-1-7-embedded-js-worddoc-inetsim` (Halcyon) | 9.6 | Document → JS → DNS → HTTP → tap evidence chain; DOCX internals | `strings` bypass; beacon reasoning and timeline unmeasured | IOC report, detection rule, ATT&CK reasoning; **model lab for future content** |
-| `malware-2-1-pe-header-analysis` (Halcyon) | 9.3 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test (`0x1000`), timestamp interpretation, YARA rule, risk scoring |
+| `malware-1-3-ghidra-static-reversing` (Trailline) | 8.9 | Ghidra introduction, runtime vs. strings | Tests XOR the binary; no function-level evidence | Require function names, XOR key, call-path explanation, XREF question |
+| `malware-1-4-c2-pcap-wireshark` (Trailline) | 9.1 | DFIR reconstruction, TLS noise | `strings` yields URI and flag | Base64 payload in JSON, stream reassembly, timeline, detection rule |
+| `malware-1-5-inetsim-c2-detection` (Trailline) | 9.3 | Live capture, INetSim, tap topology | `strings` shortcut; reasoning unmeasured | Beacon characterisation, detection content, baseline question, timeline |
+| `malware-1-6-email-attachment-analysis` (Trailline) | 9.4 | Multi-source correlation, MIME | SPF/DKIM/DMARC not assessed; no verdict | Analyst verdict schema, auth table, mail-gateway controls, user impact |
+| `malware-1-7-embedded-js-worddoc-inetsim` (Trailline) | 9.6 | Document → JS → DNS → HTTP → tap evidence chain; DOCX internals | `strings` bypass; beacon reasoning and timeline unmeasured | IOC report, detection rule, ATT&CK reasoning; **model lab for future content** |
+| `malware-2-1-pe-header-analysis` (Trailline) | 9.3 | PE fundamentals, import semantics | Entry point unassessed; timestamp extraction only | Entry-point test (`0x1000`), timestamp interpretation, YARA rule, risk scoring |
 | `malware-2-2-yara-fundamentals` | 8.7 | YARA scope, honest limits | No investigation; exact match only | Partial-match decoys, second rule, `$a and $b`; treat as the detection-engineering entry, not malware analysis |
 | `malware-2-3-yara-incident-triage` | 9.3 | Match → log correlation; detections are leads | One file, one log entry; timeline unmeasured | Multiple matching events, a false lead, timeline correlation, analyst evidence note |
 | `forensics-1-1-windows-memory-volatility` | 9.5 | Realistic acquisition scenario; Volatility workflow; analyst finding already required | Flag recoverable; `pslist` informational; timeline unmeasured | Justify a suspicious process, add netscan/cmdline as progression, mini incident report (OS/evidence/observation/artifact/confidence/recommendation) |
@@ -93,7 +93,7 @@ changes only raise the scripting bar.
 | `linux-1-4-non-standard-port-discovery` | 9.0 | HTTP → SSH dependency; port ≠ service; obscurity lesson | Credentials published on the page; no decoy; inventory not graded | Publish a note and require derivation, add a decoy 8080, grade the inventory and the "port change is not a control" risk answer |
 | `linux-1-5-nse-script-enumeration` | 9.1 | NSE configuration intelligence; auth methods and host keys | Ends in flag retrieval; findings are not assessed | Require an SSH configuration assessment (password auth, key types/sizes, algorithms), recommendations, and documented host-key fingerprints; flag stays the solvability check |
 | `linux-1-6-version-vulnerability-identification` | 9.2 | Version → CVE → risk workflow; vsftpd 2.3.4 example | Teaches research, grades enumeration; no CVSS or remediation | Require a vulnerability record (service/version/CVE/severity/CVSS/impact/fix), a `searchsploit` step, and an escalation rationale |
-| `linux-1-7-network-discovery` | 9.0 | Orion engagement framing; multi-service correlation | Three tokens instead of intelligence; inventory not graded | Require an attack-surface inventory (service/port/information exposed/risk), prioritise anonymous FTP, add a decoy 8080, grade the "what could an attacker learn" answer |
+| `linux-1-7-network-discovery` | 9.0 | Trailline engagement framing; multi-service correlation | Three tokens instead of intelligence; inventory not graded | Require an attack-surface inventory (service/port/information exposed/risk), prioritise anonymous FTP, add a decoy 8080, grade the "what could an attacker learn" answer |
 | `linux-1-8-service-triage` | 9.5 | Multi-host decoy triage; validation before interaction | Decoys identified by branding; triage conclusions not graded | Require a host triage table (host/assessment/evidence), make all hosts plausible, and grade the inventory and interpretation |
 | `linux-2-1-ssh-basic-login` | 8.8 | Authenticated access; MOTD information disclosure | 120-minute estimate for a 10-minute task; flag is the MOTD string; disclosure not assessed | Cut the unused theory, set ~20 minutes, grade the MOTD inventory (host/OS/kernel/contact/risk) and the "what should be removed" remediation |
 | `linux-2-3-ssh-file-discovery` | 9.4 | Access-to-impact transition; duplicated secrets; realistic findings | Final hint is a walkthrough; findings not graded | Make hints discovery-oriented, grade the findings table (credential/API key/backup/debug/risk), data classification, and the attack path |
@@ -183,9 +183,9 @@ When the submission object lands, the email lab requires:
 
 | Field | Expected |
 |---|---|
-| Displayed sender | `billing@northwind-invoices.com` |
+| Displayed sender | `billing@trailline-invoices.com` |
 | Envelope sender | differs from the displayed domain |
-| Reply-To | `it-support@halcyon-retail.co` (lookalike) |
+| Reply-To | `it-support@trailline-retail.co` (lookalike) |
 | SPF / DKIM / DMARC | fail / pass / fail, alignment failed |
 | Attachment | `.doc` that is HTML with JScript |
 | Verdict | phishing, high confidence |

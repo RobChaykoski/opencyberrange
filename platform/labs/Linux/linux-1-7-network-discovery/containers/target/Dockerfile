@@ -21,7 +21,7 @@ COPY index.html /var/www/html/index.html
 RUN mkdir -p /srv/ftp/pub /var/run/vsftpd/empty && \
     printf '4n0n\n' > /srv/ftp/pub/token.txt && \
     cp /srv/ftp/pub/token.txt /srv/ftp/token.txt && \
-    printf 'Orion TechWorks Public FTP\nContact: jake.morrison@orion-techworks.com\n' > /srv/ftp/welcome.txt
+    printf 'Trailline Public FTP\nContact: jake.morrison@trailline-techworks.com\n' > /srv/ftp/welcome.txt
 
 RUN printf 'listen=YES\n\
 listen_ipv6=NO\n\
@@ -42,7 +42,7 @@ seccomp_sandbox=NO\n' > /etc/vsftpd.conf
 RUN printf '#!/usr/bin/env python3\n\
 import socket, threading\n\
 \n\
-BANNER = """Orion TechWorks Internal Monitoring Service v3.7\n\
+BANNER = """Trailline Internal Monitoring Service v3.7\n\
 Status: Active | Uptime: 47d 12h 33m\n\
 Auth Token: h1dd3n\n\
 Connection closed.\n\

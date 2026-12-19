@@ -6,7 +6,7 @@ In Chapter 2, you accessed anonymous shares and enumerated usernames. Those anon
 
 ## Scenario
 
-FinanceCorp's anonymous shares have been assessed. James Mitchell wants to test whether any shares require weak credentials. You have a username from your enumeration work; now try common passwords manually. The target is running a Samba server with at least one share that requires authentication.
+Trailline's anonymous shares have been assessed. James Mitchell wants to test whether any shares require weak credentials. You have a username from your enumeration work; now try common passwords manually. The target is running a Samba server with at least one share that requires authentication.
 
 ## Your Objectives
 
@@ -222,7 +222,7 @@ Take a moment to think through these questions. They reinforce the concepts behi
 
     If the server told you "username correct but password wrong," an attacker could enumerate valid usernames by trying random passwords. By returning the same error for both cases, the server prevents username enumeration through the login process. The attacker has to guess both the username and the password, not just one at a time.
 
-**3. The password for admin was "password"; literally the most common password in the world. What does this tell you about password policies at FinanceCorp?**
+**3. The password for admin was "password"; literally the most common password in the world. What does this tell you about password policies at Trailline?**
 
 ??? note "Reveal Answer"
 

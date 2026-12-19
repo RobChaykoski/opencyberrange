@@ -1,6 +1,6 @@
 # Linux 4.3: Three-Hop Pivot
 
-## Meridian Trust Bank: Three-Hop Lateral Movement
+## Trailline: Three-Hop Lateral Movement
 
 **Difficulty:** Intermediate
 **Category:** Post-Exploitation
@@ -9,7 +9,7 @@
 
 ## Overview
 
-Students begin with SSH credentials for a teller workstation at Meridian Trust Bank. Through systematic enumeration of configuration files, they discover credentials to pivot to an internal application server, then use API keys found there to authenticate to a core banking API. The exercise demonstrates a realistic three-hop lateral-movement chain.
+Students begin with SSH credentials for a teller workstation at Trailline. Through systematic enumeration of configuration files, they discover credentials to pivot to an internal application server, then use API keys found there to authenticate to a core banking API. The exercise demonstrates a realistic three-hop lateral-movement chain.
 
 ## Architecture
 

@@ -1,4 +1,4 @@
-title: Ridgeline Power Systems - SNMP Breadcrumb Trail
+title: Trailline - SNMP Breadcrumb Trail
 category: enumeration
 difficulty: intermediate
 estimated_time: 45
@@ -20,7 +20,7 @@ learning_concepts:
   - "service enumeration"
   - "protocol identification"
   - "attack surface mapping"
-  - "ridgeline power systems - snmp breadcrumb trail"
+  - "trailline power systems - snmp breadcrumb trail"
   - "enumerate snmp using the default \"public\" community"
 competency_tags:
   - "enumeration.snmp_breadcrumb_trail"
@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "An ICS gateway at Ridgeline Power Systems exposes SNMP with multiple community strings. Chain together SNMP enumeration to discover hidden credentials and gain SSH access."
+description: "An ICS gateway at Trailline exposes SNMP with multiple community strings. Chain together SNMP enumeration to discover hidden credentials and gain SSH access."
 
 randomize_ip_offsets: true
 visibility: course
@@ -65,7 +65,7 @@ flag_command: ["/start.sh"]
 flag_owner: "ops_user:ops_user"
 
 scenario: |
-  Ridgeline Power Systems operates a hydroelectric monitoring facility in
+  Trailline operates a hydroelectric monitoring facility in
   rural Montana. Their operations team deployed an ICS gateway to aggregate
   sensor data from turbine controllers across the plant. The gateway exposes
   SNMP for network management and SSH for remote administration.
@@ -121,7 +121,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to ridgeline power systems - snmp breadcrumb trail and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline power systems - snmp breadcrumb trail and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SNMP public walk returns sysDescr with hidden community hint"

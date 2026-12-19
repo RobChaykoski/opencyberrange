@@ -79,7 +79,7 @@ def test_account_context_does_not_overmatch_inside_a_word():
         "Correct#Horse7Battery",
         "Purple-Otter-Coffee-42",
         "Tr0ub4dor3-Correct",
-        "Kestrel!Mango!Quartz-91",
+        "Trailline!Mango!Quartz-91",
     ],
 )
 def test_strong_passphrases_are_accepted(password):
@@ -107,7 +107,7 @@ def test_create_user_schema_rejects_username_in_password():
             username="alice",
             email="alice@example.com",
             first_name="Alice",
-            password="Alice2026!",
+            password="Alice2026!",  # security-delta: allow credential-like assignment - test fixture
         )
     assert "username, email, or name" in str(exc.value)
 
@@ -119,4 +119,4 @@ def test_privileged_policy_rejects_long_common_password():
 
 
 def test_privileged_policy_accepts_long_strong_password():
-    assert validate_privileged_password("Kestrel!Mango!Quartz-91") is None
+    assert validate_privileged_password("Trailline!Mango!Quartz-91") is None

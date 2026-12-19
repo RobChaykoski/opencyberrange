@@ -11,10 +11,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 RUN mkdir -p /var/run/sshd && ssh-keygen -A
 
 # Create user account (discoverable via NSE enumeration)
-RUN useradd -m -s /bin/bash student && echo "student:techstart2024" | chpasswd
+RUN useradd -m -s /bin/bash student && echo "student:trailline2024" | chpasswd
 
 # Configure SSH banner containing the flag (visible during SSH authentication)
-RUN printf 'TechStart SSH Server - Secure Access Only\nEnumeration flag: OCR{nse_scr1pt}\n' > /etc/ssh/banner.txt
+RUN printf 'Trailline SSH Server - Secure Access Only\nEnumeration flag: OCR{nse_scr1pt}\n' > /etc/ssh/banner.txt
 
 # Configure sshd to display the banner and allow password auth
 RUN echo "Banner /etc/ssh/banner.txt" >> /etc/ssh/sshd_config && \

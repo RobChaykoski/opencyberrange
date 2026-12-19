@@ -76,20 +76,17 @@ flag_service: "firewall"
 flag_command: ["/start.sh"]
 
 scenario: |
-  Meridian Health Partners, a healthcare consulting firm in Dallas, hired Apex
-  Digital Solutions to develop a patient intake web application. As part of the
-  contract, Apex was given a development server on Meridian's network segment so
-  their developers could test against the internal web server.
+  Trailline, a healthcare consulting firm in Dallas, built a patient intake web application. A development server on Trailline's network segment is used to test the application against the internal web server.
 
-  Last Friday, your SOC team flagged unusual traffic originating from Apex's
+  Last Friday, your SOC team flagged unusual traffic originating from Trailline's
   development server. The alerts show port scans, database connection attempts,
   and what appears to be reverse shell callbacks. This could be a compromised
-  developer workstation, a rogue employee at Apex, or just sloppy development
+  developer workstation, a rogue employee at Trailline, or just sloppy development
   tooling sending traffic it should not be sending.
 
   Your supervisor, James Whitfield (Network Security Lead), has pulled you in:
 
-  "We need you on the firewall right now. Apex's dev server is sending traffic
+  "We need you on the firewall right now. Trailline's dev server is sending traffic
   we never authorized. HTTP and HTTPS to our web server is fine, that is what
   the contract covers. Everything else needs to be shut down. I have a live
   traffic monitor running on the firewall so you can see exactly what is hitting
@@ -105,7 +102,7 @@ credentials:
     username: "analyst"
     # Demo lab credential; security-delta: allow credential-like assignment
     password: "M3r1d14n_Fw#"
-    description: "SSH access to the Meridian firewall appliance"
+    description: "SSH access to the Trailline firewall appliance"
 
 hints:
   - text: |
@@ -118,7 +115,7 @@ hints:
     unlock_after_minutes: 0
 
   - text: |
-      The monitor shows traffic from the Apex dev server hitting multiple ports
+      The monitor shows traffic from the Trailline dev server hitting multiple ports
       on the web server. Legitimate traffic uses ports 80 (HTTP) and 443 (HTTPS).
       Everything else (SSH on 22, MySQL on 3306, reverse shells on 4444/8080) is
       unauthorized.
@@ -165,7 +162,7 @@ hints:
 topology:
   nodes:
     - id: "firewall"
-      label: "Meridian Firewall"
+      label: "Trailline Firewall"
       type: "firewall"
       ip_offset: "10"
       ports: [22]
@@ -173,7 +170,7 @@ topology:
       x: 2
       y: 1
     - id: "devserver"
-      label: "Apex Dev Server"
+      label: "Trailline Dev Server"
       type: "workstation"
       ip_offset: "23"
       ports: [22]
@@ -181,7 +178,7 @@ topology:
       x: 1
       y: 2
     - id: "webserver"
-      label: "Meridian Web Server"
+      label: "Trailline Web Server"
       type: "server"
       ip_offset: "47"
       ports: [80, 443]

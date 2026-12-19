@@ -327,7 +327,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-1-7-directory-traversal` — Pinnacle Cloud - Directory Traversal
+## `web-1-7-directory-traversal` — Trailline - Directory Traversal
 
 - Track: **Web**
 - Difficulty: **beginner**
@@ -347,7 +347,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-1-8-traversal-scavenger-hunt` — Cascade Digital Media - Traversal Scavenger Hunt
+## `web-1-8-traversal-scavenger-hunt` — Trailline - Traversal Scavenger Hunt
 
 - Track: **Web**
 - Difficulty: **intermediate**
@@ -387,7 +387,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-2-3-command-injection` — CloudPing Diagnostics - Command Injection
+## `web-2-3-command-injection` — Trailline - Command Injection
 
 - Track: **Web**
 - Difficulty: **intermediate**
@@ -407,7 +407,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-2-4-api-enumeration-gauntlet` — Stonebridge Capital - API Enumeration Gauntlet
+## `web-2-4-api-enumeration-gauntlet` — Trailline - API Enumeration Gauntlet
 
 - Track: **Web**
 - Difficulty: **intermediate**
@@ -427,7 +427,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-2-5-filtered-injection` — TrueNorth Hosting - Filtered Injection
+## `web-2-5-filtered-injection` — Trailline - Filtered Injection
 
 - Track: **Web**
 - Difficulty: **intermediate**
@@ -447,7 +447,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-3-1-hidden-login-discovery` — NovaTech Solutions - Hidden Login Discovery
+## `web-3-1-hidden-login-discovery` — Trailline - Hidden Login Discovery
 
 - Track: **Web**
 - Difficulty: **intermediate**
@@ -467,7 +467,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-3-2-sql-injection-to-shell` — Vertex Healthcare - SQL Injection to Shell
+## `web-3-2-sql-injection-to-shell` — Trailline - SQL Injection to Shell
 
 - Track: **Web**
 - Difficulty: **intermediate**
@@ -487,7 +487,7 @@ Date:
 Decision:  
 Notes:  
 
-## `web-3-3-full-web-to-root` — MedCore Health Systems: Full Web-to-Root Compromise
+## `web-3-3-full-web-to-root` — Trailline: Full Web-to-Root Compromise
 
 - Track: **Web**
 - Difficulty: **advanced**

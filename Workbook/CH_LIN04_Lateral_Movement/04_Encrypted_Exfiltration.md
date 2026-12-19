@@ -1,4 +1,4 @@
-# Obsidian Analytics - Encrypted Exfiltration
+# Trailline - Encrypted Exfiltration
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-4-4-encrypted-exfiltration/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Obsidian Analytics - Encrypted Exfiltration** in the platform
+- [ ] Launched **Trailline - Encrypted Exfiltration** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **50 minutes** · Difficulty: **intermediate**
@@ -21,13 +21,13 @@
 
 ## Scenario
 
-Obsidian Analytics, a threat intelligence firm based in Denver, has been
+Trailline, a threat intelligence firm based in Denver, has been
 compromised. Your red team secured operator-level access on their primary
 data processing server through a vulnerability chain documented in earlier
 phases.
 
 Now it's time for exfiltration. Your team lead, Maya Chen, wants proof of
-impact: "We have access on the Obsidian box. I need you to demonstrate that
+impact: "We have access on the Trailline box. I need you to demonstrate that
 their data protection is insufficient. They've been using encoding, encryption,
 and obfuscation to conceal sensitive exports - find everything. Show them that
 security through obscurity doesn't cut it."
@@ -82,7 +82,7 @@ Expected: `root`
 **Decode base64 file for token 1**
 
 ```bash
-sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@<target> 'base64 -d /var/backups/obsidian/export.b64 | grep -o "assessment_marker: [a-z0-9_]*" | awk "{print \$2}"' 2>&1
+sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@<target> 'base64 -d /var/backups/trailline/export.b64 | grep -o "assessment_marker: [a-z0-9_]*" | awk "{print \$2}"' 2>&1
 ```
 
 Expected: `3ncrypt`
@@ -98,7 +98,7 @@ Expected: `0bs1d14n_Vault#`
 **Decrypt GPG file for token 2**
 
 ```bash
-sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@<target> 'gpg --batch --passphrase 0bs1d14n_Vault# -d /opt/obsidian/data/archive.gpg 2>/dev/null | grep -o "marker_value=[a-z0-9_]*" | cut -d= -f2' 2>&1
+sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@<target> 'gpg --batch --passphrase 0bs1d14n_Vault# -d /opt/trailline/data/archive.gpg 2>/dev/null | grep -o "marker_value=[a-z0-9_]*" | cut -d= -f2' 2>&1
 ```
 
 Expected: `d3c0d3`
@@ -106,7 +106,7 @@ Expected: `d3c0d3`
 **Decode hex file for token 3**
 
 ```bash
-sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@<target> 'cat /opt/obsidian/.cache/.data_store | xxd -r -p' 2>&1
+sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@<target> 'cat /opt/trailline/.cache/.data_store | xxd -r -p' 2>&1
 ```
 
 Expected: `3xf1l`
@@ -133,18 +133,18 @@ find / -name ".*" -type f 2>/dev/null can reveal concealed files.
 
 <details><summary>Hint 2 (unlocks after 25 minutes)</summary>
 
-Token 1 is in a base64-encoded file under /var/backups/obsidian/.
-Token 2 is locked in a GPG-encrypted archive under /opt/obsidian/data/ -
+Token 1 is in a base64-encoded file under /var/backups/trailline/.
+Token 2 is locked in a GPG-encrypted archive under /opt/trailline/data/ -
 check the operator's shell history for the decryption passphrase.
-Token 3 is hex-encoded inside a hidden dotfile under /opt/obsidian/.
+Token 3 is hex-encoded inside a hidden dotfile under /opt/trailline/.
 
 </details>
 
 <details><summary>Hint 3 (unlocks after 35 minutes)</summary>
 
-1. base64 -d /var/backups/obsidian/export.b64 and look for the assessment_marker value
+1. base64 -d /var/backups/trailline/export.b64 and look for the assessment_marker value
 2. Check ~/.bash_history for the gpg command with --passphrase, then run it
-3. cat /opt/obsidian/.cache/.data_store | xxd -r -p
+3. cat /opt/trailline/.cache/.data_store | xxd -r -p
 
 </details>
 

@@ -8,7 +8,7 @@
 
 ## Scenario
 
-**Sarah Chen** at TechStart Inc mentioned that her security team recently implemented various security headers across the company's web application at `secure.lab`. She wants you to verify the configuration and identify any information disclosure issues. Misconfigured or missing security headers can leave the application vulnerable to cross-site scripting, clickjacking, and protocol downgrade attacks, even when the application code itself is secure.
+**Sarah Chen** at Trailline mentioned that her security team recently implemented various security headers across the company's web application at `secure.lab`. She wants you to verify the configuration and identify any information disclosure issues. Misconfigured or missing security headers can leave the application vulnerable to cross-site scripting, clickjacking, and protocol downgrade attacks, even when the application code itself is secure.
 
 Your job is to analyse every HTTP header the server returns, assess the security posture, and find any sensitive information being leaked through headers, including on pages beyond the main index.
 

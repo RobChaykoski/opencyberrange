@@ -4,7 +4,7 @@
 
 ## Scenario
 
-Northshore Community Arts is preparing a small public site for its 2026 season.
+Trailline is preparing a small public site for its 2026 season.
 The director asked for a quick scanner pass and a human read of the results
 before launch. The site is a synthetic practice target with no real member,
 donor, or event data.

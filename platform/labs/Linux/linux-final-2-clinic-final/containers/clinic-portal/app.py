@@ -1,5 +1,5 @@
 """
-Pinecrest Family Practice - Internal Staff Portal
+Trailline - Internal Staff Portal
 
 Deliberately vulnerable Flask app for the Week 16B final exam.
 Multiple legitimate-looking pages plus a hidden staff portal at /staff/
@@ -95,7 +95,7 @@ STYLE = """
 
 NAV = """
 <nav class="nav">
-    <a href="/" class="brand">Pinecrest Family Practice</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/providers">Providers</a>
     <a href="/services">Services</a>
@@ -108,7 +108,7 @@ NAV = """
 
 FOOTER = """
 <div class="footer">
-    &copy; 2025 Pinecrest Family Practice, P.A. All rights reserved.<br>
+    &copy; 2025 Trailline, P.A. All rights reserved.<br>
     <a href="/privacy">HIPAA Notice of Privacy Practices</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/patient-portal/">Patient Portal</a><br>
     1840 Hawthorne Ln, Charlotte, NC 28204 &bull; (704) 555-0166
 </div>
@@ -130,9 +130,9 @@ def page(title, body):
 
 @app.route("/")
 def index():
-    return page("Pinecrest Family Practice", """
+    return page("Trailline", """
 <div class="hero">
-    <h1>Pinecrest Family Practice</h1>
+    <h1>Trailline</h1>
     <p>Family medicine, pediatrics, internal medicine, and geriatrics in the heart of Charlotte.</p>
 </div>
 <div class="content">
@@ -151,8 +151,8 @@ def index():
         </div>
     </div>
     <div class="card">
-        <h2>Welcome to Pinecrest</h2>
-        <p>Pinecrest Family Practice has been serving Charlotte families since 1996. Our practice was founded by Dr. Helena Yasin and has grown to a six-provider team committed to evidence-based primary care for the Eastover, Plaza Midwood, and Myers Park neighborhoods.</p>
+        <h2>Welcome to Trailline</h2>
+        <p>Trailline has been serving Charlotte families since 1996. Our practice was founded by Dr. Helena Yasin and has grown to a six-provider team committed to evidence-based primary care for the Eastover, Plaza Midwood, and Myers Park neighborhoods.</p>
         <br>
         <p>If you are a new patient, please call our office at (704) 555-0166 or use the patient portal link in the footer to schedule your first visit. We look forward to caring for you.</p>
     </div>
@@ -162,16 +162,16 @@ def index():
 
 @app.route("/providers")
 def providers():
-    return page("Providers - Pinecrest Family Practice", """
+    return page("Providers - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Our Providers</h2>
-        <p>Pinecrest Family Practice has six board-certified providers covering family medicine, pediatrics, internal medicine, and geriatrics. New patients are welcome.</p>
+        <p>Trailline has six board-certified providers covering family medicine, pediatrics, internal medicine, and geriatrics. New patients are welcome.</p>
         <br>
         <div class="provider-card">
             <div class="name">Dr. Helena Yasin, MD</div>
             <div class="spec">Family Medicine &bull; Founder &bull; Accepting new patients</div>
-            <p style="margin-top:8px; color:#5a6a5a;">Dr. Yasin founded Pinecrest in 1996 after completing her residency at UNC. She specializes in long-term primary care relationships and chronic disease management.</p>
+            <p style="margin-top:8px; color:#5a6a5a;">Dr. Yasin founded Trailline in 1996 after completing her residency at UNC. She specializes in long-term primary care relationships and chronic disease management.</p>
         </div>
         <div class="provider-card">
             <div class="name">Dr. Marcus Brennan, MD</div>
@@ -181,17 +181,17 @@ def providers():
         <div class="provider-card">
             <div class="name">Dr. Aisha Patel-Rao, MD</div>
             <div class="spec">Internal Medicine &bull; Accepting new patients</div>
-            <p style="margin-top:8px; color:#5a6a5a;">Dr. Patel-Rao is board-certified in internal medicine and has been with Pinecrest since 2018. She focuses on hypertension, diabetes management, and preventive care.</p>
+            <p style="margin-top:8px; color:#5a6a5a;">Dr. Patel-Rao is board-certified in internal medicine and has been with Trailline since 2018. She focuses on hypertension, diabetes management, and preventive care.</p>
         </div>
         <div class="provider-card">
             <div class="name">Dr. Theo Wei, MD</div>
             <div class="spec">Family Medicine &bull; Accepting new patients</div>
-            <p style="margin-top:8px; color:#5a6a5a;">Dr. Wei joined Pinecrest in 2022. His practice covers all ages with a focus on sports medicine and musculoskeletal complaints.</p>
+            <p style="margin-top:8px; color:#5a6a5a;">Dr. Wei joined Trailline in 2022. His practice covers all ages with a focus on sports medicine and musculoskeletal complaints.</p>
         </div>
         <div class="provider-card">
             <div class="name">Dr. Devin Lassiter, MD</div>
             <div class="spec">Geriatrics &bull; Accepting new patients (ages 65 and older)</div>
-            <p style="margin-top:8px; color:#5a6a5a;">Dr. Lassiter is fellowship-trained in geriatric medicine and joined Pinecrest in 2023. His practice covers cognitive assessment, polypharmacy review, and end-of-life planning.</p>
+            <p style="margin-top:8px; color:#5a6a5a;">Dr. Lassiter is fellowship-trained in geriatric medicine and joined Trailline in 2023. His practice covers cognitive assessment, polypharmacy review, and end-of-life planning.</p>
         </div>
         <div class="provider-card">
             <div class="name">Sandra Pham, NP</div>
@@ -205,7 +205,7 @@ def providers():
 
 @app.route("/services")
 def services():
-    return page("Services - Pinecrest Family Practice", """
+    return page("Services - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Services Offered</h2>
@@ -227,11 +227,11 @@ def services():
 
 @app.route("/insurance")
 def insurance():
-    return page("Insurance - Pinecrest Family Practice", """
+    return page("Insurance - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Accepted Insurance Plans</h2>
-        <p>Pinecrest Family Practice is in-network with the following plans. Please verify benefits with your insurer before your visit.</p>
+        <p>Trailline is in-network with the following plans. Please verify benefits with your insurer before your visit.</p>
         <br>
         <ul style="line-height: 1.9; padding-left: 22px;">
             <li>Aetna (Commercial, Medicare Advantage)</li>
@@ -256,7 +256,7 @@ def insurance():
 
 @app.route("/forms/")
 def forms_index():
-    return page("Patient Forms - Pinecrest", """
+    return page("Patient Forms - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Patient Forms</h2>
@@ -300,7 +300,7 @@ def forms_index():
 
 @app.route("/news/")
 def news_index():
-    return page("News - Pinecrest", """
+    return page("News - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Practice News</h2>
@@ -310,14 +310,14 @@ def news_index():
             <p>Flu shots are available at every visit and during dedicated walk-in clinic hours every Wednesday afternoon through December. No appointment needed during the walk-in window...</p>
         </div>
         <div class="news-item">
-            <h3><a href="/news/2025-mychart-launch/">Pinecrest Has Launched MyChart</a></h3>
+            <h3><a href="/news/2025-mychart-launch/">Trailline Has Launched MyChart</a></h3>
             <div class="meta">August 11, 2025 &bull; Patient Experience</div>
             <p>Patients can now message their providers, view lab results, request prescription refills, and schedule appointments through MyChart. Activation codes are sent by email after your next visit...</p>
         </div>
         <div class="news-item">
             <h3><a href="/news/2024-new-pediatrician/">Welcome Dr. Marcus Brennan to Our Pediatric Team</a></h3>
             <div class="meta">June 2, 2024 &bull; Practice Update</div>
-            <p>Pinecrest is delighted to welcome Dr. Marcus Brennan to our pediatric team. Dr. Brennan completed his residency at Vanderbilt and joins us with a particular interest in adolescent mental health...</p>
+            <p>Trailline is delighted to welcome Dr. Marcus Brennan to our pediatric team. Dr. Brennan completed his residency at Vanderbilt and joins us with a particular interest in adolescent mental health...</p>
         </div>
         <div class="news-item">
             <h3><a href="/news/2024-renovation-complete/">Lobby Renovation Complete</a></h3>
@@ -331,7 +331,7 @@ def news_index():
 
 @app.route("/news/2025-flu-shot-clinic/")
 def news_flu():
-    return page("Flu Shot Clinic - Pinecrest", """
+    return page("Flu Shot Clinic - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>2025-2026 Flu Shot Clinic Now Open</h2>
@@ -348,10 +348,10 @@ def news_flu():
 
 @app.route("/news/2025-mychart-launch/")
 def news_mychart():
-    return page("MyChart Launch - Pinecrest", """
+    return page("MyChart Launch - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
-        <h2>Pinecrest Has Launched MyChart</h2>
+        <h2>Trailline Has Launched MyChart</h2>
         <div class="news-item meta" style="border:none; padding:0; margin-bottom:18px;">August 11, 2025 &bull; Patient Experience</div>
         <p>Patients can now message their providers, view lab results, request prescription refills, and schedule appointments through MyChart. Activation codes are sent by email after your next visit. If you do not receive a code, please call the front desk.</p>
         <br>
@@ -363,12 +363,12 @@ def news_mychart():
 
 @app.route("/news/2024-new-pediatrician/")
 def news_brennan():
-    return page("Dr. Marcus Brennan - Pinecrest", """
+    return page("Dr. Marcus Brennan - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Welcome Dr. Marcus Brennan to Our Pediatric Team</h2>
         <div class="news-item meta" style="border:none; padding:0; margin-bottom:18px;">June 2, 2024 &bull; Practice Update</div>
-        <p>Pinecrest is delighted to welcome Dr. Marcus Brennan to our pediatric team. Dr. Brennan completed his residency at Vanderbilt and joins us with a particular interest in adolescent mental health. He is now accepting new patients ages newborn through eighteen.</p>
+        <p>Trailline is delighted to welcome Dr. Marcus Brennan to our pediatric team. Dr. Brennan completed his residency at Vanderbilt and joins us with a particular interest in adolescent mental health. He is now accepting new patients ages newborn through eighteen.</p>
         <br>
         <p>Dr. Brennan is in the office Monday through Friday with same-day pediatric sick visits available every morning.</p>
     </div>
@@ -378,7 +378,7 @@ def news_brennan():
 
 @app.route("/news/2024-renovation-complete/")
 def news_renovation():
-    return page("Lobby Renovation - Pinecrest", """
+    return page("Lobby Renovation - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Lobby Renovation Complete</h2>
@@ -391,7 +391,7 @@ def news_renovation():
 
 @app.route("/contact")
 def contact():
-    return page("Contact - Pinecrest Family Practice", """
+    return page("Contact - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Contact Us</h2>
@@ -411,12 +411,12 @@ def contact():
 
 @app.route("/privacy")
 def privacy():
-    return page("HIPAA Notice - Pinecrest", """
+    return page("HIPAA Notice - Trailline", """
 <div class="content" style="margin-top:40px;"><div class="card">
 <h2>HIPAA Notice of Privacy Practices</h2>
 <p>This notice describes how medical information about you may be used and disclosed and how you can get access to this information. Please review carefully.</p>
 <br>
-<p>Pinecrest Family Practice is required by federal law to maintain the privacy of your protected health information (PHI), provide you with this notice of our legal duties and privacy practices regarding PHI, notify you in the event of a breach of unsecured PHI, and follow the terms of the notice currently in effect.</p>
+<p>Trailline is required by federal law to maintain the privacy of your protected health information (PHI), provide you with this notice of our legal duties and privacy practices regarding PHI, notify you in the event of a breach of unsecured PHI, and follow the terms of the notice currently in effect.</p>
 <br>
 <p>Full text of the HIPAA Notice of Privacy Practices is available at the front desk and on request.</p>
 </div></div>
@@ -425,7 +425,7 @@ def privacy():
 
 @app.route("/terms")
 def terms():
-    return page("Terms - Pinecrest", """
+    return page("Terms - Trailline", """
 <div class="content" style="margin-top:40px;"><div class="card">
 <h2>Terms of Use</h2>
 <p>Use of this website is subject to the terms below. The website is for informational purposes only and does not provide medical advice. If you are experiencing a medical emergency, call 911.</p>
@@ -435,10 +435,10 @@ def terms():
 
 @app.route("/patient-portal/")
 def patient_portal_redirect():
-    return page("Patient Portal - Pinecrest", """
+    return page("Patient Portal - Trailline", """
 <div class="content" style="margin-top:40px;"><div class="card">
 <h2>Patient Portal</h2>
-<p>Pinecrest patient access has moved to MyChart. Please visit <strong>mychart.pinecrestfp.com</strong> to log in or activate your account.</p>
+<p>Trailline patient access has moved to MyChart. Please visit <strong>mychart.traillinefp.com</strong> to log in or activate your account.</p>
 <br>
 <p>If you have not yet received your MyChart activation code, please call the front desk at (704) 555-0166.</p>
 <br>
@@ -462,12 +462,12 @@ Disallow: /old-portal/
 
 @app.route("/api/")
 def api_root():
-    return '{"error":"unauthorized","message":"This API requires a Pinecrest staff bearer token."}', 401, {"Content-Type": "application/json"}
+    return '{"error":"unauthorized","message":"This API requires a Trailline staff bearer token."}', 401, {"Content-Type": "application/json"}
 
 
 @app.route("/api/v2/health")
 def api_v2_health():
-    return '{"status":"ok","service":"pinecrest-staff","version":"1.6.4"}', 200, {"Content-Type": "application/json"}
+    return '{"status":"ok","service":"trailline-staff","version":"1.6.4"}', 200, {"Content-Type": "application/json"}
 
 
 @app.route("/old-portal/")
@@ -490,11 +490,11 @@ def staff_login():
         error_msg = '<p class="error">Login failed. Check your credentials.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Pinecrest Staff</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline Staff</title>{STYLE}</head>
 <body style="background:#2d5a3d;">
 <div class="login-container">
     <div class="login-box">
-        <h2>Pinecrest Staff Login</h2>
+        <h2>Trailline Staff Login</h2>
         {error_msg}
         <form method="POST" action="/staff/login">
             <input type="text" name="username" placeholder="Username" required>
@@ -550,10 +550,10 @@ def staff_dashboard():
         return redirect("/staff/")
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Staff Dashboard - Pinecrest</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Staff Dashboard - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>Pinecrest <span>Staff Dashboard</span></h1>
+    <h1>Trailline <span>Staff Dashboard</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -563,7 +563,7 @@ def staff_dashboard():
             <tr><td>Staff Portal</td><td><span class="badge badge-green">Online</span></td><td>v1.6.4 (legacy)</td></tr>
             <tr><td>MyChart Sync</td><td><span class="badge badge-red">Disabled</span></td><td>Decommissioned 2025-08</td></tr>
             <tr><td>Equipment Asset Token</td><td><span class="badge badge-yellow">Active</span></td><td><code>{WEB_TOKEN}</code></td></tr>
-            <tr><td>SMB Integration</td><td><span class="badge badge-green">Connected</span></td><td>pinecrest-fs01</td></tr>
+            <tr><td>SMB Integration</td><td><span class="badge badge-green">Connected</span></td><td>trailline-fs01</td></tr>
         </table>
     </div>
     <div class="card">
@@ -583,10 +583,10 @@ def staff_dashboard():
         <p style="color:#7a8c7a; font-size:0.9em;">Read-only view of the running configuration.</p>
         <div class="config-block">APP_ENV=production
 APP_VERSION=1.6.4
-APP_OWNER=Pinecrest Family Practice
+APP_OWNER=Trailline
 DB_DRIVER=sqlite
 DB_PATH=/var/lib/pcfp/staff.db
-SMB_HOST=pinecrest-fs01
+SMB_HOST=trailline-fs01
 SMB_BACKUP_USER=clinic_archivist
 LOG_LEVEL=info
 DECOMMISSION_TARGET=2025-12-31</div>

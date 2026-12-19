@@ -61,9 +61,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: As a network analyst at MediCare, analyze captured traffic to extract FTP credentials used by an unauthorized user to access sensitive patient records.
+description: As a network analyst at Trailline, analyze captured traffic to extract FTP credentials used by an unauthorized user to access sensitive patient records.
 scenario: |
-  You're a network security analyst at MediCare Regional Hospital's Security Operations Center.
+  You're a network security analyst at Trailline's Security Operations Center.
   Marcus Thompson, the CISO, has escalated a potential data breach to your team. Last night,
   the IDS flagged unusual file transfer activity from the medical records server.
 
@@ -78,7 +78,7 @@ scenario: |
   **Analyst Workstation Credentials:**
   - Host: 10.10.{user_id}.10
   - Username: analyst
-  - Password: MediCare2024#
+  - Password: Trailline2024#
   - PCAP Location: /home/analyst/captures/medical-records-ftp.pcap
 
 flag: "OCR{ftp_us3r_p4ssw0rd_l34k}"
@@ -124,7 +124,7 @@ hints:
       **Step 1: SSH to the workstation**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      Password: MediCare2024#
+      Password: Trailline2024#
       ```
 
       **Step 2: Locate the PCAP file**
@@ -138,7 +138,7 @@ hints:
       ```bash
       # From your Kali terminal:
       scp analyst@10.10.{user_id}.10:/home/analyst/captures/medical-records-ftp.pcap .
-      Password: MediCare2024#
+      Password: Trailline2024#
       ```
 
       **Step 4: Open in Wireshark**
@@ -245,7 +245,7 @@ hints:
       **1. SSH to the workstation:**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      # Password: MediCare2024#
+      # Password: Trailline2024#
       ```
 
       **2. Download the PCAP:**
@@ -300,7 +300,7 @@ hints:
       **SSH Access:**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      Password: MediCare2024#
+      Password: Trailline2024#
       ```
 
       **Download PCAP:**
@@ -341,7 +341,7 @@ workbook: "wiki/range/netfor/CH_NET02_PCAP_Forensics/01_FTP_Credential_Extractio
 
 credentials:
   - username: "analyst"
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "analyst"
     description: "Analyst workstation SSH credentials"
 

@@ -6,7 +6,7 @@
 
 ## Scenario
 
-Northwind's analyst portal now requires a bearer token. The demo account is
+Trailline's analyst portal now requires a bearer token. The demo account is
 `analyst` with password `karate-demo-2026`. The login endpoint returns a token;
 the profile endpoint returns the flag only when that token is sent in the
 `Authorization` header.
@@ -41,7 +41,7 @@ returns `401` because no token was sent.
 Create `features/login.feature`:
 
 ```gherkin
-Feature: Northwind login helper
+Feature: Trailline login helper
 
   Scenario: obtain an analyst token
     * url 'http://api.lab:8080'
@@ -61,7 +61,7 @@ token.
 Create `features/profile.feature`:
 
 ```gherkin
-Feature: Northwind analyst profile
+Feature: Trailline analyst profile
 
   Background:
     * def auth = karate.callSingle('login.feature')

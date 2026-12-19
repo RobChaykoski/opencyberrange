@@ -27,7 +27,7 @@ Investigate a data exfiltration incident by analyzing SMTP email traffic. Learn 
 
 ## Scenario
 
-MediCare's DLP system flagged an outbound email containing patient data keywords. You must analyze the network capture to determine what was sent and to whom.
+Trailline's DLP system flagged an outbound email containing patient data keywords. You must analyze the network capture to determine what was sent and to whom.
 
 ## Step-by-Step Solution
 
@@ -35,7 +35,7 @@ MediCare's DLP system flagged an outbound email containing patient data keywords
 
 ```bash
 ssh analyst@10.100.{user_id}.10
-Password: MediCare2024#
+Password: Trailline2024#
 ```
 
 ### Step 2: Download the PCAP
@@ -73,7 +73,7 @@ You'll see several email conversations spanning 3-4 hours.
 ### Step 5: Identify Suspicious Email
 
 Look for red flags:
-- **External recipients** (not @medicare.local)
+- **External recipients** (not @trailline.local)
 - **Suspicious subjects** (confidential, database, export)
 - **DATA commands** followed by email content
 
@@ -89,10 +89,10 @@ Next, find all recipients:
 tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e frame.number -e ip.src -e smtp.req.parameter
 ```
 
-Now filter for external recipients; anyone not at the internal medicare.local domain:
+Now filter for external recipients; anyone not at the internal trailline.local domain:
 
 ```bash
-tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e frame.number -e ip.src -e smtp.req.parameter | grep -v medicare.local
+tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e frame.number -e ip.src -e smtp.req.parameter | grep -v trailline.local
 ```
 
 You can also search for known external mail providers:
@@ -122,16 +122,16 @@ Replace `<stream>` with the actual stream number from the previous command.
 In the TCP stream output, you'll see the full SMTP conversation:
 
 ```
-220 mail.medicare.local ESMTP Postfix
+220 mail.trailline.local ESMTP Postfix
 EHLO db-admin.local
-250-mail.medicare.local
-MAIL FROM:<dbadmin@medicare.local>
+250-mail.trailline.local
+MAIL FROM:<dbadmin@trailline.local>
 250 OK
 RCPT TO:<external.contact@protonmail.com>    <-- EXTERNAL! Suspicious!
 250 OK
 DATA
 354 End data with <CR><LF>.<CR><LF>
-From: dbadmin@medicare.local
+From: dbadmin@trailline.local
 To: external.contact@protonmail.com
 Subject: Database Export - Confidential    <-- RED FLAG!
 
@@ -170,7 +170,7 @@ Let me know if you need anything else.
 ### Email Forensics
 
 **What we extracted:**
-- **Sender**: dbadmin@medicare.local
+- **Sender**: dbadmin@trailline.local
 - **Recipient**: external.contact@protonmail.com (EXTERNAL!)
 - **Subject**: Database Export - Confidential
 - **Content**: Patient database information, credentials, file share link
@@ -211,7 +211,7 @@ tshark -r captures/email-exfiltration.pcap -Y 'smtp contains "gmail" || smtp con
 tshark -r captures/email-exfiltration.pcap -Y 'smtp contains "password" || smtp contains "confidential"'
 
 # Find external recipients (exclude internal domain)
-tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e smtp.req.parameter | grep -v medicare.local
+tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e smtp.req.parameter | grep -v trailline.local
 ```
 
 ### Follow TCP Stream Benefits
@@ -247,7 +247,7 @@ This shows source/destination addresses, ports, packet counts, and byte totals f
 
 ### Immediate Actions
 
-1. **Disable account**: dbadmin@medicare.local
+1. **Disable account**: dbadmin@trailline.local
 2. **Block recipient**: external.contact@protonmail.com
 3. **Investigate file share**: Check what was uploaded
 4. **Reset credentials**: backup_admin password compromised
@@ -309,7 +309,7 @@ Find conversations on port 25, note start times and duration, then correlate wit
 
 **tshark command** to find external recipients:
 ```bash
-tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e smtp.req.parameter | grep -v medicare.local
+tshark -r captures/email-exfiltration.pcap -Y 'smtp.req.command == "RCPT"' -T fields -e smtp.req.parameter | grep -v trailline.local
 ```
 
 Output:
@@ -322,11 +322,11 @@ Output:
 ### Mistake 1: Focusing on Legitimate Emails
 
 The PCAP contains 4-5 legitimate internal emails. Don't get distracted:
-- nurse@medicare.local -> doctor@medicare.local; Internal
-- it-admin@medicare.local -> helpdesk@medicare.local; Internal
-- dbadmin@medicare.local -> external.contact@protonmail.com; EXTERNAL!
+- nurse@trailline.local -> doctor@trailline.local; Internal
+- it-admin@trailline.local -> helpdesk@trailline.local; Internal
+- dbadmin@trailline.local -> external.contact@protonmail.com; EXTERNAL!
 
-Use the `grep -v medicare.local` pipe to quickly filter out internal mail and focus on external recipients.
+Use the `grep -v trailline.local` pipe to quickly filter out internal mail and focus on external recipients.
 
 ### Mistake 2: Not Following the TCP Stream
 

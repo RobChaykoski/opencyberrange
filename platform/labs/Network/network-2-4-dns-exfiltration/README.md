@@ -8,7 +8,7 @@
 
 ### Scenario
 
-Marcus Thompson, MediCare Health Systems' Security Analyst, is investigating a concerning alert from the network monitoring system. The IDS flagged an unusual spike in DNS query volume from a single workstation in the billing department. The queries are all valid DNS requests, so they passed through the firewall without issue, but the sheer volume is suspicious.
+Marcus Thompson, Trailline's Security Analyst, is investigating a concerning alert from the network monitoring system. The IDS flagged an unusual spike in DNS query volume from a single workstation in the billing department. The queries are all valid DNS requests, so they passed through the firewall without issue, but the sheer volume is suspicious.
 
 Marcus suspects **DNS tunneling** - a technique where attackers encode data into DNS queries to exfiltrate information while evading detection. The workstation in question has access to the patient database, making this a potential HIPAA breach if patient data was stolen.
 
@@ -34,7 +34,7 @@ ssh analyst@<target_ip>
 
 **Credentials:**
 - Username: `analyst`
-- Password: `MediCare2024#`
+- Password: `Trailline2024#`
 
 ### Step 2: Examine the Available Files
 

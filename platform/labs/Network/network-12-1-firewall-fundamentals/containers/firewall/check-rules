@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================================
-# Meridian Firewall Rule Validator
+# Trailline Firewall Rule Validator
 # Checks that the student's iptables FORWARD rules correctly:
 #   1. Allow TCP port 80 (HTTP)
 #   2. Allow TCP port 443 (HTTPS)
@@ -8,7 +8,7 @@
 # ============================================================================
 
 echo "============================================="
-echo "  Meridian Firewall - Rule Validator"
+echo "  Trailline Firewall - Rule Validator"
 echo "============================================="
 echo ""
 

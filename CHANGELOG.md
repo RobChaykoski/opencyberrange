@@ -549,8 +549,8 @@ All notable changes to OpenCyberRange are recorded here.
 
 - Answer-key hints removed from the capstone, both midterms, the practice
   final, the SUID maze, and eight guided labs; process hints remain.
-- ATT&CK mappings corrected (Suricata T1190/T1059, Meridian and CryptoVault
-  T1552); S7comm 60 minutes, SSH basic login 20, Meridian 90.
+- ATT&CK mappings corrected (Suricata T1190/T1059, Trailline and Trailline
+  T1552); S7comm 60 minutes, SSH basic login 20, Trailline 90.
 - NICE mapping added for the status-code lab: 223/223.
 
 ## [5.61.0] - 2026-11-28
@@ -1783,7 +1783,7 @@ practice, programme analytics, and migrations `0054`–`0058`.
 
 - Added `identity-1-3-nhi-oauth-abuse`: TrailGuard's debug logs leak an
   `svc-trailguard-bot` bearer token, and the internal audit API trusts it. The
-  learner finds the token, reads the LumenPay audit exceptions, and maps the
+  learner finds the token, reads the Trailline audit exceptions, and maps the
   missing redaction, scope, workload-binding, and rotation controls.
 - Added the **Non-Human Identity** exercise to `IAM01` with workbook
   walkthrough, review questions, four automated checks, and a `nhi` mock mode in
@@ -1803,7 +1803,7 @@ practice, programme analytics, and migrations `0054`–`0058`.
   injection) to the TrailGuard AI / Trailline setting so the stream has one
   cast and one data model.
 - Added `AI02: Agentic AI Security` and lab
-  `ai-2-1-agent-hijacking`: a poisoned LumenPay vendor report causes TrailGuard
+  `ai-2-1-agent-hijacking`: a poisoned Trailline vendor report causes TrailGuard
   AI to call an audit-export tool through `svc-trailguard-bot`. The lab
   includes a workbook chapter, three automated checks, and the deterministic
   `agent_hijack` mock mode.

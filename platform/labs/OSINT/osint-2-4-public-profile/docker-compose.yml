@@ -11,7 +11,7 @@ services:
     environment:
       LAB_MODE: "public_profile_external"
       FLAG: "OCR{f1ct10n4l_pr0f1l3_0s1nt_2026}"
-      COMPANY: "Kestrel Ridge"
+      COMPANY: "Trailline"
       PORT: "8080"
     read_only: true
     tmpfs:

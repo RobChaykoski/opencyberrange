@@ -58,18 +58,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Your FinanceCorp assessment has revealed RDP services. The client is concerned about remote access security. Test RDP authentication and identify vulnerabilities.
+description: Your Trailline assessment has revealed RDP services. The client is concerned about remote access security. Test RDP authentication and identify vulnerabilities.
 scenario: |
-  Your penetration test for FinanceCorp has identified Remote Desktop Protocol (RDP) 
+  Your penetration test for Trailline has identified Remote Desktop Protocol (RDP) 
   services running on their Windows infrastructure. James Mitchell is particularly 
   concerned about RDP security, as remote access services are common attack vectors 
   and can provide direct system access if compromised.
   
   RDP allows remote access to Windows systems, making it a high-value target for 
-  attackers. FinanceCorp wants to understand if their RDP services are properly 
+  attackers. Trailline wants to understand if their RDP services are properly 
   secured and whether unauthorized access is possible.
   
-  Your objective: Identify and assess FinanceCorp's RDP services. Begin by detecting 
+  Your objective: Identify and assess Trailline's RDP services. Begin by detecting 
   RDP on the network and gathering initial information about the service 
   configuration and version.
 
@@ -104,7 +104,7 @@ hints:
       the services running on them. For RDP, this means confirming that port 3389 is open
       and that an RDP-compatible service is listening.
 
-      In this lab, your goal is to detect the RDP service running on the FinanceCorp
+      In this lab, your goal is to detect the RDP service running on the Trailline
       target system and identify basic information about it.
     unlock_after_minutes: 0
 
@@ -190,7 +190,7 @@ hints:
   - text: |
       ## Step-by-Step Workflow for This Lab
 
-      Follow these steps to detect the RDP service on the FinanceCorp target:
+      Follow these steps to detect the RDP service on the Trailline target:
 
       ### Step 1: Verify Connectivity
 

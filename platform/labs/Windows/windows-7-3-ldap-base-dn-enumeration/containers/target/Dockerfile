@@ -2,13 +2,13 @@ FROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac3
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Preseed slapd for financecorp.local domain
+# Preseed slapd for trailline.local domain
 RUN echo "slapd slapd/internal/adminpw password admin" | debconf-set-selections && \
     echo "slapd slapd/internal/generated_adminpw password admin" | debconf-set-selections && \
     echo "slapd slapd/password2 password admin" | debconf-set-selections && \
     echo "slapd slapd/password1 password admin" | debconf-set-selections && \
-    echo "slapd slapd/domain string financecorp.local" | debconf-set-selections && \
-    echo "slapd shared/organization string FinanceCorp" | debconf-set-selections && \
+    echo "slapd slapd/domain string trailline.local" | debconf-set-selections && \
+    echo "slapd shared/organization string Trailline" | debconf-set-selections && \
     echo "slapd slapd/backend string MDB" | debconf-set-selections && \
     echo "slapd slapd/purge_database boolean true" | debconf-set-selections && \
     echo "slapd slapd/move_old_database boolean true" | debconf-set-selections && \
@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y slapd ldap-utils && rm -rf /var/lib/apt
 
 # Load directory seed data (users, groups, OUs)
 COPY seed.ldif /tmp/seed.ldif
-RUN slapadd -F /etc/ldap/slapd.d -l /tmp/seed.ldif -b "dc=financecorp,dc=local" && \
+RUN slapadd -F /etc/ldap/slapd.d -l /tmp/seed.ldif -b "dc=trailline,dc=local" && \
     chown -R openldap:openldap /var/lib/ldap /etc/ldap/slapd.d
 
 EXPOSE 389

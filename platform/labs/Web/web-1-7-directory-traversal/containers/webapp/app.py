@@ -1,4 +1,4 @@
-"""Pinnacle Cloud Services. Documentation Portal (vulnerable to path traversal)"""
+"""Trailline. Documentation Portal (vulnerable to path traversal)"""
 
 import os
 
@@ -43,14 +43,14 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">Pinnacle Cloud</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Documentation</a>
     <a href="/support">Support</a>
     <a href="/status">Status</a>
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 Pinnacle Cloud Services, Inc. All rights reserved.<br>
+    &copy; 2024 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a> &bull;
     <a href="/support">Support</a><br>
     San Jose, CA &bull; Portland, OR &bull; Raleigh, NC
@@ -61,17 +61,17 @@ FOOTER = """<div class="footer">
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Pinnacle Cloud Services. Documentation</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline. Documentation</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
     <h1>Documentation Portal</h1>
-    <p>Product guides, API references, and release notes for Pinnacle Cloud Services</p>
+    <p>Product guides, API references, and release notes for Trailline</p>
 </div>
 <div class="content">
     <div class="card">
         <h2>Product Documentation</h2>
-        <p style="color:#718096; margin-bottom:15px;">Download product guides and technical references for Pinnacle Cloud Platform.</p>
+        <p style="color:#718096; margin-bottom:15px;">Download product guides and technical references for Trailline Platform.</p>
         <table>
             <tr><th>Document</th><th>Category</th><th>Format</th><th>Action</th></tr>
             <tr><td>Getting Started Guide</td><td>Onboarding</td>
@@ -100,8 +100,8 @@ def index():
     </div>
 
     <div class="card">
-        <h2>About Pinnacle Cloud</h2>
-        <p>Pinnacle Cloud Services provides scalable cloud infrastructure for startups and
+        <h2>About Trailline</h2>
+        <p>Trailline provides scalable cloud infrastructure for startups and
         enterprises. Founded in 2017, we serve over 3,000 customers across North America with
         managed Kubernetes, object storage, serverless compute, and database-as-a-service offerings.</p>
     </div>
@@ -114,18 +114,18 @@ def index():
 def support():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Support - Pinnacle Cloud</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Support - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
         <h2>Support</h2>
-        <p><strong>Email:</strong> support@pinnacle-cloud.com<br>
+        <p><strong>Email:</strong> support@trailline-cloud.com<br>
         <strong>Phone:</strong> (408) 555-0173 (Mon-Fri, 6am-6pm PT)<br>
         <strong>Emergency:</strong> (408) 555-0199 (24/7 for critical outages)</p>
         <br>
-        <p>For billing inquiries: billing@pinnacle-cloud.com<br>
-        For partnership inquiries: partners@pinnacle-cloud.com</p>
+        <p>For billing inquiries: billing@trailline-cloud.com<br>
+        For partnership inquiries: partners@trailline-cloud.com</p>
     </div>
 </div>
 {FOOTER}
@@ -136,7 +136,7 @@ def support():
 def status():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Status - Pinnacle Cloud</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Status - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">

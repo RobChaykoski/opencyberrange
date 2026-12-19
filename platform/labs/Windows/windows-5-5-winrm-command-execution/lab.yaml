@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Demonstrate the security impact of WinRM access by executing commands on FinanceCorp's systems.
+description: Demonstrate the security impact of WinRM access by executing commands on Trailline's systems.
 scenario: |
-  Your authentication testing against FinanceCorp's WinRM service has been successful. 
+  Your authentication testing against Trailline's WinRM service has been successful. 
   James Mitchell wants to understand the full security impact of WinRM access by 
   seeing what an attacker could do with compromised credentials.
   
   WinRM provides remote command execution capabilities, which is one of the most 
-  significant security risks. FinanceCorp needs to see concrete evidence of how 
+  significant security risks. Trailline needs to see concrete evidence of how 
   WinRM misconfigurations or weak credentials could lead to unauthorized command 
   execution.
   
-  Your objective: Successfully authenticate to FinanceCorp's WinRM service and 
+  Your objective: Successfully authenticate to Trailline's WinRM service and 
   demonstrate command execution capabilities. Execute commands to show the security 
   impact of compromised WinRM access.
 
@@ -105,7 +105,7 @@ hints:
       # Using evil-winrm
       evil-winrm -i <target> -u admin -p password123
       *Evil-WinRM* PS > whoami
-      financecorp\admin
+      trailline\admin
       *Evil-WinRM* PS > Get-Content C:\flag.txt
       OCR{...}
       ```

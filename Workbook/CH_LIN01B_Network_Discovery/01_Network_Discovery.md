@@ -1,4 +1,4 @@
-# Orion TechWorks - Network Discovery
+# Trailline - Network Discovery
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-1-7-network-discovery/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Orion TechWorks - Network Discovery** in the platform
+- [ ] Launched **Trailline - Network Discovery** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **30 minutes** · Difficulty: **beginner**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Orion TechWorks, a small IT managed services provider in Boise, Idaho, has
+Trailline, a small IT managed services provider in Boise, Idaho, has
 hired your firm to perform an external network assessment of one of their
 servers. The engagement is limited to a single host on their DMZ.
 

@@ -20,7 +20,7 @@ Make sure you have:
 
 ## Scenario
 
-MediCare Regional Hospital's intrusion detection system has flagged unusual FTP
+Trailline's intrusion detection system has flagged unusual FTP
 activity on the medical records server. FTP transmits credentials in cleartext,
 meaning anyone who captures the network traffic can read usernames and passwords
 directly from the packets. The IDS alert suggests that unauthorized access may
@@ -96,7 +96,7 @@ displayed on the launch page.
     ssh analyst@<target_ip>
     ```
 
-    When prompted, enter the password: `MediCare2024#`. You should land in the `/home/analyst` directory.
+    When prompted, enter the password: `Trailline2024#`. You should land in the `/home/analyst` directory.
 
 ### Step 3: Locate the PCAP File
 

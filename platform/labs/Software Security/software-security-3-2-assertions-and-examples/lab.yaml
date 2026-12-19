@@ -66,7 +66,7 @@ tools:
   - java
 
 scenario: |
-  The Northwind catalogue team keeps breaking the same two things: the echo
+  The Trailline catalogue team keeps breaking the same two things: the echo
   endpoint changes its response shape, and the product list loses a row during
   a merge. They want one small Karate feature that proves the contract for a
   table of inputs and then checks one product by name.
@@ -91,12 +91,12 @@ workbook: "wiki/range/software-security/CH_SWSEC_Karate_API_Testing/02_Assertion
 hostnames:
   - ip_offset: "93"
     hostname: "api.lab"
-    description: "Northwind Training catalogue API (HTTP 8080)"
+    description: "Trailline catalogue API (HTTP 8080)"
 
 topology:
   nodes:
     - id: "api"
-      label: "Northwind Training catalogue API"
+      label: "Trailline catalogue API"
       type: "server"
       ip_offset: "93"
       ports: [8080]

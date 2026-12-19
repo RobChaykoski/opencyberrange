@@ -6,13 +6,13 @@ In Exercise 7.1 you confirmed that LDAP is running on the target. Knowing the se
 
 ## Scenario
 
-You are continuing the FinanceCorp penetration test. Your Nmap scan confirmed that port 389 is open and running OpenLDAP. Before you can enumerate users and groups, you need to determine whether the server requires credentials for LDAP queries. If anonymous binding is permitted, the entire directory may be readable without any authentication; a critical information disclosure finding.
+You are continuing the Trailline penetration test. Your Nmap scan confirmed that port 389 is open and running OpenLDAP. Before you can enumerate users and groups, you need to determine whether the server requires credentials for LDAP queries. If anonymous binding is permitted, the entire directory may be readable without any authentication; a critical information disclosure finding.
 
 ## Your Objectives
 
 - Use ldapsearch to attempt an anonymous bind against the target
 - Understand the difference between authenticated and anonymous LDAP connections
-- Determine whether the FinanceCorp LDAP server permits unauthenticated queries
+- Determine whether the Trailline LDAP server permits unauthenticated queries
 - Capture the flag embedded in the directory data
 
 ---
@@ -49,7 +49,7 @@ The `ldapsearch` command is the primary tool for querying LDAP directories from 
     Replace `<target_ip>` with the target IP shown in the Active Lab View. The command below is the basic shape of an anonymous LDAP query, with the flags explained in the table that follows.
 
     ```bash
-    ldapsearch -x -H ldap://<target_ip> -b "dc=financecorp,dc=local"
+    ldapsearch -x -H ldap://<target_ip> -b "dc=trailline,dc=local"
     ```
 
     The flags control how ldapsearch connects and what it asks for:
@@ -58,7 +58,7 @@ The `ldapsearch` command is the primary tool for querying LDAP directories from 
     |------|---------|
     | `-x` | Use simple authentication instead of SASL (Security Assertion Markup Language). Required for anonymous binds. |
     | `-H ldap://<target_ip>` | Specify the LDAP server URI. The `ldap://` prefix indicates an unencrypted connection on port 389. |
-    | `-b "dc=financecorp,dc=local"` | Set the Base DN; the starting point in the directory tree for the search. |
+    | `-b "dc=trailline,dc=local"` | Set the Base DN; the starting point in the directory tree for the search. |
 
 **Sample successful anonymous bind output:**
 
@@ -66,21 +66,21 @@ The `ldapsearch` command is the primary tool for querying LDAP directories from 
 # extended LDIF
 #
 # LDAPv3
-# base <dc=financecorp,dc=local> with scope subtree
+# base <dc=trailline,dc=local> with scope subtree
 # filter: (objectclass=*)
 # requesting: ALL
 #
 
-# financecorp.local
-dn: dc=financecorp,dc=local
+# trailline.local
+dn: dc=trailline,dc=local
 objectClass: top
 objectClass: dcObject
 objectClass: organization
-o: FinanceCorp
-dc: financecorp
+o: Trailline
+dc: trailline
 
-# Users, financecorp.local
-dn: ou=Users,dc=financecorp,dc=local
+# Users, trailline.local
+dn: ou=Users,dc=trailline,dc=local
 objectClass: organizationalUnit
 ou: Users
 
@@ -117,7 +117,7 @@ Open the platform in your browser and start the exercise environment.
     Run ldapsearch with the `-x` flag and no credentials to test whether the server accepts anonymous connections:
 
     ```bash
-    ldapsearch -x -H ldap://<target_ip> -b "dc=financecorp,dc=local"
+    ldapsearch -x -H ldap://<target_ip> -b "dc=trailline,dc=local"
     ```
 
     The `-x` flag tells ldapsearch to use simple authentication. Because you are not providing a `-D` (bind DN) or `-w` (password) flag, the tool sends an anonymous bind request. If the server accepts anonymous binds, you will see directory entries in the output. If not, you will see an error message.

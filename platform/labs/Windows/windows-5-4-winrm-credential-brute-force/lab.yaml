@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Perform automated brute force attacks against FinanceCorp's WinRM service to test password strength.
+description: Perform automated brute force attacks against Trailline's WinRM service to test password strength.
 scenario: |
-  Your credential testing against FinanceCorp's WinRM service has revealed potential 
+  Your credential testing against Trailline's WinRM service has revealed potential 
   authentication weaknesses. James Mitchell wants to understand if automated brute 
   force attacks could compromise WinRM access, as this represents a significant 
   security risk.
   
   Brute force attacks systematically test many password combinations to discover weak 
-  credentials. FinanceCorp needs to know if their password policies are sufficient 
+  credentials. Trailline needs to know if their password policies are sufficient 
   to resist such attacks on WinRM services.
   
-  Your objective: Perform automated brute force attacks against FinanceCorp's WinRM 
+  Your objective: Perform automated brute force attacks against Trailline's WinRM 
   service. Test password strength and identify if weak passwords can be discovered 
   through systematic credential testing.
 

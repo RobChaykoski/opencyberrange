@@ -182,8 +182,8 @@ Or open in a browser: `http://10.10.{user_id}.10:34567`
 **What you'll see:**
 A professional engineering demo page displaying:
 - SSH Port: **22222**
-- Username: **techstart**
-- Password: **TechStart2024#**
+- Username: **trailline**
+- Password: **Trailline2024#**
 
 This page is styled as an internal engineering testing environment, showing credentials for the test SSH server.
 
@@ -192,10 +192,10 @@ This page is styled as an internal engineering testing environment, showing cred
 Use the credentials from the web page to connect to SSH:
 
 ```bash
-ssh -p 22222 techstart@10.10.{user_id}.10
+ssh -p 22222 trailline@10.10.{user_id}.10
 ```
 
-**When prompted for password, enter:** `TechStart2024#`
+**When prompted for password, enter:** `Trailline2024#`
 
 **After connecting, retrieve the flag:**
 
@@ -340,7 +340,7 @@ Only scanning and not connecting to discovered services.
 **Right:**
 After discovering SSH on port 22222 and obtaining credentials from the web page, connect to it:
 ```bash
-ssh -p 22222 techstart@10.10.{user_id}.10
+ssh -p 22222 trailline@10.10.{user_id}.10
 ```
 
 Then retrieve the flag from the file:

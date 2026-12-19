@@ -23,7 +23,7 @@ solver:
     expect: admin
   - name: Enumerate domain info via rpcclient null session
     command: rpcclient -U '' -N {target.target} -c 'querydominfo' 2>&1
-    expect: FINANCECORP
+    expect: TRAILLINE
   - name: Retrieve flag from SMB server string
     command: smbclient -L //{target.target} -N 2>&1
     expect: OCR{

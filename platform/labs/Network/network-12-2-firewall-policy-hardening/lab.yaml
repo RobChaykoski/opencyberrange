@@ -54,7 +54,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "The Apex contractor situation has escalated. Write source-specific blocks, then build a comprehensive default-deny firewall policy that protects the web server from any source, not just the known bad actor. Learn why rule order determines whether your policy actually works."
+description: "The dev server situation has escalated. Write source-specific blocks, then build a comprehensive default-deny firewall policy that protects the web server from any source, not just the known bad actor. Learn why rule order determines whether your policy actually works."
 
 visibility: course
 week: 12
@@ -73,19 +73,19 @@ flag_service: "firewall"
 flag_command: ["/start.sh"]
 
 scenario: |
-  Two weeks after you locked down the Meridian Health Partners firewall to block
-  unauthorized traffic from Apex Digital Solutions, the situation has escalated.
+  Two weeks after you locked down the Trailline firewall to block
+  unauthorized traffic from the dev server, the situation has escalated.
   James Whitfield (Network Security Lead) called an emergency meeting this morning.
 
-  "Good work blocking the Apex traffic last time. But here is the problem: we
-  only blocked their dev server. If another contractor, a visitor on guest Wi-Fi,
+  "Good work blocking the dev server traffic last time. But here is the problem: we
+  only blocked that host. If another contractor, a visitor on guest Wi-Fi,
   or a compromised internal host starts sending the same kind of traffic, we have
   no protection. We wrote rules targeting one IP address. That is reactive, not
   proactive."
 
   "I need you back on the firewall. This time, I want a proper security policy:
 
-  Phase 1: Block the Apex dev server specifically. Same as before, but I want
+  Phase 1: Block the Trailline dev server specifically. Same as before, but I want
   you to use source-based rules so you understand how they work.
 
   Phase 2: Build a general default-deny policy. Only HTTP and HTTPS should be
@@ -105,12 +105,12 @@ credentials:
   - role: "analyst"
     username: "analyst"
     password: "M3r1d14n_Fw#"  # security-delta: allow credential-like assignment - lab fixture
-    description: "SSH access to the Meridian firewall appliance"
+    description: "SSH access to the Trailline firewall appliance"
 
 hints:
   - text: |
       Start by SSHing into the firewall and running the monitor to observe
-      the current traffic. Just like last time, the Apex dev server is sending
+      the current traffic. Just like last time, the Trailline dev server is sending
       a mix of legitimate and suspicious traffic.
 
       ssh analyst@<firewall_ip>
@@ -118,17 +118,17 @@ hints:
     unlock_after_minutes: 0
 
   - text: |
-      Phase 1: Write source-specific rules to block the Apex dev server.
+      Phase 1: Write source-specific rules to block the Trailline dev server.
       First, find the dev server's IP (it is on your subnet at offset .23).
 
       Block all traffic from that specific source:
-      sudo iptables -A FORWARD -s <apex_dev_ip> -j DROP
+      sudo iptables -A FORWARD -s <trailline_dev_ip> -j DROP
 
       Or be more surgical and only block specific ports from that source:
-      sudo iptables -A FORWARD -s <apex_dev_ip> -p tcp --dport 22 -j DROP
-      sudo iptables -A FORWARD -s <apex_dev_ip> -p tcp --dport 3306 -j DROP
-      sudo iptables -A FORWARD -s <apex_dev_ip> -p tcp --dport 4444 -j DROP
-      sudo iptables -A FORWARD -s <apex_dev_ip> -p tcp --dport 8080 -j DROP
+      sudo iptables -A FORWARD -s <trailline_dev_ip> -p tcp --dport 22 -j DROP
+      sudo iptables -A FORWARD -s <trailline_dev_ip> -p tcp --dport 3306 -j DROP
+      sudo iptables -A FORWARD -s <trailline_dev_ip> -p tcp --dport 4444 -j DROP
+      sudo iptables -A FORWARD -s <trailline_dev_ip> -p tcp --dport 8080 -j DROP
     unlock_after_minutes: 8
 
   - text: |
@@ -174,7 +174,7 @@ hints:
 topology:
   nodes:
     - id: "firewall"
-      label: "Meridian Firewall"
+      label: "Trailline Firewall"
       type: "firewall"
       ip_offset: "10"
       ports: [22]
@@ -182,7 +182,7 @@ topology:
       x: 2
       y: 1
     - id: "devserver"
-      label: "Apex Dev Server"
+      label: "Trailline Dev Server"
       type: "workstation"
       ip_offset: "23"
       ports: [22]
@@ -190,7 +190,7 @@ topology:
       x: 1
       y: 2
     - id: "webserver"
-      label: "Meridian Web Server"
+      label: "Trailline Web Server"
       type: "server"
       ip_offset: "47"
       ports: [80, 443]

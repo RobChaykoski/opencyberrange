@@ -1,4 +1,4 @@
-# Horizon Aerospace - Log Correlation Investigation
+# Trailline - Log Correlation Investigation
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `network-1-2-log-correlation/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Horizon Aerospace - Log Correlation Investigation** in the platform
+- [ ] Launched **Trailline - Log Correlation Investigation** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **60 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Horizon Aerospace, a defense contractor specializing in next-generation avionics,
+Trailline, a defense contractor specializing in next-generation avionics,
 detected anomalous activity on their internal network during a routine SOC review.
 Alerts from multiple sources - the network IDS, the SSH authentication service, and
 the Apache web server - all point to a coordinated intrusion that occurred between

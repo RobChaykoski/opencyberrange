@@ -4,7 +4,7 @@
 # distributed under GPL-2.0-only. Its generated PCAP output is data and is
 # not a derivative work of Scapy.
 """
-Generate a realistic packet capture for the Avalon Biotech traffic analysis lab.
+Generate a realistic packet capture for the Trailline traffic analysis lab.
 
 The PCAP contains:
   - Normal background traffic (DNS lookups, internal HTTP browsing)
@@ -20,7 +20,7 @@ from scapy.all import DNS, DNSQR, IP, TCP, UDP, Ether, Raw, wrpcap
 
 # ── Network topology ─────────────────────────────────────────────────
 WORKSTATION = "10.20.1.105"       # Mark Sullivan's R&D workstation
-INTRANET    = "10.20.1.10"        # Avalon internal web server
+INTRANET    = "10.20.1.10"        # Trailline internal web server
 DNS_SERVER  = "10.20.1.2"         # Internal DNS resolver
 EXTERNAL_C2 = "198.51.100.47"    # Attacker's C2 server (HTTP)
 EXTERNAL_FTP = "203.0.113.22"    # Attacker's FTP server
@@ -48,8 +48,8 @@ def add_pkt(pkt, offset=0.0):
 # ═══════════════════════════════════════════════════════════════════════
 
 # DNS lookups for internal services
-for i, domain in enumerate(["intranet.avalon.local", "mail.avalon.local",
-                              "vpn.avalon.local", "jira.avalon.local"]):
+for i, domain in enumerate(["intranet.trailline.local", "mail.trailline.local",
+                              "vpn.trailline.local", "jira.trailline.local"]):
     add_pkt(
         Ether(src=MAC_WS, dst=MAC_DNS) /
         IP(src=WORKSTATION, dst=DNS_SERVER) /
@@ -89,7 +89,7 @@ for i, page in enumerate(["index.html", "news.html", "research/projects.html",
         Ether(src=MAC_WS, dst=MAC_SRV) /
         IP(src=WORKSTATION, dst=INTRANET) /
         TCP(sport=sport, dport=80, flags="PA", seq=1001+i*1000, ack=5001+i*1000) /
-        Raw(load=f"GET /{page} HTTP/1.1\r\nHost: intranet.avalon.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\nAccept: text/html\r\n\r\n".encode()),
+        Raw(load=f"GET /{page} HTTP/1.1\r\nHost: intranet.trailline.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\nAccept: text/html\r\n\r\n".encode()),
         offset=0.01
     )
     # Response
@@ -97,7 +97,7 @@ for i, page in enumerate(["index.html", "news.html", "research/projects.html",
         Ether(src=MAC_SRV, dst=MAC_WS) /
         IP(src=INTRANET, dst=WORKSTATION) /
         TCP(sport=80, dport=sport, flags="PA", seq=5001+i*1000, ack=1200+i*1000) /
-        Raw(load=f"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nServer: nginx/1.24\r\n\r\n<html><body>Avalon Biotech - {page}</body></html>".encode()),
+        Raw(load=f"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nServer: nginx/1.24\r\n\r\n<html><body>Trailline - {page}</body></html>".encode()),
         offset=0.08
     )
 
@@ -138,7 +138,7 @@ post_request = (
     f"User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n"
     f"Content-Type: application/x-www-form-urlencoded\r\n"
     f"Content-Length: {len(post_body)}\r\n"
-    f"X-Client-ID: avalon-ws-105\r\n"
+    f"X-Client-ID: trailline-ws-105\r\n"
     f"\r\n"
     f"{post_body}"
 )
@@ -300,7 +300,7 @@ for i, (qname, qtype) in enumerate(dns_queries):
 # Phase 5: More normal traffic (cover)
 # ═══════════════════════════════════════════════════════════════════════
 
-for i, domain in enumerate(["calendar.avalon.local", "wiki.avalon.local"]):
+for i, domain in enumerate(["calendar.trailline.local", "wiki.trailline.local"]):
     add_pkt(
         Ether(src=MAC_WS, dst=MAC_DNS) /
         IP(src=WORKSTATION, dst=DNS_SERVER) /
@@ -314,7 +314,7 @@ add_pkt(
     Ether(src=MAC_WS, dst=MAC_SRV) /
     IP(src=WORKSTATION, dst=INTRANET) /
     TCP(sport=50100, dport=80, flags="PA", seq=70000, ack=80000) /
-    Raw(load=b"GET /hr/timesheet.html HTTP/1.1\r\nHost: intranet.avalon.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n\r\n"),
+    Raw(load=b"GET /hr/timesheet.html HTTP/1.1\r\nHost: intranet.trailline.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n\r\n"),
     offset=2.0
 )
 

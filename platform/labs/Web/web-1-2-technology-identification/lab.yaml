@@ -50,9 +50,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Continuing your TechStart assessment, you've discovered directories. Now identify the underlying technologies to understand the attack surface.
+description: Continuing your Trailline assessment, you've discovered directories. Now identify the underlying technologies to understand the attack surface.
 scenario: |
-  Continuing your assessment of TechStart Inc.'s web application, you've successfully 
+  Continuing your assessment of Trailline's web application, you've successfully 
   discovered several directories and files. Sarah Chen wants to understand what 
   technologies are powering their application and whether any known vulnerabilities 
   exist in those technologies.
@@ -94,7 +94,7 @@ hints:
       - **Configuration issues**: Default settings vary by platform
       - **Targeted attacks**: Knowing the stack helps craft specific exploits
 
-      Your goal is to identify all technologies running on the TechStart application.
+      Your goal is to identify all technologies running on the Trailline application.
     unlock_after_minutes: 0
 
   - text: |

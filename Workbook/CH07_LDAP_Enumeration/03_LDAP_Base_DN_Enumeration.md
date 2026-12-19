@@ -2,11 +2,11 @@
 
 ## Before You Begin
 
-In Exercise 7.2 you confirmed that the FinanceCorp LDAP server accepts anonymous binds. You used a Base DN of `dc=financecorp,dc=local` because the lab instructions told you what it was. In a real penetration test, you would not know the Base DN in advance; you would need to discover it yourself. The Root DSE is the mechanism that makes that discovery possible.
+In Exercise 7.2 you confirmed that the Trailline LDAP server accepts anonymous binds. You used a Base DN of `dc=trailline,dc=local` because the lab instructions told you what it was. In a real penetration test, you would not know the Base DN in advance; you would need to discover it yourself. The Root DSE is the mechanism that makes that discovery possible.
 
 ## Scenario
 
-You are continuing the FinanceCorp engagement. You have confirmed that anonymous LDAP queries work against the target. However, your team lead points out that in a real assessment you cannot assume you know the domain name or directory structure. You need to demonstrate that you can discover the Base DN from scratch by querying the Root DSE. Once you have the Base DN, every subsequent query will use it as the starting point for searching the directory tree.
+You are continuing the Trailline engagement. You have confirmed that anonymous LDAP queries work against the target. However, your team lead points out that in a real assessment you cannot assume you know the domain name or directory structure. You need to demonstrate that you can discover the Base DN from scratch by querying the Root DSE. Once you have the Base DN, every subsequent query will use it as the starting point for searching the directory tree.
 
 ## Your Objectives
 
@@ -22,20 +22,20 @@ You are continuing the FinanceCorp engagement. You have confirmed that anonymous
 
 Every LDAP server exposes a special entry called the **Root DSE** (DSA-Specific Entry, where DSA stands for Directory System Agent). The Root DSE sits at the very top of the directory; above all other entries; and it describes the server itself rather than any directory content. It is always accessible, even when the server restricts anonymous access to the rest of the directory.
 
-The Root DSE contains several important attributes. The most critical for enumeration is `namingContexts`, which lists every Base DN the server hosts. A Base DN is the root of a directory partition; the topmost entry from which all other entries descend. For the FinanceCorp domain `financecorp.local`, the Base DN is `dc=financecorp,dc=local`.
+The Root DSE contains several important attributes. The most critical for enumeration is `namingContexts`, which lists every Base DN the server hosts. A Base DN is the root of a directory partition; the topmost entry from which all other entries descend. For the Trailline domain `trailline.local`, the Base DN is `dc=trailline,dc=local`.
 
 Understanding how a domain name maps to a Base DN is straightforward. Each dot-separated component of the domain name becomes a `dc=` (Domain Component) element in the DN, and they are joined with commas:
 
 ```
-financecorp.local  →  dc=financecorp,dc=local
+trailline.local  →  dc=trailline,dc=local
 corp.example.com   →  dc=corp,dc=example,dc=com
 ```
 
-The directory tree below the Base DN is organized into **Organizational Units (OUs)**. OUs are containers that group related objects; much like folders in a file system. The FinanceCorp directory has OUs for Users, Groups, and ServiceAccounts.
+The directory tree below the Base DN is organized into **Organizational Units (OUs)**. OUs are containers that group related objects; much like folders in a file system. The Trailline directory has OUs for Users, Groups, and ServiceAccounts.
 
 ```mermaid
 graph TD
-    A["dc=financecorp,dc=local<br/>(Base DN)"] --> B["ou=Users"]
+    A["dc=trailline,dc=local<br/>(Base DN)"] --> B["ou=Users"]
     A --> C["ou=Groups"]
     A --> D["ou=ServiceAccounts"]
     B --> E["uid=jmitchell"]
@@ -85,11 +85,11 @@ Querying the Root DSE requires a specific combination of ldapsearch flags that d
 dn:
 objectClass: top
 supportedLDAPVersion: 3
-namingContexts: dc=financecorp,dc=local
+namingContexts: dc=trailline,dc=local
 subschemaSubentry: cn=Subschema
 ```
 
-The `namingContexts` line reveals the Base DN: `dc=financecorp,dc=local`. On a real Active Directory server, you might see multiple naming contexts including the domain partition, configuration partition, and schema partition.
+The `namingContexts` line reveals the Base DN: `dc=trailline,dc=local`. On a real Active Directory server, you might see multiple naming contexts including the domain partition, configuration partition, and schema partition.
 
 ---
 
@@ -117,10 +117,10 @@ Open the platform in your browser and start the exercise environment.
 
 ### Step 3: Record the Base DN
 
-From the Root DSE output, identify the value of `namingContexts`. For the FinanceCorp lab, you should see:
+From the Root DSE output, identify the value of `namingContexts`. For the Trailline lab, you should see:
 
 ```
-namingContexts: dc=financecorp,dc=local
+namingContexts: dc=trailline,dc=local
 ```
 
 Write down the Base DN. You will use it as the `-b` parameter in every ldapsearch query from this point forward.
@@ -132,7 +132,7 @@ Write down the Base DN. You will use it as the `-b` parameter in every ldapsearc
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=organizationalUnit)"
     ```
 
@@ -145,7 +145,7 @@ Write down the Base DN. You will use it as the `-b` parameter in every ldapsearc
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=*)"
     ```
 
@@ -153,7 +153,7 @@ Write down the Base DN. You will use it as the `-b` parameter in every ldapsearc
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=*)" | grep "OCR{"
     ```
 
@@ -163,10 +163,10 @@ Review the DNs returned by your search and break them into their component parts
 
 | DN | Meaning |
 |----|---------|
-| `dc=financecorp,dc=local` | The domain root |
-| `ou=Users,dc=financecorp,dc=local` | The Users container under the domain root |
-| `ou=Groups,dc=financecorp,dc=local` | The Groups container under the domain root |
-| `ou=ServiceAccounts,dc=financecorp,dc=local` | The ServiceAccounts container under the domain root |
+| `dc=trailline,dc=local` | The domain root |
+| `ou=Users,dc=trailline,dc=local` | The Users container under the domain root |
+| `ou=Groups,dc=trailline,dc=local` | The Groups container under the domain root |
+| `ou=ServiceAccounts,dc=trailline,dc=local` | The ServiceAccounts container under the domain root |
 
 Recognizing these patterns lets you predict where specific types of objects are stored and write targeted search queries.
 
@@ -222,7 +222,7 @@ The flag appears in the directory data returned by your full-subtree search in `
 
 ??? note "Reveal Answer"
 
-    The Base DN is the required starting point for all LDAP queries. Without it, an attacker cannot construct valid search requests against the directory. Knowing the Base DN also reveals the domain name (financecorp.local), which is useful for Kerberos attacks, DNS enumeration, and crafting phishing emails. The Base DN is the foundation upon which every subsequent enumeration step builds.
+    The Base DN is the required starting point for all LDAP queries. Without it, an attacker cannot construct valid search requests against the directory. Knowing the Base DN also reveals the domain name (trailline.local), which is useful for Kerberos attacks, DNS enumeration, and crafting phishing emails. The Base DN is the foundation upon which every subsequent enumeration step builds.
 
 ---
 
@@ -231,7 +231,7 @@ The flag appears in the directory data returned by your full-subtree search in `
 - The Root DSE is a special LDAP entry that describes the server itself and is accessible without authentication
 - Querying with `-b "" -s base` retrieves the Root DSE instead of normal directory entries
 - The `namingContexts` attribute in the Root DSE reveals the Base DN
-- Domain names map directly to Base DNs: `financecorp.local` becomes `dc=financecorp,dc=local`
+- Domain names map directly to Base DNs: `trailline.local` becomes `dc=trailline,dc=local`
 - OUs organize the directory into logical containers such as Users, Groups, and ServiceAccounts
 - A full-subtree search with `(objectClass=*)` returns every entry, which is how you reach data that the OU-only filter does not show
 - Now that you know the Base DN and directory structure, the next exercise targets user accounts stored under `ou=Users`

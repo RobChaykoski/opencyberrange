@@ -4,7 +4,7 @@
 # distributed under GPL-2.0-only. Its generated PCAP output is data and is
 # not a derivative work of Scapy.
 """
-Generate realistic HTTP session hijacking PCAP for MediCare patient portal.
+Generate realistic HTTP session hijacking PCAP for Trailline patient portal.
 Shows legitimate user session being hijacked by attacker using stolen cookie.
 """
 
@@ -302,7 +302,7 @@ def generate_pcap(output_file):
         base_timestamp + time_offset,
         LEGITIMATE_USER_IP,
         LEGITIMATE_USER_MAC,
-        "portal.medicare.local"
+        "portal.trailline.local"
     ))
 
     # Time: T+1 - User logs in
@@ -326,7 +326,7 @@ def generate_pcap(output_file):
         LEGITIMATE_USER_IP, LEGITIMATE_USER_MAC,
         SERVER_IP, SERVER_MAC,
         sport_login, 80,
-        "POST", "/api/login", "portal.medicare.local",
+        "POST", "/api/login", "portal.trailline.local",
         extra_headers=f"Content-Type: application/x-www-form-urlencoded\r\nContent-Length: {len(login_body)}\r\n"
     ))
 
@@ -361,7 +361,7 @@ def generate_pcap(output_file):
         LEGITIMATE_USER_IP, LEGITIMATE_USER_MAC,
         SERVER_IP, SERVER_MAC,
         sport_login, 80,
-        "GET", "/dashboard", "portal.medicare.local",
+        "GET", "/dashboard", "portal.trailline.local",
         cookie=f"SESSIONID={STOLEN_SESSION_ID}"
     ))
 
@@ -391,7 +391,7 @@ def generate_pcap(output_file):
         LEGITIMATE_USER_IP, LEGITIMATE_USER_MAC,
         SERVER_IP, SERVER_MAC,
         sport_login, 80,
-        "GET", "/appointments", "portal.medicare.local",
+        "GET", "/appointments", "portal.trailline.local",
         cookie=f"SESSIONID={STOLEN_SESSION_ID}"
     ))
 
@@ -444,7 +444,7 @@ def generate_pcap(output_file):
         base_timestamp + time_offset,
         ATTACKER_IP,
         ATTACKER_IP_MAC,
-        "portal.medicare.local"
+        "portal.trailline.local"
     ))
 
     time_offset += 5
@@ -467,7 +467,7 @@ def generate_pcap(output_file):
         ATTACKER_IP, ATTACKER_IP_MAC,
         SERVER_IP, SERVER_MAC,
         sport_attacker, 80,
-        "GET", "/api/medical-records?patient_id=12345", "portal.medicare.local",
+        "GET", "/api/medical-records?patient_id=12345", "portal.trailline.local",
         cookie=f"SESSIONID={STOLEN_SESSION_ID}"
     ))
 
@@ -504,7 +504,7 @@ def generate_pcap(output_file):
         ATTACKER_IP, ATTACKER_IP_MAC,
         SERVER_IP, SERVER_MAC,
         sport_attacker, 80,
-        "GET", "/api/prescriptions", "portal.medicare.local",
+        "GET", "/api/prescriptions", "portal.trailline.local",
         cookie=f"SESSIONID={STOLEN_SESSION_ID}"
     ))
 
@@ -559,7 +559,7 @@ def generate_pcap(output_file):
         other_user, "00:0c:29:ff:ee:dd",
         SERVER_IP, SERVER_MAC,
         sport_other, 80,
-        "POST", "/api/login", "portal.medicare.local",
+        "POST", "/api/login", "portal.trailline.local",
         extra_headers=f"Content-Type: application/x-www-form-urlencoded\r\nContent-Length: {len(other_login_body)}\r\n"
     ))
 
@@ -590,7 +590,7 @@ def generate_pcap(output_file):
         other_user, "00:0c:29:ff:ee:dd",
         SERVER_IP, SERVER_MAC,
         sport_other, 80,
-        "GET", "/dashboard", "portal.medicare.local",
+        "GET", "/dashboard", "portal.trailline.local",
         cookie=f"SESSIONID={other_session}"
     ))
 

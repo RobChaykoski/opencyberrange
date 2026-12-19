@@ -1,4 +1,4 @@
-# Midterm Lab: FinanceCorp Network Enumeration Assessment
+# Midterm Lab: Trailline Network Enumeration Assessment
 
 ## Overview
 

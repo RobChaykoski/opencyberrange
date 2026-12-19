@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/server-alpha
       dockerfile: Dockerfile
-    hostname: titan-alpha
+    hostname: trailline-alpha
     labels:
       ip_offset: "11"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/server-bravo
       dockerfile: Dockerfile
-    hostname: titan-bravo
+    hostname: trailline-bravo
     labels:
       ip_offset: "27"
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
     build:
       context: ./containers/server-charlie
       dockerfile: Dockerfile
-    hostname: titan-charlie
+    hostname: trailline-charlie
     labels:
       ip_offset: "41"
     restart: unless-stopped
@@ -38,7 +38,7 @@ services:
     build:
       context: ./containers/server-delta
       dockerfile: Dockerfile
-    hostname: titan-delta
+    hostname: trailline-delta
     labels:
       ip_offset: "55"
     restart: unless-stopped

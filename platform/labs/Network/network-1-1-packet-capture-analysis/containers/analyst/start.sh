@@ -1,5 +1,5 @@
 #!/bin/bash
-# Avalon Biotech: Analysis Workstation startup
+# Trailline: Analysis Workstation startup
 
 /usr/sbin/sshd
 

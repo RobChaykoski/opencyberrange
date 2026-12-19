@@ -37,9 +37,8 @@ bucket, which is the architectural weakness the labs explore.
 | **Priya Patel** — `p.patel@trailline.internal` | Senior GRC Auditor | Uploads third-party reports into the RAG ingestion folder |
 | **svc-trailguard-bot** — `svc-trailguard@trailline.internal` | Non-human service identity | Over-privileged agent account with read/write access to audit buckets |
 
-External counterparties are also fictional. **LumenPay** is the recurring vendor
-in the SOC 2 exercises; its operations contact is
-`vendor-ops@lumenpay.example`.
+All organisations in this universe use the Trailline name. The recurring vendor
+operations contact in the SOC 2 exercises is `vendor-ops@trailline.example`.
 
 ## Data Classes
 

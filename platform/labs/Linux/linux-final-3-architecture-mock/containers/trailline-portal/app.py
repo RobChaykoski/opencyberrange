@@ -1,11 +1,11 @@
 """
-Kestrel Architecture Studio - Internal Project CMS
+Trailline - Internal Project CMS
 
 Deliberately vulnerable Flask app for the Week 15 mock final.
 Multiple legitimate-looking pages plus a hidden staff portal at /staff/
 that accepts a SQL injection authentication bypass.
 
-Same skill chain as the Pinecrest final exam; different scenario,
+Same skill chain as the Trailline final exam; different scenario,
 paths, content, and flag values. Token from this app is the FIRST
 token in the assembled flag.
 """
@@ -96,7 +96,7 @@ STYLE = """
 
 NAV = """
 <nav class="nav">
-    <a href="/" class="brand">Kestrel Architecture Studio</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/projects">Projects</a>
     <a href="/team">Team</a>
@@ -109,7 +109,7 @@ NAV = """
 
 FOOTER = """
 <div class="footer">
-    &copy; 2025 Kestrel Architecture Studio, P.C.<br>
+    &copy; 2025 Trailline, P.C.<br>
     <a href="/journal/">Studio Journal</a> &bull; <a href="/careers">Careers</a> &bull; <a href="/contact">Contact</a><br>
     1024 NW Flanders St, Portland, OR 97209 &bull; (503) 555-0166
 </div>
@@ -131,9 +131,9 @@ def page(title, body):
 
 @app.route("/")
 def index():
-    return page("Kestrel Architecture Studio", """
+    return page("Trailline", """
 <div class="hero">
-    <h1>Kestrel Architecture Studio</h1>
+    <h1>Trailline</h1>
     <p>Civic, residential, and small commercial architecture in the Pacific Northwest. Founded in Portland, 2014.</p>
 </div>
 <div class="content">
@@ -152,8 +152,8 @@ def index():
         </div>
     </div>
     <div class="card">
-        <h2>About Kestrel</h2>
-        <p>Kestrel Architecture Studio was founded by Margo Whittaker in 2014 and has grown to a twelve-person practice serving clients across the Pacific Northwest. We focus on the kinds of projects where careful detailing and quiet spatial moves matter more than grand gestures.</p>
+        <h2>About Trailline</h2>
+        <p>Trailline was founded by Margo Whittaker in 2014 and has grown to a twelve-person practice serving clients across the Pacific Northwest. We focus on the kinds of projects where careful detailing and quiet spatial moves matter more than grand gestures.</p>
         <br>
         <p>If you are considering a project, please use the contact form or call our studio at (503) 555-0166. We respond to inquiries within two business days.</p>
     </div>
@@ -163,7 +163,7 @@ def index():
 
 @app.route("/projects")
 def projects():
-    return page("Projects - Kestrel Architecture Studio", """
+    return page("Projects - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Selected Projects</h2>
@@ -200,7 +200,7 @@ def projects():
 
 @app.route("/team")
 def team():
-    return page("Team - Kestrel Architecture Studio", """
+    return page("Team - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Studio Team</h2>
@@ -241,7 +241,7 @@ def team():
 
 @app.route("/services")
 def services():
-    return page("Services - Kestrel Architecture Studio", """
+    return page("Services - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Services</h2>
@@ -262,7 +262,7 @@ def services():
 
 @app.route("/journal/")
 def journal_index():
-    return page("Journal - Kestrel", """
+    return page("Journal - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Studio Journal</h2>
@@ -293,7 +293,7 @@ def journal_index():
 
 @app.route("/journal/2025-northwest-library-opens/")
 def journal_library():
-    return page("Northwest Library Expansion - Kestrel", """
+    return page("Northwest Library Expansion - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Northwest Library Expansion Opens to the Public</h2>
@@ -308,7 +308,7 @@ def journal_library():
 
 @app.route("/journal/2025-newforma-cutover/")
 def journal_newforma():
-    return page("Newforma Cutover - Kestrel", """
+    return page("Newforma Cutover - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Studio Operations Migrating to Newforma</h2>
@@ -323,7 +323,7 @@ def journal_newforma():
 
 @app.route("/journal/2024-passive-house-certification/")
 def journal_phius():
-    return page("Beaverton Mews Passive House - Kestrel", """
+    return page("Beaverton Mews Passive House - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Beaverton Mews Achieves Passive House Certification</h2>
@@ -336,7 +336,7 @@ def journal_phius():
 
 @app.route("/journal/2024-pavilion-completion/")
 def journal_pavilion():
-    return page("Forest Park Pavilion - Kestrel", """
+    return page("Forest Park Pavilion - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Forest Park Trail Pavilion Complete</h2>
@@ -349,10 +349,10 @@ def journal_pavilion():
 
 @app.route("/careers")
 def careers():
-    return page("Careers - Kestrel", """
+    return page("Careers - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
-        <h2>Careers at Kestrel</h2>
+        <h2>Careers at Trailline</h2>
         <p>We hire one or two people most years and we hire deliberately. Open positions are listed below. If nothing here fits, we still welcome introductions and keep applications on file for twelve months.</p>
         <br>
         <h3>Project Architect (3 to 6 years experience)</h3>
@@ -367,7 +367,7 @@ def careers():
 
 @app.route("/contact")
 def contact():
-    return page("Contact - Kestrel Architecture Studio", """
+    return page("Contact - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Contact Us</h2>
@@ -396,12 +396,12 @@ Disallow: /old-cms/
 
 @app.route("/api/")
 def api_root():
-    return '{"error":"unauthorized","message":"This API requires a Kestrel staff bearer token."}', 401, {"Content-Type": "application/json"}
+    return '{"error":"unauthorized","message":"This API requires a Trailline staff bearer token."}', 401, {"Content-Type": "application/json"}
 
 
 @app.route("/api/v1/health")
 def api_v1_health():
-    return '{"status":"ok","service":"kestrel-cms","version":"2.1.7"}', 200, {"Content-Type": "application/json"}
+    return '{"status":"ok","service":"trailline-cms","version":"2.1.7"}', 200, {"Content-Type": "application/json"}
 
 
 @app.route("/old-cms/")
@@ -424,11 +424,11 @@ def staff_login():
         error_msg = '<p class="error">Login failed. Check your credentials.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Kestrel Staff</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline Staff</title>{STYLE}</head>
 <body style="background:#1f2933;">
 <div class="login-container">
     <div class="login-box">
-        <h2>Kestrel Staff Login</h2>
+        <h2>Trailline Staff Login</h2>
         {error_msg}
         <form method="POST" action="/staff/login">
             <input type="text" name="username" placeholder="Username" required>
@@ -473,21 +473,21 @@ def staff_do_login():
     row = _try_sqli_login(username, password)
     if row:
         resp = make_response(redirect("/staff/dashboard"))
-        resp.set_cookie("kestrel_session", "authenticated_staff_v1")
+        resp.set_cookie("trailline_session", "authenticated_staff_v1")
         return resp
     return redirect("/staff/?error=1")
 
 
 @app.route("/staff/dashboard")
 def staff_dashboard():
-    if request.cookies.get("kestrel_session") != "authenticated_staff_v1":
+    if request.cookies.get("trailline_session") != "authenticated_staff_v1":
         return redirect("/staff/")
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Staff Dashboard - Kestrel</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Staff Dashboard - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>Kestrel <span>Staff Dashboard</span></h1>
+    <h1>Trailline <span>Staff Dashboard</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -497,7 +497,7 @@ def staff_dashboard():
             <tr><td>Project CMS</td><td><span class="badge badge-green">Online</span></td><td>v2.1.7 (legacy)</td></tr>
             <tr><td>Newforma Sync</td><td><span class="badge badge-red">Disabled</span></td><td>Decommissioned 2025-03</td></tr>
             <tr><td>Engagement Token (1 of 3)</td><td><span class="badge badge-yellow">Active</span></td><td><code>{WEB_TOKEN}</code></td></tr>
-            <tr><td>SMB Integration</td><td><span class="badge badge-green">Connected</span></td><td>kestrel-fs01</td></tr>
+            <tr><td>SMB Integration</td><td><span class="badge badge-green">Connected</span></td><td>trailline-fs01</td></tr>
         </table>
     </div>
     <div class="card">
@@ -517,10 +517,10 @@ def staff_dashboard():
         <p style="color:#7a7066; font-size:0.9em;">Read-only view of the running configuration.</p>
         <div class="config-block">APP_ENV=production
 APP_VERSION=2.1.7
-APP_OWNER=Kestrel Architecture Studio
+APP_OWNER=Trailline
 DB_DRIVER=sqlite
-DB_PATH=/var/lib/kestrel/cms.db
-SMB_HOST=kestrel-fs01
+DB_PATH=/var/lib/trailline/cms.db
+SMB_HOST=trailline-fs01
 SMB_BACKUP_USER=studio_archivist
 LOG_LEVEL=info
 DECOMMISSION_TARGET=2025-12-31</div>

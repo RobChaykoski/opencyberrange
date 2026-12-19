@@ -1,4 +1,4 @@
-"""Northshore Community Arts practice app for the ZAP baseline lab.
+"""Trailline practice app for the ZAP baseline lab.
 
 This is a deliberately imperfect, synthetic target. It has a directory listing,
 missing security headers, an over-sharing cookie, and a reflected search field.
@@ -17,9 +17,9 @@ FILES = Path(__file__).resolve().parent / "files"
 
 LANDING = """<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Northshore Community Arts</title></head>
+<head><meta charset="utf-8"><title>Trailline</title></head>
 <body>
-  <h1>Northshore Community Arts</h1>
+  <h1>Trailline</h1>
   <p>Workshops, exhibitions, and a shared studio calendar for the 2026 season.</p>
   <p>This is a synthetic practice site for the ZAP baseline exercise. It contains
   no real member, donor, or event data.</p>

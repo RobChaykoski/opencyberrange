@@ -1,4 +1,4 @@
-# CryptoVault: Recovery Operation
+# Trailline: Recovery Operation
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-9-2-cryptovault-recovery-operation/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **CryptoVault: Recovery Operation** in the platform
+- [ ] Launched **Trailline: Recovery Operation** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **60 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-CryptoVault Solutions is a cybersecurity consulting firm based in Austin, Texas.
+Trailline is a cybersecurity consulting firm based in Austin, Texas.
 A senior consultant, Marcus Webb, departed the company abruptly two weeks ago.
 His laptop has been reimaged, but his encrypted backups remain on the shared
 analyst workstation.
@@ -117,7 +117,7 @@ Expected: `EMP-4471`
 **Decrypt the correct archive with reconstructed passphrase**
 
 ```bash
-sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.analyst.user}@<target> 'openssl enc -aes-256-cbc -d -pbkdf2 -in /home/mwebb/audit_backup.enc -pass pass:CryptoVault-EMP-4471-2025 2>/dev/null' 2>&1
+sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.analyst.user}@<target> 'openssl enc -aes-256-cbc -d -pbkdf2 -in /home/mwebb/audit_backup.enc -pass pass:Trailline-EMP-4471-2025 2>/dev/null' 2>&1
 ```
 
 Expected: `OCR{`
@@ -148,9 +148,9 @@ employee information.
 The passphrase format from /etc/company-policy/encryption-standard.txt is:
 {Company_Prefix}-{Employee_ID}-{Year}
 Marcus's employee ID is in /home/mwebb/employee-record.txt (EMP-4471).
-The company prefix is CryptoVault. Assemble: CryptoVault-EMP-4471-2025
+The company prefix is Trailline. Assemble: Trailline-EMP-4471-2025
 Then decrypt: openssl enc -aes-256-cbc -d -pbkdf2 -in audit_backup.enc
--out audit.txt -pass pass:CryptoVault-EMP-4471-2025
+-out audit.txt -pass pass:Trailline-EMP-4471-2025
 
 </details>
 

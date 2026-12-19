@@ -8,7 +8,7 @@
 
 ## Scenario
 
-People Security refreshed the Kestrel Ridge badge photos last week. Dana
+People Security refreshed the Trailline badge photos last week. Dana
 Whitfield's profile still points at the old export, and the file is served
 from the intranet with no access control.
 

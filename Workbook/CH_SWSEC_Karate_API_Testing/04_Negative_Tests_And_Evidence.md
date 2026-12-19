@@ -6,7 +6,7 @@
 
 ## Scenario
 
-Northwind's account endpoint is supposed to return only the signed-in user's
+Trailline's account endpoint is supposed to return only the signed-in user's
 account. The analyst account owns account `1001`. Account `1002` belongs to a
 manager and should return `403`.
 
@@ -53,7 +53,7 @@ Create `features/accounts.feature`. It reuses `features/login.feature` from
 Exercise 3.3 so every scenario runs as the authenticated analyst:
 
 ```gherkin
-Feature: Northwind account authorization
+Feature: Trailline account authorization
 
   Background:
     * def auth = karate.callSingle('login.feature')

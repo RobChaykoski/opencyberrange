@@ -14,8 +14,8 @@ RUN mkdir -p /var/run/sshd && \
     ssh-keygen -A
 
 # Create a non-root user for SSH access
-RUN useradd -m -s /bin/bash techstart && \
-    echo "techstart:TechStart2024#" | chpasswd
+RUN useradd -m -s /bin/bash trailline && \
+    echo "trailline:Trailline2024#" | chpasswd
 
 # Create custom sshd_config with port 2222
 # Remove any existing Port lines and add Port 2222
@@ -29,9 +29,9 @@ RUN sed -i '/^Port /d' /etc/ssh/sshd_config && \
     grep "Port 22222" /etc/ssh/sshd_config
 
 # Put the flag in the user's home directory
-RUN echo "OCR{n0n_st4nd4rd}" > /home/techstart/flag.txt && \
-    chown techstart:techstart /home/techstart/flag.txt && \
-    chmod 644 /home/techstart/flag.txt
+RUN echo "OCR{n0n_st4nd4rd}" > /home/trailline/flag.txt && \
+    chown trailline:trailline /home/trailline/flag.txt && \
+    chmod 644 /home/trailline/flag.txt
 
 # Configure Apache to run on port 8080 (non-standard)
 RUN sed -i 's/^Listen 80/Listen 34567/' /etc/apache2/ports.conf && \

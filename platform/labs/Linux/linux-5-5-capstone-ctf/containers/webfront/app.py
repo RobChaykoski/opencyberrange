@@ -1,5 +1,5 @@
 """
-Zenith Global Corp. Customer Tracking Portal
+Trailline. Customer Tracking Portal
 
 A deliberately vulnerable Flask API with an IDOR vulnerability.
 Order #7 contains internal maintenance credentials (SSH creds for appserver).
@@ -15,21 +15,21 @@ app = Flask(__name__)
 # ═══════════════════════════════════════════════════════════════════════
 
 ORDERS = {
-    1: {"id": 1, "customer": "Acme Corp", "status": "delivered", "items": 3,
+    1: {"id": 1, "customer": "Trailline", "status": "delivered", "items": 3,
         "tracking": "ZG-2024-00142", "origin": "Chicago, IL", "destination": "Tokyo, JP"},
-    2: {"id": 2, "customer": "GlobalTech", "status": "in_transit", "items": 12,
+    2: {"id": 2, "customer": "Trailline", "status": "in_transit", "items": 12,
         "tracking": "ZG-2024-00287", "origin": "Los Angeles, CA", "destination": "London, UK"},
-    3: {"id": 3, "customer": "Pacific Trading", "status": "delivered", "items": 7,
+    3: {"id": 3, "customer": "Trailline", "status": "delivered", "items": 7,
         "tracking": "ZG-2024-00391", "origin": "New York, NY", "destination": "Sydney, AU"},
-    4: {"id": 4, "customer": "Northern Logistics", "status": "processing", "items": 1,
+    4: {"id": 4, "customer": "Trailline", "status": "processing", "items": 1,
         "tracking": "ZG-2024-00455", "origin": "Seattle, WA", "destination": "Hamburg, DE"},
-    5: {"id": 5, "customer": "Summit Industries", "status": "delivered", "items": 22,
+    5: {"id": 5, "customer": "Trailline", "status": "delivered", "items": 22,
         "tracking": "ZG-2024-00510", "origin": "Dallas, TX", "destination": "Singapore, SG"},
-    6: {"id": 6, "customer": "Ridgeline LLC", "status": "cancelled", "items": 4,
+    6: {"id": 6, "customer": "Trailline", "status": "cancelled", "items": 4,
         "tracking": "ZG-2024-00603", "origin": "Miami, FL", "destination": "Dubai, AE"},
     7: {"id": 7, "customer": "INTERNAL", "status": "maintenance", "items": 0,
         "internal_notes": "App server maintenance credentials. appuser / Z3n1th_App_2024#. DO NOT EXPOSE TO CUSTOMERS"},
-    8: {"id": 8, "customer": "Atlas Freight", "status": "delivered", "items": 9,
+    8: {"id": 8, "customer": "Trailline", "status": "delivered", "items": 9,
         "tracking": "ZG-2024-00718", "origin": "Boston, MA", "destination": "Mumbai, IN"},
 }
 
@@ -76,7 +76,7 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">ZENITH GLOBAL</a>
+    <a href="/" class="brand">TRAILLINE</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/tracking">Tracking</a>
@@ -85,7 +85,7 @@ NAV = """<nav class="nav">
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 Zenith Global Corp. All rights reserved.<br>
+    &copy; 2024 Trailline. All rights reserved.<br>
     <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a> &bull;
     <a href="/api/docs">Developer API</a><br>
     Chicago, IL &bull; London, UK &bull; Tokyo, JP &bull; Sydney, AU
@@ -96,11 +96,11 @@ FOOTER = """<div class="footer">
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Zenith Global Corp</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>ZENITH GLOBAL</h1>
+    <h1>TRAILLINE</h1>
     <p>Global Logistics &bull; Supply Chain Management &bull; Freight Solutions</p>
 </div>
 <div class="content">
@@ -137,7 +137,7 @@ def index():
     </div>
     <div class="card">
         <h2>Trusted by Global Enterprises</h2>
-        <p>For over 25 years, Zenith Global has connected manufacturers, retailers, and
+        <p>For over 25 years, Trailline has connected manufacturers, retailers, and
         distributors across six continents. Our proprietary tracking platform processes
         over 12,000 shipments monthly with a 99.4%% on-time delivery rate.</p>
     </div>
@@ -150,13 +150,13 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - Zenith Global</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
         <h2>Our Story</h2>
-        <p>Founded in 1998 by Marcus Hale and Lin Wei, Zenith Global began as a small
+        <p>Founded in 1998 by Marcus Hale and Lin Wei, Trailline began as a small
         freight brokerage on Chicago's South Side. Today, we are a multinational logistics
         company with operations in 47 countries and a team of over 2,800 professionals.</p>
         <br>
@@ -187,13 +187,13 @@ def about():
 def tracking():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Tracking - Zenith Global</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Tracking - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
         <h2>Shipment Tracking</h2>
-        <p>Track your shipment using the Zenith Global Tracking API. Enter your
+        <p>Track your shipment using the Trailline Tracking API. Enter your
         tracking number or use our REST API for automated integration.</p>
         <br>
         <p style="color:#8892b0;">API Endpoint: <code style="color:#f0c040;">/api/orders</code></p>
@@ -203,13 +203,13 @@ def tracking():
         <h2>Recent Shipments</h2>
         <table>
             <tr><th>Tracking ID</th><th>Customer</th><th>Route</th><th>Status</th></tr>
-            <tr><td>ZG-2024-00142</td><td>Acme Corp</td><td>Chicago &rarr; Tokyo</td>
+            <tr><td>ZG-2024-00142</td><td>Trailline</td><td>Chicago &rarr; Tokyo</td>
                 <td><span class="badge badge-delivered">Delivered</span></td></tr>
-            <tr><td>ZG-2024-00287</td><td>GlobalTech</td><td>Los Angeles &rarr; London</td>
+            <tr><td>ZG-2024-00287</td><td>Trailline</td><td>Los Angeles &rarr; London</td>
                 <td><span class="badge badge-transit">In Transit</span></td></tr>
-            <tr><td>ZG-2024-00391</td><td>Pacific Trading</td><td>New York &rarr; Sydney</td>
+            <tr><td>ZG-2024-00391</td><td>Trailline</td><td>New York &rarr; Sydney</td>
                 <td><span class="badge badge-delivered">Delivered</span></td></tr>
-            <tr><td>ZG-2024-00455</td><td>Northern Logistics</td><td>Seattle &rarr; Hamburg</td>
+            <tr><td>ZG-2024-00455</td><td>Trailline</td><td>Seattle &rarr; Hamburg</td>
                 <td><span class="badge badge-processing">Processing</span></td></tr>
         </table>
     </div>
@@ -222,7 +222,7 @@ def tracking():
 def contact():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Contact - Zenith Global</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Contact - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
@@ -231,11 +231,11 @@ def contact():
         <p><strong>Global Headquarters:</strong><br>
         233 S Wacker Dr, Suite 4700, Chicago, IL 60606<br>
         Phone: (312) 555-0198<br>
-        Email: info@zenith-global.com</p>
+        Email: info@trailline-global.com</p>
         <br>
-        <p><strong>Sales &amp; Partnerships:</strong> sales@zenith-global.com<br>
-        <strong>Technical Support:</strong> api-support@zenith-global.com<br>
-        <strong>Media Inquiries:</strong> press@zenith-global.com</p>
+        <p><strong>Sales &amp; Partnerships:</strong> sales@trailline-global.com<br>
+        <strong>Technical Support:</strong> api-support@trailline-global.com<br>
+        <strong>Media Inquiries:</strong> press@trailline-global.com</p>
     </div>
     <div class="grid">
         <div class="card">
@@ -255,20 +255,20 @@ def contact():
 @app.route("/privacy")
 def privacy():
     return f"""<!DOCTYPE html>
-<html><head><title>Privacy - Zenith Global</title>{STYLE}</head><body>
+<html><head><title>Privacy - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Privacy Policy</h2><p>Zenith Global Corp is committed to protecting your data.
+<h2>Privacy Policy</h2><p>Trailline is committed to protecting your data.
 We collect only the information necessary to provide our logistics and tracking services.
-For questions about your data, contact privacy@zenith-global.com.</p>
+For questions about your data, contact privacy@trailline-global.com.</p>
 </div></div>{FOOTER}</body></html>"""
 
 
 @app.route("/terms")
 def terms():
     return f"""<!DOCTYPE html>
-<html><head><title>Terms - Zenith Global</title>{STYLE}</head><body>
+<html><head><title>Terms - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Terms of Service</h2><p>Use of the Zenith Global tracking platform and API is subject
+<h2>Terms of Service</h2><p>Use of the Trailline tracking platform and API is subject
 to these terms. By accessing our services, you agree to comply with all applicable
 regulations governing international freight and customs.</p>
 </div></div>{FOOTER}</body></html>"""
@@ -281,16 +281,16 @@ regulations governing international freight and customs.</p>
 @app.route("/api/docs")
 def docs():
     return jsonify({
-        "api": "Zenith Global Tracking API",
+        "api": "Trailline Tracking API",
         "version": "2.1",
         "base_url": "/api",
         "endpoints": {
             "GET /api/orders": "List all customer orders",
             "GET /api/orders/<id>": "Get order details by ID"
         },
-        "authentication": "API key required for production use. Contact api-support@zenith-global.com.",
+        "authentication": "API key required for production use. Contact api-support@trailline-global.com.",
         "rate_limit": "60 requests/minute",
-        "contact": "api-support@zenith-global.com"
+        "contact": "api-support@trailline-global.com"
     })
 
 

@@ -23,8 +23,8 @@ solver:
   - name: Verify target-charlie responds
     command: nmap -sn {target.target-charlie} 2>&1 | grep -c 'Host is up'
     expect: '1'
-  - name: Target-charlie web page contains Vanguard
-    command: curl -s http://{target.target-charlie}/ | grep -q 'Vanguard' && echo yes
+  - name: Target-charlie web page contains Trailline
+    command: curl -s http://{target.target-charlie}/ | grep -q 'Trailline' && echo yes
     expect: 'yes'
   - name: Extract token 1 from target-charlie web page
     command: 'curl -s http://{target.target-charlie}/ | grep -o ''Token: [a-z0-9_]*'' | awk ''{print $2}'''

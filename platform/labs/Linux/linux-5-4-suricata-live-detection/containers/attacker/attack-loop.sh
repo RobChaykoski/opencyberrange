@@ -1,6 +1,6 @@
 #!/bin/sh
 # ──────────────────────────────────────────────────────────────────────
-# Automated attack simulation: Sentinel Defense Corp DMZ
+# Automated attack simulation: Trailline DMZ
 #
 # This script simulates an active threat actor performing automated
 # reconnaissance and exploitation against the DMZ subnet. It sends
@@ -49,17 +49,17 @@ while true; do
     # Uses a distinctive User-Agent string (attacker's tool signature).
     curl -s -m 5 \
         "http://${TARGET}/login?user=admin'--&pass=test" \
-        -H "User-Agent: SentinelBreaker/wr1t3r" \
+        -H "User-Agent: TraillineBreaker/wr1t3r" \
         > /dev/null 2>&1
 
     curl -s -m 5 \
         "http://${TARGET}/admin" \
-        -H "User-Agent: SentinelBreaker/wr1t3r" \
+        -H "User-Agent: TraillineBreaker/wr1t3r" \
         > /dev/null 2>&1
 
     curl -s -m 5 \
         "http://${TARGET}/.env" \
-        -H "User-Agent: SentinelBreaker/wr1t3r" \
+        -H "User-Agent: TraillineBreaker/wr1t3r" \
         > /dev/null 2>&1
 
     sleep 4

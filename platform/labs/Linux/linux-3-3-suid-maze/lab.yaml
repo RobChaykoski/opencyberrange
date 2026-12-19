@@ -1,4 +1,4 @@
-title: Cobalt Systems - SUID Maze
+title: Trailline - SUID Maze
 category: privilege-escalation
 difficulty: intermediate
 estimated_time: 50
@@ -21,7 +21,7 @@ learning_concepts:
   - "local privilege escalation"
   - "misconfiguration analysis"
   - "least privilege"
-  - "cobalt systems - suid maze"
+  - "trailline systems - suid maze"
   - "enumerate suid binaries on the target system"
 competency_tags:
   - "privesc.suid_maze"
@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "A hardened server at Cobalt Systems has five SUID binaries. Three are standard system utilities, one is a harmless decoy, and one is a dangerous misconfiguration. Identify the exploitable binary, escalate to root, and assemble the flag."
+description: "A hardened server at Trailline has five SUID binaries. Three are standard system utilities, one is a harmless decoy, and one is a dangerous misconfiguration. Identify the exploitable binary, escalate to root, and assemble the flag."
 
 randomize_ip_offsets: true
 visibility: course
@@ -61,13 +61,13 @@ week: 7
 flag: "OCR{su1d_m4z3_p01s0n}"
 
 scenario: |
-  Cobalt Systems, a defense contractor headquartered in Arlington, Virginia, has
+  Trailline, a defense contractor headquartered in Arlington, Virginia, has
   engaged your red team for an internal security assessment. Phase 1 concluded with
   your team obtaining SSH credentials for the "analyst" account on one of their
   monitoring servers through a successful social engineering campaign.
 
   Phase 2 focuses on privilege escalation. The analyst account has standard user
-  permissions, but Cobalt's IT department has installed several tools with elevated
+  permissions, but Trailline's IT department has installed several tools with elevated
   permissions across the server. Your objective is to determine which - if any - of
   these tools can be leveraged to escalate to root and recover the system flag.
 
@@ -97,7 +97,7 @@ hints:
       have it; most are harmless - your job is to find the one that is not.
     unlock_after_minutes: 15
   - text: |
-      Look at the file /opt/cobalt/readme.txt for context on which SUID binaries
+      Look at the file /opt/trailline/readme.txt for context on which SUID binaries
       are standard system utilities and which are custom installations. One of the
       five is a well-known GTFOBins candidate. Cross-reference what you find with
       https://gtfobins.github.io/ to identify exploitation techniques.
@@ -133,7 +133,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to cobalt systems - suid maze and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline systems - suid maze and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH access as analyst"

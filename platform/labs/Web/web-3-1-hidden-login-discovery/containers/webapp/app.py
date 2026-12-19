@@ -1,5 +1,5 @@
 """
-NovaTech Solutions. Corporate Web Application
+Trailline. Corporate Web Application
 
 A deliberately vulnerable Flask application for the Hidden Login Discovery lab.
 Contains a hidden staff portal with default credentials and leaked DB config.
@@ -64,7 +64,7 @@ STYLE = """
 
 NAV = """
 <nav class="nav">
-    <a href="/" class="brand">NovaTech Solutions</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/services">Services</a>
@@ -74,7 +74,7 @@ NAV = """
 
 FOOTER = """
 <div class="footer">
-    &copy; 2024 NovaTech Solutions, Inc. All rights reserved.<br>
+    &copy; 2024 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy Policy</a> &bull; <a href="/terms">Terms of Service</a><br>
     Austin, TX &bull; San Francisco, CA &bull; New York, NY
 </div>
@@ -85,11 +85,11 @@ FOOTER = """
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>NovaTech Solutions</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>NovaTech Solutions</h1>
+    <h1>Trailline</h1>
     <p>Enterprise software consulting &bull; Cloud architecture &bull; Digital transformation</p>
 </div>
 <div class="content">
@@ -112,7 +112,7 @@ def index():
     </div>
     <div class="card">
         <h2>Trusted by Industry Leaders</h2>
-        <p>NovaTech has delivered over 200 projects for Fortune 500 clients across
+        <p>Trailline has delivered over 200 projects for Fortune 500 clients across
         healthcare, fintech, and logistics. Our 98%% client retention rate speaks
         for itself.</p>
     </div>
@@ -125,20 +125,19 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - NovaTech Solutions</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
     <div class="card">
-        <h2>About NovaTech</h2>
-        <p>Founded in 2016 by Elena Vasquez and James Chen, NovaTech Solutions began as a
+        <h2>About Trailline</h2>
+        <p>Founded in 2016 by Elena Vasquez and James Chen, Trailline began as a
         two-person consulting shop in Austin, Texas. Eight years later, we're a team of 85
         engineers, designers, and strategists serving clients across three continents.</p>
         <br>
         <p>Our philosophy is simple: build it right the first time. We invest in understanding
         your business before writing a single line of code. This approach has earned us
-        partnerships with companies like MedCore Health Systems, Apex Financial Group, and
-        TransGlobal Logistics.</p>
+        partnerships with organizations around the world.</p>
     </div>
     <div class="card">
         <h2>Leadership</h2>
@@ -156,7 +155,7 @@ def about():
 def services():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Services - NovaTech Solutions</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Services - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
@@ -182,7 +181,7 @@ def services():
 def contact():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Contact - NovaTech Solutions</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Contact - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
@@ -190,8 +189,8 @@ def contact():
         <h2>Get in Touch</h2>
         <p><strong>Headquarters:</strong> 401 Congress Ave, Suite 1200, Austin, TX 78701<br>
         <strong>Phone:</strong> (512) 555-0187<br>
-        <strong>Email:</strong> info@novatech-solutions.com<br>
-        <strong>Sales:</strong> sales@novatech-solutions.com</p>
+        <strong>Email:</strong> info@trailline-solutions.com<br>
+        <strong>Sales:</strong> sales@trailline-solutions.com</p>
         <br>
         <p><strong>San Francisco Office:</strong> 44 Montgomery St, Suite 3800, San Francisco, CA 94104<br>
         <strong>New York Office:</strong> 1 World Trade Center, Floor 72, New York, NY 10007</p>
@@ -244,15 +243,15 @@ def staff_login():
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>NovaTech Staff Portal</title>
+    <title>Trailline Staff Portal</title>
     {STYLE}
 </head>
-<!-- NovaTech Staff Portal v2.1 | Build: h1dd3n-a7f2 | Deployed: 2024-09-15 staging-3 -->
+<!-- Trailline Staff Portal v2.1 | Build: h1dd3n-a7f2 | Deployed: 2024-09-15 staging-3 -->
 <!-- TODO: Remove before production deployment. Devon -->
 <body style="background: #1a1a2e;">
 <div class="login-container">
     <div class="login-box">
-        <h2>NovaTech Staff Portal</h2>
+        <h2>Trailline Staff Portal</h2>
         {error_msg}
         <form method="POST" action="/staff-portal/login">
             <input type="text" name="username" placeholder="Username" required>
@@ -272,7 +271,7 @@ def staff_do_login():
     username = request.form.get("username", "")
     password = request.form.get("password", "")
 
-    if username == "admin" and password == "NovaTech2024#":
+    if username == "admin" and password == "Trailline2024#":
         resp = make_response(redirect("/staff-portal/dashboard"))
         resp.set_cookie("staff_session", "admin_authenticated_v2")
         return resp
@@ -289,10 +288,10 @@ def staff_dashboard():
     # MySQL credentials are "accidentally" shown in the config panel
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Staff Dashboard - NovaTech</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Staff Dashboard - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>NovaTech <span>Staff Dashboard</span></h1>
+    <h1>Trailline <span>Staff Dashboard</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -322,10 +321,10 @@ def staff_dashboard():
         <p style="color: #888; font-size: 0.9em;">Current production environment settings:</p>
         <div class="config-block">APP_ENV=production
 APP_VERSION=3.2.1
-DB_HOST=novatech-db
+DB_HOST=trailline-db
 DB_PORT=3306
-DB_NAME=novatech
-DB_USER=novatech_app
+DB_NAME=trailline
+DB_USER=trailline_app
 DB_PASS=Pr0d_DB_2024#
 REDIS_HOST=localhost
 REDIS_PORT=6379
@@ -355,18 +354,18 @@ def login_redirect():
 @app.route("/privacy")
 def privacy():
     return f"""<!DOCTYPE html>
-<html><head><title>Privacy - NovaTech</title>{STYLE}</head><body>
+<html><head><title>Privacy - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Privacy Policy</h2><p>NovaTech Solutions is committed to protecting your privacy.
+<h2>Privacy Policy</h2><p>Trailline is committed to protecting your privacy.
 This policy outlines how we collect, use, and safeguard your information.</p>
 </div></div>{FOOTER}</body></html>"""
 
 @app.route("/terms")
 def terms():
     return f"""<!DOCTYPE html>
-<html><head><title>Terms - NovaTech</title>{STYLE}</head><body>
+<html><head><title>Terms - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Terms of Service</h2><p>By using NovaTech Solutions services, you agree to the
+<h2>Terms of Service</h2><p>By using Trailline services, you agree to the
 following terms and conditions.</p></div></div>{FOOTER}</body></html>"""
 
 

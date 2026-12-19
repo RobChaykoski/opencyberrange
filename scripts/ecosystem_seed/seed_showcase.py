@@ -247,7 +247,7 @@ def main() -> int:
         "MOODLE_LTI_COURSE_TOOL_NAME", "OpenCyberRange Showcase"
     )
     activity = os.environ.get(
-        "MOODLE_LTI_ACTIVITY_NAME", "Avalon Biotech - Suspicious Traffic Analysis"
+        "MOODLE_LTI_ACTIVITY_NAME", "Trailline - Suspicious Traffic Analysis"
     )
     lab_slug = os.environ.get(
         "MOODLE_LTI_LAB_SLUG", "network-1-1-packet-capture-analysis"

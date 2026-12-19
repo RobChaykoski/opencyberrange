@@ -1,5 +1,5 @@
 #!/bin/bash
-# Cobalt Systems: Monitoring Server startup
+# Trailline: Monitoring Server startup
 
 # Start SSH
 /usr/sbin/sshd

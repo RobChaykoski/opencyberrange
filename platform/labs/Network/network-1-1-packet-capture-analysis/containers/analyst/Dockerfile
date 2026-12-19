@@ -38,7 +38,7 @@ RUN python3 /tmp/generate-pcap.py && \
 
 # ── Case brief for context ──────────────────────────────────────────
 RUN printf '══════════════════════════════════════════════════════════════\n\
-  AVALON BIOTECH. INCIDENT RESPONSE CASE #IR-2024-0305\n\
+  TRAILLINE. INCIDENT RESPONSE CASE #IR-2024-0305\n\
 ══════════════════════════════════════════════════════════════\n\
 \n\
 Subject:     Suspected data exfiltration. R&D department\n\
@@ -66,7 +66,7 @@ OBJECTIVES:\n\
 NETWORK CONTEXT:\n\
   10.20.1.0/24 . R&D department subnet\n\
   10.20.1.2    . Internal DNS resolver\n\
-  10.20.1.10   . Internal web server (intranet.avalon.local)\n\
+  10.20.1.10   . Internal web server (intranet.trailline.local)\n\
   10.20.1.105  . Suspect workstation\n\
   198.51.100.x . External (suspicious)\n\
   203.0.113.x  . External (suspicious)\n\

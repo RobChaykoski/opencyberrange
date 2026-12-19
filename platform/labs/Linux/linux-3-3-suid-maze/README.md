@@ -1,4 +1,4 @@
-# Cobalt Systems: SUID Maze
+# Trailline: SUID Maze
 
 ## Overview
 
@@ -56,10 +56,10 @@ Output includes:
 /usr/local/bin/statusmon  <-- Custom, but not exploitable
 ```
 
-### Step 4: Review the Cobalt Audit Document
+### Step 4: Review the Trailline Audit Document
 
 ```bash
-cat /opt/cobalt/readme.txt
+cat /opt/trailline/readme.txt
 ```
 
 This reveals that `find` was given SUID for "scheduled file audits"; a red flag that it was installed by request rather than by default.
@@ -92,7 +92,7 @@ cat /root/flag.txt
 - **Running statusmon and expecting escalation.** It is a decoy; a simple bash script that prints system stats and exits cleanly.
 - **Overlooking find as exploitable.** Students may see `find` in the SUID list and dismiss it as a normal utility. The key insight is that `find` should never have SUID set.
 - **Forgetting the -p flag.** Without `-p`, bash drops SUID privileges. Using `/bin/sh` (dash on Ubuntu) avoids this, but `-p` ensures it works regardless.
-- **Not reading /opt/cobalt/readme.txt.** The audit document explicitly calls out that `find` was installed with elevated permissions by request, which is the biggest clue.
+- **Not reading /opt/trailline/readme.txt.** The audit document explicitly calls out that `find` was installed with elevated permissions by request, which is the biggest clue.
 
 ## Defensive Recommendations
 

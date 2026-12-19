@@ -51,11 +51,11 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: You're conducting an external penetration test for FinanceCorp. Your initial scan has identified a Windows server on their network. Begin reconnaissance to map the attack surface.
+description: You're conducting an external penetration test for Trailline. Your initial scan has identified a Windows server on their network. Begin reconnaissance to map the attack surface.
 scenario: |
-  You're conducting an external penetration test for FinanceCorp, a mid-sized financial 
+  You're conducting an external penetration test for Trailline, a mid-sized financial 
   services company. Your initial network scan has identified a Windows server on their 
-  perimeter network. FinanceCorp's security team, led by Director of Security James 
+  perimeter network. Trailline's security team, led by Director of Security James 
   Mitchell, wants to understand what services are exposed and assess the security 
   posture of their Windows infrastructure.
   
@@ -63,7 +63,7 @@ scenario: |
   open ports and services. Start with a basic port scan to map the attack surface. 
   This foundational reconnaissance will guide your subsequent assessment activities.
   
-  Note: This is the first phase of your FinanceCorp engagement. Information gathered 
+  Note: This is the first phase of your Trailline engagement. Information gathered 
   here will be crucial for identifying potential entry points and attack vectors.
 
 flag: "OCR{b4s1c_p0rt_sc4n}"
@@ -83,7 +83,7 @@ hints:
       - Port 3389: RDP (Remote Desktop Protocol)
       - Port 135: RPC (Remote Procedure Call)
 
-      Your goal is to discover which ports are open on the FinanceCorp Windows server.
+      Your goal is to discover which ports are open on the Trailline Windows server.
     unlock_after_minutes: 0
 
   - text: |
@@ -127,7 +127,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To scan the FinanceCorp Windows server for SMB, run:
+      To scan the Trailline Windows server for SMB, run:
 
       ```bash
       nmap -p 445 -sV <target>

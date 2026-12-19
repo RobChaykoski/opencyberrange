@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp requires assessment of privilege escalation risks. Check sudo permissions and identify privilege escalation opportunities after SSH authentication.
+description: Trailline requires assessment of privilege escalation risks. Check sudo permissions and identify privilege escalation opportunities after SSH authentication.
 scenario: |
-  Your FinanceCorp penetration test reaches the privilege escalation phase. James
+  Your Trailline penetration test reaches the privilege escalation phase. James
   Mitchell wants you to demonstrate how standard user accounts can escalate to
   administrative privileges.
 
@@ -104,7 +104,7 @@ scenario: |
   - Any user in sudo group has full access
   - Check: `groups` command
 
-  Your objective: Authenticate to FinanceCorp's SSH server, check the user's sudo
+  Your objective: Authenticate to Trailline's SSH server, check the user's sudo
   privileges, and identify privilege escalation opportunities. Use sudo permissions
   to access restricted information.
 
@@ -694,7 +694,7 @@ hints:
       - Files accessed
       - Potential for further exploitation
 
-      **For FinanceCorp assessment:**
+      **For Trailline assessment:**
 
       **After authentication:**
       ```bash
@@ -744,7 +744,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To escalate privileges on FinanceCorp's server:
+      To escalate privileges on Trailline's server:
 
       **Step 1: Authenticate**
       ```bash
@@ -830,7 +830,7 @@ hints:
 
       backup@<target_ip>'s password: [Backup2024#]
 
-      Welcome to FinanceCorp Backup Server
+      Welcome to Trailline Backup Server
       Last login: Thu Jan 3 22:15:44 2025 from 10.10.14.15
 
       backup@fin-backup-01:~$ whoami
@@ -873,7 +873,7 @@ hints:
       backup@fin-backup-01:~$ sudo cat /root/.bash_history
       ls -la
       cd /var/backups
-      tar -czf financecorp-backup-2025-01-03.tar.gz /var/www/html /etc
+      tar -czf trailline-backup-2025-01-03.tar.gz /var/www/html /etc
       mysql -u root -p
       mysqldump -u root -p --all-databases > /root/backups/mysql-backup-2025-01-03.sql
       cat /etc/shadow
@@ -884,7 +884,7 @@ hints:
       cat /root/backup-schedule.txt
 
       backup@fin-backup-01:~$ sudo cat /root/backup-schedule.txt
-      FinanceCorp Backup Schedule
+      Trailline Backup Schedule
       ===========================
 
       Daily Backups (02:00 AM):
@@ -901,15 +901,15 @@ hints:
       - Complete system image
       - Offsite replication
 
-      Backup Location: /var/backups/financecorp/
-      Remote Backup Server: backup-remote.financecorp.local (10.10.10.120)
+      Backup Location: /var/backups/trailline/
+      Remote Backup Server: backup-remote.trailline.local (10.10.10.120)
 
       Retention Policy:
       - Daily: 7 days
       - Weekly: 4 weeks
       - Monthly: 12 months
 
-      Emergency Restore Contact: it@financecorp.local
+      Emergency Restore Contact: it@trailline.local
 
       backup@fin-backup-01:~$ sudo cat /etc/shadow
       root:$6$rounds=4096$saltsaltsal$hashhashhashhashhashhashhashhashhashhashhashhashhashhashhashhashhash:19000:0:99999:7:::
@@ -939,9 +939,9 @@ hints:
       ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDHm83bE/itPqxXzBf3JnRoHVwPZ4Td8biEfmIjqMnuQryUv2YzSc0... root@fin-admin-01
       ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCx9K2mN3pP4qR5sT7vU8wW9xY0ZA1bC... admin@workstation
 
-      backup@fin-backup-01:~$ sudo cat /var/backups/financecorp/latest.info
+      backup@fin-backup-01:~$ sudo cat /var/backups/trailline/latest.info
       Last Backup: 2025-01-04 02:00:15
-      Backup File: financecorp-backup-2025-01-04.tar.gz
+      Backup File: trailline-backup-2025-01-04.tar.gz
       Size: 2.4 GB
       Status: SUCCESS
       Duration: 15m 32s
@@ -1040,10 +1040,10 @@ hints:
 
       **Complete backup intelligence:**
       - Backup schedule and retention
-      - Backup server: 10.10.10.120 (backup-remote.financecorp.local)
+      - Backup server: 10.10.10.120 (backup-remote.trailline.local)
       - Daily backups at 02:00 AM
       - Backup includes MySQL databases (1.8 GB of sensitive data)
-      - Backup location: /var/backups/financecorp/
+      - Backup location: /var/backups/trailline/
 
       **6. Database backups readable (CRITICAL):**
 

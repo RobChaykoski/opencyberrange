@@ -186,14 +186,14 @@ PORT   STATE SERVICE
 |   Supported authentication methods:
 |     password
 |     publickey
-|   TechStart SSH Server - Secure Access Only
+|   Trailline SSH Server - Secure Access Only
 |_  Enumeration flag: <flag>
 ```
 
 **Analysis:**
 - **password**: Password authentication is enabled (allows brute force)
 - **publickey**: Public key authentication is supported
-- **Custom message**: Server identifies as "TechStart SSH Server"
+- **Custom message**: Server identifies as "Trailline SSH Server"
 - **Flag**: `<flag>` appears in the script output!
 
 ### Step 6: Comprehensive SSH Enumeration (Alternative)
@@ -220,7 +220,7 @@ PORT   STATE SERVICE
 |   Supported authentication methods:
 |     password
 |     publickey
-|   TechStart SSH Server - Secure Access Only
+|   Trailline SSH Server - Secure Access Only
 |_  Enumeration flag: <flag>
 | ssh2-enum-algos:
 |   [algorithm information]
@@ -465,7 +465,7 @@ nmap --script=ssh-brute --script-args userdb=users.txt,passdb=passwords.txt <tar
 
 ## Defensive Recommendations
 
-Based on this enumeration, recommendations for TechStart:
+Based on this enumeration, recommendations for Trailline:
 
 1. **Disable Password Authentication**
    - Configure SSH to use only public key authentication
@@ -524,7 +524,7 @@ PORT   STATE SERVICE
 |   Supported authentication methods:
 |     password
 |     publickey
-|   TechStart SSH Server - Secure Access Only
+|   Trailline SSH Server - Secure Access Only
 |_  Enumeration flag: <flag>
 ```
 
@@ -532,7 +532,7 @@ PORT   STATE SERVICE
 - Port 22 is open
 - Service is SSH
 - Authentication: password AND publickey
-- Server identification: TechStart SSH Server
+- Server identification: Trailline SSH Server
 - Custom message present
 - **FLAG FOUND**: <flag>
 
@@ -588,7 +588,7 @@ ls /usr/share/nmap/scripts/ | wc -l
 How many NSE scripts are installed on your Kali system?
 
 ### Exercise 2: Enumerate HTTP Service
-If TechStart also ran a web server, how would you enumerate it with NSE?
+If Trailline also ran a web server, how would you enumerate it with NSE?
 ```bash
 nmap -p 80 --script="http*" <target>
 ```

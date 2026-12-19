@@ -27,7 +27,7 @@
    reveal that no single source does?
 2. Which finding would be most useful to an attacker, and why?
 3. Which finding is the easiest for the defender to fix?
-4. What would you remove from Kestrel Connect before making it public?
+4. What would you remove from Trailline Connect before making it public?
 5. How would you prove the public-repository flag is real without copying
    the secret into your report?
 6. An image passes a visual review but still leaks its location. Which metadata

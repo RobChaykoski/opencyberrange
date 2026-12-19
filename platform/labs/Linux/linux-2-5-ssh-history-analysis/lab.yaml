@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp requires investigation of user command history. Analyze bash history files to discover previously executed commands, credentials, and system activity patterns.
+description: Trailline requires investigation of user command history. Analyze bash history files to discover previously executed commands, credentials, and system activity patterns.
 scenario: |
-  Your FinanceCorp penetration test continues with command history analysis. James
+  Your Trailline penetration test continues with command history analysis. James
   Mitchell wants you to demonstrate the security risks of sensitive information
   in command history files.
 
@@ -89,7 +89,7 @@ scenario: |
   - Network topology revealed through SSH history
   - Administrative procedures documented
 
-  Your objective: Authenticate to FinanceCorp's SSH server and analyze the user's
+  Your objective: Authenticate to Trailline's SSH server and analyze the user's
   command history. Look for sensitive information such as passwords, internal
   system addresses, database credentials, and administrative commands that reveal
   privilege levels and attack opportunities.
@@ -153,7 +153,7 @@ hints:
 
       **2. Database connections:**
       ```bash
-      mysql -h 10.10.10.100 -u dbadmin -p'DbP@ss123' financecorp_db
+      mysql -h 10.10.10.100 -u dbadmin -p'DbP@ss123' trailline_db
       psql postgresql://user:pass@10.10.10.100:5432/database
       mongosh mongodb://admin:pass@10.10.10.100:27017/db
       ```
@@ -324,7 +324,7 @@ hints:
       **MySQL history:**
       ```bash
       $ cat ~/.mysql_history
-      USE financecorp_db;
+      USE trailline_db;
       SELECT * FROM users WHERE username='admin';
       SELECT password FROM users;
       CREATE USER 'newuser'@'localhost' IDENTIFIED BY 'P@ssw0rd123';
@@ -333,7 +333,7 @@ hints:
       **PostgreSQL history:**
       ```bash
       $ cat ~/.psql_history
-      \c financecorp_db
+      \c trailline_db
       SELECT * FROM customers;
       \password admin
       ```
@@ -407,7 +407,7 @@ hints:
       ```bash
       $ grep -E 'mysql|psql' ~/.bash_history
       mysql -h 10.10.10.100 -u webapp -p'W3bAppP@ss'
-      psql -h 10.10.10.100 -U admin -d financecorp
+      psql -h 10.10.10.100 -U admin -d trailline
       ```
 
       **Analysis:**
@@ -420,18 +420,18 @@ hints:
       ```bash
       $ grep -E 'api|token|key' ~/.bash_history
       export API_KEY=FAKE_API_KEY_DO_NOT_USE
-      curl -H "Authorization: Bearer FAKE_TOKEN_DO_NOT_USE" api.financecorp.local
+      curl -H "Authorization: Bearer FAKE_TOKEN_DO_NOT_USE" api.trailline.local
       ```
 
       **Analysis:**
       - API key: FAKE_API_KEY_DO_NOT_USE
       - Bearer token: FAKE_TOKEN_DO_NOT_USE
-      - API endpoint: api.financecorp.local
+      - API endpoint: api.trailline.local
 
       **Step 7: Identify file operations**
       ```bash
       $ grep -E 'wget|curl|scp' ~/.bash_history
-      wget http://internal.financecorp.local/sensitive-data.zip
+      wget http://internal.trailline.local/sensitive-data.zip
       curl -u admin:password http://admin-panel.local/api/users
       ```
 
@@ -489,7 +489,7 @@ hints:
       - Development: 10.10.10.50
       - Database: 10.10.10.100
       - Backup: 10.10.10.110
-      - API: api.financecorp.local
+      - API: api.trailline.local
 
       Privilege Level:
       - sudo access confirmed
@@ -507,7 +507,7 @@ hints:
     unlock_after_minutes: 10
 
   - text: |
-      **Practical bash history analysis for FinanceCorp:**
+      **Practical bash history analysis for Trailline:**
 
       **Step 1: Authenticate**
       ```bash
@@ -685,7 +685,7 @@ hints:
 
       developer@<target_ip>'s password: [DevAccess2024#]
 
-      Welcome to FinanceCorp Development Server
+      Welcome to Trailline Development Server
       Last login: Thu Jan 3 18:24:15 2025 from 10.10.14.12
 
       developer@fin-dev-01:~$ pwd
@@ -704,12 +704,12 @@ hints:
       mysql -h 10.10.10.100 -u devuser -p'DevDB_P@ss2024#'
       ssh developer@10.10.10.50
       sudo systemctl restart apache2
-      cd ~/projects/financecorp-app
+      cd ~/projects/trailline-app
       npm install
       npm run dev
       export API_KEY=FAKE_DEV_API_KEY_DO_NOT_USE
-      curl -H "Authorization: Bearer FAKE_DEV_API_KEY_DO_NOT_USE" https://api-dev.financecorp.local/health
-      psql -h 10.10.10.100 -U developer -d financecorp_dev
+      curl -H "Authorization: Bearer FAKE_DEV_API_KEY_DO_NOT_USE" https://api-dev.trailline.local/health
+      psql -h 10.10.10.100 -U developer -d trailline_dev
       ssh -i ~/.ssh/id_rsa admin@10.10.10.100
       cat /var/www/html/config.php
       grep -r "database" /var/www/html/
@@ -718,14 +718,14 @@ hints:
       sudo -u www-data cat /var/www/html/.env
       export DB_CONNECTION=mysql
       export DB_HOST=10.10.10.100
-      export DB_DATABASE=financecorp_dev
+      export DB_DATABASE=trailline_dev
       export DB_USERNAME=devuser
       export DB_PASSWORD=DevDB_P@ss2024#
-      git clone https://ghp_token_abc123xyz789@github.com/financecorp/internal-tools.git
-      wget http://internal-repo.financecorp.local:8080/tools/deployment-script.sh
+      git clone https://ghp_token_abc123xyz789@github.com/trailline/internal-tools.git
+      wget http://internal-repo.trailline.local:8080/tools/deployment-script.sh
       chmod +x deployment-script.sh
       ./deployment-script.sh --env=development
-      curl -u devops:D3v0ps_P@ss# http://jenkins.financecorp.local:8080/api/json
+      curl -u devops:D3v0ps_P@ss# http://jenkins.trailline.local:8080/api/json
       echo "Deployment completed on $(date)" >> ~/deployment.log
       # Security assessment flag: OCR{...}
       # Note to self: Remove sensitive commands from history before security audit!
@@ -734,7 +734,7 @@ hints:
       cat ~/.ssh/config
       ssh staging@10.10.10.105
       mysql -h 10.10.10.100 -u root -p'R00t_MySQL_2024#'
-      mysqldump -h 10.10.10.100 -u devuser -p'DevDB_P@ss2024#' financecorp_dev > ~/backup-$(date +%Y%m%d).sql
+      mysqldump -h 10.10.10.100 -u devuser -p'DevDB_P@ss2024#' trailline_dev > ~/backup-$(date +%Y%m%d).sql
       ls -la ~/
       cd ~/projects
       git add .
@@ -754,12 +754,12 @@ hints:
       # Security assessment flag: OCR{...}
 
       developer@fin-dev-01:~$ cat ~/.mysql_history
-      USE financecorp_dev;
+      USE trailline_dev;
       SHOW TABLES;
       SELECT * FROM users LIMIT 10;
       SELECT username, email, password_hash FROM users WHERE role='admin';
       CREATE USER 'testuser'@'localhost' IDENTIFIED BY 'T3stU$er123';
-      GRANT ALL PRIVILEGES ON financecorp_dev.* TO 'testuser'@'localhost';
+      GRANT ALL PRIVILEGES ON trailline_dev.* TO 'testuser'@'localhost';
       UPDATE users SET password_hash='$2y$10$abc123...' WHERE username='admin';
       SHOW GRANTS FOR 'devuser'@'%';
       SELECT * FROM financial_transactions ORDER BY created_at DESC LIMIT 100;
@@ -770,11 +770,11 @@ hints:
       # security-delta: allow credential-like assignment - lab fixture
       api_key = "FAKE_DEV_API_KEY_DO_NOT_USE"
       headers = {"Authorization": f"Bearer {api_key}"}
-      response = requests.get("https://api-dev.financecorp.local/users", headers=headers)
+      response = requests.get("https://api-dev.trailline.local/users", headers=headers)
       print(response.json())
       db_password = "DevDB_P@ss2024#"
       import mysql.connector
-      conn = mysql.connector.connect(host="10.10.10.100", user="devuser", password=db_password, database="financecorp_dev")
+      conn = mysql.connector.connect(host="10.10.10.100", user="devuser", password=db_password, database="trailline_dev")
       cursor = conn.cursor()
       cursor.execute("SELECT COUNT(*) FROM users")
       print(cursor.fetchone())
@@ -823,7 +823,7 @@ hints:
 
       **3. GitHub token exposed (CRITICAL):**
       ```bash
-      git clone https://ghp_token_abc123xyz789@github.com/financecorp/internal-tools.git
+      git clone https://ghp_token_abc123xyz789@github.com/trailline/internal-tools.git
       ```
       - GitHub personal access token: ghp_token_abc123xyz789
       - Access to private repositories
@@ -831,10 +831,10 @@ hints:
 
       **4. Jenkins credentials (HIGH):**
       ```bash
-      curl -u devops:D3v0ps_P@ss# http://jenkins.financecorp.local:8080/api/json
+      curl -u devops:D3v0ps_P@ss# http://jenkins.trailline.local:8080/api/json
       ```
       - Jenkins user: devops:D3v0ps_P@ss#
-      - Jenkins server: jenkins.financecorp.local:8080
+      - Jenkins server: jenkins.trailline.local:8080
       - CI/CD system access
 
       **5. Redis password (HIGH):**
@@ -859,9 +859,9 @@ hints:
 
       **From internal URLs:**
       ```
-      api-dev.financecorp.local - Development API
-      jenkins.financecorp.local:8080 - CI/CD
-      internal-repo.financecorp.local:8080 - Internal repository
+      api-dev.trailline.local - Development API
+      jenkins.trailline.local:8080 - CI/CD
+      internal-repo.trailline.local:8080 - Internal repository
       ```
 
       **7. Privilege escalation confirmed (HIGH):**
@@ -914,13 +914,13 @@ hints:
       **Step 2: API exploitation**
       ```bash
       curl -H "Authorization: Bearer FAKE_DEV_API_KEY_DO_NOT_USE" \
-           https://api-dev.financecorp.local/admin/users
+           https://api-dev.trailline.local/admin/users
       ```
 
       **Step 3: Jenkins takeover**
       ```bash
       curl -u devops:D3v0ps_P@ss# \
-           http://jenkins.financecorp.local:8080/script
+           http://jenkins.trailline.local:8080/script
       # Execute groovy scripts = RCE
       ```
 

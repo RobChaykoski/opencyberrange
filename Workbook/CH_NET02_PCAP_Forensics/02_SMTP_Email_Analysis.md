@@ -17,7 +17,7 @@ Make sure you have:
 
 ## Scenario
 
-MediCare Regional Hospital's Data Loss Prevention (DLP) system flagged an
+Trailline's Data Loss Prevention (DLP) system flagged an
 outbound email containing keywords associated with patient data. Email
 exfiltration by insiders is one of the most common data breach vectors ; 
 employees with legitimate access send sensitive data to external accounts,
@@ -88,7 +88,7 @@ displayed on the launch page.
     ssh analyst@<target_ip>
     ```
 
-    When prompted, enter the password: `MediCare2024#`.
+    When prompted, enter the password: `Trailline2024#`.
 
 If you prefer to analyze the file on your local machine, SCP it separately.
 
@@ -142,7 +142,7 @@ If you prefer to analyze the file on your local machine, SCP it separately.
       -T fields -e frame.number -e ip.src -e smtp.req.parameter
     ```
 
-    You should see several `@medicare.local` addresses, which are legitimate internal emails that act as noise you need to filter through.
+    You should see several `@trailline.local` addresses, which are legitimate internal emails that act as noise you need to filter through.
 
 ---
 
@@ -166,10 +166,10 @@ If you prefer to analyze the file on your local machine, SCP it separately.
     ```bash
     tshark -r captures/email-exfiltration.pcap \
       -Y 'smtp.req.command == "RCPT"' \
-      -T fields -e frame.number -e ip.src -e smtp.req.parameter | grep -v medicare.local
+      -T fields -e frame.number -e ip.src -e smtp.req.parameter | grep -v trailline.local
     ```
 
-    The `grep -v medicare.local` filter reveals the one external recipient.
+    The `grep -v trailline.local` filter reveals the one external recipient.
 
 You can also search for known external providers directly.
 
@@ -226,7 +226,7 @@ Summarize what you found before closing the investigation:
 
 - **What data was exposed:** A database export with patient records, record
   counts, and backup credentials granting further database access.
-- **Who sent it:** `dbadmin@medicare.local`: a database administrator with
+- **Who sent it:** `dbadmin@trailline.local`: a database administrator with
   privileged access to patient data.
 - **Where it was going:** `external.contact@protonmail.com`: an external
   address outside the organization's control.
@@ -240,13 +240,13 @@ them out to find the suspicious one?**
 
 ??? note "Reveal Answer"
 
-    By piping the RCPT TO output through `grep -v medicare.local` to exclude
+    By piping the RCPT TO output through `grep -v trailline.local` to exclude
     internal recipients. The only email going to an external address
     (protonmail.com) was the suspicious one. In a real investigation, you would
     also check for emails to personal email services, file sharing domains, and
     newly registered domains.
 
-**2. The email was sent from dbadmin@medicare.local. What makes this sender
+**2. The email was sent from dbadmin@trailline.local. What makes this sender
 particularly concerning?**
 
 ??? note "Reveal Answer"

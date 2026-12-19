@@ -12,7 +12,7 @@ RUN useradd -M -s /bin/false admin && echo "admin:qwerty" | chpasswd
 # Configure Samba
 RUN echo "[global]" > /etc/samba/smb.conf && \
     echo "workgroup = WORKGROUP" >> /etc/samba/smb.conf && \
-    echo "server string = FinanceCorp SMB Server" >> /etc/samba/smb.conf && \
+    echo "server string = Trailline SMB Server" >> /etc/samba/smb.conf && \
     echo "security = user" >> /etc/samba/smb.conf && \
     echo "map to guest = Bad User" >> /etc/samba/smb.conf && \
     echo "[private]" >> /etc/samba/smb.conf && \

@@ -65,7 +65,7 @@ reviewed_at: '2026-11-15'
 review_status: original content; live lab walkthrough pending
 description: Use Metasploit auxiliary scanners to identify exposed services and record them in the workspace database.
 scenario: |-
-  The Northwind training host exposes several legacy services. Your task is to
+  The Trailline training host exposes several legacy services. Your task is to
   build a service inventory with Metasploit auxiliary scanners, not with a single
   blind port scan. The inventory should identify the protocol and the version for
   each reachable service so the next exercise can choose a validation target.

@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "The Kestrel Connect front end ships a small JavaScript bundle. A leftover developer comment still carries a staging token. Review the code like an outside researcher and recover the flag."
+description: "The Trailline Connect front end ships a small JavaScript bundle. A leftover developer comment still carries a staging token. Review the code like an outside researcher and recover the flag."
 visibility: course
 audience: adult
 offline_only: false
@@ -72,7 +72,7 @@ tools:
   - grep
 
 scenario: |
-  Kestrel Connect's dashboard is built from a handful of static files. The
+  Trailline Connect's dashboard is built from a handful of static files. The
   visible pages are deliberately ordinary, but the front end shipped with a
   developer note that was supposed to be removed before launch.
 
@@ -81,7 +81,7 @@ scenario: |
   repository are all fair game.
 
   A second bonus flag is in a reviewed file in this repository:
-  platform/labs/OSINT/_shared/leaks/kestrel-ridge-staging-note.md.
+  platform/labs/OSINT/_shared/leaks/trailline-staging-note.md.
   Read that local file. Do not search GitHub for a real person, employer, or
   unrelated repository. The bonus flag is not required to complete this
   exercise.
@@ -98,12 +98,12 @@ workbook: "wiki/range/osint/CH_OSINT01_OSINT_Foundations/04_The_Developers_Trail
 hostnames:
   - ip_offset: "82"
     hostname: "connect.lab"
-    description: "Kestrel Connect intranet (HTTP 8080)"
+    description: "Trailline Connect intranet (HTTP 8080)"
 
 topology:
   nodes:
     - id: "intranet"
-      label: "Kestrel Connect"
+      label: "Trailline Connect"
       type: "server"
       ip_offset: "82"
       ports: [8080]
@@ -128,7 +128,7 @@ hints:
   - text: |
       The flag is in a block comment near the bottom of app.js. Submit it from
       the exercise panel. For the bonus flag, search the public OpenCyberRange
-      repository for "Kestrel Ridge" or "KR-0421" and read the staging note.
+      repository for "Trailline" or "KR-0421" and read the staging note.
     unlock_after_minutes: 20
 
 test:

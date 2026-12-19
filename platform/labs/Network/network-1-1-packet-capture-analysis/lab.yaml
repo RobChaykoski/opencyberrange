@@ -1,4 +1,4 @@
-title: Avalon Biotech - Suspicious Traffic Analysis
+title: Trailline - Suspicious Traffic Analysis
 category: network-analysis
 difficulty: intermediate
 estimated_time: 60
@@ -19,7 +19,7 @@ learning_concepts:
   - "packet analysis"
   - "protocol analysis"
   - "detection"
-  - "avalon biotech - suspicious traffic analysis"
+  - "trailline biotech - suspicious traffic analysis"
   - "network packet capture using command-line tools (tcpdump,"
 competency_tags:
   - "network_analysis.packet_capture_analysis"
@@ -54,7 +54,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Avalon Biotech suspects an insider is exfiltrating sensitive data. Analyze a packet capture from their network to identify the attack vectors, extract credentials, and trace the data exfiltration chain."
+description: "Trailline suspects an insider is exfiltrating sensitive data. Analyze a packet capture from their network to identify the attack vectors, extract credentials, and trace the data exfiltration chain."
 
 randomize_ip_offsets: true
 visibility: course
@@ -62,7 +62,7 @@ week: 13
 flag: "OCR{p4ck3t_4n4lyz3_3xf1l}"
 
 scenario: |
-  Avalon Biotech, a pharmaceutical research company in San Diego, California, has
+  Trailline, a pharmaceutical research company in San Diego, California, has
   flagged suspicious network activity on their internal network. Their SIEM
   triggered alerts for unusual outbound connections from a workstation in the R&D
   department (10.20.1.105) to multiple external IP addresses over the past 48 hours.
@@ -141,7 +141,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Segment the network, deny unnecessary egress, and alert on scanning, credential failures, and unusual data flows. In this lab, apply that to avalon biotech - suspicious traffic analysis and record the evidence before recommending the fix."
+defensive_takeaways: "Segment the network, deny unnecessary egress, and alert on scanning, credential failures, and unusual data flows. In this lab, apply that to trailline biotech - suspicious traffic analysis and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH to analysis workstation"

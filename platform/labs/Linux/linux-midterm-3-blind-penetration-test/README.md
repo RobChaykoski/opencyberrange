@@ -1,7 +1,7 @@
-# Apex Meridian Group: Blind Penetration Test
+# Trailline: Blind Penetration Test
 
 ## Overview
-Week 9 reinforcement lab. A black-box penetration test against Apex Meridian Group's two-server infrastructure with zero step-by-step guidance.
+Week 9 reinforcement lab. A black-box penetration test against Trailline's two-server infrastructure with zero step-by-step guidance.
 
 **Difficulty:** Advanced
 **Category:** Assessment
@@ -12,7 +12,7 @@ Week 9 reinforcement lab. A black-box penetration test against Apex Meridian Gro
 
 | Host | Role | IP Offset | Services |
 |------|------|-----------|----------|
-| webserver | Apex corporate site with file download | 13 | Flask (HTTP/80) |
+| webserver | Trailline corporate site with file download | 13 | Flask (HTTP/80) |
 | backend | Internal application server | 38 | OpenSSH (22) |
 
 ## Attack Path

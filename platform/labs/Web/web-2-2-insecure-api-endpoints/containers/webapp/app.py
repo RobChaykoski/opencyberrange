@@ -1,4 +1,4 @@
-"""Metro Transit Authority. Public REST API (broken access controls)"""
+"""Trailline. Public REST API (broken access controls)"""
 
 from flask import Flask, jsonify
 
@@ -42,16 +42,16 @@ STYLE = """<style>
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Metro Transit Authority</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 <nav class="nav">
-    <a href="/" class="brand">Metro Transit Authority<span class="badge">API</span></a>
+    <a href="/" class="brand">Trailline<span class="badge">API</span></a>
     <a href="/">Home</a>
     <a href="/developer">Developers</a>
     <a href="/api/docs">API Docs</a>
 </nav>
 <div class="hero">
-    <h1>Metro Transit Authority</h1>
+    <h1>Trailline</h1>
     <p>Public Transit API &bull; Real-Time Arrivals &bull; Route Information</p>
 </div>
 <div class="content">
@@ -85,17 +85,17 @@ def index():
     </div>
 
     <div class="card">
-        <h2>About MTA</h2>
-        <p>The Metro Transit Authority serves the greater metropolitan area with bus, rail,
+        <h2>About Trailline</h2>
+        <p>The Trailline serves the greater metropolitan area with bus, rail,
         and ferry service. Established in 1967, we transport over 142,000 riders daily across
         five routes spanning 85 miles of service area. Our mission is safe, reliable, and
         accessible public transit for all.</p>
     </div>
 </div>
 <div class="footer">
-    &copy; 2024 Metro Transit Authority. A public service agency.<br>
+    &copy; 2024 Trailline. A public service agency.<br>
     <a href="/api/docs">API Documentation</a> &bull;
-    Contact: api-support@metro-transit.gov &bull; (206) 555-0100
+    Contact: api-support@trailline.example &bull; (206) 555-0100
 </div>
 </body></html>"""
 
@@ -104,10 +104,10 @@ def index():
 def developer():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Developers - Metro Transit</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Developers - Trailline</title>{STYLE}</head>
 <body>
 <nav class="nav">
-    <a href="/" class="brand">Metro Transit Authority<span class="badge">API</span></a>
+    <a href="/" class="brand">Trailline<span class="badge">API</span></a>
     <a href="/">Home</a>
     <a href="/developer">Developers</a>
     <a href="/api/docs">API Docs</a>
@@ -121,11 +121,11 @@ def developer():
         <p><strong>Base URL:</strong> <code>/api</code><br>
         <strong>Format:</strong> JSON<br>
         <strong>Rate Limit:</strong> 100 req/min per IP<br>
-        <strong>Support:</strong> api-support@metro-transit.gov</p>
+        <strong>Support:</strong> api-support@trailline.example</p>
     </div>
 </div>
 <div class="footer">
-    &copy; 2024 Metro Transit Authority.<br>
+    &copy; 2024 Trailline.<br>
     <a href="/api/docs">API Documentation</a>
 </div>
 </body></html>"""
@@ -138,7 +138,7 @@ def developer():
 @app.route("/api/docs")
 def docs():
     return jsonify({
-        "api": "Metro Transit Authority. Public API",
+        "api": "Trailline. Public API",
         "version": "2.3.1",
         "base_url": "/api",
         "endpoints": {
@@ -150,7 +150,7 @@ def docs():
         },
         "authentication": "Public endpoints require no authentication.",
         "rate_limit": "100 requests/minute per IP",
-        "contact": "api-support@metro-transit.gov"
+        "contact": "api-support@trailline.example"
     })
 
 
@@ -199,16 +199,16 @@ def alerts():
 def admin_users():
     # BUG: No authentication check. anyone can access admin data
     return jsonify({
-        "admin_panel": "MTA Internal User Management",
+        "admin_panel": "Trailline Internal User Management",
         "assessment_token": "4p1",
         "users": [
-            {"id": 1, "username": "lpark", "role": "admin", "email": "lisa.park@metro-transit.gov",
+            {"id": 1, "username": "lpark", "role": "admin", "email": "lisa.park@trailline.example",
              "last_login": "2024-09-15T08:22:00Z"},
-            {"id": 2, "username": "jnguyen", "role": "operator", "email": "james.nguyen@metro-transit.gov",
+            {"id": 2, "username": "jnguyen", "role": "operator", "email": "james.nguyen@trailline.example",
              "last_login": "2024-09-15T06:45:00Z"},
-            {"id": 3, "username": "api_readonly", "role": "service", "email": "noreply@metro-transit.gov",
+            {"id": 3, "username": "api_readonly", "role": "service", "email": "noreply@trailline.example",
              "api_key": "FAKE_TRANSIT_KEY_DO_NOT_USE"},
-            {"id": 4, "username": "kthompson", "role": "analyst", "email": "karen.thompson@metro-transit.gov",
+            {"id": 4, "username": "kthompson", "role": "analyst", "email": "karen.thompson@trailline.example",
              "last_login": "2024-09-14T16:30:00Z"},
         ]
     })
@@ -229,7 +229,7 @@ def debug():
         "debug_mode": True,
         "debug_token": "br0k3n_acc3ss",
         "environment": "production",
-        "database": "postgresql://mta_app:Tr4ns1t_DB!@db.internal:5432/mta_prod",
+        "database": "postgresql://trailline_app:Tr4ns1t_DB!@db.internal:5432/trailline_prod",
         "redis": "redis://cache.internal:6379/0",
         "flask_secret": "super-secret-key-change-in-prod",
         "build": "2024-09-15T02:30:00Z",

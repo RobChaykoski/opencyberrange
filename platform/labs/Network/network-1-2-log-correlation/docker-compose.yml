@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/analyst
       dockerfile: Dockerfile
-    hostname: horizon-soc
+    hostname: trailline-soc
     labels:
       ip_offset: "29"
     restart: unless-stopped

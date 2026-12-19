@@ -1,4 +1,4 @@
-title: Greystone Manufacturing - SNMP Community Strings
+title: Trailline - SNMP Community Strings
 category: enumeration
 difficulty: beginner
 estimated_time: 35
@@ -20,7 +20,7 @@ learning_concepts:
   - "service enumeration"
   - "protocol identification"
   - "attack surface mapping"
-  - "greystone manufacturing - snmp community strings"
+  - "trailline manufacturing - snmp community strings"
   - "discover snmp services using udp port scanning"
 competency_tags:
   - "enumeration.snmp_community_strings"
@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "An industrial control system gateway at Greystone Manufacturing exposes SNMP with weak community strings. Enumerate system information and discover sensitive data through SNMP walks."
+description: "An industrial control system gateway at Trailline exposes SNMP with weak community strings. Enumerate system information and discover sensitive data through SNMP walks."
 
 randomize_ip_offsets: true
 visibility: course
@@ -61,7 +61,7 @@ week: 3
 flag: "OCR{snmp_w4lk_c0mmun1ty}"
 
 scenario: |
-  Greystone Manufacturing operates a production facility in Pittsburgh,
+  Trailline operates a production facility in Pittsburgh,
   Pennsylvania. Their operational technology (OT) team recently deployed a
   network monitoring gateway to track equipment status across the factory
   floor. The gateway runs SNMP for network management.
@@ -120,12 +120,12 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to greystone manufacturing - snmp community strings and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline manufacturing - snmp community strings and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SNMP port 161 is accessible"
       command: "snmpwalk -v2c -c public -t 5 {target.target} 1.3.6.1.2.1.1.1.0 2>&1 | head -1"
-      expect: "Greystone"
+      expect: "Trailline"
       timeout: 15
 
     - name: "Extract token 1 from sysDescr"

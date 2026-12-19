@@ -1,4 +1,4 @@
-title: Blackrock Dynamics - Hash Relay
+title: Trailline - Hash Relay
 category: privilege-escalation
 difficulty: intermediate
 estimated_time: 50
@@ -21,7 +21,7 @@ learning_concepts:
   - "local privilege escalation"
   - "misconfiguration analysis"
   - "least privilege"
-  - "blackrock dynamics - hash relay"
+  - "trailline dynamics - hash relay"
   - "discover an exposed shadow backup file through"
 competency_tags:
   - "privesc.hash_relay"
@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "An exposed shadow backup on a Blackrock Dynamics server lets you crack a weak password hash, pivot through a credential chain, and capture the flag from the final account."
+description: "An exposed shadow backup on a Trailline server lets you crack a weak password hash, pivot through a credential chain, and capture the flag from the final account."
 
 randomize_ip_offsets: true
 visibility: course
@@ -61,8 +61,7 @@ week: 8
 flag: "OCR{h4sh_r3l4y_ch41n}"
 
 scenario: |
-  Blackrock Dynamics, a defense contractor in Arlington, Virginia, hired your
-  team at Vanguard Offensive Security for an internal penetration test. Phase 1
+  Trailline, a defense contractor in Arlington, Virginia, hired your security team for an internal penetration test. Phase 1
   is complete - your team recovered SSH credentials for a low-privilege operator
   account on one of their internal Linux servers.
 
@@ -95,7 +94,7 @@ hints:
       permissions - a world-readable shadow backup is a serious finding.
     unlock_after_minutes: 15
   - text: |
-      There is a shadow backup at /opt/blackrock/backups/shadow.bak that is
+      There is a shadow backup at /opt/trailline/backups/shadow.bak that is
       world-readable. Extract the engineer user's hash and crack it with john:
       john --wordlist=/usr/share/wordlists/rockyou.txt shadow.bak
       The engineer's password is weak and will crack quickly. Once cracked,
@@ -119,7 +118,7 @@ workbook: "wiki/range/linpt/CH_LIN03B_Privilege_Hashes/04_Hash_Relay/"
 topology:
   nodes:
     - id: "target"
-      label: "Blackrock Server"
+      label: "Trailline Server"
       type: "server"
       ip_offset: "31"
       ports: [22]
@@ -133,7 +132,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to blackrock dynamics - hash relay and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline dynamics - hash relay and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH access as operator"
@@ -142,12 +141,12 @@ test:
       timeout: 15
 
     - name: "Discover exposed shadow backup"
-      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/blackrock/backups/shadow.bak | grep engineer | cut -d: -f1' 2>&1"
+      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/trailline/backups/shadow.bak | grep engineer | cut -d: -f1' 2>&1"
       expect: "engineer"
       timeout: 15
 
     - name: "Read token 1 from backup directory"
-      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/blackrock/backups/assessment_marker.txt' 2>&1"
+      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/trailline/backups/assessment_marker.txt' 2>&1"
       expect: "h4sh_r3l4y"
       timeout: 15
 

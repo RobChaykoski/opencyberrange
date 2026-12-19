@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp requires thorough investigation of accessible files. Navigate directories, search for specific files, and discover information beyond the home directory.
+description: Trailline requires thorough investigation of accessible files. Navigate directories, search for specific files, and discover information beyond the home directory.
 scenario: |
-  Your FinanceCorp penetration test continues with file system exploration. James
+  Your Trailline penetration test continues with file system exploration. James
   Mitchell wants you to demonstrate the risks of improper file permissions and
   sensitive data exposure across the file system.
 
@@ -83,7 +83,7 @@ scenario: |
   - Checking world-readable files
   - Exploring temporary and backup locations
 
-  Your objective: Explore the FinanceCorp server file system, search for accessible
+  Your objective: Explore the Trailline server file system, search for accessible
   files containing sensitive information, and identify configuration or backup files
   that reveal additional intelligence.
 

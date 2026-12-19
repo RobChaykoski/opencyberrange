@@ -98,7 +98,7 @@ def create_http_request(src_ip, dst_ip, src_port, dst_port, method, path, host, 
         http_response += "Content-Length: 156\r\n"
         http_response += "Connection: keep-alive\r\n"
         http_response += "\r\n"
-        http_response += "<html><head><title>MediCare Records</title></head><body><h1>Medical Records System</h1><p>Welcome to the MediCare patient records portal.</p></body></html>"
+        http_response += "<html><head><title>Trailline Records</title></head><body><h1>Medical Records System</h1><p>Welcome to the Trailline patient records portal.</p></body></html>"
     elif method == "POST":
         http_response = "HTTP/1.1 200 OK\r\n"
         http_response += "Server: nginx/1.18.0\r\n"
@@ -174,9 +174,9 @@ def generate_pcap(output_file):
     # 1. DNS Queries (normal traffic)
     print("  [+] Adding DNS queries...")
     packets.extend(create_dns_query(client_ip, dns_server, "www.google.com"))
-    packets.extend(create_dns_query(client_ip, dns_server, "medical.medicare.local"))
+    packets.extend(create_dns_query(client_ip, dns_server, "medical.trailline.local"))
     packets.extend(create_dns_query(client_ip, dns_server, "portal.healthcare.org"))
-    packets.extend(create_dns_query(client_ip, dns_server, "api.medicare.local"))
+    packets.extend(create_dns_query(client_ip, dns_server, "api.trailline.local"))
 
     # 2. HTTPS Traffic (encrypted - students can't see inside)
     print("  [+] Adding HTTPS traffic (encrypted)...")
@@ -188,13 +188,13 @@ def generate_pcap(output_file):
     packets.extend(create_http_request(
         client_ip, http_server,
         random.randint(49152, 65535), 80,
-        "GET", "/", "medical.medicare.local"
+        "GET", "/", "medical.trailline.local"
     ))
 
     packets.extend(create_http_request(
         client_ip, http_server,
         random.randint(49152, 65535), 80,
-        "GET", "/patients", "medical.medicare.local"
+        "GET", "/patients", "medical.trailline.local"
     ))
 
     # 4. THE VULNERABLE HTTP POST - Cleartext credentials with FLAG
@@ -203,7 +203,7 @@ def generate_pcap(output_file):
     packets.extend(create_http_request(
         client_ip, http_server,
         random.randint(49152, 65535), 80,
-        "POST", "/api/login", "medical.medicare.local",
+        "POST", "/api/login", "medical.trailline.local",
         body=credentials_body
     ))
 
@@ -212,11 +212,11 @@ def generate_pcap(output_file):
     packets.extend(create_http_request(
         client_ip, http_server,
         random.randint(49152, 65535), 80,
-        "GET", "/dashboard", "medical.medicare.local"
+        "GET", "/dashboard", "medical.trailline.local"
     ))
 
     # 6. More DNS queries
-    packets.extend(create_dns_query(client_ip, dns_server, "cdn.medicare.local"))
+    packets.extend(create_dns_query(client_ip, dns_server, "cdn.trailline.local"))
 
     # 7. Another HTTPS session (showing secure alternative)
     packets.extend(create_tls_handshake(client_ip, https_server, random.randint(49152, 65535), 443))

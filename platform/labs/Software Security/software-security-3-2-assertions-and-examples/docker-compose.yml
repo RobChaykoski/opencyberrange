@@ -11,7 +11,7 @@ services:
     environment:
       LAB_MODE: "assertions"
       FLAG: "OCR{k4r4t3_m4tch_4nd_t4bl3s}"
-      COMPANY: "Northwind Training API"
+      COMPANY: "Trailline API"
       PORT: "8080"
     read_only: true
     tmpfs:

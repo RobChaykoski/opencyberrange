@@ -51,7 +51,7 @@ Every lab in this chapter follows the same pattern:
 All labs use the same credentials:
 
 - **Username:** `analyst`
-- **Password:** `MediCare2024#`
+- **Password:** `Trailline2024#`
 - **All exercises (2.1-2.5):** `ssh analyst@<target_ip>` on port 22, where `<target_ip>` is the address shown on the launch page. The capture files live under `/home/analyst/captures/`. For 2.1 and 2.2 you can `scp` the PCAP to your local machine if you want to open it in Wireshark.
 
 ---
@@ -89,9 +89,9 @@ graph LR
 
 ---
 
-## The MediCare Scenario Continues
+## The Trailline Scenario Continues
 
-All labs continue the MediCare Regional Hospital scenario from Chapter N1. The
+All labs continue the Trailline scenario from Chapter N1. The
 hospital's security team has captured network traffic related to several incidents.
 Suspicious FTP transfers, email-based data exfiltration, hijacked web sessions,
 covert DNS channels, and a coordinated multi-stage breach have all been recorded in

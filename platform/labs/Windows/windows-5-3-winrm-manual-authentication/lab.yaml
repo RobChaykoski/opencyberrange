@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test WinRM authentication on FinanceCorp's systems using known credentials to assess access controls.
+description: Test WinRM authentication on Trailline's systems using known credentials to assess access controls.
 scenario: |
-  Your enumeration of FinanceCorp's WinRM services has provided configuration 
+  Your enumeration of Trailline's WinRM services has provided configuration 
   information. James Mitchell wants to test authentication security by attempting 
   connections with known credentials.
   
   Testing WinRM authentication helps identify if weak credentials or misconfigurations 
-  allow unauthorized access. FinanceCorp needs to understand if their authentication 
+  allow unauthorized access. Trailline needs to understand if their authentication 
   mechanisms are properly secured.
   
-  Your objective: Test WinRM authentication against FinanceCorp's systems using known 
+  Your objective: Test WinRM authentication against Trailline's systems using known 
   credentials. Attempt manual authentication to assess whether access controls are 
   functioning correctly.
 

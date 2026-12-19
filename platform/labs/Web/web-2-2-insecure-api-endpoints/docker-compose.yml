@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webapp
       dockerfile: Dockerfile
-    hostname: mta-api
+    hostname: trailline-api
     labels:
       ip_offset: "20"
     restart: unless-stopped

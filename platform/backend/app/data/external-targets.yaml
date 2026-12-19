@@ -43,17 +43,17 @@ targets:
   - id: opencyberrange-osint-repository-clue
     lab: osint-2-1-source-code-intelligence
     kind: public_repository_file
-    url: https://raw.githubusercontent.com/RobChaykoski/opencyberrange/main/platform/labs/OSINT/_shared/leaks/kestrel-ridge-staging-note.md
+    url: https://raw.githubusercontent.com/RobChaykoski/opencyberrange/main/platform/labs/OSINT/_shared/leaks/trailline-staging-note.md
     method: GET
     expected_status: 200
     expected_marker: "OCR{gh_st4g1ng_n0t3_l34k}"
     offline_marker: "OCR{gh_st4g1ng_n0t3_l34k}"
     marker_required: true
-    raw_sha256: 9d8f5e52c8d0cb79fe9caf7c3c302e409ca192e81ef7616414af44667812c0d8
-    stable_sha256: 9d8f5e52c8d0cb79fe9caf7c3c302e409ca192e81ef7616414af44667812c0d8
+    raw_sha256: 8c4aadff7addf343aaaa0398023886856e3af2e01ad450422ef048b5d0340e0e
+    stable_sha256: 8c4aadff7addf343aaaa0398023886856e3af2e01ad450422ef048b5d0340e0e
     checked_at: "2026-11-16"
-    offline_mirror: platform/labs/OSINT/_shared/leaks/kestrel-ridge-staging-note.md
-    offline_mirror_sha256: 9d8f5e52c8d0cb79fe9caf7c3c302e409ca192e81ef7616414af44667812c0d8
+    offline_mirror: platform/labs/OSINT/_shared/leaks/trailline-staging-note.md
+    offline_mirror_sha256: 8c4aadff7addf343aaaa0398023886856e3af2e01ad450422ef048b5d0340e0e
     pii: none
     audience: adult
     authorization: >-

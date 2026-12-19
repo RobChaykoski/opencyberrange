@@ -26,7 +26,7 @@ def generate_dns_pcap(output_file):
 
     # Legitimate domains for normal traffic
     legit_domains = [
-        "google.com", "microsoft.com", "office365.com", "medicarehealth.org",
+        "google.com", "microsoft.com", "office365.com", "traillinehealth.org",
         "amazon.com", "cloudflare.com", "adobe.com", "salesforce.com",
         "github.com", "stackoverflow.com", "linkedin.com", "bing.com",
         "windows.com", "apple.com", "zoom.us", "slack.com",

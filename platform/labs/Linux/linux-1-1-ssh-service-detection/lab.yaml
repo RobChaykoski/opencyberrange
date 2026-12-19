@@ -51,9 +51,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: TechStart Inc needs their Linux infrastructure assessed. Begin by detecting SSH services to understand remote access configuration on their servers.
+description: Trailline needs their Linux infrastructure assessed. Begin by detecting SSH services to understand remote access configuration on their servers.
 scenario: |
-  You've been hired by TechStart Inc, a rapidly growing SaaS startup that runs their
+  You've been hired by Trailline, a rapidly growing SaaS startup that runs their
   entire infrastructure on Linux. Sarah Chen, their CTO, is concerned about remote
   access security as they prepare for SOC 2 compliance. SSH is the primary method
   for remote administration of their production servers.
@@ -62,7 +62,7 @@ scenario: |
   Misconfigured or outdated SSH services can provide attackers with unauthorized access
   to critical infrastructure.
 
-  Your objective: Detect SSH services on TechStart's Linux servers. Identify the SSH
+  Your objective: Detect SSH services on Trailline's Linux servers. Identify the SSH
   version and configuration to assess potential security risks.
 
 flag: "OCR{ssh_d3t3ct3d}"
@@ -211,7 +211,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To detect SSH on TechStart's Linux server:
+      To detect SSH on Trailline's Linux server:
 
       **Quick detection:**
       ```bash

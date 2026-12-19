@@ -61,7 +61,7 @@ description: |
   Learn how session hijacking works and why HTTPS is critical.
 
 scenario: |
-  You're a network security analyst at MediCare Regional Hospital's Security Operations Center.
+  You're a network security analyst at Trailline's Security Operations Center.
   Marcus Thompson, the CISO, has escalated a potential session hijacking incident to your team.
   A patient reported seeing their medical records being accessed from an unfamiliar location,
   suggesting someone may have stolen and reused a valid session cookie to impersonate them.
@@ -78,7 +78,7 @@ scenario: |
   **Analyst Workstation Credentials:**
   - Host: 10.10.{user_id}.10
   - Username: analyst
-  - Password: MediCare2024#
+  - Password: Trailline2024#
   - PCAP Location: /home/analyst/captures/session-hijack.pcap
 
 flag: "OCR{s3ss10n_c00k13_st0l3n}"
@@ -170,7 +170,7 @@ hints:
   - text: |
       **Focusing on the SESSIONID Cookie** - Narrowing your search:
 
-      **Target cookie:** SESSIONID for the MediCare patient portal
+      **Target cookie:** SESSIONID for the Trailline patient portal
 
       **Step-by-step analysis with tshark:**
       ```bash
@@ -205,7 +205,7 @@ hints:
       **1. SSH to the analyst workstation:**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      Password: MediCare2024#
+      Password: Trailline2024#
       ```
 
       **2. Navigate to the captures directory:**
@@ -252,12 +252,12 @@ connection:
   type: ssh
   credentials:
     username: analyst
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
   port: 22
 
 files:
   - path: /home/analyst/captures/session-hijack.pcap
-    description: Network capture from MediCare patient portal server
+    description: Network capture from Trailline patient portal server
 
 tags:
   - http
@@ -278,7 +278,7 @@ workbook: "wiki/range/netfor/CH_NET02_PCAP_Forensics/03_HTTP_Session_Hijacking/"
 
 credentials:
   - username: "analyst"
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "analyst"
     description: "Analyst workstation SSH credentials"
 

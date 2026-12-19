@@ -61,7 +61,7 @@ description: |
   Learn to identify attack stages, extract indicators of compromise, and reconstruct attack timelines.
 
 scenario: |
-  Marcus Thompson, MediCare Health Systems' Security Analyst, has been called in to
+  Marcus Thompson, Trailline's Security Analyst, has been called in to
   investigate a major security incident. The Security Operations Center detected
   suspicious outbound traffic from the patient records department late Friday evening.
 
@@ -84,11 +84,11 @@ scenario: |
 
   This is a sophisticated targeted attack on a healthcare organization. The attackers
   knew exactly what they were after - patient records are valuable on the dark web.
-  MediCare needs your expertise to understand what happened and prevent future attacks.
+  Trailline needs your expertise to understand what happened and prevent future attacks.
 
   **Credentials**
 
-  - Analyst Workstation SSH: `analyst` / `MediCare2024#`
+  - Analyst Workstation SSH: `analyst` / `Trailline2024#`
 
 flag: "OCR{full_4tt4ck_ch41n_m4pp3d}"
 
@@ -247,7 +247,7 @@ connection:
   type: ssh
   credentials:
     username: analyst
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
   port: 22
 
 files:
@@ -278,7 +278,7 @@ workbook: "wiki/range/netfor/CH_NET02_PCAP_Forensics/05_Attack_Chain_Analysis/"
 
 credentials:
   - username: "analyst"
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "analyst"
     description: "Analyst workstation SSH credentials"
 

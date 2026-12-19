@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test RDP authentication on FinanceCorp's systems using known credentials to assess access controls.
+description: Test RDP authentication on Trailline's systems using known credentials to assess access controls.
 scenario: |
-  Your enumeration of FinanceCorp's RDP services has provided version and capability 
+  Your enumeration of Trailline's RDP services has provided version and capability 
   information. James Mitchell wants to test authentication security by attempting 
   connections with known credentials.
   
   Testing RDP authentication helps identify if weak credentials or misconfigurations 
-  allow unauthorized access. FinanceCorp needs to understand if their authentication 
+  allow unauthorized access. Trailline needs to understand if their authentication 
   mechanisms are properly secured.
   
-  Your objective: Test RDP authentication against FinanceCorp's systems using known 
+  Your objective: Test RDP authentication against Trailline's systems using known 
   credentials. Attempt manual connections to assess whether authentication controls 
   are functioning correctly.
 
@@ -103,7 +103,7 @@ hints:
       sitting at the computer - they can open applications, browse files, access the
       clipboard, and interact with the GUI.
 
-      In this lab, you will connect to the FinanceCorp system using known credentials
+      In this lab, you will connect to the Trailline system using known credentials
       and a graphical RDP client to demonstrate unauthorized access.
     unlock_after_minutes: 0
 

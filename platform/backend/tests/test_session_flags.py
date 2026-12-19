@@ -116,7 +116,7 @@ def test_session_flag_env_without_shared_hash_is_noop():
 def test_flag_render_plan_reads_the_lab_contract():
     plan = _flag_render_plan("linux-1-4-non-standard-port-discovery")
     assert plan is not None
-    assert plan["path"] == "/home/techstart/flag.txt"
+    assert plan["path"] == "/home/trailline/flag.txt"
     assert plan["service"] == "target"
     assert plan["command"] == ["/start.sh"]
 

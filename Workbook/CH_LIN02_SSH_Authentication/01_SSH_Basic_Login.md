@@ -9,7 +9,7 @@
 
 ## Scenario
 
-You are conducting a penetration test for **FinanceCorp**, a mid-size financial services company. Your point of contact is **James Mitchell**, the IT Director. During the previous engagement phase, your team obtained a set of credentials through open-source intelligence gathering: `financecorp:Welcome2024#`. James has authorized you to test whether these credentials provide access to any of the company's Linux servers.
+You are conducting a penetration test for **Trailline**, a mid-size financial services company. Your point of contact is **James Mitchell**, the IT Director. During the previous engagement phase, your team obtained a set of credentials through open-source intelligence gathering: `trailline:Welcome2024#`. James has authorized you to test whether these credentials provide access to any of the company's Linux servers.
 
 Your first objective is to authenticate to the target system using Secure Shell (SSH) and determine what information the server reveals upon login.
 
@@ -61,7 +61,7 @@ ssh <username>@<target_ip>
 **Sample connection:**
 
 ```bash
-ssh financecorp@10.10.10.5
+ssh trailline@10.10.10.5
 ```
 
 After running the command, SSH prompts for a password. Type the password (characters will not appear on screen) and press Enter. A successful login displays the MOTD followed by a shell prompt.
@@ -82,7 +82,7 @@ Navigate to **Exercises** then **Linux** then **Level 2**. Locate Exercise L2.1,
     Open your terminal and initiate an SSH connection using the provided credentials. Replace `<target_ip>` with the address shown on the lab panel.
 
     ```bash
-    ssh financecorp@<target_ip>
+    ssh trailline@<target_ip>
     ```
 
     If prompted to verify the host key, type `yes` and press Enter. When prompted for the password, type the credential below. The password will not echo to the screen; press Enter after typing it.
@@ -99,7 +99,7 @@ Upon successful authentication, the server displays its MOTD banner before the s
 
 ```
 *********************************************
-*  Welcome to FinanceCorp Production Server *
+*  Welcome to Trailline Production Server *
 *  Ubuntu 22.04 LTS - Financial Services    *
 *  Hostname: fc-prod-web01                  *
 *                                           *
@@ -143,7 +143,7 @@ Do not skip past the banner. Every line contains information relevant to your en
     Check the last login record displayed by SSH:
 
     ```
-    last -1 financecorp
+    last -1 trailline
     ```
 
     Each of these commands confirms or supplements the details the MOTD already disclosed. The kernel version from `uname -a` is particularly valuable; kernel exploits are a common privilege escalation path.

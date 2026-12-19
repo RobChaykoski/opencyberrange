@@ -6,7 +6,7 @@ Over the past three labs (2.5-2.7), you performed null session enumeration one c
 
 ## Scenario
 
-You are completing the SMB enumeration phase of the FinanceCorp penetration test. James Mitchell has requested a thorough enumeration report covering all information that can be gathered through null session connections. You need to produce a single, thorough pass that covers users, shares, groups, and password policies; the kind of output you would attach to a real engagement report.
+You are completing the SMB enumeration phase of the Trailline penetration test. James Mitchell has requested a thorough enumeration report covering all information that can be gathered through null session connections. You need to produce a single, thorough pass that covers users, shares, groups, and password policies; the kind of output you would attach to a real engagement report.
 
 ## Your Objectives
 
@@ -108,7 +108,7 @@ Open the platform and start the exercise environment. Navigate to Exercise 2.8, 
 
 ### Step 3: Parse the Output Section by Section
 
-**Target information.** Confirms the target IP, domain, and workgroup. You should see workgroup **FINANCECORP** and NetBIOS name **WIN-DC01**.
+**Target information.** Confirms the target IP, domain, and workgroup. You should see workgroup **TRAILLINE** and NetBIOS name **WIN-DC01**.
 
 **OS information.** Displays the server string and OS details. Read carefully; the flag may appear here.
 

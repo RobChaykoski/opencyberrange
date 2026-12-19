@@ -10,7 +10,7 @@ All analysis is performed via `tshark` over SSH. There is no Wireshark GUI avail
 
 ## Scenario
 
-MediCare's network monitoring system flagged a spike in DNS query volume from a billing department workstation. The alert triggered at 3:00 AM; well outside normal business hours for the billing department.
+Trailline's network monitoring system flagged a spike in DNS query volume from a billing department workstation. The alert triggered at 3:00 AM; well outside normal business hours for the billing department.
 
 DNS queries normally fly under the radar because firewalls never block them; every host on every network needs DNS to function. Marcus, the senior analyst, suspects DNS tunneling; a technique where attackers encode stolen data into DNS subdomain queries and send them to an attacker-controlled domain. The queries look legitimate on the surface, but the subdomains carry chunks of encoded information.
 
@@ -68,7 +68,7 @@ Start the lab environment from the SWOCTS Cyber Range launcher. Wait for the con
 ### Step 2: SSH into the Container
 
 !!! kali "Connect to the analysis container"
-    Run this from your Kali terminal. Replace `<target_ip>` with the address shown on the launch page. When prompted, enter the password `MediCare2024#`.
+    Run this from your Kali terminal. Replace `<target_ip>` with the address shown on the launch page. When prompted, enter the password `Trailline2024#`.
 
     ```bash
     ssh analyst@<target_ip>
@@ -208,7 +208,7 @@ The four-stage pipeline is the core technique for this exercise. Each tool handl
 
 ### Step 9: Read the Decoded Output
 
-The decoded output reveals patient records containing names, Social Security numbers, dates of birth, and medical diagnoses. These are Protected Health Information (PHI) from MediCare's billing system. The records include fields such as patient name, SSN, date of birth, diagnosis code, and treating physician.
+The decoded output reveals patient records containing names, Social Security numbers, dates of birth, and medical diagnoses. These are Protected Health Information (PHI) from Trailline's billing system. The records include fields such as patient name, SSN, date of birth, diagnosis code, and treating physician.
 
 The decoded text is the data that was exfiltrated from the billing workstation. The attacker's tool read the patient database, hex-encoded the contents, and sent each chunk out as a DNS query to `data-exfil.tk`. On the other end, the attacker's DNS server collected the queries and reassembled the data.
 

@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/portal
       dockerfile: Dockerfile
-    hostname: pinnacle-web
+    hostname: trailline-web
     labels:
       ip_offset: "17"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/docserver
       dockerfile: Dockerfile
-    hostname: pinnacle-docs
+    hostname: trailline-docs
     labels:
       ip_offset: "43"
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
     build:
       context: ./containers/casemgmt
       dockerfile: Dockerfile
-    hostname: pinnacle-case
+    hostname: trailline-case
     labels:
       ip_offset: "89"
     restart: unless-stopped

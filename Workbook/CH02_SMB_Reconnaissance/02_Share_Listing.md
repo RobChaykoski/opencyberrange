@@ -8,7 +8,7 @@ Your RangeBox desktop must be running and your terminal open (direct VPN access 
 
 ## Scenario
 
-Your connection test to FinanceCorp's SMB service was successful. James Mitchell, the engagement lead, wants to know what shares are available and whether any sensitive information might be exposed through improperly configured shares. Your task is to produce a complete inventory of every share on the target and assess what each one might contain based on its name and type.
+Your connection test to Trailline's SMB service was successful. James Mitchell, the engagement lead, wants to know what shares are available and whether any sensitive information might be exposed through improperly configured shares. Your task is to produce a complete inventory of every share on the target and assess what each one might contain based on its name and type.
 
 ## Your Objectives
 

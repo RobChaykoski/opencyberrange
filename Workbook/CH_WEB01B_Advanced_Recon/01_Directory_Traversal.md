@@ -1,4 +1,4 @@
-# Pinnacle Cloud - Directory Traversal
+# Trailline - Directory Traversal
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `web-1-7-directory-traversal/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Pinnacle Cloud - Directory Traversal** in the platform
+- [ ] Launched **Trailline - Directory Traversal** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **35 minutes** · Difficulty: **beginner**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Pinnacle Cloud Services runs a customer documentation portal where clients
+Trailline runs a customer documentation portal where clients
 can download product guides, API references, and release notes. The portal
 was built quickly by a junior developer and went live without a security
 review.

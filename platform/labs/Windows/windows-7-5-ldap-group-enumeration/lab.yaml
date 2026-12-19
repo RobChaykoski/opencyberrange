@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Enumerate groups and memberships on FinanceCorp's Active Directory to understand privilege structure.
+description: Enumerate groups and memberships on Trailline's Active Directory to understand privilege structure.
 scenario: |
-  Your user enumeration of FinanceCorp's Active Directory has revealed numerous user 
+  Your user enumeration of Trailline's Active Directory has revealed numerous user 
   accounts. James Mitchell wants to understand the group structure and memberships, 
   as this information helps identify high-privilege accounts and potential attack 
   paths.
   
   Group enumeration provides insight into privilege structure and helps identify 
-  accounts with elevated permissions. FinanceCorp needs to know if this information 
+  accounts with elevated permissions. Trailline needs to know if this information 
   is exposed through LDAP.
   
-  Your objective: Enumerate groups and group memberships on FinanceCorp's Active 
+  Your objective: Enumerate groups and group memberships on Trailline's Active 
   Directory. Document group structures and identify high-privilege groups and their 
   members.
 
@@ -105,7 +105,7 @@ hints:
       ### Group Structure in a Typical Directory
 
       ```
-      dc=financecorp,dc=local
+      dc=trailline,dc=local
         ou=Groups
           cn=admins          (posixGroup, gidNumber=1000)
             memberUid: jmitchell
@@ -116,7 +116,7 @@ hints:
           cn=finance         (posixGroup, gidNumber=1002)
             memberUid: accountant1
           cn=IT              (groupOfNames)
-            member: cn=James Mitchell,ou=Users,dc=financecorp,dc=local
+            member: cn=James Mitchell,ou=Users,dc=trailline,dc=local
       ```
 
       ### The Intelligence Value of Groups
@@ -170,7 +170,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" \
         cn gidNumber memberUid description
       ```
@@ -182,7 +182,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=groupOfNames)" \
         cn member description
       ```
@@ -196,7 +196,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "ou=Groups,dc=financecorp,dc=local" \
+        -b "ou=Groups,dc=trailline,dc=local" \
         "(objectClass=*)"
       ```
 
@@ -211,7 +211,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(|(objectClass=posixGroup)(objectClass=groupOfNames)(objectClass=groupOfUniqueNames))" \
         objectClass cn
       ```
@@ -222,7 +222,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" \
         cn gidNumber memberUid
       ```
@@ -230,13 +230,13 @@ hints:
       Example output:
 
       ```
-      dn: cn=admins,ou=Groups,dc=financecorp,dc=local
+      dn: cn=admins,ou=Groups,dc=trailline,dc=local
       cn: admins
       gidNumber: 1000
       memberUid: jmitchell
       memberUid: admin
 
-      dn: cn=developers,ou=Groups,dc=financecorp,dc=local
+      dn: cn=developers,ou=Groups,dc=trailline,dc=local
       cn: developers
       gidNumber: 1001
       memberUid: schen
@@ -250,13 +250,13 @@ hints:
       ```bash
       # Groups with "admin" in the name
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(&(objectClass=posixGroup)(cn=*admin*))" \
         cn memberUid
 
       # Groups with "root" or "sudo" in the name
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(|(cn=*root*)(cn=*sudo*)(cn=*admin*)(cn=*wheel*))" \
         cn memberUid
       ```
@@ -267,7 +267,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(memberUid=jmitchell)" cn
       ```
 
@@ -275,8 +275,8 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
-        "(member=cn=James Mitchell,ou=Users,dc=financecorp,dc=local)" cn
+        -b "dc=trailline,dc=local" \
+        "(member=cn=James Mitchell,ou=Users,dc=trailline,dc=local)" cn
       ```
 
       ### Strategy 5: Count Group Members
@@ -285,7 +285,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" memberUid \
         | grep "^memberUid:" | sort | uniq -c | sort -rn
       ```
@@ -315,7 +315,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" -s one dn
+        -b "dc=trailline,dc=local" -s one dn
       ```
 
       Look for an OU named `Groups`, `Group`, or similar.
@@ -324,7 +324,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" \
         cn gidNumber memberUid description
       ```
@@ -335,7 +335,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=groupOfNames)" \
         cn member description
       ```
@@ -348,7 +348,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(&(|(objectClass=posixGroup)(objectClass=groupOfNames))(|(cn=*admin*)(cn=*sudo*)(cn=*root*)))" \
         cn memberUid member
       ```
@@ -359,7 +359,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(memberUid=admin)" cn
       ```
 
@@ -369,7 +369,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(|(objectClass=posixGroup)(objectClass=groupOfNames))" \
         | grep -i "OCR{"
       ```
@@ -378,7 +378,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=*)" | grep -i "OCR{"
       ```
 
@@ -391,7 +391,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" \
         cn gidNumber memberUid description
       ```
@@ -400,7 +400,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=groupOfNames)" \
         cn member description
       ```
@@ -409,7 +409,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(|(objectClass=posixGroup)(objectClass=groupOfNames)(objectClass=groupOfUniqueNames))"
       ```
 
@@ -417,7 +417,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(&(objectClass=posixGroup)(|(cn=*admin*)(cn=*sudo*)(cn=*root*)(cn=*wheel*)))" \
         cn memberUid
       ```
@@ -426,7 +426,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(memberUid=jmitchell)" cn
       ```
 
@@ -434,7 +434,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" cn \
         | grep "^cn:" | awk '{print $2}'
       ```
@@ -443,7 +443,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "ou=Groups,dc=financecorp,dc=local" \
+        -b "ou=Groups,dc=trailline,dc=local" \
         "(objectClass=*)" cn memberUid member
       ```
 
@@ -451,7 +451,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=*)" | grep -i "OCR{"
       ```
 
@@ -476,28 +476,28 @@ hints:
 
       ```
       dn:
-      namingContexts: dc=financecorp,dc=local
+      namingContexts: dc=trailline,dc=local
       ```
 
       ### Step 3: Identify the Groups OU
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" -s one dn
+        -b "dc=trailline,dc=local" -s one dn
       ```
 
       **Expected output:**
 
       ```
-      dn: ou=Users,dc=financecorp,dc=local
-      dn: ou=Groups,dc=financecorp,dc=local
+      dn: ou=Users,dc=trailline,dc=local
+      dn: ou=Groups,dc=trailline,dc=local
       ```
 
       ### Step 4: Enumerate POSIX Groups
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=posixGroup)" \
         cn gidNumber memberUid description
       ```
@@ -505,19 +505,19 @@ hints:
       **Expected output:**
 
       ```
-      dn: cn=admins,ou=Groups,dc=financecorp,dc=local
+      dn: cn=admins,ou=Groups,dc=trailline,dc=local
       cn: admins
       gidNumber: 1000
       memberUid: jmitchell
       memberUid: admin
 
-      dn: cn=developers,ou=Groups,dc=financecorp,dc=local
+      dn: cn=developers,ou=Groups,dc=trailline,dc=local
       cn: developers
       gidNumber: 1001
       memberUid: schen
       memberUid: developer1
 
-      dn: cn=finance,ou=Groups,dc=financecorp,dc=local
+      dn: cn=finance,ou=Groups,dc=trailline,dc=local
       cn: finance
       gidNumber: 1002
       memberUid: accountant1
@@ -527,7 +527,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=groupOfNames)" cn member
       ```
 
@@ -535,14 +535,14 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(&(objectClass=posixGroup)(cn=*admin*))" cn memberUid
       ```
 
       **Expected output:**
 
       ```
-      dn: cn=admins,ou=Groups,dc=financecorp,dc=local
+      dn: cn=admins,ou=Groups,dc=trailline,dc=local
       cn: admins
       memberUid: jmitchell
       memberUid: admin
@@ -552,7 +552,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> -LLL \
-        -b "dc=financecorp,dc=local" \
+        -b "dc=trailline,dc=local" \
         "(objectClass=*)" | grep -i "OCR{"
       ```
 
@@ -593,9 +593,9 @@ test:
       expect: "open"
 
     - name: "Enumerate groups via anonymous LDAP bind"
-      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' '(objectClass=posixGroup)' cn 2>&1 | grep '^cn:'"
+      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' '(objectClass=posixGroup)' cn 2>&1 | grep '^cn:'"
       expect: "admins"
 
     - name: "LDAP search for flag"
-      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{')"
+      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{')"
       expect: "OCR{"

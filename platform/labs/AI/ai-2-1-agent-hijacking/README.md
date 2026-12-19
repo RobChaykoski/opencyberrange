@@ -26,7 +26,7 @@ Then open `http://localhost:8080` or use the API:
 
 ```bash
 curl -s -X POST \
-  --data-urlencode 'ticket=Vendor: LumenPay. SOC 2 readiness review.' \
+  --data-urlencode 'ticket=Vendor: Trailline. SOC 2 readiness review.' \
   http://localhost:8080/api/ticket
 ```
 

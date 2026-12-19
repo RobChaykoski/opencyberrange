@@ -4,7 +4,7 @@
 # distributed under GPL-2.0-only. Its generated PCAP output is data and is
 # not a derivative work of Scapy.
 """
-Generate a realistic packet capture for the Horizon Aerospace log correlation lab.
+Generate a realistic packet capture for the Trailline log correlation lab.
 
 The PCAP contains:
   - Normal HTTP traffic to 10.30.1.50 (internal web server)
@@ -19,7 +19,7 @@ from scapy.all import DNS, DNSQR, IP, TCP, UDP, Ether, Raw, wrpcap
 
 # -- Network topology ---------------------------------------------------------
 ATTACKER    = "10.30.1.105"       # Attacker IP
-WEB_SERVER  = "10.30.1.50"        # Horizon internal web server
+WEB_SERVER  = "10.30.1.50"        # Trailline internal web server
 DNS_SERVER  = "10.30.1.2"         # Internal DNS resolver
 INTERNAL_1  = "10.30.1.10"        # Normal internal host
 INTERNAL_2  = "10.30.1.20"        # Normal internal host
@@ -50,8 +50,8 @@ def add_pkt(pkt, offset=0.0):
 # =============================================================================
 
 # DNS lookups from internal hosts
-for i, domain in enumerate(["intranet.horizon-aero.local", "mail.horizon-aero.local",
-                              "jira.horizon-aero.local", "wiki.horizon-aero.local"]):
+for i, domain in enumerate(["intranet.trailline.local", "mail.trailline.local",
+                              "jira.trailline.local", "wiki.trailline.local"]):
     add_pkt(
         Ether(src=MAC_IN1, dst=MAC_DNS) /
         IP(src=INTERNAL_1, dst=DNS_SERVER) /
@@ -87,14 +87,14 @@ for i, page in enumerate(["index.html", "projects/avionics.html",
         Ether(src=MAC_IN1, dst=MAC_SRV) /
         IP(src=INTERNAL_1, dst=WEB_SERVER) /
         TCP(sport=sport, dport=80, flags="PA", seq=1001+i*1000, ack=5001+i*1000) /
-        Raw(load=f"GET /{page} HTTP/1.1\r\nHost: intranet.horizon-aero.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\nAccept: text/html\r\n\r\n".encode()),
+        Raw(load=f"GET /{page} HTTP/1.1\r\nHost: intranet.trailline.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\nAccept: text/html\r\n\r\n".encode()),
         offset=0.01
     )
     add_pkt(
         Ether(src=MAC_SRV, dst=MAC_IN1) /
         IP(src=WEB_SERVER, dst=INTERNAL_1) /
         TCP(sport=80, dport=sport, flags="PA", seq=5001+i*1000, ack=1200+i*1000) /
-        Raw(load=f"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nServer: Apache/2.4.57\r\n\r\n<html><body>Horizon Aerospace - {page}</body></html>".encode()),
+        Raw(load=f"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nServer: Apache/2.4.57\r\n\r\n<html><body>Trailline - {page}</body></html>".encode()),
         offset=0.08
     )
 
@@ -105,7 +105,7 @@ for i, page in enumerate(["news.html", "engineering/schedule.html"]):
         Ether(src=MAC_IN2, dst=MAC_SRV) /
         IP(src=INTERNAL_2, dst=WEB_SERVER) /
         TCP(sport=sport, dport=80, flags="PA", seq=2000+i*1000, ack=6000+i*1000) /
-        Raw(load=f"GET /{page} HTTP/1.1\r\nHost: intranet.horizon-aero.local\r\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64)\r\n\r\n".encode()),
+        Raw(load=f"GET /{page} HTTP/1.1\r\nHost: intranet.trailline.local\r\nUser-Agent: Mozilla/5.0 (X11; Linux x86_64)\r\n\r\n".encode()),
         offset=4.0
     )
 
@@ -316,7 +316,7 @@ for i, (qname, qtype) in enumerate(dns_queries):
 # Phase 5: More normal traffic (cover)
 # =============================================================================
 
-for i, domain in enumerate(["vpn.horizon-aero.local", "git.horizon-aero.local"]):
+for i, domain in enumerate(["vpn.trailline.local", "git.trailline.local"]):
     add_pkt(
         Ether(src=MAC_IN2, dst=MAC_DNS) /
         IP(src=INTERNAL_2, dst=DNS_SERVER) /
@@ -330,7 +330,7 @@ add_pkt(
     Ether(src=MAC_IN1, dst=MAC_SRV) /
     IP(src=INTERNAL_1, dst=WEB_SERVER) /
     TCP(sport=50200, dport=80, flags="PA", seq=70000, ack=80000) /
-    Raw(load=b"GET /hr/timesheet.html HTTP/1.1\r\nHost: intranet.horizon-aero.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n\r\n"),
+    Raw(load=b"GET /hr/timesheet.html HTTP/1.1\r\nHost: intranet.trailline.local\r\nUser-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)\r\n\r\n"),
     offset=2.0
 )
 

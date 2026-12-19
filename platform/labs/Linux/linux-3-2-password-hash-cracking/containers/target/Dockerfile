@@ -28,22 +28,22 @@ RUN useradd -m -s /bin/bash -p "$(openssl passwd -6 'Ir0nf0rg3_T3ch#')" technici
     useradd -m -s /bin/bash -p "$(openssl passwd -6 'C0mpl3x_P@ssw0rd_2024_N0tCr4ckable#')" webmaster
 
 # ── Misconfigured backup directory (world-readable) ──────────────────
-RUN mkdir -p /opt/ironforge/backups && \
-    cp /etc/shadow /opt/ironforge/backups/shadow.bak && \
-    cp /etc/passwd /opt/ironforge/backups/passwd.bak && \
-    chmod 644 /opt/ironforge/backups/shadow.bak && \
-    chmod 644 /opt/ironforge/backups/passwd.bak
+RUN mkdir -p /opt/trailline/backups && \
+    cp /etc/shadow /opt/trailline/backups/shadow.bak && \
+    cp /etc/passwd /opt/trailline/backups/passwd.bak && \
+    chmod 644 /opt/trailline/backups/shadow.bak && \
+    chmod 644 /opt/trailline/backups/passwd.bak
 
 # Token 1. in the backup directory
-RUN printf 'cr4ck3d\n' > /opt/ironforge/backups/assessment_token.txt && \
-    chmod 644 /opt/ironforge/backups/assessment_token.txt
+RUN printf 'cr4ck3d\n' > /opt/trailline/backups/assessment_token.txt && \
+    chmod 644 /opt/trailline/backups/assessment_token.txt
 
 # Backup script (context for why the files are there)
 RUN printf '#!/bin/bash\n# Nightly backup. configured by former sysadmin\n\
-cp /etc/shadow /opt/ironforge/backups/shadow.bak\n\
-cp /etc/passwd /opt/ironforge/backups/passwd.bak\n\
-echo "Backup completed: $(date)"\n' > /opt/ironforge/backups/backup.sh && \
-    chmod 755 /opt/ironforge/backups/backup.sh
+cp /etc/shadow /opt/trailline/backups/shadow.bak\n\
+cp /etc/passwd /opt/trailline/backups/passwd.bak\n\
+echo "Backup completed: $(date)"\n' > /opt/trailline/backups/backup.sh && \
+    chmod 755 /opt/trailline/backups/backup.sh
 
 # Token 2. in sysadmin's home (accessible after cracking their password)
 RUN printf 'h4sh3s\n' > /home/sysadmin/flag.txt && \
@@ -51,9 +51,9 @@ RUN printf 'h4sh3s\n' > /home/sysadmin/flag.txt && \
     chmod 600 /home/sysadmin/flag.txt
 
 # Flavor: sysadmin's notes
-RUN printf 'Ironforge Hosting. Server Notes\n\
+RUN printf 'Trailline. Server Notes\n\
 Last patched: 2024-08-15\n\
-Backup script: /opt/ironforge/backups/backup.sh\n\
+Backup script: /opt/trailline/backups/backup.sh\n\
 TODO: fix backup permissions (Rachel keeps asking)\n' > /home/sysadmin/notes.txt && \
     chown sysadmin:sysadmin /home/sysadmin/notes.txt
 

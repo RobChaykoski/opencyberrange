@@ -67,7 +67,7 @@ tools:
   - java
 
 scenario: |
-  Northwind Training runs a small jobs board for its fictional staff. The
+  Trailline runs a small jobs board for its fictional staff. The
   quality engineer asks for the smallest useful API test: call the jobs
   endpoint, assert that it answers, and prove the first job is the one the
   team expects.
@@ -91,12 +91,12 @@ workbook: "wiki/range/software-security/CH_SWSEC_Karate_API_Testing/01_First_Kar
 hostnames:
   - ip_offset: "92"
     hostname: "api.lab"
-    description: "Northwind Training jobs API (HTTP 8080)"
+    description: "Trailline jobs API (HTTP 8080)"
 
 topology:
   nodes:
     - id: "api"
-      label: "Northwind Training jobs API"
+      label: "Trailline jobs API"
       type: "server"
       ip_offset: "92"
       ports: [8080]

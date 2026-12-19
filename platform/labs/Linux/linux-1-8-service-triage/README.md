@@ -6,7 +6,7 @@
 
 This is a reinforcement lab for Week 1 reconnaissance skills. Students face
 three hosts on a simulated DMZ. Two are decoys running generic services, and
-one is the genuine Vanguard Logistics production server. Students must scan all
+one is the genuine Trailline production server. Students must scan all
 three, correlate banners and page content to identify the real target, then
 interact with its services to extract a three-part composite flag.
 

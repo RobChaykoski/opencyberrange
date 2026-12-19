@@ -18,8 +18,8 @@ solver:
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.shodan}:8080/
     expect: '200'
   - name: Organisation query returns the build host
-    command: curl -s 'http://{target.shodan}:8080/?q=org:%22Kestrel%20Ridge%22' | grep -o 'build.kestrel-ridge.example'
-    expect: build.kestrel-ridge.example
+    command: curl -s 'http://{target.shodan}:8080/?q=org:%22Trailline%22' | grep -o 'build.trailline.example'
+    expect: build.trailline.example
   - name: Product query returns the flag banner
     command: curl -s 'http://{target.shodan}:8080/?q=product:Jenkins' | grep -o 'OCR{[^}]*}'
     expect: '{flag}'

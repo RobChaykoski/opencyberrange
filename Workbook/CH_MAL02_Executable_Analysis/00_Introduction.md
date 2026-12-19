@@ -57,7 +57,7 @@ The pattern is the same as Chapter M1:
 
 | Exercise | Evidence | What you pull |
 |----------|----------|---------------|
-| 2.1 | Evidence server (offset 45) | `halcyon_agent.exe` (PE32) |
+| 2.1 | Evidence server (offset 45) | `trailline_agent.exe` (PE32) |
 
 The evidence server is listed under **Target Hostnames** on the launch page.
 

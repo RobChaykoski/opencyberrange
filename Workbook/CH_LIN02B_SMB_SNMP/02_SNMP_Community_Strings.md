@@ -1,4 +1,4 @@
-# Greystone Manufacturing - SNMP Community Strings
+# Trailline - SNMP Community Strings
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-2-8-snmp-community-strings/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Greystone Manufacturing - SNMP Community Strings** in the platform
+- [ ] Launched **Trailline - SNMP Community Strings** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **35 minutes** · Difficulty: **beginner**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Greystone Manufacturing operates a production facility in Pittsburgh,
+Trailline operates a production facility in Pittsburgh,
 Pennsylvania. Their operational technology (OT) team recently deployed a
 network monitoring gateway to track equipment status across the factory
 floor. The gateway runs SNMP for network management.
@@ -73,7 +73,7 @@ These are the lab's verification commands, with the target replaced by
 snmpwalk -v2c -c public -t 5 <target> 1.3.6.1.2.1.1.1.0 2>&1 | head -1
 ```
 
-Expected: `Greystone`
+Expected: `Trailline`
 
 **Extract token 1 from sysDescr**
 

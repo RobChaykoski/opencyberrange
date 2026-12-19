@@ -1,22 +1,22 @@
 services:
-  kestrel-portal:
+  trailline-portal:
     mem_limit: 512m
     cpus: 0.5
     build:
-      context: ./containers/kestrel-portal
+      context: ./containers/trailline-portal
       dockerfile: Dockerfile
-    hostname: kestrel-cms
+    hostname: trailline-cms
     labels:
       ip_offset: "10"
     restart: unless-stopped
 
-  kestrel-fs:
+  trailline-fs:
     mem_limit: 512m
     cpus: 0.5
     build:
-      context: ./containers/kestrel-fs
+      context: ./containers/trailline-fs
       dockerfile: Dockerfile
-    hostname: kestrel-fs01
+    hostname: trailline-fs01
     labels:
       ip_offset: "11"
     restart: unless-stopped

@@ -8,7 +8,7 @@ Your RangeBox desktop must be running and your terminal open (direct VPN access 
 
 ## Scenario
 
-Your SMB assessment of FinanceCorp has confirmed that anonymous access to certain shares is possible. James Mitchell, the engagement lead, wants to understand the full impact by seeing what files can actually be retrieved. Listing files proves visibility; downloading them proves exposure. Your task is to download files from the anonymous share and demonstrate what an attacker could walk away with.
+Your SMB assessment of Trailline has confirmed that anonymous access to certain shares is possible. James Mitchell, the engagement lead, wants to understand the full impact by seeing what files can actually be retrieved. Listing files proves visibility; downloading them proves exposure. Your task is to download files from the anonymous share and demonstrate what an attacker could walk away with.
 
 ## Your Objectives
 

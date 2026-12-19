@@ -18,7 +18,7 @@ yara --version
 cat > /tmp/beacon.yar <<'EOF'
 rule beacon {
   strings:
-    $a = "HALCYON-BEACON"
+    $a = "TRAILLINE-BEACON"
   condition:
     $a
 }

@@ -1,4 +1,4 @@
-title: "Helios Freight - Full Packet Capture Triage"
+title: "Trailline - Full Packet Capture Triage"
 category: network-analysis
 difficulty: advanced
 estimated_time: 120
@@ -24,7 +24,7 @@ learning_concepts:
   - "packet analysis"
   - "protocol analysis"
   - "detection"
-  - "helios freight - full packet capture triage"
+  - "trailline freight - full packet capture triage"
   - "search and filter indexed network sessions by"
 competency_tags:
   - "network_analysis.arkime_session_triage"
@@ -65,7 +65,7 @@ reviewed_at: "2026-11-24"
 review_status: "live harness 3/3 passed; instructor review pending"
 description: "A full packet capture has been indexed in Arkime. Reconstruct a DNS lookup, an outbound HTTP exchange and the exfiltration token hidden in the request target."
 scenario: |
-  Helios Freight's DMZ sensor recorded a short capture during a suspected
+  Trailline's DMZ sensor recorded a short capture during a suspected
   data-theft window. The capture is indexed in Arkime, and the SOC has asked for
   a focused triage rather than a full packet walk.
 

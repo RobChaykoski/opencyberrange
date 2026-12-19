@@ -35,20 +35,20 @@ RUN python3 /tmp/generate-pcap.py && \
     rm /tmp/generate-pcap.py
 
 # -- auth.log. SSH authentication log with correlating timestamps -------------
-RUN printf 'Sep 12 14:10:05 horizon-web sshd[4521]: Accepted publickey for deploy from 10.30.1.10 port 49822 ssh2\n\
-Sep 12 14:12:18 horizon-web sshd[4587]: Accepted publickey for deploy from 10.30.1.10 port 49901 ssh2\n\
-Sep 12 14:15:33 horizon-web sshd[4612]: Accepted password for admin from 10.30.1.20 port 50112 ssh2\n\
-Sep 12 14:18:01 horizon-web sshd[4650]: Failed password for root from 10.30.1.105 port 51022 ssh2\n\
-Sep 12 14:18:04 horizon-web sshd[4650]: Failed password for root from 10.30.1.105 port 51022 ssh2\n\
-Sep 12 14:18:08 horizon-web sshd[4651]: Failed password for admin from 10.30.1.105 port 51023 ssh2\n\
-Sep 12 14:18:12 horizon-web sshd[4651]: Failed password for admin from 10.30.1.105 port 51023 ssh2\n\
-Sep 12 14:18:19 horizon-web sshd[4652]: Failed password for deploy from 10.30.1.105 port 51024 ssh2\n\
-Sep 12 14:18:25 horizon-web sshd[4653]: Failed password for www-data from 10.30.1.105 port 51025 ssh2\n\
-Sep 12 14:18:31 horizon-web sshd[4654]: Failed password for postgres from 10.30.1.105 port 51026 ssh2\n\
-Sep 12 14:21:33 horizon-web sshd[4680]: Accepted password for jenkins from 10.30.1.105 port 51100 ssh2\n\
-Sep 12 14:21:33 horizon-web sshd[4680]: pam_unix(sshd:session): session opened for user jenkins(uid=1003) by (uid=0)\n\
-Sep 12 14:25:10 horizon-web sshd[4680]: pam_unix(sshd:session): session closed for user jenkins\n\
-Sep 12 14:30:00 horizon-web sshd[4720]: Accepted publickey for deploy from 10.30.1.10 port 50200 ssh2\n' \
+RUN printf 'Sep 12 14:10:05 trailline-web sshd[4521]: Accepted publickey for deploy from 10.30.1.10 port 49822 ssh2\n\
+Sep 12 14:12:18 trailline-web sshd[4587]: Accepted publickey for deploy from 10.30.1.10 port 49901 ssh2\n\
+Sep 12 14:15:33 trailline-web sshd[4612]: Accepted password for admin from 10.30.1.20 port 50112 ssh2\n\
+Sep 12 14:18:01 trailline-web sshd[4650]: Failed password for root from 10.30.1.105 port 51022 ssh2\n\
+Sep 12 14:18:04 trailline-web sshd[4650]: Failed password for root from 10.30.1.105 port 51022 ssh2\n\
+Sep 12 14:18:08 trailline-web sshd[4651]: Failed password for admin from 10.30.1.105 port 51023 ssh2\n\
+Sep 12 14:18:12 trailline-web sshd[4651]: Failed password for admin from 10.30.1.105 port 51023 ssh2\n\
+Sep 12 14:18:19 trailline-web sshd[4652]: Failed password for deploy from 10.30.1.105 port 51024 ssh2\n\
+Sep 12 14:18:25 trailline-web sshd[4653]: Failed password for www-data from 10.30.1.105 port 51025 ssh2\n\
+Sep 12 14:18:31 trailline-web sshd[4654]: Failed password for postgres from 10.30.1.105 port 51026 ssh2\n\
+Sep 12 14:21:33 trailline-web sshd[4680]: Accepted password for jenkins from 10.30.1.105 port 51100 ssh2\n\
+Sep 12 14:21:33 trailline-web sshd[4680]: pam_unix(sshd:session): session opened for user jenkins(uid=1003) by (uid=0)\n\
+Sep 12 14:25:10 trailline-web sshd[4680]: pam_unix(sshd:session): session closed for user jenkins\n\
+Sep 12 14:30:00 trailline-web sshd[4720]: Accepted publickey for deploy from 10.30.1.10 port 50200 ssh2\n' \
     > /home/analyst/evidence/auth.log
 
 # -- access.log. Apache access log with correlating timestamps ----------------
@@ -66,7 +66,7 @@ RUN printf '10.30.1.10 - - [12/Sep/2024:14:10:12 +0000] "GET /index.html HTTP/1.
 
 # -- case_brief.txt. incident briefing document -------------------------------
 RUN printf '══════════════════════════════════════════════════════════════\n\
-  HORIZON AEROSPACE. INCIDENT RESPONSE CASE #IR-2024-0912\n\
+  TRAILLINE. INCIDENT RESPONSE CASE #IR-2024-0912\n\
 ══════════════════════════════════════════════════════════════\n\
 \n\
 Subject:     Suspected intrusion and data exfiltration\n\
@@ -102,7 +102,7 @@ NETWORK CONTEXT:\n\
   10.30.1.2     . Internal DNS resolver\n\
   10.30.1.10    . Operations workstation (authorized)\n\
   10.30.1.20    . Engineering workstation (authorized)\n\
-  10.30.1.50    . Web server (intranet.horizon-aero.local)\n\
+  10.30.1.50    . Web server (intranet.trailline.local)\n\
   10.30.1.105   . Unknown / suspicious source\n\
   203.0.113.x   . External (suspicious)\n\
   185.199.x.x   . External (suspicious)\n\

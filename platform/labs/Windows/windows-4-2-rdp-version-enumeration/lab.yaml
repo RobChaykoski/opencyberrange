@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Enumerate RDP version and capabilities on FinanceCorp's infrastructure to assess security posture.
+description: Enumerate RDP version and capabilities on Trailline's infrastructure to assess security posture.
 scenario: |
-  Your detection of FinanceCorp's RDP services has confirmed their presence. James 
+  Your detection of Trailline's RDP services has confirmed their presence. James 
   Mitchell wants detailed information about the RDP version and capabilities, as 
   different versions have different security characteristics and known vulnerabilities.
   
   RDP version enumeration helps identify potential security issues and misconfigurations. 
-  FinanceCorp needs to understand if their RDP implementation is using secure 
+  Trailline needs to understand if their RDP implementation is using secure 
   protocols and configurations.
   
-  Your objective: Enumerate the RDP version and capabilities on FinanceCorp's systems. 
+  Your objective: Enumerate the RDP version and capabilities on Trailline's systems. 
   Document the protocol version, supported features, and any security-relevant 
   configuration details.
 

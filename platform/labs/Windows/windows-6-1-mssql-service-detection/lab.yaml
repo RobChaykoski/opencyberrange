@@ -60,17 +60,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: A database server has been identified in FinanceCorp's network. Test MS-SQL security, authentication, and potential for command execution.
+description: A database server has been identified in Trailline's network. Test MS-SQL security, authentication, and potential for command execution.
 scenario: |
-  Your penetration test for FinanceCorp has identified a Microsoft SQL Server database 
+  Your penetration test for Trailline has identified a Microsoft SQL Server database 
   on their network. James Mitchell is particularly concerned about database security, 
   as databases often contain sensitive financial and customer information.
   
   MS-SQL servers are high-value targets for attackers, as they can provide access to 
   sensitive data and potentially allow command execution on the underlying system. 
-  FinanceCorp wants to understand if their database server is properly secured.
+  Trailline wants to understand if their database server is properly secured.
   
-  Your objective: Identify and assess FinanceCorp's MS-SQL database server. Begin by 
+  Your objective: Identify and assess Trailline's MS-SQL database server. Begin by 
   detecting the service on the network and gathering initial information about 
   availability and configuration.
 

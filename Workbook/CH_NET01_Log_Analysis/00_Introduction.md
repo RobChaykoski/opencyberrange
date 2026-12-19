@@ -22,7 +22,7 @@ identify the threat before it escalates.
 ## What You Will Learn
 
 The four labs in this chapter teach defensive analysis skills using real log data
-from a simulated hospital network (MediCare Regional Hospital). You will:
+from a simulated hospital network (Trailline). You will:
 
 - Detect port scanning activity in firewall logs
 - Extract cleartext credentials from HTTP traffic using tshark
@@ -72,9 +72,9 @@ graph LR
 
 ---
 
-## The MediCare Scenario
+## The Trailline Scenario
 
-All labs in this chapter use the same fictional scenario. MediCare Regional
+All labs in this chapter use the same fictional scenario. Trailline Regional
 Hospital's security operations center has detected suspicious network activity
 across several systems. As a junior security analyst, you are assigned to
 investigate specific alerts by analyzing the relevant logs. Each lab presents a

@@ -1,4 +1,4 @@
-title: Northwind Freight - WebSocket C2 Tunnel
+title: Trailline - WebSocket C2 Tunnel
 category: network-analysis
 difficulty: intermediate
 estimated_time: 60
@@ -21,7 +21,7 @@ learning_concepts:
   - "packet analysis"
   - "protocol analysis"
   - "detection"
-  - "northwind freight - websocket c2 tunnel"
+  - "trailline freight - websocket c2 tunnel"
   - "why an attacker wraps c2 traffic in"
 competency_tags:
   - "network_analysis.wstunnel_c2_tunneling"
@@ -69,7 +69,7 @@ tools:
   - python3
 
 scenario: |
-  Northwind Freight rebuilt a dispatch workstation after a ransomware scare.
+  Trailline rebuilt a dispatch workstation after a ransomware scare.
   The rebuild restored an application profile that still points at a "sync
   service", and the workstation is beaconing again.
 

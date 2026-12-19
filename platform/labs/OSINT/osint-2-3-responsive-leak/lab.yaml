@@ -56,7 +56,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-11"
 review_status: "automated static proof; live walkthrough pending"
-description: "The Kestrel Ridge staff portal serves a different profile to phones than to desktop browsers. Use your phone to open the mobile build, compare the two renderers, and recover the flag from the contact card that desktop clients never see."
+description: "The Trailline staff portal serves a different profile to phones than to desktop browsers. Use your phone to open the mobile build, compare the two renderers, and recover the flag from the contact card that desktop clients never see."
 visibility: course
 audience: adult
 offline_only: true
@@ -75,7 +75,7 @@ tools:
   - curl
 
 scenario: |
-  Kestrel Ridge has a staff portal with a public profile page. The desktop
+  Trailline has a staff portal with a public profile page. The desktop
   build and the mobile build are rendered from different templates. The mobile
   template includes a "mobile contact card" that the desktop template does not
   render.
@@ -99,12 +99,12 @@ workbook: "wiki/range/osint/CH_OSINT02_Mobile_OSINT/01_The_Mobile_Build/"
 hostnames:
   - ip_offset: "84"
     hostname: "connect.lab"
-    description: "Kestrel staff portal (HTTP 8080)"
+    description: "Trailline staff portal (HTTP 8080)"
 
 topology:
   nodes:
     - id: "portal"
-      label: "Kestrel Staff Portal"
+      label: "Trailline Staff Portal"
       type: "server"
       ip_offset: "84"
       ports: [8080]

@@ -8,7 +8,7 @@
 
 ## Scenario
 
-Kestrel Connect's dashboard is built from a handful of static files. The
+Trailline Connect's dashboard is built from a handful of static files. The
 visible pages are deliberately ordinary, but the front end shipped with a
 developer note that was supposed to be removed before launch.
 
@@ -82,10 +82,10 @@ Copy the `OCR{...}` value into the exercise flag box.
 
 ### Bonus: The public repository leak
 
-A Kestrel Ridge staging note escaped into the public SWOCTS Cyber Range
+A Trailline staging note escaped into the public SWOCTS Cyber Range
 repository. Find it using GitHub's code search or by browsing the repository:
 
-- search for `Kestrel Ridge`
+- search for `Trailline`
 - search for the badge ID `KR-0421`
 - search for `staging token`
 
@@ -126,5 +126,5 @@ search indexes.
 
 - Fetch `/static/app.js` directly; do not rely on the rendered dashboard.
 - Search for `TODO`, `token`, `staging`, or `OCR`.
-- For the bonus flag, read the reviewed repository file for `Kestrel Ridge` or
+- For the bonus flag, read the reviewed repository file for `Trailline` or
   `KR-0421`.

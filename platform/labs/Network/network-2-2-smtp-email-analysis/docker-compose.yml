@@ -3,7 +3,7 @@ services:
     build:
       context: ./containers/analyst-workstation
       dockerfile: Dockerfile
-    hostname: medicare-analyst
+    hostname: trailline-analyst
     labels:
       ip_offset: "10"
     restart: unless-stopped

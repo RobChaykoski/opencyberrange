@@ -1,15 +1,15 @@
-# Obsidian Analytics: Encrypted Exfiltration
+# Trailline: Encrypted Exfiltration
 
 ## Overview
 
-Students demonstrate post-exploitation exfiltration techniques on an Obsidian Analytics server. Sensitive data has been concealed using three different methods: base64 encoding, GPG symmetric encryption, and hex encoding. Students must locate, decode, and decrypt each artifact to recover three flag tokens.
+Students demonstrate post-exploitation exfiltration techniques on an Trailline server. Sensitive data has been concealed using three different methods: base64 encoding, GPG symmetric encryption, and hex encoding. Students must locate, decode, and decrypt each artifact to recover three flag tokens.
 
 ## Architecture
 
 ```
 ┌─────────────┐                     ┌──────────────┐
 │   Student    │ ──── SSH:22 ─────▶ │    target     │
-│   (Kali VM)  │                    │  (obsidian)   │
+│   (Kali VM)  │                    │  (trailline)   │
 └─────────────┘                     └──────────────┘
                                      User: operator
                                      Goal: exfiltrate
@@ -20,15 +20,15 @@ Students demonstrate post-exploitation exfiltration techniques on an Obsidian An
 ```
 operator (initial access via SSH)
     │
-    ├── Token 1: /var/backups/obsidian/export.b64
+    ├── Token 1: /var/backups/trailline/export.b64
     │       └── Base64-encoded file → decode to find "assessment_marker: 3ncrypt"
     │
-    ├── Token 2: /opt/obsidian/data/archive.gpg
+    ├── Token 2: /opt/trailline/data/archive.gpg
     │       └── GPG symmetric encryption (AES256)
     │       └── Password found in /home/operator/.bash_history
     │       └── Decrypts to reveal "marker_value=d3c0d3"
     │
-    └── Token 3: /opt/obsidian/.cache/.data_store
+    └── Token 3: /opt/trailline/.cache/.data_store
             └── Hex-encoded string → decode with xxd -r -p → "3xf1l"
 ```
 
@@ -44,7 +44,7 @@ ssh operator@<target_ip>
 ### Step 2: Decode the Base64 Export (Token 1)
 
 ```bash
-base64 -d /var/backups/obsidian/export.b64
+base64 -d /var/backups/trailline/export.b64
 # Look for the line: assessment_marker: 3ncrypt
 ```
 
@@ -54,13 +54,13 @@ Token 1: `3ncrypt`
 
 ```bash
 cat ~/.bash_history
-# Reveals: gpg --batch --passphrase '0bs1d14n_Vault#' -d /opt/obsidian/data/archive.gpg
+# Reveals: gpg --batch --passphrase '0bs1d14n_Vault#' -d /opt/trailline/data/archive.gpg
 ```
 
 ### Step 4: Decrypt the GPG Archive (Token 2)
 
 ```bash
-gpg --batch --passphrase '0bs1d14n_Vault#' -d /opt/obsidian/data/archive.gpg
+gpg --batch --passphrase '0bs1d14n_Vault#' -d /opt/trailline/data/archive.gpg
 # Look for the line: marker_value=d3c0d3
 ```
 
@@ -69,7 +69,7 @@ Token 2: `d3c0d3`
 ### Step 5: Decode the Hex Dotfile (Token 3)
 
 ```bash
-cat /opt/obsidian/.cache/.data_store | xxd -r -p
+cat /opt/trailline/.cache/.data_store | xxd -r -p
 # Output: 3xf1l
 ```
 
@@ -81,7 +81,7 @@ Combine the three tokens: `<flag>`
 
 ## Common Mistakes
 
-- **Skipping hidden directories.** Students may not find `.cache` under `/opt/obsidian/` without using `ls -la` or `find` with dotfile awareness.
+- **Skipping hidden directories.** Students may not find `.cache` under `/opt/trailline/` without using `ls -la` or `find` with dotfile awareness.
 - **Not checking bash history.** The GPG passphrase is only discoverable through `.bash_history`: students who skip history analysis will be stuck on the encrypted archive.
 - **Not recognizing hex encoding.** The `.data_store` file contains a plain hex string that looks like random data. Students need to recognize it as hex and know how to decode it with `xxd -r -p`.
 - **Trying to brute-force the GPG password.** The passphrase is complex enough that brute-forcing is impractical; the intended path is through history forensics.

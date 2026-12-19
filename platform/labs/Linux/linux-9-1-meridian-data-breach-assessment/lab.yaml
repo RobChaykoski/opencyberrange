@@ -1,4 +1,4 @@
-title: 'Meridian Financial: Data Breach Assessment'
+title: 'Trailline: Data Breach Assessment'
 category: forensics
 difficulty: intermediate
 estimated_time: 90
@@ -24,10 +24,10 @@ learning_concepts:
   - "digital forensics"
   - "evidence handling"
   - "timeline analysis"
-  - "meridian financial: data breach assessment"
+  - "trailline financial: data breach assessment"
   - "enumerate the corporate intranet to discover all"
 competency_tags:
-  - "forensics.meridian_data_breach_assessment"
+  - "forensics.trailline_data_breach_assessment"
   - "forensics.breach_assessment"
   - "incident.forensics"
   - "network.systems"
@@ -57,7 +57,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Meridian Financial Group's intranet may have exposed sensitive data through misconfigured backup storage. Investigate the web application and backend database to determine the scope of the breach and locate the compliance finding."
+description: "Trailline's intranet may have exposed sensitive data through misconfigured backup storage. Investigate the web application and backend database to determine the scope of the breach and locate the compliance finding."
 
 randomize_ip_offsets: true
 visibility: course
@@ -66,9 +66,8 @@ week: 9
 flag: "OCR{d4ta_br34ch_3xp0s3d}"
 
 scenario: |
-  Meridian Financial Group, a mid-size investment advisory firm headquartered in
-  Raleigh, North Carolina, has engaged your team at Ironwood Security Consulting
-  for a data protection assessment. The engagement was triggered by an internal
+  Trailline, a mid-size investment advisory firm headquartered in
+  Raleigh, North Carolina, has engaged your security team for a data protection assessment. The engagement was triggered by an internal
   audit that flagged "potential data exposure", but the scope and severity are
   unknown.
 
@@ -86,10 +85,10 @@ scenario: |
 
   **Credentials**
 
-  - Database Access: `meridian_app` / `M3r1d14n_App_2024#`
+  - Database Access: `trailline_app` / `M3r1d14n_App_2024#`
 
 credentials:
-  - username: "meridian_app"
+  - username: "trailline_app"
     password: "M3r1d14n_App_2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "dbuser"
     description: "Low-privilege database user discovered in backup SQL dump"
@@ -108,10 +107,10 @@ hints:
       The SQL dump file inside contains database credentials.
     unlock_after_minutes: 18
   - text: |
-      The file at http://<target_ip>/backups/legacy/meridian_dump.sql contains
-      the credentials: meridian_app / M3r1d14n_App_2024#. Connect to the
+      The file at http://<target_ip>/backups/legacy/trailline_dump.sql contains
+      the credentials: trailline_app / M3r1d14n_App_2024#. Connect to the
       database server on port 3306:
-      mysql -h <db_ip> -u meridian_app -p'M3r1d14n_App_2024#'
+      mysql -h <db_ip> -u trailline_app -p'M3r1d14n_App_2024#'
       Then enumerate databases with SHOW DATABASES, explore tables with
       SHOW TABLES, and look for compliance-related tables.
     unlock_after_minutes: 25
@@ -152,7 +151,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to meridian financial: data breach assessment and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline financial: data breach assessment and record the evidence before recommending the fix."
 test:
   steps:
     - name: "Intranet web server responds"
@@ -173,28 +172,28 @@ test:
 
     - name: "Legacy backup directory is accessible"
       command: "curl -s http://{target.webserver}/backups/legacy/"
-      expect: "meridian_dump.sql"
+      expect: "trailline_dump.sql"
 
     - name: "SQL dump contains database credentials"
-      command: "curl -s http://{target.webserver}/backups/legacy/meridian_dump.sql | grep -o \"M3r1d14n_App_2024#\""
+      command: "curl -s http://{target.webserver}/backups/legacy/trailline_dump.sql | grep -o \"M3r1d14n_App_2024#\""
       expect: "M3r1d14n_App_2024#"
 
     - name: "MySQL is accessible with dump credentials"
       command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' -N -e 'SHOW DATABASES' 2>&1"
-      expect: "meridian_compliance"
+      expect: "trailline_compliance"
       timeout: 20
 
     - name: "HR and finance databases are permission-denied"
-      command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' -N -e 'SELECT * FROM meridian_hr.employees LIMIT 1' 2>&1"
+      command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' -N -e 'SELECT * FROM trailline_hr.employees LIMIT 1' 2>&1"
       expect: "denied"
       timeout: 15
 
     - name: "Data classifications table exists in compliance database"
-      command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' meridian_compliance -N -e 'SELECT classification, record_name FROM data_classifications WHERE classification=\"PII\"' 2>&1"
+      command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' trailline_compliance -N -e 'SELECT classification, record_name FROM data_classifications WHERE classification=\"PII\"' 2>&1"
       expect: "PII"
       timeout: 15
 
     - name: "Flag is in compliance_findings table"
-      command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' meridian_compliance -N -e 'SELECT finding_detail FROM compliance_findings WHERE severity=\"CRITICAL\"' 2>&1"
+      command: "mysql -h {target.dbserver} -u {cred.dbuser.user} -p'{cred.dbuser.pass}' trailline_compliance -N -e 'SELECT finding_detail FROM compliance_findings WHERE severity=\"CRITICAL\"' 2>&1"
       expect: "OCR{"
       timeout: 15

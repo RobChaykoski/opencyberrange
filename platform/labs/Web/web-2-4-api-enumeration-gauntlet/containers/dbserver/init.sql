@@ -1,11 +1,11 @@
--- Stonebridge Capital. Database initialization
+-- Trailline. Database initialization
 -- Creates application user and audit_flags table
 
 CREATE USER IF NOT EXISTS 'sb_app'@'%' IDENTIFIED WITH mysql_native_password BY 'St0n3br1dg3_DB#';
-GRANT SELECT ON stonebridge.* TO 'sb_app'@'%';
+GRANT SELECT ON trailline.* TO 'sb_app'@'%';
 FLUSH PRIVILEGES;
 
-USE stonebridge;
+USE trailline;
 
 CREATE TABLE audit_flags (
     id INT AUTO_INCREMENT PRIMARY KEY,

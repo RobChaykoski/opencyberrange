@@ -3,7 +3,7 @@ import DOMPurify from 'dompurify'
 
 marked.setOptions({ breaks: true, gfm: true })
 
-// Lab prose contains invented addresses such as it@financecorp.local. GFM
+// Lab prose contains invented addresses such as it@trailline.local. GFM
 // autolinks them and marked emits <a href="mailto:...">, which opens the
 // learner's mail client. Unwrap those anchors after sanitization so the text
 // stays readable but is not clickable. Sanitization already ran, and the

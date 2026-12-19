@@ -69,13 +69,13 @@ ftp 10.10.{user_id}.10
 ```
 Connected to 10.10.{user_id}.10.
 220-======================================
-220-Welcome to the TechStart file transfer service
+220-Welcome to the Trailline file transfer service
 220-This server is for authorized use only
 220-
 220-Server: ProFTPD 1.3.5
 220-Flag: <flag>
 220-
-220-For support contact: it@techstart.local
+220-For support contact: it@trailline.local
 220-======================================
 220 ProFTPD 1.3.5 Server ready.
 Name (10.10.{user_id}.10:user):
@@ -89,10 +89,10 @@ Name (10.10.{user_id}.10:user):
 - Custom information appears between the header and footer
 
 **Key information extracted:**
-1. Service name: "TechStart file transfer service"
+1. Service name: "Trailline file transfer service"
 2. Server type: ProFTPD 1.3.5
 3. **Flag**: `<flag>`
-4. Contact: it@techstart.local
+4. Contact: it@trailline.local
 
 ### Step 4: Disconnect
 
@@ -217,7 +217,7 @@ In real penetration tests:
 **Banner customization:**
 ```
 # Bad - reveals everything
-220 ProFTPD 1.3.5 Server (TechStart Production)
+220 ProFTPD 1.3.5 Server (Trailline Production)
 
 # Better - minimal information
 220 FTP Service Ready

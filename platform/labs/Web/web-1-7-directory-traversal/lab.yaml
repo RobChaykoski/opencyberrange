@@ -1,4 +1,4 @@
-title: Pinnacle Cloud - Directory Traversal
+title: Trailline - Directory Traversal
 category: web
 difficulty: beginner
 estimated_time: 35
@@ -19,7 +19,7 @@ learning_concepts:
   - "web application security"
   - "HTTP request and response"
   - "attack surface mapping"
-  - "pinnacle cloud - directory traversal"
+  - "trailline cloud - directory traversal"
   - "file download feature vulnerable to path traversal"
 competency_tags:
   - "web.directory_traversal"
@@ -50,7 +50,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Pinnacle Cloud Services has a file download feature with insufficient input validation. Exploit path traversal to read files outside the web root and extract assessment tokens."
+description: "Trailline has a file download feature with insufficient input validation. Exploit path traversal to read files outside the web root and extract assessment tokens."
 
 randomize_ip_offsets: true
 visibility: course
@@ -58,7 +58,7 @@ week: 4
 flag: "OCR{p4th_tr4v3rs3d}"
 
 scenario: |
-  Pinnacle Cloud Services runs a customer documentation portal where clients
+  Trailline runs a customer documentation portal where clients
   can download product guides, API references, and release notes. The portal
   was built quickly by a junior developer and went live without a security
   review.

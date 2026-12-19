@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Demonstrate the impact of anonymous SMB access by retrieving files from FinanceCorp's exposed shares.
+description: Demonstrate the impact of anonymous SMB access by retrieving files from Trailline's exposed shares.
 scenario: |
-  Your assessment of FinanceCorp's SMB shares has confirmed that anonymous access is 
+  Your assessment of Trailline's SMB shares has confirmed that anonymous access is 
   permitted. James Mitchell wants to understand the full impact of this misconfiguration 
   by seeing what files can actually be retrieved.
   
   Being able to download files from anonymous shares demonstrates a real information 
-  disclosure vulnerability. FinanceCorp needs to see concrete evidence of what an 
+  disclosure vulnerability. Trailline needs to see concrete evidence of what an 
   attacker could access to prioritize remediation efforts.
   
-  Your objective: Retrieve files from FinanceCorp's anonymous SMB shares. Download 
+  Your objective: Retrieve files from Trailline's anonymous SMB shares. Download 
   and examine the contents to demonstrate the information disclosure risk. Document 
   what sensitive information, if any, is exposed through this misconfiguration.
 
@@ -165,7 +165,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To retrieve files from FinanceCorp's anonymous SMB share:
+      To retrieve files from Trailline's anonymous SMB share:
 
       ```bash
       smbclient //<target>/Public -N

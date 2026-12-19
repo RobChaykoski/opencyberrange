@@ -33,7 +33,7 @@ Visit the application root to review the public API documentation.
    ```
 
 2. **What you should see:**
-   - A corporate landing page for Stonebridge Capital
+   - A corporate landing page for Trailline
    - API v1 endpoints listed: `/api/v1/users`, `/api/v1/portfolios`, `/api/v1/transactions`
    - All v1 endpoints require an API key
 
@@ -97,7 +97,7 @@ Use the leaked credentials to connect to the MySQL database server on the subnet
 
 1. **Scan for the database server** (or use the hostname hint from the config):
    ```bash
-   mysql -h <db_ip> -u sb_app -p'St0n3br1dg3_DB#' stonebridge -e "SELECT * FROM audit_flags"
+   mysql -h <db_ip> -u sb_app -p'St0n3br1dg3_DB#' trailline -e "SELECT * FROM audit_flags"
    ```
 
 2. **What you should see:**

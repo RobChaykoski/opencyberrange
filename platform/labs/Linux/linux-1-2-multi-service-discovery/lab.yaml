@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: TechStart's Linux servers run multiple services. Perform comprehensive enumeration to identify all accessible services and interact with them to gather complete information.
+description: Trailline's Linux servers run multiple services. Perform comprehensive enumeration to identify all accessible services and interact with them to gather complete information.
 scenario: |
-  Your Linux enumeration of TechStart's infrastructure continues. Sarah Chen has
+  Your Linux enumeration of Trailline's infrastructure continues. Sarah Chen has
   informed you that their Linux servers typically run multiple services for different
   administrative and business functions.
 
@@ -65,7 +65,7 @@ scenario: |
   understanding the full attack surface.
 
   Your objective: Perform multi-port scanning to identify all services running on
-  TechStart's Linux server. Then interact with each discovered service to gather
+  Trailline's Linux server. Then interact with each discovered service to gather
   complete information. The flag is split across multiple services - you'll need
   to enumerate them all to find it.
 

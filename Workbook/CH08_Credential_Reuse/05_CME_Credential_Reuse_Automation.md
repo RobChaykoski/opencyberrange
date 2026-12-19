@@ -8,7 +8,7 @@ Make sure your RangeBox desktop is running and connected before launching the la
 
 ## Scenario
 
-FinanceCorp has engaged your team for a network-wide penetration test. The security lead, James Mitchell, wants to understand how attackers use automation tools to efficiently test credentials across large infrastructures. During earlier phases of the engagement, you recovered a single set of credentials. Your task is to determine how many systems accept those credentials and what access each system grants. Three separate servers are in scope, each running a different remote access protocol: Server Message Block (SMB), Remote Desktop Protocol (RDP), and Secure Shell (SSH).
+Trailline has engaged your team for a network-wide penetration test. The security lead, James Mitchell, wants to understand how attackers use automation tools to efficiently test credentials across large infrastructures. During earlier phases of the engagement, you recovered a single set of credentials. Your task is to determine how many systems accept those credentials and what access each system grants. Three separate servers are in scope, each running a different remote access protocol: Server Message Block (SMB), Remote Desktop Protocol (RDP), and Secure Shell (SSH).
 
 ## Your Objectives
 
@@ -95,7 +95,7 @@ CME uses color-coded symbols to indicate results. Understanding these indicators
 A typical successful SMB authentication line looks like the following:
 
 ```
-SMB  10.100.13.10  445  TARGET1  [+] FinanceCorp\admin:password123
+SMB  10.100.13.10  445  TARGET1  [+] Trailline\admin:password123
 ```
 
 The output shows the protocol, target IP, port, hostname, and the result indicator followed by the credential pair that succeeded.

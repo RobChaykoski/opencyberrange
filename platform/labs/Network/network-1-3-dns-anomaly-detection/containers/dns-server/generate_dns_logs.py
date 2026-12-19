@@ -26,7 +26,7 @@ NORMAL_DOMAINS = [
     ("office365.com", "52.97.148.194"),
     ("windows.com", "40.112.72.205"),
     ("azure.com", "13.107.21.200"),
-    ("medicareportal.gov", "52.222.146.78"),
+    ("traillineportal.gov", "52.222.146.78"),
     ("ehr-system.net", "198.51.100.45"),
     ("pharmacy-db.com", "203.0.113.89"),
     ("lab-results.org", "198.51.100.123"),
@@ -116,7 +116,7 @@ def main():
     base_time = datetime(2024, 1, 4, 14, 0, 0)  # Start at 2 PM
 
     # Generate logs
-    print("# MediCare Regional Hospital - DNS Query Logs")
+    print("# Trailline - DNS Query Logs")
     print("# Format: TIMESTAMP SOURCE_IP QUERY_TYPE DOMAIN -> IP_ADDRESS")
     print("# DNS Server: 10.10.3.10")
     print("#")

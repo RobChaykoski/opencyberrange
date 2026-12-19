@@ -1,4 +1,4 @@
-# Ridgeline Power Systems - SNMP Breadcrumb Trail
+# Trailline - SNMP Breadcrumb Trail
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-2-10-snmp-breadcrumb-trail/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Ridgeline Power Systems - SNMP Breadcrumb Trail** in the platform
+- [ ] Launched **Trailline - SNMP Breadcrumb Trail** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **45 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Ridgeline Power Systems operates a hydroelectric monitoring facility in
+Trailline operates a hydroelectric monitoring facility in
 rural Montana. Their operations team deployed an ICS gateway to aggregate
 sensor data from turbine controllers across the plant. The gateway exposes
 SNMP for network management and SSH for remote administration.

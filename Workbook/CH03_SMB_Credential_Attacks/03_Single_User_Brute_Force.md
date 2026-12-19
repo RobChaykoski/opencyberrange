@@ -138,7 +138,7 @@ Launch the brute force attack against the target.
 Look for the `[+]` line in the output. It should show:
 
 ```
-SMB  <target_ip>  445  FINANCECORP  [+] WORKGROUP\admin:qwerty
+SMB  <target_ip>  445  TRAILLINE  [+] WORKGROUP\admin:qwerty
 ```
 
 The password `qwerty` is a keyboard pattern; the six letters on the top-left row of a standard keyboard. It is consistently one of the most commonly used passwords worldwide.
@@ -236,9 +236,9 @@ To understand the Hydra limitation firsthand, try running the same attack with H
 
 ??? note "Reveal Answer"
 
-    Keyboard patterns (qwerty, 123456, zxcvbn), default credentials (admin/admin, admin/password), seasonal patterns (Summer2024, Winter2024), and company-specific patterns (FinanceCorp2024, Finance123). A good custom wordlist combines all of these categories rather than relying on generic lists alone.
+    Keyboard patterns (qwerty, 123456, zxcvbn), default credentials (admin/admin, admin/password), seasonal patterns (Summer2024, Winter2024), and company-specific patterns (Trailline2024, Finance123). A good custom wordlist combines all of these categories rather than relying on generic lists alone.
 
-**3. If FinanceCorp had disabled SMBv1 (which they have), and you only knew about Hydra, how would you approach SMB credential testing?**
+**3. If Trailline had disabled SMBv1 (which they have), and you only knew about Hydra, how would you approach SMB credential testing?**
 
 ??? note "Reveal Answer"
 

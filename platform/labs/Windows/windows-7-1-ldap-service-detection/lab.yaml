@@ -60,18 +60,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp's Active Directory infrastructure is in scope. Enumerate LDAP to understand their domain structure, users, and groups.
+description: Trailline's Active Directory infrastructure is in scope. Enumerate LDAP to understand their domain structure, users, and groups.
 scenario: |
-  Your penetration test for FinanceCorp has identified Lightweight Directory Access 
+  Your penetration test for Trailline has identified Lightweight Directory Access 
   Protocol (LDAP) services, indicating Active Directory infrastructure. James Mitchell 
   is particularly concerned about LDAP security, as it contains critical information 
   about users, groups, and domain structure.
   
   LDAP provides access to Active Directory information, making it a valuable target 
   for attackers seeking to understand domain structure and identify potential targets. 
-  FinanceCorp wants to understand if their LDAP services are properly secured.
+  Trailline wants to understand if their LDAP services are properly secured.
   
-  Your objective: Identify and assess FinanceCorp's LDAP services. Begin by detecting 
+  Your objective: Identify and assess Trailline's LDAP services. Begin by detecting 
   LDAP on the network and gathering initial information about service availability 
   and configuration.
 
@@ -377,7 +377,7 @@ hints:
       entry:
 
       ```bash
-      ldapsearch -x -H ldap://<target> -b "dc=financecorp,dc=local" "(objectClass=*)"
+      ldapsearch -x -H ldap://<target> -b "dc=trailline,dc=local" "(objectClass=*)"
       ```
 
       Look through the results for the flag value, or check the description
@@ -421,7 +421,7 @@ hints:
       | ldap-rootdse:
       |   LDAP Results
       |     <ROOT>
-      |         namingContexts: dc=financecorp,dc=local
+      |         namingContexts: dc=trailline,dc=local
       |         supportedLDAPVersion: 3
       |         subschemaSubentry: cn=Subschema
       |_        ...
@@ -440,14 +440,14 @@ hints:
       Search the directory for the flag:
 
       ```bash
-      ldapsearch -x -H ldap://<target> -b "dc=financecorp,dc=local" "(objectClass=*)"
+      ldapsearch -x -H ldap://<target> -b "dc=trailline,dc=local" "(objectClass=*)"
       ```
 
       Browse through the output for the flag. You can also try looking for
       entries with description attributes:
 
       ```bash
-      ldapsearch -x -H ldap://<target> -b "dc=financecorp,dc=local" \
+      ldapsearch -x -H ldap://<target> -b "dc=trailline,dc=local" \
         "(description=*)" description
       ```
 
@@ -462,7 +462,7 @@ hints:
       | Service            | OpenLDAP                   |
       | LDAP Version       | 3                          |
       | Anonymous Access   | Allowed                    |
-      | Base DN            | dc=financecorp,dc=local    |
+      | Base DN            | dc=trailline,dc=local    |
 
       ### Penetration Testing Report Note
 
@@ -494,5 +494,5 @@ test:
       expect: "ldap"
 
     - name: "LDAP search for flag"
-      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{')"
+      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{')"
       expect: "OCR{"

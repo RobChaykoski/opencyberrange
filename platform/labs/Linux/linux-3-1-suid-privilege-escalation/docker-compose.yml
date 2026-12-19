@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: meridian-build01
+    hostname: trailline-build01
     labels:
       ip_offset: "19"
     restart: unless-stopped

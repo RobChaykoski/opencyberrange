@@ -54,7 +54,7 @@ By the end of this exercise, you will be able to:
 
 ## Scenario
 
-Your reconnaissance of FinanceCorp is progressing. You have discovered open
+Your reconnaissance of Trailline is progressing. You have discovered open
 ports and identified service versions. Now you need evidence about the operating
 system. Knowing the likely platform helps you decide which research paths,
 administration tools, privilege-escalation techniques, and post-exploitation

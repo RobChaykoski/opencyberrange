@@ -56,9 +56,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: MediCare Regional Hospital suspects malware on a workstation based on unusual network behavior. As a SOC analyst, analyze DNS query logs to identify suspicious domain lookups that indicate command-and-control (C2) communication.
+description: Trailline suspects malware on a workstation based on unusual network behavior. As a SOC analyst, analyze DNS query logs to identify suspicious domain lookups that indicate command-and-control (C2) communication.
 scenario: |
-  You're a junior analyst at MediCare Regional Hospital's Security Operations Center (SOC).
+  You're a junior analyst at Trailline's Security Operations Center (SOC).
   Marcus Thompson, the CISO, has noticed unusual network behavior from a workstation in the
   Radiology department. The workstation is generating an abnormally high volume of DNS queries,
   and the EDR (Endpoint Detection and Response) system has flagged potential malware activity.
@@ -277,7 +277,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      **Solution Approach** for MediCare's DNS logs:
+      **Solution Approach** for Trailline's DNS logs:
 
       **Step-by-step walkthrough:**
 

@@ -17,22 +17,22 @@ RUN mkdir -p /run/sshd && \
     useradd -m -s /bin/bash webdev && \
     echo 'webdev:Cr3st_W3b_2024#' | chpasswd
 
-# ── Crestline Financial web application (simulated) ─────────────────
-RUN mkdir -p /var/www/crestline-portal/config \
-             /var/www/crestline-portal/public \
-             /var/www/crestline-portal/logs
+# ── Trailline web application (simulated) ─────────────────
+RUN mkdir -p /var/www/trailline-portal/config \
+             /var/www/trailline-portal/public \
+             /var/www/trailline-portal/logs
 
 # Application .env file. contains leaked database credentials
-RUN printf 'APP_NAME=Crestline Customer Portal\n\
+RUN printf 'APP_NAME=Trailline Customer Portal\n\
 APP_ENV=production\n\
 APP_KEY=base64:kR3N9xLm2bP8vQ7wT5yA1jF6uH0iD4oS\n\
 APP_DEBUG=false\n\
-APP_URL=https://portal.crestline-financial.com\n\
+APP_URL=https://portal.trailline-financial.com\n\
 \n\
 DB_CONNECTION=pgsql\n\
-DB_HOST=crestline-db\n\
+DB_HOST=trailline-db\n\
 DB_PORT=5432\n\
-DB_DATABASE=crestline_prod\n\
+DB_DATABASE=trailline_prod\n\
 DB_USER=dbadmin\n\
 DB_PASS=F1n4nc3_DB_Pr0d#\n\
 \n\
@@ -40,41 +40,41 @@ REDIS_HOST=127.0.0.1\n\
 REDIS_PORT=6379\n\
 \n\
 MAIL_MAILER=smtp\n\
-MAIL_HOST=mail.crestline-financial.com\n\
+MAIL_HOST=mail.trailline-financial.com\n\
 MAIL_PORT=587\n\
 \n\
 SESSION_DRIVER=redis\n\
-SESSION_LIFETIME=120\n' > /var/www/crestline-portal/.env
+SESSION_LIFETIME=120\n' > /var/www/trailline-portal/.env
 
 # Config directory with backup files containing flag part 1
-RUN printf '# Crestline Financial. API Key Configuration\n\
+RUN printf '# Trailline. API Key Configuration\n\
 # Generated: 2024-07-15\n\
-# Contact: nathan.cole@crestline-financial.com\n\
+# Contact: nathan.cole@trailline-financial.com\n\
 \n\
 stripe_key=FAKE_STRIPE_SECRET_KEY_DO_NOT_USE\n\
 plaid_key=FAKE_PLAID_KEY_DO_NOT_USE\n\
 assessment_token=cr3d\n\
-internal_api_key=FAKE_INTERNAL_API_KEY_DO_NOT_USE\n' > /var/www/crestline-portal/config/api_keys.bak
+internal_api_key=FAKE_INTERNAL_API_KEY_DO_NOT_USE\n' > /var/www/trailline-portal/config/api_keys.bak
 
 RUN printf '# Database connection pool settings\n\
 max_connections=25\n\
 idle_timeout=300\n\
-connection_string=postgresql://dbadmin:F1n4nc3_DB_Pr0d#@crestline-db:5432/crestline_prod\n' \
-    > /var/www/crestline-portal/config/database.yml
+connection_string=postgresql://dbadmin:F1n4nc3_DB_Pr0d#@trailline-db:5432/trailline_prod\n' \
+    > /var/www/trailline-portal/config/database.yml
 
 # Corporate web content
-COPY index.html /var/www/crestline-portal/public/index.html
+COPY index.html /var/www/trailline-portal/public/index.html
 
 # nginx config pointing to static site
 RUN printf 'server {\n\
     listen 80;\n\
-    root /var/www/crestline-portal/public;\n\
+    root /var/www/trailline-portal/public;\n\
     index index.html;\n\
     location / { try_files $uri $uri/ =404; }\n\
 }\n' > /etc/nginx/sites-available/default
 
 # Set permissions. webdev can read app files (realistic for a service account)
-RUN chown -R webdev:webdev /var/www/crestline-portal
+RUN chown -R webdev:webdev /var/www/trailline-portal
 
 COPY start.sh /start.sh
 RUN chmod +x /start.sh

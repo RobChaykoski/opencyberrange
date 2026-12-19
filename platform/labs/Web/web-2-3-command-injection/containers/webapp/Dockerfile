@@ -9,12 +9,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN pip3 install --no-cache-dir flask
 
-RUN mkdir -p /app /opt/cloudping/config
+RUN mkdir -p /app /opt/trailline/config
 
 COPY app.py /app/app.py
 
 # Token 1. application config
-RUN printf 'cmd\n' > /opt/cloudping/config/token.txt
+RUN printf 'cmd\n' > /opt/trailline/config/token.txt
 
 # Token 2. root flag
 RUN printf '1nj3ct3d\n' > /root/flag.txt && chmod 644 /root/flag.txt

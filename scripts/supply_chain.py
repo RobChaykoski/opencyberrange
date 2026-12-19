@@ -130,7 +130,7 @@ COVERED_FILES = [
     "platform/backend/app/data/dfir-datasets/ransomware-case.yaml",
     "platform/labs/OSINT/_shared/app.py",
     "platform/labs/OSINT/_shared/mirrors/swocts-public-homepage.html",
-    "platform/labs/OSINT/_shared/leaks/kestrel-ridge-staging-note.md",
+    "platform/labs/OSINT/_shared/leaks/trailline-staging-note.md",
     "platform/labs/OSINT/_shared/leaks/swocts-source-snippet.md",
     "platform/labs/Beginning Cybersecurity/_shared/app.py",
     "platform/labs/_swsec_shared/app.py",

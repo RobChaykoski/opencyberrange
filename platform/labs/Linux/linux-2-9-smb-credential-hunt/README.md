@@ -1,7 +1,7 @@
 # SMB Credential Hunt
 
 ## Overview
-Hargrove Medical Group runs a Samba file server with multiple shares. Students
+Trailline runs a Samba file server with multiple shares. Students
 must enumerate available shares using anonymous access, discover leaked
 credentials in a misconfigured share, and use those credentials to access a
 restricted clinical share containing the second flag token.

@@ -8,7 +8,7 @@ Your RangeBox desktop must be running and your terminal open (direct VPN access 
 
 ## Scenario
 
-Your share enumeration of FinanceCorp's SMB service revealed several available shares, including one named "public." James Mitchell, the engagement lead, is concerned that some shares might be accessible without authentication, exposing sensitive information to anyone on the network. Your task is to connect directly to the public share, browse its contents, and determine what data is exposed.
+Your share enumeration of Trailline's SMB service revealed several available shares, including one named "public." James Mitchell, the engagement lead, is concerned that some shares might be accessible without authentication, exposing sensitive information to anyone on the network. Your task is to connect directly to the public share, browse its contents, and determine what data is exposed.
 
 ## Your Objectives
 

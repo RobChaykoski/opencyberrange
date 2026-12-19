@@ -18,7 +18,7 @@ RUN mkdir -p /var/run/sshd
 
 # Create analyst user
 RUN useradd -m -s /bin/bash analyst && \
-    echo "analyst:MediCare2024#" | chpasswd
+    echo "analyst:Trailline2024#" | chpasswd
 
 # Create captures directory
 RUN mkdir -p /home/analyst/captures && \

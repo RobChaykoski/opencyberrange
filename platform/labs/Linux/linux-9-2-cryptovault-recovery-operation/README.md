@@ -1,4 +1,4 @@
-# CryptoVault. Recovery Operation
+# Trailline. Recovery Operation
 
 ## Overview
 
@@ -63,7 +63,7 @@ cat /home/mwebb/Desktop/sticky_note.txt
 
 cat /etc/company-policy/encryption-standard.txt
 # Passphrase format: {Company_Prefix}-{Employee_ID}-{Year}
-# Company_Prefix = CryptoVault
+# Company_Prefix = Trailline
 ```
 
 ### Step 5: Get Employee ID
@@ -76,12 +76,12 @@ cat /home/mwebb/employee-record.txt
 ### Step 6: Reconstruct Passphrase and Decrypt
 
 ```bash
-# Passphrase: CryptoVault-EMP-4471-2025
+# Passphrase: Trailline-EMP-4471-2025
 # (Year is 2025 because bash_history shows the encryption happened in 2025)
 
 openssl enc -aes-256-cbc -d -pbkdf2 \
     -in /home/mwebb/audit_backup.enc \
-    -pass pass:CryptoVault-EMP-4471-2025
+    -pass pass:Trailline-EMP-4471-2025
 
 # Output: Internal audit report containing <flag>
 ```

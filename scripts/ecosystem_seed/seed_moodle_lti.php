@@ -33,7 +33,7 @@ $ocrBase = rtrim(getenv('OCR_PUBLIC_URL') ?: 'http://127.0.0.1', '/');
 $ocrInternal = rtrim(getenv('OCR_INTERNAL_URL') ?: $ocrBase, '/');
 $courseShortname = getenv('MOODLE_LTI_COURSE') ?: 'OCR-CAP-COHORT';
 $courseToolName = getenv('MOODLE_LTI_COURSE_TOOL_NAME') ?: 'OpenCyberRange Showcase';
-$activityName = getenv('MOODLE_LTI_ACTIVITY_NAME') ?: 'Avalon Biotech - Suspicious Traffic Analysis';
+$activityName = getenv('MOODLE_LTI_ACTIVITY_NAME') ?: 'Trailline - Suspicious Traffic Analysis';
 $labSlug = getenv('MOODLE_LTI_LAB_SLUG') ?: 'network-1-1-packet-capture-analysis';
 $section = (int)(getenv('MOODLE_LTI_SECTION') ?: 1);
 $allowPrivate = getenv('MOODLE_ALLOW_PRIVATE_LTI_URLS') === '1';

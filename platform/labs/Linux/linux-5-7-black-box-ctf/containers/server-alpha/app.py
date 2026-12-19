@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Titan Global Industries. Corporate Product Portal (server-alpha)."""
+"""Trailline. Corporate Product Portal (server-alpha)."""
 
 import sqlite3
 
 from flask import Flask, Response, jsonify, request
 
 app = Flask(__name__)
-DB_PATH = "/app/titan.db"
+DB_PATH = "/app/trailline.db"
 
 
 def init_db():
@@ -31,11 +31,11 @@ def init_db():
     c.execute("SELECT COUNT(*) FROM products")
     if c.fetchone()[0] == 0:
         products = [
-            ("TitanShield Pro", "Enterprise firewall appliance", 4999.99),
-            ("TitanVault", "Encrypted storage solution", 2499.99),
-            ("TitanLink Mesh", "Industrial mesh networking kit", 1299.99),
-            ("TitanWatch SIEM", "Security monitoring platform", 8999.99),
-            ("TitanGuard EDR", "Endpoint detection and response", 3499.99),
+            ("TraillineShield Pro", "Enterprise firewall appliance", 4999.99),
+            ("TraillineVault", "Encrypted storage solution", 2499.99),
+            ("TraillineLink Mesh", "Industrial mesh networking kit", 1299.99),
+            ("TraillineWatch SIEM", "Security monitoring platform", 8999.99),
+            ("TraillineGuard EDR", "Endpoint detection and response", 3499.99),
         ]
         c.executemany("INSERT INTO products (name, description, price) VALUES (?, ?, ?)", products)
     # Seed secret
@@ -50,9 +50,9 @@ def init_db():
 def index():
     return """<!DOCTYPE html>
 <html>
-<head><title>Titan Global Industries. Product Portal</title></head>
+<head><title>Trailline. Product Portal</title></head>
 <body>
-<h1>Titan Global Industries</h1>
+<h1>Trailline</h1>
 <h2>Product Search Portal</h2>
 <form action="/search" method="GET">
     <input type="text" name="q" placeholder="Search products...">
@@ -60,7 +60,7 @@ def index():
 </form>
 <p>Browse our enterprise security product catalog.</p>
 <hr>
-<p><small>&copy; 2024 Titan Global Industries. All rights reserved.</small></p>
+<p><small>&copy; 2024 Trailline. All rights reserved.</small></p>
 </body>
 </html>"""
 

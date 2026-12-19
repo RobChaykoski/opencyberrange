@@ -1,4 +1,4 @@
-title: Ironforge Systems - Password Hash Cracking
+title: Trailline - Password Hash Cracking
 category: privilege-escalation
 difficulty: intermediate
 estimated_time: 45
@@ -20,7 +20,7 @@ learning_concepts:
   - "local privilege escalation"
   - "misconfiguration analysis"
   - "least privilege"
-  - "ironforge systems - password hash cracking"
+  - "trailline systems - password hash cracking"
   - "discover exposed password hash files through filesystem"
 competency_tags:
   - "privesc.password_hash_cracking"
@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "A misconfigured backup on an Ironforge Systems server exposes password hashes. Crack the weak passwords using john or hashcat, then escalate access to retrieve the assessment flag."
+description: "A misconfigured backup on an Trailline server exposes password hashes. Crack the weak passwords using john or hashcat, then escalate access to retrieve the assessment flag."
 
 randomize_ip_offsets: true
 visibility: course
@@ -61,7 +61,7 @@ week: 8
 flag: "OCR{cr4ck3d_h4sh3s}"
 
 scenario: |
-  Ironforge Systems, a managed hosting provider in Denver, has a server that
+  Trailline, a managed hosting provider in Denver, has a server that
   recently underwent a system backup. The backup process, configured by a
   former sysadmin, copies sensitive files to a world-readable directory.
 
@@ -127,7 +127,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to ironforge systems - password hash cracking and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline systems - password hash cracking and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH as technician"
@@ -136,12 +136,12 @@ test:
       timeout: 15
 
     - name: "Discover exposed shadow backup"
-      command: "sshpass -p '{cred.technician.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.technician.user}@{target.target} 'cat /opt/ironforge/backups/shadow.bak | grep sysadmin | cut -d: -f1' 2>&1"
+      command: "sshpass -p '{cred.technician.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.technician.user}@{target.target} 'cat /opt/trailline/backups/shadow.bak | grep sysadmin | cut -d: -f1' 2>&1"
       expect: "sysadmin"
       timeout: 15
 
     - name: "Find token 1 in backup directory"
-      command: "sshpass -p '{cred.technician.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.technician.user}@{target.target} 'cat /opt/ironforge/backups/assessment_token.txt' 2>&1"
+      command: "sshpass -p '{cred.technician.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.technician.user}@{target.target} 'cat /opt/trailline/backups/assessment_token.txt' 2>&1"
       expect: "cr4ck3d"
       timeout: 15
 

@@ -14,7 +14,7 @@ Base: `v5.61.0`
 | Hash gate fixed | `contract_snapshot()` now normalises reliability values exactly as the review service does, so a numeric `score` no longer makes every signed contract fail the offline gate. Overrides coerce numeric values back for the generator. |
 | NICE mapping | Status-code lab mapped; **223/223** with 0 provisional. |
 | Answer-key hints | Removed from the capstone, both midterms, the practice final, the SUID maze, and eight guided labs (#122, #123, #125). |
-| ATT&CK and timings | Suricata T1190/T1059; Meridian and CryptoVault T1552; S7comm 60 min; SSH login 20; Meridian 90. |
+| ATT&CK and timings | Suricata T1190/T1059; Trailline and Trailline T1552; S7comm 60 min; SSH login 20; Trailline 90. |
 | Topology contract | `scripts/check-lab-topology.py`, CI gate, and `docs/TOPOLOGY-ENFORCEMENT-REPORT.md` (**25 claims, 0 enforced**). Mechanism verified on development with real lab images. |
 | Counts | Production 223, development 232; public 176; workbook 211. |
 

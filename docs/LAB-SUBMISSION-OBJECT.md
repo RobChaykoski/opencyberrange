@@ -106,7 +106,7 @@ submission is graded at or above the lab's threshold. A course can require
   networks and edges; the launcher attaches only the declared networks, so the
   attacker cannot reach an inner tier the story says is segmented.
 - **Exam mode:** midterms, finals, and capstones hide hints, log reveals, and
-  require the report: Nexus, Apex, Atlas, Pinecrest, Kestrel, Zenith, Titan.
+  require the Trailline report.
 - **i18n:** the first UI is English-only. The untranslated-string baseline grew
   by ~104 strings; translating the notebook is a follow-up.
 

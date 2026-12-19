@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webfront
       dockerfile: Dockerfile
-    hostname: zenith-web
+    hostname: trailline-web
     labels:
       ip_offset: "10"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/appserver
       dockerfile: Dockerfile
-    hostname: zenith-app
+    hostname: trailline-app
     labels:
       ip_offset: "24"
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
     build:
       context: ./containers/datastore
       dockerfile: Dockerfile
-    hostname: zenith-db
+    hostname: trailline-db
     labels:
       ip_offset: "42"
     restart: unless-stopped

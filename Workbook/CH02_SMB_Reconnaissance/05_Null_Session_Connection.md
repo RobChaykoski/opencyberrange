@@ -6,7 +6,7 @@ Exercises 2.1 through 2.4 focused on one type of anonymous access: connecting to
 
 ## Scenario
 
-Your ongoing SMB assessment of FinanceCorp has revealed that the target allows anonymous access to file shares. James Mitchell now wants you to test for null session connections. A null session can provide additional enumeration opportunities even when anonymous file access is restricted; and when both are available, the combination is significantly more powerful than either alone.
+Your ongoing SMB assessment of Trailline has revealed that the target allows anonymous access to file shares. James Mitchell now wants you to test for null session connections. A null session can provide additional enumeration opportunities even when anonymous file access is restricted; and when both are available, the combination is significantly more powerful than either alone.
 
 ## Your Objectives
 

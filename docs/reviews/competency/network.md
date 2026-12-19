@@ -307,7 +307,7 @@ Date:
 Decision:  
 Notes:  
 
-## `network-2-6-wstunnel-c2-tunneling` — Northwind Freight - WebSocket C2 Tunnel
+## `network-2-6-wstunnel-c2-tunneling` — Trailline - WebSocket C2 Tunnel
 
 - Track: **Network**
 - Difficulty: **intermediate**
@@ -327,7 +327,7 @@ Date:
 Decision:  
 Notes:  
 
-## `network-1-1-packet-capture-analysis` — Avalon Biotech - Suspicious Traffic Analysis
+## `network-1-1-packet-capture-analysis` — Trailline - Suspicious Traffic Analysis
 
 - Track: **Network**
 - Difficulty: **intermediate**
@@ -347,7 +347,7 @@ Date:
 Decision:  
 Notes:  
 
-## `network-1-2-log-correlation` — Horizon Aerospace - Log Correlation Investigation
+## `network-1-2-log-correlation` — Trailline - Log Correlation Investigation
 
 - Track: **Network**
 - Difficulty: **intermediate**

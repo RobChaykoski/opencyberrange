@@ -15,13 +15,13 @@ You should be comfortable with basic Linux commands and SSH. Your RangeBox deskt
 
 | Target | Username | Password |
 |--------|----------|----------|
-| Meridian Firewall | `analyst` | `M3r1d14n_Fw#` |
+| Trailline Firewall | `analyst` | `M3r1d14n_Fw#` |
 
 ## Scenario
 
-Meridian Health Partners, a healthcare consulting firm in Dallas, hired Apex Digital Solutions to build a patient intake web application. As part of the contract, Apex was given a development server on Meridian's network segment to test against the internal web server.
+Trailline, a healthcare consulting firm in Dallas, built a patient intake web application. A development server on Trailline's network segment is used to test the application against the internal web server.
 
-Your SOC team flagged unusual traffic originating from Apex's dev server: port scans, database connection attempts, and what appears to be reverse shell callbacks. The source could be a compromised developer workstation, a rogue employee, or sloppy development tooling.
+Your SOC team flagged unusual traffic originating from Trailline's dev server: port scans, database connection attempts, and what appears to be reverse shell callbacks. The source could be a compromised developer workstation, a rogue employee, or sloppy development tooling.
 
 James Whitfield (Network Security Lead) has pulled you in: "We need you on the firewall. HTTP and HTTPS to our web server is fine, that is what the contract covers. Everything else needs to be shut down."
 
@@ -41,7 +41,7 @@ A firewall is a network device (or software) that inspects traffic and decides w
 
 ```mermaid
 graph LR
-    A["External Network<br/>(Apex Dev Server)"] -->|"All traffic"| B["Firewall<br/>(Rules here)"]
+    A["External Network<br/>(Trailline Dev Server)"] -->|"All traffic"| B["Firewall<br/>(Rules here)"]
     B -->|"Allowed traffic<br/>(HTTP, HTTPS)"| C["Internal Network<br/>(Web Server)"]
     B -.->|"Blocked traffic<br/>(SSH, MySQL, etc.)"| D["Dropped"]
 
@@ -122,9 +122,9 @@ You will see three hosts on your lab network:
 
 | Host | Role | IP Offset |
 |------|------|-----------|
-| Meridian Firewall | Your workspace (SSH here) | .10 |
-| Apex Dev Server | Third-party traffic source | .23 |
-| Meridian Web Server | Protected asset | .47 |
+| Trailline Firewall | Your workspace (SSH here) | .10 |
+| Trailline Dev Server | Third-party traffic source | .23 |
+| Trailline Web Server | Protected asset | .47 |
 
 The firewall sits between the dev server and the web server. Your job is to configure it so only legitimate traffic (HTTP and HTTPS) can reach the web server.
 
@@ -142,7 +142,7 @@ Before connecting to the firewall, scan the lab subnet from Kali to see what is 
 You should see three hosts in the output. Pay attention to what services are visible:
 
 - The **firewall** (.10) has SSH open on port 22, which is how you will connect to configure it.
-- The **Apex dev server** (.23) may show no open ports, or all ports closed. It is a traffic source, not a target.
+- The **Trailline dev server** (.23) may show no open ports, or all ports closed. It is a traffic source, not a target.
 - The **web server** (.47) has multiple ports open: 22 (SSH), 80 (HTTP), 443 (HTTPS), 3306 (MySQL), 4444, and 8080. These are the services your supervisor is concerned about. Only 80 and 443 should be reachable.
 
 > **What did you observe?** How many ports are open on the web server? Which ones are legitimate business services and which ones are suspicious? Write down your observations before proceeding.
@@ -164,7 +164,7 @@ Once logged in, you are now operating directly on the firewall. Every iptables c
 
 ### Step 4: Observe the Traffic (Before Rules)
 
-The firewall has a custom monitoring tool that shows traffic flowing through the network in real time. Run it now to see what the Apex dev server is sending.
+The firewall has a custom monitoring tool that shows traffic flowing through the network in real time. Run it now to see what the Trailline dev server is sending.
 
 !!! target "Run the traffic monitor on the firewall"
     ```bash
@@ -184,9 +184,9 @@ The firewall has a custom monitoring tool that shows traffic flowing through the
 
     Press **Ctrl+C** to stop the monitor.
 
-**Interpreting the output:** Every line represents a connection attempt from the Apex dev server (.23) to the web server (.47). The green `ALLOW` verdict means the firewall is letting this traffic through. Right now, *everything* is allowed because the firewall has no rules configured.
+**Interpreting the output:** Every line represents a connection attempt from the Trailline dev server (.23) to the web server (.47). The green `ALLOW` verdict means the firewall is letting this traffic through. Right now, *everything* is allowed because the firewall has no rules configured.
 
-Notice the traffic types. Ports 80 (HTTP) and 443 (HTTPS) are legitimate, covered by the Apex contract. But ports 22 (SSH), 3306 (MySQL), 4444 (a common reverse shell port), and 8080 (a common C2 callback port) are not authorized. Those ports carry the traffic your supervisor wants blocked.
+Notice the traffic types. Ports 80 (HTTP) and 443 (HTTPS) are legitimate, covered by the service contract. But ports 22 (SSH), 3306 (MySQL), 4444 (a common reverse shell port), and 8080 (a common C2 callback port) are not authorized. Those ports carry the traffic your supervisor wants blocked.
 
 ??? question "Why is all traffic allowed with no rules?"
     When the FORWARD chain has no rules, iptables uses its **default policy**. The default policy is ACCEPT, meaning any packet that does not match a rule is allowed through. The result is effectively an open firewall: it exists on the network but provides no protection.
@@ -408,9 +408,9 @@ Submit the flag on the platform to complete the exercise.
 
 ??? note "Reveal Answer"
 
-    Iptables has three built-in chains for different traffic flows. **INPUT** handles traffic destined for the firewall itself (like your SSH connection on port 22). **OUTPUT** handles traffic originating from the firewall. **FORWARD** handles traffic passing *through* the firewall from one network interface to another. In this exercise, the traffic flows from the Apex dev server through the firewall to the web server, so the FORWARD chain is the correct place to filter it. If you wrote these rules on the INPUT chain, they would affect traffic to the firewall itself (potentially breaking your SSH session) and would not filter traffic between the dev server and web server at all.
+    Iptables has three built-in chains for different traffic flows. **INPUT** handles traffic destined for the firewall itself (like your SSH connection on port 22). **OUTPUT** handles traffic originating from the firewall. **FORWARD** handles traffic passing *through* the firewall from one network interface to another. In this exercise, the traffic flows from the Trailline dev server through the firewall to the web server, so the FORWARD chain is the correct place to filter it. If you wrote these rules on the INPUT chain, they would affect traffic to the firewall itself (potentially breaking your SSH session) and would not filter traffic between the dev server and web server at all.
 
-**4. The Apex dev server is sending traffic to port 4444. Why is this concerning?**
+**4. The Trailline dev server is sending traffic to port 4444. Why is this concerning?**
 
 ??? note "Reveal Answer"
 

@@ -8,7 +8,7 @@
 
 ## Scenario
 
-The **FinanceCorp** penetration test is progressing. **James Mitchell** has provided credentials for a web administrator account: `webadmin:WebServer2024#`. James wants to understand what sensitive data an attacker could reach through a compromised web administrator account, particularly within the web application directories.
+The **Trailline** penetration test is progressing. **James Mitchell** has provided credentials for a web administrator account: `webadmin:WebServer2024#`. James wants to understand what sensitive data an attacker could reach through a compromised web administrator account, particularly within the web application directories.
 
 ## Your Objectives
 
@@ -112,11 +112,11 @@ Verify your identity with `whoami`, then move to the web root. Unlike the previo
 
     ```
     <?php
-    // FinanceCorp Web Application Configuration
+    // Trailline Web Application Configuration
     $db_host = "10.10.10.100";
     $db_user = "webapp_user";
     $db_pass = "W3bApp_DB_P@ss2024#";
-    $db_name = "financecorp_portal";
+    $db_name = "trailline_portal";
 
     // API Configuration
     $api_key = "fc_api_sk_live_xK9mN2pQ4rT6vW8yZ";
@@ -147,15 +147,15 @@ Verify your identity with `whoami`, then move to the web root. Unlike the previo
     Expected output:
 
     ```
-    APP_NAME=FinanceCorp
+    APP_NAME=Trailline
     APP_ENV=production
     APP_DEBUG=true
-    APP_URL=https://portal.financecorp.local
+    APP_URL=https://portal.trailline.local
 
     DB_CONNECTION=mysql
     DB_HOST=10.10.10.100
     DB_PORT=3306
-    DB_DATABASE=financecorp_portal
+    DB_DATABASE=trailline_portal
     DB_USERNAME=webapp_user
     DB_PASSWORD=W3bApp_DB_P@ss2024#
     ```

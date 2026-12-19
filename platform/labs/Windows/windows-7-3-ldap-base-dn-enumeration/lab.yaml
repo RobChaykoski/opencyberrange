@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Enumerate base DN and root DSE on FinanceCorp's Active Directory to understand domain structure.
+description: Enumerate base DN and root DSE on Trailline's Active Directory to understand domain structure.
 scenario: |
-  Your anonymous LDAP bind testing for FinanceCorp has been successful. James Mitchell 
+  Your anonymous LDAP bind testing for Trailline has been successful. James Mitchell 
   wants to understand the domain structure by enumerating the base Distinguished Name 
   (DN) and root DSE information.
   
   Base DN enumeration provides critical information about Active Directory structure, 
-  which is essential for understanding the domain organization. FinanceCorp needs to 
+  which is essential for understanding the domain organization. Trailline needs to 
   know if this information is exposed through LDAP.
   
-  Your objective: Enumerate the base DN and root DSE information from FinanceCorp's 
+  Your objective: Enumerate the base DN and root DSE information from Trailline's 
   Active Directory. Document the domain structure and naming context to understand 
   the directory organization.
 
@@ -83,7 +83,7 @@ hints:
 
       ```
       Filesystem:  /home/users/jmitchell/documents
-      LDAP DN:     cn=jmitchell,ou=Users,dc=financecorp,dc=local
+      LDAP DN:     cn=jmitchell,ou=Users,dc=trailline,dc=local
       ```
 
       A DN is read **right to left**, from the most general to the most
@@ -91,7 +91,7 @@ hints:
 
       | Component | Meaning                    | Example                |
       |-----------|----------------------------|------------------------|
-      | `dc`      | Domain Component           | `dc=financecorp`       |
+      | `dc`      | Domain Component           | `dc=trailline`       |
       | `ou`      | Organizational Unit        | `ou=Users`             |
       | `cn`      | Common Name                | `cn=jmitchell`         |
       | `uid`     | User ID                    | `uid=jmitchell`        |
@@ -100,10 +100,10 @@ hints:
 
       The **Base DN** is the root of the LDAP directory tree. It defines
       the top-level entry from which all searches start. For a domain
-      like `financecorp.local`, the Base DN would be:
+      like `trailline.local`, the Base DN would be:
 
       ```
-      dc=financecorp,dc=local
+      dc=trailline,dc=local
       ```
 
       Knowing the Base DN is **essential** for any further LDAP enumeration.
@@ -205,26 +205,26 @@ hints:
       server, you might see:
 
       ```
-      namingContexts: dc=financecorp,dc=local
+      namingContexts: dc=trailline,dc=local
       ```
 
       For an Active Directory server, you would see multiple contexts:
 
       ```
-      namingContexts: DC=financecorp,DC=local
-      namingContexts: CN=Configuration,DC=financecorp,DC=local
-      namingContexts: CN=Schema,CN=Configuration,DC=financecorp,DC=local
-      namingContexts: DC=DomainDnsZones,DC=financecorp,DC=local
-      namingContexts: DC=ForestDnsZones,DC=financecorp,DC=local
+      namingContexts: DC=trailline,DC=local
+      namingContexts: CN=Configuration,DC=trailline,DC=local
+      namingContexts: CN=Schema,CN=Configuration,DC=trailline,DC=local
+      namingContexts: DC=DomainDnsZones,DC=trailline,DC=local
+      namingContexts: DC=ForestDnsZones,DC=trailline,DC=local
       ```
 
       ### Interpreting the Base DN
 
-      A Base DN like `dc=financecorp,dc=local` maps to the DNS domain
-      `financecorp.local`:
+      A Base DN like `dc=trailline,dc=local` maps to the DNS domain
+      `trailline.local`:
 
       ```
-      dc=financecorp,dc=local  -->  financecorp.local
+      dc=trailline,dc=local  -->  trailline.local
       dc=example,dc=com        -->  example.com
       dc=corp,dc=megacorp,dc=net --> corp.megacorp.net
       ```
@@ -260,10 +260,10 @@ hints:
 
       ```bash
       # List all entries below the Base DN
-      ldapsearch -x -H ldap://<target> -b "dc=financecorp,dc=local" -s sub
+      ldapsearch -x -H ldap://<target> -b "dc=trailline,dc=local" -s sub
 
       # Search one level below Base DN
-      ldapsearch -x -H ldap://<target> -b "dc=financecorp,dc=local" -s one
+      ldapsearch -x -H ldap://<target> -b "dc=trailline,dc=local" -s one
       ```
 
   - id: 4
@@ -328,7 +328,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> \
-        -b "dc=financecorp,dc=local" -s one -LLL
+        -b "dc=trailline,dc=local" -s one -LLL
       ```
 
       This should return the top-level entries (OUs, CNs) under the
@@ -340,7 +340,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> \
-        -b "dc=financecorp,dc=local" -s sub "(objectClass=*)" -LLL
+        -b "dc=trailline,dc=local" -s sub "(objectClass=*)" -LLL
       ```
 
       Examine the output for the flag value in entry attributes.
@@ -376,7 +376,7 @@ hints:
 
       ```
       dn:
-      namingContexts: dc=financecorp,dc=local
+      namingContexts: dc=trailline,dc=local
       ```
 
       ### Query Supported LDAP Version
@@ -401,7 +401,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> \
-        -b "dc=financecorp,dc=local" -s one -LLL dn
+        -b "dc=trailline,dc=local" -s one -LLL dn
       ```
 
       This returns only the DNs of entries one level below the Base DN.
@@ -416,7 +416,7 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> \
-        -b "dc=financecorp,dc=local" -s sub "(objectClass=*)" -LLL \
+        -b "dc=trailline,dc=local" -s sub "(objectClass=*)" -LLL \
         | grep -i "OCR{"
       ```
 
@@ -463,7 +463,7 @@ hints:
 
       #
       dn:
-      namingContexts: dc=financecorp,dc=local
+      namingContexts: dc=trailline,dc=local
 
       # search result
       search: 2
@@ -473,7 +473,7 @@ hints:
       # numEntries: 1
       ```
 
-      The Base DN is **dc=financecorp,dc=local**.
+      The Base DN is **dc=trailline,dc=local**.
 
       ### Step 4: Full Root DSE Enumeration
 
@@ -487,7 +487,7 @@ hints:
       dn:
       objectClass: top
       objectClass: OpenLDAProotDSE
-      namingContexts: dc=financecorp,dc=local
+      namingContexts: dc=trailline,dc=local
       supportedLDAPVersion: 3
       subschemaSubentry: cn=Subschema
       ```
@@ -504,7 +504,7 @@ hints:
       | ldap-rootdse:
       |   LDAP Results
       |     <ROOT>
-      |         namingContexts: dc=financecorp,dc=local
+      |         namingContexts: dc=trailline,dc=local
       |         supportedLDAPVersion: 3
       |_        subschemaSubentry: cn=Subschema
       ```
@@ -513,21 +513,21 @@ hints:
 
       ```bash
       ldapsearch -x -H ldap://<target> \
-        -b "dc=financecorp,dc=local" -s one -LLL dn
+        -b "dc=trailline,dc=local" -s one -LLL dn
       ```
 
       **Expected output:**
 
       ```
-      dn: ou=Users,dc=financecorp,dc=local
-      dn: ou=Groups,dc=financecorp,dc=local
+      dn: ou=Users,dc=trailline,dc=local
+      dn: ou=Groups,dc=trailline,dc=local
       ```
 
       ### Step 7: Find the Flag
 
       ```bash
       ldapsearch -x -H ldap://<target> \
-        -b "dc=financecorp,dc=local" -s sub "(objectClass=*)" -LLL \
+        -b "dc=trailline,dc=local" -s sub "(objectClass=*)" -LLL \
         | grep -i "OCR{"
       ```
 
@@ -537,8 +537,8 @@ hints:
 
       | Attribute                | Value                         |
       |--------------------------|-------------------------------|
-      | Base DN                  | dc=financecorp,dc=local       |
-      | Domain Name              | financecorp.local             |
+      | Base DN                  | dc=trailline,dc=local       |
+      | Domain Name              | trailline.local             |
       | LDAP Version             | 3                             |
       | Schema Location          | cn=Subschema                  |
       | Anonymous Bind           | Allowed                       |
@@ -547,7 +547,7 @@ hints:
       ### Penetration Testing Report Note
 
       > **Finding**: Base DN enumeration via Root DSE query reveals the
-      > domain structure `dc=financecorp,dc=local` (financecorp.local).
+      > domain structure `dc=trailline,dc=local` (trailline.local).
       > The Root DSE is accessible without authentication, exposing
       > naming contexts, supported LDAP versions, SASL mechanisms,
       > and schema locations. **Risk**: Medium. **Recommendation**:
@@ -571,8 +571,8 @@ test:
 
     - name: "Enumerate Base DN via Root DSE"
       command: "ldapsearch -x -H ldap://{target.target} -b '' -s base namingContexts 2>&1 | grep namingContexts"
-      expect: "dc=financecorp,dc=local"
+      expect: "dc=trailline,dc=local"
 
     - name: "LDAP search for flag"
-      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{')"
+      command: "ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{')"
       expect: "OCR{"

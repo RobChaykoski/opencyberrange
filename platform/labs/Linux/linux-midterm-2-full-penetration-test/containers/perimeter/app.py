@@ -1,5 +1,5 @@
 """
-Nexus Dynamics. Enterprise SaaS Platform (Perimeter Server)
+Trailline. Enterprise SaaS Platform (Perimeter Server)
 
 A deliberately vulnerable Flask application with command injection on /healthcheck.
 The .env file in the same directory leaks SSH credentials for the core server.
@@ -45,7 +45,7 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">NEXUS DYNAMICS</a>
+    <a href="/" class="brand">TRAILLINE</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/platform">Platform</a>
@@ -53,7 +53,7 @@ NAV = """<nav class="nav">
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 Nexus Dynamics, Inc. All rights reserved.<br>
+    &copy; 2024 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a> &bull;
     <a href="/status">System Status</a><br>
     Denver, CO &bull; Austin, TX &bull; Toronto, ON
@@ -64,11 +64,11 @@ FOOTER = """<div class="footer">
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Nexus Dynamics</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>NEXUS DYNAMICS</h1>
+    <h1>TRAILLINE</h1>
     <p>Enterprise SaaS Platform &bull; Workflow Automation &bull; Business Intelligence</p>
 </div>
 <div class="content">
@@ -91,7 +91,7 @@ def index():
     </div>
     <div class="card">
         <h2>Trusted by Mid-Market Leaders</h2>
-        <p>Over 450 companies rely on Nexus Dynamics to power their operations.
+        <p>Over 450 companies rely on Trailline to power their operations.
         From manufacturing to healthcare, our platform adapts to your industry's
         unique requirements. SOC 2 Type II certified.</p>
     </div>
@@ -104,13 +104,13 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - Nexus Dynamics</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
-        <h2>About Nexus Dynamics</h2>
-        <p>Founded in 2019, Nexus Dynamics was born from a simple idea: mid-market
+        <h2>About Trailline</h2>
+        <p>Founded in 2019, Trailline was born from a simple idea: mid-market
         companies deserve enterprise-grade tools without enterprise-grade complexity.
         Our founding team. veterans of Salesforce, ServiceNow, and Workday. built
         a platform that delivers powerful automation without the six-month implementation cycle.</p>
@@ -135,12 +135,12 @@ def about():
 def platform():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Platform - Nexus Dynamics</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Platform - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
-        <h2>The Nexus Platform</h2>
+        <h2>The Trailline Platform</h2>
         <p>A unified platform for workflow automation, data integration, and business intelligence.
         Deploy on our cloud or in your own infrastructure.</p>
     </div>
@@ -164,7 +164,7 @@ def platform():
 @app.route("/status")
 def status():
     return f"""<!DOCTYPE html>
-<html><head><title>Status - Nexus Dynamics</title>{STYLE}</head><body>
+<html><head><title>Status - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
 <h2>System Status</h2>
 <p>All systems operational. Platform version 4.1.2.</p>
@@ -181,13 +181,13 @@ def healthcheck():
     if request.method == "GET":
         return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Health Check - Nexus Dynamics</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Health Check - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
         <h2>System Health Check</h2>
-        <p>Verify connectivity to internal and external services from the Nexus perimeter.</p>
+        <p>Verify connectivity to internal and external services from the Trailline perimeter.</p>
         <form method="POST" style="margin-top:20px;">
             <input type="text" name="host" placeholder="Enter hostname or IP (e.g., 8.8.8.8)" required>
             <button type="submit">Check</button>
@@ -220,7 +220,7 @@ def healthcheck():
 
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Health Check Results - Nexus Dynamics</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Health Check Results - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">

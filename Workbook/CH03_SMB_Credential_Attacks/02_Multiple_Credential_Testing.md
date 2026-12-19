@@ -8,7 +8,7 @@ Your RangeBox desktop must be running and your terminal open (direct VPN access 
 
 ## Scenario
 
-Manual testing in Exercise 3.1 worked, but testing one password at a time is impractical when you have a list of common passwords to try. James Mitchell, the IT Director at FinanceCorp, wants you to demonstrate a faster approach. The target has an SMB share called "private" that requires authentication. Your job is to find valid credentials by testing a list of common passwords against the known username `admin`.
+Manual testing in Exercise 3.1 worked, but testing one password at a time is impractical when you have a list of common passwords to try. James Mitchell, the IT Director at Trailline, wants you to demonstrate a faster approach. The target has an SMB share called "private" that requires authentication. Your job is to find valid credentials by testing a list of common passwords against the known username `admin`.
 
 ## Your Objectives
 
@@ -230,7 +230,7 @@ The valid credentials are `admin` / `admin123`.
 
 Take a moment to think through these questions. They reinforce concepts you will need in later exercises.
 
-**1. You tested 8 passwords against one user. If FinanceCorp had an account lockout policy of 5 failed attempts, what would have happened?**
+**1. You tested 8 passwords against one user. If Trailline had an account lockout policy of 5 failed attempts, what would have happened?**
 
 ??? note "Reveal Answer"
 
@@ -246,7 +246,7 @@ Take a moment to think through these questions. They reinforce concepts you will
 
 ??? note "Reveal Answer"
 
-    Kali Linux includes wordlists at `/usr/share/wordlists/`: most notably `rockyou.txt`, which contains roughly 14 million passwords from a real data breach. SecLists (available on GitHub) provides categorized password lists organized by type, length, and context. You can also create custom lists based on the target organization's name, year, and common patterns (e.g., `FinanceCorp2024`, `Finance2024#`).
+    Kali Linux includes wordlists at `/usr/share/wordlists/`: most notably `rockyou.txt`, which contains roughly 14 million passwords from a real data breach. SecLists (available on GitHub) provides categorized password lists organized by type, length, and context. You can also create custom lists based on the target organization's name, year, and common patterns (e.g., `Trailline2024`, `Finance2024#`).
 
 ---
 

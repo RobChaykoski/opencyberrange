@@ -54,17 +54,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test anonymous access to FinanceCorp SMB shares to identify information disclosure risks.
+description: Test anonymous access to Trailline SMB shares to identify information disclosure risks.
 scenario: |
-  Your enumeration of FinanceCorp's SMB shares has revealed several available shares. 
+  Your enumeration of Trailline's SMB shares has revealed several available shares. 
   James Mitchell is concerned that some shares might be accessible without authentication, 
   which could expose sensitive information.
   
   Anonymous SMB access is a significant security risk, as it allows unauthorized users 
-  to view or download files without proper authentication. FinanceCorp needs to 
+  to view or download files without proper authentication. Trailline needs to 
   understand if any of their shares are misconfigured in this way.
   
-  Your objective: Test anonymous access to FinanceCorp's SMB shares. If anonymous 
+  Your objective: Test anonymous access to Trailline's SMB shares. If anonymous 
   access is permitted, enumerate the files and directories within accessible shares 
   to assess the scope of potential information disclosure.
 
@@ -158,7 +158,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To access anonymous shares on FinanceCorp's server:
+      To access anonymous shares on Trailline's server:
 
       ```bash
       smbclient //<target>/Public -N

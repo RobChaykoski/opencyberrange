@@ -3,8 +3,8 @@ import { renderLabMarkdown, renderMarkdown } from '../markdown'
 
 describe('markdown rendering', () => {
   it('renders invented email addresses as plain text, not mailto links', () => {
-    const html = renderMarkdown('Contact it@financecorp.local for help.')
-    expect(html).toContain('it@financecorp.local')
+    const html = renderMarkdown('Contact it@trailline.local for help.')
+    expect(html).toContain('it@trailline.local')
     expect(html).not.toContain('mailto:')
     expect(html).not.toContain('<a')
   })
@@ -24,8 +24,8 @@ describe('markdown rendering', () => {
   })
 
   it('applies the same rule to lab prose', () => {
-    const html = renderLabMarkdown('Report it to soc@northwind.example today.')
-    expect(html).toContain('soc@northwind.example')
+    const html = renderLabMarkdown('Report it to soc@trailline.example today.')
+    expect(html).toContain('soc@trailline.example')
     expect(html).not.toContain('mailto:')
   })
 })

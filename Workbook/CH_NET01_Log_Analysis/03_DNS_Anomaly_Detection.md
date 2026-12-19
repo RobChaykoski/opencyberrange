@@ -6,7 +6,7 @@ In Exercise 1.1 you analyzed firewall logs to trace a port-scanning attack, and 
 
 ## Scenario
 
-MediCare's network monitoring system has flagged an unusual volume of DNS queries originating from a workstation in the Radiology department. DNS traffic is normally invisible to most security tools, making it a favorite channel for malware communication and data theft. Your task is to analyze the DNS query logs captured by MediCare's internal DNS server and determine whether the traffic is malicious.
+Trailline's network monitoring system has flagged an unusual volume of DNS queries originating from a workstation in the Radiology department. DNS traffic is normally invisible to most security tools, making it a favorite channel for malware communication and data theft. Your task is to analyze the DNS query logs captured by Trailline's internal DNS server and determine whether the traffic is malicious.
 
 ## Your Objectives
 

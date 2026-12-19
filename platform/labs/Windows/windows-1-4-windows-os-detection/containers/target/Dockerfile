@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y samba nginx && rm -rf /var/lib/apt/list
 
 # Configure Samba - flag is embedded in the server string that shows during enumeration
 RUN echo "[global]" > /etc/samba/smb.conf && \
-    echo "workgroup = FINANCECORP" >> /etc/samba/smb.conf && \
+    echo "workgroup = TRAILLINE" >> /etc/samba/smb.conf && \
     echo "server string = Windows Server 2019 - Flag: OCR{0s_d3t3ct10n}" >> /etc/samba/smb.conf && \
     echo "netbios name = WIN-FINANCE01" >> /etc/samba/smb.conf && \
     echo "security = user" >> /etc/samba/smb.conf && \

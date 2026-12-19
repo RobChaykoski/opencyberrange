@@ -55,18 +55,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Demonstrate database access capabilities by executing SQL queries on FinanceCorp's MS-SQL server.
+description: Demonstrate database access capabilities by executing SQL queries on Trailline's MS-SQL server.
 scenario: |
-  Your authentication testing against FinanceCorp's MS-SQL server has been successful. 
+  Your authentication testing against Trailline's MS-SQL server has been successful. 
   James Mitchell wants to understand the full security impact of database access by 
   seeing what an attacker could do with compromised credentials.
   
   Database access provides the ability to query sensitive information, which is one 
-  of the most significant security risks. FinanceCorp needs to see concrete evidence 
+  of the most significant security risks. Trailline needs to see concrete evidence 
   of how MS-SQL misconfigurations or weak credentials could lead to unauthorized 
   data access.
   
-  Your objective: Successfully authenticate to FinanceCorp's MS-SQL server and 
+  Your objective: Successfully authenticate to Trailline's MS-SQL server and 
   demonstrate query execution capabilities. Execute SQL queries to show the security 
   impact of compromised database access.
 

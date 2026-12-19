@@ -127,7 +127,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-1-7-network-discovery` — Orion TechWorks - Network Discovery
+## `linux-1-7-network-discovery` — Trailline - Network Discovery
 
 - Track: **Linux**
 - Difficulty: **beginner**
@@ -147,7 +147,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-1-8-service-triage` — Vanguard Logistics - Service Triage
+## `linux-1-8-service-triage` — Trailline - Service Triage
 
 - Track: **Linux**
 - Difficulty: **beginner**
@@ -167,7 +167,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-2-10-snmp-breadcrumb-trail` — Ridgeline Power Systems - SNMP Breadcrumb Trail
+## `linux-2-10-snmp-breadcrumb-trail` — Trailline - SNMP Breadcrumb Trail
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -187,7 +187,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-2-7-smb-share-enumeration` — Blackwell & Associates - SMB Share Enumeration
+## `linux-2-7-smb-share-enumeration` — Trailline - SMB Share Enumeration
 
 - Track: **Linux**
 - Difficulty: **beginner**
@@ -207,7 +207,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-2-8-snmp-community-strings` — Greystone Manufacturing - SNMP Community Strings
+## `linux-2-8-snmp-community-strings` — Trailline - SNMP Community Strings
 
 - Track: **Linux**
 - Difficulty: **beginner**
@@ -227,7 +227,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-2-9-smb-credential-hunt` — Hargrove Medical Group - SMB Credential Hunt
+## `linux-2-9-smb-credential-hunt` — Trailline - SMB Credential Hunt
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -247,7 +247,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-3-1-suid-privilege-escalation` — Meridian Data Corp - SUID Privilege Escalation
+## `linux-3-1-suid-privilege-escalation` — Trailline - SUID Privilege Escalation
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -267,7 +267,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-3-2-password-hash-cracking` — Ironforge Systems - Password Hash Cracking
+## `linux-3-2-password-hash-cracking` — Trailline - Password Hash Cracking
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -287,7 +287,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-3-3-suid-maze` — Cobalt Systems - SUID Maze
+## `linux-3-3-suid-maze` — Trailline - SUID Maze
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -307,7 +307,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-3-4-hash-relay` — Blackrock Dynamics - Hash Relay
+## `linux-3-4-hash-relay` — Trailline - Hash Relay
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -327,7 +327,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-4-1-credential-pivot-attack` — Crestline Financial - Credential Pivot Attack
+## `linux-4-1-credential-pivot-attack` — Trailline - Credential Pivot Attack
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -347,7 +347,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-4-2-post-exploitation-data-harvest` — Redwood Analytics - Post-Exploitation Data Harvest
+## `linux-4-2-post-exploitation-data-harvest` — Trailline - Post-Exploitation Data Harvest
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -367,7 +367,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-4-3-three-hop-pivot` — Meridian Trust Bank - Three-Hop Pivot
+## `linux-4-3-three-hop-pivot` — Trailline - Three-Hop Pivot
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -387,7 +387,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-4-4-encrypted-exfiltration` — Obsidian Analytics - Encrypted Exfiltration
+## `linux-4-4-encrypted-exfiltration` — Trailline - Encrypted Exfiltration
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -407,7 +407,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-5-4-suricata-live-detection` — Sentinel Defense Corp - Live IDS Detection
+## `linux-5-4-suricata-live-detection` — Trailline - Live IDS Detection
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -427,7 +427,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-5-5-capstone-ctf` — Zenith Global - Capstone CTF
+## `linux-5-5-capstone-ctf` — Trailline - Capstone CTF
 
 - Track: **Linux**
 - Difficulty: **advanced**
@@ -447,7 +447,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-5-6-brute-force-detection` — Aegis Security Corp - Brute Force Detection
+## `linux-5-6-brute-force-detection` — Trailline - Brute Force Detection
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -467,7 +467,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-5-7-black-box-ctf` — Titan Global Industries - Black Box CTF
+## `linux-5-7-black-box-ctf` — Trailline - Black Box CTF
 
 - Track: **Linux**
 - Difficulty: **advanced**
@@ -487,7 +487,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-9-1-meridian-data-breach-assessment` — Meridian Financial: Data Breach Assessment
+## `linux-9-1-meridian-data-breach-assessment` — Trailline: Data Breach Assessment
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -507,7 +507,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-9-2-cryptovault-recovery-operation` — CryptoVault: Recovery Operation
+## `linux-9-2-cryptovault-recovery-operation` — Trailline: Recovery Operation
 
 - Track: **Linux**
 - Difficulty: **intermediate**
@@ -527,7 +527,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-final-1-branch-office-practice` — Atlas Distribution - Final Exam Practice
+## `linux-final-1-branch-office-practice` — Trailline - Final Exam Practice
 
 - Track: **Linux**
 - Difficulty: **advanced**
@@ -547,7 +547,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-final-2-clinic-final` — Pinecrest Family Practice - Final Exam
+## `linux-final-2-clinic-final` — Trailline - Final Exam
 
 - Track: **Linux**
 - Difficulty: **advanced**
@@ -567,7 +567,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-final-3-architecture-mock` — Kestrel Architecture Studio - Mock Final
+## `linux-final-3-architecture-mock` — Trailline - Mock Final
 
 - Track: **Linux**
 - Difficulty: **advanced**
@@ -587,7 +587,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-midterm-2-full-penetration-test` — Nexus Dynamics - Full Penetration Test (Midterm)
+## `linux-midterm-2-full-penetration-test` — Trailline - Full Penetration Test (Midterm)
 
 - Track: **Linux**
 - Difficulty: **advanced**
@@ -607,7 +607,7 @@ Date:
 Decision:  
 Notes:  
 
-## `linux-midterm-3-blind-penetration-test` — Apex Meridian Group - Blind Penetration Test
+## `linux-midterm-3-blind-penetration-test` — Trailline - Blind Penetration Test
 
 - Track: **Linux**
 - Difficulty: **advanced**

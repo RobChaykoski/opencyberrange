@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: cobalt-mon01
+    hostname: trailline-mon01
     labels:
       ip_offset: "24"
     restart: unless-stopped

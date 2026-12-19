@@ -52,15 +52,15 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Finalize your FinanceCorp reconnaissance by combining all enumeration techniques into a complete assessment.
+description: Finalize your Trailline reconnaissance by combining all enumeration techniques into a complete assessment.
 scenario: |
-  You're completing the reconnaissance phase of your penetration test for FinanceCorp. 
+  You're completing the reconnaissance phase of your penetration test for Trailline. 
   James Mitchell has requested a comprehensive enumeration report that combines all 
   the techniques you've been using: port scanning, service version detection, and OS 
   fingerprinting.
   
   This final enumeration exercise will demonstrate your ability to systematically assess 
-  a Windows server's attack surface. FinanceCorp needs this information to understand 
+  a Windows server's attack surface. Trailline needs this information to understand 
   their security posture and prioritize remediation efforts.
   
   Your objective: Perform a complete enumeration assessment, combining all techniques 
@@ -89,7 +89,7 @@ hints:
       4. **Script scanning**: Run additional enumeration scripts
       5. **Banner grabbing**: Collect service banners
 
-      Your goal is to systematically assess the FinanceCorp Windows server using all available techniques to create a comprehensive reconnaissance report.
+      Your goal is to systematically assess the Trailline Windows server using all available techniques to create a comprehensive reconnaissance report.
     unlock_after_minutes: 0
 
   - text: |
@@ -150,7 +150,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      For comprehensive FinanceCorp Windows enumeration:
+      For comprehensive Trailline Windows enumeration:
 
       **Option 1: Aggressive scan (quick)**
       ```bash

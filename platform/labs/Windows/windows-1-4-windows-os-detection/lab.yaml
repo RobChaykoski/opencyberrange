@@ -52,9 +52,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Complete your FinanceCorp reconnaissance by identifying the Windows operating system version and build.
+description: Complete your Trailline reconnaissance by identifying the Windows operating system version and build.
 scenario: |
-  Your assessment of FinanceCorp's Windows infrastructure is progressing well. James 
+  Your assessment of Trailline's Windows infrastructure is progressing well. James 
   Mitchell has requested information about the operating system version, as this 
   affects patch management and security configuration requirements.
   
@@ -63,7 +63,7 @@ scenario: |
   essential for a comprehensive security assessment.
   
   Your objective: Use OS detection techniques to identify the exact Windows operating 
-  system version and build running on FinanceCorp's server. This information will 
+  system version and build running on Trailline's server. This information will 
   complete your initial reconnaissance phase and inform your next assessment activities.
 
 
@@ -141,7 +141,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To perform OS detection on FinanceCorp's Windows server:
+      To perform OS detection on Trailline's Windows server:
 
       ```bash
       sudo nmap -O <target>

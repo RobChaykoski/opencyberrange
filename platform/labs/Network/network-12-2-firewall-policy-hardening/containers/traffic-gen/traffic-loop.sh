@@ -1,6 +1,6 @@
 #!/bin/bash
 # ============================================================================
-# Apex Dev Server Traffic Simulator
+# Trailline Dev Server Traffic Simulator
 # Sends a mix of legitimate and suspicious traffic to the web server every
 # few seconds. This simulates the rogue traffic the SOC team flagged.
 # ============================================================================

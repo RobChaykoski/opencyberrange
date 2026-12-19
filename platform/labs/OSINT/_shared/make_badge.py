@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate the Kestrel Ridge badge image used by the OSINT image lab.
+"""Generate the Trailline badge image used by the OSINT image lab.
 
 The clean image is a normal employee badge. The stego image is visually
 identical but carries the lab flag in the least significant bit of the blue
@@ -122,7 +122,7 @@ def make_image():
     draw.text((56, 390), "KR-0421  ·  VALID THROUGH 2026-12-31", font=font(11, True), fill=(148, 174, 196))
 
     # Footer note.
-    draw.text((440, 390), "PROPERTY OF KESTREL RIDGE", font=font(10, True), fill=(100, 128, 150))
+    draw.text((440, 390), "PROPERTY OF TRAILLINE RIDGE", font=font(10, True), fill=(100, 128, 150))
 
     return image
 
@@ -159,8 +159,8 @@ def main():
     from PIL.PngImagePlugin import PngInfo
 
     info = PngInfo()
-    info.add_text("Description", "Kestrel Ridge employee badge - KR-0421 - Dana Whitfield")
-    info.add_text("Software", "Kestrel Ridge Photo Booth v2.1")
+    info.add_text("Description", "Trailline employee badge - KR-0421 - Dana Whitfield")
+    info.add_text("Software", "Trailline Photo Booth v2.1")
     stego.save(ASSETS / "badge_stego.png", "PNG", optimize=True, pnginfo=info)
     print(f"wrote {ASSETS / 'badge_clean.png'}")
     print(f"wrote {ASSETS / 'badge_stego.png'}")

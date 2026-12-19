@@ -1,7 +1,7 @@
 #!/bin/bash
-# CryptoVault Solutions: Analyst Workstation startup
+# Trailline: Analyst Workstation startup
 
 /usr/sbin/sshd
 
-echo "[workstation] CryptoVault analyst workstation online"
+echo "[workstation] Trailline analyst workstation online"
 exec sleep infinity

@@ -25,7 +25,7 @@ RUN pip3 install scapy
 
 # Create analyst user
 RUN useradd -m -s /bin/bash analyst && \
-    echo 'analyst:MediCare2024#' | chpasswd
+    echo 'analyst:Trailline2024#' | chpasswd
 
 # Configure SSH
 RUN mkdir /var/run/sshd && \

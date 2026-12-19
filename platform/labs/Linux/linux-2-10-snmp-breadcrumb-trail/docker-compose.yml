@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: ridgeline-gw01
+    hostname: trailline-gw01
     labels:
       ip_offset: "33"
     restart: unless-stopped

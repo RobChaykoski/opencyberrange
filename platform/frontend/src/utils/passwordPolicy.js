@@ -20,7 +20,7 @@ const COMMON_PASSWORD_BASES = new Set([
   'january', 'february', 'march', 'april', 'may', 'june', 'july',
   'august', 'september', 'october', 'november', 'december', 'monday',
   'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday',
-  'northwind', 'swocts', 'academy', 'course', 'lab', 'flag',
+  'trailline', 'swocts', 'academy', 'course', 'lab', 'flag',
 ])
 
 const SYMBOL_TRANSLATION = { '@': 'a', $: 's', '+': 't' }

@@ -16,7 +16,7 @@ RUN useradd -m -s /bin/bash contractor && \
     echo "sysadmin:T1t4n_Sys_2024#" | chpasswd
 
 # Contractor's project notes with sysadmin credentials
-RUN echo "=== Titan Global. Project Notes ===" > /home/contractor/project_notes.txt && \
+RUN echo "=== Trailline. Project Notes ===" > /home/contractor/project_notes.txt && \
     echo "" >> /home/contractor/project_notes.txt && \
     echo "Deployment Phase 2. Internal Systems" >> /home/contractor/project_notes.txt && \
     echo "Contact: J. Morrison (sysadmin team)" >> /home/contractor/project_notes.txt && \
@@ -34,7 +34,7 @@ RUN echo "bl4ck" > /home/sysadmin/marker.txt && \
 
 # Sysadmin's SSH config with charlie credentials
 RUN mkdir -p /home/sysadmin/.ssh && \
-    echo "# Titan Infrastructure SSH Configs" > /home/sysadmin/.ssh/config && \
+    echo "# Trailline Infrastructure SSH Configs" > /home/sysadmin/.ssh/config && \
     echo "" >> /home/sysadmin/.ssh/config && \
     echo "Host charlie" >> /home/sysadmin/.ssh/config && \
     echo "    HostName server-charlie" >> /home/sysadmin/.ssh/config && \

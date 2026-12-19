@@ -22,11 +22,11 @@ usually means looking at the same surface an outsider can see:
 OSINT is not guessing. It is a repeatable process: collect, verify, record,
 and only then draw a conclusion.
 
-## The Kestrel Ridge Scenario
+## The Trailline Scenario
 
-In this track you are reviewing **Kestrel Ridge**, a fictional defence
-analytics company. Kestrel Ridge runs an internal staff site called
-**Kestrel Connect** with a dashboard, a people directory, a kudos wall, and
+In this track you are reviewing **Trailline**, a fictional defence
+analytics company. Trailline runs an internal staff site called
+**Trailline Connect** with a dashboard, a people directory, a kudos wall, and
 company announcements.
 
 The company has asked for an outside-in review of what its staff site and
@@ -47,16 +47,16 @@ mirrored, and hash-checked. They are never required for a lab or a grade.
 
 | Exercise | Focus | Main source |
 | --- | --- | --- |
-| 1.1 The Public Footprint | Page discovery, `robots.txt`, source comments | Kestrel Connect intranet |
+| 1.1 The Public Footprint | Page discovery, `robots.txt`, source comments | Trailline Connect intranet |
 | 1.2 Badge Photo Intelligence | Metadata and LSB steganography | Public badge image |
-| 1.3 EXIF Metadata Investigation | EXIF, GPS, device, and author metadata | FinanceCorp evidence image |
+| 1.3 EXIF Metadata Investigation | EXIF, GPS, device, and author metadata | Trailline evidence image |
 | 1.4 The Researcher's Mirror | Self-audit, identifier correlation, remediation | Synthetic researcher footprint |
 | 2.1 The Developer's Trail | Static assets, JavaScript comments, public code | `app.js` and the public repository |
 | 2.2 The Public Homepage | Live page metadata and head section | SWOCTS Hub homepage |
 
 ## Ground Rules
 
-- Stay inside the simulated target. Do not probe real Kestrel Ridge domains;
+- Stay inside the simulated target. Do not probe real Trailline domains;
   they do not exist.
 - Do not upload the badge image to a third-party service. Extract the payload
   locally, or use the lab's browser-based extractor.

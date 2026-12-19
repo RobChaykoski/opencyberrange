@@ -1,10 +1,10 @@
 #!/bin/bash
-# Blackrock Dynamics: Server startup
+# Trailline: Server startup
 
 # Start SSH
 /usr/sbin/sshd
 
-echo "[target] Blackrock server online. SSH running"
+echo "[target] Trailline server online. SSH running"
 
 # Keep container alive
 exec sleep infinity

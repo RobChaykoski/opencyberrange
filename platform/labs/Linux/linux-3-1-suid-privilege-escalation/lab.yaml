@@ -1,4 +1,4 @@
-title: Meridian Data Corp - SUID Privilege Escalation
+title: Trailline - SUID Privilege Escalation
 category: privilege-escalation
 difficulty: intermediate
 estimated_time: 45
@@ -29,7 +29,7 @@ learning_concepts:
   - "local privilege escalation"
   - "misconfiguration analysis"
   - "least privilege"
-  - "meridian data corp - suid privilege escalation"
+  - "trailline data corp - suid privilege escalation"
   - "enumerate the target system for privilege escalation"
 competency_tags:
   - "privesc.suid_privilege_escalation"
@@ -62,7 +62,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "A development server at Meridian Data Corp has misconfigured file permissions. Discover and exploit SUID binaries to escalate from a low-privilege developer account to root."
+description: "A development server at Trailline has misconfigured file permissions. Discover and exploit SUID binaries to escalate from a low-privilege developer account to root."
 
 randomize_ip_offsets: true
 visibility: course
@@ -73,8 +73,7 @@ flag_service: "target"
 flag_command: ["/start.sh"]
 
 scenario: |
-  Meridian Data Corp, a data analytics firm in Portland, Oregon, contracted your
-  team at Vanguard Offensive Security for an internal penetration test. Phase 1
+  Trailline, a data analytics firm in Portland, Oregon, contracted your security team for an internal penetration test. Phase 1
   of the engagement (initial access) is complete - your team obtained SSH
   credentials for a low-privilege developer account on one of their build servers
   through a phishing exercise.
@@ -146,7 +145,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to meridian data corp - suid privilege escalation and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline data corp - suid privilege escalation and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH access as developer"

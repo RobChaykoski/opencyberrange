@@ -56,18 +56,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Use CrackMapExec to automate credential testing across FinanceCorp's infrastructure, demonstrating efficient lateral movement techniques.
+description: Use CrackMapExec to automate credential testing across Trailline's infrastructure, demonstrating efficient lateral movement techniques.
 scenario: |
-  Your manual credential reuse testing for FinanceCorp has revealed extensive lateral 
+  Your manual credential reuse testing for Trailline has revealed extensive lateral 
   movement opportunities. James Mitchell wants to understand how attackers use 
   automation tools like CrackMapExec to efficiently test credentials across large 
   infrastructures.
   
   CrackMapExec (CME) automates credential testing across multiple protocols and targets, 
-  making it a powerful tool for lateral movement. FinanceCorp needs to understand how 
+  making it a powerful tool for lateral movement. Trailline needs to understand how 
   automation amplifies credential reuse risks.
   
-  Your objective: Use CrackMapExec to automate credential testing across FinanceCorp's 
+  Your objective: Use CrackMapExec to automate credential testing across Trailline's 
   infrastructure. Test credentials across multiple protocols (SMB, RDP, WinRM) and 
   multiple targets to demonstrate efficient lateral movement techniques.
 

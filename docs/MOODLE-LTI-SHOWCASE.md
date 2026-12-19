@@ -53,7 +53,7 @@ LTI Deep Linking session bound to the launching instructor.
 
 ![Moodle Deep Linking picker](img/moodle-showcase/02-moodle-deeplink-picker.png)
 
-The instructor picks **Avalon Biotech - Suspicious Traffic Analysis**. Moodle
+The instructor picks **Trailline - Suspicious Traffic Analysis**. Moodle
 receives a signed `LtiDeepLinkingResponse` and stores a resource link whose
 target is the OpenCyberRange launch URL for that exercise.
 
@@ -130,7 +130,7 @@ The command is idempotent. It:
 - seeds the Moodle training users and courses;
 - seeds the OpenCyberRange capstone courses, staff, learners, and lab assignments;
 - creates the Moodle 5 course-level LTI tool in `OCR-CAP-COHORT`;
-- creates the pre-linked **Avalon Biotech - Suspicious Traffic Analysis** activity;
+- creates the pre-linked **Trailline - Suspicious Traffic Analysis** activity;
 - registers the matching OpenCyberRange platform and generates a tool RSA key
   on first use;
 - relaxes Moodle's cURL SSRF allow-list for the private Docker host, because the
@@ -149,7 +149,7 @@ Useful overrides:
 | `OCR_PUBLIC_URL` | the container's `PUBLIC_BASE_URL` |
 | `OCR_INTERNAL_URL` | the public URL, with loopback mapped to `host.docker.internal` |
 | `MOODLE_LTI_COURSE` | `OCR-CAP-COHORT` |
-| `MOODLE_LTI_ACTIVITY_NAME` | `Avalon Biotech - Suspicious Traffic Analysis` |
+| `MOODLE_LTI_ACTIVITY_NAME` | `Trailline - Suspicious Traffic Analysis` |
 | `MOODLE_LTI_LAB_SLUG` | `network-1-1-packet-capture-analysis` |
 | `TRAINING_PASSWORD` | `TrainLab!2026#Student` |
 
@@ -228,7 +228,7 @@ OpenCyberRange database or through the admin LTI API:
 | Record | Value |
 |---|---|
 | LTI platform | `id=19`, issuer `http://host.docker.internal:8091`, client `gmro0LEgNrMB4d3`, deployment `2` |
-| Launched link | `id=5`, resource link `3`, context `3`, title `Avalon Biotech - Suspicious Traffic Analysis` |
+| Launched link | `id=5`, resource link `3`, context `3`, title `Trailline - Suspicious Traffic Analysis` |
 | Reviewed score | `id=8`, local user `26`, `80/100`, status `posted`, reviewer `1` |
 | NRPS roster | 11 saved members with subject, role, status, and context only |
 

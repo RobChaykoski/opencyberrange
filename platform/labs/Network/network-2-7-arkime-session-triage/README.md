@@ -1,4 +1,4 @@
-# Helios Freight - Full Packet Capture Triage
+# Trailline - Full Packet Capture Triage
 
 Status: **course**. The live three-run harness passes (build, start, health,
 network isolation, two solve passes and resource usage). Instructor review and

@@ -2,11 +2,11 @@
 
 ## Before You Begin
 
-In Exercise 7.4 you extracted a complete list of user accounts from the FinanceCorp directory. Knowing who has an account is valuable, but knowing which groups they belong to is even more powerful. Group memberships determine what each user can access; and identifying members of privileged groups like "Domain Admins" tells you exactly which accounts to target in credential attacks.
+In Exercise 7.4 you extracted a complete list of user accounts from the Trailline directory. Knowing who has an account is valuable, but knowing which groups they belong to is even more powerful. Group memberships determine what each user can access; and identifying members of privileged groups like "Domain Admins" tells you exactly which accounts to target in credential attacks.
 
 ## Scenario
 
-You are continuing the FinanceCorp assessment. Your team now has a full list of usernames from the LDAP directory. The engagement lead wants you to map the organizational group structure; especially any groups that grant elevated privileges. Understanding group memberships helps prioritize which accounts to attack first. A single compromised Domain Admin account gives an attacker control over the entire domain.
+You are continuing the Trailline assessment. Your team now has a full list of usernames from the LDAP directory. The engagement lead wants you to map the organizational group structure; especially any groups that grant elevated privileges. Understanding group memberships helps prioritize which accounts to attack first. A single compromised Domain Admin account gives an attacker control over the entire domain.
 
 ## Your Objectives
 
@@ -29,7 +29,7 @@ Here is how each membership model looks in practice:
 **posixGroup example (memberUid; simple usernames):**
 
 ```
-dn: cn=developers,ou=Groups,dc=financecorp,dc=local
+dn: cn=developers,ou=Groups,dc=trailline,dc=local
 objectClass: posixGroup
 cn: developers
 gidNumber: 1001
@@ -40,16 +40,16 @@ memberUid: developer1
 **groupOfNames example (member; full DNs):**
 
 ```
-dn: cn=Domain Admins,ou=Groups,dc=financecorp,dc=local
+dn: cn=Domain Admins,ou=Groups,dc=trailline,dc=local
 objectClass: groupOfNames
 cn: Domain Admins
-member: uid=jmitchell,ou=Users,dc=financecorp,dc=local
-member: uid=schen,ou=Users,dc=financecorp,dc=local
+member: uid=jmitchell,ou=Users,dc=trailline,dc=local
+member: uid=schen,ou=Users,dc=trailline,dc=local
 ```
 
 The distinction matters because the attribute you query depends on the object class. Querying for `memberUid` returns nothing if the group uses `member`, and vice versa.
 
-From a penetration testing perspective, certain groups demand immediate attention. The FinanceCorp directory defines three groups, and each maps to a privilege tier you should weigh during an attack:
+From a penetration testing perspective, certain groups demand immediate attention. The Trailline directory defines three groups, and each maps to a privilege tier you should weigh during an attack:
 
 | Group Name | Why It Matters |
 |-----------|---------------|
@@ -80,7 +80,7 @@ Group enumeration uses the same ldapsearch syntax you have been building through
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=posixGroup)"
     ```
 
@@ -88,7 +88,7 @@ Group enumeration uses the same ldapsearch syntax you have been building through
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=groupOfNames)"
     ```
 
@@ -96,7 +96,7 @@ Group enumeration uses the same ldapsearch syntax you have been building through
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(cn=admins)"
     ```
 
@@ -104,7 +104,7 @@ Group enumeration uses the same ldapsearch syntax you have been building through
 
     | Element | Purpose |
     |---------|---------|
-    | `-b "ou=Groups,dc=financecorp,dc=local"` | Search only within the Groups OU |
+    | `-b "ou=Groups,dc=trailline,dc=local"` | Search only within the Groups OU |
     | `"(objectClass=posixGroup)"` | Match entries that are POSIX groups |
     | `"(objectClass=groupOfNames)"` | Match entries that are groupOfNames groups |
     | `"(cn=admins)"` | Match only the group named "admins" |
@@ -130,7 +130,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=posixGroup)"
     ```
 
@@ -143,7 +143,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=groupOfNames)"
     ```
 
@@ -152,11 +152,11 @@ Open the platform in your browser and start the exercise environment.
 ### Step 4: Identify the Administrative Group
 
 !!! kali "Identify the admins group"
-    Query the directory for the most privileged group specifically. In the FinanceCorp directory that group is named `admins`:
+    Query the directory for the most privileged group specifically. In the Trailline directory that group is named `admins`:
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(cn=admins)"
     ```
 
@@ -169,7 +169,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Groups,dc=financecorp,dc=local" \
+      -b "ou=Groups,dc=trailline,dc=local" \
       "(objectClass=posixGroup)" cn memberUid
     ```
 
@@ -182,11 +182,11 @@ Compare the group memberships against the user list you built in Exercise 7.4. L
 ### Step 7: Find the Flag with a Full-Subtree Search
 
 !!! kali "Search the whole directory for the flag"
-    The group entries under `ou=Groups` describe membership, but the flag is not stored on a group. FinanceCorp parks the flag in the `description` attribute of the `svc-backup` service account under `ou=ServiceAccounts`, so a search scoped to the Groups OU will not reach it. Run a full-subtree search from the Base DN:
+    The group entries under `ou=Groups` describe membership, but the flag is not stored on a group. Trailline parks the flag in the `description` attribute of the `svc-backup` service account under `ou=ServiceAccounts`, so a search scoped to the Groups OU will not reach it. Run a full-subtree search from the Base DN:
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=*)"
     ```
 
@@ -194,11 +194,11 @@ Compare the group memberships against the user list you built in Exercise 7.4. L
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=*)" | grep "OCR{"
     ```
 
-    The flag appears on the `uid=svc-backup,ou=ServiceAccounts,dc=financecorp,dc=local` entry in `OCR{...}` format.
+    The flag appears on the `uid=svc-backup,ou=ServiceAccounts,dc=trailline,dc=local` entry in `OCR{...}` format.
 
 ---
 
@@ -243,7 +243,7 @@ The flag appears on the service account entry in `OCR{<flag_here>}` format. Copy
 
 ??? note "Reveal Answer"
 
-    The `memberUid` attribute stores simple username strings (e.g., `jmitchell`), while the `member` attribute stores full Distinguished Names (e.g., `uid=jmitchell,ou=Users,dc=financecorp,dc=local`). The `memberUid` format is easier to read and use directly in credential attacks. The `member` format provides the full path to the user entry, which is useful for verifying the user exists and for building more complex LDAP queries. Your enumeration scripts need to handle both formats.
+    The `memberUid` attribute stores simple username strings (e.g., `jmitchell`), while the `member` attribute stores full Distinguished Names (e.g., `uid=jmitchell,ou=Users,dc=trailline,dc=local`). The `memberUid` format is easier to read and use directly in credential attacks. The `member` format provides the full path to the user entry, which is useful for verifying the user exists and for building more complex LDAP queries. Your enumeration scripts need to handle both formats.
 
 **3. How does mapping group memberships help prioritize a credential attack?**
 

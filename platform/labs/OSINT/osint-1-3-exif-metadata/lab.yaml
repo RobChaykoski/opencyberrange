@@ -74,7 +74,7 @@ tools:
   - python3
 
 scenario: |
-  FinanceCorp published an incident update with a photo from the loading bay.
+  Trailline published an incident update with a photo from the loading bay.
   The image looks harmless, but it was exported from the physical security
   archive without stripping metadata.
 
@@ -94,12 +94,12 @@ workbook: "wiki/range/osint/CH_OSINT01_OSINT_Foundations/03_EXIF_Metadata/"
 hostnames:
   - ip_offset: "84"
     hostname: "archive.lab"
-    description: "FinanceCorp evidence archive (HTTP 80)"
+    description: "Trailline evidence archive (HTTP 80)"
 
 topology:
   nodes:
     - id: "archive"
-      label: "FinanceCorp Evidence Archive"
+      label: "Trailline Evidence Archive"
       type: "server"
       ip_offset: "84"
       ports: [80]

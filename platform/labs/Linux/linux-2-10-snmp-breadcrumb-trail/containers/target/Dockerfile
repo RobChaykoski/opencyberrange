@@ -27,17 +27,17 @@ RUN echo 'OCR{snmp_ch41n_l0g1n}' > /home/ops_user/flag.txt && \
 # ── SNMP configuration with two community strings ────────────────
 # "public" community. sysDescr leaks the internal community name
 # "internal" community. sysContact leaks SSH credentials
-RUN printf '# Ridgeline Power Systems. ICS Gateway SNMP Configuration\n\
+RUN printf '# Trailline. ICS Gateway SNMP Configuration\n\
 \n\
 # Community strings\n\
 rocommunity public\n\
 rocommunity internal\n\
 \n\
 # System information. public community breadcrumbs\n\
-sysDescr    Ridgeline ICS Gateway v2.1 | internal-community: internal | Token: snmp_ch41n\n\
-sysLocation Ridgeline Power Systems, Turbine Control Room 3, Montana | Asset: GW-0033\n\
+sysDescr    Trailline ICS Gateway v2.1 | internal-community: internal | Token: snmp_ch41n\n\
+sysLocation Trailline, Turbine Control Room 3, Montana | Asset: GW-0033\n\
 sysContact  SSH Creds - ops_user / R1dg3_0ps_2024# | Token: l0g1n\n\
-sysName     ridgeline-gw01\n\
+sysName     trailline-gw01\n\
 \n\
 # Listen on all interfaces\n\
 agentAddress udp:161\n\

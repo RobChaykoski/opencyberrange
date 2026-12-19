@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webapp
       dockerfile: Dockerfile
-    hostname: cloudping-app
+    hostname: trailline-app
     labels:
       ip_offset: "18"
     restart: unless-stopped

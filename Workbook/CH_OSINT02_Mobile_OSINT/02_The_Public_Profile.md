@@ -7,7 +7,7 @@ T1593.001 Search Open Websites/Domains: Social Media.
 
 ## Before You Begin
 
-- This exercise uses a **fictional** public profile. Riley Chen and Northstar
+- This exercise uses a **fictional** public profile. Riley Chen and Trailline
   Community Cloud are invented for the lab; they are not real people or
   organisations.
 - The assessed path is the local mirror served by the lab. There is no live
@@ -23,7 +23,7 @@ would: read the public page, record the marker, and explain why a public field i
 not a secret.
 
 !!! warning "Fictional target only"
-    Riley Chen and Northstar Community Cloud are training personas. Do not reuse
+    Riley Chen and Trailline are training personas. Do not reuse
     the technique on a real person, employer, or third-party service. Do not
     collect email addresses, phone numbers, connections, or any other personal
     data.
@@ -94,7 +94,7 @@ Ask: **what information could be correlated?**
 | Finding | Correlates with | What it enables |
 |---|---|---|
 | `@rileybuilds` | Profile and conference page | Links the same person across sources; a starting point for other accounts |
-| `riley.chen@northstar-community.example` | Employer domain | Reveals the naming pattern and a phishing or account-discovery target |
+| `riley.chen@trailline-community.example` | Employer domain | Reveals the naming pattern and a phishing or account-discovery target |
 | Conference dates and timezone | Travel note | Suggests an absence window and a location |
 | Kubernetes, Terraform, Grafana | Role and team | Narrows targeted vulnerability research |
 

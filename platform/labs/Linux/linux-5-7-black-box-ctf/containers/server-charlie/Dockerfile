@@ -14,7 +14,7 @@ RUN useradd -m -s /bin/bash -g operator operator && \
     echo "operator:T1t4n_0ps_2024#" | chpasswd
 
 # Operator readme
-RUN echo "Standard operator account for Titan infrastructure monitoring" > /home/operator/readme.txt && \
+RUN echo "Standard operator account for Trailline infrastructure monitoring" > /home/operator/readme.txt && \
     chown operator:operator /home/operator/readme.txt
 
 # Root flag (token 3)
@@ -22,16 +22,16 @@ RUN echo "b0x" > /root/flag.txt && \
     chmod 600 /root/flag.txt
 
 # Credentials for server-delta (accessible after privesc)
-RUN mkdir -p /opt/titan && \
-    echo "=== Titan Global. Service Credentials ===" > /opt/titan/credentials.txt && \
-    echo "" >> /opt/titan/credentials.txt && \
-    echo "Delta Workstation (Forensics Analyst):" >> /opt/titan/credentials.txt && \
-    echo "  Host: server-delta" >> /opt/titan/credentials.txt && \
-    echo "  User: analyst" >> /opt/titan/credentials.txt && \
-    echo "  Pass: T1t4n_4n4lyst#" >> /opt/titan/credentials.txt && \
-    echo "" >> /opt/titan/credentials.txt && \
-    echo "Note: Evidence analysis workstation. restricted access" >> /opt/titan/credentials.txt && \
-    chmod 600 /opt/titan/credentials.txt
+RUN mkdir -p /opt/trailline && \
+    echo "=== Trailline. Service Credentials ===" > /opt/trailline/credentials.txt && \
+    echo "" >> /opt/trailline/credentials.txt && \
+    echo "Delta Workstation (Forensics Analyst):" >> /opt/trailline/credentials.txt && \
+    echo "  Host: server-delta" >> /opt/trailline/credentials.txt && \
+    echo "  User: analyst" >> /opt/trailline/credentials.txt && \
+    echo "  Pass: T1t4n_4n4lyst#" >> /opt/trailline/credentials.txt && \
+    echo "" >> /opt/trailline/credentials.txt && \
+    echo "Note: Evidence analysis workstation. restricted access" >> /opt/trailline/credentials.txt && \
+    chmod 600 /opt/trailline/credentials.txt
 
 # Set SUID on find
 RUN chmod u+s /usr/bin/find

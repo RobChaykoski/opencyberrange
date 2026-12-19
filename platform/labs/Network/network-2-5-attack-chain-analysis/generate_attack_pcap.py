@@ -45,13 +45,13 @@ def generate_attack_pcap(output_file):
         ("google.com", "142.250.185.46"),
         ("microsoft.com", "20.112.52.29"),
         ("office365.com", "40.97.130.162"),
-        ("medicarehealth.org", "52.0.0.15"),
+        ("traillinehealth.org", "52.0.0.15"),
         ("nih.gov", "156.40.242.24"),
         ("cdc.gov", "170.147.1.12")
     ]
 
     print("[*] Generating Multi-Stage Attack Chain PCAP")
-    print("[*] Attack scenario: Targeted attack on MediCare Health Systems")
+    print("[*] Attack scenario: Targeted attack on Trailline")
     print()
 
     # Start time: Friday, December 15, 2024, 2:00 PM

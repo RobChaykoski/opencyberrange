@@ -55,7 +55,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "1.0.0"
 reviewed_at: "2026-11-22"
 review_status: "automated static proof; live walkthrough pending"
-description: "TrailGuard's debug logs contain a live bearer token for svc-trailguard-bot. Use the token to reach the internal audit API, read the LumenPay audit exceptions, and explain the non-human identity controls that failed."
+description: "TrailGuard's debug logs contain a live bearer token for svc-trailguard-bot. Use the token to reach the internal audit API, read the Trailline audit exceptions, and explain the non-human identity controls that failed."
 visibility: public
 flag: "OCR{svc_t0k3n_l34k_2_4ud1t}"
 
@@ -75,7 +75,7 @@ scenario: |
   scope than the worker needs.
 
   Your job is to find the credential, use it against the internal API, and read
-  the LumenPay audit exceptions. Then explain how the identity and the logging
+  the Trailline audit exceptions. Then explain how the identity and the logging
   should have been designed.
 
   This is a safe, simulated target. It has no external network access, no real

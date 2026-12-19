@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webapp
       dockerfile: Dockerfile
-    hostname: pinnacle-docs
+    hostname: trailline-docs
     labels:
       ip_offset: "16"
     restart: unless-stopped

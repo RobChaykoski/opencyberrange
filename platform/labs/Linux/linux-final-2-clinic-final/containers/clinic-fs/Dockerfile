@@ -15,11 +15,11 @@ RUN useradd -M -s /usr/sbin/nologin clinic_archivist && \
 
 # Public share: clinic-shared
 RUN mkdir -p /srv/samba/clinic-shared && \
-    printf 'PINECREST FAMILY PRACTICE\n\
+    printf 'TRAILLINE\n\
 INTERNAL FILE SERVER\n\
 =============================\n\
 \n\
-Welcome to the Pinecrest Family Practice file server.\n\
+Welcome to the Trailline file server.\n\
 \n\
 This server hosts shared documents for clinic operations.\n\
 \n\
@@ -28,8 +28,8 @@ PHI access is governed by our HIPAA workflow and goes through\n\
 MyChart and the EHR system, not this file server.\n\
 \n\
 For IT support: please contact the practice manager.\n\
-- Pinecrest Family Practice\n' > /srv/samba/clinic-shared/welcome.txt && \
-    printf 'PINECREST FAMILY PRACTICE. PROVIDER DIRECTORY\n\
+- Trailline\n' > /srv/samba/clinic-shared/welcome.txt && \
+    printf 'TRAILLINE. PROVIDER DIRECTORY\n\
 ==============================================\n\
 \n\
 Dr. Helena Yasin           Family Medicine     ext. 101\n\
@@ -55,18 +55,18 @@ Sunday      Closed\n\
 \n\
 Emergency contact: 911 or visit the nearest emergency department.\n\
 After-hours nurse line: (704) 555-0166\n' > /srv/samba/clinic-shared/clinic_hours.txt && \
-    printf 'IT NOTES. PINECREST FAMILY PRACTICE\n\
+    printf 'IT NOTES. TRAILLINE\n\
 =====================================\n\
 Author: Reggie Coombs, IT Vendor (Stillwater Tech LLC)\n\
 Last entry: 2025-07-30\n\
 \n\
-Pinecrest dropped our service contract effective 2025-07-31.\n\
+Trailline dropped our service contract effective 2025-07-31.\n\
 This document is being left on the file server for whoever\n\
 takes over IT next so they have a starting point. The clinic\n\
 manager has a copy of all administrator passwords in the\n\
 locked filing cabinet under the front desk.\n\
 \n\
-=== File server (this host, pinecrest-fs01) ===\n\
+=== File server (this host, trailline-fs01) ===\n\
 - Two Samba shares: clinic-shared (open to staff) and\n\
   phi-archive (locked down to clinic_archivist).\n\
 - The phi-archive share holds quarterly compliance reports\n\
@@ -79,12 +79,12 @@ locked filing cabinet under the front desk.\n\
   one-liner to log into the restricted share:\n\
     smbclient //<ip>/phi-archive -U clinic_archivist%Arch1ve_P1n3_2024#\n\
 \n\
-=== Staff portal (pinecrest-staff) ===\n\
+=== Staff portal (trailline-staff) ===\n\
 - Internal scheduling tool I built for the front desk.\n\
 - Login is at /staff/ on port 80. The path is hidden from\n\
   the navigation and from search engines via robots.txt.\n\
 - The application has no patient data; it is just shift\n\
-  scheduling and ticketing. Pinecrest decided not to use\n\
+  scheduling and ticketing. Trailline decided not to use\n\
   it after switching to MyChart but left it running.\n\
 - I recommended decommissioning the staff portal at the\n\
   end of our contract. The clinic manager said it would\n\
@@ -137,7 +137,7 @@ Q2 2025 Privacy and Security Findings\n\
 No reportable breaches under HIPAA Breach Notification Rule\n\
 during the reporting period.\n\
 \n\
-- Pinecrest Compliance, formerly\n' > /srv/samba/phi-archive/phi_breach_summary.txt && \
+- Trailline Compliance, formerly\n' > /srv/samba/phi-archive/phi_breach_summary.txt && \
     printf 'PATIENT ACCESS LOG SAMPLE. REDACTED\n\
 =====================================\n\
 Generated: 2025-06-30\n\
@@ -162,8 +162,8 @@ End of sample.\n' > /srv/samba/phi-archive/access_log_sample.txt && \
 
 # Samba configuration
 RUN printf '[global]\n\
-   workgroup = PINECREST\n\
-   server string = Pinecrest Family Practice File Server\n\
+   workgroup = TRAILLINE\n\
+   server string = Trailline File Server\n\
    security = user\n\
    map to guest = Bad User\n\
    log file = /var/log/samba/log.%%m\n\
@@ -186,14 +186,14 @@ RUN printf '[global]\n\
    comment = Compliance archive\n' > /etc/samba/smb.conf
 
 # SNMP configuration: recon flag in sysContact
-RUN printf '# Pinecrest Family Practice File Server SNMP\n\
+RUN printf '# Trailline File Server SNMP\n\
 \n\
 rocommunity public\n\
 \n\
-sysDescr    Pinecrest Family Practice File Server\n\
-sysLocation Pinecrest Family Practice / Charlotte NC / Network Closet\n\
-sysContact  Pinecrest IT (manager@pinecrestfp.com) | Equipment Token 1 = p1n3cr3st\n\
-sysName     pinecrest-fs01\n\
+sysDescr    Trailline File Server\n\
+sysLocation Trailline / Charlotte NC / Network Closet\n\
+sysContact  Trailline IT (manager@traillinefp.com) | Equipment Token 1 = p1n3cr3st\n\
+sysName     trailline-fs01\n\
 \n\
 agentAddress udp:161\n\
 \n\

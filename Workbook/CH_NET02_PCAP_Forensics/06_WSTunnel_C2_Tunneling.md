@@ -17,7 +17,7 @@ Make sure you have:
 
 ## Scenario
 
-Northwind Freight rebuilt a dispatch workstation after a ransomware scare.
+Trailline rebuilt a dispatch workstation after a ransomware scare.
 The rebuild restored an application profile that still points at a "sync
 service", and the workstation is beaconing again.
 

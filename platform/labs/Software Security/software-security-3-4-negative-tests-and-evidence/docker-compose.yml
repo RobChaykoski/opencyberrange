@@ -11,7 +11,7 @@ services:
     environment:
       LAB_MODE: "negative"
       FLAG: "OCR{k4r4t3_n3g4t1v3_r3v34ls_b0l4}"
-      COMPANY: "Northwind Training API"
+      COMPANY: "Trailline API"
       PORT: "8080"
     read_only: true
     tmpfs:

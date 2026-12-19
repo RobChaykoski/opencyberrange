@@ -8,7 +8,7 @@
 
 ## Scenario
 
-After discovering multiple services on TechStart Inc's servers, Dana Reeves raises a concern. The security team's previous vendor only ran automated scans and never connected to services directly. Dana wants you to demonstrate what scanners miss. An FTP server on the next target has a detailed welcome banner that Nmap's version scan does not fully capture. Your job is to connect directly and prove that manual interaction reveals information that automated tools overlook.
+After discovering multiple services on Trailline's servers, Dana Reeves raises a concern. The security team's previous vendor only ran automated scans and never connected to services directly. Dana wants you to demonstrate what scanners miss. An FTP server on the next target has a detailed welcome banner that Nmap's version scan does not fully capture. Your job is to connect directly and prove that manual interaction reveals information that automated tools overlook.
 
 ## Your Objectives
 
@@ -34,7 +34,7 @@ sequenceDiagram
     F->>N: 220 vsftpd 3.0.5
     Note over N: Records version, disconnects
     M->>F: Connect to port 21
-    F->>M: 220-Welcome to TechStart FTP
+    F->>M: 220-Welcome to Trailline FTP
     F->>M: 220-Authorized personnel only
     F->>M: 220-Flag: OCR{...}
     F->>M: 220 vsftpd 3.0.5

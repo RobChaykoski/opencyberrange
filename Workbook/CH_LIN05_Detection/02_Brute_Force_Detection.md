@@ -1,4 +1,4 @@
-# Aegis Security Corp - Brute Force Detection
+# Trailline - Brute Force Detection
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-5-6-brute-force-detection/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Aegis Security Corp - Brute Force Detection** in the platform
+- [ ] Launched **Trailline - Brute Force Detection** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **75 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Aegis Security Corp, a managed security services provider headquartered in Denver,
+Trailline, a managed security services provider headquartered in Denver,
 Colorado, has observed a sustained brute-force attack against their client-facing
 authentication portal. The Security Operations Center detected a high volume of
 HTTP POST requests to the login endpoint originating from a single source, with
@@ -138,7 +138,7 @@ Expected: `d3t3ct`
 **SSH to target and extract attacker User-Agent from nginx access log**
 
 ```bash
-sshpass -p '{cred.webadmin.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webadmin.user}@<target> 'grep -o "AegisCracker/[a-zA-Z0-9_]*" /var/log/nginx/access.log | head -1 | cut -d/ -f2' 2>&1
+sshpass -p '{cred.webadmin.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webadmin.user}@<target> 'grep -o "TraillineCracker/[a-zA-Z0-9_]*" /var/log/nginx/access.log | head -1 | cut -d/ -f2' 2>&1
 ```
 
 Expected: `bl0ck`

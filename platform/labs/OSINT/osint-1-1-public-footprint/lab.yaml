@@ -5,7 +5,7 @@ estimated_time: 35
 prerequisites: []
 # By completion students will be able to:
 learning_outcomes:
-  - Map the visible pages of the Kestrel Connect intranet
+  - Map the visible pages of the Trailline Connect intranet
   - Read robots.txt for paths the site owner tried to hide
   - Inspect page source for comments, metadata, and stale review notes
   - Recover the flag from the restricted notes page
@@ -19,7 +19,7 @@ learning_concepts:
   - "identity correlation"
   - "exposure mapping"
   - "the public footprint"
-  - "visible pages of the kestrel connect intranet"
+  - "visible pages of the trailline connect intranet"
 competency_tags:
   - "osint.public_footprint"
   - "osint"
@@ -51,7 +51,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Kestrel Ridge's intranet exposes a people directory, a kudos wall, and a robots.txt that was never meant to be a secret. Follow the trail from the dashboard to a restricted notes page and recover the flag from its source."
+description: "Trailline's intranet exposes a people directory, a kudos wall, and a robots.txt that was never meant to be a secret. Follow the trail from the dashboard to a restricted notes page and recover the flag from its source."
 visibility: public
 audience: general
 offline_only: true
@@ -69,7 +69,7 @@ tools:
   - curl
 
 scenario: |
-  Kestrel Ridge runs an internal "Connect" site for staff: a dashboard, a
+  Trailline runs an internal "Connect" site for staff: a dashboard, a
   people directory, a kudos wall, and the usual company notices. The site is
   only meant for employees, but one of its review pages is still reachable.
 
@@ -92,12 +92,12 @@ workbook: "wiki/range/osint/CH_OSINT01_OSINT_Foundations/01_The_Public_Footprint
 hostnames:
   - ip_offset: "80"
     hostname: "connect.lab"
-    description: "Kestrel Connect intranet (HTTP 8080)"
+    description: "Trailline Connect intranet (HTTP 8080)"
 
 topology:
   nodes:
     - id: "intranet"
-      label: "Kestrel Connect"
+      label: "Trailline Connect"
       type: "server"
       ip_offset: "80"
       ports: [8080]

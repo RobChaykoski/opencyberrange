@@ -1,7 +1,7 @@
 # SNMP Breadcrumb Trail
 
 ## Overview
-Ridgeline Power Systems operates an ICS gateway that exposes SNMP with multiple community strings. Students must chain SNMP enumeration to uncover hidden credentials and ultimately gain SSH access.
+Trailline operates an ICS gateway that exposes SNMP with multiple community strings. Students must chain SNMP enumeration to uncover hidden credentials and ultimately gain SSH access.
 
 ## Learning Objectives
 - Enumerate SNMP services using default community strings

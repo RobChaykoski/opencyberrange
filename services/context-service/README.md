@@ -34,7 +34,7 @@ curl -s -X POST http://127.0.0.1:8090/decide \
   -H 'X-Context-Token: dev-context-token' \
   -d '{
     "subject": {"id": "user-1", "role": "student"},
-    "resource": {"id": "dataset:lumenpay-audit", "type": "dataset"},
+    "resource": {"id": "dataset:trailline-audit", "type": "dataset"},
     "action": "export"
   }'
 ```

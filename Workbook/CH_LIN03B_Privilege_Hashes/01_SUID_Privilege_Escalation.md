@@ -1,4 +1,4 @@
-# Meridian Data Corp - SUID Privilege Escalation
+# Trailline - SUID Privilege Escalation
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-3-1-suid-privilege-escalation/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Meridian Data Corp - SUID Privilege Escalation** in the platform
+- [ ] Launched **Trailline - SUID Privilege Escalation** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **45 minutes** · Difficulty: **intermediate**
@@ -21,8 +21,7 @@
 
 ## Scenario
 
-Meridian Data Corp, a data analytics firm in Portland, Oregon, contracted your
-team at Vanguard Offensive Security for an internal penetration test. Phase 1
+Trailline, a data analytics firm in Portland, Oregon, contracted your security team for an internal penetration test. Phase 1
 of the engagement (initial access) is complete - your team obtained SSH
 credentials for a low-privilege developer account on one of their build servers
 through a phishing exercise.

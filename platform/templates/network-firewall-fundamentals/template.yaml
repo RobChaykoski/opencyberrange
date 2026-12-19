@@ -125,14 +125,14 @@ cosmetic_schema:
       type: "string"
       label: "Company Name"
       description: "Defending organization in the scenario narrative"
-      default: "Example Health"
+      default: "Trailline"
       minLength: 3
       maxLength: 100
     contractor:
       type: "string"
       label: "Contractor / Threat Source"
       description: "Third party whose dev server sends the suspicious traffic"
-      default: "Apex Digital"
+      default: "External Contractor"
       minLength: 3
       maxLength: 100
     persona:
@@ -147,15 +147,15 @@ cosmetic_schema:
       itemType: "string"
       label: "Hostnames (firewall, dev, web)"
       description: "One hostname per node, in topology order"
-      default: ["example-fw", "apex-dev", "example-web"]
+      default: ["example-fw", "trailline-dev", "example-web"]
     scenario:
       type: "textarea"
       label: "Scenario Narrative"
       default: >
-        Example Health hired Apex Digital to build a patient intake web app and
-        gave them a development server on the internal segment. The SOC flagged
-        unusual traffic from that dev server: port scans, database probes, and
-        reverse shell callbacks. SSH into the firewall, observe the live traffic,
+        Trailline built a patient intake web app and gave an external contractor a
+        development server on the internal segment. The SOC flagged unusual traffic
+        from that dev server: port scans, database probes, and reverse shell
+        callbacks. SSH into the firewall, observe the live traffic,
         and write iptables FORWARD rules to allow only HTTP and HTTPS while
         blocking everything else.
       minLength: 50

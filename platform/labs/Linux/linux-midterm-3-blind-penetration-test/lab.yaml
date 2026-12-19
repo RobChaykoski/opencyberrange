@@ -1,4 +1,4 @@
-title: Apex Meridian Group - Blind Penetration Test
+title: Trailline - Blind Penetration Test
 category: assessment
 difficulty: advanced
 estimated_time: 90
@@ -21,7 +21,7 @@ learning_concepts:
   - "security assessment"
   - "evidence collection"
   - "reporting"
-  - "apex meridian group - blind penetration test"
+  - "trailline group - blind penetration test"
   - "enumerate services across multiple target systems"
 competency_tags:
   - "assessment.midterm_blind_penetration_test"
@@ -54,7 +54,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Execute a full penetration test against Apex Meridian Group's infrastructure with zero guidance. Discover and exploit a web application vulnerability, pivot to an internal server, and escalate privileges to prove complete compromise."
+description: "Execute a full penetration test against Trailline's infrastructure with zero guidance. Discover and exploit a web application vulnerability, pivot to an internal server, and escalate privileges to prove complete compromise."
 
 randomize_ip_offsets: true
 visibility: course
@@ -62,7 +62,7 @@ week: 9
 flag: "OCR{bl1nd_p1v0t_r00t3d}"
 
 scenario: |
-  Apex Meridian Group is a mid-size management consulting firm headquartered in
+  Trailline is a mid-size management consulting firm headquartered in
   Charlotte, North Carolina. They are preparing for a federal contract bid and
   require an independent security assessment of their infrastructure before
   submission. Your firm has been engaged for a black-box penetration test.
@@ -100,7 +100,7 @@ assessment_hint_exemption: "No hints by design; the instructor provides support 
 topology:
   nodes:
     - id: "webserver"
-      label: "Apex Web Server"
+      label: "Trailline Web Server"
       type: "server"
       ip_offset: "13"
       ports: [80]
@@ -130,7 +130,7 @@ topology:
       access: "internal"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to apex meridian group - blind penetration test and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline group - blind penetration test and record the evidence before recommending the fix."
 test:
   steps:
     - name: "Web server responds"

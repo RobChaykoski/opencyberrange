@@ -2,7 +2,7 @@
 
 ## Lab Overview
 
-This capstone network analysis lab challenges you to analyze a complete multi-stage cyber attack targeting MediCare Health Systems. You'll reconstruct the entire attack timeline from initial compromise through data exfiltration, extracting indicators of compromise and mapping the attack to industry frameworks.
+This capstone network analysis lab challenges you to analyze a complete multi-stage cyber attack targeting Trailline. You'll reconstruct the entire attack timeline from initial compromise through data exfiltration, extracting indicators of compromise and mapping the attack to industry frameworks.
 
 **Difficulty**: Intermediate
 **Estimated Time**: 90 minutes
@@ -21,7 +21,7 @@ This capstone network analysis lab challenges you to analyze a complete multi-st
 
 ## Scenario
 
-Marcus Thompson, MediCare Health Systems' Security Analyst, has been called in to investigate a major security incident. The SOC detected suspicious outbound traffic from the patient records department late Friday evening.
+Marcus Thompson, Trailline's Security Analyst, has been called in to investigate a major security incident. The SOC detected suspicious outbound traffic from the patient records department late Friday evening.
 
 Initial triage revealed that multiple systems in the patient records network were compromised, and there are strong indicators that sensitive patient data may have been exfiltrated. The CISO has activated the incident response team and needs a complete analysis.
 
@@ -32,7 +32,7 @@ Marcus has captured 5 hours of network traffic from the affected subnet. Your ta
 ```bash
 # SSH into the analysis workstation
 ssh analyst@<target_ip>
-# Password: MediCare2024#
+# Password: Trailline2024#
 
 # The PCAP file is located at:
 # /home/analyst/captures/full-attack.pcap

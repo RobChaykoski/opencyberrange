@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/clinic-fs
       dockerfile: Dockerfile
-    hostname: pinecrest-fs01
+    hostname: trailline-fs01
     labels:
       ip_offset: "10"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/clinic-portal
       dockerfile: Dockerfile
-    hostname: pinecrest-staff
+    hostname: trailline-staff
     labels:
       ip_offset: "11"
     restart: unless-stopped

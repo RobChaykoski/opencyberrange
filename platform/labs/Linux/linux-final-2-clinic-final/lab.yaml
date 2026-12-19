@@ -1,4 +1,4 @@
-title: Pinecrest Family Practice - Final Exam
+title: Trailline - Final Exam
 category: assessment
 difficulty: advanced
 estimated_time: 120
@@ -19,7 +19,7 @@ learning_concepts:
   - "security assessment"
   - "evidence collection"
   - "reporting"
-  - "pinecrest family practice - final exam"
+  - "trailline family practice - final exam"
   - "discover all in-scope hosts on the clinic"
 competency_tags:
   - "assessment.final_clinic_final"
@@ -61,10 +61,10 @@ week: 16
 flag: "OCR{p1n3cr3st_l34k_0wn3d}"
 
 scenario: |
-  Pinecrest Family Practice is a six-provider primary care clinic in
+  Trailline is a six-provider primary care clinic in
   Charlotte, North Carolina. Three months ago they parted ways with
   their outsourced IT contractor and have been running on minimal
-  support since. Pinecrest has retained your firm to identify any
+  support since. Trailline has retained your firm to identify any
   exposed systems still reachable from outside the clinic network.
 
   The flag from this challenge is the code to access the Canvas
@@ -122,7 +122,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to pinecrest family practice - final exam and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline family practice - final exam and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SMB port responds"

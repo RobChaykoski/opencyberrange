@@ -1,4 +1,4 @@
-# Sentinel Defense Corp: Live IDS Detection
+# Trailline: Live IDS Detection
 
 ## Overview
 
@@ -96,8 +96,8 @@ Or use the built-in validator: `validate-flag`
 ssh webadmin@<target_ip>
 # Password: Dmz_Adm1n_2024#
 
-grep "SentinelBreaker" /var/log/nginx/access.log | head -1
-# Look for User-Agent: SentinelBreaker/wr1t3r
+grep "TraillineBreaker" /var/log/nginx/access.log | head -1
+# Look for User-Agent: TraillineBreaker/wr1t3r
 # Part 3: wr1t3r
 ```
 

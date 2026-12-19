@@ -1,4 +1,4 @@
-# Stonebridge Capital - API Enumeration Gauntlet
+# Trailline - API Enumeration Gauntlet
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `web-2-4-api-enumeration-gauntlet/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Stonebridge Capital - API Enumeration Gauntlet** in the platform
+- [ ] Launched **Trailline - API Enumeration Gauntlet** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **45 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Stonebridge Capital is a private equity firm based in Chicago that recently
+Trailline is a private equity firm based in Chicago that recently
 deployed a REST API for their internal portfolio management tools. The API
 was designed with versioned endpoints - v1 is the current production API
 with proper authentication, while v2 was supposed to be an internal-only
@@ -97,7 +97,7 @@ Expected: `St0n3br1dg3_DB#`
 **Query MySQL for flag part 2**
 
 ```bash
-mysql -h <target> -u {cred.db.user} -p'{cred.db.pass}' stonebridge -N -e 'SELECT value FROM audit_flags LIMIT 1' 2>&1
+mysql -h <target> -u {cred.db.user} -p'{cred.db.pass}' trailline -N -e 'SELECT value FROM audit_flags LIMIT 1' 2>&1
 ```
 
 Expected: `l34k`
@@ -136,7 +136,7 @@ access restricted v2 endpoints like /api/v2/admin/config.
 Use the discovered token as a Bearer token:
 curl -H "Authorization: Bearer <token>" http://<target>/api/v2/admin/config
 The response contains MySQL credentials. Use them to connect to the
-database server and query the stonebridge database for the audit_flags
+database server and query the trailline database for the audit_flags
 table. Combine both parts of the flag in OCR{...} format.
 
 </details>

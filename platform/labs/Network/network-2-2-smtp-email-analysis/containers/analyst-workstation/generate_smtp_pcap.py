@@ -71,19 +71,19 @@ def generate_legitimate_email(packets, base_time, offset_minutes, src_ip, smtp_s
     timestamp += 0.1
 
     smtp_data = [
-        "S: 220 mail.medicare.local ESMTP Postfix",
+        "S: 220 mail.trailline.local ESMTP Postfix",
         "C: EHLO workstation.local",
-        "S: 250-mail.medicare.local",
+        "S: 250-mail.trailline.local",
         "S: 250-SIZE 10240000",
         "S: 250 HELP",
-        "C: MAIL FROM:<nurse@medicare.local>",
+        "C: MAIL FROM:<nurse@trailline.local>",
         "S: 250 OK",
-        "C: RCPT TO:<doctor@medicare.local>",
+        "C: RCPT TO:<doctor@trailline.local>",
         "S: 250 OK",
         "C: DATA",
         "S: 354 End data with <CR><LF>.<CR><LF>",
-        "C: From: nurse@medicare.local",
-        "C: To: doctor@medicare.local",
+        "C: From: nurse@trailline.local",
+        "C: To: doctor@trailline.local",
         "C: Subject: Patient Lab Results Ready",
         "C: Date: Wed, 03 Jan 2024 14:35:00 -0600",
         "C: ",
@@ -116,18 +116,18 @@ def generate_internal_emails(packets, base_time):
 
     seq_c, seq_s = tcp_handshake(packets, timestamp, internal_ips[1], smtp_server, sport, 25)
     smtp_data = [
-        "S: 220 mail.medicare.local ESMTP Postfix",
+        "S: 220 mail.trailline.local ESMTP Postfix",
         "C: EHLO admin-pc.local",
-        "S: 250-mail.medicare.local",
+        "S: 250-mail.trailline.local",
         "S: 250 HELP",
-        "C: MAIL FROM:<it-admin@medicare.local>",
+        "C: MAIL FROM:<it-admin@trailline.local>",
         "S: 250 OK",
-        "C: RCPT TO:<helpdesk@medicare.local>",
+        "C: RCPT TO:<helpdesk@trailline.local>",
         "S: 250 OK",
         "C: DATA",
         "S: 354 End data with <CR><LF>.<CR><LF>",
-        "C: From: it-admin@medicare.local",
-        "C: To: helpdesk@medicare.local",
+        "C: From: it-admin@trailline.local",
+        "C: To: helpdesk@trailline.local",
         "C: Subject: Password Reset Request",
         "C: ",
         "C: Please reset password for user jsmith.",
@@ -155,18 +155,18 @@ def generate_exfiltration_email(packets, base_time):
     timestamp += 0.1
 
     smtp_data = [
-        "S: 220 mail.medicare.local ESMTP Postfix",
+        "S: 220 mail.trailline.local ESMTP Postfix",
         "C: EHLO db-admin.local",
-        "S: 250-mail.medicare.local",
+        "S: 250-mail.trailline.local",
         "S: 250-SIZE 10240000",
         "S: 250 HELP",
-        "C: MAIL FROM:<dbadmin@medicare.local>",
+        "C: MAIL FROM:<dbadmin@trailline.local>",
         "S: 250 OK",
         "C: RCPT TO:<external.contact@protonmail.com>",  # EXTERNAL EMAIL - RED FLAG
         "S: 250 OK",
         "C: DATA",
         "S: 354 End data with <CR><LF>.<CR><LF>",
-        "C: From: dbadmin@medicare.local",
+        "C: From: dbadmin@trailline.local",
         "C: To: external.contact@protonmail.com",
         "C: Subject: Database Export - Confidential",  # SUSPICIOUS SUBJECT
         "C: Date: Wed, 03 Jan 2024 16:15:23 -0600",
@@ -196,7 +196,7 @@ def generate_exfiltration_email(packets, base_time):
 
 def generate_dns_traffic(packets, base_time):
     """Generate DNS queries as background traffic."""
-    domains = ["google.com", "microsoft.com", "medicare.gov", "mail.medicare.local"]
+    domains = ["google.com", "microsoft.com", "medicare.gov", "mail.trailline.local"]
 
     for i in range(40):
         timestamp = base_time + (i * 180) + random.randint(0, 60)

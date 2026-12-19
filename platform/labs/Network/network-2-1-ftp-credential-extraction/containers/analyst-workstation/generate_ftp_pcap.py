@@ -20,8 +20,8 @@ def generate_dns_traffic(packets, base_time, src_ip, dst_ip="8.8.8.8"):
     """Generate realistic DNS queries as distractor traffic."""
     domains = [
         "google.com", "microsoft.com", "office365.com", "medicare.gov",
-        "ehr-system.local", "pacs.medicare.local", "pharmacy.local",
-        "lab-results.local", "email.medicare.local"
+        "ehr-system.local", "pacs.trailline.local", "pharmacy.local",
+        "lab-results.local", "email.trailline.local"
     ]
 
     for i in range(30):
@@ -66,7 +66,7 @@ def generate_http_traffic(packets, base_time, src_ip, dst_ip="10.50.10.80"):
 
         # HTTP GET Request
         http_get = IP(src=src_ip, dst=dst_ip) / TCP(sport=sport, dport=80, flags="PA", seq=1001, ack=2001) / \
-                   Raw(load=f"GET {random.choice(paths)} HTTP/1.1\r\nHost: medicare.local\r\n\r\n")
+                   Raw(load=f"GET {random.choice(paths)} HTTP/1.1\r\nHost: trailline.local\r\n\r\n")
         http_get.time = timestamp + 0.03
         packets.append(http_get)
 
@@ -95,7 +95,7 @@ def generate_failed_ftp_attempts(packets, base_time, src_ip, ftp_server="10.50.5
 
         # FTP Welcome Banner
         welcome = IP(src=ftp_server, dst=src_ip) / TCP(sport=21, dport=sport, flags="PA", seq=seq_server+1, ack=seq_client+1) / \
-                 Raw(load=b"220 MediCare FTP Server Ready\r\n")
+                 Raw(load=b"220 Trailline FTP Server Ready\r\n")
         welcome.time = timestamp + 0.05
         packets.append(welcome)
         seq_server += len(welcome[Raw].load)
@@ -159,7 +159,7 @@ def generate_successful_ftp_session(packets, base_time, src_ip, ftp_server="10.5
 
     # FTP Welcome
     welcome = IP(src=ftp_server, dst=src_ip) / TCP(sport=21, dport=sport, flags="PA", seq=seq_server+1, ack=seq_client+1) / \
-             Raw(load=b"220 MediCare Medical Records FTP Server Ready\r\n")
+             Raw(load=b"220 Trailline Medical Records FTP Server Ready\r\n")
     welcome.time = timestamp + 0.05
     packets.append(welcome)
     seq_server += len(welcome[Raw].load)

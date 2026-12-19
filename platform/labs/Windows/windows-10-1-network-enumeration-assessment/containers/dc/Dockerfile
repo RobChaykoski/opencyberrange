@@ -14,7 +14,7 @@ RUN apt-get update && apt-get install -y \
 # Configure Samba - Flag Part 3 embedded in server string for enumeration discovery
 # Students find flag by running: smbclient -L //<ip> -N
 RUN echo "[global]" > /etc/samba/smb.conf && \
-    echo "workgroup = FINANCECORP" >> /etc/samba/smb.conf && \
+    echo "workgroup = TRAILLINE" >> /etc/samba/smb.conf && \
     echo "server string = Windows Server 2019 DC - Flag Part 3 of 3: 3num" >> /etc/samba/smb.conf && \
     echo "netbios name = WIN-DC01" >> /etc/samba/smb.conf && \
     echo "security = user" >> /etc/samba/smb.conf && \

@@ -15,17 +15,17 @@ You should have completed Exercise 12.1 (Firewall Fundamentals). Exercise 12.2 b
 
 | Target | Username | Password |
 |--------|----------|----------|
-| Meridian Firewall | `analyst` | `M3r1d14n_Fw#` |
+| Trailline Firewall | `analyst` | `M3r1d14n_Fw#` |
 
 ## Scenario
 
-Two weeks after you locked down the Meridian Health Partners firewall to block unauthorized traffic from Apex Digital Solutions, the situation has escalated. James Whitfield (Network Security Lead) called an emergency meeting.
+Two weeks after you locked down the Trailline firewall to block unauthorized traffic from the dev server, the situation has escalated. James Whitfield (Network Security Lead) called an emergency meeting.
 
-"Good work blocking the Apex traffic last time. But here is the problem: we only blocked their dev server. If another contractor, a visitor on guest Wi-Fi, or a compromised internal host starts sending the same kind of traffic, we have no protection. We wrote rules targeting one IP address. That is reactive, not proactive."
+"Good work blocking the dev server traffic last time. But here is the problem: we only blocked that host. If another contractor, a visitor on guest Wi-Fi, or a compromised internal host starts sending the same kind of traffic, we have no protection. We wrote rules targeting one IP address. That is reactive, not proactive."
 
 Your task has two phases:
 
-1. **Phase 1:** Block the Apex dev server using source-specific rules (reinforcement of Exercise 12.1 skills, plus the new `-s` flag for source filtering)
+1. **Phase 1:** Block the Trailline dev server using source-specific rules (reinforcement of Exercise 12.1 skills, plus the new `-s` flag for source filtering)
 2. **Phase 2:** Replace those rules with a general default-deny policy that protects the web server from *any* source, not just the known bad actor
 
 ## Your Objectives
@@ -47,7 +47,7 @@ There are two fundamental approaches to firewall rule design. Understanding the 
 Block traffic from known bad sources. Allow everything else by default.
 
 ```
-iptables -A FORWARD -s <subnet>.23 -j DROP     # Block Apex
+iptables -A FORWARD -s <subnet>.23 -j DROP     # Block Trailline
 # Everything else is allowed by the default ACCEPT policy
 ```
 
@@ -67,7 +67,7 @@ The allowlist approach is like a building with a guest list. Only people with a 
 
 ```mermaid
 graph TD
-    A["Reactive Policy<br/>(Block known bad)"] --> B["Blocks Apex dev server"]
+    A["Reactive Policy<br/>(Block known bad)"] --> B["Blocks Trailline dev server"]
     A --> C["Does NOT block<br/>unknown attackers"]
     A --> D["Must add a rule for<br/>every new threat"]
 
@@ -103,7 +103,7 @@ sudo iptables -A FORWARD -s <subnet>.23 -p tcp --dport 22 -j DROP
 | `-p tcp --dport 22` | Match TCP packets destined for port 22 (SSH) |
 | `-j DROP` | Drop matching packets silently |
 
-The rule blocks SSH traffic **only from <subnet>.23** (the Apex dev server). The exact same SSH traffic from any other IP address would pass through the firewall untouched.
+The rule blocks SSH traffic **only from <subnet>.23** (the Trailline dev server). The exact same SSH traffic from any other IP address would pass through the firewall untouched.
 
 | Flag | Purpose | Example |
 |------|---------|---------|
@@ -141,7 +141,7 @@ Incorrect rule order is the most common firewall misconfiguration in production 
 
 ### Phase 1: Source-Specific Blocking (Reinforcement)
 
-In this phase, you will block the Apex dev server using source-specific rules. Phase 1 reinforces the rule-writing skills from Exercise 12.1 and introduces the `-s` flag.
+In this phase, you will block the Trailline dev server using source-specific rules. Phase 1 reinforces the rule-writing skills from Exercise 12.1 and introduces the `-s` flag.
 
 ### Step 1: Launch and Connect
 
@@ -152,7 +152,7 @@ Launch the exercise from your course page. Once the lab is running, scan the sub
     nmap -sV <subnet>
     ```
 
-    You should see the same three hosts as Exercise 12.1: the firewall (.10), the Apex dev server (.23), and the web server (.47). Note the dev server's full IP address; you will need it for the source-specific rules.
+    You should see the same three hosts as Exercise 12.1: the firewall (.10), the Trailline dev server (.23), and the web server (.47). Note the dev server's full IP address; you will need it for the source-specific rules.
 
 !!! kali "SSH into the firewall"
     ```bash
@@ -168,7 +168,7 @@ Launch the exercise from your course page. Once the lab is running, scan the sub
     sudo monitor
     ```
 
-Confirm you see the same mix of legitimate and suspicious traffic from the Apex dev server. All entries should show ALLOW because the firewall has no rules yet:
+Confirm you see the same mix of legitimate and suspicious traffic from the Trailline dev server. All entries should show ALLOW because the firewall has no rules yet:
 
 <pre class="monitor-output"><span class="dim"> TIME      VERDICT  SOURCE                                       PROTO  INFO</span>
 <span class="dim"> ───────── ──────── ──────────────────────────────────────────── ────── ──────────────────────</span>
@@ -183,28 +183,28 @@ Take note of the dev server's IP address in the output (the source address in ea
 
 ### Step 3: Write Source-Specific DROP Rules
 
-Now block specific suspicious ports from the Apex dev server. Unlike Exercise 12.1 where your rules matched any source, these rules use `-s` to target one specific host.
+Now block specific suspicious ports from the Trailline dev server. Unlike Exercise 12.1 where your rules matched any source, these rules use `-s` to target one specific host.
 
-!!! target "Block suspicious traffic from the Apex dev server"
-    Replace `<apex_ip>` with the dev server's actual IP address from the monitor output (for example, `10.100.13.23`).
+!!! target "Block suspicious traffic from the Trailline dev server"
+    Replace `<trailline_ip>` with the dev server's actual IP address from the monitor output (for example, `10.100.13.23`).
 
     ```bash
-    sudo iptables -A FORWARD -s <apex_ip> -p tcp --dport 22 -j DROP
-    sudo iptables -A FORWARD -s <apex_ip> -p tcp --dport 3306 -j DROP
-    sudo iptables -A FORWARD -s <apex_ip> -p tcp --dport 4444 -j DROP
-    sudo iptables -A FORWARD -s <apex_ip> -p tcp --dport 8080 -j DROP
+    sudo iptables -A FORWARD -s <trailline_ip> -p tcp --dport 22 -j DROP
+    sudo iptables -A FORWARD -s <trailline_ip> -p tcp --dport 3306 -j DROP
+    sudo iptables -A FORWARD -s <trailline_ip> -p tcp --dport 4444 -j DROP
+    sudo iptables -A FORWARD -s <trailline_ip> -p tcp --dport 8080 -j DROP
     ```
 
 **What each rule does:**
 
 | Rule | Source | Port | Description |
 |------|--------|------|-------------|
-| 1 | Apex dev server | 22 | Blocks SSH brute-force attempts from Apex |
-| 2 | Apex dev server | 3306 | Blocks MySQL database probes from Apex |
-| 3 | Apex dev server | 4444 | Blocks reverse shell callbacks from Apex |
-| 4 | Apex dev server | 8080 | Blocks C2 traffic from Apex |
+| 1 | Trailline dev server | 22 | Blocks SSH brute-force attempts from Trailline |
+| 2 | Trailline dev server | 3306 | Blocks MySQL database probes from Trailline |
+| 3 | Trailline dev server | 4444 | Blocks reverse shell callbacks from Trailline |
+| 4 | Trailline dev server | 8080 | Blocks C2 traffic from Trailline |
 
-Notice that you did *not* add DROP rules for ports 80 and 443. The contract allows HTTP and HTTPS traffic from Apex, so those connections should remain open.
+Notice that you did *not* add DROP rules for ports 80 and 443. The contract allows HTTP and HTTPS traffic from Trailline, so those connections should remain open.
 
 Verify your rules:
 
@@ -213,7 +213,7 @@ Verify your rules:
     sudo iptables -L FORWARD -n -v --line-numbers
     ```
 
-You should see four rules, all with the Apex dev server's IP in the source column and DROP as the target. The destination column shows `0.0.0.0/0` (any destination), and each rule is scoped to a specific port.
+You should see four rules, all with the Trailline dev server's IP in the source column and DROP as the target. The destination column shows `0.0.0.0/0` (any destination), and each rule is scoped to a specific port.
 
 ### Step 4: Verify Phase 1 with the Monitor
 
@@ -233,15 +233,15 @@ You should now see a mix of ALLOW and DROP:
  15:10:27  <span class="allow">ALLOW   </span> &lt;subnet&gt;.23:49308 -> &lt;subnet&gt;.47:<span class="port">80</span>          TCP    HTTP request
  15:10:29  <span class="drop">DROP    </span> &lt;subnet&gt;.23:49307 -> &lt;subnet&gt;.47:<span class="port">8080</span>        TCP    Suspicious C2 traffic</pre>
 
-- HTTP (port 80) and HTTPS (port 443) from Apex are still green ALLOW because no rule blocks them
-- SSH (22), MySQL (3306), reverse shell (4444), and C2 (8080) from Apex are now red DROP
+- HTTP (port 80) and HTTPS (port 443) from Trailline are still green ALLOW because no rule blocks them
+- SSH (22), MySQL (3306), reverse shell (4444), and C2 (8080) from Trailline are now red DROP
 
 Press **Ctrl+C** when you have confirmed the pattern.
 
-> **What did you observe?** The source-specific rules successfully blocked the unauthorized traffic from the Apex dev server. But consider this: if a different device on the network sent the same SSH or MySQL traffic to the web server, would your rules catch it?
+> **What did you observe?** The source-specific rules successfully blocked the unauthorized traffic from the Trailline dev server. But consider this: if a different device on the network sent the same SSH or MySQL traffic to the web server, would your rules catch it?
 
 ??? question "Why is source-specific blocking insufficient?"
-    These four rules only match packets with the Apex dev server's IP as the source. If a different host on the network (a compromised workstation, a rogue device on guest Wi-Fi, a visitor's laptop) sends the exact same traffic, every packet passes through unblocked. You are playing whack-a-mole: adding new rules for every threat *after* it appears. You cannot anticipate every future source of bad traffic, so blocking by source alone always leaves gaps.
+    These four rules only match packets with the Trailline dev server's IP as the source. If a different host on the network (a compromised workstation, a rogue device on guest Wi-Fi, a visitor's laptop) sends the exact same traffic, every packet passes through unblocked. You are playing whack-a-mole: adding new rules for every threat *after* it appears. You cannot anticipate every future source of bad traffic, so blocking by source alone always leaves gaps.
 
 ---
 
@@ -309,7 +309,7 @@ You should see the same result as Phase 1:
  15:18:27  <span class="allow">ALLOW   </span> &lt;subnet&gt;.23:52408 -> &lt;subnet&gt;.47:<span class="port">80</span>          TCP    HTTP request
  15:18:29  <span class="drop">DROP    </span> &lt;subnet&gt;.23:51707 -> &lt;subnet&gt;.47:<span class="port">8080</span>        TCP    Suspicious C2 traffic</pre>
 
-HTTP and HTTPS are ALLOW, everything else is DROP. The difference from Phase 1 is invisible in the monitor output but critical in practice: this policy blocks unauthorized traffic from *any* source, not just the Apex dev server.
+HTTP and HTTPS are ALLOW, everything else is DROP. The difference from Phase 1 is invisible in the monitor output but critical in practice: this policy blocks unauthorized traffic from *any* source, not just the Trailline dev server.
 
 Press **Ctrl+C** to stop.
 
@@ -342,7 +342,7 @@ num   pkts bytes target   prot opt in  out  source        destination
 | `destination` | Destination IP filter | `0.0.0.0/0` means any destination |
 | (last field) | Additional match criteria | `tcp dpt:80` means "TCP destination port 80" |
 
-The critical observation: both the `source` and `destination` columns show `0.0.0.0/0` for all three rules. The identical `0.0.0.0/0` in both columns confirms the policy is general (not source-locked). Compare this to the Phase 1 output where the source column showed the Apex dev server's specific IP.
+The critical observation: both the `source` and `destination` columns show `0.0.0.0/0` for all three rules. The identical `0.0.0.0/0` in both columns confirms the policy is general (not source-locked). Compare this to the Phase 1 output where the source column showed the Trailline dev server's specific IP.
 
 ### (Optional) Step 9: Experience the Rule Order Trap
 
@@ -465,7 +465,7 @@ If all checks pass, the validator displays the flag. Submit it on the platform.
 
 ??? note "Reveal Answer"
 
-    Only Phase 2. The Phase 1 rules contain `-s <subnet>.23`, which matches only the Apex dev server's IP. The personal laptop has a different IP address and does not match any DROP rule. Its traffic passes through unblocked. The Phase 2 default-deny policy has no `-s` flag on the DROP rule, so it blocks all unauthorized traffic regardless of source IP. The rogue laptop's SSH probes, MySQL scans, and every other non-HTTP/HTTPS connection attempt would be silently dropped.
+    Only Phase 2. The Phase 1 rules contain `-s <subnet>.23`, which matches only the Trailline dev server's IP. The personal laptop has a different IP address and does not match any DROP rule. Its traffic passes through unblocked. The Phase 2 default-deny policy has no `-s` flag on the DROP rule, so it blocks all unauthorized traffic regardless of source IP. The rogue laptop's SSH probes, MySQL scans, and every other non-HTTP/HTTPS connection attempt would be silently dropped.
 
 **4. Why does the validator reject source-locked ACCEPT rules?**
 

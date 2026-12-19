@@ -1,4 +1,4 @@
-title: Vanguard Logistics - Service Triage
+title: Trailline - Service Triage
 category: reconnaissance
 difficulty: beginner
 estimated_time: 40
@@ -20,7 +20,7 @@ learning_concepts:
   - "open-source intelligence"
   - "attack surface mapping"
   - "asset discovery"
-  - "vanguard logistics - service triage"
+  - "trailline logistics - service triage"
   - "scan multiple hosts to enumerate running services"
 competency_tags:
   - "recon.service_triage"
@@ -52,7 +52,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Three hosts sit on the Vanguard Logistics DMZ. Two are decoys running generic services. Scan all three, correlate version banners and content, identify the real target, and extract a three-part composite flag from its services."
+description: "Three hosts sit on the Trailline DMZ. Two are decoys running generic services. Scan all three, correlate version banners and content, identify the real target, and extract a three-part composite flag from its services."
 
 randomize_ip_offsets: true
 visibility: course
@@ -60,7 +60,7 @@ week: 1
 flag: "OCR{tr14g3_r34l_t4rg3t}"
 
 scenario: |
-  Vanguard Logistics, a mid-size freight and warehousing company based in
+  Trailline, a mid-size freight and warehousing company based in
   Charlotte, North Carolina, has contracted your security team for a targeted
   assessment of their DMZ. The engagement scope covers three hosts on the same
   subnet.
@@ -72,7 +72,7 @@ scenario: |
   decoys should look convincing but won't have any of our company branding or
   real data."
 
-  Scan all three hosts, identify the genuine Vanguard Logistics server by
+  Scan all three hosts, identify the genuine Trailline server by
   correlating service banners and page content, then interact with its services
   to extract three security tokens. Combine them into the flag format
   OCR{token1_token2_token3}.
@@ -83,7 +83,7 @@ hints:
   - text: |
       Start by scanning all three hosts with nmap -sV to compare service
       banners. Look for which host has web content that mentions the company
-      name "Vanguard Logistics" - the decoys serve generic pages.
+      name "Trailline" - the decoys serve generic pages.
     unlock_after_minutes: 15
   - text: |
       The real target runs three distinct services: a web server, an FTP
@@ -145,7 +145,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to vanguard logistics - service triage and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline logistics - service triage and record the evidence before recommending the fix."
 test:
   steps:
     - name: "Verify target-alpha responds"
@@ -163,8 +163,8 @@ test:
       expect: "1"
       timeout: 15
 
-    - name: "Target-charlie web page contains Vanguard"
-      command: "curl -s http://{target.target-charlie}/ | grep -q 'Vanguard' && echo yes"
+    - name: "Target-charlie web page contains Trailline"
+      command: "curl -s http://{target.target-charlie}/ | grep -q 'Trailline' && echo yes"
       expect: "yes"
       timeout: 15
 

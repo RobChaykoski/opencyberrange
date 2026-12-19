@@ -59,19 +59,19 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: You've discovered credentials during your FinanceCorp assessment. Test credential reuse across multiple services to demonstrate lateral movement risks.
+description: You've discovered credentials during your Trailline assessment. Test credential reuse across multiple services to demonstrate lateral movement risks.
 scenario: |
-  Your penetration test for FinanceCorp has successfully discovered credentials through 
+  Your penetration test for Trailline has successfully discovered credentials through 
   various enumeration and brute force techniques. James Mitchell is particularly 
   concerned about credential reuse, as compromised credentials on one service might 
   provide access to additional systems.
   
   Credential reuse is a common security issue where the same username/password 
-  combinations are used across multiple services. FinanceCorp needs to understand if 
+  combinations are used across multiple services. Trailline needs to understand if 
   their authentication practices allow lateral movement through credential reuse.
   
   Your objective: Test discovered credentials against the same service type on 
-  FinanceCorp's infrastructure. Document successful authentications to demonstrate 
+  Trailline's infrastructure. Document successful authentications to demonstrate 
   the scope of credential reuse risks.
 
 flag: "OCR{cr3d_r3us3_s4m3}"

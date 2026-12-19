@@ -19,7 +19,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: aegis-portal
+    hostname: trailline-portal
     labels:
       ip_offset: "19"
     restart: unless-stopped

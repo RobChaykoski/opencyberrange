@@ -54,22 +54,22 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Final phase of your FinanceCorp engagement. Combine all techniques learned to perform a complete penetration test, demonstrating the full attack chain from initial access to data exfiltration.
+description: Final phase of your Trailline engagement. Combine all techniques learned to perform a complete penetration test, demonstrating the full attack chain from initial access to data exfiltration.
 scenario: |
-  You're completing the final phase of your penetration test for FinanceCorp. James 
+  You're completing the final phase of your penetration test for Trailline. James 
   Mitchell has requested a comprehensive demonstration that combines all techniques 
   you've learned: reconnaissance, enumeration, credential attacks, lateral movement, 
   and exploitation.
   
   This final exercise will demonstrate the complete attack chain from initial network 
   discovery through service enumeration, credential discovery, lateral movement, and 
-  final system compromise. FinanceCorp needs to see the full attack path to understand 
+  final system compromise. Trailline needs to see the full attack path to understand 
   the security risks and prioritize remediation efforts.
   
-  Your objective: Execute a complete Windows penetration test against FinanceCorp's 
+  Your objective: Execute a complete Windows penetration test against Trailline's 
   infrastructure. From initial reconnaissance to final system access, demonstrate the 
   full attack chain and document all findings. This comprehensive report will conclude 
-  your engagement and provide FinanceCorp with actionable security recommendations.
+  your engagement and provide Trailline with actionable security recommendations.
 
 flag: "OCR{c0mpl3t3_w1nd0ws_p3nt3st}"
 flag_path: /tmp/private/flag.txt

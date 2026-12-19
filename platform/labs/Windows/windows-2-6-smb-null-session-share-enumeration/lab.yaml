@@ -54,9 +54,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Use null session connections to enumerate FinanceCorp SMB shares and identify exposed resources.
+description: Use null session connections to enumerate Trailline SMB shares and identify exposed resources.
 scenario: |
-  Your null session connection to FinanceCorp's SMB service was successful. James 
+  Your null session connection to Trailline's SMB service was successful. James 
   Mitchell wants to understand what information can be enumerated through null 
   sessions, as this represents a significant security risk.
   
@@ -170,7 +170,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To enumerate shares on FinanceCorp via null session:
+      To enumerate shares on Trailline via null session:
 
       ```bash
       rpcclient -U "" -N <target>

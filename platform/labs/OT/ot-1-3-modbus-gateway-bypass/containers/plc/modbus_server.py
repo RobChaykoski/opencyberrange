@@ -109,7 +109,7 @@ def process_loop():
 identity = ModbusDeviceIdentification()
 identity.VendorName = "Trailline Industrial Controls"
 identity.ProductCode = "TIC-PLC-2400"
-identity.VendorUrl = "https://halcyon-industrial.example"
+identity.VendorUrl = "https://trailline-industrial.example"
 identity.ProductName = "Process Controller"
 identity.ModelName = "TIC-2400"
 identity.MajorMinorRevision = "2.4.1"

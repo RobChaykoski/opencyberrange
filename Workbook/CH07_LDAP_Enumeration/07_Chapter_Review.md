@@ -116,7 +116,7 @@ The following terms appeared throughout this chapter. Review any that you are no
 | LDAP | Lightweight Directory Access Protocol; a protocol for querying directory services |
 | slapd | Stand-alone LDAP Daemon; the OpenLDAP server process |
 | DN | Distinguished Name; the unique path identifying an entry in the directory tree |
-| Base DN | The root entry of a directory partition (e.g., `dc=financecorp,dc=local`) |
+| Base DN | The root entry of a directory partition (e.g., `dc=trailline,dc=local`) |
 | Root DSE | The top-level server metadata entry that advertises capabilities and naming contexts |
 | Anonymous Bind | An LDAP connection made without any credentials |
 | OU | Organizational Unit; a container that groups related directory entries |
@@ -134,7 +134,7 @@ The following terms appeared throughout this chapter. Review any that you are no
 
 ## Connect the Dots: What Comes Next
 
-You now have a complete picture of the FinanceCorp directory; every username, every email address, every group membership, and every privileged account. But directory data alone does not get you into the system. To move from enumeration to access, you need credentials.
+You now have a complete picture of the Trailline directory; every username, every email address, every group membership, and every privileged account. But directory data alone does not get you into the system. To move from enumeration to access, you need credentials.
 
 Chapter 8 takes the usernames you extracted here and tests them against passwords. You will start with manual credential testing using known defaults, then progress to automated techniques like password spraying and brute force attacks. The Domain Admin accounts you identified in Exercise 7.5 become your primary targets. A single successful login against one of those accounts gives you full control over the domain.
 
@@ -146,7 +146,7 @@ The progression looks like the following: LDAP gave you the "who"; Chapter 8 fin
 
 **1.** LDAP runs on port 389 (unencrypted). LDAPS runs on port 636 (encrypted with TLS).
 
-**2.** `ldapsearch -x -H ldap://<target> -b "dc=financecorp,dc=local"`: the `-x` flag uses simple auth, and providing no `-D` or `-w` flags makes it an anonymous bind.
+**2.** `ldapsearch -x -H ldap://<target> -b "dc=trailline,dc=local"`: the `-x` flag uses simple auth, and providing no `-D` or `-w` flags makes it an anonymous bind.
 
 **3.** `ldapsearch -x -H ldap://<target> -b "" -s base "(objectclass=*)"`: the empty Base DN and base scope tell the server to return the Root DSE, which contains the `namingContexts` attribute.
 
@@ -154,7 +154,7 @@ The progression looks like the following: LDAP gave you the "who"; Chapter 8 fin
 
 **5.** `(objectClass=inetOrgPerson)`: an equality filter that matches any entry whose objectClass attribute includes inetOrgPerson.
 
-**6.** The `memberUid` attribute (used by posixGroup) stores simple username strings like `jmitchell`. The `member` attribute (used by groupOfNames) stores full Distinguished Names like `uid=jmitchell,ou=Users,dc=financecorp,dc=local`. Different group object classes use different membership formats.
+**6.** The `memberUid` attribute (used by posixGroup) stores simple username strings like `jmitchell`. The `member` attribute (used by groupOfNames) stores full Distinguished Names like `uid=jmitchell,ou=Users,dc=trailline,dc=local`. Different group object classes use different membership formats.
 
 **7.** Domain Admins have unrestricted control over the entire domain. Compromising one Domain Admin account grants the ability to create accounts, modify access, extract credentials for all users, and access every resource. Identifying these accounts lets an attacker focus credential attacks on the highest-value targets.
 

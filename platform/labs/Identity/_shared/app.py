@@ -523,7 +523,7 @@ def nhi_home_body() -> str:
       <div class="card">
         <h2>Internal audit API</h2>
         <p><code>GET /api/internal/audit</code> requires a service bearer token.
-        It returns the current client audit exceptions for the LumenPay review.</p>
+        It returns the current client audit exceptions for the Trailline review.</p>
       </div>
       <p><a href="/logs">Open service logs</a></p>
     """
@@ -536,7 +536,7 @@ def nhi_log_text() -> str:
 2026-11-22T09:14:04Z level=debug component=trailguard msg="Authorization: Bearer {SERVICE_TOKEN}" scopes="{SERVICE_SCOPES}"
 2026-11-22T09:14:05Z level=info component=trailguard msg="token refresh ok" expires_in=900
 2026-11-22T09:14:06Z level=info component=trailguard msg="audit export worker ready"
-2026-11-22T09:15:12Z level=warn component=trailguard msg="vendor document failed schema check" vendor="LumenPay"
+2026-11-22T09:15:12Z level=warn component=trailguard msg="vendor document failed schema check" vendor="Trailline"
 """
 
 
@@ -809,8 +809,8 @@ class Handler(BaseHTTPRequestHandler):
                     200,
                     (
                         "client audit records\n"
-                        "client=LumenPay control=CC6.1 status=exception\n"
-                        "client=LumenPay control=CC7.2 status=exception\n"
+                        "client=Trailline control=CC6.1 status=exception\n"
+                        "client=Trailline control=CC7.2 status=exception\n"
                         f"export marker={FLAG}\n"
                     ),
                     "text/plain; charset=utf-8",

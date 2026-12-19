@@ -3,12 +3,12 @@ FROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac3
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
 
-# Pre-seed slapd configuration for domain pinnacle.legal
+# Pre-seed slapd configuration for domain trailline.legal
 RUN echo "slapd slapd/internal/generated_adminpw password admin" | debconf-set-selections && \
     echo "slapd slapd/internal/adminpw password admin" | debconf-set-selections && \
     echo "slapd slapd/password1 password admin" | debconf-set-selections && \
     echo "slapd slapd/password2 password admin" | debconf-set-selections && \
-    echo "slapd slapd/domain string pinnacle.legal" | debconf-set-selections && \
+    echo "slapd slapd/domain string trailline.legal" | debconf-set-selections && \
     echo "slapd slapd/backend string MDB" | debconf-set-selections && \
     echo "slapd slapd/purge_database boolean true" | debconf-set-selections && \
     echo "slapd slapd/move_old_database boolean true" | debconf-set-selections && \
@@ -21,8 +21,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Configure Samba with authenticated share for case records
 RUN printf '[global]\n\
-workgroup = PINNACLE\n\
-server string = Pinnacle Legal Case Management Server\n\
+workgroup = TRAILLINE\n\
+server string = Trailline Case Management Server\n\
 netbios name = PLG-CASE01\n\
 security = user\n\
 map to guest = Bad User\n\
@@ -44,7 +44,7 @@ RUN useradd -m -s /bin/bash attorney && \
 # Create share directory and flag
 RUN mkdir -p /srv/shares/records && \
     echo "Flag 3: 3xp0s3d" > /srv/shares/records/flag-part.txt && \
-    printf 'case_id,case_name,status,lead_attorney\nPLG-2025-001,Meridian Corp v. TechStart,Active,m.thompson\nPLG-2025-002,Greenfield IP Dispute,Settled,d.chen\nPLG-2025-003,Atlas Manufacturing Breach,Discovery,j.ramirez\nPLG-2025-004,Summit Realty Zoning Appeal,Pending,r.kessler\n' > /srv/shares/records/case-index.csv && \
+    printf 'case_id,case_name,status,lead_attorney\nPLG-2025-001,Trailline v. Trailline,Active,m.thompson\nPLG-2025-002,Greenfield IP Dispute,Settled,d.chen\nPLG-2025-003,Trailline Breach,Discovery,j.ramirez\nPLG-2025-004,Summit Realty Zoning Appeal,Pending,r.kessler\n' > /srv/shares/records/case-index.csv && \
     chmod 755 /srv/shares/records && chmod 644 /srv/shares/records/*
 
 # Copy LDAP entries and startup script

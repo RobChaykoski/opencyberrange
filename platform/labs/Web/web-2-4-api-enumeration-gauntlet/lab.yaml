@@ -1,4 +1,4 @@
-title: Stonebridge Capital - API Enumeration Gauntlet
+title: Trailline - API Enumeration Gauntlet
 category: web
 difficulty: intermediate
 estimated_time: 45
@@ -20,7 +20,7 @@ learning_concepts:
   - "web application security"
   - "HTTP request and response"
   - "attack surface mapping"
-  - "stonebridge capital - api enumeration gauntlet"
+  - "trailline capital - api enumeration gauntlet"
   - "that the documented v1 api requires authentication"
 competency_tags:
   - "web.api_enumeration_gauntlet"
@@ -52,7 +52,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Stonebridge Capital's investment API documentation only shows v1 endpoints, but an undocumented v2 API is wide open. Discover the versioned endpoint, extract an authentication token, access administrative configuration, and pivot to the backend database."
+description: "Trailline's investment API documentation only shows v1 endpoints, but an undocumented v2 API is wide open. Discover the versioned endpoint, extract an authentication token, access administrative configuration, and pivot to the backend database."
 
 randomize_ip_offsets: true
 visibility: course
@@ -60,7 +60,7 @@ week: 5
 flag: "OCR{4p1_v3rs10n_l34k}"
 
 scenario: |
-  Stonebridge Capital is a private equity firm based in Chicago that recently
+  Trailline is a private equity firm based in Chicago that recently
   deployed a REST API for their internal portfolio management tools. The API
   was designed with versioned endpoints - v1 is the current production API
   with proper authentication, while v2 was supposed to be an internal-only
@@ -99,7 +99,7 @@ hints:
       Use the discovered token as a Bearer token:
       curl -H "Authorization: Bearer <token>" http://<target>/api/v2/admin/config
       The response contains MySQL credentials. Use them to connect to the
-      database server and query the stonebridge database for the audit_flags
+      database server and query the trailline database for the audit_flags
       table. Combine both parts of the flag in OCR{...} format.
     unlock_after_minutes: 35
 
@@ -113,7 +113,7 @@ workbook: "wiki/range/webpt/CH_WEB02B_API_And_Injection/03_API_Enumeration_Gaunt
 topology:
   nodes:
     - id: "webapp"
-      label: "Stonebridge API Server"
+      label: "Trailline API Server"
       type: "server"
       ip_offset: "18"
       ports: [80]
@@ -159,7 +159,7 @@ test:
       expect: "St0n3br1dg3_DB#"
 
     - name: "Query MySQL for flag part 2"
-      command: "mysql -h {target.dbserver} -u {cred.db.user} -p'{cred.db.pass}' stonebridge -N -e 'SELECT value FROM audit_flags LIMIT 1' 2>&1"
+      command: "mysql -h {target.dbserver} -u {cred.db.user} -p'{cred.db.pass}' trailline -N -e 'SELECT value FROM audit_flags LIMIT 1' 2>&1"
       expect: "l34k"
       timeout: 20
 

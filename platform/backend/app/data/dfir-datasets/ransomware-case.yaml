@@ -1,5 +1,5 @@
 case_id: DFIR-2026-045
-title: Halcyon Retail ransomware investigation
+title: Trailline Retail ransomware investigation
 status: synthetic training case
 affected_hosts:
   - WS-17.lab.example
@@ -8,7 +8,7 @@ affected_hosts:
 timeline_anchor: "2026-11-12T09:02:10Z"
 initial_access:
   vector: phishing attachment
-  source: ap@halcyon-retail.example
+  source: ap@trailline-retail.example
   attachment: Invoice_INV-4471.doc
   sha256: "4444444444444444444444444444444444444444444444444444444444444444"
 execution:
@@ -24,14 +24,14 @@ persistence:
     host: linux-ir-01.lab.example
     entry: "*/5 * * * * /tmp/.update.sh"
 impact:
-  encryption_extension: ".halcyon"
+  encryption_extension: ".trailline"
   ransom_note: "README_RESTORE.txt"
   encrypted_share: "\\\\FS-01\\finance$"
   deleted_shadow_copies: true
   synthetic_encrypted_files:
-    - finance/AP/INV-4471.xlsx.halcyon
-    - finance/AP/INV-4472.xlsx.halcyon
-    - finance/AR/ledger-2026.xlsx.halcyon
+    - finance/AP/INV-4471.xlsx.trailline
+    - finance/AP/INV-4472.xlsx.trailline
+    - finance/AR/ledger-2026.xlsx.trailline
 indicators:
   domains: [updates.lab.example, cdn-sync-update.example]
   ip_addresses: [10.20.0.53, 10.20.0.80]

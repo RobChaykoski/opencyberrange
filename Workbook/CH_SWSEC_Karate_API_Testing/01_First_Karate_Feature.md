@@ -6,7 +6,7 @@
 
 ## Scenario
 
-Northwind Training runs a small jobs board. The quality engineer wants the
+Trailline runs a small jobs board. The quality engineer wants the
 smallest useful smoke test: call the jobs endpoint, prove it answers, and prove
 the first job is the one the team expects.
 
@@ -39,7 +39,7 @@ before writing the test. Notice that `jobs` is an array and each job has
 Create `features/jobs.feature`:
 
 ```gherkin
-Feature: Northwind jobs API
+Feature: Trailline jobs API
 
   Scenario: the jobs board answers with the expected first role
     * url 'http://api.lab:8080'

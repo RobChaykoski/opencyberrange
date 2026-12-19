@@ -1,6 +1,6 @@
--- Vertex Healthcare. Portal Database Initialization
+-- Trailline. Portal Database Initialization
 
-USE vertex_portal;
+USE trailline_portal;
 
 -- ── Users table ─────────────────────────────────────────────────────
 CREATE TABLE users (
@@ -11,9 +11,9 @@ CREATE TABLE users (
 );
 
 INSERT INTO users (username, password, email) VALUES
-    ('admin', 'Adm1n_V3rt3x#', 'admin@vertexhealthcare.com'),
-    ('jnguyen', 'Clinic_User_08#', 'jnguyen@vertexhealthcare.com'),
-    ('mthompson', 'Provider_Acc3ss!', 'mthompson@vertexhealthcare.com');
+    ('admin', 'Adm1n_V3rt3x#', 'admin@traillinehealthcare.com'),
+    ('jnguyen', 'Clinic_User_08#', 'jnguyen@traillinehealthcare.com'),
+    ('mthompson', 'Provider_Acc3ss!', 'mthompson@traillinehealthcare.com');
 
 -- ── Audit flags table ───────────────────────────────────────────────
 CREATE TABLE audit_flags (
@@ -28,9 +28,9 @@ INSERT INTO audit_flags (name, value) VALUES
     ('assessment', '3xtr4ct'),
     ('schema_version', 'v4.1.0_prod');
 
--- ── Application user (limited SELECT on vertex_portal) ──────────────
+-- ── Application user (limited SELECT on trailline_portal) ──────────────
 CREATE USER IF NOT EXISTS 'vtx_app'@'%' IDENTIFIED WITH mysql_native_password BY 'Vtx_App_2024#';
-GRANT SELECT ON vertex_portal.users TO 'vtx_app'@'%';
+GRANT SELECT ON trailline_portal.users TO 'vtx_app'@'%';
 FLUSH PRIVILEGES;
 
 -- ── Admin user (SELECT on all databases) ────────────────────────────

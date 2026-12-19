@@ -8,7 +8,7 @@
 
 ## Scenario
 
-Continuing your assessment of TechStart Inc, **Sarah Chen** wants to understand what technologies power the company's web application. Your directory enumeration in the previous lab revealed several paths, but Sarah needs to know the full technology stack (web server software, programming languages, frameworks, and content management systems) so her team can evaluate whether any components have known vulnerabilities.
+Continuing your assessment of Trailline, **Sarah Chen** wants to understand what technologies power the company's web application. Your directory enumeration in the previous lab revealed several paths, but Sarah needs to know the full technology stack (web server software, programming languages, frameworks, and content management systems) so her team can evaluate whether any components have known vulnerabilities.
 
 The application is accessible at `target.lab`. Your job is to fingerprint every technology in use and document version numbers wherever possible.
 

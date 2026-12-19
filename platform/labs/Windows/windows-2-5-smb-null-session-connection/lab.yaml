@@ -54,9 +54,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test null session connections to FinanceCorp's SMB service to identify additional enumeration vectors.
+description: Test null session connections to Trailline's SMB service to identify additional enumeration vectors.
 scenario: |
-  Your assessment of FinanceCorp's SMB service has revealed anonymous access 
+  Your assessment of Trailline's SMB service has revealed anonymous access 
   capabilities. James Mitchell wants you to test for null session connections, which 
   can provide additional enumeration opportunities even when anonymous access is 
   restricted.
@@ -65,7 +65,7 @@ scenario: |
   enabling enumeration of users, groups, and system information. This is a common 
   misconfiguration in Windows environments that can significantly aid attackers.
   
-  Your objective: Test null session connectivity to FinanceCorp's SMB service. If 
+  Your objective: Test null session connectivity to Trailline's SMB service. If 
   null sessions are permitted, this will open additional enumeration vectors for 
   your assessment.
 
@@ -180,7 +180,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To test null session connectivity to FinanceCorp's SMB service:
+      To test null session connectivity to Trailline's SMB service:
 
       ```bash
       rpcclient -U "" -N <target>
@@ -222,13 +222,13 @@ hints:
 
       ```bash
       rpcclient $> srvinfo
-      	FINANCECORP    Wk Sv PDC Tim NT
+      	TRAILLINE    Wk Sv PDC Tim NT
       	platform_id     :	500
       	os version      :	6.1
       	server type     :	0x80102b
 
       rpcclient $> querydominfo
-      Domain:		FINANCECORP
+      Domain:		TRAILLINE
       Server:		WIN-SERVER
       Comment:
       Total Users:	15

@@ -23,7 +23,7 @@ COPY contact.html /var/www/html/contact/index.html
 
 # ── Legacy backup directory (misconfigured. accessible without auth) ────
 COPY legacy_index.html /var/www/html/backups/legacy/index.html
-COPY meridian_dump.sql /var/www/html/backups/legacy/meridian_dump.sql
+COPY trailline_dump.sql /var/www/html/backups/legacy/trailline_dump.sql
 COPY migration_notes.txt /var/www/html/backups/legacy/migration_notes.txt
 
 # ── nginx configuration ─────────────────────────────────────────────────

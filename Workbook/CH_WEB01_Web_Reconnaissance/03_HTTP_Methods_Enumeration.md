@@ -8,7 +8,7 @@
 
 ## Scenario
 
-Your reconnaissance of TechStart Inc has revealed an API endpoint at `api.lab`. **Sarah Chen** is particularly concerned about API security, since the application relies heavily on RESTful services for mobile and third-party integrations. During your initial assessment, you noticed the API responds to various HTTP methods. You need to enumerate which methods are allowed and test for potentially dangerous configurations.
+Your reconnaissance of Trailline has revealed an API endpoint at `api.lab`. **Sarah Chen** is particularly concerned about API security, since the application relies heavily on RESTful services for mobile and third-party integrations. During your initial assessment, you noticed the API responds to various HTTP methods. You need to enumerate which methods are allowed and test for potentially dangerous configurations.
 
 If methods like PUT or DELETE are enabled without proper authorisation, an attacker could modify or destroy data without ever authenticating. Worse, a PUT method that accepts file uploads could allow an attacker to write files directly to the server.
 

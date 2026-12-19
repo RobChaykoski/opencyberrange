@@ -44,14 +44,14 @@ Severity: **P0** release blocker; **P1** required before production release;
 | COMMON-014 | P1 | Validate accessibility | Essential evidence does not rely solely on colour, audio, or inaccessible terminal formatting. |
 | COMMON-015 | P1 | Validate documentation | Titles, slugs, prerequisites, ports, credentials, workbooks, and objectives agree across manifest, lab definition, Compose, and instructions. |
 
-## 1. Pinecrest Family Practice - Final Exam
+## 1. Trailline - Final Exam
 
 Redesign so it measures independent transfer, not memorisation of the Atlas or
-Kestrel sequence.
+Trailline sequence.
 
 | ID | Pri | Acceptance test | Pass condition |
 |---|---|---|---|
-| PINE-001 | P0 | Compare with practice and mock | No more than one major mechanism shared with both Atlas and Kestrel. |
+| PINE-001 | P0 | Compare with practice and mock | No more than one major mechanism shared with both Atlas and Trailline. |
 | PINE-002 | P0 | Remove repeated basic SQLi | Cannot pass with only `' OR '1'='1` or an equivalent memorised bypass. |
 | PINE-003 | P0 | Assess four competencies | Enumeration, evidence interpretation, access-control analysis, and risk assessment. |
 | PINE-004 | P0 | Include an unfamiliar task | One task applies a learned principle in a new context. |
@@ -64,9 +64,9 @@ Kestrel sequence.
 | PINE-011 | P1 | Score interpretation | At least 30% of score from findings, evidence, impact, and remediation. |
 | PINE-012 | P1 | Pilot discrimination | Memorised workflow does not pass without interpreting new evidence. |
 
-Release decision: fails if repeating Atlas/Kestrel with substitutions passes.
+Release decision: fails if repeating Atlas/Trailline with substitutions passes.
 
-## 2. Kestrel Architecture Studio - Mock Final
+## 2. Trailline - Mock Final
 
 Broaden the competency mix beyond SNMP, SMB, and basic SQLi.
 
@@ -87,7 +87,7 @@ Broaden the competency mix beyond SNMP, SMB, and basic SQLi.
 
 Release decision: fails if the primary difference is names and token order.
 
-## 3. Apex Meridian Group - Blind Penetration Test
+## 3. Trailline - Blind Penetration Test
 
 Make backend access require a pivot; replace SUID find.
 
@@ -108,7 +108,7 @@ Make backend access require a pivot; replace SUID find.
 
 Release decision: any direct attacker-to-backend route is P0.
 
-## 4. Nexus Dynamics - Full Penetration Test (Midterm)
+## 4. Trailline - Full Penetration Test (Midterm)
 
 Protect midterm integrity and enforce perimeter-to-core movement.
 
@@ -129,7 +129,7 @@ Protect midterm integrity and enforce perimeter-to-core movement.
 
 Release decision: fails if the final hint is a complete solution.
 
-## 5. Zenith Global - Capstone CTF
+## 5. Trailline - Capstone CTF
 
 Enforce the three tiers and elevate the capstone to a full assessment.
 
@@ -151,7 +151,7 @@ Enforce the three tiers and elevate the capstone to a full assessment.
 
 Release decision: fails if any protected tier is directly reachable.
 
-## 6. Titan Global Industries - Black Box CTF
+## 6. Trailline - Black Box CTF
 
 Genuine progressive reachability and uncertainty.
 
@@ -173,7 +173,7 @@ Genuine progressive reachability and uncertainty.
 Release decision: "black box" only if information and connectivity are genuinely
 restricted.
 
-## 7. Blackrock Dynamics - Credential Exposure Cascade
+## 7. Trailline - Credential Exposure Cascade
 
 Correct the name and mappings; make the credential chain explicit.
 
@@ -194,7 +194,7 @@ Correct the name and mappings; make the credential chain explicit.
 
 Release decision: incorrect naming or mapping is a blocker.
 
-## 8. Obsidian Analytics - Encrypted Exfiltration
+## 8. Trailline - Encrypted Exfiltration
 
 Either implement controlled exfiltration or rename.
 

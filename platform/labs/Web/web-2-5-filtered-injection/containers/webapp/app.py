@@ -1,4 +1,4 @@
-"""TrueNorth Hosting. DNS Lookup Tool (vulnerable to newline injection)"""
+"""Trailline. DNS Lookup Tool (vulnerable to newline injection)"""
 
 import subprocess
 
@@ -48,14 +48,14 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">TrueNorth Hosting</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/lookup-tool">DNS Lookup</a>
     <a href="/about">About</a>
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 TrueNorth Hosting, LLC. All rights reserved.<br>
+    &copy; 2024 Trailline, LLC. All rights reserved.<br>
     <a href="/about">About</a> &bull; <a href="/privacy">Privacy</a> &bull;
     <a href="/terms">Terms</a><br>
     Toronto, ON &bull; Montreal, QC &bull; Vancouver, BC
@@ -75,11 +75,11 @@ def sanitize_input(user_input):
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>TrueNorth Hosting</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>TrueNorth Hosting</h1>
+    <h1>Trailline</h1>
     <p>Managed DNS &bull; Web Hosting &bull; Domain Services</p>
 </div>
 <div class="content">
@@ -110,8 +110,8 @@ def index():
     </div>
 
     <div class="card">
-        <h2>Why TrueNorth?</h2>
-        <p>TrueNorth Hosting provides reliable, Canadian-based hosting and DNS management
+        <h2>Why Trailline?</h2>
+        <p>Trailline provides reliable, Canadian-based hosting and DNS management
         for businesses of all sizes. With data centers in Toronto, Montreal, and Vancouver,
         we offer low-latency services across North America with full PIPEDA compliance.</p>
     </div>
@@ -124,19 +124,19 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - TrueNorth Hosting</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
-        <h2>About TrueNorth Hosting</h2>
-        <p>Founded in 2018, TrueNorth Hosting is a Canadian web hosting and DNS management
+        <h2>About Trailline</h2>
+        <p>Founded in 2018, Trailline is a Canadian web hosting and DNS management
         company serving over 8,000 customers. We specialize in reliable, privacy-focused
         hosting with all infrastructure located in Canada.</p>
         <br>
         <p><strong>Headquarters:</strong> 200 Bay St, Suite 1500, Toronto, ON M5J 2J1<br>
-        <strong>Email:</strong> info@truenorthhosting.ca<br>
-        <strong>Support:</strong> support@truenorthhosting.ca</p>
+        <strong>Email:</strong> info@traillinehosting.ca<br>
+        <strong>Support:</strong> support@traillinehosting.ca</p>
     </div>
 </div>
 {FOOTER}
@@ -147,7 +147,7 @@ def about():
 def lookup_tool():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>DNS Lookup - TrueNorth Hosting</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>DNS Lookup - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
@@ -192,7 +192,7 @@ def lookup():
 
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Lookup Results - TrueNorth Hosting</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Lookup Results - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">

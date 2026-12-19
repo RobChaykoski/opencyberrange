@@ -1,5 +1,5 @@
 #!/bin/bash
-# Sentinel Defense Corp: Web Portal startup
+# Trailline: Web Portal startup
 
 # Start SSH
 /usr/sbin/sshd

@@ -60,9 +60,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp requires testing SSH authentication. Successfully authenticate to the Linux server and observe the login welcome message.
+description: Trailline requires testing SSH authentication. Successfully authenticate to the Linux server and observe the login welcome message.
 scenario: |
-  Your FinanceCorp penetration test has identified SSH services running on Linux
+  Your Trailline penetration test has identified SSH services running on Linux
   servers. James Mitchell has provided test credentials for authentication testing,
   as weak password policies are a concern for the organization.
 
@@ -79,19 +79,19 @@ scenario: |
   welcome text. Sometimes, administrators inadvertently include sensitive
   information in MOTD messages.
 
-  Your objective: Use the provided credentials to authenticate to FinanceCorp's
+  Your objective: Use the provided credentials to authenticate to Trailline's
   SSH server. Read the complete MOTD and any post-login messages to gather
   information about the system.
 
   **Test Credentials:**
-  - Username: `financecorp`
+  - Username: `trailline`
   - Password: `Welcome2024#`
 
 flag: "OCR{m0td_1nf0}"
-flag_path: "/home/financecorp/flag.txt"
+flag_path: "/home/trailline/flag.txt"
 flag_service: "target"
 flag_command: ["/entrypoint.sh"]
-flag_owner: "financecorp:financecorp"
+flag_owner: "trailline:trailline"
 
 journey:
   campaign: linux-exposure-to-response
@@ -211,18 +211,18 @@ hints:
 
       **Authentication process:**
       ```bash
-      $ ssh financecorp@<target_ip>
+      $ ssh trailline@<target_ip>
 
       The authenticity of host '<target_ip>' can't be established.
       ECDSA key fingerprint is SHA256:abc123...
       Are you sure you want to continue connecting (yes/no)? yes
 
       Warning: Permanently added '<target_ip>' (ECDSA) to known hosts.
-      financecorp@<target_ip>'s password: [enter password]
+      trailline@<target_ip>'s password: [enter password]
 
       [MOTD appears here after successful authentication]
 
-      financecorp@server:~$
+      trailline@server:~$
       ```
 
       **First-time connection:**
@@ -265,11 +265,11 @@ hints:
 
       **Alternative syntax:**
       ```bash
-      ssh -l financecorp <target_ip>
+      ssh -l trailline <target_ip>
       ```
       Equivalent to:
       ```bash
-      ssh financecorp@<target_ip>
+      ssh trailline@<target_ip>
       ```
 
       **After connection:**
@@ -306,14 +306,14 @@ hints:
 
       **Example MOTD:**
       ```
-      Welcome to FinanceCorp Production Server
+      Welcome to Trailline Production Server
       ========================================
 
       Hostname: fin-prod-01
       OS: Ubuntu 20.04.3 LTS
       Kernel: 5.4.0-96-generic
 
-      For support, contact: it@financecorp.local
+      For support, contact: it@trailline.local
 
       NOTICE: All activity is monitored and logged.
       Unauthorized access is prohibited.
@@ -374,7 +374,7 @@ hints:
     unlock_after_minutes: 10
 
   - text: |
-      **SSH authentication workflow** for FinanceCorp:
+      **SSH authentication workflow** for Trailline:
 
       **Step 1: Identify SSH service**
       From previous enumeration:
@@ -384,12 +384,12 @@ hints:
 
       **Step 2: Prepare credentials**
       Test credentials provided:
-      - **Username**: `financecorp`
+      - **Username**: `trailline`
       - **Password**: `Welcome2024#`
 
       **Step 3: Initiate SSH connection**
       ```bash
-      ssh financecorp@<target>
+      ssh trailline@<target>
       ```
 
       **Step 4: Accept host key (first connection)**
@@ -402,7 +402,7 @@ hints:
 
       **Step 5: Enter password**
       ```
-      financecorp@<target>'s password:
+      trailline@<target>'s password:
       ```
       Type: `Welcome2024#` and press Enter
       (No visual feedback while typing password)
@@ -451,35 +451,35 @@ hints:
 
       **Successful connection workflow:**
       ```bash
-      $ ssh financecorp@<target_ip>
+      $ ssh trailline@<target_ip>
       [host key verification]
       yes
       [password prompt]
       Welcome2024#
       [MOTD displays with system information and flag]
-      financecorp@server:~$
+      trailline@server:~$
       ```
 
       Use the provided credentials to authenticate and read the complete MOTD.
     unlock_after_minutes: 15
 
   - text: |
-      To authenticate to FinanceCorp's SSH server:
+      To authenticate to Trailline's SSH server:
 
       **Command:**
       ```bash
-      ssh financecorp@<target>
+      ssh trailline@<target>
       ```
 
       **Credentials:**
-      - **Username**: `financecorp`
+      - **Username**: `trailline`
       - **Password**: `Welcome2024#`
 
       **Expected interaction:**
 
       **1. Connection initiation:**
       ```bash
-      $ ssh financecorp@<target_IP>
+      $ ssh trailline@<target_IP>
       ```
 
       **2. Host key verification (first connection):**
@@ -493,7 +493,7 @@ hints:
       **3. Password prompt:**
       ```
       Warning: Permanently added '<target_IP>' (ECDSA) to the list of known hosts.
-      financecorp@<target_IP>'s password:
+      trailline@<target_IP>'s password:
       ```
       **Type**: `Welcome2024#` and press Enter
       (Characters won't appear on screen)
@@ -507,7 +507,7 @@ hints:
 
       **5. Shell prompt appears:**
       ```
-      financecorp@server:~$
+      trailline@server:~$
       ```
 
       **What to look for:**
@@ -540,17 +540,17 @@ hints:
       Successful SSH authentication and MOTD analysis:
 
       ```bash
-      $ ssh financecorp@<target_ip>
+      $ ssh trailline@<target_ip>
 
       The authenticity of host '<target_ip> (<target_ip>)' can't be established.
       ECDSA key fingerprint is SHA256:xK3fG7hN2mP9qR4sT5vW6xY7zA1bC2dE3fG4hI5jK6l.
       Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 
       Warning: Permanently added '<target_ip>' (ECDSA) to the list of known hosts.
-      financecorp@<target_ip>'s password: [Welcome2024#]
+      trailline@<target_ip>'s password: [Welcome2024#]
 
       ================================================================================
-                          Welcome to FinanceCorp Linux Server
+                          Welcome to Trailline Linux Server
       ================================================================================
 
       System Information:
@@ -560,8 +560,8 @@ hints:
         Uptime:          47 days, 13:22:15
 
       Administrative Contact:
-        IT Support: it@financecorp.local
-        Security: security@financecorp.local
+        IT Support: it@trailline.local
+        Security: security@trailline.local
 
       NOTICE: All activity on this system is monitored and logged.
               Unauthorized access is strictly prohibited.
@@ -572,7 +572,7 @@ hints:
 
       ================================================================================
 
-      financecorp@fin-prod-web-01:~$
+      trailline@fin-prod-web-01:~$
       ```
 
       **Flag location: MOTD**
@@ -590,8 +590,8 @@ hints:
       - **Uptime**: 47 days (system stability indicator)
 
       **Administrative contacts:**
-      - IT Support: it@financecorp.local
-      - Security: security@financecorp.local
+      - IT Support: it@trailline.local
+      - Security: security@trailline.local
       (Useful for social engineering or reporting findings)
 
       **Security notice:**
@@ -629,7 +629,7 @@ hints:
       - Stable target for exploitation
 
       **3. Credential validation:**
-      - Test credentials work: `financecorp:Welcome2024#`
+      - Test credentials work: `trailline:Welcome2024#`
       - Weak password pattern (Welcome + Year + #)
       - Suggests password policy may be predictable
       - Could try variations: Welcome2025#, Welcome2023#
@@ -665,7 +665,7 @@ hints:
       ```
       Service: SSH (OpenSSH)
       Port: 22/TCP
-      Credentials: financecorp:Welcome2024#
+      Credentials: trailline:Welcome2024#
       Access Level: User shell access
       Hostname: fin-prod-web-01
       OS: Ubuntu 20.04.3 LTS
@@ -703,7 +703,7 @@ hints:
 
       **7. Command to exit:**
       ```bash
-      financecorp@fin-prod-web-01:~$ exit
+      trailline@fin-prod-web-01:~$ exit
       logout
       Connection to <target_ip> closed.
       ```
@@ -715,10 +715,10 @@ hints:
     unlock_after_minutes: 25
 
 credentials:
-  - username: "financecorp"
+  - username: "trailline"
     password: "Welcome2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "ssh-user"
-    description: "SSH login credentials for FinanceCorp server"
+    description: "SSH login credentials for Trailline server"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
 defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to ssh basic login and record the evidence before recommending the fix."

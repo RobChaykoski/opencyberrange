@@ -8,7 +8,7 @@ Confirm your RangeBox desktop is connected before proceeding. Direct VPN access 
 
 ## Scenario
 
-James Mitchell, the FinanceCorp engagement lead, has asked for a thorough assessment of credential reuse across all services on a single target host. The server exposes three protocols; Server Message Block (SMB) on port 445, Remote Desktop Protocol (RDP) on port 3389, and Secure Shell (SSH) on port 22. Your task is to demonstrate that the same credential pair grants access to every one of these services, then retrieve sensitive data through the most efficient channel.
+James Mitchell, the Trailline engagement lead, has asked for a thorough assessment of credential reuse across all services on a single target host. The server exposes three protocols; Server Message Block (SMB) on port 445, Remote Desktop Protocol (RDP) on port 3389, and Secure Shell (SSH) on port 22. Your task is to demonstrate that the same credential pair grants access to every one of these services, then retrieve sensitive data through the most efficient channel.
 
 ## Your Objectives
 

@@ -1,8 +1,8 @@
 #!/bin/bash
-# Crestline Financial: Web Server startup
+# Trailline: Web Server startup
 
 /usr/sbin/sshd
 nginx
 
-echo "[webserver] Crestline web server online"
+echo "[webserver] Trailline web server online"
 exec sleep infinity

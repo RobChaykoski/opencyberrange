@@ -1,4 +1,4 @@
-title: Obsidian Analytics - Encrypted Exfiltration
+title: Trailline - Encrypted Exfiltration
 category: post-exploitation
 difficulty: intermediate
 estimated_time: 50
@@ -21,7 +21,7 @@ learning_concepts:
   - "lateral movement"
   - "credential access"
   - "impact assessment"
-  - "obsidian analytics - encrypted exfiltration"
+  - "trailline analytics - encrypted exfiltration"
   - "locate and decode a base64-encoded export file"
 competency_tags:
   - "post_exploitation.encrypted_exfiltration"
@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "You have operator access to an Obsidian Analytics server. Sensitive data has been concealed using multiple encoding and encryption techniques. Locate and decode base64-encoded exports, decrypt GPG-protected archives, and reverse hex-encoded hidden files to prove full data exfiltration capability."
+description: "You have operator access to an Trailline server. Sensitive data has been concealed using multiple encoding and encryption techniques. Locate and decode base64-encoded exports, decrypt GPG-protected archives, and reverse hex-encoded hidden files to prove full data exfiltration capability."
 
 randomize_ip_offsets: true
 visibility: course
@@ -61,13 +61,13 @@ week: 12
 flag: "OCR{3ncrypt_d3c0d3_3xf1l}"
 
 scenario: |
-  Obsidian Analytics, a threat intelligence firm based in Denver, has been
+  Trailline, a threat intelligence firm based in Denver, has been
   compromised. Your red team secured operator-level access on their primary
   data processing server through a vulnerability chain documented in earlier
   phases.
 
   Now it's time for exfiltration. Your team lead, Maya Chen, wants proof of
-  impact: "We have access on the Obsidian box. I need you to demonstrate that
+  impact: "We have access on the Trailline box. I need you to demonstrate that
   their data protection is insufficient. They've been using encoding, encryption,
   and obfuscation to conceal sensitive exports - find everything. Show them that
   security through obscurity doesn't cut it."
@@ -114,7 +114,7 @@ workbook: "wiki/range/linpt/CH_LIN04_Lateral_Movement/04_Encrypted_Exfiltration/
 topology:
   nodes:
     - id: "target"
-      label: "Obsidian Data Server"
+      label: "Trailline Data Server"
       type: "server"
       ip_offset: "26"
       ports: [22]
@@ -128,7 +128,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to obsidian analytics - encrypted exfiltration and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline analytics - encrypted exfiltration and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH as operator with sudo"
@@ -137,7 +137,7 @@ test:
       timeout: 15
 
     - name: "Decode base64 file for token 1"
-      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'base64 -d /var/backups/obsidian/export.b64 | grep -o \"assessment_marker: [a-z0-9_]*\" | awk \"{print \\$2}\"' 2>&1"
+      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'base64 -d /var/backups/trailline/export.b64 | grep -o \"assessment_marker: [a-z0-9_]*\" | awk \"{print \\$2}\"' 2>&1"
       expect: "3ncrypt"
       timeout: 15
 
@@ -147,12 +147,12 @@ test:
       timeout: 15
 
     - name: "Decrypt GPG file for token 2"
-      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'gpg --batch --passphrase 0bs1d14n_Vault# -d /opt/obsidian/data/archive.gpg 2>/dev/null | grep -o \"marker_value=[a-z0-9_]*\" | cut -d= -f2' 2>&1"
+      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'gpg --batch --passphrase 0bs1d14n_Vault# -d /opt/trailline/data/archive.gpg 2>/dev/null | grep -o \"marker_value=[a-z0-9_]*\" | cut -d= -f2' 2>&1"
       expect: "d3c0d3"
       timeout: 15
 
     - name: "Decode hex file for token 3"
-      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/obsidian/.cache/.data_store | xxd -r -p' 2>&1"
+      command: "sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/trailline/.cache/.data_store | xxd -r -p' 2>&1"
       expect: "3xf1l"
       timeout: 15
 

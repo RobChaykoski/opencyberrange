@@ -3,7 +3,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: financecorp-bak
+    hostname: trailline-bak
     labels:
       ip_offset: "10"
     restart: unless-stopped

@@ -1,24 +1,24 @@
--- Meridian Financial Group. Database Export
+-- Trailline. Database Export
 -- Generated: 2025-12-10 02:00:01 UTC
--- Source: meridian-db (production)
+-- Source: trailline-db (production)
 -- Export tool: mysqldump 8.0.35
 -- Purpose: Pre-migration backup for Q4 infrastructure migration
 
 -- =========================================================================
 -- WARNING: This dump contains production data. Handle according to
--- Meridian Financial Group Data Classification Policy (POL-001).
+-- Trailline Data Classification Policy (POL-001).
 -- =========================================================================
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
 -- -------------------------------------------------------------------------
--- Database: meridian_compliance
+-- Database: trailline_compliance
 -- Classification: INTERNAL
 -- -------------------------------------------------------------------------
 
-CREATE DATABASE IF NOT EXISTS `meridian_compliance`;
-USE `meridian_compliance`;
+CREATE DATABASE IF NOT EXISTS `trailline_compliance`;
+USE `trailline_compliance`;
 
 -- Table: data_classifications
 CREATE TABLE IF NOT EXISTS `data_classifications` (
@@ -35,12 +35,12 @@ CREATE TABLE IF NOT EXISTS `data_classifications` (
 
 INSERT INTO `data_classifications` VALUES
 (1, 'Marketing Materials', 'Public', NULL, NULL, NULL, '2025-09-15', 'Laura Chen'),
-(2, 'Employee Directory', 'Internal', 'meridian_hr', 'employees', 3, '2025-09-15', 'Laura Chen'),
-(3, 'Client Account Records', 'PII', 'meridian_finance', 'client_accounts', 7, '2025-09-15', 'Laura Chen'),
-(4, 'Transaction History', 'Confidential', 'meridian_finance', 'transactions', 7, '2025-09-15', 'Laura Chen'),
-(5, 'Compliance Audit Log', 'Internal', 'meridian_compliance', 'audit_log', 7, '2025-09-15', 'Laura Chen'),
-(6, 'PII Export. Q3 Client Report', 'PII', 'meridian_finance', 'client_pii_export', 7, '2025-10-01', 'Jennifer Walsh'),
-(7, 'Vendor Payment Records', 'Confidential', 'meridian_finance', 'vendor_payments', 5, '2025-09-15', 'Laura Chen'),
+(2, 'Employee Directory', 'Internal', 'trailline_hr', 'employees', 3, '2025-09-15', 'Laura Chen'),
+(3, 'Client Account Records', 'PII', 'trailline_finance', 'client_accounts', 7, '2025-09-15', 'Laura Chen'),
+(4, 'Transaction History', 'Confidential', 'trailline_finance', 'transactions', 7, '2025-09-15', 'Laura Chen'),
+(5, 'Compliance Audit Log', 'Internal', 'trailline_compliance', 'audit_log', 7, '2025-09-15', 'Laura Chen'),
+(6, 'PII Export. Q3 Client Report', 'PII', 'trailline_finance', 'client_pii_export', 7, '2025-10-01', 'Jennifer Walsh'),
+(7, 'Vendor Payment Records', 'Confidential', 'trailline_finance', 'vendor_payments', 5, '2025-09-15', 'Laura Chen'),
 (8, 'Internal Meeting Notes', 'Internal', NULL, NULL, 1, '2025-09-15', 'Laura Chen');
 
 -- Table: compliance_findings
@@ -60,7 +60,7 @@ CREATE TABLE IF NOT EXISTS `compliance_findings` (
 INSERT INTO `compliance_findings` VALUES
 (1, 'CF-2025-041', 'LOW', 'Policy Compliance', 'Password expiry notifications not sent to 3 employees', 'Automated email notification system failed for users: sokafor, tbradley, jwalsh. Resolved by updating SMTP relay configuration.', 'Jennifer Walsh', '2025-08-20', 'CLOSED'),
 (2, 'CF-2025-042', 'MEDIUM', 'Access Control', 'Former contractor account not disabled within 24-hour SLA', 'Contractor David Kim (dkim@external) retained VPN access for 72 hours after contract termination. Access revoked on 2025-09-05.', 'Laura Chen', '2025-09-03', 'CLOSED'),
-(3, 'CF-2025-043', 'HIGH', 'Data Retention', 'PII export file retained beyond retention window', 'The Q3 client PII export (meridian_finance.client_pii_export) was retained 14 days beyond the approved retention window. Data was purged on 2025-10-15.', 'Jennifer Walsh', '2025-10-01', 'RESOLVED'),
+(3, 'CF-2025-043', 'HIGH', 'Data Retention', 'PII export file retained beyond retention window', 'The Q3 client PII export (trailline_finance.client_pii_export) was retained 14 days beyond the approved retention window. Data was purged on 2025-10-15.', 'Jennifer Walsh', '2025-10-01', 'RESOLVED'),
 (4, 'CF-2025-044', 'MEDIUM', 'Encryption', 'Legacy backup files stored without encryption', 'Pre-migration SQL dumps stored on intranet server in plaintext. Files moved to archive directory pending purge. Risk accepted during 90-day retention window.', 'James Park', '2025-12-15', 'IN_PROGRESS'),
 (5, 'CF-2026-001', 'CRITICAL', 'Data Exposure', 'Unprotected backup archive accessible via intranet web server', 'During routine compliance review, legacy backup SQL dump files were found accessible via the intranet web server without authentication. The archive directory containing database exports with application credentials was not restricted after the backup migration. Assessment finding: OCR{d4ta_br34ch_3xp0s3d}', 'Laura Chen', '2026-02-28', 'OPEN');
 
@@ -76,20 +76,20 @@ CREATE TABLE IF NOT EXISTS `audit_log` (
 
 INSERT INTO `audit_log` VALUES
 (1, '2025-12-10 02:00:01', 'system', 'DATABASE_EXPORT', 'Automated pre-migration backup completed successfully'),
-(2, '2025-12-12 14:23:17', 'jpark', 'MIGRATION_START', 'Database migration initiated for meridian-db'),
+(2, '2025-12-12 14:23:17', 'jpark', 'MIGRATION_START', 'Database migration initiated for trailline-db'),
 (3, '2025-12-12 16:45:33', 'jpark', 'MIGRATION_COMPLETE', 'Database migration completed. All schemas verified.'),
 (4, '2026-01-15 09:12:44', 'lchen', 'COMPLIANCE_SCAN', 'Quarterly data classification scan completed. 8 records reviewed.'),
 (5, '2026-02-18 11:30:00', 'mtorres', 'BACKUP_MIGRATION', 'Legacy backup files moved to intranet archive directory'),
 (6, '2026-02-28 15:45:22', 'lchen', 'FINDING_REPORTED', 'CF-2026-001: Unprotected backup archive identified during compliance review');
 
 -- -------------------------------------------------------------------------
--- Database: meridian_hr
+-- Database: trailline_hr
 -- Classification: PII
 -- Note: Limited export. only structure, no PII data
 -- -------------------------------------------------------------------------
 
-CREATE DATABASE IF NOT EXISTS `meridian_hr`;
-USE `meridian_hr`;
+CREATE DATABASE IF NOT EXISTS `trailline_hr`;
+USE `trailline_hr`;
 
 CREATE TABLE IF NOT EXISTS `employees` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -107,13 +107,13 @@ CREATE TABLE IF NOT EXISTS `employees` (
 -- PII data redacted from this export per POL-001
 
 -- -------------------------------------------------------------------------
--- Database: meridian_finance
+-- Database: trailline_finance
 -- Classification: CONFIDENTIAL / PII
 -- Note: Limited export. only structure, no financial data
 -- -------------------------------------------------------------------------
 
-CREATE DATABASE IF NOT EXISTS `meridian_finance`;
-USE `meridian_finance`;
+CREATE DATABASE IF NOT EXISTS `trailline_finance`;
+USE `trailline_finance`;
 
 CREATE TABLE IF NOT EXISTS `client_accounts` (
   `id` int NOT NULL AUTO_INCREMENT,
@@ -142,7 +142,7 @@ CREATE TABLE IF NOT EXISTS `transactions` (
 -- Used by the intranet web application for read-only compliance queries
 -- -------------------------------------------------------------------------
 
--- GRANT SELECT ON meridian_compliance.* TO 'meridian_app'@'%' IDENTIFIED WITH mysql_native_password BY 'M3r1d14n_App_2024#';
+-- GRANT SELECT ON trailline_compliance.* TO 'trailline_app'@'%' IDENTIFIED WITH mysql_native_password BY 'M3r1d14n_App_2024#';
 
 SET FOREIGN_KEY_CHECKS = 1;
 

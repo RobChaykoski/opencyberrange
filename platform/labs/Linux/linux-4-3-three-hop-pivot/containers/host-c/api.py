@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Meridian Trust Bank. Core Banking API (simulated)."""
+"""Trailline. Core Banking API (simulated)."""
 
 import json
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -8,7 +8,7 @@ API_KEY = "MTB_k3y_h0p_l4t3r4l"  # security-delta: allow credential-like assignm
 LISTEN_PORT = 8080
 
 
-class MeridianAPIHandler(BaseHTTPRequestHandler):
+class TraillineAPIHandler(BaseHTTPRequestHandler):
     """Handle requests to the core banking API."""
 
     def log_message(self, format, *args):
@@ -30,7 +30,7 @@ class MeridianAPIHandler(BaseHTTPRequestHandler):
                 self._send_json(401, {"error": "API key required"})
             else:
                 self._send_json(200, {
-                    "vault": "meridian-core-banking",
+                    "vault": "trailline-core-banking",
                     "assessment_token": "l4t3r4l",
                     "timestamp": "2024-09-12T14:30:00Z"
                 })
@@ -40,6 +40,6 @@ class MeridianAPIHandler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = HTTPServer(("0.0.0.0", LISTEN_PORT), MeridianAPIHandler)
-    print(f"Meridian Core API listening on port {LISTEN_PORT}")
+    server = HTTPServer(("0.0.0.0", LISTEN_PORT), TraillineAPIHandler)
+    print(f"Trailline Core API listening on port {LISTEN_PORT}")
     server.serve_forever()

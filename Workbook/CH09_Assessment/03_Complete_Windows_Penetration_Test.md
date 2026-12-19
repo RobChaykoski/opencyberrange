@@ -6,7 +6,7 @@ Exercise 9.1 covered anonymous enumeration and Exercise 9.2 demonstrated authent
 
 ## Scenario
 
-You are performing the final exercise in the FinanceCorp engagement. James Mitchell, the engagement lead, wants a complete penetration test that demonstrates the full attack chain; from initial reconnaissance through exploitation and evidence collection. You are starting with no credentials and no prior knowledge of the target. Your job is to enumerate the target, discover access paths, exploit weaknesses, and retrieve the flag.
+You are performing the final exercise in the Trailline engagement. James Mitchell, the engagement lead, wants a complete penetration test that demonstrates the full attack chain; from initial reconnaissance through exploitation and evidence collection. You are starting with no credentials and no prior knowledge of the target. Your job is to enumerate the target, discover access paths, exploit weaknesses, and retrieve the flag.
 
 ## Your Objectives
 

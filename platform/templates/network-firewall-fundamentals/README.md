@@ -42,6 +42,6 @@ once the student's FORWARD rules are correct. All passwords use `#`, never `!`.
 ## De-identification note
 
 Display-only company strings in `monitor`, `check-rules`, `index.html` and
-`traffic-loop.sh` were neutralized (Lab Firewall / Example Health / Dev Server).
+`traffic-loop.sh` were neutralized (Lab Firewall / Trailline / Dev Server).
 The cosmetic layer re-skins them at instantiate time. The traffic-gen and
 web-server containers are otherwise functionally identical to the seed.

@@ -1,4 +1,4 @@
-# Sentinel Defense Corp - Live IDS Detection
+# Trailline - Live IDS Detection
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-5-4-suricata-live-detection/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Sentinel Defense Corp - Live IDS Detection** in the platform
+- [ ] Launched **Trailline - Live IDS Detection** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **75 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Sentinel Defense Corp, a boutique cybersecurity consulting firm based in Arlington,
+Trailline, a boutique cybersecurity consulting firm based in Arlington,
 Virginia, has detected anomalous network traffic on their DMZ segment. The Network
 Operations Center flagged repeated connections from an unidentified source targeting
 multiple hosts in the 10.100.x.0/24 range. Initial triage suggests automated
@@ -136,7 +136,7 @@ Expected: `rul3`
 **SSH to target and extract attacker User-Agent from access log**
 
 ```bash
-sshpass -p '{cred.webadmin.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webadmin.user}@<target> 'grep -o "SentinelBreaker/[a-zA-Z0-9_]*" /var/log/nginx/access.log | head -1 | cut -d/ -f2' 2>&1
+sshpass -p '{cred.webadmin.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webadmin.user}@<target> 'grep -o "TraillineBreaker/[a-zA-Z0-9_]*" /var/log/nginx/access.log | head -1 | cut -d/ -f2' 2>&1
 ```
 
 Expected: `wr1t3r`

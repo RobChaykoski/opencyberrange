@@ -55,7 +55,7 @@ By the end of this exercise, you will be able to:
 
 ## Scenario
 
-You are continuing the FinanceCorp network assessment. James Mitchell, the IT
+You are continuing the Trailline network assessment. James Mitchell, the IT
 director, has reviewed your port scan results and wants more detail. Knowing
 that ports 80, 445, and 3389 are open is a start, but the security team needs
 software names and version evidence before they can decide what to research.

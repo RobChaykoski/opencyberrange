@@ -1,4 +1,4 @@
-title: Pinnacle Legal Group Security Assessment
+title: Trailline Security Assessment
 category: assessment
 difficulty: intermediate
 estimated_time: 120
@@ -20,7 +20,7 @@ learning_concepts:
   - "security assessment"
   - "evidence collection"
   - "reporting"
-  - "pinnacle legal group security assessment"
+  - "trailline legal group security assessment"
   - "discover all live hosts on your assigned"
 competency_tags:
   - "assessment.midterm_assessment"
@@ -59,7 +59,7 @@ randomize_ip_offsets: true
 visibility: course
 
 scenario: |
-  Pinnacle Legal Group, a mid-size law firm specializing in corporate and intellectual
+  Trailline, a mid-size law firm specializing in corporate and intellectual
   property law, has engaged your security consulting firm for a network security
   assessment. The firm recently completed an IT infrastructure migration and wants to
   verify that their systems are properly secured before an upcoming compliance audit.
@@ -105,7 +105,7 @@ hints:
     point_cost: 5
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Require MFA and least privilege on the exposed service, monitor authentication and lateral-movement events, and remove anonymous or default access. In this lab, apply that to pinnacle legal group security assessment and record the evidence before recommending the fix."
+defensive_takeaways: "Require MFA and least privilege on the exposed service, monitor authentication and lateral-movement events, and remove anonymous or default access. In this lab, apply that to trailline legal group security assessment and record the evidence before recommending the fix."
 difficulty_evidence: "Instructor-led assessment design review; live cohort run not recorded; declared difficulty 'intermediate' retained as provisional."
 difficulty_evidence_source: "reviewer_walkthrough"
 difficulty_evidence_sample: 1

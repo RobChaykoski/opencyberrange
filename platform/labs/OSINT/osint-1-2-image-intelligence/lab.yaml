@@ -53,7 +53,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "A Kestrel Ridge employee badge photo is public. The metadata looks ordinary, but the pixels carry more than they should. Extract the hidden payload and recover the flag."
+description: "A Trailline employee badge photo is public. The metadata looks ordinary, but the pixels carry more than they should. Extract the hidden payload and recover the flag."
 visibility: public
 audience: general
 offline_only: true
@@ -97,12 +97,12 @@ workbook: "wiki/range/osint/CH_OSINT01_OSINT_Foundations/02_Badge_Photo_Intellig
 hostnames:
   - ip_offset: "81"
     hostname: "connect.lab"
-    description: "Kestrel Connect intranet (HTTP 8080)"
+    description: "Trailline Connect intranet (HTTP 8080)"
 
 topology:
   nodes:
     - id: "intranet"
-      label: "Kestrel Connect"
+      label: "Trailline Connect"
       type: "server"
       ip_offset: "81"
       ports: [8080]

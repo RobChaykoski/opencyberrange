@@ -15,7 +15,7 @@ RUN useradd -M -s /usr/sbin/nologin dispatch_svc && \
 
 # Public share: branch-shared (guest, contains the IT handover doc that leaks creds)
 RUN mkdir -p /srv/samba/branch-shared && \
-    printf 'ATLAS DISTRIBUTION\n\
+    printf 'TRAILLINE\n\
 CORPUS CHRISTI BRANCH OFFICE\n\
 =============================\n\
 \n\
@@ -28,7 +28,7 @@ Please remember: customer shipping records and financial\n\
 data must NOT be stored on this server. Use the corporate\n\
 SharePoint instance for any sensitive material.\n\
 \n\
-- Atlas IT Department\n' > /srv/samba/branch-shared/welcome.txt && \
+- Trailline IT Department\n' > /srv/samba/branch-shared/welcome.txt && \
     printf 'CORPUS CHRISTI BRANCH. PHONE DIRECTORY\n\
 ========================================\n\
 \n\
@@ -49,7 +49,7 @@ This document covers the systems I was responsible for\n\
 during my time at the Corpus Christi branch. Please file\n\
 a ticket with corporate IT to take over these systems.\n\
 \n\
-1. FILE SERVER (this host, atlas-ccx-fs01)\n\
+1. FILE SERVER (this host, trailline-ccx-fs01)\n\
    - Two Samba shares: branch-shared (guest) and\n\
      dispatch-backups (restricted to dispatch_svc account).\n\
    - Service account credentials for dispatch-backups:\n\
@@ -59,7 +59,7 @@ a ticket with corporate IT to take over these systems.\n\
      on the portal server. Please rotate the password\n\
      after I leave.\n\
 \n\
-2. INTRANET PORTAL (atlas-ccx-portal, .11)\n\
+2. INTRANET PORTAL (trailline-ccx-portal, .11)\n\
    - Custom Flask application I wrote for ticket tracking.\n\
    - Public site is at the root URL.\n\
    - Staff login is at /staff-portal/ but the link is\n\
@@ -118,8 +118,8 @@ End of log.\n' > /srv/samba/dispatch-backups/backup_job.log && \
 
 # Samba configuration
 RUN printf '[global]\n\
-   workgroup = ATLAS-CCX\n\
-   server string = Atlas Corpus Christi Branch File Server\n\
+   workgroup = TRAILLINE-CCX\n\
+   server string = Trailline Corpus Christi Branch File Server\n\
    security = user\n\
    map to guest = Bad User\n\
    log file = /var/log/samba/log.%%m\n\
@@ -142,14 +142,14 @@ RUN printf '[global]\n\
    comment = Dispatch backup archive\n' > /etc/samba/smb.conf
 
 # SNMP configuration: recon flag in sysContact
-RUN printf '# Atlas Distribution Branch File Server SNMP\n\
+RUN printf '# Trailline Branch File Server SNMP\n\
 \n\
 rocommunity public\n\
 \n\
-sysDescr    Atlas Distribution Branch File Server\n\
-sysLocation Atlas Distribution / Corpus Christi Branch / Server Room A\n\
-sysContact  Branch IT (corporate-it@atlasdistribution.com) | Asset token=atl4s\n\
-sysName     atlas-ccx-fs01\n\
+sysDescr    Trailline Branch File Server\n\
+sysLocation Trailline / Corpus Christi Branch / Server Room A\n\
+sysContact  Branch IT (corporate-it@traillinedistribution.com) | Asset token=atl4s\n\
+sysName     trailline-ccx-fs01\n\
 \n\
 agentAddress udp:161\n\
 \n\

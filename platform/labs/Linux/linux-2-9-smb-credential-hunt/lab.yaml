@@ -1,4 +1,4 @@
-title: Hargrove Medical Group - SMB Credential Hunt
+title: Trailline - SMB Credential Hunt
 category: enumeration
 difficulty: intermediate
 estimated_time: 40
@@ -21,7 +21,7 @@ learning_concepts:
   - "service enumeration"
   - "protocol identification"
   - "attack surface mapping"
-  - "hargrove medical group - smb credential hunt"
+  - "trailline medical group - smb credential hunt"
   - "enumerate smb shares available on the target"
 competency_tags:
   - "enumeration.smb_credential_hunt"
@@ -62,7 +62,7 @@ week: 2
 flag: "OCR{smb_hunt_cr3ds}"
 
 scenario: |
-  Hargrove Medical Group is a multi-location healthcare practice based in
+  Trailline is a multi-location healthcare practice based in
   Nashville, Tennessee. After a recent infrastructure upgrade, their IT
   department deployed a new Linux-based file server running Samba to
   centralize document sharing across their three clinic locations.
@@ -128,7 +128,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to hargrove medical group - smb credential hunt and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline medical group - smb credential hunt and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SMB port is accessible"

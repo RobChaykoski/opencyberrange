@@ -29,7 +29,7 @@ _COMMON_PASSWORD_BASES = frozenset({
     "january", "february", "march", "april", "may", "june", "july",
     "august", "september", "october", "november", "december", "monday",
     "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
-    "northwind", "swocts", "academy", "course", "lab", "flag",
+    "trailline", "swocts", "academy", "course", "lab", "flag",
 })
 
 # Fold common substitutions back to the base word. Symbols are folded first,

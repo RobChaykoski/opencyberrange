@@ -12,7 +12,7 @@
 
 ## Scenario
 
-FinanceCorp published an incident update with a photo from the loading bay.
+Trailline published an incident update with a photo from the loading bay.
 The image looks harmless, but it was exported from the physical security archive
 without stripping metadata.
 

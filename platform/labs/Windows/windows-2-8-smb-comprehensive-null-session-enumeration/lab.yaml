@@ -58,18 +58,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Complete your FinanceCorp SMB assessment by performing comprehensive enumeration through null sessions.
+description: Complete your Trailline SMB assessment by performing comprehensive enumeration through null sessions.
 scenario: |
-  You're completing the SMB enumeration phase of your FinanceCorp penetration test. 
+  You're completing the SMB enumeration phase of your Trailline penetration test. 
   James Mitchell has requested a comprehensive enumeration report that demonstrates 
   all information that can be gathered through null session connections.
   
   This final SMB enumeration exercise will combine all techniques you've learned: 
-  share enumeration, user enumeration, and system information gathering. FinanceCorp 
+  share enumeration, user enumeration, and system information gathering. Trailline 
   needs this complete picture to understand the full scope of their SMB security 
   posture.
   
-  Your objective: Perform comprehensive enumeration of FinanceCorp's SMB service 
+  Your objective: Perform comprehensive enumeration of Trailline's SMB service 
   using null sessions. Document all discovered shares, users, groups, and system 
   information. This comprehensive report will conclude your SMB assessment and 
   inform the next phase of your engagement.
@@ -207,7 +207,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To perform comprehensive null session enumeration on FinanceCorp:
+      To perform comprehensive null session enumeration on Trailline:
 
       **Option 1: Automated with enum4linux (recommended for beginners)**
       ```bash
@@ -261,13 +261,13 @@ hints:
        ====================================
       |    Domain/Workgroup Information    |
        ====================================
-      [+] Got domain/workgroup name: FINANCECORP
+      [+] Got domain/workgroup name: TRAILLINE
 
        ===============================
       |    OS Information on <target_ip>   |
        ===============================
       [+] Got OS info for <target_ip> from srvinfo:
-      	FINANCECORP    Wk Sv PDC Tim NT
+      	TRAILLINE    Wk Sv PDC Tim NT
       	platform_id     :	500
       	os version      :	6.1
       	server type     :	0x80102b
@@ -332,7 +332,7 @@ test:
 
     - name: "Enumerate domain info via rpcclient null session"
       command: "rpcclient -U '' -N {target.target} -c 'querydominfo' 2>&1"
-      expect: "FINANCECORP"
+      expect: "TRAILLINE"
 
     - name: "Retrieve flag from SMB server string"
       command: "smbclient -L //{target.target} -N 2>&1"

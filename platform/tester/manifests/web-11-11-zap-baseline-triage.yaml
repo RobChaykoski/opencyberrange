@@ -13,8 +13,8 @@ solver:
   command: /tests/web-11-11-zap-baseline-triage.sh
   steps:
   - name: Practice site responds
-    command: curl -fsS http://{target.webapp}/ | grep -o 'Northshore Community Arts' | head -1
-    expect: Northshore Community Arts
+    command: curl -fsS http://{target.webapp}/ | grep -o 'Trailline' | head -1
+    expect: Trailline
   - name: Shared directory is exposed
     command: curl -fsS http://{target.webapp}/files/ | grep -o 'Index of /files' | head -1
     expect: Index of /files

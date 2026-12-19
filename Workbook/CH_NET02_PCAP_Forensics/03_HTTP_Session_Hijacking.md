@@ -13,7 +13,7 @@ SSH into the analyst workstation at `<target_ip>`, the address shown on the laun
 
 ## Scenario
 
-A patient has reported suspicious activity on MediCare's patient portal; their
+A patient has reported suspicious activity on Trailline's patient portal; their
 medical records were accessed from an unfamiliar location. Marcus Thompson, the
 lead security analyst, suspects session hijacking: someone intercepted and reused
 a valid session cookie to impersonate the authenticated user. Network monitoring
@@ -85,7 +85,7 @@ before proceeding.
     ssh analyst@<target_ip>
     ```
 
-    Enter the password `MediCare2024#` when prompted.
+    Enter the password `Trailline2024#` when prompted.
 
 !!! target "Confirm the capture file is present"
     Run this on the analysis container after the SSH session connects. The listing verifies the PCAP is staged before you start.

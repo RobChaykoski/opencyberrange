@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: TechStart's deep enumeration requires advanced techniques. Use nmap's NSE scripts to gather detailed service information beyond basic version detection.
+description: Trailline's deep enumeration requires advanced techniques. Use nmap's NSE scripts to gather detailed service information beyond basic version detection.
 scenario: |
-  Your TechStart penetration test requires deeper enumeration than basic version
+  Your Trailline penetration test requires deeper enumeration than basic version
   detection provides. Sarah Chen wants comprehensive intelligence on SSH
   configurations, including supported authentication methods, host keys, and
   security settings.
@@ -71,7 +71,7 @@ scenario: |
   - Server configuration details
   - Potential vulnerabilities
 
-  Your objective: Use nmap NSE scripts to perform deep enumeration of TechStart's
+  Your objective: Use nmap NSE scripts to perform deep enumeration of Trailline's
   SSH service. Gather comprehensive configuration details that inform attack planning
   and vulnerability assessment.
 
@@ -376,7 +376,7 @@ hints:
       - Weak configurations
       - Potential vulnerabilities
 
-      **For TechStart SSH enumeration:**
+      **For Trailline SSH enumeration:**
 
       **Option 1: Specific scripts**
       ```bash
@@ -410,7 +410,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To perform deep SSH enumeration on TechStart's server:
+      To perform deep SSH enumeration on Trailline's server:
 
       **Recommended command:**
       ```bash
@@ -501,7 +501,7 @@ hints:
       |   Supported authentication methods:
       |     password
       |     publickey
-      |   TechStart SSH Server - Secure Access Only
+      |   Trailline SSH Server - Secure Access Only
       |_  Enumeration flag: OCR{...}
 
       Nmap done: 1 IP address (1 host up) scanned in 2.15 seconds
@@ -524,7 +524,7 @@ hints:
       **ssh-auth-methods script output:**
       - **password**: Enabled (brute force possible)
       - **publickey**: Enabled (key-based auth available)
-      - **Custom message**: "TechStart SSH Server - Secure Access Only"
+      - **Custom message**: "Trailline SSH Server - Secure Access Only"
       - **Flag**: Embedded in script output
 
       **Why basic scanning wasn't enough:**
@@ -565,7 +565,7 @@ hints:
       - SSH uses strong modern keys (RSA 2048, ED25519)
       - Password authentication is enabled (attack vector)
       - Public key authentication available (more secure option)
-      - Server has custom configuration (TechStart message)
+      - Server has custom configuration (Trailline message)
 
       **4. Attack planning:**
       - Password auth enabled → brute force possible
@@ -631,5 +631,5 @@ test:
       command: "nmap -Pn -n -p 22 --script=ssh-auth-methods {target.target} 2>&1"
       expect: "ssh-auth-methods"
     - name: "Retrieve flag via SSH (password auth confirmed by NSE)"
-      command: "sshpass -p 'techstart2024' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student@{target.target} 'cat /home/student/flag.txt'"
+      command: "sshpass -p 'trailline2024' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null student@{target.target} 'cat /home/student/flag.txt'"
       expect: "OCR{nse_scr1pt}"

@@ -1,7 +1,7 @@
 #!/bin/bash
-# Crestline Financial: Database Server startup
+# Trailline: Database Server startup
 
 /usr/sbin/sshd
 
-echo "[dbserver] Crestline database server online"
+echo "[dbserver] Trailline database server online"
 exec sleep infinity

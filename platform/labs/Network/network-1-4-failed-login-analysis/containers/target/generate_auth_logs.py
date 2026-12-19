@@ -63,14 +63,14 @@ def generate_normal_traffic(base_time, count=30):
         if random.random() > 0.10:
             # Successful login
             timestamp = generate_timestamp(base_time, time_offset)
-            log = f"{timestamp} medicare-ssh sshd[{pid}]: Accepted password for {username} from {src_ip} port {src_port} ssh2"
+            log = f"{timestamp} trailline-ssh sshd[{pid}]: Accepted password for {username} from {src_ip} port {src_port} ssh2"
             logs.append(log)
             time_offset += random.randint(300, 900)  # 5-15 minutes between logins
         else:
             # Occasional typo - one failure then success
             timestamp1 = generate_timestamp(base_time, time_offset)
             pid1 = pid
-            log1 = f"{timestamp1} medicare-ssh sshd[{pid1}]: Failed password for {username} from {src_ip} port {src_port} ssh2"
+            log1 = f"{timestamp1} trailline-ssh sshd[{pid1}]: Failed password for {username} from {src_ip} port {src_port} ssh2"
             logs.append(log1)
 
             time_offset += random.randint(3, 10)  # Few seconds to retype
@@ -78,7 +78,7 @@ def generate_normal_traffic(base_time, count=30):
             timestamp2 = generate_timestamp(base_time, time_offset)
             pid2 = pid + 1
             src_port2 = get_random_port()
-            log2 = f"{timestamp2} medicare-ssh sshd[{pid2}]: Accepted password for {username} from {src_ip} port {src_port2} ssh2"
+            log2 = f"{timestamp2} trailline-ssh sshd[{pid2}]: Accepted password for {username} from {src_ip} port {src_port2} ssh2"
             logs.append(log2)
 
             time_offset += random.randint(300, 900)
@@ -107,10 +107,10 @@ def generate_bruteforce_attack(base_time, start_offset=3600):
         # Mix of invalid users and valid usernames with wrong passwords
         if random.random() > 0.3:
             # Invalid user
-            log = f"{timestamp} medicare-ssh sshd[{pid}]: Failed password for invalid user {username} from {ATTACKER_IP} port {src_port} ssh2"
+            log = f"{timestamp} trailline-ssh sshd[{pid}]: Failed password for invalid user {username} from {ATTACKER_IP} port {src_port} ssh2"
         else:
             # Real username but wrong password
-            log = f"{timestamp} medicare-ssh sshd[{pid}]: Failed password for {username} from {ATTACKER_IP} port {src_port} ssh2"
+            log = f"{timestamp} trailline-ssh sshd[{pid}]: Failed password for {username} from {ATTACKER_IP} port {src_port} ssh2"
 
         logs.append(log)
 
@@ -138,14 +138,14 @@ def generate_session_logs(base_time, time_offset, count=5):
 
         # Session opened
         timestamp1 = generate_timestamp(base_time, time_offset)
-        log1 = f"{timestamp1} medicare-ssh sshd[{pid}]: pam_unix(sshd:session): session opened for user {username} by (uid=0)"
+        log1 = f"{timestamp1} trailline-ssh sshd[{pid}]: pam_unix(sshd:session): session opened for user {username} by (uid=0)"
         logs.append(log1)
 
         time_offset += random.randint(600, 3600)  # Session lasts 10-60 minutes
 
         # Session closed
         timestamp2 = generate_timestamp(base_time, time_offset)
-        log2 = f"{timestamp2} medicare-ssh sshd[{pid}]: pam_unix(sshd:session): session closed for user {username}"
+        log2 = f"{timestamp2} trailline-ssh sshd[{pid}]: pam_unix(sshd:session): session closed for user {username}"
         logs.append(log2)
 
         time_offset += random.randint(300, 900)
@@ -156,8 +156,8 @@ def main():
     """Generate complete SSH auth.log file."""
     base_time = datetime(2024, 1, 15, 8, 0, 0)  # Start at 8 AM
 
-    print("# MediCare Regional Hospital - SSH Authentication Logs")
-    print("# Server: medicare-ssh-server.medicare.local")
+    print("# Trailline - SSH Authentication Logs")
+    print("# Server: trailline-ssh-server.trailline.local")
     print("# Log file: /var/log/auth.log")
     print("#")
 

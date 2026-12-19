@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Kestrel Connect - a small, safe OSINT training target.
+"""Trailline Connect - a small, safe OSINT training target.
 
 The service is deliberately dependency-free and self-contained. Each OSINT
 lab selects a mode with LAB_MODE and supplies its own FLAG:
@@ -31,7 +31,7 @@ from urllib.parse import parse_qs, urlparse
 
 MODE = os.environ.get("LAB_MODE", "public_profile")
 FLAG = os.environ.get("FLAG", "OCR{osint_flag_not_set}")
-COMPANY = os.environ.get("COMPANY", "Kestrel Ridge")
+COMPANY = os.environ.get("COMPANY", "Trailline")
 PORT = int(os.environ.get("PORT", "8080"))
 
 HERE = Path(__file__).resolve().parent
@@ -55,7 +55,7 @@ PEOPLE = [
         "badge": "KR-0421",
         "bio": (
             "Dana correlates vendor advisories, incident notes, and public "
-            "reporting into the weekly threat picture. She joined Kestrel Ridge "
+            "reporting into the weekly threat picture. She joined Trailline "
             "after six years in a regional SOC and still keeps a paper notebook."
         ),
         "kudos": [
@@ -134,7 +134,7 @@ def _shell(title: str, body: str, active: str = "") -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{_esc(title)} · Kestrel Connect</title>
+  <title>{_esc(title)} · Trailline Connect</title>
   <style>
     :root {{
       --ink: #e8eef5;
@@ -343,7 +343,7 @@ def _shell(title: str, body: str, active: str = "") -> str:
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">KESTREL<span>RIDGE</span></a>
+    <a class="brand" href="/">TRAILLINE<span>RIDGE</span></a>
     <nav class="nav">{links}</nav>
     <div class="top-avatar" aria-hidden="true">AK</div>
   </header>
@@ -351,7 +351,7 @@ def _shell(title: str, body: str, active: str = "") -> str:
     {body}
   </main>
   <footer>
-    Kestrel Connect · Fictional training data · Build 2026.10.31 · {_esc(COMPANY)}<br>
+    Trailline Connect · Fictional training data · Build 2026.10.31 · {_esc(COMPANY)}<br>
     People, organisations, and events are invented unless the page explicitly
     names a live public target. Do not use these details against a real person.
   </footer>
@@ -377,7 +377,7 @@ def _dashboard() -> str:
     <section class="hero">
       <p class="eyebrow">Fusion Center / Internal</p>
       <h1>Good morning, analyst.</h1>
-      <p>Track the people, projects, and wins across Kestrel Ridge. The weekly
+      <p>Track the people, projects, and wins across Trailline. The weekly
       intelligence brief is in review; the badge-photo refresh is still open.</p>
     </section>
     <div class="grid">
@@ -407,7 +407,7 @@ def _people() -> str:
     )
     body = f"""
     <p class="eyebrow">Directory</p>
-    <h1>People at Kestrel Ridge</h1>
+    <h1>People at Trailline</h1>
     <p class="muted">Profiles are visible to everyone on the intranet. Badge photos
     are maintained by People Security.</p>
     <section class="card" style="margin-top:1rem">
@@ -499,7 +499,7 @@ def _announcements() -> str:
 
 
 def _robots() -> str:
-    return """# Kestrel Connect staging build
+    return """# Trailline Connect staging build
 # Do not index internal review pages.
 User-agent: *
 Disallow: /people/dana.whitfield/notes
@@ -519,7 +519,7 @@ def _app_js() -> str:
    token = "{FLAG}"
 */
 """
-    return f"""/* Kestrel Connect - small intranet helpers. */
+    return f"""/* Trailline Connect - small intranet helpers. */
 (function () {{
   const search = document.querySelector("[data-people-search]");
   if (search) {{
@@ -1074,7 +1074,7 @@ def _browser_extractor() -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Badge image extractor · Kestrel Connect</title>
+  <title>Badge image extractor · Trailline Connect</title>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -1208,8 +1208,8 @@ def _shodan_hosts() -> list[dict]:
             "ip": "203.0.113.10",
             "port": 443,
             "product": "nginx",
-            "org": "Kestrel Ridge",
-            "hostname": "portal.kestrel-ridge.example",
+            "org": "Trailline",
+            "hostname": "portal.trailline.example",
             "country": "Canada",
             "banner": (
                 "HTTP/1.1 200 OK\r\n"
@@ -1222,8 +1222,8 @@ def _shodan_hosts() -> list[dict]:
             "ip": "203.0.113.24",
             "port": 8080,
             "product": "Jenkins",
-            "org": "Kestrel Ridge",
-            "hostname": "build.kestrel-ridge.example",
+            "org": "Trailline",
+            "hostname": "build.trailline.example",
             "country": "Canada",
             "banner": (
                 "HTTP/1.1 200 OK\r\n"
@@ -1237,8 +1237,8 @@ def _shodan_hosts() -> list[dict]:
             "ip": "203.0.113.31",
             "port": 22,
             "product": "OpenSSH",
-            "org": "Kestrel Ridge",
-            "hostname": "bastion.kestrel-ridge.example",
+            "org": "Trailline",
+            "hostname": "bastion.trailline.example",
             "country": "Canada",
             "banner": "SSH-2.0-OpenSSH_9.6\r\n",
         },
@@ -1246,8 +1246,8 @@ def _shodan_hosts() -> list[dict]:
             "ip": "198.51.100.14",
             "port": 443,
             "product": "Apache httpd",
-            "org": "Northwind Logistics",
-            "hostname": "vpn.northwind.example",
+            "org": "Trailline",
+            "hostname": "vpn.trailline.example",
             "country": "United States",
             "banner": "HTTP/1.1 302 Found\r\nServer: Apache/2.4.58\r\nLocation: /login",
         },
@@ -1255,8 +1255,8 @@ def _shodan_hosts() -> list[dict]:
             "ip": "198.51.100.42",
             "port": 3389,
             "product": "Microsoft RDP",
-            "org": "Northwind Logistics",
-            "hostname": "rdp.northwind.example",
+            "org": "Trailline",
+            "hostname": "rdp.trailline.example",
             "country": "United States",
             "banner": "RDP service banner (synthetic)\r\n",
         },
@@ -1313,7 +1313,7 @@ def _shodan_page(query: str) -> str:
         <section class="card card--wide">
           <p class="eyebrow">No matches</p>
           <h2>Try a broader query</h2>
-          <p>Start with <code>org:"Kestrel Ridge"</code> or <code>product:Jenkins</code>.</p>
+          <p>Start with <code>org:"Trailline"</code> or <code>product:Jenkins</code>.</p>
         </section>
     """
     body = f"""
@@ -1333,7 +1333,7 @@ def _shodan_page(query: str) -> str:
     </p>
     <form method="get" action="/" class="search-form">
       <label for="q">Search</label>
-      <input id="q" name="q" value="{_esc(query)}" placeholder='org:"Kestrel Ridge"'>
+      <input id="q" name="q" value="{_esc(query)}" placeholder='org:"Trailline"'>
       <button type="submit">Search</button>
     </form>
     <p class="muted">{len(matches)} host{'s' if len(matches) != 1 else ''} matched.</p>
@@ -1391,14 +1391,14 @@ def _responsive_page(mobile: bool) -> str:
         <h2>Profile</h2>
         <p>
           Dana correlates vendor advisories, incident notes, and public reporting
-          into the weekly threat picture. She joined Kestrel Ridge after six years
+          into the weekly threat picture. She joined Trailline after six years
           in a regional SOC and still keeps a paper notebook.
         </p>
       </section>
       <section class="card">
         <p class="eyebrow">Contact</p>
         <h2>Directory record</h2>
-        <p>Email: dana.whitfield@kestrel.example</p>
+        <p>Email: dana.whitfield@trailline.example</p>
         <p>Badge: KR-0421</p>
         <p>Office: Building C, second floor</p>
       </section>
@@ -1418,7 +1418,7 @@ def _public_profile_page() -> str:
     <p class="eyebrow">Public profile · OSINT</p>
     <h1>Riley Chen</h1>
     <p class="muted">
-      Community cloud engineer · Northstar Community Cloud · fictional persona
+      Community cloud engineer · Trailline · fictional persona
     </p>
     <div class="grid">
       <section class="card">
@@ -1436,9 +1436,9 @@ def _public_profile_page() -> str:
         <h2>What a stranger can see</h2>
         <table>
           <tr><th>Role</th><td>Community cloud engineer</td></tr>
-          <tr><th>Employer</th><td>Northstar Community Cloud</td></tr>
+          <tr><th>Employer</th><td>Trailline</td></tr>
           <tr><th>Team</th><td>Community Cloud Platform</td></tr>
-          <tr><th>Public email</th><td><code>riley.chen@northstar-community.example</code></td></tr>
+          <tr><th>Public email</th><td><code>riley.chen@trailline-community.example</code></td></tr>
           <tr><th>Handle</th><td><code>@rileybuilds</code></td></tr>
           <tr><th>Technologies</th><td>Kubernetes, Terraform, Grafana</td></tr>
           <tr><th>Timezone</th><td>UTC-5</td></tr>
@@ -1479,7 +1479,7 @@ def _public_talk_page() -> str:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "KestrelConnect/1.0"
+    server_version = "TraillineConnect/1.0"
 
     def log_message(self, fmt, *args):  # keep container logs quiet
         pass
@@ -1554,10 +1554,10 @@ class Handler(BaseHTTPRequestHandler):
                     {
                         "name": "Riley Chen",
                         "about": (
-                            "Community cloud engineer at Northstar Community "
+                            "Community cloud engineer at Trailline Community "
                             "Cloud. Fictional training persona."
                         ),
-                        "public_email": "riley.chen@northstar-community.example",
+                        "public_email": "riley.chen@trailline-community.example",
                         "handle": "@rileybuilds",
                         "team": "Community Cloud Platform",
                         "technologies": ["Kubernetes", "Terraform", "Grafana"],
@@ -1746,7 +1746,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     server = ThreadingHTTPServer(("0.0.0.0", PORT), Handler)
-    print(f"Kestrel Connect listening on :{PORT} (mode={MODE})", flush=True)
+    print(f"Trailline Connect listening on :{PORT} (mode={MODE})", flush=True)
     server.serve_forever()
 
 

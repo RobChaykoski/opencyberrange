@@ -1,4 +1,4 @@
-"""CloudPing Diagnostics. Network Ping Tool (vulnerable to command injection)"""
+"""Trailline. Network Ping Tool (vulnerable to command injection)"""
 
 import subprocess
 
@@ -45,14 +45,14 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">CloudPing</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/ping-tool">Ping Tool</a>
     <a href="/about">About</a>
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 CloudPing Diagnostics, Inc. All rights reserved.<br>
+    &copy; 2024 Trailline, Inc. All rights reserved.<br>
     <a href="/about">About</a> &bull; <a href="/privacy">Privacy</a> &bull;
     <a href="/terms">Terms</a><br>
     San Francisco, CA &bull; Ashburn, VA &bull; Frankfurt, DE
@@ -63,11 +63,11 @@ FOOTER = """<div class="footer">
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>CloudPing Diagnostics</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>CloudPing Diagnostics</h1>
+    <h1>Trailline</h1>
     <p>Network connectivity testing &bull; Latency monitoring &bull; Uptime verification</p>
 </div>
 <div class="content">
@@ -97,8 +97,8 @@ def index():
     </div>
 
     <div class="card">
-        <h2>Why CloudPing?</h2>
-        <p>CloudPing Diagnostics provides network testing tools for DevOps teams, SREs, and
+        <h2>Why Trailline?</h2>
+        <p>Trailline provides network testing tools for DevOps teams, SREs, and
         network engineers. Test connectivity from 12 global points of presence, monitor latency
         trends, and set up automated uptime alerts. all from a single dashboard.</p>
     </div>
@@ -111,19 +111,19 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - CloudPing</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
-        <h2>About CloudPing Diagnostics</h2>
-        <p>Founded in 2020, CloudPing provides simple, reliable network diagnostic tools
+        <h2>About Trailline</h2>
+        <p>Founded in 2020, Trailline provides simple, reliable network diagnostic tools
         for infrastructure teams. What started as an internal tool at a hosting company
         now serves over 15,000 users worldwide.</p>
         <br>
         <p><strong>Headquarters:</strong> 155 5th St, Suite 400, San Francisco, CA 94103<br>
-        <strong>Email:</strong> hello@cloudping.io<br>
-        <strong>Support:</strong> support@cloudping.io</p>
+        <strong>Email:</strong> hello@trailline.io<br>
+        <strong>Support:</strong> support@trailline.io</p>
     </div>
 </div>
 {FOOTER}
@@ -134,7 +134,7 @@ def about():
 def ping_tool():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Ping Tool - CloudPing</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Ping Tool - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
@@ -176,7 +176,7 @@ def ping():
 
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Ping Results - CloudPing</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Ping Results - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">

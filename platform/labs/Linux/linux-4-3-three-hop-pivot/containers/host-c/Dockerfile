@@ -9,10 +9,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # ── API application ─────────────────────────────────────────────────
-RUN mkdir -p /opt/meridian/core-api
+RUN mkdir -p /opt/trailline/core-api
 
-COPY api.py /opt/meridian/core-api/api.py
-RUN chmod +x /opt/meridian/core-api/api.py
+COPY api.py /opt/trailline/core-api/api.py
+RUN chmod +x /opt/trailline/core-api/api.py
 
 EXPOSE 8080
-CMD ["python3", "/opt/meridian/core-api/api.py"]
+CMD ["python3", "/opt/trailline/core-api/api.py"]

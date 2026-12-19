@@ -50,9 +50,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: As part of your TechStart assessment, analyze HTTP headers for security misconfigurations and information disclosure.
+description: As part of your Trailline assessment, analyze HTTP headers for security misconfigurations and information disclosure.
 scenario: |
-  Continuing your security assessment for TechStart Inc., you've been examining 
+  Continuing your security assessment for Trailline, you've been examining 
   their web application at secure.lab. Sarah Chen mentioned that their security 
   team recently implemented various security headers, but she wants you to verify 
   they're configured correctly and identify any information disclosure issues.

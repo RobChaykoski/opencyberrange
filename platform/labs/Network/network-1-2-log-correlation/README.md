@@ -1,8 +1,8 @@
-# Horizon Aerospace: Log Correlation Investigation
+# Trailline: Log Correlation Investigation
 
 ## Overview
 
-Students correlate evidence across three sources; a PCAP network capture, SSH authentication logs, and Apache access logs; to reconstruct a coordinated intrusion at Horizon Aerospace. The attacker brute-forced SSH, compromised a service account, uploaded and downloaded sensitive files via HTTP, exfiltrated data over FTP, and used DNS tunneling. Three IOC tokens embedded in the PCAP traffic form the composite flag.
+Students correlate evidence across three sources; a PCAP network capture, SSH authentication logs, and Apache access logs; to reconstruct a coordinated intrusion at Trailline. The attacker brute-forced SSH, compromised a service account, uploaded and downloaded sensitive files via HTTP, exfiltrated data over FTP, and used DNS tunneling. Three IOC tokens embedded in the PCAP traffic form the composite flag.
 
 ## Architecture
 

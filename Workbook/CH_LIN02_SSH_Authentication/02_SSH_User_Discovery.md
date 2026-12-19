@@ -8,7 +8,7 @@
 
 ## Scenario
 
-Your penetration test for **FinanceCorp** continues. **James Mitchell** has provided a second set of credentials belonging to an employee account: `jmitchell:Finance2024#`. James wants to know what damage an attacker could cause if a single employee account were compromised. Your task is to authenticate with these credentials and determine what access, privileges, and sensitive data the account can reach.
+Your penetration test for **Trailline** continues. **James Mitchell** has provided a second set of credentials belonging to an employee account: `jmitchell:Finance2024#`. James wants to know what damage an attacker could cause if a single employee account were compromised. Your task is to authenticate with these credentials and determine what access, privileges, and sensitive data the account can reach.
 
 ## Your Objectives
 
@@ -165,7 +165,7 @@ Navigate to **Exercises** then **Linux** then **Level 2**. Locate Exercise L2.2,
     DB_HOST=localhost
     DB_USER=finance_admin
     DB_PASS=F1nanc3_DB_2024
-    DB_NAME=financecorp_prod
+    DB_NAME=trailline_prod
     ```
 
     Record the database username and password; these credentials may also work against the database service itself.
@@ -209,7 +209,7 @@ Navigate to **Exercises** then **Linux** then **Level 2**. Locate Exercise L2.2,
     The file prints a short directory header followed by the flag:
 
     ```
-    FinanceCorp User Directory
+    Trailline User Directory
     Flag: OCR{________}
     ```
 

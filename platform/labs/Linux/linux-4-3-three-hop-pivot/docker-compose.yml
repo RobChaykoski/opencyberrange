@@ -7,7 +7,7 @@ services:
     build:
       context: ./containers/host-a
       dockerfile: Dockerfile
-    hostname: meridian-teller
+    hostname: trailline-teller
     labels:
       ip_offset: "15"
     networks:
@@ -21,7 +21,7 @@ services:
     build:
       context: ./containers/host-b
       dockerfile: Dockerfile
-    hostname: meridian-appsvr
+    hostname: trailline-appsvr
     labels:
       # Only on the tier networks: the student bridge must not reach it, so it
       # claims no bridge address.
@@ -37,7 +37,7 @@ services:
     build:
       context: ./containers/host-c
       dockerfile: Dockerfile
-    hostname: meridian-core
+    hostname: trailline-core
     labels:
       ocr_lab_net: "false"
     networks:

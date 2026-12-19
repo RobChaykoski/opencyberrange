@@ -1,4 +1,4 @@
-"""Cascade Digital Media. Content Platform (vulnerable to directory traversal)"""
+"""Trailline. Content Platform (vulnerable to directory traversal)"""
 
 import os
 
@@ -46,7 +46,7 @@ STYLE = """<style>
 </style>"""
 
 NAV = """<nav class="nav">
-    <a href="/" class="brand">Cascade Digital Media</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Media Library</a>
     <a href="/docs">Documentation</a>
     <a href="/api/reports">Reports</a>
@@ -54,7 +54,7 @@ NAV = """<nav class="nav">
 </nav>"""
 
 FOOTER = """<div class="footer">
-    &copy; 2024 Cascade Digital Media, Inc. All rights reserved.<br>
+    &copy; 2024 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy</a> &bull; <a href="/terms">Terms</a> &bull;
     <a href="/about">About</a><br>
     Portland, OR &bull; Austin, TX &bull; New York, NY
@@ -65,7 +65,7 @@ FOOTER = """<div class="footer">
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Cascade Digital Media. Media Library</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline. Media Library</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
@@ -75,7 +75,7 @@ def index():
 <div class="content">
     <div class="card">
         <h2>Available Media Assets</h2>
-        <p style="color:#718096; margin-bottom:15px;">Browse and download media files from the Cascade asset repository.</p>
+        <p style="color:#718096; margin-bottom:15px;">Browse and download media files from the Trailline asset repository.</p>
         <table>
             <tr><th>Asset</th><th>Category</th><th>Format</th><th>Action</th></tr>
             <tr><td>Brand Kit</td><td>Branding</td>
@@ -95,13 +95,13 @@ def index():
         <p>
             <a href="/docs">Internal Documentation</a> &bull;
             <a href="/api/reports">Analytics & Reports</a> &bull;
-            <a href="/about">About Cascade</a>
+            <a href="/about">About Trailline</a>
         </p>
     </div>
 
     <div class="card">
-        <h2>About Cascade Digital Media</h2>
-        <p>Cascade Digital Media is a full-service digital content agency specializing in
+        <h2>About Trailline</h2>
+        <p>Trailline is a full-service digital content agency specializing in
         brand storytelling, campaign management, and audience analytics. Founded in 2018,
         we partner with over 200 brands across retail, technology, and entertainment to
         deliver data-driven content strategies that drive measurable results.</p>
@@ -115,14 +115,14 @@ def index():
 def docs_page():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Cascade Digital Media. Documentation</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline. Documentation</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="breadcrumb"><a href="/">Home</a> / Documentation</div>
     <div class="card">
         <h2>Internal Documentation</h2>
-        <p style="color:#718096; margin-bottom:15px;">Company guides, style references, and technical documentation for the Cascade team.</p>
+        <p style="color:#718096; margin-bottom:15px;">Company guides, style references, and technical documentation for the Trailline team.</p>
         <table>
             <tr><th>Document</th><th>Category</th><th>Format</th><th>Action</th></tr>
             <tr><td>Employee Onboarding Guide</td><td>HR</td>
@@ -145,7 +145,7 @@ def docs_page():
 def reports_page():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Cascade Digital Media. Reports</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline. Reports</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
@@ -172,13 +172,13 @@ def reports_page():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About. Cascade Digital Media</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About. Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top:40px;">
     <div class="card">
-        <h2>About Cascade Digital Media</h2>
-        <p>Cascade Digital Media was founded in 2018 in Portland, Oregon. We are a
+        <h2>About Trailline</h2>
+        <p>Trailline was founded in 2018 in Portland, Oregon. We are a
         digital content agency helping brands tell their stories through data-driven
         creative strategies.</p>
         <br>
@@ -189,8 +189,8 @@ def about():
         Leah Nguyen. Chief Creative Officer</p>
         <br>
         <p><strong>Contact:</strong><br>
-        General: hello@cascadedigital.media<br>
-        Engineering: engineering@cascadedigital.media<br>
+        General: hello@traillinedigital.media<br>
+        Engineering: engineering@traillinedigital.media<br>
         Phone: (503) 555-0142</p>
     </div>
 </div>

@@ -12,7 +12,7 @@ Make sure you have the following tools available in your RangeBox desktop:
 
 ## Scenario
 
-FinanceCorp has engaged your team for a penetration test of internal network services. James Mitchell, the company's IT security lead, suspects that weak or default credentials may be in use across the environment. Your first task is to test a discovered set of credentials; `admin:password123`: against an SMB file-sharing service running on a target host.
+Trailline has engaged your team for a penetration test of internal network services. James Mitchell, the company's IT security lead, suspects that weak or default credentials may be in use across the environment. Your first task is to test a discovered set of credentials; `admin:password123`: against an SMB file-sharing service running on a target host.
 
 The target server exposes SMB on port 445 and hosts two file shares: `share1` and `share2`. Your goal is to authenticate with the provided credentials, enumerate all available shares, and determine what sensitive data can be accessed.
 

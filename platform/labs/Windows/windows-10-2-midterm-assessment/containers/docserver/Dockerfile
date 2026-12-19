@@ -31,8 +31,8 @@ RUN echo "This directory contains archived case files from 2025 and earlier." > 
 
 # --- Samba: authenticated share (paralegal / Summer2024#) ---
 RUN printf '[global]\n\
-workgroup = PINNACLE\n\
-server string = Pinnacle Legal Document Server\n\
+workgroup = TRAILLINE\n\
+server string = Trailline Document Server\n\
 security = user\n\
 map to guest = Bad User\n\
 log level = 0\n\
@@ -50,8 +50,8 @@ RUN useradd -m -s /bin/bash paralegal && \
     (echo 'Summer2024#'; echo 'Summer2024#') | smbpasswd -a -s paralegal
 
 RUN mkdir -p /srv/shares/cases && \
-    printf 'From: IT Department <it-support@pinnacle.legal>\nTo: All Staff\nDate: February 20, 2026\nSubject: Archived Case Files Migration\n\nAs part of our infrastructure consolidation, archived case files from\n2025 and earlier have been moved to a legacy FTP service for long-term\nstorage. This service runs on a non-standard port (2121) and allows\nanonymous read-only access for retrieval purposes.\n\nFiles are organized under the archived-cases directory.\n\nFor case records on the case management server, use the credentials\nprovided in the archived case files.\n\n- Pinnacle IT Team\n' > /srv/shares/cases/case-transfer-memo.txt && \
-    printf 'client_id,client_name,status,assigned_attorney\n1001,Meridian Corp,Active,m.thompson\n1002,TechStart LLC,Active,d.chen\n1003,Greenfield Energy,Pending Review,j.ramirez\n1004,Atlas Manufacturing,Closed,k.patel\n1005,Summit Realty Group,Active,r.kessler\n' > /srv/shares/cases/client-contacts.csv && \
+    printf 'From: IT Department <it-support@trailline.legal>\nTo: All Staff\nDate: February 20, 2026\nSubject: Archived Case Files Migration\n\nAs part of our infrastructure consolidation, archived case files from\n2025 and earlier have been moved to a legacy FTP service for long-term\nstorage. This service runs on a non-standard port (2121) and allows\nanonymous read-only access for retrieval purposes.\n\nFiles are organized under the archived-cases directory.\n\nFor case records on the case management server, use the credentials\nprovided in the archived case files.\n\n- Trailline IT Team\n' > /srv/shares/cases/case-transfer-memo.txt && \
+    printf 'client_id,client_name,status,assigned_attorney\n1001,Trailline,Active,m.thompson\n1002,Trailline LLC,Active,d.chen\n1003,Trailline,Pending Review,j.ramirez\n1004,Trailline,Closed,k.patel\n1005,Trailline,Active,r.kessler\n' > /srv/shares/cases/client-contacts.csv && \
     chmod 755 /srv/shares/cases && chmod 644 /srv/shares/cases/*
 
 # --- SSH on standard port 22 ---
@@ -60,7 +60,7 @@ RUN mkdir -p /var/run/sshd && \
     echo "PasswordAuthentication yes" >> /etc/ssh/sshd_config
 
 # Breadcrumb: note in paralegal's home directory rewards SSH discovery
-RUN printf 'PINNACLE LEGAL GROUP - IT NOTICE\n================================\n\nTo: Document Server Users\nFrom: Sarah Robinson, IT Administrator\nDate: February 22, 2026\n\nReminder: Archived case files from 2025 have been moved off this server\nto the legacy FTP archive service. The FTP service is running on port\n2121 with anonymous read-only access enabled.\n\nIf you need to retrieve archived files, connect to the FTP service on\nthis host using port 2121. No credentials are required.\n\nThe archived files also contain credentials for the case management\nserver if you need access to case records.\n\n- Sarah\n' > /home/paralegal/archive-notice.txt && \
+RUN printf 'TRAILLINE - IT NOTICE\n================================\n\nTo: Document Server Users\nFrom: Sarah Robinson, IT Administrator\nDate: February 22, 2026\n\nReminder: Archived case files from 2025 have been moved off this server\nto the legacy FTP archive service. The FTP service is running on port\n2121 with anonymous read-only access enabled.\n\nIf you need to retrieve archived files, connect to the FTP service on\nthis host using port 2121. No credentials are required.\n\nThe archived files also contain credentials for the case management\nserver if you need access to case records.\n\n- Sarah\n' > /home/paralegal/archive-notice.txt && \
     chown paralegal:paralegal /home/paralegal/archive-notice.txt
 
 EXPOSE 445 2121

@@ -2,11 +2,11 @@
 
 ## Before You Begin
 
-In Exercise 7.3 you discovered the Base DN and saw the organizational structure of the FinanceCorp directory. You know that user accounts live under `ou=Users,dc=financecorp,dc=local`. Now you will query that container directly and extract every user account along with their attributes; names, email addresses, user IDs, and home directories.
+In Exercise 7.3 you discovered the Base DN and saw the organizational structure of the Trailline directory. You know that user accounts live under `ou=Users,dc=trailline,dc=local`. Now you will query that container directly and extract every user account along with their attributes; names, email addresses, user IDs, and home directories.
 
 ## Scenario
 
-You are moving deeper into the FinanceCorp LDAP assessment. The engagement lead wants a complete list of user accounts from the directory. Usernames are the most valuable output of LDAP enumeration because they feed directly into credential attacks. Every username you extract is one you can later test against password policies, spray with common passwords, or use in targeted phishing. Your task is to enumerate all users and document their attributes.
+You are moving deeper into the Trailline LDAP assessment. The engagement lead wants a complete list of user accounts from the directory. Usernames are the most valuable output of LDAP enumeration because they feed directly into credential attacks. Every username you extract is one you can later test against password policies, spray with common passwords, or use in targeted phishing. Your task is to enumerate all users and document their attributes.
 
 ## Your Objectives
 
@@ -58,7 +58,7 @@ You already know the basic ldapsearch syntax from Exercise 7.2. In this exercise
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=inetOrgPerson)"
     ```
 
@@ -66,7 +66,7 @@ You already know the basic ldapsearch syntax from Exercise 7.2. In this exercise
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=inetOrgPerson)" \
       uid cn mail
     ```
@@ -75,21 +75,21 @@ You already know the basic ldapsearch syntax from Exercise 7.2. In this exercise
 
     | Element | Purpose |
     |---------|---------|
-    | `-b "ou=Users,dc=financecorp,dc=local"` | Narrow the search to only the Users OU instead of the entire directory |
+    | `-b "ou=Users,dc=trailline,dc=local"` | Narrow the search to only the Users OU instead of the entire directory |
     | `"(objectClass=inetOrgPerson)"` | Filter; only return entries that are user accounts |
     | `uid cn mail` | Attribute list; only return these specific attributes instead of all attributes |
 
 **Sample output:**
 
 ```
-# jmitchell, Users, financecorp.local
-dn: uid=jmitchell,ou=Users,dc=financecorp,dc=local
+# jmitchell, Users, trailline.local
+dn: uid=jmitchell,ou=Users,dc=trailline,dc=local
 objectClass: inetOrgPerson
 objectClass: posixAccount
 uid: jmitchell
 cn: James Mitchell
 sn: Mitchell
-mail: jmitchell@financecorp.local
+mail: jmitchell@trailline.local
 uidNumber: 1001
 gidNumber: 1000
 homeDirectory: /home/jmitchell
@@ -117,7 +117,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=inetOrgPerson)"
     ```
 
@@ -130,7 +130,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=inetOrgPerson)" \
       uid cn mail
     ```
@@ -144,11 +144,11 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=posixAccount)" uid cn
     ```
 
-    Compare the results from both queries. In the FinanceCorp lab, the same users should appear because each entry uses both object classes.
+    Compare the results from both queries. In the Trailline lab, the same users should appear because each entry uses both object classes.
 
 ### Step 5: Search for a Specific User
 
@@ -157,7 +157,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(uid=jmitchell)"
     ```
 
@@ -170,7 +170,7 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "ou=Users,dc=financecorp,dc=local" \
+      -b "ou=Users,dc=trailline,dc=local" \
       "(objectClass=inetOrgPerson)" uid | grep "^uid:"
     ```
 
@@ -179,11 +179,11 @@ Open the platform in your browser and start the exercise environment.
 ### Step 7: Find the Flag in the Service Accounts OU
 
 !!! kali "Search the whole directory for the flag"
-    The Users OU holds the standard staff accounts, but FinanceCorp stores its service accounts in a separate OU named `ou=ServiceAccounts`. The flag rides in the `description` attribute of the `svc-backup` service account, so a search scoped to `ou=Users` will not reach it. Run a full-subtree search from the Base DN and read every entry:
+    The Users OU holds the standard staff accounts, but Trailline stores its service accounts in a separate OU named `ou=ServiceAccounts`. The flag rides in the `description` attribute of the `svc-backup` service account, so a search scoped to `ou=Users` will not reach it. Run a full-subtree search from the Base DN and read every entry:
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=*)"
     ```
 
@@ -191,11 +191,11 @@ Open the platform in your browser and start the exercise environment.
 
     ```bash
     ldapsearch -x -H ldap://<target_ip> \
-      -b "dc=financecorp,dc=local" \
+      -b "dc=trailline,dc=local" \
       "(objectClass=*)" | grep "OCR{"
     ```
 
-    The flag appears on the `uid=svc-backup,ou=ServiceAccounts,dc=financecorp,dc=local` entry in `OCR{...}` format.
+    The flag appears on the `uid=svc-backup,ou=ServiceAccounts,dc=trailline,dc=local` entry in `OCR{...}` format.
 
 ---
 

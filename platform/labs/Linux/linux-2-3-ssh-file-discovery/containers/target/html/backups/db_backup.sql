@@ -1,4 +1,4 @@
--- FinanceCorp portal backup
+-- Trailline portal backup
 -- Generated 2025-01-02 for training use only.
 
 CREATE TABLE users (
@@ -8,8 +8,8 @@ CREATE TABLE users (
 );
 
 INSERT INTO users (id, username, email) VALUES
-  (1, 'webadmin', 'webadmin@financecorp.local'),
-  (2, 'j.mitchell', 'j.mitchell@financecorp.local');
+  (1, 'webadmin', 'webadmin@trailline.local'),
+  (2, 'j.mitchell', 'j.mitchell@trailline.local');
 
 CREATE TABLE portal_settings (
   setting_key VARCHAR(64) PRIMARY KEY,
@@ -18,4 +18,4 @@ CREATE TABLE portal_settings (
 
 INSERT INTO portal_settings (setting_key, setting_value) VALUES
   ('debug', 'true'),
-  ('support_email', 'support@financecorp.local');
+  ('support_email', 'support@trailline.local');

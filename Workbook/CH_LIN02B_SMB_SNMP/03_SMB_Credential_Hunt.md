@@ -1,4 +1,4 @@
-# Hargrove Medical Group - SMB Credential Hunt
+# Trailline - SMB Credential Hunt
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-2-9-smb-credential-hunt/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Hargrove Medical Group - SMB Credential Hunt** in the platform
+- [ ] Launched **Trailline - SMB Credential Hunt** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **40 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Hargrove Medical Group is a multi-location healthcare practice based in
+Trailline is a multi-location healthcare practice based in
 Nashville, Tennessee. After a recent infrastructure upgrade, their IT
 department deployed a new Linux-based file server running Samba to
 centralize document sharing across their three clinic locations.

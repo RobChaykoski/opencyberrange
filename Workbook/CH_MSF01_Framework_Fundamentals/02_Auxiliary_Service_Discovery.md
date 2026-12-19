@@ -13,7 +13,7 @@
 
 ## Scenario
 
-The Northwind training host exposes several legacy services. Your task is to
+The Trailline training host exposes several legacy services. Your task is to
 build a service inventory with Metasploit auxiliary scanners, not with a single
 blind port scan. The inventory should identify the protocol and the version for
 each reachable service so the next exercise can choose a validation target.
@@ -56,7 +56,7 @@ Recording results as you go makes the final report reproducible.
 
 ## Guided Steps
 
-1. **Confirm the workspace.** Run `workspace` and confirm you are in `northwind`.
+1. **Confirm the workspace.** Run `workspace` and confirm you are in `trailline`.
 2. **Scan common TCP ports.** Run `use auxiliary/scanner/portscan/tcp`, set `RHOSTS target`, set `PORTS 21,22,80,3306,8180`, and run it.
 3. **Identify SSH.** Use `auxiliary/scanner/ssh/ssh_version` against the target and note the version.
 4. **Identify FTP.** Use `auxiliary/scanner/ftp/ftp_version` and note the FTP banner.

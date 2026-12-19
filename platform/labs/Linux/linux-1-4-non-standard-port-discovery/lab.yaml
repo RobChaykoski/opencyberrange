@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: TechStart has configured services on non-standard ports for security. Perform comprehensive port scanning to discover hidden services.
+description: Trailline has configured services on non-standard ports for security. Perform comprehensive port scanning to discover hidden services.
 scenario: |
-  Your TechStart penetration test has revealed an interesting security configuration.
+  Your Trailline penetration test has revealed an interesting security configuration.
   Sarah Chen informs you that some administrators configure services on non-standard
   ports as a "security through obscurity" measure.
 
@@ -67,14 +67,14 @@ scenario: |
   Comprehensive enumeration requires scanning broader port ranges to discover all
   services, regardless of their configured port numbers.
 
-  Your objective: Discover all services on TechStart's Linux server, including
+  Your objective: Discover all services on Trailline's Linux server, including
   those running on non-standard ports. Use appropriate scanning techniques to
   ensure no services are missed.
 
 flag: "OCR{n0n_st4nd4rd}"
-flag_path: "/home/techstart/flag.txt"
+flag_path: "/home/trailline/flag.txt"
 flag_service: "target"
-flag_owner: "techstart:techstart"
+flag_owner: "trailline:trailline"
 flag_command: ["/start.sh"]
 
 hints:
@@ -302,7 +302,7 @@ hints:
       - Versions detected
       - Full service information
 
-      **Command progression for TechStart:**
+      **Command progression for Trailline:**
 
       **1. Quick check (may miss non-standard):**
       ```bash
@@ -333,7 +333,7 @@ hints:
       - Guarantees nothing is missed
       - Slow but thorough
 
-      **For TechStart assessment:**
+      **For Trailline assessment:**
       The target has both HTTP and SSH running on non-standard high-numbered ports.
       Use a full port scan to discover them.
 
@@ -347,7 +347,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To discover TechStart's non-standard services:
+      To discover Trailline's non-standard services:
 
       **Recommended command:**
       ```bash
@@ -387,7 +387,7 @@ hints:
 
       **Connect to SSH:**
       ```bash
-      ssh -p 22222 techstart@<target>
+      ssh -p 22222 trailline@<target>
       ```
       Use the password from the web page.
 
@@ -433,13 +433,13 @@ hints:
 
       The web page displays an engineering demo page with SSH credentials:
       - SSH Port: 22222
-      - Username: techstart
-      - Password: TechStart2024#
+      - Username: trailline
+      - Password: Trailline2024#
 
       **Step 3: Connect to SSH on non-standard port**
       ```bash
-      $ ssh -p 22222 techstart@<target_ip>
-      techstart@<target_ip>'s password: TechStart2024#
+      $ ssh -p 22222 trailline@<target_ip>
+      trailline@<target_ip>'s password: Trailline2024#
       ```
 
       **Step 4: Retrieve the flag**
@@ -452,7 +452,7 @@ hints:
       - **HTTP Service**: Port 34567 (non-standard, normally port 80)
       - **SSH Service**: Port 22222 (non-standard, normally port 22)
       - **Flag**: `OCR{...}`
-      - **Location**: `/home/techstart/flag.txt`
+      - **Location**: `/home/trailline/flag.txt`
 
       **Analysis:**
 
@@ -464,7 +464,7 @@ hints:
       **Port 22222 (SSH):**
       - NON-STANDARD port for SSH
       - Normally SSH runs on port 22
-      - TechStart configured SSH on alternative port
+      - Trailline configured SSH on alternative port
       - Service version detection identifies it as SSH
       - Must connect with `-p 22222` to specify the port
 
@@ -520,12 +520,12 @@ hints:
       - Consider why services are on alternative ports
       - Test the same attacks regardless of port number
 
-      Scan for non-standard ports, visit the HTTP server on port 34567 to get SSH credentials, then connect to SSH on port 22222 using `ssh -p 22222 techstart@<target>` with the password from the web page, and run `cat flag.txt` to retrieve the flag.
+      Scan for non-standard ports, visit the HTTP server on port 34567 to get SSH credentials, then connect to SSH on port 22222 using `ssh -p 22222 trailline@<target>` with the password from the web page, and run `cat flag.txt` to retrieve the flag.
     unlock_after_minutes: 25
 
 credentials:
-  - username: "techstart"
-    password: "TechStart2024#"  # security-delta: allow credential-like assignment - lab fixture
+  - username: "trailline"
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "ssh-user"
     description: "SSH login credentials found on web page"
 
@@ -541,8 +541,8 @@ workbook: "wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/04_Non_Standard_P
 test:
   steps:
     - name: "Verify HTTP on non-standard port 34567"
-      command: "curl -s http://{target.target}:34567/ 2>&1 | grep -o 'TechStart Engineering'"
-      expect: "TechStart Engineering"
+      command: "curl -s http://{target.target}:34567/ 2>&1 | grep -o 'Trailline Engineering'"
+      expect: "Trailline Engineering"
     - name: "Verify SSH on non-standard port 22222"
       command: "nc -z -w 5 {target.target} 22222 && echo 'port_open'"
       expect: "port_open"
@@ -550,7 +550,7 @@ test:
       command: "nmap -Pn -n -p 22222,34567 -sV {target.target} 2>&1"
       expect: "ssh"
     - name: "SSH login and retrieve flag"
-      command: "sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22222 {cred.ssh-user.user}@{target.target} 'cat /home/techstart/flag.txt' 2>&1"
+      command: "sshpass -p '{cred.ssh-user.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -p 22222 {cred.ssh-user.user}@{target.target} 'cat /home/trailline/flag.txt' 2>&1"
       expect: "OCR{n0n_st4nd4rd}"
 
 journey:

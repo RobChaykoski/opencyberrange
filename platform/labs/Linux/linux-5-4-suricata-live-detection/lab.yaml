@@ -1,4 +1,4 @@
-title: Sentinel Defense Corp - Live IDS Detection
+title: Trailline - Live IDS Detection
 category: network-analysis
 difficulty: intermediate
 estimated_time: 75
@@ -24,7 +24,7 @@ learning_concepts:
   - "packet analysis"
   - "protocol analysis"
   - "detection"
-  - "sentinel defense corp - live ids detection"
+  - "trailline defense corp - live ids detection"
   - "observe live attack traffic on the ids"
 competency_tags:
   - "network_analysis.suricata_live_detection"
@@ -61,7 +61,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "An active cyberattack is underway against Sentinel Defense Corp's DMZ. Deploy custom Suricata rules on the IDS sensor to detect the attack vectors, capture payloads, and extract indicators of compromise."
+description: "An active cyberattack is underway against Trailline's DMZ. Deploy custom Suricata rules on the IDS sensor to detect the attack vectors, capture payloads, and extract indicators of compromise."
 
 randomize_ip_offsets: true
 visibility: course
@@ -69,7 +69,7 @@ week: 14
 flag: "OCR{d3t3ct_rul3_wr1t3r}"
 
 scenario: |
-  Sentinel Defense Corp, a boutique cybersecurity consulting firm based in Arlington,
+  Trailline, a boutique cybersecurity consulting firm based in Arlington,
   Virginia, has detected anomalous network traffic on their DMZ segment. The Network
   Operations Center flagged repeated connections from an unidentified source targeting
   multiple hosts in the 10.100.x.0/24 range. Initial triage suggests automated
@@ -167,7 +167,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to sentinel defense corp - live ids detection and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline defense corp - live ids detection and record the evidence before recommending the fix."
 test:
   steps:
     - name: "Verify analyst SSH access"
@@ -205,7 +205,7 @@ test:
       timeout: 15
 
     - name: "SSH to target and extract attacker User-Agent from access log"
-      command: "sshpass -p '{cred.webadmin.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webadmin.user}@{target.target} 'grep -o \"SentinelBreaker/[a-zA-Z0-9_]*\" /var/log/nginx/access.log | head -1 | cut -d/ -f2' 2>&1"
+      command: "sshpass -p '{cred.webadmin.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webadmin.user}@{target.target} 'grep -o \"TraillineBreaker/[a-zA-Z0-9_]*\" /var/log/nginx/access.log | head -1 | cut -d/ -f2' 2>&1"
       expect: "wr1t3r"
       timeout: 15
 

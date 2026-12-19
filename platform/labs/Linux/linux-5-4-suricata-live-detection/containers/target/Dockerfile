@@ -22,7 +22,7 @@ RUN mkdir -p /var/www/html && \
 <html lang="en">\n\
 <head>\n\
     <meta charset="UTF-8">\n\
-    <title>Sentinel Defense Corp</title>\n\
+    <title>Trailline</title>\n\
     <style>\n\
         body { font-family: "Segoe UI", Tahoma, sans-serif; margin: 0; padding: 0; background: #0a0a1a; color: #e0e0e0; }\n\
         .header { background: linear-gradient(135deg, #1a1a3e 0%%, #0d2137 100%%); padding: 40px; text-align: center; border-bottom: 2px solid #00b4d8; }\n\
@@ -37,13 +37,13 @@ RUN mkdir -p /var/www/html && \
 </head>\n\
 <body>\n\
     <div class="header">\n\
-        <h1>SENTINEL DEFENSE CORP</h1>\n\
+        <h1>TRAILLINE DEFENSE CORP</h1>\n\
         <p>Advanced Cybersecurity Solutions &bull; Threat Intelligence &bull; Incident Response</p>\n\
     </div>\n\
     <div class="content">\n\
         <div class="card">\n\
             <h2>About Us</h2>\n\
-            <p>Sentinel Defense Corp is a premier cybersecurity consulting firm specializing in\n\
+            <p>Trailline is a premier cybersecurity consulting firm specializing in\n\
             penetration testing, threat hunting, and security operations center design. Founded\n\
             in 2018, we protect critical infrastructure across the defense, finance, and healthcare sectors.</p>\n\
         </div>\n\
@@ -59,13 +59,13 @@ RUN mkdir -p /var/www/html && \
         </div>\n\
         <div class="card">\n\
             <h2>Contact</h2>\n\
-            <p>Email: contact@sentineldefense.corp<br>\n\
+            <p>Email: contact@traillinedefense.corp<br>\n\
             Phone: (703) 555-0142<br>\n\
             Location: 1400 Wilson Blvd, Suite 800, Arlington, VA 22209</p>\n\
         </div>\n\
     </div>\n\
     <div class="footer">\n\
-        &copy; 2024 Sentinel Defense Corp. All rights reserved. | CAGE Code: 9Z1X7 | DUNS: 08-472-1193\n\
+        &copy; 2024 Trailline. All rights reserved. | CAGE Code: 9Z1X7 | DUNS: 08-472-1193\n\
     </div>\n\
 </body>\n\
 </html>\n' > /var/www/html/index.html

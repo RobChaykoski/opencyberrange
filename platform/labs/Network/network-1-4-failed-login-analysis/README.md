@@ -2,7 +2,7 @@
 
 ## Lab Overview
 
-In this lab, you'll investigate SSH authentication logs from MediCare Regional Hospital's server to identify a brute-force attack. You'll learn to recognize attack patterns, count failed login attempts, and differentiate malicious activity from legitimate user errors.
+In this lab, you'll investigate SSH authentication logs from Trailline's server to identify a brute-force attack. You'll learn to recognize attack patterns, count failed login attempts, and differentiate malicious activity from legitimate user errors.
 
 ## Learning Objectives
 
@@ -14,7 +14,7 @@ In this lab, you'll investigate SSH authentication logs from MediCare Regional H
 
 ## Scenario
 
-Marcus Thompson, MediCare's CISO, has received automated alerts about unusual failed SSH login attempts on a critical server. Your job is to analyze the authentication logs and determine if this is a brute-force attack or just normal failed login activity.
+Marcus Thompson, Trailline's CISO, has received automated alerts about unusual failed SSH login attempts on a critical server. Your job is to analyze the authentication logs and determine if this is a brute-force attack or just normal failed login activity.
 
 ## Solution Walkthrough
 
@@ -35,14 +35,14 @@ http://10.100.{user_id}.10/auth.log
 SSH authentication logs follow a standard format:
 
 ```
-Jan 15 08:15:23 medicare-ssh sshd[12345]: Accepted password for jthompson from 10.50.1.15 port 54321 ssh2
-Jan 15 11:23:45 medicare-ssh sshd[23456]: Failed password for admin from 185.220.101.77 port 49152 ssh2
-Jan 15 11:23:52 medicare-ssh sshd[23457]: Failed password for invalid user root from 185.220.101.77 port 49153 ssh2
+Jan 15 08:15:23 trailline-ssh sshd[12345]: Accepted password for jthompson from 10.50.1.15 port 54321 ssh2
+Jan 15 11:23:45 trailline-ssh sshd[23456]: Failed password for admin from 185.220.101.77 port 49152 ssh2
+Jan 15 11:23:52 trailline-ssh sshd[23457]: Failed password for invalid user root from 185.220.101.77 port 49153 ssh2
 ```
 
 **Key components:**
 - **Timestamp**: When the authentication attempt occurred
-- **Hostname**: medicare-ssh (the server)
+- **Hostname**: trailline-ssh (the server)
 - **Process**: sshd[PID] - SSH daemon with process ID
 - **Result**: "Accepted password" (success) or "Failed password" (failure)
 - **Username**: The account being accessed
@@ -324,6 +324,6 @@ You successfully identified and analyzed an SSH brute-force attack by:
 
 ---
 
-**Lab created for MediCare Regional Hospital Security Training Program**
+**Lab created for Trailline Security Training Program**
 
 *Remember: This lab uses simulated data for educational purposes. In a real incident, you would also coordinate with your incident response team, preserve evidence, and follow your organization's security policies.*

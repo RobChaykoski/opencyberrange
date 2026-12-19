@@ -55,9 +55,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: MediCare Regional Hospital's firewall is logging unusual connection attempts. As a junior SOC analyst, identify the port scanning activity and determine the attacker's pattern.
+description: Trailline's firewall is logging unusual connection attempts. As a junior SOC analyst, identify the port scanning activity and determine the attacker's pattern.
 scenario: |
-  You're a junior analyst at MediCare Regional Hospital's Security Operations Center (SOC).
+  You're a junior analyst at Trailline's Security Operations Center (SOC).
   Marcus Thompson, the CISO, has asked you to investigate some unusual firewall logs from
   last night. The hospital's perimeter firewall recorded several connection attempts that
   may indicate reconnaissance activity.
@@ -226,7 +226,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      **Solution Approach** for MediCare's firewall logs:
+      **Solution Approach** for Trailline's firewall logs:
 
       **Step-by-step walkthrough:**
 

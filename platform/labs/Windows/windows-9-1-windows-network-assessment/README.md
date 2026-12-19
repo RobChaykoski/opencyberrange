@@ -13,11 +13,11 @@
 
 ## Scenario
 
-You're entering the final phase of your penetration test for **FinanceCorp**. James Mitchell has requested a comprehensive network assessment that combines all the techniques you've learned throughout the engagement.
+You're entering the final phase of your penetration test for **Trailline**. James Mitchell has requested a comprehensive network assessment that combines all the techniques you've learned throughout the engagement.
 
-This assessment will demonstrate your ability to systematically assess a Windows network environment, from initial reconnaissance through service enumeration to credential discovery. FinanceCorp needs this complete picture to understand their overall security posture.
+This assessment will demonstrate your ability to systematically assess a Windows network environment, from initial reconnaissance through service enumeration to credential discovery. Trailline needs this complete picture to understand their overall security posture.
 
-**Your objective:** Perform a complete enumeration of FinanceCorp's Windows network. Combine all reconnaissance and enumeration techniques to create a comprehensive network assessment report.
+**Your objective:** Perform a complete enumeration of Trailline's Windows network. Combine all reconnaissance and enumeration techniques to create a comprehensive network assessment report.
 
 ---
 

@@ -17,7 +17,7 @@ tshark is the command-line version of Wireshark. Confirm it is installed before 
 
 ## Scenario
 
-MediCare Regional Hospital's network monitoring system has flagged cleartext HTTP traffic on a segment that should be using HTTPS exclusively. The alert points to a medical records portal that appears to be transmitting login credentials without encryption. A packet capture of the suspicious session has been saved for analysis.
+Trailline's network monitoring system has flagged cleartext HTTP traffic on a segment that should be using HTTPS exclusively. The alert points to a medical records portal that appears to be transmitting login credentials without encryption. A packet capture of the suspicious session has been saved for analysis.
 
 As the investigating analyst, you need to download the capture, identify the unencrypted traffic, extract whatever credentials were exposed, and determine the scope of the risk.
 

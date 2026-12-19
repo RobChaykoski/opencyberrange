@@ -52,9 +52,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: TechStart's enumeration reveals services that require direct interaction. Port scanning alone isn't enough-you must connect to services to gather complete information.
+description: Trailline's enumeration reveals services that require direct interaction. Port scanning alone isn't enough-you must connect to services to gather complete information.
 scenario: |
-  Your TechStart penetration test has revealed that some services don't expose all
+  Your Trailline penetration test has revealed that some services don't expose all
   information through port scans alone. Sarah Chen wants you to demonstrate
   thorough enumeration techniques that go beyond basic scanning.
 
@@ -63,7 +63,7 @@ scenario: |
   during the connection handshake, or through interactive sessions. Complete
   enumeration requires actually connecting to services.
 
-  Your objective: Connect directly to TechStart's services to gather information
+  Your objective: Connect directly to Trailline's services to gather information
   that isn't visible in port scans. Use appropriate client tools to interact with
   services and retrieve complete banner and configuration details.
 
@@ -198,7 +198,7 @@ hints:
       **Step 3: Observe welcome banner**
       ```
       Connected to <target>.
-      220 Welcome to TechStart FTP Server
+      220 Welcome to Trailline FTP Server
       220 ProFTPD 1.3.5 Server
       220 [Additional information here]
       Name (<target>:user):
@@ -242,7 +242,7 @@ hints:
     unlock_after_minutes: 10
 
   - text: |
-      **FTP client syntax** for TechStart enumeration:
+      **FTP client syntax** for Trailline enumeration:
 
       **Basic FTP connection:**
       ```bash
@@ -278,9 +278,9 @@ hints:
       $ ftp <target_ip>
       Connected to <target_ip>.
       220-======================================
-      220-Welcome to TechStart FTP Server
+      220-Welcome to Trailline FTP Server
       220-======================================
-      220-ProFTPD 1.3.5 Server (TechStart)
+      220-ProFTPD 1.3.5 Server (Trailline)
       220-[additional information]
       220
       Name (<target_ip>:user): anonymous
@@ -316,7 +316,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To gather complete FTP information from TechStart's server:
+      To gather complete FTP information from Trailline's server:
 
       **Command to use:**
       ```bash
@@ -384,15 +384,15 @@ hints:
 
       Connected to <target_ip>.
       220-======================================
-      220-   TechStart FTP Server
+      220-   Trailline FTP Server
       220-======================================
-      220-Welcome to the TechStart file transfer service
+      220-Welcome to the Trailline file transfer service
       220-This server is for authorized use only
       220-
       220-Server: ProFTPD 1.3.5
       220-Flag: OCR{...}
       220-
-      220-For support contact: it@techstart.local
+      220-For support contact: it@trailline.local
       220 ProFTPD 1.3.5 Server ready.
       Name (<target_ip>:user): quit
       221 Goodbye.
@@ -409,13 +409,13 @@ hints:
       **Lines 1-3**: Header with organization name
       ```
       220-======================================
-      220-   TechStart FTP Server
+      220-   Trailline FTP Server
       220-======================================
       ```
 
       **Lines 4-6**: Welcome message and notice
       ```
-      220-Welcome to the TechStart file transfer service
+      220-Welcome to the Trailline file transfer service
       220-This server is for authorized use only
       220-
       ```
@@ -429,7 +429,7 @@ hints:
 
       **Lines 10-11**: Contact and ready message
       ```
-      220-For support contact: it@techstart.local
+      220-For support contact: it@trailline.local
       220 ProFTPD 1.3.5 Server ready.
       ```
 

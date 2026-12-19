@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Perform automated brute force attacks against FinanceCorp's RDP service to test password strength.
+description: Perform automated brute force attacks against Trailline's RDP service to test password strength.
 scenario: |
-  Your credential testing against FinanceCorp's RDP service has revealed potential 
+  Your credential testing against Trailline's RDP service has revealed potential 
   authentication weaknesses. James Mitchell wants to understand if automated brute 
   force attacks could compromise RDP access, as this represents a significant 
   security risk.
   
   Brute force attacks systematically test many password combinations to discover weak 
-  credentials. FinanceCorp needs to know if their password policies are sufficient 
+  credentials. Trailline needs to know if their password policies are sufficient 
   to resist such attacks on RDP services.
   
-  Your objective: Perform automated brute force attacks against FinanceCorp's RDP 
+  Your objective: Perform automated brute force attacks against Trailline's RDP 
   service. Test password strength and identify if weak passwords can be discovered 
   through systematic credential testing.
 
@@ -107,7 +107,7 @@ hints:
       | Hybrid attack      | Combines dictionary words with mutations           |
 
       In this lab, you will use **Hydra** to perform a dictionary-based brute force
-      attack against the FinanceCorp RDP service.
+      attack against the Trailline RDP service.
     unlock_after_minutes: 0
 
   - text: |

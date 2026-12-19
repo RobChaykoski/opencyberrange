@@ -52,9 +52,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.6.0"
 reviewed_at: "2026-11-23"
 review_status: "scaffolded after low completion; lightweight target image; live walkthrough pending"
-description: Continuing your FinanceCorp assessment, start with a focused scan of the exposed Windows service ports, retrieve the flag, then compare the focused result with a broader scan.
+description: Continuing your Trailline assessment, start with a focused scan of the exposed Windows service ports, retrieve the flag, then compare the focused result with a broader scan.
 scenario: |
-  Continuing your penetration test for FinanceCorp, your initial port scan revealed
+  Continuing your penetration test for Trailline, your initial port scan revealed
   that the Windows server is running multiple services. James Mitchell wants an
   inventory of the exposed services, starting with the ports a Windows server
   commonly exposes.
@@ -102,7 +102,7 @@ hints:
       - Port 1433: MS-SQL (database)
       - Port 389/636: LDAP (directory services)
 
-      Your goal is to discover the exposed ports on the FinanceCorp Windows
+      Your goal is to discover the exposed ports on the Trailline Windows
       server and explain what each one represents.
     unlock_after_minutes: 3
 
@@ -159,7 +159,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To scan the FinanceCorp Windows server for multiple ports:
+      To scan the Trailline Windows server for multiple ports:
 
       ```bash
       nmap -p 1-10000 <target>
@@ -222,7 +222,7 @@ workbook: "wiki/range/winpt/CH01_Enumeration/02_Multiple_Port_Discovery/"
 hostnames:
   - ip_offset: "10"
     hostname: "windows-target.lab"
-    description: "FinanceCorp service simulator (HTTP 80, SMB 445, RDP 3389, backup console 8081)"
+    description: "Trailline service simulator (HTTP 80, SMB 445, RDP 3389, backup console 8081)"
   - ip_offset: "11"
     hostname: "shell.lab"
     description: "Browser terminal with nmap, curl, and ping (HTTP 7681)"
@@ -230,7 +230,7 @@ hostnames:
 topology:
   nodes:
     - id: "target"
-      label: "FinanceCorp Windows target"
+      label: "Trailline Windows target"
       type: "server"
       ip_offset: "10"
       ports: [80, 445, 3389, 8081]

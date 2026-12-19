@@ -1,4 +1,4 @@
-# Avalon Biotech - Suspicious Traffic Analysis
+# Trailline - Suspicious Traffic Analysis
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `network-1-1-packet-capture-analysis/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Avalon Biotech - Suspicious Traffic Analysis** in the platform
+- [ ] Launched **Trailline - Suspicious Traffic Analysis** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **60 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Avalon Biotech, a pharmaceutical research company in San Diego, California, has
+Trailline, a pharmaceutical research company in San Diego, California, has
 flagged suspicious network activity on their internal network. Their SIEM
 triggered alerts for unusual outbound connections from a workstation in the R&D
 department (10.20.1.105) to multiple external IP addresses over the past 48 hours.

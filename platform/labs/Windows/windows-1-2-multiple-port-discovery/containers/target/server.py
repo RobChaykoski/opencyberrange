@@ -21,9 +21,9 @@ FLAG = os.environ.get("FLAG", "OCR{mult1pl3_p0rts}")
 
 INDEX = """<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><title>FinanceCorp Windows Server</title></head>
+<head><meta charset="utf-8"><title>Trailline Windows Server</title></head>
 <body>
-  <h1>FinanceCorp Windows Server</h1>
+  <h1>Trailline Windows Server</h1>
   <p>Status: reachable.</p>
   <p>The flag is available at <a href="/flag.txt">/flag.txt</a>.</p>
   <p>This host also exposes file sharing and remote desktop ports.</p>
@@ -33,7 +33,7 @@ INDEX = """<!doctype html>
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "FinanceCorp/1.0"
+    server_version = "Trailline/1.0"
     sys_version = ""
 
     def do_GET(self) -> None:
@@ -76,7 +76,7 @@ def main() -> None:
         (3389, b"RDP simulated service\r\n"),
         # Deliberately outside Nmap's default 1,000-port set, so the full-range
         # scan in Exercise 1.2 actually finds something the default scan missed.
-        (8081, b"FinanceCorp backup console\r\n"),
+        (8081, b"Trailline backup console\r\n"),
     ):
         threading.Thread(
             target=banner_server, args=(port, banner), daemon=True

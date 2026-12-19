@@ -2,7 +2,7 @@
 
 ## Overview
 
-TrueNorth Hosting provides a web-based DNS lookup tool that filters common shell
+Trailline provides a web-based DNS lookup tool that filters common shell
 metacharacters (semicolons, pipes, ampersands) from user input before passing it
 to a system command. Students must discover that newline characters (`%0a`) bypass
 the filter, enabling OS command injection.
@@ -24,7 +24,7 @@ the filter, enabling OS command injection.
 
 ## Tokens
 
-- **Token 1:** Located in a hidden configuration directory under `/opt/truenorth/`
+- **Token 1:** Located in a hidden configuration directory under `/opt/trailline/`
 - **Token 2:** Located in a restricted file on the system
 
 ## Key Takeaway

@@ -9,16 +9,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # ── SNMP configuration with assessment tokens ───────────────────────
-RUN printf '# Greystone Manufacturing. ICS Gateway SNMP Configuration\n\
+RUN printf '# Trailline. ICS Gateway SNMP Configuration\n\
 \n\
 # Community strings\n\
 rocommunity public\n\
 \n\
 # System information. tokens embedded in standard MIB fields\n\
-sysDescr    Greystone Manufacturing ICS Gateway v2.4.1 | Model: GS-7200 | Token: snmp\n\
+sysDescr    Trailline ICS Gateway v2.4.1 | Model: GS-7200 | Token: snmp\n\
 sysLocation Factory Floor B, Rack 14, Pittsburgh PA | Asset: GW-0028 | Token: w4lk\n\
-sysContact  OT Security Team (karl.weber@greystone-mfg.com) | Ext: 2847 | Token: c0mmun1ty\n\
-sysName     greystone-gw01\n\
+sysContact  OT Security Team (karl.weber@trailline-mfg.com) | Ext: 2847 | Token: c0mmun1ty\n\
+sysName     trailline-gw01\n\
 \n\
 # Listen on all interfaces\n\
 agentAddress udp:161\n\

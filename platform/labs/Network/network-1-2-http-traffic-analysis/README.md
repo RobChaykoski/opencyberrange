@@ -189,7 +189,7 @@ tshark -r capture.pcap -Y 'http.request.method == "POST"' \
 
 **Expected output** (fields separated by tabs):
 ```
-POST	/api/login	medical.medicare.local	application/x-www-form-urlencoded	username=dr.johnson&password=<flag>
+POST	/api/login	medical.trailline.local	application/x-www-form-urlencoded	username=dr.johnson&password=<flag>
 ```
 
 To see the full verbose packet decode (similar to expanding all protocol layers), use the `-V` flag:
@@ -206,11 +206,11 @@ Hypertext Transfer Protocol
     Request Method: POST
     Request URI: /api/login
     Request Version: HTTP/1.1
-    Host: medical.medicare.local
+    Host: medical.trailline.local
     User-Agent: Mozilla/5.0...
     Content-Type: application/x-www-form-urlencoded
     Content-Length: 56
-    [Full request URI: http://medical.medicare.local/api/login]
+    [Full request URI: http://medical.trailline.local/api/login]
     File Data: 56 bytes
        Line-based text data: application/x-www-form-urlencoded
          username=dr.johnson&password=<flag>
@@ -240,7 +240,7 @@ tshark -r capture.pcap -q -z follow,tcp,ascii,0
 
 ```
 POST /api/login HTTP/1.1
-Host: medical.medicare.local
+Host: medical.trailline.local
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 Accept: application/json, text/plain, */*
 Content-Type: application/x-www-form-urlencoded
@@ -294,7 +294,7 @@ You'll see encrypted gibberish, not readable text. This is what secure communica
 ### What We Found
 
 **Evidence**:
-- **System**: Medical records portal at medical.medicare.local
+- **System**: Medical records portal at medical.trailline.local
 - **Protocol**: HTTP (port 80) - unencrypted
 - **Endpoint**: POST /api/login
 - **Method**: Form-based authentication
@@ -524,7 +524,7 @@ tshark -r capture.pcap -q -z http,tree
 ### Incident Response: Cleartext Credential Exposure
 
 **Phase 1: Identification** (What happened?)
-- Cleartext HTTP authentication detected on medical.medicare.local
+- Cleartext HTTP authentication detected on medical.trailline.local
 - Credentials: dr.johnson / <flag>
 - Date/Time: [from packet timestamps]
 - Duration: Unknown (need to check historical logs)

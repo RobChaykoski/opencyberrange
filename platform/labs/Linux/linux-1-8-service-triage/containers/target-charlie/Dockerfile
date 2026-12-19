@@ -15,7 +15,7 @@ COPY index.html /var/www/html/index.html
 # ── FTP server (port 21). Token 2 via anonymous access ─────────────
 RUN mkdir -p /srv/ftp /var/run/vsftpd/empty && \
     printf 'r34l\n' > /srv/ftp/token.txt && \
-    printf 'Vanguard Logistics Secure FTP\nContact: dana.reeves@vanguard-logistics.com\n' > /srv/ftp/readme.txt
+    printf 'Trailline Secure FTP\nContact: dana.reeves@trailline-logistics.com\n' > /srv/ftp/readme.txt
 
 RUN printf 'listen=YES\n\
 listen_ipv6=NO\n\
@@ -36,7 +36,7 @@ seccomp_sandbox=NO\n' > /etc/vsftpd.conf
 RUN printf '#!/usr/bin/env python3\n\
 import socket, threading\n\
 \n\
-BANNER = """Vanguard Logistics Dispatch Relay v2.4\\n\
+BANNER = """Trailline Dispatch Relay v2.4\\n\
 Status: Online | Uptime: 83d 06h 17m\\n\
 Auth Token: t4rg3t\\n\
 Connection closed.\\n\

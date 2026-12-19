@@ -276,10 +276,10 @@ def test_competition_sponsors_are_created_and_replaced(
             "lab_ids": [test_lab.id],
             "sponsors": [
                 {
-                    "name": "Northstar Bank",
+                    "name": "Trailline",
                     "tier": "gold",
                     "description": "Community sponsor",
-                    "website_url": "northstar.example",
+                    "website_url": "trailline.example",
                     "logo_data": tiny_png,
                 },
                 {"name": "Harbour Coffee", "tier": "bronze"},
@@ -296,8 +296,8 @@ def test_competition_sponsors_are_created_and_replaced(
     assert detail.status_code == 200, detail.text
     sponsors = detail.json()["competition"]["sponsors"]
     assert [item["tier"] for item in sponsors] == ["gold", "bronze"]
-    assert sponsors[0]["name"] == "Northstar Bank"
-    assert sponsors[0]["website_url"] == "https://northstar.example"
+    assert sponsors[0]["name"] == "Trailline"
+    assert sponsors[0]["website_url"] == "https://trailline.example"
     assert sponsors[0]["logo_data"].startswith("data:image/png;base64,")
     assert _image_signature(sponsors[0]["logo_data"]) == _image_signature(tiny_png)
 

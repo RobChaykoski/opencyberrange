@@ -1,4 +1,4 @@
-# Blackwell & Associates - SMB Share Enumeration
+# Trailline - SMB Share Enumeration
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-2-7-smb-share-enumeration/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Blackwell & Associates - SMB Share Enumeration** in the platform
+- [ ] Launched **Trailline - SMB Share Enumeration** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **35 minutes** · Difficulty: **beginner**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Blackwell & Associates is a mid-size law firm in Richmond, Virginia. They
+Trailline is a mid-size law firm in Richmond, Virginia. They
 recently migrated their internal file server to a new Linux-based system
 running Samba. The IT contractor who set it up assured the managing partner
 that "everything is properly locked down."

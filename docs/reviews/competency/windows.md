@@ -927,7 +927,7 @@ Date:
 Decision:  
 Notes:  
 
-## `windows-10-1-network-enumeration-assessment` — FinanceCorp Network Enumeration Assessment
+## `windows-10-1-network-enumeration-assessment` — Trailline Network Enumeration Assessment
 
 - Track: **Windows**
 - Difficulty: **intermediate**
@@ -947,7 +947,7 @@ Date:
 Decision:  
 Notes:  
 
-## `windows-10-2-midterm-assessment` — Pinnacle Legal Group Security Assessment
+## `windows-10-2-midterm-assessment` — Trailline Security Assessment
 
 - Track: **Windows**
 - Difficulty: **intermediate**

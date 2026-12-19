@@ -23,7 +23,7 @@ services:
     build:
       context: ./containers/traffic-gen
       dockerfile: Dockerfile
-    hostname: apex-dev
+    hostname: trailline-dev
     labels:
       ip_offset: "23"
     restart: unless-stopped

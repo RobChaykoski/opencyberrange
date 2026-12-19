@@ -3,7 +3,7 @@ services:
     build:
       context: ./containers/dns-server
       dockerfile: Dockerfile
-    hostname: medicare-dns
+    hostname: trailline-dns
     labels:
       ip_offset: "10"
     restart: unless-stopped

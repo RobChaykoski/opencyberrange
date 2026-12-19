@@ -12,7 +12,7 @@ RUN useradd -M -s /bin/false user1 && echo "user1:password123" | chpasswd
 # Configure Samba
 RUN echo "[global]" > /etc/samba/smb.conf && \
     echo "workgroup = WORKGROUP" >> /etc/samba/smb.conf && \
-    echo "server string = FinanceCorp SMB Server" >> /etc/samba/smb.conf && \
+    echo "server string = Trailline SMB Server" >> /etc/samba/smb.conf && \
     echo "security = user" >> /etc/samba/smb.conf && \
     echo "map to guest = Bad User" >> /etc/samba/smb.conf && \
     echo "[IPC$]" >> /etc/samba/smb.conf && \

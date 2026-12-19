@@ -1,6 +1,6 @@
 #!/bin/bash
 # ══════════════════════════════════════════════════════════════════════
-# Sentinel Defense Corp: IDS Alert Validator
+# Trailline: IDS Alert Validator
 #
 # Checks Suricata's eve.json for correctly triggered detection rules
 # and extracts indicators of compromise from the captured payloads.
@@ -18,7 +18,7 @@ RESET="\033[0m"
 
 echo ""
 echo -e "${BOLD}${CYAN}═══════════════════════════════════════════════════${RESET}"
-echo -e "${BOLD}${CYAN}  Sentinel Defense Corp: IDS Alert Validator${RESET}"
+echo -e "${BOLD}${CYAN}  Trailline: IDS Alert Validator${RESET}"
 echo -e "${BOLD}${CYAN}═══════════════════════════════════════════════════${RESET}"
 echo ""
 

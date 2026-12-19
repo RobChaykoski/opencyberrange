@@ -12,14 +12,14 @@ that propagate into later labs.
 
 | Priority | Lab | Main reason | Effort |
 |---:|---|---|---|
-| 1 | Pinecrest Family Practice - Final Exam | Final validity and excessive repetition | 5-8 days |
-| 2 | Kestrel Architecture Studio - Mock Final | Repeats the same assessment pattern | 4-6 days |
-| 3 | Apex Meridian Group - Blind Penetration Test | Topology invalidates pivoting | 3-5 days |
-| 4 | Nexus Dynamics - Full Penetration Test (Midterm) | Topology and exam-integrity problems | 3-5 days |
-| 5 | Zenith Global - Capstone CTF | Internal tiers directly reachable | 5-7 days |
-| 6 | Titan Global Industries - Black Box CTF | Not truly black-box or segmented | 5-8 days |
-| 7 | Blackrock Dynamics - Hash Relay | Incorrect naming and technique mapping | 1-3 days |
-| 8 | Obsidian Analytics - Encrypted Exfiltration | Title/mapping do not match activity | 2-5 days |
+| 1 | Trailline - Final Exam | Final validity and excessive repetition | 5-8 days |
+| 2 | Trailline - Mock Final | Repeats the same assessment pattern | 4-6 days |
+| 3 | Trailline - Blind Penetration Test | Topology invalidates pivoting | 3-5 days |
+| 4 | Trailline - Full Penetration Test (Midterm) | Topology and exam-integrity problems | 3-5 days |
+| 5 | Trailline - Capstone CTF | Internal tiers directly reachable | 5-7 days |
+| 6 | Trailline - Black Box CTF | Not truly black-box or segmented | 5-8 days |
+| 7 | Trailline - Hash Relay | Incorrect naming and technique mapping | 1-3 days |
+| 8 | Trailline - Encrypted Exfiltration | Title/mapping do not match activity | 2-5 days |
 | 9 | Service Interaction | Duplicative and regressive progression | 2-4 days |
 | 10 | SSH Service Detection | Establishes flag-first behaviour at entry | 2-3 days |
 
@@ -75,9 +75,9 @@ NETWORK, PATH, and NEGATIVE groups that priorities 1-6 depend on.
 
 ## Per-lab scope
 
-### 1. Pinecrest Family Practice - Final Exam
+### 1. Trailline - Final Exam
 
-Too similar to Atlas (practice final) and Kestrel (mock final): all three assess
+Too similar to Atlas (practice final) and Trailline (mock final): all three assess
 SNMP enumeration, SMB credential leakage, restricted-share access, and basic SQL
 injection.
 
@@ -99,9 +99,9 @@ Acceptance: no solution step is structurally identical to the practice exam; at
 least four competencies; at least one interpretation task; evidence for each
 finding; Atlas completers cannot pass by pattern recognition.
 
-### 2. Kestrel Architecture Studio - Mock Final
+### 2. Trailline - Mock Final
 
-The Atlas/Pinecrest workflow with reordered tokens; rehearsal, not transfer.
+The Atlas/Trailline workflow with reordered tokens; rehearsal, not transfer.
 
 Revision scope: **major redesign**.
 
@@ -118,7 +118,7 @@ restricted-share chain; no basic auth-bypass payload; at least one decoy
 finding; rank three findings by business impact; no hints, solution available
 after submission.
 
-### 3. Apex Meridian Group - Blind Penetration Test
+### 3. Trailline - Blind Penetration Test
 
 Story says the backend is not externally reachable; topology allows direct
 attacker-to-backend SSH. Reuses SUID `find`.
@@ -138,7 +138,7 @@ Acceptance: direct SSH fails; access only via the portal/pivot; escalation not
 repeated from a prerequisite; tests prove allowed and denied routes; remediation
 for traversal and secret exposure.
 
-### 4. Nexus Dynamics - Full Penetration Test (Midterm)
+### 4. Trailline - Full Penetration Test (Midterm)
 
 Direct attacker access to a "core" server; a later hint reveals most of the
 solution.
@@ -157,7 +157,7 @@ secret discovery, pivoting, escalation, evidence; hints cannot disclose
 credentials, paths, or complete commands; at least 30% of the grade from
 findings, evidence, and remediation.
 
-### 5. Zenith Global - Capstone CTF
+### 5. Trailline - Capstone CTF
 
 Strong integrative exercise; direct reachability undermines the three-tier
 chain; SUID Python is obvious.
@@ -176,7 +176,7 @@ chain is enforced; at least four documented findings; evidence says what it
 proves and does not prove; scoring covers execution, evidence quality, impact,
 and remediation.
 
-### 6. Titan Global Industries - Black Box CTF
+### 6. Trailline - Black Box CTF
 
 Labelled black box, but hosts are directly reachable, one route exists, and late
 hints reveal the chain.
@@ -195,7 +195,7 @@ service; at least one lead disproven by evidence; learners separate confirmed,
 probable, and unsupported conclusions; "black box" only if details are genuinely
 undisclosed.
 
-### 7. Blackrock Dynamics - Hash Relay
+### 7. Trailline - Hash Relay
 
 Title and mapping say relay/AiTM; the lab teaches exposed hashes, cracking,
 plaintext credential discovery, and valid-account pivoting.
@@ -214,7 +214,7 @@ observed actions; each root cause identified separately (exposed backup, weak
 password, plaintext secret, excessive trust); the report separates discovery
 from use.
 
-### 8. Obsidian Analytics - Encrypted Exfiltration
+### 8. Trailline - Encrypted Exfiltration
 
 Teaches discovery, Base64, GPG, history, hex; no exfiltration or C2, so the
 title and T1041 are misleading.

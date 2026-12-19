@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: hargrove-fs01
+    hostname: trailline-fs01
     labels:
       ip_offset: "27"
     restart: unless-stopped

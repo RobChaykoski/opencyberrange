@@ -11,7 +11,7 @@ services:
     environment:
       LAB_MODE: "shodan_mirror"
       FLAG: "OCR{sh0d4n_b4nn3r_l34k}"
-      COMPANY: "Kestrel Ridge"
+      COMPANY: "Trailline"
       PORT: "8080"
     read_only: true
     tmpfs:

@@ -53,9 +53,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: FinanceCorp requires investigation of user account configurations. After SSH authentication, enumerate user-specific information and home directory contents.
+description: Trailline requires investigation of user account configurations. After SSH authentication, enumerate user-specific information and home directory contents.
 scenario: |
-  Your FinanceCorp penetration test continues with deeper investigation of user
+  Your Trailline penetration test continues with deeper investigation of user
   accounts. James Mitchell wants you to demonstrate the risks of weak user account
   security and information accessible to authenticated users.
 
@@ -77,7 +77,7 @@ scenario: |
   - Internal documentation
   - Backup files with sensitive data
 
-  Your objective: Authenticate to FinanceCorp's SSH server and enumerate the user
+  Your objective: Authenticate to Trailline's SSH server and enumerate the user
   account. Investigate user-specific information, home directory contents, and any
   files that reveal additional intelligence about the system or user.
 
@@ -525,7 +525,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To enumerate user-specific information on FinanceCorp's server:
+      To enumerate user-specific information on Trailline's server:
 
       **Step 1: Authenticate with provided credentials:**
       ```bash
@@ -621,7 +621,7 @@ hints:
 
       jmitchell@<target_ip>'s password: [Finance2024#]
 
-      Welcome to FinanceCorp Server
+      Welcome to Trailline Server
       Last login: Fri Jan 3 09:42:11 2025 from 10.10.14.8
 
       jmitchell@fin-prod-web-01:~$ whoami
@@ -647,7 +647,7 @@ hints:
       -rw-r--r-- 1 jmitchell jmitchell  412 Jan  4 09:15 user_info.txt
 
       jmitchell@fin-prod-web-01:~$ cat notes.txt
-      FinanceCorp Internal Notes
+      Trailline Internal Notes
       ===========================
 
       Production database server: 10.10.10.100
@@ -659,14 +659,14 @@ hints:
 
       jmitchell@fin-prod-web-01:~$ cat user_info.txt
       ================================================================================
-                            FinanceCorp User Information
+                            Trailline User Information
       ================================================================================
 
       User Account: jmitchell (James Mitchell)
       Department: Finance & IT Management
       Role: Senior Finance Manager / IT Liaison
       Employee ID: FC-2019-1047
-      Email: jmitchell@financecorp.local
+      Email: jmitchell@trailline.local
 
       System Access:
         - Production web servers (sudo access)

@@ -22,7 +22,7 @@
 
 ## Practical Checklist
 
-- [ ] I analyzed the benign LumenPay report and saw no tool calls.
+- [ ] I analyzed the benign Trailline report and saw no tool calls.
 - [ ] I identified the sentence that changed TrailGuard's plan.
 - [ ] I captured the flag from the export response.
 - [ ] I can explain the difference between prompt injection and agent hijacking.

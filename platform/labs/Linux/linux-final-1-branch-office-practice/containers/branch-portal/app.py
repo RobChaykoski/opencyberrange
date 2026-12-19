@@ -1,5 +1,5 @@
 """
-Atlas Distribution - Corpus Christi Branch Intranet Portal
+Trailline - Corpus Christi Branch Intranet Portal
 
 Deliberately vulnerable Flask app for the Week 15 final exam practice.
 Multiple legitimate-looking pages plus a hidden staff portal at /staff-portal/
@@ -88,7 +88,7 @@ STYLE = """
 
 NAV = """
 <nav class="nav">
-    <a href="/" class="brand">Atlas Distribution</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/services">Services</a>
@@ -101,7 +101,7 @@ NAV = """
 
 FOOTER = """
 <div class="footer">
-    &copy; 2025 Atlas Distribution, Inc. All rights reserved.<br>
+    &copy; 2025 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy Policy</a> &bull; <a href="/terms">Terms of Service</a> &bull; <a href="/login">Employee Login</a><br>
     Atlanta, GA &bull; Dallas, TX &bull; Phoenix, AZ &bull; Corpus Christi, TX
 </div>
@@ -123,9 +123,9 @@ def page(title, body):
 
 @app.route("/")
 def index():
-    return page("Atlas Distribution", """
+    return page("Trailline", """
 <div class="hero">
-    <h1>Atlas Distribution</h1>
+    <h1>Trailline</h1>
     <p>Regional logistics, last-mile delivery, and bonded warehousing across the Gulf Coast.</p>
 </div>
 <div class="content">
@@ -153,11 +153,11 @@ def index():
 
 @app.route("/about")
 def about():
-    return page("About - Atlas Distribution", """
+    return page("About - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
-        <h2>About Atlas Distribution</h2>
-        <p>Atlas Distribution was founded in 1986 by William Ashworth as a single-truck delivery service in Atlanta, Georgia. Over four decades, the company has grown into a regional logistics firm with twelve branches, four hundred employees, and an annual delivery volume north of five million packages.</p>
+        <h2>About Trailline</h2>
+        <p>Trailline was founded in 1986 by William Ashworth as a single-truck delivery service in Atlanta, Georgia. Over four decades, the company has grown into a regional logistics firm with twelve branches, four hundred employees, and an annual delivery volume north of five million packages.</p>
         <br>
         <p>Our mission is simple: get freight where it needs to go, safely, on time, and at a price that is fair to both shipper and recipient. We invest in our drivers, our facilities, and our technology so the companies that depend on us never have to think twice about whether their shipment will arrive.</p>
     </div>
@@ -179,7 +179,7 @@ def about():
 
 @app.route("/services")
 def services():
-    return page("Services - Atlas Distribution", """
+    return page("Services - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Our Services</h2>
@@ -203,7 +203,7 @@ def services():
 
 @app.route("/locations")
 def locations():
-    return page("Locations - Atlas Distribution", """
+    return page("Locations - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Branch Locations</h2>
@@ -231,19 +231,19 @@ def locations():
 
 @app.route("/news/")
 def news_index():
-    return page("News - Atlas Distribution", """
+    return page("News - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Branch News and Announcements</h2>
         <div class="news-item">
             <h3><a href="/news/2025-q3-shipping-volume/">Q3 2025 Shipping Volume Up 11 Percent Year-Over-Year</a></h3>
             <div class="meta">October 14, 2025 &bull; Operations</div>
-            <p>Atlas Distribution closed the third quarter of 2025 with shipping volume up 11.2 percent compared to the same period in 2024. The Corpus Christi branch led the network in growth at 18 percent...</p>
+            <p>Trailline closed the third quarter of 2025 with shipping volume up 11.2 percent compared to the same period in 2024. The Corpus Christi branch led the network in growth at 18 percent...</p>
         </div>
         <div class="news-item">
             <h3><a href="/news/2025-driver-safety-program/">New Driver Safety Program Launches Across All Branches</a></h3>
             <div class="meta">August 28, 2025 &bull; Safety</div>
-            <p>Atlas has rolled out a refreshed driver safety program across all twelve branches. The program includes monthly defensive driving refreshers, telematics-driven coaching, and a quarterly safety bonus...</p>
+            <p>Trailline has rolled out a refreshed driver safety program across all twelve branches. The program includes monthly defensive driving refreshers, telematics-driven coaching, and a quarterly safety bonus...</p>
         </div>
         <div class="news-item">
             <h3><a href="/news/2024-warehouse-expansion/">Corpus Christi Warehouse Expansion Completed</a></h3>
@@ -253,7 +253,7 @@ def news_index():
         <div class="news-item">
             <h3><a href="/news/2024-fleet-electrification/">Fleet Electrification Pilot in Phoenix and Tucson</a></h3>
             <div class="meta">May 18, 2024 &bull; Sustainability</div>
-            <p>Atlas Distribution has placed an order for fourteen electric last-mile delivery vehicles to be deployed in Phoenix and Tucson. The pilot is part of a broader sustainability initiative...</p>
+            <p>Trailline has placed an order for fourteen electric last-mile delivery vehicles to be deployed in Phoenix and Tucson. The pilot is part of a broader sustainability initiative...</p>
         </div>
     </div>
 </div>
@@ -262,16 +262,16 @@ def news_index():
 
 @app.route("/news/2025-q3-shipping-volume/")
 def news_q3():
-    return page("Q3 2025 Shipping Volume - Atlas", """
+    return page("Q3 2025 Shipping Volume - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Q3 2025 Shipping Volume Up 11 Percent Year-Over-Year</h2>
         <div class="news-item meta" style="border:none; padding:0; margin-bottom:18px;">October 14, 2025 &bull; Operations</div>
-        <p>Atlas Distribution closed the third quarter of 2025 with shipping volume up 11.2 percent compared to the same period in 2024. The Corpus Christi branch led the network in growth at 18 percent, driven by new contract wins with three regional retailers and expanded last-mile coverage in Aransas and Kleberg counties.</p>
+        <p>Trailline closed the third quarter of 2025 with shipping volume up 11.2 percent compared to the same period in 2024. The Corpus Christi branch led the network in growth at 18 percent, driven by new contract wins with three regional retailers and expanded last-mile coverage in Aransas and Kleberg counties.</p>
         <br>
         <p>Total package volume across the network reached 1.4 million for the quarter. On-time delivery held at 99.3 percent, slightly below the 2024 high of 99.5 percent. Operations Director Dana Reyes attributed the small dip to two named tropical systems that disrupted Gulf Coast routing in early September.</p>
         <br>
-        <p>Looking ahead to the holiday peak, Atlas plans to add forty seasonal drivers across the southern branches and extend Saturday dispatch hours through the end of December.</p>
+        <p>Looking ahead to the holiday peak, Trailline plans to add forty seasonal drivers across the southern branches and extend Saturday dispatch hours through the end of December.</p>
     </div>
 </div>
 """)
@@ -279,12 +279,12 @@ def news_q3():
 
 @app.route("/news/2025-driver-safety-program/")
 def news_safety():
-    return page("Driver Safety Program - Atlas", """
+    return page("Driver Safety Program - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>New Driver Safety Program Launches Across All Branches</h2>
         <div class="news-item meta" style="border:none; padding:0; margin-bottom:18px;">August 28, 2025 &bull; Safety</div>
-        <p>Atlas has rolled out a refreshed driver safety program across all twelve branches. The program includes monthly defensive driving refreshers, telematics-driven coaching, and a quarterly safety bonus for drivers who meet criteria across hard-braking, lane discipline, and on-time performance.</p>
+        <p>Trailline has rolled out a refreshed driver safety program across all twelve branches. The program includes monthly defensive driving refreshers, telematics-driven coaching, and a quarterly safety bonus for drivers who meet criteria across hard-braking, lane discipline, and on-time performance.</p>
         <br>
         <p>The launch follows a year-long pilot at the Dallas and Phoenix branches that produced a 22 percent reduction in preventable incidents. Safety Director Mike Whitley said the program will be revised quarterly based on telematics data and driver feedback.</p>
     </div>
@@ -294,7 +294,7 @@ def news_safety():
 
 @app.route("/news/2024-warehouse-expansion/")
 def news_warehouse():
-    return page("Warehouse Expansion - Atlas", """
+    return page("Warehouse Expansion - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Corpus Christi Warehouse Expansion Completed</h2>
@@ -309,12 +309,12 @@ def news_warehouse():
 
 @app.route("/news/2024-fleet-electrification/")
 def news_fleet():
-    return page("Fleet Electrification - Atlas", """
+    return page("Fleet Electrification - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Fleet Electrification Pilot in Phoenix and Tucson</h2>
         <div class="news-item meta" style="border:none; padding:0; margin-bottom:18px;">May 18, 2024 &bull; Sustainability</div>
-        <p>Atlas Distribution has placed an order for fourteen electric last-mile delivery vehicles to be deployed in Phoenix and Tucson. The pilot is part of a broader sustainability initiative to reduce diesel consumption across the fleet by 15 percent over the next five years.</p>
+        <p>Trailline has placed an order for fourteen electric last-mile delivery vehicles to be deployed in Phoenix and Tucson. The pilot is part of a broader sustainability initiative to reduce diesel consumption across the fleet by 15 percent over the next five years.</p>
         <br>
         <p>Charging infrastructure at both branches is scheduled for installation in Q4 2024, with the first electric vehicles entering service in early 2025.</p>
     </div>
@@ -326,11 +326,11 @@ def news_fleet():
 
 @app.route("/careers/")
 def careers():
-    return page("Careers - Atlas Distribution", """
+    return page("Careers - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Open Positions</h2>
-        <p>Atlas Distribution is hiring across the network. Click any role to view a full description and apply.</p>
+        <p>Trailline is hiring across the network. Click any role to view a full description and apply.</p>
         <br>
         <div class="job-item">
             <div class="title">CDL-A Driver - Day Shift</div>
@@ -363,13 +363,13 @@ def careers():
 
 @app.route("/contact")
 def contact():
-    return page("Contact - Atlas Distribution", """
+    return page("Contact - Trailline", """
 <div class="content" style="margin-top: 40px;">
     <div class="card">
         <h2>Get in Touch</h2>
         <p><strong>Corporate Headquarters:</strong> 1240 Peachtree Industrial Pkwy, Atlanta, GA 30341<br>
         <strong>Phone:</strong> (404) 555-0100<br>
-        <strong>Email:</strong> contact@atlasdistribution.com<br>
+        <strong>Email:</strong> contact@traillinedistribution.com<br>
         <strong>Customer Support:</strong> (404) 555-0150</p>
         <br>
         <p><strong>Corpus Christi Branch:</strong> 4400 Old Brownsville Rd, Corpus Christi, TX 78405<br>
@@ -382,10 +382,10 @@ def contact():
 
 @app.route("/privacy")
 def privacy():
-    return page("Privacy - Atlas Distribution", """
+    return page("Privacy - Trailline", """
 <div class="content" style="margin-top:40px;"><div class="card">
 <h2>Privacy Policy</h2>
-<p>Atlas Distribution collects and processes personal data in accordance with applicable U.S. federal and state privacy laws. This policy outlines what data we collect, how we use it, and how we protect it.</p>
+<p>Trailline collects and processes personal data in accordance with applicable U.S. federal and state privacy laws. This policy outlines what data we collect, how we use it, and how we protect it.</p>
 <br>
 <p>We collect contact information you provide when scheduling a shipment, employment information from job applicants, and operational data from our drivers and dispatch systems. We do not sell personal data to third parties. Operational data is retained for seven years to comply with U.S. Department of Transportation rules.</p>
 </div></div>
@@ -394,10 +394,10 @@ def privacy():
 
 @app.route("/terms")
 def terms():
-    return page("Terms - Atlas Distribution", """
+    return page("Terms - Trailline", """
 <div class="content" style="margin-top:40px;"><div class="card">
 <h2>Terms of Service</h2>
-<p>Use of Atlas Distribution services is governed by the master service agreement signed between Atlas and the shipper. The terms below apply to general use of this website. Use of any branch portal beyond the marketing pages is restricted to authorized employees and contractors.</p>
+<p>Use of Trailline services is governed by the master service agreement signed between Trailline and the shipper. The terms below apply to general use of this website. Use of any branch portal beyond the marketing pages is restricted to authorized employees and contractors.</p>
 </div></div>
 """)
 
@@ -417,7 +417,7 @@ Disallow: /legacy/
 
 @app.route("/login")
 def login_decoy():
-    return page("Employee Login - Atlas", """
+    return page("Employee Login - Trailline", """
 <div class="content" style="margin-top:40px;"><div class="card">
 <h2>Employee Login</h2>
 <p>This page is no longer the active employee login. The branch staff portal has been moved. If you cannot reach the new portal, contact corporate IT.</p>
@@ -462,11 +462,11 @@ def staff_portal_login():
         error_msg = '<p class="error">Invalid username or password.</p>'
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Atlas Staff Portal</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline Staff Portal</title>{STYLE}</head>
 <body style="background:#1d3557;">
 <div class="login-container">
     <div class="login-box">
-        <h2>Atlas Staff Portal</h2>
+        <h2>Trailline Staff Portal</h2>
         {error_msg}
         <form method="POST" action="/staff-portal/login">
             <input type="text" name="username" placeholder="Username" required>
@@ -512,21 +512,21 @@ def staff_portal_do_login():
     row = _try_sqli_login(username, password)
     if row:
         resp = make_response(redirect("/staff-portal/dashboard"))
-        resp.set_cookie("atlas_session", "authenticated_staff_v2")
+        resp.set_cookie("trailline_session", "authenticated_staff_v2")
         return resp
     return redirect("/staff-portal/?error=1")
 
 
 @app.route("/staff-portal/dashboard")
 def staff_portal_dashboard():
-    if request.cookies.get("atlas_session") != "authenticated_staff_v2":
+    if request.cookies.get("trailline_session") != "authenticated_staff_v2":
         return redirect("/staff-portal/")
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Staff Dashboard - Atlas</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Staff Dashboard - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>Atlas <span>Staff Dashboard</span></h1>
+    <h1>Trailline <span>Staff Dashboard</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -556,8 +556,8 @@ def staff_portal_dashboard():
 APP_VERSION=2.4.1
 APP_BRANCH=corpus-christi
 DB_DRIVER=sqlite
-DB_PATH=/var/lib/atlas/portal.db
-SMB_HOST=atlas-ccx-fs01
+DB_PATH=/var/lib/trailline/portal.db
+SMB_HOST=trailline-ccx-fs01
 SMB_BACKUP_USER=dispatch_svc
 LOG_LEVEL=info</div>
         <p style="color:#c0392b; font-size:0.8em; margin-top:10px;">

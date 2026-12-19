@@ -8,7 +8,7 @@
 
 ## Scenario
 
-Dana Reeves at TechStart Inc is impressed with your enumeration work so far, but she wants deeper detail. Basic version detection tells you *what* is running; NSE scripts tell you *how* it is configured. Your task is to use Nmap Scripting Engine (NSE) scripts against an SSH server to enumerate its host keys, supported authentication methods, and encryption algorithms. One of the script outputs contains a hidden flag, proving that automated deep enumeration can surface information invisible to basic scans.
+Dana Reeves at Trailline is impressed with your enumeration work so far, but she wants deeper detail. Basic version detection tells you *what* is running; NSE scripts tell you *how* it is configured. Your task is to use Nmap Scripting Engine (NSE) scripts against an SSH server to enumerate its host keys, supported authentication methods, and encryption algorithms. One of the script outputs contains a hidden flag, proving that automated deep enumeration can surface information invisible to basic scans.
 
 ## Your Objectives
 

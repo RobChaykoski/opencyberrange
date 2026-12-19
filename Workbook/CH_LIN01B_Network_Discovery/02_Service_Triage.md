@@ -1,4 +1,4 @@
-# Vanguard Logistics - Service Triage
+# Trailline - Service Triage
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `linux-1-8-service-triage/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Vanguard Logistics - Service Triage** in the platform
+- [ ] Launched **Trailline - Service Triage** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **40 minutes** · Difficulty: **beginner**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Vanguard Logistics, a mid-size freight and warehousing company based in
+Trailline, a mid-size freight and warehousing company based in
 Charlotte, North Carolina, has contracted your security team for a targeted
 assessment of their DMZ. The engagement scope covers three hosts on the same
 subnet.
@@ -33,7 +33,7 @@ figure out which one it is and document every service running on it. The
 decoys should look convincing but won't have any of our company branding or
 real data."
 
-Scan all three hosts, identify the genuine Vanguard Logistics server by
+Scan all three hosts, identify the genuine Trailline server by
 correlating service banners and page content, then interact with its services
 to extract three security tokens. Combine them into the flag format
 OCR{token1_token2_token3}.
@@ -93,10 +93,10 @@ nmap -sn <target> 2>&1 | grep -c 'Host is up'
 
 Expected: `1`
 
-**Target-charlie web page contains Vanguard**
+**Target-charlie web page contains Trailline**
 
 ```bash
-curl -s http://<target>/ | grep -q 'Vanguard' && echo yes
+curl -s http://<target>/ | grep -q 'Trailline' && echo yes
 ```
 
 Expected: `yes`
@@ -140,7 +140,7 @@ Expected: `OCR{`
 
 Start by scanning all three hosts with nmap -sV to compare service
 banners. Look for which host has web content that mentions the company
-name "Vanguard Logistics" - the decoys serve generic pages.
+name "Trailline" - the decoys serve generic pages.
 
 </details>
 

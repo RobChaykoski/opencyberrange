@@ -55,17 +55,17 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Test for command-execution and file-read capability on FinanceCorp's database server. The service is MySQL 8.0, so the lab uses MySQL's LOAD_FILE() as the equivalent of MS-SQL's xp_cmdshell.
+description: Test for command-execution and file-read capability on Trailline's database server. The service is MySQL 8.0, so the lab uses MySQL's LOAD_FILE() as the equivalent of MS-SQL's xp_cmdshell.
 scenario: |
-  Your database access testing for FinanceCorp has revealed SQL query execution 
+  Your database access testing for Trailline has revealed SQL query execution 
   capabilities. James Mitchell is particularly concerned about command execution 
   through the database, as this could provide system-level access.
   
   The xp_cmdshell stored procedure allows SQL Server to execute operating system 
-  commands, which is a significant security risk if enabled. FinanceCorp needs to 
+  commands, which is a significant security risk if enabled. Trailline needs to 
   understand if this functionality is available and could be exploited.
   
-  Your objective: Test for xp_cmdshell functionality on FinanceCorp's MS-SQL server. 
+  Your objective: Test for xp_cmdshell functionality on Trailline's MS-SQL server. 
   If available, enable and use it to demonstrate command execution capabilities and 
   assess the security risk.
 

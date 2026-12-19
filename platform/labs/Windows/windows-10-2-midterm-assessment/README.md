@@ -1,4 +1,4 @@
-# Pinnacle Legal Group Security Assessment
+# Trailline Security Assessment
 
 ## Overview
 Midterm assessment covering multi-host network enumeration. Students discover three machines on their subnet, enumerate services on each, and collect three flag parts from different protocols and techniques.

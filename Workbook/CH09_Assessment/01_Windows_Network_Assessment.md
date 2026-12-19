@@ -6,7 +6,7 @@ Chapters 1 through 8 taught you to scan, enumerate, and attack individual servic
 
 ## Scenario
 
-You are conducting the final phase of a penetration test for FinanceCorp. The engagement lead, James Mitchell, wants a thorough network assessment of a Windows server that combines all the techniques you have learned. Your goal is to identify every exposed service, enumerate access controls, and demonstrate data extraction from any misconfigured service. No credentials have been provided; everything you find must come from anonymous or guest-level access.
+You are conducting the final phase of a penetration test for Trailline. The engagement lead, James Mitchell, wants a thorough network assessment of a Windows server that combines all the techniques you have learned. Your goal is to identify every exposed service, enumerate access controls, and demonstrate data extraction from any misconfigured service. No credentials have been provided; everything you find must come from anonymous or guest-level access.
 
 ## Your Objectives
 
@@ -227,7 +227,7 @@ In a professional assessment, each of these findings would be documented separat
 
     Discovering sensitive data on both SMB and HTTP demonstrates that the target has multiple unauthenticated access paths. The SMB finding shows a file-sharing misconfiguration, while the HTTP finding shows a web server misconfiguration. Together, they prove that the target lacks a consistent access control policy; the problem is systemic, not isolated to one service.
 
-**3. Based on your findings, what would you recommend to FinanceCorp?**
+**3. Based on your findings, what would you recommend to Trailline?**
 
 ??? note "Reveal Answer"
 

@@ -49,14 +49,14 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: You're conducting a penetration test for TechStart Inc. Your initial scan has identified a web server. Begin reconnaissance to map the attack surface.
+description: You're conducting a penetration test for Trailline. Your initial scan has identified a web server. Begin reconnaissance to map the attack surface.
 scenario: |
-  You're a freelance penetration tester hired by TechStart Inc., a rapidly growing 
+  You're a freelance penetration tester hired by Trailline, a rapidly growing 
   tech startup preparing to launch their new web application. Your contact, Sarah Chen 
   (CTO), has heard rumors from their development team about exposed directories and 
   wants a comprehensive security assessment before the public launch.
   
-  Your initial briefing indicates the application is hosted at recon.lab. TechStart 
+  Your initial briefing indicates the application is hosted at recon.lab. Trailline 
   wants to understand what information is publicly accessible and what attack surface 
   exists. They're particularly concerned about information disclosure.
   
@@ -94,7 +94,7 @@ hints:
       - Configuration files: `/config`, `.env`, `web.config`
       - Development resources: `/dev`, `/test`, `/staging`
 
-      Your goal is to systematically discover all publicly accessible directories on the TechStart web server.
+      Your goal is to systematically discover all publicly accessible directories on the Trailline web server.
     unlock_after_minutes: 0
 
   - text: |
@@ -138,7 +138,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To enumerate directories on the TechStart web server:
+      To enumerate directories on the Trailline web server:
 
       ```bash
       gobuster dir -u http://recon.lab -w /usr/share/wordlists/dirb/common.txt

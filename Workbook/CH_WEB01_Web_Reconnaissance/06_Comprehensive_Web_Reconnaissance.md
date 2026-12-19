@@ -8,9 +8,9 @@
 
 ## Scenario
 
-You are completing the reconnaissance phase of your penetration test for TechStart Inc. **Sarah Chen** has requested a comprehensive security assessment report that combines all the techniques you have used: directory enumeration, technology identification, HTTP method testing, header analysis, and subdomain discovery.
+You are completing the reconnaissance phase of your penetration test for Trailline. **Sarah Chen** has requested a comprehensive security assessment report that combines all the techniques you have used: directory enumeration, technology identification, HTTP method testing, header analysis, and subdomain discovery.
 
-The target application is accessible at `target.lab`. TechStart needs this information to prioritise their security improvements before launch. Your report will form the foundation for the next phase of the engagement.
+The target application is accessible at `target.lab`. Trailline needs this information to prioritise their security improvements before launch. Your report will form the foundation for the next phase of the engagement.
 
 The capstone lab for the chapter pulls everything together. You will not learn a new tool. Instead, you will apply everything you have learned in a systematic workflow where each technique's findings lead to the next step.
 

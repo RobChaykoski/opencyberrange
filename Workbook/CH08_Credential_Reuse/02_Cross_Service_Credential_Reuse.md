@@ -14,7 +14,7 @@ Ensure the following tools are available in your RangeBox desktop:
 
 ## Scenario
 
-You are continuing the FinanceCorp penetration test from Exercise 8.1. James Mitchell wants to know whether the SMB credentials discovered earlier; `admin:password123`: grant access to other services on the same host. The target server runs three services: SMB on port 445, RDP on port 3389, and SSH on port 22. If the same credentials work across multiple services, the organization faces a significantly higher risk of lateral movement.
+You are continuing the Trailline penetration test from Exercise 8.1. James Mitchell wants to know whether the SMB credentials discovered earlier; `admin:password123`: grant access to other services on the same host. The target server runs three services: SMB on port 445, RDP on port 3389, and SSH on port 22. If the same credentials work across multiple services, the organization faces a significantly higher risk of lateral movement.
 
 Your task is to verify the credentials against each service, document which services accept them, and retrieve a flag stored on the target filesystem.
 
@@ -196,7 +196,7 @@ Document all credential testing results and the services that accepted the crede
 
 The credential pair `admin:password123` granted access to three separate services on the same host: SMB, RDP, and SSH. Each service provides a different type of access; file shares, graphical desktop, and command-line shell; and each represents a distinct attack path an adversary could exploit.
 
-Cross-service credential reuse amplifies the impact of a single compromised credential. An attacker who discovers one valid login can pivot across protocols, choosing the most effective channel for data exfiltration, persistence, or privilege escalation. The finding demonstrates that FinanceCorp lacks per-service credential segmentation and that password reuse is a systemic issue.
+Cross-service credential reuse amplifies the impact of a single compromised credential. An attacker who discovers one valid login can pivot across protocols, choosing the most effective channel for data exfiltration, persistence, or privilege escalation. The finding demonstrates that Trailline lacks per-service credential segmentation and that password reuse is a systemic issue.
 
 ### Step 8: Find and Submit the Flag
 
@@ -220,11 +220,11 @@ Work through each question to deepen your understanding of cross-service credent
 
     CME provides a unified command-line interface for testing credentials against multiple protocols without switching between protocol-specific tools. A penetration tester can validate one credential pair across SMB, RDP, SSH, and other services using consistent syntax. CME also supports batch testing with username and password lists, making it efficient for large-scale credential audits across entire network ranges.
 
-**3. What remediation steps would you recommend to FinanceCorp?**
+**3. What remediation steps would you recommend to Trailline?**
 
 ??? note "Reveal Answer"
 
-    The primary recommendation is to enforce unique passwords for each service and user account. FinanceCorp should deploy a centralized identity provider with MFA to prevent password reuse from granting cross-service access. Service accounts should follow the principle of least privilege, with each account scoped to the minimum services required. Regular credential audits and password rotation policies reduce the window of exposure when a credential is compromised.
+    The primary recommendation is to enforce unique passwords for each service and user account. Trailline should deploy a centralized identity provider with MFA to prevent password reuse from granting cross-service access. Service accounts should follow the principle of least privilege, with each account scoped to the minimum services required. Regular credential audits and password rotation policies reduce the window of exposure when a credential is compromised.
 
 ---
 

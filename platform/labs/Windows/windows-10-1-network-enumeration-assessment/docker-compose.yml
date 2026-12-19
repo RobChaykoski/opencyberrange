@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webportal
       dockerfile: Dockerfile
-    hostname: financecorp-web
+    hostname: trailline-web
     labels:
       ip_offset: "10"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/fileserver
       dockerfile: Dockerfile
-    hostname: financecorp-fs
+    hostname: trailline-fs
     labels:
       ip_offset: "20"
     restart: unless-stopped
@@ -27,7 +27,7 @@ services:
     build:
       context: ./containers/dc
       dockerfile: Dockerfile
-    hostname: financecorp-dc
+    hostname: trailline-dc
     labels:
       ip_offset: "30"
     restart: unless-stopped

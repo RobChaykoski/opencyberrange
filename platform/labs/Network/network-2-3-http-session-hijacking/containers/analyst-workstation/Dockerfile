@@ -23,7 +23,7 @@ RUN pip3 install scapy
 
 # Create analyst user
 RUN useradd -m -s /bin/bash analyst && \
-    echo 'analyst:MediCare2024#' | chpasswd && \
+    echo 'analyst:Trailline2024#' | chpasswd && \
     usermod -aG sudo analyst
 
 # Create captures directory
@@ -48,7 +48,7 @@ RUN echo '#!/bin/bash\n\
 # Only show welcome message for interactive shells (not SCP/SFTP)\n\
 if [ -t 0 ]; then\n\
     echo "================================================================="\n\
-    echo "  MediCare Health Systems - Network Analysis Station"\n\
+    echo "  Trailline - Network Analysis Station"\n\
     echo "================================================================="\n\
     echo ""\n\
     echo "Welcome, Security Analyst!"\n\

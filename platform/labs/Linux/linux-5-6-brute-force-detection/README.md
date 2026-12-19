@@ -1,4 +1,4 @@
-# Aegis Security Corp: Brute Force Detection
+# Trailline: Brute Force Detection
 
 ## Overview
 
@@ -17,7 +17,7 @@ This lab focuses on **brute-force detection**: identifying high-frequency login 
        │                                              Student SSHs here
        │          Recon GET requests                  ┌──────────────┐
        └─────────────────────────────────────────▶   │    target    │
-                  (AegisCracker User-Agent)           │ (web portal) │
+                  (TraillineCracker User-Agent)           │ (web portal) │
                                                       └──────────────┘
                                                        Student SSHs here
                                                        to check access logs
@@ -96,8 +96,8 @@ jq -r 'select(.alert != null) | select(.alert.signature_id == 1000001) | .payloa
 ssh webadmin@<target_ip>
 # Password: A3g1s_Adm1n#
 
-grep "AegisCracker" /var/log/nginx/access.log | head -1
-# Look for User-Agent: AegisCracker/bl0ck
+grep "TraillineCracker" /var/log/nginx/access.log | head -1
+# Look for User-Agent: TraillineCracker/bl0ck
 # Part 3: bl0ck
 ```
 

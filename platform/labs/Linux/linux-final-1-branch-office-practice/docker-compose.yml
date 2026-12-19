@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/branch-fs
       dockerfile: Dockerfile
-    hostname: atlas-ccx-fs01
+    hostname: trailline-ccx-fs01
     labels:
       ip_offset: "10"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/branch-portal
       dockerfile: Dockerfile
-    hostname: atlas-ccx-portal
+    hostname: trailline-ccx-portal
     labels:
       ip_offset: "11"
     restart: unless-stopped

@@ -1,4 +1,4 @@
-# NovaTech Solutions: Hidden Login Discovery
+# Trailline: Hidden Login Discovery
 
 ## Overview
 
@@ -64,7 +64,7 @@ curl -s http://<webapp_ip>/staff-portal/ | grep '<!--'
 
 HTML comment reveals:
 ```html
-<!-- NovaTech Staff Portal v2.1 | Build: h1dd3n-a7f2 | Deployed: 2024-09-15 staging-3 -->
+<!-- Trailline Staff Portal v2.1 | Build: h1dd3n-a7f2 | Deployed: 2024-09-15 staging-3 -->
 ```
 
 **Token 1:** `h1dd3n`
@@ -73,7 +73,7 @@ HTML comment reveals:
 
 ```bash
 curl -s -c cookies.txt -X POST http://<webapp_ip>/staff-portal/login \
-    -d 'username=admin&password=NovaTech2024#' -L
+    -d 'username=admin&password=Trailline2024#' -L
 ```
 
 The dashboard displays system status including:
@@ -88,17 +88,17 @@ The dashboard displays system status including:
 
 The dashboard's "Application Configuration" panel shows:
 ```
-DB_HOST=novatech-db
+DB_HOST=trailline-db
 DB_PORT=3306
-DB_NAME=novatech
-DB_USER=novatech_app
+DB_NAME=trailline
+DB_USER=trailline_app
 DB_PASS=Pr0d_DB_2024#
 ```
 
 ### Step 6: Connect to MySQL
 
 ```bash
-mysql -h <dbserver_ip> -u novatech_app -p'Pr0d_DB_2024#' novatech \
+mysql -h <dbserver_ip> -u trailline_app -p'Pr0d_DB_2024#' trailline \
     -e "SELECT * FROM audit_tokens"
 ```
 
@@ -129,7 +129,7 @@ Output:
 - **Not reading HTML source.** Token 1 is in an HTML comment; it's invisible in the rendered page. Always view source.
 - **Trying complex passwords.** The default credentials follow a simple pattern: `admin` / `CompanyName` + year + `!`
 - **Ignoring the config panel.** The leaked DB credentials on the dashboard are the key to accessing the database server.
-- **Trying to connect to MySQL with root.** Use the application credentials (`novatech_app`), not root.
+- **Trying to connect to MySQL with root.** Use the application credentials (`trailline_app`), not root.
 
 ## Technical Details
 

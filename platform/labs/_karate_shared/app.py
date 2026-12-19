@@ -24,11 +24,11 @@ from urllib.parse import parse_qs, urlparse
 
 MODE = os.environ.get("LAB_MODE", "first_test")
 FLAG = os.environ.get("FLAG", "OCR{karate_flag_not_set}")
-COMPANY = os.environ.get("COMPANY", "Northwind Training API")
+COMPANY = os.environ.get("COMPANY", "Trailline API")
 PORT = int(os.environ.get("PORT", "8080"))
 DEMO_USER = os.environ.get("DEMO_USER", "analyst")
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "karate-demo-2026")
-DEMO_TOKEN = os.environ.get("DEMO_TOKEN", "northwind-karate-demo-token")
+DEMO_TOKEN = os.environ.get("DEMO_TOKEN", "trailline-karate-demo-token")
 
 JOBS = [
     {
@@ -79,7 +79,7 @@ def home() -> str:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "NorthwindTrainingAPI/1.0"
+    server_version = "TraillineTrainingAPI/1.0"
     sys_version = ""
 
     def log_message(self, fmt: str, *args) -> None:  # noqa: A003

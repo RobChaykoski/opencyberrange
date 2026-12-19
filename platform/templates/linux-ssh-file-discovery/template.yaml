@@ -90,7 +90,7 @@ cosmetic_schema:
       type: "string"
       label: "Company Name"
       description: "Organization name used in the scenario narrative"
-      default: "Example Corp"
+      default: "Trailline"
       minLength: 3
       maxLength: 100
     persona:
@@ -111,7 +111,7 @@ cosmetic_schema:
       label: "Scenario Narrative"
       description: "Student-facing scenario rendered in the workbook intro"
       default: >
-        Your assessment of Example Corp continues with file system exploration.
+        Your assessment of Trailline continues with file system exploration.
         After gaining SSH access, enumerate the host beyond the home directory
         and recover the secret left behind in a web backup file.
       minLength: 50

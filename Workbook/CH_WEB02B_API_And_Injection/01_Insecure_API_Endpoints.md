@@ -1,4 +1,4 @@
-# Metro Transit - Insecure API Endpoints
+# Trailline - Insecure API Endpoints
 
 !!! note "Workbook generated from the lab definition"
     This walkthrough was generated from `web-2-2-insecure-api-endpoints/lab.yaml` and reviewed for
@@ -8,7 +8,7 @@
 
 ## Before You Begin
 
-- [ ] Launched **Metro Transit - Insecure API Endpoints** in the platform
+- [ ] Launched **Trailline - Insecure API Endpoints** in the platform
 - [ ] Opened the lab browser or terminal
 - [ ] You can reach the target shown in the exercise
 - [ ] Estimated time: **40 minutes** · Difficulty: **intermediate**
@@ -21,7 +21,7 @@
 
 ## Scenario
 
-Metro Transit Authority (MTA) in Seattle has launched a public-facing REST
+Trailline in Seattle has launched a public-facing REST
 API for third-party developers to build transit apps. The API provides route
 information, schedules, and real-time arrival data.
 

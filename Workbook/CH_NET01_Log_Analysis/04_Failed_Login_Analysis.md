@@ -6,7 +6,7 @@ Exercise 1.4 is the final lab in Chapter N1. In Exercise 1.1 you analyzed firewa
 
 ## Scenario
 
-MediCare's CISO received automated alerts about an excessive number of failed SSH login attempts on a critical server. A small number of failed logins is normal; users occasionally mistype passwords or forget credentials after a vacation. However, the volume flagged by the alerting system suggests something far more deliberate. Your task is to analyze the authentication logs, determine whether this activity constitutes a brute-force attack, and document the evidence.
+Trailline's CISO received automated alerts about an excessive number of failed SSH login attempts on a critical server. A small number of failed logins is normal; users occasionally mistype passwords or forget credentials after a vacation. However, the volume flagged by the alerting system suggests something far more deliberate. Your task is to analyze the authentication logs, determine whether this activity constitutes a brute-force attack, and document the evidence.
 
 ## Your Objectives
 
@@ -34,7 +34,7 @@ A normal user's log signature is zero to two failures from an internal IP addres
 
 ### Step 1: Launch the Exercise
 
-Start the lab environment and note the target IP address displayed on the launch page. You will use this IP to download the authentication log file. The target machine is hosting the auth log from MediCare's SSH server on a web server so you can retrieve it for analysis.
+Start the lab environment and note the target IP address displayed on the launch page. You will use this IP to download the authentication log file. The target machine is hosting the auth log from Trailline's SSH server on a web server so you can retrieve it for analysis.
 
 ### Step 2: Download the Auth Log
 
@@ -57,9 +57,9 @@ Start the lab environment and note the target IP address displayed on the launch
 Each line follows the standard sshd log format:
 
 ```
-Jan 15 08:15:23 medicare-ssh sshd[12345]: Accepted password for jthompson from 10.50.1.15 port 54321 ssh2
-Jan 15 11:23:45 medicare-ssh sshd[23456]: Failed password for admin from 185.220.101.77 port 49152 ssh2
-Jan 15 11:23:52 medicare-ssh sshd[23457]: Failed password for invalid user root from 185.220.101.77 port 49153 ssh2
+Jan 15 08:15:23 trailline-ssh sshd[12345]: Accepted password for jthompson from 10.50.1.15 port 54321 ssh2
+Jan 15 11:23:45 trailline-ssh sshd[23456]: Failed password for admin from 185.220.101.77 port 49152 ssh2
+Jan 15 11:23:52 trailline-ssh sshd[23457]: Failed password for invalid user root from 185.220.101.77 port 49153 ssh2
 ```
 
 The important fields in each line are:
@@ -67,7 +67,7 @@ The important fields in each line are:
 | Field | Example | Description |
 |---|---|---|
 | Timestamp | `Jan 15 11:23:45` | Date and time of the attempt. |
-| Hostname | `medicare-ssh` | The server that recorded the event. |
+| Hostname | `trailline-ssh` | The server that recorded the event. |
 | Result | `Failed password` | Whether the login succeeded or failed. |
 | Username | `admin` | The account name the user or attacker tried. |
 | Source IP | `185.220.101.77` | The IP address the attempt came from. |

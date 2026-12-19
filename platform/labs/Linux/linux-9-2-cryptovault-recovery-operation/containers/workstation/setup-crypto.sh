@@ -9,7 +9,7 @@ RECOVERY_DIR="/opt/recovery"
 
 # ── Create the real audit report (to be encrypted with openssl) ──────────
 AUDIT_REPORT=$(cat <<'REPORT'
-CryptoVault Solutions | Internal Security Audit Report
+Trailline | Internal Security Audit Report
 =======================================================
 Audit ID: CVS-AUDIT-2025-Q4
 Auditor: Marcus Webb, Senior Consultant
@@ -18,7 +18,7 @@ Classification: CONFIDENTIAL
 
 Executive Summary:
 This report documents findings from the Q4 internal security audit of
-CryptoVault Solutions' infrastructure and processes. The audit covered
+Trailline's infrastructure and processes. The audit covered
 network security, access controls, data protection, and incident response
 procedures.
 
@@ -53,7 +53,7 @@ REPORT
 
 # Encrypt the audit report with the company-standard passphrase
 echo "$AUDIT_REPORT" | openssl enc -aes-256-cbc -pbkdf2 \
-    -pass pass:CryptoVault-EMP-4471-2025 \
+    -pass pass:Trailline-EMP-4471-2025 \
     -out "${MWEBB_HOME}/audit_backup.enc"
 
 # ── Create decoy encrypted files (GPG: truly uncrackable) ──────────────

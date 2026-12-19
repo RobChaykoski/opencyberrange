@@ -1,4 +1,4 @@
-title: Titan Global Industries - Black Box CTF
+title: Trailline - Black Box CTF
 category: assessment
 difficulty: advanced
 estimated_time: 120
@@ -21,7 +21,7 @@ learning_concepts:
   - "security assessment"
   - "evidence collection"
   - "reporting"
-  - "titan global industries - black box ctf"
+  - "trailline global industries - black box ctf"
   - "discover and exploit a sql injection vulnerability"
 competency_tags:
   - "assessment.black_box_ctf"
@@ -54,7 +54,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "Conduct a black box penetration test against Titan Global Industries. No scenario brief - find all flags across four servers using SQL injection, credential pivoting, privilege escalation, and traffic analysis."
+description: "Conduct a black box penetration test against Trailline. No scenario brief - find all flags across four servers using SQL injection, credential pivoting, privilege escalation, and traffic analysis."
 
 randomize_ip_offsets: true
 visibility: course
@@ -62,7 +62,7 @@ week: 15
 flag: "OCR{t1t4n_bl4ck_b0x_pwn}"
 
 scenario: |
-  Titan Global Industries has contracted your red team for a black box assessment
+  Trailline has contracted your red team for a black box assessment
   of their internal infrastructure. You have been given no documentation, no
   architecture diagrams, and no credentials. Four servers are in scope.
 
@@ -95,7 +95,7 @@ hints:
       using creds in project_notes.txt. Token 2 in /home/sysadmin/marker.txt.
       Check sysadmin's .ssh/config for charlie creds.
       server-charlie: SUID find binary - use find /root -name flag.txt -exec cat {} ;
-      After privesc, check /opt/titan/credentials.txt for delta creds.
+      After privesc, check /opt/trailline/credentials.txt for delta creds.
       server-delta: Use tshark or strings on the PCAP to find the token.
     unlock_after_minutes: 70
 
@@ -159,7 +159,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to titan global industries - black box ctf and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline global industries - black box ctf and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SQL injection on server-alpha extracts token 1"
@@ -188,7 +188,7 @@ test:
       timeout: 15
 
     - name: "Read analyst credentials from server-charlie"
-      command: "sshpass -p 'T1t4n_0ps_2024#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null operator@{target.server-charlie} 'find /opt/titan -name credentials.txt -exec cat {} \\;' 2>&1 | grep -o 'T1t4n_4n4lyst#'"
+      command: "sshpass -p 'T1t4n_0ps_2024#' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null operator@{target.server-charlie} 'find /opt/trailline -name credentials.txt -exec cat {} \\;' 2>&1 | grep -o 'T1t4n_4n4lyst#'"
       expect: "T1t4n_4n4lyst#"
       timeout: 15
 

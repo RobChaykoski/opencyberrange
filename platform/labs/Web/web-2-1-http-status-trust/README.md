@@ -1,4 +1,4 @@
-# Northwind API Gateway - Status Code Trust
+# Trailline - Status Code Trust
 
 A short web lab about the difference between routing and authorization.
 

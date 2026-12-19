@@ -177,7 +177,7 @@ def _console_html(events: list[dict]) -> str:
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Northwind Freight - Canary Console</title>
+  <title>Trailline - Canary Console</title>
   <style>
     body {{ font-family: system-ui, -apple-system, Segoe UI, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }}
     main {{ max-width: 1180px; margin: 2rem auto; padding: 0 1rem 3rem; }}
@@ -196,7 +196,7 @@ def _console_html(events: list[dict]) -> str:
 </head>
 <body>
   <main>
-    <h1>Northwind Freight canary console</h1>
+    <h1>Trailline canary console</h1>
     <p class="meta">Token <code>{html.escape(CANARY_LABEL)}</code> &middot; in-memory synthetic events &middot; no external service</p>
     {flag_box}
     <table>
@@ -221,7 +221,7 @@ def _console_html(events: list[dict]) -> str:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "NorthwindCanary/1.0"
+    server_version = "TraillineCanary/1.0"
 
     def _send(self, status: int, body: bytes, content_type: str) -> None:
         self.send_response(status)

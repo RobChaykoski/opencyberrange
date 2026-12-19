@@ -12,7 +12,7 @@ If RangeBox is not connected, confirm the lab is **Running** and reopen or recon
 
 ## Scenario
 
-MediCare Regional Hospital's firewall has been generating alerts about an unusual volume of denied connections over the past 24 hours. The security operations center has flagged the activity for investigation. As a security analyst on the team, you need to pull the firewall logs, analyze the connection data, and determine whether a port scan is in progress. If it is, you must identify the source IP responsible.
+Trailline's firewall has been generating alerts about an unusual volume of denied connections over the past 24 hours. The security operations center has flagged the activity for investigation. As a security analyst on the team, you need to pull the firewall logs, analyze the connection data, and determine whether a port scan is in progress. If it is, you must identify the source IP responsible.
 
 ## Your Objectives
 

@@ -1,5 +1,5 @@
 """
-Vertex Healthcare. Patient Portal Web Application
+Trailline. Patient Portal Web Application
 
 A deliberately vulnerable Flask application for the SQL Injection to Shell lab.
 The login form uses string formatting for SQL queries (NOT parameterized),
@@ -13,10 +13,10 @@ from flask import Flask, make_response, redirect, request
 
 app = Flask(__name__)
 
-DB_HOST = "vertex-db"
+DB_HOST = "trailline-db"
 DB_USER = "vtx_app"
 DB_PASS = "Vtx_App_2024#"
-DB_NAME = "vertex_portal"
+DB_NAME = "trailline_portal"
 
 
 def get_db():
@@ -88,7 +88,7 @@ STYLE = """
 
 NAV = """
 <nav class="nav">
-    <a href="/" class="brand">Vertex Healthcare</a>
+    <a href="/" class="brand">Trailline</a>
     <a href="/">Home</a>
     <a href="/about">About</a>
     <a href="/services">Services</a>
@@ -98,7 +98,7 @@ NAV = """
 
 FOOTER = """
 <div class="footer">
-    &copy; 2025 Vertex Healthcare, Inc. All rights reserved.<br>
+    &copy; 2025 Trailline, Inc. All rights reserved.<br>
     <a href="/privacy">Privacy Policy</a> &bull; <a href="/terms">Terms of Service</a><br>
     Denver, CO &bull; Phoenix, AZ &bull; Salt Lake City, UT
 </div>
@@ -113,11 +113,11 @@ FOOTER = """
 def index():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Vertex Healthcare</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="hero">
-    <h1>Vertex Healthcare</h1>
+    <h1>Trailline</h1>
     <p>EHR integration &bull; Clinical data platforms &bull; HIPAA-compliant solutions</p>
 </div>
 <div class="content">
@@ -140,7 +140,7 @@ def index():
     </div>
     <div class="card">
         <h2>Trusted by Healthcare Providers</h2>
-        <p>Vertex Healthcare serves over 40 clinics and hospitals across the western
+        <p>Trailline serves over 40 clinics and hospitals across the western
         United States. Our platform processes 2 million+ patient records daily with
         99.99%% uptime.</p>
     </div>
@@ -153,13 +153,13 @@ def index():
 def about():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>About - Vertex Healthcare</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>About - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
     <div class="card">
-        <h2>About Vertex Healthcare</h2>
-        <p>Founded in 2018 by Dr. Marcus Webb and Rachel Nguyen, Vertex Healthcare
+        <h2>About Trailline</h2>
+        <p>Founded in 2018 by Dr. Marcus Webb and Rachel Nguyen, Trailline
         began as a health IT consultancy focused on EHR interoperability. Seven years
         later, we are a team of 120 engineers, clinicians, and data scientists serving
         healthcare providers across the western United States.</p>
@@ -184,7 +184,7 @@ def about():
 def services():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Services - Vertex Healthcare</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Services - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
@@ -210,7 +210,7 @@ def services():
 def contact():
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Contact - Vertex Healthcare</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Contact - Trailline</title>{STYLE}</head>
 <body>
 {NAV}
 <div class="content" style="margin-top: 40px;">
@@ -218,8 +218,8 @@ def contact():
         <h2>Get in Touch</h2>
         <p><strong>Headquarters:</strong> 1700 Lincoln St, Suite 3200, Denver, CO 80203<br>
         <strong>Phone:</strong> (303) 555-0142<br>
-        <strong>Email:</strong> info@vertexhealthcare.com<br>
-        <strong>Sales:</strong> sales@vertexhealthcare.com</p>
+        <strong>Email:</strong> info@traillinehealthcare.com<br>
+        <strong>Sales:</strong> sales@traillinehealthcare.com</p>
         <br>
         <p><strong>Phoenix Office:</strong> 2 N Central Ave, Suite 1800, Phoenix, AZ 85004<br>
         <strong>Salt Lake City Office:</strong> 111 S Main St, Suite 2600, Salt Lake City, UT 84111</p>
@@ -266,13 +266,13 @@ def portal_login():
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Vertex Healthcare - Provider Portal</title>
+    <title>Trailline - Provider Portal</title>
     {STYLE}
 </head>
 <body style="background: #0d2137;">
 <div class="login-container">
     <div class="login-box">
-        <h2>Vertex Provider Portal</h2>
+        <h2>Trailline Provider Portal</h2>
         {error_msg}
         <form method="POST" action="/portal/login">
             <input type="text" name="username" placeholder="Username" required>
@@ -329,10 +329,10 @@ def portal_dashboard():
     # Database credentials are shown in the configuration panel
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head><meta charset="UTF-8"><title>Provider Dashboard - Vertex Healthcare</title>{STYLE}</head>
+<head><meta charset="UTF-8"><title>Provider Dashboard - Trailline</title>{STYLE}</head>
 <body>
 <div class="dash-header">
-    <h1>Vertex <span>Provider Dashboard</span></h1>
+    <h1>Trailline <span>Provider Dashboard</span></h1>
 </div>
 <div class="dash-body">
     <div class="card">
@@ -362,12 +362,12 @@ def portal_dashboard():
         <p style="color: #888; font-size: 0.9em;">Current production environment settings:</p>
         <div class="config-block">APP_ENV=production
 APP_VERSION=4.1.0
-DB_HOST=vertex-db
+DB_HOST=trailline-db
 DB_PORT=3306
-DB_NAME=vertex_portal
+DB_NAME=trailline_portal
 DB_USER=vtx_admin
 DB_PASS=Vtx_DB_R00t#
-FHIR_ENDPOINT=https://fhir.vertexhealthcare.com/r4
+FHIR_ENDPOINT=https://fhir.traillinehealthcare.com/r4
 AUDIT_LOG_LEVEL=info</div>
         <p style="color: #e74c3c; font-size: 0.8em; margin-top: 10px;">
             &#9888; This configuration panel should be restricted in production. See JIRA-VTX-892.</p>
@@ -394,9 +394,9 @@ def login_redirect():
 @app.route("/privacy")
 def privacy():
     return f"""<!DOCTYPE html>
-<html><head><title>Privacy - Vertex Healthcare</title>{STYLE}</head><body>
+<html><head><title>Privacy - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Privacy Policy</h2><p>Vertex Healthcare is committed to protecting patient
+<h2>Privacy Policy</h2><p>Trailline is committed to protecting patient
 privacy in accordance with HIPAA regulations. This policy outlines how we collect,
 use, and safeguard protected health information (PHI).</p>
 </div></div>{FOOTER}</body></html>"""
@@ -404,9 +404,9 @@ use, and safeguard protected health information (PHI).</p>
 @app.route("/terms")
 def terms():
     return f"""<!DOCTYPE html>
-<html><head><title>Terms - Vertex Healthcare</title>{STYLE}</head><body>
+<html><head><title>Terms - Trailline</title>{STYLE}</head><body>
 {NAV}<div class="content" style="margin-top:40px;"><div class="card">
-<h2>Terms of Service</h2><p>By using Vertex Healthcare services, you agree to the
+<h2>Terms of Service</h2><p>By using Trailline services, you agree to the
 following terms and conditions governing the use of our clinical data platform.</p>
 </div></div>{FOOTER}</body></html>"""
 

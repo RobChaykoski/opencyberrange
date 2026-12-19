@@ -1,4 +1,4 @@
-title: Crestline Financial - Credential Pivot Attack
+title: Trailline - Credential Pivot Attack
 category: post-exploitation
 difficulty: intermediate
 estimated_time: 50
@@ -23,7 +23,7 @@ learning_concepts:
   - "lateral movement"
   - "credential access"
   - "impact assessment"
-  - "crestline financial - credential pivot attack"
+  - "trailline financial - credential pivot attack"
   - "enumerate a compromised web server for stored"
 competency_tags:
   - "post_exploitation.credential_pivot_attack"
@@ -56,7 +56,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "A web server at Crestline Financial leaks database credentials through misconfigured application files. Discover the credentials and pivot laterally to the internal database server."
+description: "A web server at Trailline leaks database credentials through misconfigured application files. Discover the credentials and pivot laterally to the internal database server."
 
 randomize_ip_offsets: true
 visibility: course
@@ -64,14 +64,13 @@ week: 11
 flag: "OCR{cr3d_p1v0t}"
 
 scenario: |
-  Crestline Financial Services, a regional investment firm based in Charlotte,
-  North Carolina, engaged your team at Apex Red Team for an internal network
-  penetration test. Phase 1 is complete - your team gained initial access to the
+  Trailline, a regional investment firm based in Charlotte,
+  North Carolina, engaged your security team for an internal network penetration test. Phase 1 is complete - your team gained initial access to the
   company's front-end web server through a vulnerability in their customer portal.
 
   You now have SSH access to the web server as the "webdev" service account. Your
   objective for Phase 2 is lateral movement: find a way to reach other systems on
-  the internal network. Crestline's IT manager, Nathan Cole, mentioned during the
+  the internal network. Trailline's IT manager, Nathan Cole, mentioned during the
   scoping call that the web application connects to an internal database server
   that "only the app can reach." He's confident the database credentials are
   properly secured.
@@ -150,7 +149,7 @@ topology:
       access: "internal"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to crestline financial - credential pivot attack and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline financial - credential pivot attack and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH to web server as webdev"
@@ -159,12 +158,12 @@ test:
       timeout: 15
 
     - name: "Discover application config with database credentials"
-      command: "sshpass -p '{cred.webdev.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webdev.user}@{target.webserver} 'cat /var/www/crestline-portal/.env 2>/dev/null | grep DB_PASS' 2>&1"
+      command: "sshpass -p '{cred.webdev.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webdev.user}@{target.webserver} 'cat /var/www/trailline-portal/.env 2>/dev/null | grep DB_PASS' 2>&1"
       expect: "F1n4nc3_DB_Pr0d#"
       timeout: 15
 
     - name: "Find flag part 1 on web server"
-      command: "sshpass -p '{cred.webdev.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webdev.user}@{target.webserver} 'cat /var/www/crestline-portal/config/api_keys.bak 2>/dev/null | grep -o \"assessment_token=[a-z0-9_]*\" | sed \"s/^assessment_token=//\"' 2>&1"
+      command: "sshpass -p '{cred.webdev.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.webdev.user}@{target.webserver} 'cat /var/www/trailline-portal/config/api_keys.bak 2>/dev/null | grep -o \"assessment_token=[a-z0-9_]*\" | sed \"s/^assessment_token=//\"' 2>&1"
       expect: "cr3d"
       timeout: 15
 

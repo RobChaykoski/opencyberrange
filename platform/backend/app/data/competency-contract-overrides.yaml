@@ -1285,7 +1285,7 @@ labs:
       independent_validation: pending
       rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
     assessment_criteria:
-    - Submit the final flag from the Meridian Capital audit record.
+    - Submit the final flag from the Trailline audit record.
     - Pass every automated test step in the lab manifest.
     - Record the leaked identity, the trust gap, the decision chain, and the control change in the capstone evidence table.
     - Explain why the stage 1 marker is evidence rather than the graded flag.

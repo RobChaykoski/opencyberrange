@@ -18,7 +18,7 @@ Client Configurations.
 
 ## Scenario
 
-Kestrel Ridge has a staff portal with a public profile page. The desktop build
+Trailline has a staff portal with a public profile page. The desktop build
 and the mobile build are rendered from different templates. The mobile template
 includes a **mobile contact card** that the desktop template does not render.
 

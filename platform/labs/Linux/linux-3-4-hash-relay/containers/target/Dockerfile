@@ -29,25 +29,25 @@ RUN useradd -m -s /bin/bash -g operator -p "$(openssl passwd -6 'Bl4ckr0ck_0ps#'
     useradd -m -s /bin/bash -p "$(openssl passwd -6 'Bl4ckr0ck_D3v#')" devops
 
 # ── Exposed shadow backup (the vulnerability) ────────────────────────
-RUN mkdir -p /opt/blackrock/backups && \
-    cp /etc/shadow /opt/blackrock/backups/shadow.bak && \
-    cp /etc/passwd /opt/blackrock/backups/passwd.bak && \
-    chmod 644 /opt/blackrock/backups/shadow.bak && \
-    chmod 644 /opt/blackrock/backups/passwd.bak
+RUN mkdir -p /opt/trailline/backups && \
+    cp /etc/shadow /opt/trailline/backups/shadow.bak && \
+    cp /etc/passwd /opt/trailline/backups/passwd.bak && \
+    chmod 644 /opt/trailline/backups/shadow.bak && \
+    chmod 644 /opt/trailline/backups/passwd.bak
 
 # Token 1. in the backup directory
-RUN printf 'h4sh_r3l4y\n' > /opt/blackrock/backups/assessment_marker.txt && \
-    chmod 644 /opt/blackrock/backups/assessment_marker.txt
+RUN printf 'h4sh_r3l4y\n' > /opt/trailline/backups/assessment_marker.txt && \
+    chmod 644 /opt/trailline/backups/assessment_marker.txt
 
 # Backup script (context for why the files are there)
 RUN printf '#!/bin/bash\n# Nightly backup. configured by former sysadmin\n\
-cp /etc/shadow /opt/blackrock/backups/shadow.bak\n\
-cp /etc/passwd /opt/blackrock/backups/passwd.bak\n\
-echo "Backup completed: $(date)"\n' > /opt/blackrock/backups/backup.sh && \
-    chmod 755 /opt/blackrock/backups/backup.sh
+cp /etc/shadow /opt/trailline/backups/shadow.bak\n\
+cp /etc/passwd /opt/trailline/backups/passwd.bak\n\
+echo "Backup completed: $(date)"\n' > /opt/trailline/backups/backup.sh && \
+    chmod 755 /opt/trailline/backups/backup.sh
 
 # ── Engineer's secrets file (credential relay) ───────────────────────
-RUN printf '=== Blackrock Dynamics. Internal Credentials ===\n\
+RUN printf '=== Trailline. Internal Credentials ===\n\
 \n\
 DevOps Account Credentials\n\
 --------------------------\n\
@@ -66,15 +66,15 @@ RUN printf 'ch41n\n' > /home/devops/flag.txt && \
     chmod 600 /home/devops/flag.txt
 
 # ── Realistic flavor ─────────────────────────────────────────────────
-RUN printf 'Blackrock Dynamics. Internal Server (blackrock-srv01)\n\
+RUN printf 'Trailline. Internal Server (trailline-srv01)\n\
 Last patched: 2024-09-10\n\
-Contact: marcus.webb@blackrock-dynamics.com\n\
+Contact: marcus.webb@trailline-dynamics.com\n\
 Note: Backup script disabled per ticket SEC-4102, files pending cleanup\n' > /etc/motd
 
 # Operator notes (flavor text)
 RUN printf 'Operator workstation notes:\n\
-- System monitoring dashboard: http://monitor.blackrock.local:8080\n\
-- Backup dir is at /opt/blackrock/backups (read-only for operators)\n\
+- System monitoring dashboard: http://monitor.trailline.local:8080\n\
+- Backup dir is at /opt/trailline/backups (read-only for operators)\n\
 - Contact infrastructure lead for elevated access\n' > /home/operator/notes.txt && \
     chown operator:operator /home/operator/notes.txt
 

@@ -54,18 +54,18 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Expand your FinanceCorp credential testing by systematically testing multiple password combinations.
+description: Expand your Trailline credential testing by systematically testing multiple password combinations.
 scenario: |
-  Your initial credential testing against FinanceCorp's SMB service has provided 
+  Your initial credential testing against Trailline's SMB service has provided 
   valuable insights. James Mitchell wants a more comprehensive assessment of their 
   password security, testing multiple common password combinations.
   
   Testing multiple credentials helps identify patterns in password policies and 
-  common weak passwords. This information is crucial for understanding FinanceCorp's 
+  common weak passwords. This information is crucial for understanding Trailline's 
   overall authentication security posture.
   
   Your objective: Systematically test multiple username/password combinations against 
-  FinanceCorp's SMB service. Document successful authentications and identify any 
+  Trailline's SMB service. Document successful authentications and identify any 
   patterns in weak credentials.
 
 flag: "OCR{smb_mult1_4uth}"
@@ -187,7 +187,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To test multiple credentials against FinanceCorp's SMB service:
+      To test multiple credentials against Trailline's SMB service:
 
       **Create a simple password list:**
       ```bash

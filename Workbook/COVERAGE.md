@@ -58,25 +58,9 @@ links.
 | Identity | Non-Human Identity: Leaked TrailGuard Service Token (`identity-1-3-nhi-oauth-abuse`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/04_NHI_Token_Leak/` |
 | Identity | OAuth/OIDC: Redirects, State, and Token Trust (`identity-1-2-oauth-oidc-sso`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/02_OAuth_OIDC/` |
 | Identity | Secure Authentication: Sessions, MFA, and Password Storage (`identity-1-1-secure-authentication`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/01_Secure_Authentication/` |
-| Linux | Aegis Security Corp - Brute Force Detection (`linux-5-6-brute-force-detection`) | `wiki/range/linpt/CH_LIN05_Detection/02_Brute_Force_Detection/` |
-| Linux | Blackrock Dynamics - Hash Relay (`linux-3-4-hash-relay`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/04_Hash_Relay/` |
-| Linux | Blackwell & Associates - SMB Share Enumeration (`linux-2-7-smb-share-enumeration`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/01_SMB_Share_Enumeration/` |
-| Linux | Cobalt Systems - SUID Maze (`linux-3-3-suid-maze`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/03_SUID_Maze/` |
-| Linux | Crestline Financial - Credential Pivot Attack (`linux-4-1-credential-pivot-attack`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/01_Credential_Pivot_Attack/` |
-| Linux | CryptoVault: Recovery Operation (`linux-9-2-cryptovault-recovery-operation`) | `wiki/range/linpt/CH_LIN09_Assessments/02_CryptoVault_Recovery_Operation/` |
-| Linux | Greystone Manufacturing - SNMP Community Strings (`linux-2-8-snmp-community-strings`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/02_SNMP_Community_Strings/` |
-| Linux | Hargrove Medical Group - SMB Credential Hunt (`linux-2-9-smb-credential-hunt`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/03_SMB_Credential_Hunt/` |
-| Linux | Ironforge Systems - Password Hash Cracking (`linux-3-2-password-hash-cracking`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/02_Password_Hash_Cracking/` |
-| Linux | Meridian Data Corp - SUID Privilege Escalation (`linux-3-1-suid-privilege-escalation`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/01_SUID_Privilege_Escalation/` |
-| Linux | Meridian Financial: Data Breach Assessment (`linux-9-1-meridian-data-breach-assessment`) | `wiki/range/linpt/CH_LIN09_Assessments/01_Meridian_Data_Breach_Assessment/` |
-| Linux | Meridian Trust Bank - Three-Hop Pivot (`linux-4-3-three-hop-pivot`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/03_Three_Hop_Pivot/` |
 | Linux | Multi-Service Discovery (`linux-1-2-multi-service-discovery`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/02_Multi_Service_Discovery/` |
 | Linux | NSE Script Enumeration (`linux-1-5-nse-script-enumeration`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/05_NSE_Script_Enumeration/` |
 | Linux | Non-Standard Port Discovery (`linux-1-4-non-standard-port-discovery`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/04_Non_Standard_Port_Discovery/` |
-| Linux | Obsidian Analytics - Encrypted Exfiltration (`linux-4-4-encrypted-exfiltration`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/04_Encrypted_Exfiltration/` |
-| Linux | Orion TechWorks - Network Discovery (`linux-1-7-network-discovery`) | `wiki/range/linpt/CH_LIN01B_Network_Discovery/01_Network_Discovery/` |
-| Linux | Redwood Analytics - Post-Exploitation Data Harvest (`linux-4-2-post-exploitation-data-harvest`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/02_Post_Exploitation_Data_Harvest/` |
-| Linux | Ridgeline Power Systems - SNMP Breadcrumb Trail (`linux-2-10-snmp-breadcrumb-trail`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/04_SNMP_Breadcrumb_Trail/` |
 | Linux | SSH Basic Login (`linux-2-1-ssh-basic-login`) | `wiki/range/linpt/CH_LIN02_SSH_Authentication/01_SSH_Basic_Login/` |
 | Linux | SSH Command Execution (`linux-2-4-ssh-command-execution`) | `wiki/range/linpt/CH_LIN03_SSH_Post_Exploitation/01_SSH_Command_Execution/` |
 | Linux | SSH File Discovery (`linux-2-3-ssh-file-discovery`) | `wiki/range/linpt/CH_LIN02_SSH_Authentication/03_SSH_File_Discovery/` |
@@ -84,18 +68,34 @@ links.
 | Linux | SSH Privilege Escalation (`linux-2-6-ssh-privilege-escalation`) | `wiki/range/linpt/CH_LIN03_SSH_Post_Exploitation/03_SSH_Privilege_Escalation/` |
 | Linux | SSH Service Detection (`linux-1-1-ssh-service-detection`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/01_SSH_Service_Detection/` |
 | Linux | SSH User Discovery (`linux-2-2-ssh-user-discovery`) | `wiki/range/linpt/CH_LIN02_SSH_Authentication/02_SSH_User_Discovery/` |
-| Linux | Sentinel Defense Corp - Live IDS Detection (`linux-5-4-suricata-live-detection`) | `wiki/range/linpt/CH_LIN05_Detection/01_Suricata_Live_Detection/` |
 | Linux | Service Interaction (`linux-1-3-service-interaction`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/03_Service_Interaction/` |
-| Linux | Vanguard Logistics - Service Triage (`linux-1-8-service-triage`) | `wiki/range/linpt/CH_LIN01B_Network_Discovery/02_Service_Triage/` |
+| Linux | Trailline - Brute Force Detection (`linux-5-6-brute-force-detection`) | `wiki/range/linpt/CH_LIN05_Detection/02_Brute_Force_Detection/` |
+| Linux | Trailline - Credential Pivot Attack (`linux-4-1-credential-pivot-attack`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/01_Credential_Pivot_Attack/` |
+| Linux | Trailline - Encrypted Exfiltration (`linux-4-4-encrypted-exfiltration`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/04_Encrypted_Exfiltration/` |
+| Linux | Trailline - Hash Relay (`linux-3-4-hash-relay`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/04_Hash_Relay/` |
+| Linux | Trailline - Live IDS Detection (`linux-5-4-suricata-live-detection`) | `wiki/range/linpt/CH_LIN05_Detection/01_Suricata_Live_Detection/` |
+| Linux | Trailline - Network Discovery (`linux-1-7-network-discovery`) | `wiki/range/linpt/CH_LIN01B_Network_Discovery/01_Network_Discovery/` |
+| Linux | Trailline - Password Hash Cracking (`linux-3-2-password-hash-cracking`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/02_Password_Hash_Cracking/` |
+| Linux | Trailline - Post-Exploitation Data Harvest (`linux-4-2-post-exploitation-data-harvest`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/02_Post_Exploitation_Data_Harvest/` |
+| Linux | Trailline - SMB Credential Hunt (`linux-2-9-smb-credential-hunt`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/03_SMB_Credential_Hunt/` |
+| Linux | Trailline - SMB Share Enumeration (`linux-2-7-smb-share-enumeration`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/01_SMB_Share_Enumeration/` |
+| Linux | Trailline - SNMP Breadcrumb Trail (`linux-2-10-snmp-breadcrumb-trail`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/04_SNMP_Breadcrumb_Trail/` |
+| Linux | Trailline - SNMP Community Strings (`linux-2-8-snmp-community-strings`) | `wiki/range/linpt/CH_LIN02B_SMB_SNMP/02_SNMP_Community_Strings/` |
+| Linux | Trailline - SUID Maze (`linux-3-3-suid-maze`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/03_SUID_Maze/` |
+| Linux | Trailline - SUID Privilege Escalation (`linux-3-1-suid-privilege-escalation`) | `wiki/range/linpt/CH_LIN03B_Privilege_Hashes/01_SUID_Privilege_Escalation/` |
+| Linux | Trailline - Service Triage (`linux-1-8-service-triage`) | `wiki/range/linpt/CH_LIN01B_Network_Discovery/02_Service_Triage/` |
+| Linux | Trailline - Three-Hop Pivot (`linux-4-3-three-hop-pivot`) | `wiki/range/linpt/CH_LIN04_Lateral_Movement/03_Three_Hop_Pivot/` |
+| Linux | Trailline: Data Breach Assessment (`linux-9-1-meridian-data-breach-assessment`) | `wiki/range/linpt/CH_LIN09_Assessments/01_Meridian_Data_Breach_Assessment/` |
+| Linux | Trailline: Recovery Operation (`linux-9-2-cryptovault-recovery-operation`) | `wiki/range/linpt/CH_LIN09_Assessments/02_CryptoVault_Recovery_Operation/` |
 | Linux | Version-Specific Vulnerability Identification (`linux-1-6-version-vulnerability-identification`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/06_Version_Vulnerability_Identification/` |
-| Malware | Halcyon Retail Group - Agent Reversing in Ghidra (`malware-1-3-ghidra-static-reversing`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/03_Ghidra_Static_Reversing/` |
-| Malware | Halcyon Retail Group - Beacon Configuration Recovery (`malware-1-2-strings-static-analysis`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/02_Strings_Static_Analysis/` |
-| Malware | Halcyon Retail Group - C2 Traffic in Wireshark (`malware-1-4-c2-pcap-wireshark`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/04_C2_PCAP_Wireshark/` |
-| Malware | Halcyon Retail Group - Detecting C2 to INetSim (`malware-1-5-inetsim-c2-detection`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/05_INetSim_C2_Detection/` |
-| Malware | Halcyon Retail Group - Embedded JavaScript C2 in Documents (`malware-1-7-embedded-js-worddoc-inetsim`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/07_Embedded_JS_C2_in_Docs/` |
-| Malware | Halcyon Retail Group - Invoice Attachment Triage (`malware-1-6-email-attachment-analysis`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/06_Email_Attachment_Analysis/` |
-| Malware | Halcyon Retail Group - Portable Executable Triage (`malware-2-1-pe-header-analysis`) | `wiki/range/malware/CH_MAL02_Executable_Analysis/01_PE_Header_Analysis/` |
-| Malware | Northwind Health - Suspicious Attachment Triage (`malware-1-1-eicar-triage`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/01_EICAR_Triage/` |
+| Malware | Trailline - Agent Reversing in Ghidra (`malware-1-3-ghidra-static-reversing`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/03_Ghidra_Static_Reversing/` |
+| Malware | Trailline - Beacon Configuration Recovery (`malware-1-2-strings-static-analysis`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/02_Strings_Static_Analysis/` |
+| Malware | Trailline - C2 Traffic in Wireshark (`malware-1-4-c2-pcap-wireshark`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/04_C2_PCAP_Wireshark/` |
+| Malware | Trailline - Detecting C2 to INetSim (`malware-1-5-inetsim-c2-detection`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/05_INetSim_C2_Detection/` |
+| Malware | Trailline - Embedded JavaScript C2 in Documents (`malware-1-7-embedded-js-worddoc-inetsim`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/07_Embedded_JS_C2_in_Docs/` |
+| Malware | Trailline - Invoice Attachment Triage (`malware-1-6-email-attachment-analysis`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/06_Email_Attachment_Analysis/` |
+| Malware | Trailline - Portable Executable Triage (`malware-2-1-pe-header-analysis`) | `wiki/range/malware/CH_MAL02_Executable_Analysis/01_PE_Header_Analysis/` |
+| Malware | Trailline - Suspicious Attachment Triage (`malware-1-1-eicar-triage`) | `wiki/range/malware/CH_MAL01_Malware_Fundamentals/01_EICAR_Triage/` |
 | Malware | YARA Fundamentals - Write a Rule, Find the Artifact (`malware-2-2-yara-fundamentals`) | `wiki/range/malware/CH_MAL03_Detection_And_Triage/01_YARA_Fundamentals/` |
 | Malware | YARA Incident Triage - Match the Artifact, Correlate the Log (`malware-2-3-yara-incident-triage`) | `wiki/range/malware/CH_MAL03_Detection_And_Triage/02_YARA_Incident_Triage/` |
 | Metasploit | Auxiliary Service Discovery (`metasploit-1-2-service-discovery`) | `wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/02_Auxiliary_Service_Discovery/` |
@@ -106,7 +106,6 @@ links.
 | Metasploit | Samba Exploitation and First Session (`metasploit-1-4-first-shell`) | `wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/04_Samba_Exploitation_and_First_Session/` |
 | Metasploit | Validate Before You Exploit (`metasploit-1-3-validate-before-exploit`) | `wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/03_Validate_Before_Exploit/` |
 | Metasploit | Workspace and Module Discipline (`metasploit-1-1-workspace-and-modules`) | `wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/01_Workspace_and_Module_Discipline/` |
-| Network | Avalon Biotech - Suspicious Traffic Analysis (`network-1-1-packet-capture-analysis`) | `wiki/range/netfor/CH_NET01B_Traffic_And_Logs/01_Packet_Capture_Analysis/` |
 | Network | Can You Reach It? Ping Fundamentals (`network-0-1-ping-basics`) | `wiki/range/netfor/CH_N0_Network_Foundations/01_Ping_Basics/` |
 | Network | DNS Data Exfiltration Analysis (`network-2-4-dns-exfiltration`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/04_DNS_Data_Exfiltration/` |
 | Network | DNS Query Anomaly Detection (`network-1-3-dns-anomaly-detection`) | `wiki/range/netfor/CH_NET01_Log_Analysis/03_DNS_Anomaly_Detection/` |
@@ -118,15 +117,16 @@ links.
 | Network | Firewall the Service Path - Policy on a Routed Segment (`network-12-4-firewall-service-path`) | `wiki/range/netfor/CH_NET12_Device_Topology/03_Firewall_Service_Path/` |
 | Network | HTTP Session Cookie Extraction (`network-2-3-http-session-hijacking`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/03_HTTP_Session_Hijacking/` |
 | Network | HTTP Traffic Analysis (`network-1-2-http-traffic-analysis`) | `wiki/range/netfor/CH_NET01_Log_Analysis/02_HTTP_Traffic_Analysis/` |
-| Network | Horizon Aerospace - Log Correlation Investigation (`network-1-2-log-correlation`) | `wiki/range/netfor/CH_NET01B_Traffic_And_Logs/02_Log_Correlation/` |
 | Network | Multi-Service Router - Map and Reach Two Services (`network-12-5-multi-service-router`) | `wiki/range/netfor/CH_NET12_Device_Topology/04_Multi_Service_Router/` |
 | Network | Multi-Stage Attack Chain Analysis (`network-2-5-attack-chain-analysis`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/05_Attack_Chain_Analysis/` |
 | Network | Name or Network? Troubleshooting a Broken Portal (`network-0-3-name-or-network`) | `wiki/range/netfor/CH_N0_Network_Foundations/03_Name_or_Network/` |
 | Network | Network Appliance Segmentation - Pivot Through an OpenWrt Gateway (`network-12-6-appliance-segment`) | `wiki/range/netfor/CH_NET12_Device_Topology/05_Network_Appliance_Segment/` |
-| Network | Northwind Freight - WebSocket C2 Tunnel (`network-2-6-wstunnel-c2-tunneling`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/06_WSTunnel_C2_Tunneling/` |
 | Network | SMTP Email Content Analysis (`network-2-2-smtp-email-analysis`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/02_SMTP_Email_Analysis/` |
 | Network | Suspicious Port Scan Detection (`network-1-1-port-scan-detection`) | `wiki/range/netfor/CH_NET01_Log_Analysis/01_Port_Scan_Detection/` |
 | Network | The Internet's Phone Book: DNS Records (`network-0-2-dns-basics`) | `wiki/range/netfor/CH_N0_Network_Foundations/02_DNS_Basics/` |
+| Network | Trailline - Log Correlation Investigation (`network-1-2-log-correlation`) | `wiki/range/netfor/CH_NET01B_Traffic_And_Logs/02_Log_Correlation/` |
+| Network | Trailline - Suspicious Traffic Analysis (`network-1-1-packet-capture-analysis`) | `wiki/range/netfor/CH_NET01B_Traffic_And_Logs/01_Packet_Capture_Analysis/` |
+| Network | Trailline - WebSocket C2 Tunnel (`network-2-6-wstunnel-c2-tunneling`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/06_WSTunnel_C2_Tunneling/` |
 | Network | Two-Router Transit - Static Routes Across a Transit Link (`network-12-3-two-router-transit`) | `wiki/range/netfor/CH_NET12_Device_Topology/02_Two_Router_Transit/` |
 | OSINT | Badge Photo Intelligence (`osint-1-2-image-intelligence`) | `wiki/range/osint/CH_OSINT01_OSINT_Foundations/02_Badge_Photo_Intelligence/` |
 | OSINT | EXIF Metadata Investigation (`osint-1-3-exif-metadata`) | `wiki/range/osint/CH_OSINT01_OSINT_Foundations/03_EXIF_Metadata/` |
@@ -156,8 +156,6 @@ links.
 | Web | API Security: OAuth and OIDC Abuse (`web-11-5-oauth-abuse`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/05_OAuth_Abuse/` |
 | Web | Basic Directory Enumeration (`web-1-1-basic-directory-enumeration`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/05_Content_Directory_and_File_Discovery/` |
 | Web | Basic SQL Injection (Login) (`web-2-1-basic-sql-injection-get`) | `wiki/range/webpt/CH_WEB02_Web_Exploitation/01_Basic_SQL_Injection/` |
-| Web | Cascade Digital Media - Traversal Scavenger Hunt (`web-1-8-traversal-scavenger-hunt`) | `wiki/range/webpt/CH_WEB01B_Advanced_Recon/02_Traversal_Scavenger_Hunt/` |
-| Web | CloudPing Diagnostics - Command Injection (`web-2-3-command-injection`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/02_Command_Injection/` |
 | Web | Comprehensive Web Reconnaissance (`web-1-6-comprehensive-web-reconnaissance`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/11_Comprehensive_Web_Reconnaissance/` |
 | Web | DevSecOps: CI/CD Pipeline Security (`web-11-6-devsecops-pipeline`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/06_DevSecOps_Pipeline/` |
 | Web | DevSecOps: Container Security (`web-11-7-container-security`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/07_Container_Security/` |
@@ -165,18 +163,20 @@ links.
 | Web | DevSecOps: Supply Chain and Artifact Integrity (`web-11-9-supply-chain-integrity`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/09_Supply_Chain_Integrity/` |
 | Web | HTTP Methods Enumeration (`web-1-3-http-methods-enumeration`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/08_Forms_Parameters_APIs_and_Session_Observation/` |
 | Web | Header Analysis (`web-1-4-header-analysis`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/09_TLS_Cookies_and_Security_Headers/` |
-| Web | MedCore Health Systems: Full Web-to-Root Compromise (`web-3-3-full-web-to-root`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/03_Full_Web_To_Root/` |
-| Web | Metro Transit - Insecure API Endpoints (`web-2-2-insecure-api-endpoints`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/01_Insecure_API_Endpoints/` |
 | Web | Modern Application Security: Capstone Assessment (`web-11-10-modern-appsec-capstone`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/10_AppSec_Capstone/` |
-| Web | Northshore Arts - ZAP Baseline Triage (`web-11-11-zap-baseline-triage`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/11_ZAP_Baseline_Triage/` |
-| Web | Northwind API Gateway - Status Code Trust (`web-2-1-http-status-trust`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/02_HTTP_Request_and_Response_Orientation/` |
-| Web | NovaTech Solutions - Hidden Login Discovery (`web-3-1-hidden-login-discovery`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/01_Hidden_Login_Discovery/` |
-| Web | Pinnacle Cloud - Directory Traversal (`web-1-7-directory-traversal`) | `wiki/range/webpt/CH_WEB01B_Advanced_Recon/01_Directory_Traversal/` |
-| Web | Stonebridge Capital - API Enumeration Gauntlet (`web-2-4-api-enumeration-gauntlet`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/03_API_Enumeration_Gauntlet/` |
 | Web | Subdomain Discovery (`web-1-5-subdomain-discovery`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/06_Virtual_Host_and_Subdomain_Discovery/` |
 | Web | Technology Identification (`web-1-2-technology-identification`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/04_Technology_Fingerprinting/` |
-| Web | TrueNorth Hosting - Filtered Injection (`web-2-5-filtered-injection`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/04_Filtered_Injection/` |
-| Web | Vertex Healthcare - SQL Injection to Shell (`web-3-2-sql-injection-to-shell`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/02_SQL_Injection_To_Shell/` |
+| Web | Trailline - API Enumeration Gauntlet (`web-2-4-api-enumeration-gauntlet`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/03_API_Enumeration_Gauntlet/` |
+| Web | Trailline - Command Injection (`web-2-3-command-injection`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/02_Command_Injection/` |
+| Web | Trailline - Directory Traversal (`web-1-7-directory-traversal`) | `wiki/range/webpt/CH_WEB01B_Advanced_Recon/01_Directory_Traversal/` |
+| Web | Trailline - Filtered Injection (`web-2-5-filtered-injection`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/04_Filtered_Injection/` |
+| Web | Trailline - Hidden Login Discovery (`web-3-1-hidden-login-discovery`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/01_Hidden_Login_Discovery/` |
+| Web | Trailline - Insecure API Endpoints (`web-2-2-insecure-api-endpoints`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/01_Insecure_API_Endpoints/` |
+| Web | Trailline - SQL Injection to Shell (`web-3-2-sql-injection-to-shell`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/02_SQL_Injection_To_Shell/` |
+| Web | Trailline - Status Code Trust (`web-2-1-http-status-trust`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/02_HTTP_Request_and_Response_Orientation/` |
+| Web | Trailline - Traversal Scavenger Hunt (`web-1-8-traversal-scavenger-hunt`) | `wiki/range/webpt/CH_WEB01B_Advanced_Recon/02_Traversal_Scavenger_Hunt/` |
+| Web | Trailline - ZAP Baseline Triage (`web-11-11-zap-baseline-triage`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/11_ZAP_Baseline_Triage/` |
+| Web | Trailline: Full Web-to-Root Compromise (`web-3-3-full-web-to-root`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/03_Full_Web_To_Root/` |
 | Windows | Active Directory Fundamentals - Read the Directory (`windows-2-9-ad-fundamentals-basics`) | `wiki/range/winpt/CH_WIN10_AD_Authentication/01_AD_Fundamentals/` |
 | Windows | Active Directory: ACL and DACL Abuse (`windows-11-4-acl-dacl-abuse`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/04_ACL_and_DACL_Abuse/` |
 | Windows | Active Directory: AD CS Abuse (`windows-11-6-adcs-abuse`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/06_AD_CS_Abuse/` |

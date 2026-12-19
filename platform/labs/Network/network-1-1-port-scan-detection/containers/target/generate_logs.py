@@ -83,7 +83,7 @@ def main():
     base_time = datetime(2024, 1, 3, 22, 0, 0)  # Start at 10 PM
 
     # Generate logs
-    print("# MediCare Regional Hospital - Firewall Logs")
+    print("# Trailline - Firewall Logs")
     print("# Format: TIMESTAMP ACTION SOURCE_IP:PORT -> DEST_IP:PORT [SERVICE]")
     print("#")
 

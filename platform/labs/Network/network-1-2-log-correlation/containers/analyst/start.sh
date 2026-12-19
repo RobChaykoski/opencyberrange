@@ -1,5 +1,5 @@
 #!/bin/bash
-# Horizon Aerospace: Analysis Workstation startup
+# Trailline: Analysis Workstation startup
 
 /usr/sbin/sshd
 

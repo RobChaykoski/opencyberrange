@@ -9,7 +9,7 @@
 
 ## Scenario
 
-TechStart Inc's system administrator, **Carlos Medina**, relocated some services to unusual ports, believing that moving SSH off port 22 and HTTP off port 80 would prevent attackers from finding them. Dana Reeves suspects this "security through obscurity" approach provides no real protection. Your task is to find these relocated services, prove they are accessible, and demonstrate why non-standard ports do not equal security.
+Trailline's system administrator, **Carlos Medina**, relocated some services to unusual ports, believing that moving SSH off port 22 and HTTP off port 80 would prevent attackers from finding them. Dana Reeves suspects this "security through obscurity" approach provides no real protection. Your task is to find these relocated services, prove they are accessible, and demonstrate why non-standard ports do not equal security.
 
 ## Your Objectives
 

@@ -13,7 +13,7 @@
 
 ## Scenario
 
-Northwind Freight has asked your team to begin a small, authorised assessment of
+Trailline has asked your team to begin a small, authorised assessment of
 one of its training systems. The project lead wants clean evidence from the
 first command: a named workspace, a working database connection, and a module
 chosen from its metadata rather than from a memorised name.
@@ -75,7 +75,7 @@ The four module families are worth separating now:
 
 1. **Start the console.** Run `msfconsole -q` and wait for the `msf6 >` prompt.
 2. **Check the database.** Run `db_status`. The output should report a connection to the PostgreSQL database.
-3. **Create a workspace.** Run `workspace -a northwind` and then `workspace`. Confirm `northwind` is the current workspace.
+3. **Create a workspace.** Run `workspace -a trailline` and then `workspace`. Confirm `trailline` is the current workspace.
 4. **Search by capability.** Run `search type:auxiliary name:ssh_version`. Read the returned module names and ranks.
 5. **Read module metadata.** Run `use auxiliary/scanner/ssh/ssh_version` and then `info`. Note the description, platform, and options.
 6. **Inspect options only.** Run `show options`. Identify `RHOSTS`, `RPORT`, and `THREADS`. Do not run the module yet.

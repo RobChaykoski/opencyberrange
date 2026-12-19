@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webserver
       dockerfile: Dockerfile
-    hostname: meridian-intranet
+    hostname: trailline-intranet
     labels:
       ip_offset: "18"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/dbserver
       dockerfile: Dockerfile
-    hostname: meridian-db
+    hostname: trailline-db
     labels:
       ip_offset: "41"
     restart: unless-stopped

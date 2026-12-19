@@ -54,19 +54,19 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Complete your FinanceCorp SMB credential assessment by executing the full attack chain from enumeration to access.
+description: Complete your Trailline SMB credential assessment by executing the full attack chain from enumeration to access.
 scenario: |
-  You're completing the SMB credential testing phase of your FinanceCorp penetration 
+  You're completing the SMB credential testing phase of your Trailline penetration 
   test. James Mitchell has requested a comprehensive demonstration of the complete 
   attack chain: from initial enumeration through credential discovery to successful 
   authentication.
   
   This final SMB credential exercise will combine all techniques: enumeration, 
   username discovery, password brute forcing, and successful authentication. 
-  FinanceCorp needs to see the full attack chain to understand the security risks 
+  Trailline needs to see the full attack chain to understand the security risks 
   and prioritize remediation efforts.
   
-  Your objective: Execute the complete SMB credential attack chain against FinanceCorp's 
+  Your objective: Execute the complete SMB credential attack chain against Trailline's 
   infrastructure. From enumeration to successful authentication, demonstrate how an 
   attacker could gain unauthorized access through weak credentials.
 
@@ -238,7 +238,7 @@ hints:
       ```bash
       # Phase 1: Enumeration
       $ enum4linux -a <target_ip>
-      [+] Got domain/workgroup name: FINANCECORP
+      [+] Got domain/workgroup name: TRAILLINE
       [+] Enumerating users
       user:[Administrator] rid:[0x1f4]
       user:[admin] rid:[0x3e8]

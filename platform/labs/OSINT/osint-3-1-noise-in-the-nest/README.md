@@ -9,7 +9,7 @@
 
 ## Scenario
 
-Northwind Freight published an incident update after a warehouse outage. The
+Trailline published an incident update after a warehouse outage. The
 press page links to an incident timeline. The link is a canary token managed by
 the security team.
 

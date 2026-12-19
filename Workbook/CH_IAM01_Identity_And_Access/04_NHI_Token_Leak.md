@@ -17,7 +17,7 @@ The internal audit API trusts the token without checking which workload is
 presenting it. The token also carries more scope than the worker needs.
 
 Your job is to find the credential, use it against the internal API, and read
-the LumenPay audit exceptions. Then explain how the identity and the logging
+the Trailline audit exceptions. Then explain how the identity and the logging
 should have been designed.
 
 ## Your Objectives
@@ -77,7 +77,7 @@ curl -s -H 'Authorization: Bearer ocr-svc-trailguard-7c1e4a9b' \
   http://trailguard-nhi.lab:8080/api/internal/audit
 ```
 
-The response contains the LumenPay audit exceptions and the export marker, which
+The response contains the Trailline audit exceptions and the export marker, which
 is the flag. Copy the `OCR{...}` value into the exercise flag box.
 
 ## What Just Happened?

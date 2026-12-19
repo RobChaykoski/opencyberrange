@@ -1,6 +1,6 @@
-> **Fictional training data.** Kestrel Ridge, Owen Brooks, and this note are invented for an OSINT exercise. Do not contact or search for a real person or organisation.
+> **Fictional training data.** Trailline, Owen Brooks, and this note are invented for an OSINT exercise. Do not contact or search for a real person or organisation.
 
-# Kestrel Ridge — staging handoff
+# Trailline — staging handoff
 
 **Owner:** Owen Brooks, Platform  
 **Date:** 2026-10-31  

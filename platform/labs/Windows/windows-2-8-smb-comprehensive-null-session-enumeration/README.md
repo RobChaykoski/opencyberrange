@@ -51,7 +51,7 @@ Use enum4linux for complete null session enumeration. The flag is in the server 
    **Workgroup/Domain:**
    ```
    [+] Workgroup/Domain Information
-   Workgroup: FINANCECORP
+   Workgroup: TRAILLINE
    ```
 
    **Share Enumeration:**
@@ -90,7 +90,7 @@ IPC$            IPC       IPC Service (WIN-DC01 - Full Enum: <flag>)
 
 Workgroup            Master
 ---------            -------
-FINANCECORP
+TRAILLINE
 ```
 
 **Enumerate users:**
@@ -105,7 +105,7 @@ rpcclient $> exit
 
 **Server Information:**
 - NetBIOS Name: WIN-DC01
-- Workgroup: FINANCECORP
+- Workgroup: TRAILLINE
 - Server Comment: Contains the flag!
 
 **Shares Found:**

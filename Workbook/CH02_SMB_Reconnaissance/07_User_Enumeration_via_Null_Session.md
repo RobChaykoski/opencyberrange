@@ -6,7 +6,7 @@ Exercise 2.6 showed that null sessions can enumerate shares. this exercise revea
 
 ## Scenario
 
-FinanceCorp's null session enumeration has already revealed significant information disclosure. James Mitchell is particularly concerned about user enumeration, as this can aid credential attacks and social engineering. Your task is to use the null session to enumerate all user accounts on the target, understand what each account's RID tells you, and capture the flag.
+Trailline's null session enumeration has already revealed significant information disclosure. James Mitchell is particularly concerned about user enumeration, as this can aid credential attacks and social engineering. Your task is to use the null session to enumerate all user accounts on the target, understand what each account's RID tells you, and capture the flag.
 
 ## Your Objectives
 

@@ -14,7 +14,7 @@ solver:
   steps:
   - name: SNMP port 161 is accessible
     command: snmpwalk -v2c -c public -t 5 {target.target} 1.3.6.1.2.1.1.1.0 2>&1 | head -1
-    expect: Greystone
+    expect: Trailline
   - name: Extract token 1 from sysDescr
     command: 'snmpwalk -v2c -c public -t 5 {target.target} 1.3.6.1.2.1.1.1.0 2>&1 | grep -o ''Token: [a-z0-9_]*'' | awk ''{print $2}'''
     expect: snmp

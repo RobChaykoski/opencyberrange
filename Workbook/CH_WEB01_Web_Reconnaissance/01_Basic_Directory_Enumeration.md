@@ -8,9 +8,9 @@
 
 ## Scenario
 
-TechStart Inc, a rapidly growing tech startup, has hired your security team to assess their web application before its public launch. Your contact, **Sarah Chen** (CTO), has heard rumours from the development team about exposed directories and wants to understand what information is publicly accessible beyond the main page.
+Trailline, a rapidly growing tech startup, has hired your security team to assess their web application before its public launch. Your contact, **Sarah Chen** (CTO), has heard rumours from the development team about exposed directories and wants to understand what information is publicly accessible beyond the main page.
 
-Your initial briefing indicates the application is hosted at `recon.lab`. TechStart wants a comprehensive security assessment, starting with reconnaissance. Your first task is to discover hidden directories, exposed files, and any information that could aid an attacker.
+Your initial briefing indicates the application is hosted at `recon.lab`. Trailline wants a comprehensive security assessment, starting with reconnaissance. Your first task is to discover hidden directories, exposed files, and any information that could aid an attacker.
 
 ## Your Objectives
 

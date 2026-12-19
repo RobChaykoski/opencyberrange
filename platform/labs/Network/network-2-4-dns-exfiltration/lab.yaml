@@ -60,7 +60,7 @@ description: |
   Learn how attackers abuse DNS to bypass security controls and steal sensitive data.
 
 scenario: |
-  Marcus Thompson, MediCare Health Systems' Security Analyst, is investigating
+  Marcus Thompson, Trailline's Security Analyst, is investigating
   a concerning alert from the network monitoring system. The IDS flagged an
   unusual spike in DNS query volume from a single workstation in the billing
   department. The queries are all valid DNS requests, so they passed through
@@ -78,7 +78,7 @@ scenario: |
   **Analyst Workstation Credentials:**
   - Host: 10.10.{user_id}.10
   - Username: analyst
-  - Password: MediCare2024#
+  - Password: Trailline2024#
   - PCAP Location: /home/analyst/captures/dns-tunnel.pcap
 
 flag: "OCR{dns_tunn3l_d3t3ct3d}"
@@ -183,7 +183,7 @@ hints:
       **1. SSH to the analyst workstation:**
       ```bash
       ssh analyst@10.10.{user_id}.10
-      Password: MediCare2024#
+      Password: Trailline2024#
       ```
 
       **2. Navigate to captures directory:**
@@ -239,7 +239,7 @@ connection:
   type: ssh
   credentials:
     username: analyst
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
   port: 22
 
 files:
@@ -265,7 +265,7 @@ workbook: "wiki/range/netfor/CH_NET02_PCAP_Forensics/04_DNS_Data_Exfiltration/"
 
 credentials:
   - username: "analyst"
-    password: "MediCare2024#"  # security-delta: allow credential-like assignment - lab fixture
+    password: "Trailline2024#"  # security-delta: allow credential-like assignment - lab fixture
     role: "analyst"
     description: "Analyst workstation SSH credentials"
 

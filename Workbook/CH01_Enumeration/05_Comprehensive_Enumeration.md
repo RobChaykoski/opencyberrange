@@ -6,7 +6,7 @@ Over the past four labs, you built up individual scanning capabilities one at a 
 
 ## Scenario
 
-You are wrapping up the reconnaissance phase of the FinanceCorp engagement. James Mitchell has reviewed the individual scan results from your earlier work and now needs a single report that combines port scanning, version detection, OS fingerprinting, and script-based enumeration into one deliverable. Rather than running four separate scans and stitching the results together, you will run one aggressive scan that does all four, then extend its port coverage. Your task is to identify every service, confirm its version, fingerprint the operating system, and document the complete picture.
+You are wrapping up the reconnaissance phase of the Trailline engagement. James Mitchell has reviewed the individual scan results from your earlier work and now needs a single report that combines port scanning, version detection, OS fingerprinting, and script-based enumeration into one deliverable. Rather than running four separate scans and stitching the results together, you will run one aggressive scan that does all four, then extend its port coverage. Your task is to identify every service, confirm its version, fingerprint the operating system, and document the complete picture.
 
 ## Your Objectives
 
@@ -108,7 +108,7 @@ Host script results:
 |   OS: Windows Server 2019 DC - Comprehensive Enum Complete: OCR{...}
 |   Computer name: WIN-DC01
 |   NetBIOS computer name: WIN-DC01
-|   Workgroup: FINANCECORP
+|   Workgroup: TRAILLINE
 |_  System time: 2026-12-13T14:22:07+00:00
 | smb-security-mode:
 |   account_used: guest

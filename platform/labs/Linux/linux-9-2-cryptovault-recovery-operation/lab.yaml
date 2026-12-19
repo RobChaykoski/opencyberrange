@@ -1,4 +1,4 @@
-title: 'CryptoVault: Recovery Operation'
+title: 'Trailline: Recovery Operation'
 category: forensics
 difficulty: intermediate
 estimated_time: 60
@@ -21,10 +21,10 @@ learning_concepts:
   - "digital forensics"
   - "evidence handling"
   - "timeline analysis"
-  - "cryptovault: recovery operation"
+  - "trailline: recovery operation"
   - "enumerate the analyst workstation and departed employee's"
 competency_tags:
-  - "forensics.cryptovault_recovery_operation"
+  - "forensics.trailline_recovery_operation"
   - "forensics.recovery_operation"
   - "incident.forensics"
   - "network.systems"
@@ -54,7 +54,7 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: "A departed employee at CryptoVault Solutions left behind encrypted backups containing critical business data. Investigate the workstation, identify the encryption method, reconstruct the recovery passphrase from company policy, and decrypt the target archive."
+description: "A departed employee at Trailline left behind encrypted backups containing critical business data. Investigate the workstation, identify the encryption method, reconstruct the recovery passphrase from company policy, and decrypt the target archive."
 
 randomize_ip_offsets: true
 visibility: course
@@ -63,7 +63,7 @@ week: 9
 flag: "OCR{r3c0v3ry_pr0c3dur3_f0ll0w3d}"
 
 scenario: |
-  CryptoVault Solutions is a cybersecurity consulting firm based in Austin, Texas.
+  Trailline is a cybersecurity consulting firm based in Austin, Texas.
   A senior consultant, Marcus Webb, departed the company abruptly two weeks ago.
   His laptop has been reimaged, but his encrypted backups remain on the shared
   analyst workstation.
@@ -132,7 +132,7 @@ topology:
       access: "direct"
 
 troubleshooting: "If the target is unreachable, confirm the lab is running and use the hostname shown in the exercise. If a command returns an unexpected error, check the port, path, and credentials before assuming the technique failed. Report a persistent technical failure to the instructor so it is not mistaken for learning difficulty."
-defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to cryptovault: recovery operation and record the evidence before recommending the fix."
+defensive_takeaways: "Disable unused services, enforce key-based SSH with least privilege, and alert on unexpected authentication or command execution. In this lab, apply that to trailline: recovery operation and record the evidence before recommending the fix."
 test:
   steps:
     - name: "SSH to workstation as analyst"
@@ -161,6 +161,6 @@ test:
       timeout: 15
 
     - name: "Decrypt the correct archive with reconstructed passphrase"
-      command: "sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.analyst.user}@{target.workstation} 'openssl enc -aes-256-cbc -d -pbkdf2 -in /home/mwebb/audit_backup.enc -pass pass:CryptoVault-EMP-4471-2025 2>/dev/null' 2>&1"
+      command: "sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.analyst.user}@{target.workstation} 'openssl enc -aes-256-cbc -d -pbkdf2 -in /home/mwebb/audit_backup.enc -pass pass:Trailline-EMP-4471-2025 2>/dev/null' 2>&1"
       expect: "OCR{"
       timeout: 15

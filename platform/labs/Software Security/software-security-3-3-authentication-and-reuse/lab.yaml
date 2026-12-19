@@ -67,7 +67,7 @@ tools:
   - java
 
 scenario: |
-  Northwind's analyst portal now requires a bearer token. The demo account is
+  Trailline's analyst portal now requires a bearer token. The demo account is
   `analyst` with the password `karate-demo-2026`. The login endpoint returns a
   token; the profile endpoint returns the flag only when that token is sent in
   the `Authorization` header.
@@ -91,12 +91,12 @@ workbook: "wiki/range/software-security/CH_SWSEC_Karate_API_Testing/03_Authentic
 hostnames:
   - ip_offset: "94"
     hostname: "api.lab"
-    description: "Northwind Training analyst API (HTTP 8080)"
+    description: "Trailline analyst API (HTTP 8080)"
 
 topology:
   nodes:
     - id: "api"
-      label: "Northwind Training analyst API"
+      label: "Trailline analyst API"
       type: "server"
       ip_offset: "94"
       ports: [8080]
@@ -146,7 +146,7 @@ test:
   steps:
     - name: "Login returns a token"
       command: "curl -s -X POST http://{target.api}:8080/api/v1/login -H 'Content-Type: application/json' -d '{\"username\":\"analyst\",\"password\":\"karate-demo-2026\"}' | jq -r .token"
-      expect: "northwind-karate-demo-token"
+      expect: "trailline-karate-demo-token"
       timeout: 20
 
     - name: "Profile rejects a missing token"

@@ -15,7 +15,7 @@ RUN useradd -M -s /bin/false admin && \
 # Flag embedded in server string - visible during comprehensive enumeration
 # NOTE: Do NOT manually define [IPC$] - Samba creates it automatically
 RUN echo "[global]" > /etc/samba/smb.conf && \
-    echo "workgroup = FINANCECORP" >> /etc/samba/smb.conf && \
+    echo "workgroup = TRAILLINE" >> /etc/samba/smb.conf && \
     echo "server string = WIN-DC01 - Full Enum: OCR{smb_c0mpl3t3_null}" >> /etc/samba/smb.conf && \
     echo "netbios name = WIN-DC01" >> /etc/samba/smb.conf && \
     echo "security = user" >> /etc/samba/smb.conf && \

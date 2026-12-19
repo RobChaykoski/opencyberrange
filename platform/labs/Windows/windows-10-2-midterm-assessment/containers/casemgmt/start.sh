@@ -3,7 +3,7 @@
 # Import LDAP directory entries after slapd starts
 (
   sleep 3
-  ldapadd -x -D "cn=admin,dc=pinnacle,dc=legal" -w admin -f /entries.ldif 2>/dev/null || true
+  ldapadd -x -D "cn=admin,dc=trailline,dc=legal" -w admin -f /entries.ldif 2>/dev/null || true
 ) &
 
 # Start Samba (daemon mode)

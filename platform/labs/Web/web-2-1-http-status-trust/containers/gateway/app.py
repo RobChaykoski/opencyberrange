@@ -1,4 +1,4 @@
-"""Northwind API gateway for the status-code trust lab.
+"""Trailline API gateway for the status-code trust lab.
 
 The proxy-facing behaviour is deliberately wrong in one place: /secret-panel
 trusts a client-supplied X-Forwarded-For header instead of the connection. The
@@ -14,7 +14,7 @@ FLAG = os.environ.get("LAB_FLAG", "OCR{st4tus_c0d3s_4r3_n0t_b0und4r13s}")
 
 app = Flask(__name__)
 
-INDEX = """Northwind API gateway
+INDEX = """Trailline API gateway
 ------------------------
 Public status: ok
 

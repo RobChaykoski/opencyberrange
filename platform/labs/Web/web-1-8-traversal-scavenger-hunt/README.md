@@ -1,9 +1,9 @@
-# Cascade Digital Media: Traversal Scavenger Hunt
+# Trailline: Traversal Scavenger Hunt
 
 ## Overview
 
 This intermediate-level lab presents a content management platform operated by
-Cascade Digital Media. The application exposes three separate file download
+Trailline. The application exposes three separate file download
 endpoints, each vulnerable to directory traversal. Students must discover all
 three endpoints, exploit each one to retrieve a hidden token fragment, and
 assemble the complete flag.

@@ -14,13 +14,13 @@ RUN mkdir -p /run/sshd && \
     echo 'UseDNS no' >> /etc/ssh/sshd_config
 
 # Create user with password
-RUN useradd -m -s /bin/bash financecorp && \
-    echo 'financecorp:Welcome2024#' | chpasswd
+RUN useradd -m -s /bin/bash trailline && \
+    echo 'trailline:Welcome2024#' | chpasswd
 
 # Place flag in MOTD and user home
-RUN echo 'Welcome to FinanceCorp Server\nSecurity Assessment Flag: OCR{m0td_1nf0}' > /etc/motd
-RUN echo 'OCR{m0td_1nf0}' > /home/financecorp/flag.txt && \
-    chown financecorp:financecorp /home/financecorp/flag.txt
+RUN echo 'Welcome to Trailline Server\nSecurity Assessment Flag: OCR{m0td_1nf0}' > /etc/motd
+RUN echo 'OCR{m0td_1nf0}' > /home/trailline/flag.txt && \
+    chown trailline:trailline /home/trailline/flag.txt
 
 
 COPY entrypoint.sh /entrypoint.sh

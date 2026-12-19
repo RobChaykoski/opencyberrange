@@ -1,6 +1,6 @@
 # Week 15: Black Box CTF
 
-## Titan Global Industries: Black Box Assessment
+## Trailline: Black Box Assessment
 
 **Difficulty:** Advanced
 **Category:** Assessment

@@ -17,7 +17,7 @@ LDAP enumeration is one of the quietest and most productive reconnaissance techn
 
 LDAP stands for **Lightweight Directory Access Protocol**. It is a standard protocol for accessing and querying directory services over a network. A directory service works like a phone book for a network; it stores structured records about users, groups, computers, and other resources in a hierarchical tree.
 
-LDAP typically runs on **port 389** (unencrypted) or **port 636** (LDAPS, encrypted with TLS). In Windows environments, every Active Directory Domain Controller runs an LDAP service. In Linux environments, **OpenLDAP** (the `slapd` daemon) provides the same functionality. The FinanceCorp lab target runs OpenLDAP configured to simulate an Active Directory environment.
+LDAP typically runs on **port 389** (unencrypted) or **port 636** (LDAPS, encrypted with TLS). In Windows environments, every Active Directory Domain Controller runs an LDAP service. In Linux environments, **OpenLDAP** (the `slapd` daemon) provides the same functionality. The Trailline lab target runs OpenLDAP configured to simulate an Active Directory environment.
 
 Unlike SMB, which gives you access to shared files and printers, LDAP gives you access to **structured data about the organization itself**. User accounts, group memberships, organizational units, email addresses, and access policies are all stored as entries in the LDAP directory. Querying LDAP does not download files; it reads records from a database.
 
@@ -25,7 +25,7 @@ Unlike SMB, which gives you access to shared files and printers, LDAP gives you 
 
 Active Directory (AD) is Microsoft's implementation of a directory service. LDAP is the protocol that clients use to talk to it. When a Windows workstation checks whether a user belongs to the "Domain Admins" group, it sends an LDAP query to a Domain Controller. When an email client looks up a colleague's address, that lookup goes through LDAP.
 
-Attacking LDAP is, in many cases, the same as attacking Active Directory's data layer. The enumeration techniques you learn in this chapter apply directly to real AD environments; the only difference is that the FinanceCorp lab runs OpenLDAP instead of Microsoft's implementation.
+Attacking LDAP is, in many cases, the same as attacking Active Directory's data layer. The enumeration techniques you learn in this chapter apply directly to real AD environments; the only difference is that the Trailline lab runs OpenLDAP instead of Microsoft's implementation.
 
 ## Distinguished Names (DNs)
 
@@ -35,17 +35,17 @@ The components of a DN follow a consistent naming convention:
 
 | Abbreviation | Meaning | Example |
 |-------------|---------|---------|
-| `dc` | Domain Component | `dc=financecorp,dc=local` |
-| `ou` | Organizational Unit | `ou=Users,dc=financecorp,dc=local` |
-| `cn` | Common Name | `uid=jmitchell,ou=Users,dc=financecorp,dc=local` |
+| `dc` | Domain Component | `dc=trailline,dc=local` |
+| `ou` | Organizational Unit | `ou=Users,dc=trailline,dc=local` |
+| `cn` | Common Name | `uid=jmitchell,ou=Users,dc=trailline,dc=local` |
 
-A full DN reads from most specific (left) to most general (right). The entry `uid=jmitchell,ou=Users,dc=financecorp,dc=local` describes a user named "jmitchell" inside the "Users" organizational unit within the "financecorp.local" domain.
+A full DN reads from most specific (left) to most general (right). The entry `uid=jmitchell,ou=Users,dc=trailline,dc=local` describes a user named "jmitchell" inside the "Users" organizational unit within the "trailline.local" domain.
 
-The directory tree below the **Base DN** (the domain root) is organized into containers called Organizational Units. The FinanceCorp directory places users under `ou=Users`, security groups under `ou=Groups`, and service accounts under `ou=ServiceAccounts`. Learning to navigate this tree structure is the core skill you will develop in this chapter.
+The directory tree below the **Base DN** (the domain root) is organized into containers called Organizational Units. The Trailline directory places users under `ou=Users`, security groups under `ou=Groups`, and service accounts under `ou=ServiceAccounts`. Learning to navigate this tree structure is the core skill you will develop in this chapter.
 
 ```mermaid
 graph TD
-    A["dc=financecorp,dc=local"] --> B["ou=Users"]
+    A["dc=trailline,dc=local"] --> B["ou=Users"]
     A --> C["ou=Groups"]
     A --> D["ou=ServiceAccounts"]
     B --> E["uid=jmitchell"]

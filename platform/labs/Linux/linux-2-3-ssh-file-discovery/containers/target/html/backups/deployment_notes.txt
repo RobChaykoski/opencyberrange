@@ -1,5 +1,5 @@
 ================================================================================
-                      FinanceCorp Web Portal Deployment Notes
+                      Trailline Web Portal Deployment Notes
 ================================================================================
 
 Deployment Date: 2025-01-04
@@ -15,18 +15,18 @@ Pre-Deployment Checklist:
 
 Configuration Changes:
 - Updated database credentials
-- New API endpoint: https://api.financecorp.local
+- New API endpoint: https://api.trailline.local
 - Enabled debug mode for troubleshooting (TODO: Disable in production!)
 
 Database Details:
   Host: 10.10.10.100
   User: webapp_user
   Pass: W3bApp_DB_P@ss2024#
-  Database: financecorp_portal
+  Database: trailline_portal
 
 Backup Location:
   Database: /var/www/html/backups/db_backup.sql
-  Files: /var/backups/financecorp/site_backup_2025-01-02.tar.gz
+  Files: /var/backups/trailline/site_backup_2025-01-02.tar.gz
 
 Known Issues:
 - Debug mode still enabled (security risk!)
@@ -42,7 +42,7 @@ Post-Deployment Tasks:
 Security Assessment Flag: OCR{f1l3_d1sc0v3ry}
 
 Contact:
-  IT Support: it@financecorp.local
-  Security: security@financecorp.local
+  IT Support: it@trailline.local
+  Security: security@trailline.local
 
 ================================================================================

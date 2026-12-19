@@ -8,7 +8,7 @@
 
 ## Scenario
 
-Kestrel Ridge's intranet, **Kestrel Connect**, is an ordinary staff site: a
+Trailline's intranet, **Trailline Connect**, is an ordinary staff site: a
 dashboard, a people directory, a kudos wall, and company announcements.
 
 One of the people-security review pages is still reachable. It is not linked

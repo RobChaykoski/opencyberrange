@@ -8,9 +8,9 @@
 
 ## Scenario
 
-Your assessment of TechStart Inc has focused on a single hostname so far. **Sarah Chen** now wants a complete picture of all publicly accessible subdomains. The development team has been rapidly deploying new services, and Sarah is concerned that some may have been overlooked in security reviews.
+Your assessment of Trailline has focused on a single hostname so far. **Sarah Chen** now wants a complete picture of all publicly accessible subdomains. The development team has been rapidly deploying new services, and Sarah is concerned that some may have been overlooked in security reviews.
 
-Subdomain discovery is crucial for mapping the full attack surface. Less-secured subdomains (admin panels, staging environments, internal APIs) often provide entry points that the main application does not. Your job is to discover every subdomain associated with TechStart's domain and investigate each one.
+Subdomain discovery is crucial for mapping the full attack surface. Less-secured subdomains (admin panels, staging environments, internal APIs) often provide entry points that the main application does not. Your job is to discover every subdomain associated with Trailline's domain and investigate each one.
 
 ## Your Objectives
 
@@ -26,7 +26,7 @@ Subdomain discovery is crucial for mapping the full attack surface. Less-secured
 
 In a real engagement, subdomain enumeration leans on DNS. Tools query a resolver, brute-force names against it, or scrape certificate transparency logs. The lab environment is different, and the difference changes the whole approach.
 
-The TechStart "subdomains" in this lab are not name-based virtual hosts behind a single IP. Each one is a **separate host at its own IP address** on the lab subnet, and there is **no DNS server** in front of them. Nothing resolves `admin.lab` to an address until you map it yourself.
+The Trailline "subdomains" in this lab are not name-based virtual hosts behind a single IP. Each one is a **separate host at its own IP address** on the lab subnet, and there is **no DNS server** in front of them. Nothing resolves `admin.lab` to an address until you map it yourself.
 
 As a result, DNS-mode tools have nothing to talk to and will return no results:
 
@@ -48,7 +48,7 @@ Organisations frequently deploy services on subdomains rather than separate dire
 
 ```mermaid
 graph TD
-    A["TechStart hosts on the lab subnet"]
+    A["Trailline hosts on the lab subnet"]
     A --> B["main.lab\nMain website"]
     A --> C["admin.lab\nAdmin panel"]
     A --> D["api.lab\nAPI services"]
@@ -131,7 +131,7 @@ Confirm the main host is reachable. Use the address at the lowest offset from yo
     curl -s http://<subnet>.127/
     ```
 
-You should see a welcome page for the main TechStart site. The page may hint that other services exist on the network.
+You should see a welcome page for the main Trailline site. The page may hint that other services exist on the network.
 
 ### Step 3: Sweep the Subnet for Web Servers
 
@@ -155,7 +155,7 @@ If nmap is unavailable, a curl loop does the same job:
     done
     ```
 
-Record every live address. Each one is a separate TechStart service.
+Record every live address. Each one is a separate Trailline service.
 
 ### Step 4: Fingerprint Each Host
 
@@ -170,7 +170,7 @@ The sweep gives you addresses but not roles. Fetch the front page of each live h
 
 Read each response carefully:
 
-- The **main** host serves the primary TechStart website.
+- The **main** host serves the primary Trailline website.
 - The **admin** host presents itself as an administration panel. Its page text tells you where the flag is located.
 - The **api** host returns API content rather than a normal web page.
 

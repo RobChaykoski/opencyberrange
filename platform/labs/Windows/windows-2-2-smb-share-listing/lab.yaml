@@ -54,9 +54,9 @@ owner: "OpenCyberRange Curriculum"
 content_version: "2.5.3"
 reviewed_at: "2026-11-08"
 review_status: "automated static proof; live walkthrough pending"
-description: Continuing your FinanceCorp SMB assessment, enumerate all available shares to identify exposed resources.
+description: Continuing your Trailline SMB assessment, enumerate all available shares to identify exposed resources.
 scenario: |
-  Your connection test to FinanceCorp's SMB service was successful. James Mitchell 
+  Your connection test to Trailline's SMB service was successful. James Mitchell 
   wants to know what shares are available and whether any sensitive information might 
   be exposed through improperly configured shares.
   
@@ -64,7 +64,7 @@ scenario: |
   information that should not be publicly accessible. Identifying all available shares 
   is a critical step in assessing SMB security.
   
-  Your objective: Enumerate all SMB shares available on FinanceCorp's server. Document 
+  Your objective: Enumerate all SMB shares available on Trailline's server. Document 
   each share you discover, as this information will help identify potential information 
   disclosure risks.
 
@@ -156,7 +156,7 @@ hints:
     unlock_after_minutes: 15
 
   - text: |
-      To enumerate shares on FinanceCorp's SMB server:
+      To enumerate shares on Trailline's SMB server:
 
       ```bash
       smbclient -L //<target> -N

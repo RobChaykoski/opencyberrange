@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/webserver
       dockerfile: Dockerfile
-    hostname: apex-web
+    hostname: trailline-web
     labels:
       ip_offset: "13"
     restart: unless-stopped
@@ -16,7 +16,7 @@ services:
     build:
       context: ./containers/backend
       dockerfile: Dockerfile
-    hostname: apex-backend
+    hostname: trailline-backend
     labels:
       ip_offset: "38"
     restart: unless-stopped

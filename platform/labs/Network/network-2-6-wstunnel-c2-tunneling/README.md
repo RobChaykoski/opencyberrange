@@ -1,4 +1,4 @@
-# Northwind Freight - WebSocket C2 Tunnel
+# Trailline - WebSocket C2 Tunnel
 
 Intermediate traffic-analysis lab. A synthetic workstation beacons through a
 `wstunnel` WebSocket relay to a tasking server that has no address on the lab

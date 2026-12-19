@@ -1,4 +1,4 @@
-# Meridian Data Corp: SUID Privilege Escalation
+# Trailline: SUID Privilege Escalation
 
 ## Overview
 

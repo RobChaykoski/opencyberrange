@@ -11,7 +11,7 @@ incident log to recover the case token.
 cat > /tmp/beacon.yar <<'EOF'
 rule beacon {
   strings:
-    $a = "HALCYON-BEACON"
+    $a = "TRAILLINE-BEACON"
   condition:
     $a
 }
@@ -24,7 +24,7 @@ Expected: `payload.bin`. `readme.txt` is the control.
 ## Step 2: Correlate the log
 
 ```bash
-grep HALCYON-BEACON /var/log/incident.log
+grep TRAILLINE-BEACON /var/log/incident.log
 ```
 
 The log line names the host, process, file, marker, action, and case token.

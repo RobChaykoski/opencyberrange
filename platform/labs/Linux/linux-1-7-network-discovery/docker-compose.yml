@@ -5,7 +5,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: orion-svr01
+    hostname: trailline-svr01
     labels:
       ip_offset: "15"
     restart: unless-stopped

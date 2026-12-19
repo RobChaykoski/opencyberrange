@@ -14,10 +14,10 @@ RUN useradd -M -s /usr/sbin/nologin hr_svc && \
 # ── Public share: "general" ─────────────────────────────────────────
 RUN mkdir -p /srv/samba/general && \
     printf '3num\n' > /srv/samba/general/token.txt && \
-    printf 'BLACKWELL & ASSOCIATES. NEW EMPLOYEE ONBOARDING\n\
+    printf 'TRAILLINE. NEW EMPLOYEE ONBOARDING\n\
 =====================================================\n\
 \n\
-Welcome to Blackwell & Associates. Please review the following:\n\
+Welcome to Trailline. Please review the following:\n\
 \n\
 1. Workstation setup: Contact IT (ext. 4401)\n\
 2. Email: Your credentials will be sent separately\n\
@@ -31,9 +31,9 @@ Welcome to Blackwell & Associates. Please review the following:\n\
 4. VPN: Request through IT helpdesk\n\
 \n\
 Questions? Contact your team lead or IT support.\n' > /srv/samba/general/onboarding_notes.txt && \
-    printf 'Blackwell & Associates File Server\n\
+    printf 'Trailline File Server\n\
 Updated: September 2024\n\
-Contact: it@blackwell-law.com\n' > /srv/samba/general/README.txt && \
+Contact: it@trailline-law.com\n' > /srv/samba/general/README.txt && \
     chmod -R 755 /srv/samba/general
 
 # ── Restricted share: "hr_data" ─────────────────────────────────────
@@ -50,8 +50,8 @@ RUN mkdir -p /srv/samba/hr_data && \
 
 # ── Samba configuration ─────────────────────────────────────────────
 RUN printf '[global]\n\
-   workgroup = BLACKWELL\n\
-   server string = Blackwell File Server\n\
+   workgroup = TRAILLINE\n\
+   server string = Trailline File Server\n\
    security = user\n\
    map to guest = Bad User\n\
    log file = /var/log/samba/log.%%m\n\

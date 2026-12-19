@@ -9,7 +9,7 @@ Exercise 2.5 is the capstone lab of Chapter N2. You will use every skill from th
 | Field    | Value                |
 |----------|----------------------|
 | SSH      | `ssh analyst@<target_ip>` |
-| Password | `MediCare2024#`      |
+| Password | `Trailline2024#`      |
 | PCAP     | `/home/analyst/captures/full-attack.pcap` |
 
 All analysis in this exercise is performed with `tshark` over SSH. You do not have access to Wireshark.
@@ -18,7 +18,7 @@ All analysis in this exercise is performed with `tshark` over SSH. You do not ha
 
 ## Scenario
 
-MediCare's SOC detected suspicious outbound traffic from the patient records department late on a Friday evening. Initial triage revealed multiple compromised systems and unusual authentication patterns on the domain controller. The CISO activated the incident response team and escalated the investigation to priority one.
+Trailline's SOC detected suspicious outbound traffic from the patient records department late on a Friday evening. Initial triage revealed multiple compromised systems and unusual authentication patterns on the domain controller. The CISO activated the incident response team and escalated the investigation to priority one.
 
 Marcus Thompson, the senior network engineer, captured 5 hours of network traffic from the affected subnet before the systems were isolated. The capture contains the complete attack; from the moment the attacker gained access to the moment they exfiltrated data. Your task is to analyze this traffic and reconstruct the complete attack chain from initial compromise through data exfiltration.
 
@@ -121,7 +121,7 @@ Narrow your search to executable file downloads specifically.
     tshark -r captures/full-attack.pcap -Y 'http.request.uri contains ".exe"' -T fields -e frame.time -e ip.src -e ip.dst -e http.host -e http.request.uri
     ```
 
-    You should see an internal host downloading an executable from a domain that does not belong to MediCare. The download marks the initial compromise: the victim at `10.0.10.25` downloaded `system-update.exe` from `malicious-cdn.tk`: malware disguised as a legitimate update.
+    You should see an internal host downloading an executable from a domain that does not belong to Trailline. The download marks the initial compromise: the victim at `10.0.10.25` downloaded `system-update.exe` from `malicious-cdn.tk`: malware disguised as a legitimate update.
 
 Note the `.tk` top-level domain. The `.tk` TLD offers free domain registration and is disproportionately used for malicious purposes. Seeing an executable download from a `.tk` domain is a strong indicator of compromise.
 

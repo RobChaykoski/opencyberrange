@@ -19,7 +19,7 @@ services:
     build:
       context: ./containers/target
       dockerfile: Dockerfile
-    hostname: sentinel-portal
+    hostname: trailline-portal
     labels:
       ip_offset: "17"
     restart: unless-stopped

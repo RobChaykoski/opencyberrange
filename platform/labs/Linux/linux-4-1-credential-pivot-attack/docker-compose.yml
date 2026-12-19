@@ -7,7 +7,7 @@ services:
     build:
       context: ./containers/webserver
       dockerfile: Dockerfile
-    hostname: crestline-web
+    hostname: trailline-web
     labels:
       ip_offset: "12"
     networks:
@@ -21,7 +21,7 @@ services:
     build:
       context: ./containers/dbserver
       dockerfile: Dockerfile
-    hostname: crestline-db
+    hostname: trailline-db
     labels:
       # The database is reachable only from the web server, so it claims no
       # address on the student bridge.

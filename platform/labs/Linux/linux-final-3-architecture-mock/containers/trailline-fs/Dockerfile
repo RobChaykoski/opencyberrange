@@ -15,7 +15,7 @@ RUN useradd -M -s /usr/sbin/nologin studio_archivist && \
 
 # Public share: studio-shared
 RUN mkdir -p /srv/samba/studio-shared && \
-    printf 'KESTREL ARCHITECTURE STUDIO\n\
+    printf 'TRAILLINE ARCHITECTURE STUDIO\n\
 INTERNAL FILE SERVER\n\
 =============================\n\
 \n\
@@ -24,8 +24,8 @@ this server holds reference materials, vendor lists, and the\n\
 closed-project archive.\n\
 \n\
 For studio support, contact the managing partner.\n\
-- Kestrel Architecture Studio\n' > /srv/samba/studio-shared/README.txt && \
-    printf 'KESTREL STUDIO. STAFF DIRECTORY\n\
+- Trailline\n' > /srv/samba/studio-shared/README.txt && \
+    printf 'TRAILLINE STUDIO. STAFF DIRECTORY\n\
 ================================\n\
 \n\
 Margo Whittaker         Managing Partner       ext. 100\n\
@@ -46,12 +46,12 @@ Last updated: 2025-08-22\n' > /srv/samba/studio-shared/staff_directory.txt && \
 ========================\n\
 \n\
 Layer naming follows AIA CAD Layer Guidelines (2nd Ed.).\n\
-Title block template: KESTREL_TB_v3.dwg (in Newforma).\n\
+Title block template: TRAILLINE_TB_v3.dwg (in Newforma).\n\
 Sheet sizes: ARCH D (24x36) for construction docs, ARCH B\n\
 (11x17) for client review sets.\n\
 \n\
 Plot styles live in the Newforma project workspace.\n' > /srv/samba/studio-shared/cad_standards.txt && \
-    printf 'PREFERRED VENDORS. KESTREL STUDIO\n\
+    printf 'PREFERRED VENDORS. TRAILLINE STUDIO\n\
 ===================================\n\
 \n\
 Structural        Eberhardt Engineering            (503) 555-0177\n\
@@ -62,7 +62,7 @@ Reprographics     Northwest Print and Plot         (503) 555-0166\n\
 Permit Expediting Whitcomb Permitting Services     (503) 555-0145\n\
 \n\
 Updated: 2025-09-04\n' > /srv/samba/studio-shared/preferred_vendors.txt && \
-    printf 'IT INVENTORY. KESTREL STUDIO\n\
+    printf 'IT INVENTORY. TRAILLINE STUDIO\n\
 ==============================\n\
 Author: Bryce Halloran, Studio IT Generalist\n\
 Last entry: 2025-02-28 (final week before departure)\n\
@@ -71,7 +71,7 @@ Leaving notes for whoever picks this up. The studio is moving\n\
 most everything to managed cloud services so this list is the\n\
 bare minimum for the on-prem footprint that will remain.\n\
 \n\
-=== File server (this host, kestrel-fs01) ===\n\
+=== File server (this host, trailline-fs01) ===\n\
 - Two Samba shares: studio-shared (open to studio staff) and\n\
   project-archive (locked to studio_archivist).\n\
 - The project-archive share holds the index and closeout\n\
@@ -80,7 +80,7 @@ bare minimum for the on-prem footprint that will remain.\n\
 - studio_archivist credentials: password is Arch_K3str3l_2024#\n\
   This is a service account I set up; rotate after handoff.\n\
 \n\
-=== Project CMS (kestrel-cms) ===\n\
+=== Project CMS (trailline-cms) ===\n\
 - Old internal project tracking tool I built for the studio.\n\
 - Login is at /staff/ on port 80. The path is hidden from\n\
   the navigation and from search engines via robots.txt.\n\
@@ -104,7 +104,7 @@ bare minimum for the on-prem footprint that will remain.\n\
 
 # Restricted share: project-archive (requires studio_archivist credentials)
 RUN mkdir -p /srv/samba/project-archive && \
-    printf 'CLOSED PROJECT INDEX. KESTREL STUDIO\n\
+    printf 'CLOSED PROJECT INDEX. TRAILLINE STUDIO\n\
 ======================================\n\
 Last reconciled: 2025-09-30\n\
 Engagement token (2 of 3): token=bluepr1nt\n\
@@ -154,8 +154,8 @@ Record drawings reviewed and stamped by Daniel Okonkwo, AIA.\n' > /srv/samba/pro
 
 # Samba configuration
 RUN printf '[global]\n\
-   workgroup = KESTREL\n\
-   server string = Kestrel Architecture Studio File Server\n\
+   workgroup = TRAILLINE\n\
+   server string = Trailline File Server\n\
    security = user\n\
    map to guest = Bad User\n\
    log file = /var/log/samba/log.%%m\n\
@@ -178,14 +178,14 @@ RUN printf '[global]\n\
    comment = Closed project archive\n' > /etc/samba/smb.conf
 
 # SNMP configuration: recon flag in sysContact
-RUN printf '# Kestrel Architecture Studio File Server SNMP\n\
+RUN printf '# Trailline File Server SNMP\n\
 \n\
 rocommunity public\n\
 \n\
-sysDescr    Kestrel Architecture Studio File Server\n\
-sysLocation Kestrel Studio / Portland OR / Studio Closet\n\
-sysContact  Kestrel IT (it@kestrelstudio.example) | Engagement token (3 of 3): token=t4lon\n\
-sysName     kestrel-fs01\n\
+sysDescr    Trailline File Server\n\
+sysLocation Trailline Studio / Portland OR / Studio Closet\n\
+sysContact  Trailline IT (it@traillinestudio.example) | Engagement token (3 of 3): token=t4lon\n\
+sysName     trailline-fs01\n\
 \n\
 agentAddress udp:161\n\
 \n\
