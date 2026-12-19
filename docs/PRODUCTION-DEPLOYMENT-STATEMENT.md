@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 15 December 2026
+**Statement date:** 19 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,23 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.70 deployment verification
+
+Production and development. Admin settings batch-save fix and passkey sign-in
+hardening.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.70` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.70` on `df916384` |
+| CI | all 7 triggered gates green on `df916384` |
+| Rollback | `pre-v5.65.70` backend and frontend images on production |
+| Tests | backend 989 passed / 666 skipped; frontend 277 passed; lint, a11y, i18n, bundle, publication/docs gates passed |
+| Fix | Admin **Save changes** sends only changed editable settings so the guest allowlist saves; passkey login endpoints are event-aware rate-limited and `/login/begin` no longer discloses credential descriptors |
+| Deploy | Development: `DEPLOY_TAG=v5.65.70 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.70`; both rebuilt 14 wiki sites |
 
 ## 5.65.69 deployment verification
 
