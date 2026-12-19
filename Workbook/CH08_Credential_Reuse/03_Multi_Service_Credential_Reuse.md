@@ -4,7 +4,7 @@
 
 In Exercises 8.1 and 8.2 you tested credentials against individual services one at a time. Real networks rarely expose a single service; most servers run multiple protocols simultaneously. Exercise 8.3 introduces multi-service credential testing, where a single username and password pair is validated against every accessible protocol on the same target.
 
-Confirm your VPN connection is active before proceeding. Run `ip a show wg0` and verify you have a valid WireGuard address in the `10.100.x.x` range.
+Confirm your RangeBox desktop is connected before proceeding. Direct VPN access is an optional advanced method for explicitly authorized learners; if your instructor approved it, check your tunnel before continuing.
 
 ## Scenario
 

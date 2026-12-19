@@ -4,7 +4,7 @@
 
 Credential discovery exercises test whether known or guessed credentials grant access to network services. Before starting the lab, connect to the assigned target through RangeBox (the browser-delivered practice desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. You should be able to reach the lab target at its assigned IP address before proceeding.
 
-Make sure you have the following tools available on your Kali VM:
+Make sure you have the following tools available in your RangeBox desktop:
 
 - `nmap` for port scanning and service enumeration
 - `smbclient` for interacting with Server Message Block (SMB) shares
@@ -80,7 +80,7 @@ Open the SWOCTS Cyber Range dashboard and navigate to the Credential Reuse track
     ping -c 3 <target_ip>
     ```
 
-    A successful reply confirms that your VPN tunnel is active and the lab containers are running.
+    A successful reply confirms that your RangeBox environment is connected and the lab containers are running.
 
 ### Step 2: Scan Port 445
 

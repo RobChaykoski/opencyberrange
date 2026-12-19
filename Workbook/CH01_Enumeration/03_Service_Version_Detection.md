@@ -14,7 +14,7 @@ conclude.
 ### Where the commands run
 
 Run every command inside the **RangeBox** terminal (the browser-based lab
-desktop) or your own **VPN** (Virtual Private Network)-connected Kali Linux VM.
+desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves.
 Do not run them in the OpenCyberRange web page, on the platform server, or on the
 target itself.
 
@@ -24,7 +24,7 @@ target itself.
 - [ ] The lab started and its status shown as **Running**.
 - [ ] The target IP copied from the **Active Lab View** or **Exercise Network**
       panel.
-- [ ] A terminal in the RangeBox or your VPN-connected Kali VM.
+- [ ] A terminal in the RangeBox desktop (direct VPN is optional for advanced, explicitly authorized learners).
 - [ ] A notes file for commands, output, observations, and conclusions.
 
 ### Estimated time
@@ -202,7 +202,7 @@ change the intensity for this exercise.
 
 - Running the command on the wrong target, or using an example IP instead of the
   active target.
-- Running before the lab is ready or before the VPN is connected, which produces
+- Running before the lab is ready or before RangeBox is connected, which produces
   timeouts or unreachable-host results.
 - Forgetting that `-sV` is the option and `<target_ip>` is the value you replace.
 - Assuming a version string proves a vulnerability. It does not.
@@ -225,7 +225,7 @@ another student's screen.
 ### Step 2: Run a basic scan as a baseline
 
 !!! kali "Run a basic scan as a baseline"
-    In the RangeBox terminal or your VPN-connected Kali VM, run:
+    In the RangeBox terminal, run:
 
     ```bash
     nmap <target_ip>
@@ -424,8 +424,8 @@ what can you not conclude?**
 
 | Symptom | Likely cause | What to do |
 |---|---|---|
-| The scan times out or all ports are filtered | VPN not connected, target not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
-| `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add options by guessing; follow the course guidance. |
+| The scan times out or all ports are filtered | RangeBox not connected, target not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
+| `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and RangeBox connection first. Do not assume the host is down. Do not add options by guessing; follow the course guidance. |
 | VERSION is empty or says `unknown` | The service did not expose enough information, or the signature did not match. | Record the uncertainty. Do not invent a product or version. Use the other evidence available. |
 | The scan reports `tcpwrapped` | The service accepted a connection but did not reveal enough to identify itself. | Record it as incomplete evidence. Do not treat it as “secure” or “no service.” |
 | The service label changed from the basic scan | The version probe identified a different protocol label. | Record both labels and explain the difference. The service name is a label, not a guarantee. |

@@ -9,7 +9,7 @@ carries email traffic.
 Make sure you have:
 
 - [ ] Completed Exercise 2.1 (FTP Credential Extraction)
-- [ ] VPN connected and verified
+- [ ] RangeBox connected and terminal ready (VPN is optional for advanced, explicitly authorized learners)
 - [ ] tshark installed on your local machine (`tshark --version`)
 - [ ] SSH client available in your terminal
 

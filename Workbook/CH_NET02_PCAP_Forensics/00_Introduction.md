@@ -105,7 +105,7 @@ and document your findings.
 Confirm the following before beginning any lab in this chapter:
 
 - [ ] Completed Chapter N1 (Log Analysis)
-- [ ] VPN connected and verified
+- [ ] RangeBox connected and terminal ready (VPN is optional for advanced, explicitly authorized learners)
 - [ ] Terminal open with SSH client available
 - [ ] tshark installed (`tshark --version` to verify)
 

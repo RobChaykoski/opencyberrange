@@ -1,6 +1,8 @@
-# Connecting via VPN
+# Connecting via VPN (Optional Advanced)
 
-Lab targets live on isolated subnets with no path in from the public internet. A WireGuard VPN tunnel is how you reach them from your own machine. Set the tunnel up once, and you connect to any lab you launch. The full platform-wide VPN guide covers each operating system in detail; this page is the student-side summary.
+**RangeBox is the default access path and needs no VPN.** Open RangeBox from the exercise panel and work inside its browser-delivered desktop. Use the direct WireGuard tunnel described on this page only if your instructor approves it as an optional advanced method for reaching lab networks from your own machine.
+
+Lab targets live on isolated subnets with no path in from the public internet. When direct VPN access is authorized, a WireGuard tunnel reaches them from your own machine. Set the tunnel up once, and you connect to any lab you launch. The full platform-wide VPN guide covers each operating system in detail; this page is the student-side summary.
 
 !!! warning "VPN address update"
     VPN configs now use a `/32` address and route only your own lab `/24`.
@@ -11,6 +13,7 @@ Lab targets live on isolated subnets with no path in from the public internet. A
 ## Prerequisites
 
 - A logged-in, approved account. See [Logging In](../01_Getting_Started/05_Logging_In.md).
+- Instructor approval to use direct VPN access as an optional advanced method; standard labs use RangeBox instead.
 - A WireGuard client installed for your operating system. See the [VPN Setup Guide](../05_VPN_Setup_Guide/01_VPN_Overview.md).
 
 ## Download your VPN config
@@ -62,7 +65,7 @@ The platform web interface is not one of these ranges: you reach it over HTTPS a
 ## When the tunnel does not connect
 
 !!! note "RangeBox needs no VPN"
-    If you use the in-browser RangeBox desktop, you work from a machine already on the lab network and do not need the VPN at all. See [Working Inside a Lab](06_Working_Inside_a_Lab.md).
+    If you use the in-browser RangeBox desktop, you work from a machine already on the lab network and do not need the VPN at all. This is the recommended path for most learners. See [Working Inside a Lab](06_Working_Inside_a_Lab.md).
 
 !!! warning "Targets are isolated"
     Lab subnets have no internet access. The tunnel is the only way in from your own machine. If a target seems unreachable, confirm the tunnel is active and your handshake is recent. See [Testing Your Connection](../05_VPN_Setup_Guide/07_Testing_Your_Connection.md).

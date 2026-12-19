@@ -3,9 +3,11 @@
 SWOCTS Cyber Range is powered by OpenCyberRange.
 
 SWOCTS Cyber Range is a self-hosted platform for hands-on cybersecurity training. It
-serves browser-based lab exercises, gates access to those labs behind a per-user
-WireGuard VPN, organizes exercises into tracks and instructor courses, and gives
-operators a full administrative console for users, sessions, and infrastructure.
+serves browser-based lab exercises with a browser-delivered **RangeBox** desktop
+as the default way to reach lab targets. Direct per-user WireGuard VPN access is
+optional for advanced, explicitly authorized learners. The platform organizes
+exercises into tracks and instructor courses and gives operators a full
+administrative console for users, sessions, and infrastructure.
 
 The manual covers the whole platform from a student's first login through course
 instruction and server administration. Read it top to bottom the first time, or
@@ -26,8 +28,9 @@ jump to the section that matches your role.
 A browser talks to an nginx frontend that serves the single-page application and
 proxies the API. A FastAPI backend handles authentication, lab orchestration, and
 course logic against a PostgreSQL database, and it drives Docker to start and stop
-the lab containers each student works in. Students reach those lab containers over
-a WireGuard VPN tunnel or from the in-browser RangeBox desktop.
+the lab containers each student works in. Students reach those lab containers
+from the browser-delivered RangeBox desktop by default; direct WireGuard VPN
+access is optional for advanced, explicitly authorized learners.
 
 ```mermaid
 flowchart LR
@@ -35,7 +38,8 @@ flowchart LR
   FE -->|/api| BE[Backend FastAPI]
   BE --> DB[(PostgreSQL)]
   BE -->|start and stop| L[Lab containers]
-  U -. WireGuard VPN .-> L
+  U -. RangeBox (default) .-> L
+  U -. Optional advanced VPN .-> L
 ```
 
 ## Manual editions
@@ -84,7 +88,10 @@ for the deployment record.
 
 - New here? Begin with [Getting Started](01_Getting_Started/01_Platform_Overview.md).
 - Working through exercises? See the [Student Guide](02_Student_Guide/01_Student_Dashboard.md)
-  and the [VPN Setup Guide](05_VPN_Setup_Guide/01_VPN_Overview.md).
+  and [Working Inside a Lab](02_Student_Guide/06_Working_Inside_a_Lab.md).
+  RangeBox is the default access path; direct VPN access is optional for advanced,
+  explicitly authorized learners — see the [VPN Setup Guide](05_VPN_Setup_Guide/01_VPN_Overview.md)
+  only if your instructor approves it.
 - Tracking completion, certificates, and your PDF transcript? See
   [Viewing Your Profile](02_Student_Guide/16_Viewing_Your_Profile.md).
 - Writing an analyst answer for an exercise? See

@@ -4,7 +4,7 @@
 
 Cross-service credential reuse testing requires access to multiple protocols on the same target. Before starting, connect to the assigned target through RangeBox (the browser-delivered practice desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. Verify connectivity by pinging the target IP address shown on the lab dashboard.
 
-Ensure the following tools are installed on your Kali VM:
+Ensure the following tools are available in your RangeBox desktop:
 
 - `nmap` for port scanning and service detection
 - `crackmapexec` for multi-protocol credential validation
@@ -89,7 +89,7 @@ The unified syntax makes CME efficient for testing one credential pair against m
 Open the SWOCTS Cyber Range dashboard and start Exercise 8.2 from the Credential Reuse track. Wait for the environment to report a ready status and note the target IP address. All commands in the walkthrough use this target IP.
 
 !!! kali "Confirm connectivity to the target"
-    Send a ping to the target IP shown on the lab dashboard to verify the VPN path is up.
+    Send a ping to the target IP shown on the lab dashboard to verify the RangeBox connection is up.
 
     ```bash
     ping -c 3 <target_ip>

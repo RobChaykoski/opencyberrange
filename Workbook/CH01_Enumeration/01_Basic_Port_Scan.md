@@ -10,8 +10,7 @@ penetration-testing experience is required.
 ### Where the commands run
 
 Run every command in this exercise inside the **RangeBox** terminal (the
-browser-based lab desktop) or your own **VPN** (Virtual Private Network)-connected
-Kali Linux VM. Do not run them in the OpenCyberRange web page, on the platform
+browser-based lab desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. Do not run them in the OpenCyberRange web page, on the platform
 server, or on the target itself. The RangeBox is your workstation; the target is
 a separate, disposable lab container.
 
@@ -21,7 +20,7 @@ a separate, disposable lab container.
 - [ ] The lab started and its status shown as **Running**.
 - [ ] The target IP copied from the **Active Lab View** or **Exercise Network**
       panel.
-- [ ] A terminal in the RangeBox or your VPN-connected Kali VM.
+- [ ] A terminal in the RangeBox desktop (direct VPN is optional for advanced, explicitly authorized learners).
 - [ ] A notes file for the command and output.
 
 ### Estimated time
@@ -206,7 +205,7 @@ This step checks whether your workstation can reach the target before you spend
 time interpreting scan results.
 
 !!! kali "Check connectivity with ping"
-    Run this in the RangeBox terminal or your VPN-connected Kali VM:
+    Run this in the RangeBox terminal:
 
     ```bash
     ping -c 3 <target_ip>
@@ -219,10 +218,11 @@ time interpreting scan results.
 | Target | `<target_ip>` | Replace | The IP from your exercise panel. |
 
 You should see three replies with round-trip times. If the ping times out, that
-does **not** prove the VPN is broken: some targets block ICMP (the protocol used
-by `ping`) while still accepting TCP connections. Check the platform's VPN
-status first, then try the Nmap scan. If Nmap also times out, use the recovery
-table below.
+does **not** prove RangeBox is broken: some targets block ICMP (the protocol used
+by `ping`) while still accepting TCP connections. Check that the lab is
+**Running** and that RangeBox is connected (or, for advanced learners with
+instructor approval, that the VPN tunnel is up), then try the Nmap scan. If Nmap
+also times out, use the recovery table below.
 
 ### Step 3: Run your first scan
 
@@ -408,10 +408,10 @@ secure the machine, what would you do?**
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `Failed to resolve` or `Name or service not known` | The IP or hostname was typed incorrectly. | Re-copy the target from the exercise panel. Do not use an example IP. |
-| All ports show `filtered`, or the scan times out | The VPN is not connected, the target is not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
-| `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add flags by guessing; follow the course guidance for the target. |
-| `nmap: command not found` | The command is running in the wrong environment. | Run it in the RangeBox terminal or your VPN-connected Kali VM, not in the platform page. |
-| `smbclient: command not found` | The command is running outside the lab desktop. | Use the RangeBox terminal or your Kali VM. |
+| All ports show `filtered`, or the scan times out | RangeBox is not connected, the target is not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
+| `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and RangeBox connection first. Do not assume the host is down. Do not add flags by guessing; follow the course guidance for the target. |
+| `nmap: command not found` | The command is running in the wrong environment. | Run it in the RangeBox terminal, not in the platform page. |
+| `smbclient: command not found` | The command is running outside the lab desktop. | Use the RangeBox terminal. |
 | `NT_STATUS_ACCESS_DENIED` or `NT_STATUS_NO_SUCH_FILE` | The share or file is not present, or the target is not the one in the scenario. | Confirm the target IP, the lab status, and the exact share/file names. Ask your instructor if the lab does not match the scenario. |
 | The flag is rejected | The value was copied incorrectly, or the wrong case/format was submitted. | Copy the whole `OCR{...}` value exactly, including the prefix and braces. Do not guess or alter the flag. |
 | The scan finds no open ports | The IP is wrong, the target is not ready, or the service is filtered. | Re-check the target IP and lab status. Do not scan other hosts. |

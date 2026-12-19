@@ -8,7 +8,7 @@
 
 1. Launch the lab and wait for **Running**.
 2. Open the lightweight **Range shell** at `http://shell.lab:7681` (login
-   `learner` / `trailguard`), or use your VPN-connected terminal. This shell has
+   `learner` / `trailguard`), or use RangeBox (VPN is optional for advanced, explicitly authorized learners). This shell has
    `ping`, `curl`, and `nmap`; it does not start a full desktop.
 3. Copy the target address from **Active Lab View**. It is also shown as
    `intranet-portal`.
@@ -29,8 +29,7 @@ before assuming the host is down.
 
 **This lab uses the Range shell** shown in step 2. The shell is a small
 container inside the lab network, so `ping` and `curl` reach the target exactly
-as they would from RangeBox. If you prefer your own tools, use the VPN path
-instead. The platform page is not a target.
+as they would from RangeBox. If you prefer your own tools, direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. The platform page is not a target.
 
 !!! note "Example IP addresses"
     The output examples use `10.100.13.10` from the reference lab subnet. The
@@ -128,7 +127,8 @@ ping -c 4 <target>
 with `0% packet loss`. That is the expected baseline here, not a universal rule —
 a healthy host can still drop ICMP (see below). If you see `100% packet loss`,
 check that the lab is **Running**, that the target is copied exactly, and that
-you are working in the Range shell, RangeBox, or the VPN-connected VM. Do not
+you are working in the Range shell or RangeBox (or, for advanced learners with
+instructor approval, an authorized VPN-connected VM). Do not
 guess the flag.
 
 ### Step 2: Interpret the result

@@ -5,7 +5,7 @@ Launching a lab spins up its environment and opens the Active Lab panel, where y
 ## Prerequisites
 
 - An unlocked lab on a track page. See [Understanding Tracks, Levels, and Labs](03_Understanding_Tracks_Levels_and_Labs.md).
-- Your VPN configured if you plan to connect from your own machine. See [Connecting via VPN](05_Connecting_via_VPN.md).
+- Nothing else for the default path: RangeBox runs in your browser. Direct VPN access is optional for advanced, explicitly authorized learners; see [Connecting via VPN](05_Connecting_via_VPN.md) only if your instructor approves it.
 
 ## Start an exercise
 
@@ -49,6 +49,6 @@ sequenceDiagram
     The platform allows a single active session per account. If you try to launch a second lab while one is running, the platform refuses with "You already have an active lab session. Please stop it first." The Launch buttons on other labs are disabled until you stop the current one. See [Stopping a Lab](10_Stopping_a_Lab.md).
 
 !!! note "Launch gives you targets, not an attacker host"
-    A launch starts the lab targets. It does not hand you a machine to attack from unless you request the in-browser RangeBox desktop. You either connect from your own machine over the VPN or launch RangeBox. See [Working Inside a Lab](06_Working_Inside_a_Lab.md).
+    A launch starts the lab targets. Open the in-browser **RangeBox** desktop from the exercise panel to work inside the lab network; this is the default and needs no VPN. Advanced learners with explicit instructor approval may instead connect from their own machine over the optional VPN path. See [Working Inside a Lab](06_Working_Inside_a_Lab.md).
 
 If the panel shows an error state or the lab never reaches "Active", see [Lab Fails to Start](../07_Troubleshooting/03_Lab_Fails_to_Start.md).

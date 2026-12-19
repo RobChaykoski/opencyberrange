@@ -23,16 +23,16 @@ Welcome to the SWOCTS Cyber Range student workbook. Each exercise walkthrough gu
 
 ![How you reach the lab](assets/lab-access-paths.svg)
 
-<figcaption>RangeBox and the VPN both join the same isolated lab network. The platform page is where you launch the exercise; it is not a target.</figcaption>
+<figcaption>RangeBox is the default way to reach the isolated lab network. The platform page is where you launch the exercise; it is not a target. Direct VPN access is optional for advanced, explicitly authorized learners.</figcaption>
 </figure>
 
-There are three ways your commands can reach a lab:
+Use **RangeBox** by default:
 
 | Path | What it is | Use it when |
 |---|---|---|
-| **RangeBox** | A browser desktop that is already attached to the lab network | You want to start immediately and do not need your own VM |
-| **VPN** | Your own Kali or Ubuntu VM connected with WireGuard | You prefer your own tools, terminal, or notes |
+| **RangeBox** | A browser desktop that is already attached to the lab network | Start here: no client install or networking setup needed |
 | **Range shell** | A lightweight browser terminal inside the lab network | A command-only lab gives you a shell URL |
+| **VPN** (optional advanced) | Your own Kali or Ubuntu VM connected with WireGuard | You are an experienced learner explicitly authorized by your instructor to use your own VM |
 
 The **Exercise Network** panel in the platform lists the actual devices for the
 running lab. A lab may contain a server, a workstation, a router, a firewall, a
@@ -42,7 +42,7 @@ database, or a sensor. Only the devices shown by the platform are in scope.
 |---|---|---|
 | Platform | The web application that launches and grades the lab | No. It is the control plane, not a target |
 | RangeBox | Your browser workstation | Yes, from its terminal |
-| VPN VM | Your own workstation on the lab network | Yes, from its terminal |
+| VPN VM (optional advanced) | Your own workstation on the lab network, when authorized | Yes, from its terminal |
 | Target server | The machine the exercise asks you to test | Only as the exercise directs |
 | Router or firewall | A network device on the path | Only through the exercise's documented interface |
 

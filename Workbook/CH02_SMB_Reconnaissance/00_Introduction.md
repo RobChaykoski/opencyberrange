@@ -93,6 +93,6 @@ Do not memorize all of the commands right now. Each lab walkthrough explains the
 Make sure the following are in place before beginning Exercise 2.1:
 
 - [ ] You have completed Chapter 1 (Enumeration) and can run Nmap scans confidently
-- [ ] Your VPN is connected and working
-- [ ] You have a terminal open on your Kali Linux VM
+- [ ] Your RangeBox desktop is running and connected (VPN is optional for advanced, explicitly authorized learners)
+- [ ] You have a terminal open in the RangeBox desktop
 - [ ] You have verified connectivity to the lab network

@@ -1,6 +1,6 @@
 # VPN Connection Problems
 
-Use this page when your WireGuard tunnel will not come up or shows no handshake. The platform reaches lab targets over a per-user VPN, and most failures trace to a stale config, a competing tunnel, or a lab that is not running. The checklist below isolates the cause; the full setup details live in the VPN Setup Guide.
+Use this page when your WireGuard tunnel will not come up or shows no handshake. **RangeBox is the default access path and does not use this tunnel.** Advanced learners with explicit instructor approval can reach lab targets over the optional per-user VPN; most failures there trace to a stale config, a competing tunnel, or a lab that is not running. The checklist below isolates the cause; the full setup details live in the VPN Setup Guide.
 
 ## Prerequisites
 

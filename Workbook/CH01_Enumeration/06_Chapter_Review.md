@@ -146,8 +146,8 @@ uncertainty. Do not invent a confidence value if Nmap did not print one.
 ## Part C: Practical Scenario
 
 Your instructor assigns you one target IP from the **Active Lab View** and asks
-you to produce a short enumeration report. You may use RangeBox or your
-VPN-connected Kali VM.
+you to produce a short enumeration report. Use RangeBox by default; direct VPN
+access is optional only for advanced learners with instructor approval.
 
 Write a plan that answers all five points:
 
@@ -241,8 +241,9 @@ Chapter 2. That is the purpose of the gate.
 ### Part A
 
 **1. Scope and location.** Scope is the one target IP shown in the exercise; the
-commands run in the RangeBox terminal or your VPN-connected Kali VM, not in the
-platform page, on the platform host, or on another student's system. *Why:* the
+commands run in the RangeBox terminal (or, for advanced learners with instructor
+approval, an authorized VPN-connected VM), not in the platform page, on the
+platform host, or on another student's system. *Why:* the
 technique is authorized only for the assigned lab target. *Revisit:* Chapter
 introduction and Exercise 1.1.
 
@@ -317,9 +318,9 @@ whether you can copy a command. *Revisit:* Exercises 1.3 and 1.4.
 ### Part C: Model Scenario Answer
 
 - **Where and what is in scope:** “I will run commands in the RangeBox terminal
-  or my VPN-connected Kali VM. The only target is the IP shown in the Active Lab
-  View; I will not scan the platform, my RangeBox, other students, or the
-  internet.”
+  (or, if my instructor approved advanced VPN access, my authorized VPN-connected
+  VM). The only target is the IP shown in the Active Lab View; I will not scan
+  the platform, my RangeBox, other students, or the internet.”
 - **First scan and breadth:** “I will start with `nmap <target_ip>` to inventory
   the default 1,000 ports. If the task requires discovery, I will follow with
   `nmap -p- <target_ip>` and explain the extra time and noise.”
@@ -328,7 +329,7 @@ whether you can copy a command. *Revisit:* Exercises 1.3 and 1.4.
   version or ‘not shown.’ I will write one observation and one tentative
   conclusion.”
 - **Likely failure and recovery:** “If the scan times out, I will confirm the
-  lab is Running, verify the target IP, and check the VPN or RangeBox connection
+  lab is Running, verify the target IP, and check the RangeBox connection
   before changing the command. I will not scan a different host.”
 - **Claim I will not make:** “I will not claim that an open port or a version
   string proves a vulnerability or exploitability. I will treat it as a research

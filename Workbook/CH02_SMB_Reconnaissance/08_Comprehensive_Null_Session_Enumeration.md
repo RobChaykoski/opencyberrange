@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-Over the past three labs (2.5-2.7), you performed null session enumeration one capability at a time: server info, shares, and users. In practice, penetration testers run all of these at once using automated tools. this exercise introduces **enum4linux**: a tool that wraps every manual rpcclient command you have learned into a single automated pass. Your VPN must be connected and your terminal open.
+Over the past three labs (2.5-2.7), you performed null session enumeration one capability at a time: server info, shares, and users. In practice, penetration testers run all of these at once using automated tools. this exercise introduces **enum4linux**: a tool that wraps every manual rpcclient command you have learned into a single automated pass. Your RangeBox desktop must be running and your terminal open (direct VPN access is optional for advanced, explicitly authorized learners).
 
 ## Scenario
 

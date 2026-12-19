@@ -4,7 +4,7 @@
 
 Exercises 8.1 through 8.4 built your credential reuse skills one service at a time; from discovering credentials on SMB, to reusing them across RDP and SSH, to following a full credential chain through LDAP. Manual testing works when you face a single target, but real enterprise networks contain hundreds or thousands of hosts. In this exercise you will use CrackMapExec (CME) to automate credential testing across multiple targets and protocols in a single session.
 
-Make sure your VPN connection is active before launching the lab. Run `ip a show wg0` and confirm you see your assigned IP address.
+Make sure your RangeBox desktop is running and connected before launching the lab. Direct VPN access is an optional advanced method for explicitly authorized learners; if your instructor approved it, verify your tunnel before continuing.
 
 ## Scenario
 

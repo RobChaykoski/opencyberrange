@@ -2,7 +2,7 @@
 
 ## Before You Begin
 
-Chapters 1 through 8 taught you to scan, enumerate, and attack individual services one at a time. Exercise 9.1 combines those techniques into a single assessment workflow; scanning all ports, enumerating every discovered service, and extracting data from misconfigurations. Make sure your VPN is connected and your Kali terminal is ready before launching the lab.
+Chapters 1 through 8 taught you to scan, enumerate, and attack individual services one at a time. Exercise 9.1 combines those techniques into a single assessment workflow; scanning all ports, enumerating every discovered service, and extracting data from misconfigurations. Make sure your RangeBox desktop is running and your terminal is ready before launching the lab (direct VPN access is optional for advanced, explicitly authorized learners).
 
 ## Scenario
 

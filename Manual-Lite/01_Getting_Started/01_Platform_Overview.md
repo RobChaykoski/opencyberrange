@@ -1,6 +1,6 @@
 # Platform Overview
 
-SWOCTS Cyber Range is a browser-based platform for running hands-on cybersecurity labs. You launch an isolated lab environment, connect to it over a private VPN, solve a challenge, and submit a flag to prove you finished. Read this page when you want to understand which role you hold and which parts of the platform you can reach.
+SWOCTS Cyber Range is a browser-based platform for running hands-on cybersecurity labs. You launch an isolated lab environment, open the browser-delivered **RangeBox** desktop to reach its targets, solve a challenge, and submit a flag to prove you finished. Direct VPN access to lab networks is optional for advanced, explicitly authorized learners. Read this page when you want to understand which role you hold and which parts of the platform you can reach.
 
 ## Who uses the platform
 
@@ -8,7 +8,7 @@ The platform has three roles. Your role decides which sidebar sections you see a
 
 | Role | What you do | Where you spend most time |
 | --- | --- | --- |
-| Student | Launch labs, connect over VPN, submit flags, track progress, join courses | Exercises, Courses, VPN Setup |
+| Student | Launch labs, work in RangeBox, submit flags, track progress, join courses | Exercises, Courses, RangeBox |
 | Instructor | Manage your own courses, share invite codes, monitor students, generate reports | Instructor section, your course pages |
 | Admin | Approve accounts, manage users and exercises, configure the platform, run monitoring | Admin section |
 
@@ -16,14 +16,14 @@ An admin creates the first account during setup and approves every account that 
 
 ## How a lab works
 
-You browse a catalog of exercises, launch one, and the platform builds a private network of containers for you. You reach the lab targets over a WireGuard VPN, work the challenge from your own machine or from the in-browser RangeBox, and submit a flag in the format `OCR{...}`. A correct flag stops and tears down the lab automatically. Only one lab session runs at a time.
+You browse a catalog of exercises, launch one, and the platform builds a private network of containers for you. You open the in-browser RangeBox desktop (the default) and work the challenge from the terminal or desktop inside it, then submit a flag in the format `OCR{...}`. Direct VPN access from your own machine is optional for advanced, explicitly authorized learners. A correct flag stops and tears down the lab automatically. Only one lab session runs at a time.
 
 The diagram below shows the path from browsing to a finished lab.
 
 ```mermaid
 flowchart LR
   A[Browse exercises] --> B[Launch a lab]
-  B --> C[Connect over VPN]
+  B --> C[Open RangeBox]
   C --> D[Work the challenge]
   D --> E[Submit OCR flag]
   E --> F[Lab stops and tears down]
@@ -100,15 +100,15 @@ The certificate and transcript rules are covered in
 appears on the dashboard, Exercises hub, track pages, course progress and feedback,
 and profile.
 
-## VPN and RangeBox
+## RangeBox and optional advanced VPN
 
-Lab targets live on private networks you cannot reach directly. You have two ways in:
+Lab targets live on private networks you cannot reach directly. Start with RangeBox:
 
-- Install a WireGuard client on your own machine and import your config. See [VPN Overview](../05_VPN_Setup_Guide/01_VPN_Overview.md).
-- Use RangeBox, an in-browser desktop that already sits on the lab network, so no client install is needed.
+1. **RangeBox (default):** open the in-browser desktop from the exercise panel. It already sits on the lab network, so no client install or tunnel setup is needed. This is the standard path for beginners and most learners.
+2. **Direct VPN (optional advanced):** install a WireGuard client on your own machine and import your config only if your instructor approves direct lab-network access as an advanced option. See [VPN Overview](../05_VPN_Setup_Guide/01_VPN_Overview.md).
 
 !!! tip
-    If you cannot install software on your machine, RangeBox lets you work a lab from any browser without setting up WireGuard.
+    You do not need to configure a VPN to complete standard labs. RangeBox lets you work from any browser, and its terminal runs the course tools inside the exercise network.
 
 ## Exercise workspace
 

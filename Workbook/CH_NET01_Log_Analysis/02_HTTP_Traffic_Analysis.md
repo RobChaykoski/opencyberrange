@@ -107,7 +107,7 @@ In the Open Cyber Range interface, navigate to **Network -> Level 1 -> HTTP Traf
     curl http://<target_ip>/capture.pcap -o capture.pcap
     ```
 
-    You should see a progress bar followed by a confirmation that the file has been saved. If the download fails, verify your VPN connection and confirm the target IP is correct.
+    You should see a progress bar followed by a confirmation that the file has been saved. If the download fails, verify that RangeBox is connected and confirm the target IP is correct.
 
 ### Step 3: Get a Protocol Overview
 

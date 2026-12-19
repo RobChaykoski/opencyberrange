@@ -122,13 +122,13 @@ RangeBox is your workstation; the target is a separate, disposable lab container
 
 | Path | Use it when | What it means |
 |---|---|---|
-| **RangeBox** | You want to start immediately | A browser desktop that is already attached to the lab network |
-| **VPN** | You have your own Kali or Ubuntu VM | Your VM joins the same lab network through the tunnel |
+| **RangeBox** (default) | You want to start immediately | A browser desktop that is already attached to the lab network |
 | **Range shell** (some labs) | The lab quick start names a shell URL | A lightweight browser terminal that runs inside the lab network |
+| **VPN** (optional advanced) | You are an experienced learner explicitly authorized by your instructor | Your own Kali or Ubuntu VM joins the same lab network through the tunnel |
 
-Both paths reach the same targets. The devices in the lab network are the only
-systems in scope. The platform page is not a target, and typing a command into
-it does nothing.
+RangeBox and the Range shell reach the same targets. The devices in the lab
+network are the only systems in scope. The platform page is not a target, and
+typing a command into it does nothing.
 
 ### Estimated time
 
@@ -159,8 +159,9 @@ target is still missing.
 
 ### Before You Start Checklist
 
-- [ ] I am working in the RangeBox terminal or a VPN-connected Kali VM, not in
-      the OpenCyberRange web page or on the platform host.
+- [ ] I am working in the RangeBox terminal (or, for advanced learners with
+      instructor approval, an authorized VPN-connected VM), not in the
+      OpenCyberRange web page or on the platform host.
 - [ ] The lab is running and the exercise panel shows a target IP.
 - [ ] I have written down the target IP and will use it in place of
       `<target_ip>`.
@@ -320,10 +321,10 @@ the result you obtained.
 **Likely failure paths**
 
 - Running the command in the wrong place: the platform web page, the host, or a
-  terminal that is not in the RangeBox or VPN-connected VM.
+  terminal that is not in the RangeBox desktop or an authorized advanced VPN environment.
 - Forgetting to replace `<target_ip>` with the IP from the exercise, or using an
   example IP from this introduction.
-- Starting the scan before the lab is running or before the VPN is connected,
+- Starting the scan before the lab is running or before RangeBox is connected,
   which produces timeouts or unreachable-host results.
 - Running `-O` or `-A` without `sudo`, which fails when Nmap tries to send raw
   packets.

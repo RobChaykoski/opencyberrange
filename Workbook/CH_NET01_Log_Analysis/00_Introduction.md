@@ -90,7 +90,7 @@ investigation.
 Confirm the following before beginning any lab in this chapter:
 
 - [ ] Logged into the Open Cyber Range platform
-- [ ] VPN connected and verified
+- [ ] RangeBox connected and terminal ready (VPN is optional for advanced, explicitly authorized learners)
 - [ ] Terminal open (Kali Linux recommended)
 - [ ] tshark installed (`tshark --version` to verify)
 

@@ -102,7 +102,7 @@ graph LR
 Make sure the following are in place before beginning Exercise 7.1:
 
 - [ ] You have completed Chapters 1 through 6 and are comfortable running Nmap scans and working from the command line
-- [ ] Your VPN is connected and working
-- [ ] You have a terminal open on your Kali Linux VM
+- [ ] Your RangeBox desktop is running and connected (VPN is optional for advanced, explicitly authorized learners)
+- [ ] You have a terminal open in the RangeBox desktop
 - [ ] You have verified connectivity to the lab network
 - [ ] You understand that LDAP is a directory query protocol, not a file-sharing protocol; you are reading a database, not browsing folders

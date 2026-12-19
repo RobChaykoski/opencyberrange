@@ -5,7 +5,7 @@ The Active Lab panel is the single screen that hosts everything you do during an
 ## Prerequisites
 
 - A running lab. See [Launching a Lab](04_Launching_a_Lab.md).
-- A way to reach the targets: either the VPN tunnel or the in-browser RangeBox desktop. See [Connecting via VPN](05_Connecting_via_VPN.md).
+- The default way to reach the targets is the in-browser **RangeBox** desktop, which needs no VPN. Direct VPN access is optional for advanced, explicitly authorized learners; see [Connecting via VPN](05_Connecting_via_VPN.md) only if your instructor approves it.
 
 ## What the panel contains
 
@@ -13,7 +13,7 @@ The Active Lab panel opens on the track page. It has a control bar and two worki
 
 - **Control bar:** the exercise name, an **Active** badge, **Knowledge check**, **CyberChef**, **Stop Exercise**, **Exit**, a live countdown timer, **Pause**, and **+1 Hour**. The knowledge check is the optional benchmark, not the level quiz. See [Knowledge Checks and Level Quizzes](33_Knowledge_Checks_and_Level_Quizzes.md), [Extending a Lab Session](09_Extending_a_Lab_Session.md), and [Stopping a Lab](10_Stopping_a_Lab.md).
 - **Reaction bar:** "Was this exercise useful?" with Like and Dislike. Your instructor sees totals, not your name.
-- **Connect to this lab over the VPN:** the lab subnet and an **Open VPN Setup** button. Labs with RangeBox show a desktop entry point instead.
+- **Connect to this lab:** RangeBox-enabled labs show the **Open RangeBox** desktop entry point (the default). Labs without RangeBox, or advanced learners with explicit approval, show the optional VPN connection details and an **Open VPN Setup** button.
 - **New to this exercise?:** a short prompt and **Open workbook** when the lab has a workbook.
 - **Submit the flag:** the flag field, **Paste**, **Submit**, and **Request human review**. See [Submitting Flags](07_Submitting_Flags.md).
 - **Hints:** time-gated help inside the panel or the workbook callout. See [Using Hints](08_Using_Hints.md).
@@ -29,16 +29,16 @@ Scenario, objectives, target hostnames, and per-node IPs live in the workbook an
 <figcaption>The Active Lab panel combines the session controls, the VPN connection details, the flag form, and the workbook in one workspace.</figcaption>
 </figure>
 
-## Reach the targets two ways
+## Reach the targets: RangeBox default, VPN optional advanced
 
-You attack the same lab targets from one of two starting points. The diagram below shows both.
+Use **RangeBox** by default. The diagram below shows both paths; direct VPN is an optional advanced option only when your instructor approves it.
 
 ```mermaid
 flowchart LR
-    subgraph Option A
+    subgraph Default
         RB[RangeBox browser desktop] --> Bridge[Lab bridge]
     end
-    subgraph Option B
+    subgraph Optional["Optional advanced (instructor-approved)"]
         Local[Your machine] --> WG[WireGuard tunnel] --> Bridge
     end
     Bridge --> Tgt[Lab targets 10.100.x]

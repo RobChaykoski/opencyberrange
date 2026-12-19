@@ -116,7 +116,7 @@ Before scanning, confirm you can reach the target.
     curl -s -o /dev/null -w "%{http_code}" http://recon.lab
     ```
 
-You should see `200`, indicating the web server is responding. If you get no response, check your VPN connection.
+You should see `200`, indicating the web server is responding. If you get no response, check that RangeBox is connected.
 
 Open `http://recon.lab` in a web browser. You should see a welcome page for recon.lab, a basic web server set up for directory enumeration practice. The main page does not link to any other directories. Everything beyond this page must be discovered through enumeration.
 

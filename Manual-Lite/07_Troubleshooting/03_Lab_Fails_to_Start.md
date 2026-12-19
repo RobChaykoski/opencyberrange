@@ -19,10 +19,10 @@ When you select **Launch**, the platform creates a session in the starting statu
 | Stuck on the starting status for a minute or two | The container image is being pulled or built for the first time | Wait; the first build of a large image is slow, and later launches reuse the cached image |
 | "Failed to start lab environment. Please try again or contact an administrator." | The spawn raised an error and the session was set to the error status | Select **Stop Exercise** to clear it, then launch again; if it repeats, contact an administrator |
 | Lab session sits in the error status | A previous spawn failed | Stop the errored session, then relaunch |
-| Lab starts but a browser RangeBox is missing | RangeBox capacity was exhausted | The lab still runs; RangeBox is disabled silently and you connect over the VPN instead. See [Connecting via VPN](../02_Student_Guide/05_Connecting_via_VPN.md) |
+| Lab starts but a browser RangeBox is missing | RangeBox capacity was exhausted | The lab still runs. Wait and reopen RangeBox, or ask your instructor; advanced learners with explicit approval may use the optional [VPN path](../02_Student_Guide/05_Connecting_via_VPN.md) |
 
 !!! note
-    A RangeBox capacity shortage does not fail the lab. The platform disables RangeBox for that session and the lab continues, so connect through the VPN if the in-browser desktop does not appear.
+    A RangeBox capacity shortage does not fail the lab. The platform disables RangeBox for that session and the lab continues. Reopen RangeBox once capacity frees, or ask your instructor; advanced learners with explicit approval may use the optional VPN path.
 
 !!! warning
     Only one active session is allowed. If you try to launch a second lab while one runs, the platform rejects it with the active-session message rather than starting both.

@@ -140,7 +140,7 @@ Before a tool is used for the first time, the walkthrough includes a primer sect
 
 Each lab walkthrough is the core of the workbook. It guides the student through the exercise while teaching the underlying concepts. The walkthrough format is:
 
-> **Before You Begin**: prerequisites, VPN check, what the previous lab should have taught you
+> **Before You Begin**: prerequisites, RangeBox access check (VPN optional advanced), what the previous lab should have taught you
 >
 > **Scenario**: the narrative context (pulled from the platform)
 >
@@ -179,7 +179,7 @@ Each individual lab walkthrough uses the following template:
 
 ## Before You Begin
 - Prerequisites and prior knowledge
-- VPN connectivity check
+- RangeBox access check (direct VPN is optional for advanced, explicitly authorized learners)
 
 ## Scenario
 [Platform scenario text]

@@ -4,7 +4,7 @@
 
 Exercise 8.3 demonstrated that a single credential pair can unlock multiple services on the same target. That lab started with known credentials; you already had `admin:password123` and tested it against each protocol. In a real engagement, the attacker does not begin with valid credentials. Exercise 8.4 closes that gap by starting from zero knowledge and building the complete attack chain: enumeration, credential discovery, multi-service validation, and finally access.
 
-Confirm your VPN connection is active before proceeding. Run `ip a show wg0` and verify you have a valid WireGuard address in the `10.100.x.x` range.
+Confirm your RangeBox desktop is connected before proceeding. Direct VPN access is an optional advanced method for explicitly authorized learners; if your instructor approved it, check your tunnel before continuing.
 
 ## Scenario
 

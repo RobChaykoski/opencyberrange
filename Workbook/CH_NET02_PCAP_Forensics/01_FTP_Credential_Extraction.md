@@ -12,7 +12,7 @@ tshark. this exercise builds on that foundation with protocol-specific filtering
 Make sure you have:
 
 - [ ] Completed all Chapter N1 labs
-- [ ] VPN connected and verified
+- [ ] RangeBox connected and terminal ready (VPN is optional for advanced, explicitly authorized learners)
 - [ ] tshark installed on your local machine (`tshark --version`)
 - [ ] SSH client available in your terminal
 

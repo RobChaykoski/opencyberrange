@@ -14,7 +14,7 @@ not guaranteed to be exact.
 ### Where the commands run
 
 Run every command inside the **RangeBox** terminal (the browser-based lab
-desktop) or your own **VPN** (Virtual Private Network)-connected Kali Linux VM.
+desktop). Direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves.
 Do not run them in the OpenCyberRange web page, on the platform server, or on the
 target itself.
 
@@ -24,7 +24,7 @@ target itself.
 - [ ] The lab started and its status shown as **Running**.
 - [ ] The target IP copied from the **Active Lab View** or **Exercise Network**
       panel.
-- [ ] A terminal in the RangeBox or your VPN-connected Kali VM.
+- [ ] A terminal in the RangeBox desktop (direct VPN is optional for advanced, explicitly authorized learners).
 - [ ] A notes file for observations, confidence, and conclusions.
 
 ### Estimated time
@@ -457,10 +457,10 @@ overclaiming?**
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `sudo` asks for a password you do not have, or permission is denied | The current account lacks the required privilege. | Use the provided RangeBox/Kali environment and ask your instructor. Do not try to bypass `sudo`. |
-| The scan reports no OS details, or a very limited response | The target has filtered ports, limited responses, or a network path that prevents reliable fingerprinting. | Confirm the lab is **Running**, the target IP is correct, and the VPN/RangeBox is connected. Record the limitation instead of guessing. |
+| The scan reports no OS details, or a very limited response | The target has filtered ports, limited responses, or a network path that prevents reliable fingerprinting. | Confirm the lab is **Running**, the target IP is correct, and RangeBox is connected. Record the limitation instead of guessing. |
 | Nmap reports several OS candidates | The fingerprint matches more than one known signature. | Record all candidates and their confidence values. State that the evidence is ambiguous. |
 | Nmap reports no exact OS match | OS detection is probabilistic, or the responses were non-ideal. | Record “no exact match.” If aggressive guesses are listed, record them as guesses. This is not a failed lab. |
-| `Host seems down` | Discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add options by guessing. |
+| `Host seems down` | Discovery probes were blocked, or the target is not ready. | Verify the target IP and RangeBox connection first. Do not assume the host is down. Do not add options by guessing. |
 | `smbclient` or the version-scan banner does not show the flag | The share or service is not present, or the target is not the expected one. | Confirm the target IP and lab status. Ask your instructor if the lab does not match the scenario. |
 | The flag is rejected | The value was copied incorrectly, or the wrong case/format was submitted. | Copy the whole `OCR{...}` value exactly. Do not guess or alter the flag. |
 

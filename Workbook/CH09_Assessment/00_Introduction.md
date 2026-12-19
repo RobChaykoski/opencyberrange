@@ -79,8 +79,8 @@ Make sure the following are in place before beginning Exercise 9.1:
 - [ ] You are comfortable with `smbclient`, `smbmap`, and `enum4linux` from previous chapters
 - [ ] You understand how CrackMapExec tests credentials across multiple protocols
 - [ ] You know the basics of SSH and RDP connectivity
-- [ ] Your VPN is connected and your terminal is open
-- [ ] You have a Kali Linux terminal with nmap, smbclient, smbmap, enum4linux, crackmapexec, curl, and ssh available
+- [ ] Your RangeBox desktop is running and your terminal is open (VPN is optional for advanced, explicitly authorized learners)
+- [ ] You have a RangeBox desktop terminal with nmap, smbclient, smbmap, enum4linux, crackmapexec, curl, and ssh available
 - [ ] You have verified connectivity to the target by pinging it or running a quick Nmap scan
 
 If SMB enumeration or credential testing concepts from Chapters 2, 3, or 8 feel unclear, review those chapters before proceeding. The labs in this chapter assume you can already enumerate shares, test credentials, and interpret tool output.

@@ -8,7 +8,7 @@ Exercise 1.1 is the first exercise in the Network Log Analysis track. Before you
 - You have a terminal open and ready for command input.
 - You can reach exercise targets by pinging the gateway or running a quick connectivity check.
 
-If your VPN is not connected, return to the Getting Started chapter and complete the connection steps before continuing.
+If RangeBox is not connected, confirm the lab is **Running** and reopen or reconnect RangeBox from the exercise panel before continuing.
 
 ## Scenario
 
@@ -80,7 +80,7 @@ In the Open Cyber Range interface, navigate to **Network -> Level 1 -> Port Scan
     curl http://<target_ip>/firewall.log -o firewall.log
     ```
 
-    You should see a progress bar followed by a confirmation that the file has been saved. If the download fails, verify your VPN connection and confirm the target IP is correct.
+    You should see a progress bar followed by a confirmation that the file has been saved. If the download fails, verify that RangeBox is connected and confirm the target IP is correct.
 
 ### Step 3: Examine the Log Format
 

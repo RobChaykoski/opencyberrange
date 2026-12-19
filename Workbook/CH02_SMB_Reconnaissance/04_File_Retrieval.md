@@ -4,7 +4,7 @@
 
 In Exercise 2.3, you connected to an anonymous share and browsed its contents. You saw file names and directories; but seeing a file name and having the file on your machine are two different things. In a penetration test, downloading files is how you prove impact. this exercise focuses on the mechanics of extracting files from SMB shares.
 
-Your VPN must be connected and your terminal open. You should be comfortable connecting to SMB shares and navigating them interactively from the previous exercise.
+Your RangeBox desktop must be running and your terminal open (direct VPN access is optional for advanced, explicitly authorized learners). You should be comfortable connecting to SMB shares and navigating them interactively from the previous exercise.
 
 ## Scenario
 

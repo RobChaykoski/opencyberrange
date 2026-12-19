@@ -4,8 +4,9 @@
 
 1. Launch **Multiple Port Discovery** and wait for **Running**.
 2. Open the lightweight **Range shell** at `http://shell.lab:7681` (login
-   `learner` / `trailguard`), or use your VPN-connected terminal. The shell has
-   `nmap` and `curl`; you do not need to install them.
+   `learner` / `trailguard`), or open RangeBox from the exercise panel. Both
+   have `nmap` and `curl`; you do not need to install them. Direct VPN access is
+   an optional advanced method for explicitly authorized learners.
 3. Copy the target IP from **Active Lab View**.
 4. Run the focused list first:
 
@@ -28,8 +29,7 @@ useful for the analysis questions, but it is not required to finish.
 
 **This lab uses the Range shell** shown in step 2. The shell is a small
 container inside the lab network, so `nmap` and `curl` reach the target exactly
-as they would from RangeBox. If you prefer your own tools, use the VPN path
-instead. The platform page is not a target.
+as they would from RangeBox. If you prefer your own tools, direct VPN access is an optional advanced method for explicitly authorized learners; use it only if your instructor approves. The platform page is not a target.
 
 ## Before You Begin
 
@@ -45,12 +45,12 @@ run the broader scan against the assigned target.
 ### Where the commands run
 
 Run every command inside the **RangeBox** terminal (the browser-based lab
-desktop), the lightweight **Range shell** this lab provides at
-`http://shell.lab:7681` (login `learner` / `trailguard`), or your own **VPN**
-(Virtual Private Network)-connected Kali Linux VM. The Range shell is a small
-container inside the lab network with `nmap` and `curl` already installed.
-Whichever you use, do not run the commands in the OpenCyberRange web page, on
-the platform server, or on the target itself.
+desktop) or the lightweight **Range shell** this lab provides at
+`http://shell.lab:7681` (login `learner` / `trailguard`). The Range shell is a
+small container inside the lab network with `nmap` and `curl` already installed.
+Direct VPN access is an optional advanced method for explicitly authorized
+learners; use it only if your instructor approves. Do not run the commands in
+the OpenCyberRange web page, on the platform server, or on the target itself.
 
 ### What you need
 
@@ -58,7 +58,7 @@ the platform server, or on the target itself.
 - [ ] The lab started and its status shown as **Running**.
 - [ ] The target IP copied from the **Active Lab View** or **Exercise Network**
       panel.
-- [ ] A terminal in the RangeBox or your VPN-connected Kali VM.
+- [ ] A terminal in the RangeBox desktop (direct VPN is optional for advanced, explicitly authorized learners).
 - [ ] A notes file for predictions, commands, and output.
 
 ### Estimated time
@@ -226,7 +226,7 @@ student's screen. The active target is the only system in scope.
 ### Step 2: Run a default scan as a baseline
 
 !!! kali "Run the default scan"
-    In the RangeBox terminal or your VPN-connected Kali VM, run:
+    In the RangeBox terminal, run:
 
     ```bash
     nmap <target_ip>
@@ -409,8 +409,8 @@ time justified?**
 | Symptom | Likely cause | What to do |
 |---|---|---|
 | `Failed to resolve` or `Name or service not known` | The IP or hostname was typed incorrectly. | Re-copy the target from the exercise panel. Do not use an example IP. |
-| The scan times out or all ports are filtered | VPN not connected, target not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
-| `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and VPN/RangeBox first. Do not assume the host is down. Do not add flags by guessing; follow the course guidance for the target. |
+| The scan times out or all ports are filtered | RangeBox not connected, target not ready, or a firewall is blocking the path. | Confirm the lab is **Running** and that RangeBox is connected; if your instructor approved a VPN, check that tunnel too. |
+| `Host seems down` | Nmap's discovery probes were blocked, or the target is not ready. | Verify the target IP and RangeBox connection first. Do not assume the host is down. Do not add flags by guessing; follow the course guidance for the target. |
 | `-p 1 - 65535` does not behave as expected | Spaces split the range value. | Use `-p 1-65535` or `-p-` with no spaces. |
 | `-p 1,65535` scans only two ports | A comma creates a list, not a range. | Use a hyphen for a range: `-p 1-65535`. |
 | `-p-` is mistyped as `-p -` | The option and value are separated incorrectly. | Use `-p-` as a single token. |

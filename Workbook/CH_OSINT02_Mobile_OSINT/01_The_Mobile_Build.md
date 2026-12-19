@@ -58,9 +58,11 @@ differs. The desktop page does not contain the access marker.
 
 ### 2. Open the mobile build on your phone
 
-Connect your phone to the same lab network. If your course uses the platform
-VPN, install the WireGuard profile on the phone and connect before opening the
-address. Open the same portal address in the phone browser.
+This is an optional advanced mobile test. If your instructor authorizes it and
+provides a phone VPN profile, connect the phone to the same lab network and open
+the portal address in the phone browser. If you do not have an approved phone
+connection, use the terminal mobile-user-agent fallback below from RangeBox
+instead; the learning objective is the same.
 
 The mobile build shows a **Mobile contact card** with an **Access marker**
 field. That value is the flag.
@@ -122,8 +124,8 @@ Copy the access marker exactly as it appears and submit it on the exercise page.
 
 - Confirm you are using the address from **your** Active Lab View, not the
   example address in this page.
-- If the phone cannot reach the target, check the VPN connection and the target
-  address.
+- If the phone cannot reach the target, use the RangeBox terminal fallback below
+  instead, or confirm the target address with your instructor.
 - If the mobile card does not appear, check the `User-Agent` your client sends.
 - If the flag is rejected, copy the value exactly; do not add spaces or change
   the case.
