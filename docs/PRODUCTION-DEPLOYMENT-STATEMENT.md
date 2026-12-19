@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.71 deployment verification
+
+Production and development. Fictional organisations in learner-facing
+workbooks, labs, generated data, and fixtures unified under the Trailline name.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.71` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0081_webauthn` (no migration) |
+| Signed tag | `v5.65.71` on `c976d978` |
+| CI | all 7 triggered gates green on `c976d978` |
+| Rollback | `pre-v5.65.71` backend and frontend images on production |
+| Tests | backend 989 passed / 666 skipped; frontend 277 passed; lint, a11y, i18n, bundle, lab QA, malware governance, publication/docs gates passed |
+| Content | Fictional organisations unified as Trailline across workbooks, labs, templates, generated data, and tests; 224 manifests/contracts/outcomes and coverage refreshed; deterministic sample and mirror hashes updated |
+| Supply chain | 969 files / 224 lab hashes; `5.65.71` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.71 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.71`; both rebuilt 14 wiki sites |
+
 ## 5.65.70 deployment verification
 
 Production and development. Admin settings batch-save fix and passkey sign-in

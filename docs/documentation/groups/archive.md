@@ -8,7 +8,7 @@ Superseded plans, completed migrations, and historical records kept for provenan
 - **NIST SP 800-53 Rev. 5:** SI-12, MP-6
 - **Owner:** Records custodian
 
-140 document(s) in this group.
+141 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -151,6 +151,7 @@ Superseded plans, completed migrations, and historical records kept for provenan
 | [Release 5.65.69 deliverables](../../archive/release-deliverables/RELEASE-5.65.69-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
 | [Release 5.65.7 deliverables](../../archive/release-deliverables/RELEASE-5.65.7-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
 | [Release 5.65.70 deliverables](../../archive/release-deliverables/RELEASE-5.65.70-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
+| [Release 5.65.71 deliverables](../../archive/release-deliverables/RELEASE-5.65.71-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
 | [Release 5.65.8 deliverables](../../archive/release-deliverables/RELEASE-5.65.8-DELIVERABLES.md) | `archive` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).
