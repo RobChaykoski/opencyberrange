@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.75 deployment verification
+
+Production and development. Fixes the external-credential delete response to a
+bodyless 204 (removing the ASGI `Response content longer than Content-Length`
+error), includes the frontend credential/atlas tests, and republishes the
+workbook free-training link corrections.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.75` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` |
+| Signed tag | `v5.65.75` on `6af19102` |
+| Rollback | `pre-v5.65.75` backend and frontend images on production |
+| Tests | backend credential/migration tests 11 passed / 1 DB-skipped; ruff passed; frontend 281 passed earlier; preflight passed; live dev credential CRUD re-verified with no ASGI error |
+| Supply chain | 975 files / 224 lab hashes; `5.65.75` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.75 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.75 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.75` healthy |
+
 ## 5.65.74 deployment verification
 
 Production and development. Accessibility follow-up to `5.65.72`/`5.65.73`:
