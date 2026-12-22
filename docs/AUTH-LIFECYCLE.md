@@ -29,7 +29,7 @@ Token lifetime settings:
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `JWT_EXPIRATION_HOURS` | 24 | Access-token lifetime |
+| `JWT_EXPIRATION_HOURS` | 1 | Access-token lifetime (15-60 minute target; refresh rotates) |
 | `refresh_token_days` | 30 | Session and refresh-token lifetime |
 | `SESSION_MAX_PER_USER` | 10 | Oldest sessions are revoked beyond this |
 

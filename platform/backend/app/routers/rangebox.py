@@ -14,6 +14,7 @@ import urllib.error
 import urllib.request
 
 from fastapi import APIRouter, Depends, HTTPException, Request, WebSocket, WebSocketDisconnect, Query, status
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from app.database import get_db, SessionLocal
@@ -37,44 +38,35 @@ docker_manager = DockerManager()
 
 
 # ─── Helper: authenticate WebSocket connections ──────────────────────
-async def _authenticate_ws(token: str) -> tuple[int | None, bool]:
+def _authenticate_ws(token: str) -> tuple[int | None, bool]:
     """
-    Validate a WebSocket ticket (preferred) or JWT token and return
+    Validate a single-use WebSocket ticket and return
     ``(user_id, is_impersonating)``, or ``(None, False)`` on failure.
-    Short-lived tickets prevent JWTs from leaking into logs and browser history.
+    Short-lived tickets prevent JWTs from leaking into logs and browser history;
+    raw ?token= JWTs are no longer accepted.
 
-    ``is_impersonating`` surfaces the JWT ``imp`` claim so the VNC relays can
-    enforce read-only "View As": the HTTP impersonation middleware does not run
-    in WebSocket scope, so the guard has to live in the handler.
+    Tickets are minted via a POST the impersonation middleware blocks, so a
+    ticket is never an impersonation session (the second tuple item is kept for
+    the relay handlers' read-only guard). The account is re-checked with the
+    same active/approved/locked rules as the HTTP path.
     """
-    # Try single-use ticket first (preferred path). Tickets are minted via a
-    # POST the impersonation middleware blocks, so a ticket is never an
-    # impersonation session.
     user_id = validate_ws_ticket(token)
-    if user_id is not None:
-        return user_id, False
-
-    # Fall back to the platform validator. It enforces issuer, audience,
-    # purpose, required claims, and revocation.
-    from app.auth import _decode_token
-
-    try:
-        payload = _decode_token(
-            token, expected_types=("access", "impersonation")
-        )
-        username: str = payload.get("sub")
-        if username is None:
-            return None, False
-        is_imp = bool(payload.get("imp", False))
-    except Exception:
+    if user_id is None:
         return None, False
 
-    # Look up user in DB
+    from app.database import SessionLocal
+    from app.models import User
+
     db = SessionLocal()
     try:
-        from app.models import User
-        user = db.query(User).filter(User.username == username, User.is_active == True).first()
-        return (user.id if user else None), is_imp
+        user = db.query(User).filter(User.id == user_id).first()
+        if user is None:
+            return None, False
+        if hasattr(user, "is_active") and not user.is_active:
+            return None, False
+        if not user.is_approved or user.is_locked:
+            return None, False
+        return user.id, False
     finally:
         db.close()
 
@@ -250,14 +242,19 @@ async def standalone_rangebox_launch(
         )
 
     deadline = time.monotonic() + CAPACITY_WAIT_SECONDS
+    def _spawn_standalone():
+        with rangebox_spawn_lock():
+            return docker_manager.spawn_standalone_rangebox(
+                current_user.id, image=image, username=current_user.username
+            )
+
     while True:
         try:
-            with rangebox_spawn_lock():
-                result = docker_manager.spawn_standalone_rangebox(current_user.id, image=image, username=current_user.username)
+            result = await run_in_threadpool(_spawn_standalone)
             break
         except RangeBoxCapacityError as e:
             if time.monotonic() >= deadline:
-                running = docker_manager._count_running_rangeboxes()
+                running = await run_in_threadpool(docker_manager._count_running_rangeboxes)
                 maximum = docker_manager.MAX_CONCURRENT_RANGEBOXES
                 raise HTTPException(
                     status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -291,14 +288,17 @@ async def standalone_rangebox_launch(
         from app.routers.admin import _admin_impersonation
         imp = _admin_impersonation.get(current_user.id)
         if imp:
-            docker_manager.bridge_standalone_rangebox_to_lab(
-                current_user.id, imp["lab_slug"], imp["user_id"]
+            await run_in_threadpool(
+                docker_manager.bridge_standalone_rangebox_to_lab,
+                current_user.id, imp["lab_slug"], imp["user_id"],
             )
 
     return {
         "message": "Standalone RangeBox launched",
         "container_id": result,
-        "ip": docker_manager.get_standalone_rangebox_ip(current_user.id),
+        "ip": await run_in_threadpool(
+            docker_manager.get_standalone_rangebox_ip, current_user.id
+        ),
     }
 
 
@@ -356,13 +356,13 @@ async def standalone_rangebox_vnc_proxy(
 ):
     """
     Bidirectional WebSocket proxy for standalone RangeBox VNC.
-    Auth: JWT passed as ?token= query parameter.
+    Auth: single-use WebSocket ticket passed as ?token= query parameter.
     """
     if not token:
         await websocket.close(code=4401, reason="Missing token")
         return
 
-    user_id, ws_imp = await _authenticate_ws(token)
+    user_id, ws_imp = _authenticate_ws(token)
     if user_id is None:
         await websocket.close(code=4401, reason="Invalid token")
         return
@@ -370,7 +370,7 @@ async def standalone_rangebox_vnc_proxy(
         await websocket.close(code=4403, reason="Impersonation is read-only")
         return
 
-    rangebox_ip = docker_manager.get_standalone_rangebox_ip(user_id)
+    rangebox_ip = await run_in_threadpool(docker_manager.get_standalone_rangebox_ip, user_id)
     rangebox_ws_url = f"ws://{rangebox_ip}:{docker_manager.RANGEBOX_NOVNC_PORT}/websockify"
 
     try:
@@ -640,14 +640,14 @@ async def rangebox_vnc_proxy(
     Bidirectional WebSocket proxy between the browser (noVNC client)
     and the RangeBox container's websockify server.
 
-    Auth: JWT passed as ?token= query parameter.
+    Auth: single-use WebSocket ticket passed as ?token= query parameter.
     """
     # ── 1. Authenticate ──────────────────────────────────────────────
     if not token:
         await websocket.close(code=4401, reason="Missing token")
         return
 
-    user_id, ws_imp = await _authenticate_ws(token)
+    user_id, ws_imp = _authenticate_ws(token)
     if user_id is None:
         await websocket.close(code=4401, reason="Invalid token")
         return
@@ -678,7 +678,9 @@ async def rangebox_vnc_proxy(
         db.close()
 
     # ── 3. Resolve RangeBox container address ──────────────────────────
-    rangebox_ip = docker_manager.get_rangebox_ip(user_id, lab_slug)
+    rangebox_ip = await run_in_threadpool(
+        docker_manager.get_rangebox_ip, user_id, lab_slug
+    )
     if not rangebox_ip:
         await websocket.close(code=4500, reason="RangeBox IP not found")
         return
@@ -796,7 +798,7 @@ async def admin_rangebox_vnc_proxy(
         await websocket.close(code=4401, reason="Missing token")
         return
 
-    admin_user_id, _ws_imp = await _authenticate_ws(token)
+    admin_user_id, _ws_imp = _authenticate_ws(token)
     if admin_user_id is None:
         await websocket.close(code=4401, reason="Invalid token")
         return
@@ -832,16 +834,24 @@ async def admin_rangebox_vnc_proxy(
     # so a missing session cannot fall through to another lab's address.
     rangebox_ip = None
     if has_session_rangebox:
-        lab_rb_status = docker_manager.get_rangebox_status(target_user_id, lab_slug, include_stats=False)
+        lab_rb_status = await run_in_threadpool(
+            docker_manager.get_rangebox_status, target_user_id, lab_slug, False
+        )
         if lab_rb_status.get("status") == "running":
-            rangebox_ip = docker_manager.get_rangebox_ip(target_user_id, lab_slug)
+            rangebox_ip = await run_in_threadpool(
+                docker_manager.get_rangebox_ip, target_user_id, lab_slug
+            )
 
     # Fall back to standalone RangeBox (student may be using standalone
     # even if the lab session itself doesn't have rangebox_enabled)
     if not rangebox_ip:
-        standalone_status = docker_manager.get_standalone_rangebox_status(target_user_id, include_stats=False)
+        standalone_status = await run_in_threadpool(
+            docker_manager.get_standalone_rangebox_status, target_user_id, False
+        )
         if standalone_status.get("status") == "running":
-            rangebox_ip = docker_manager.get_standalone_rangebox_ip(target_user_id)
+            rangebox_ip = await run_in_threadpool(
+                docker_manager.get_standalone_rangebox_ip, target_user_id
+            )
 
     if not rangebox_ip:
         await websocket.close(code=4500, reason="Student RangeBox not found or not running")

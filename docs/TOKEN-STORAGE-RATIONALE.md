@@ -8,7 +8,7 @@ answer instead of a new debate each time.
 
 | Token | Storage | Lifetime | Notes |
 |---|---|---|---|
-| Access token | `localStorage.token` | **24 hours** (`JWT_EXPIRATION_HOURS`) | Sent as a bearer header |
+| Access token | `localStorage.token` | **1 hour** (`JWT_EXPIRATION_HOURS`) | Sent as a bearer header |
 | Refresh token | `localStorage.refresh_token` | **30 days** (`REFRESH_TOKEN_DAYS`) | Rotates on use; reuse is detected |
 | Wiki session | HttpOnly cookie | Short, path-scoped | JavaScript never sees it |
 | Impersonation | `sessionStorage` | Until exit | Holds the original admin session; no refresh token |
@@ -28,7 +28,7 @@ answer instead of a new debate each time.
 **Assumed attacker:** someone who can execute script in the app origin, or read
 the browser's storage after a compromise.
 
-**That attacker gets:** the access token (24 hours) and the refresh token (30
+**That attacker gets:** the access token (1 hour) and the refresh token (30
 days), unless the session is revoked first.
 
 **Compensating controls today:**
@@ -49,10 +49,10 @@ not reduce the impact.
 
 ## The honest weakness
 
-**24 hours is not a short access-token lifetime.** The documentation elsewhere
-calls it short; that is inaccurate. A stolen access token is usable for a day
-unless the session is revoked. This is the strongest argument for the migration
-below, stronger than the storage location itself.
+**One hour is a much smaller window than the old 24-hour token, but it is
+still a bearer token in localStorage.** The 1-hour default limits replay after
+theft while refresh-token rotation keeps sessions usable; the migration below
+still removes long-lived browser storage as the end state.
 
 ## What would change the decision
 
@@ -79,6 +79,6 @@ Move to the cookie design if any of these becomes true:
 
 ## Decision
 
-Accepted for now, with the 24-hour access token recorded as the residual risk.
+Accepted for now, with the 1-hour access token recorded as the residual risk.
 The migration is a Release 6 design item, not a patch: it touches SSO, LTI,
 impersonation, and every test that reads `localStorage`.

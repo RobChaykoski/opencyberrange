@@ -32,7 +32,7 @@ def list_chapters(
 
 
 @router.post("/upload")
-async def upload_chapter(
+def upload_chapter(
     file: UploadFile = File(...),
     chapter_dir: str = Form(...),
     section_name: str = Form("Course Weekly Challenges"),
@@ -52,7 +52,7 @@ async def upload_chapter(
     if not file.filename or not file.filename.endswith(".zip"):
         raise HTTPException(status_code=400, detail="Upload must be a .zip file")
 
-    contents = await file.read()
+    contents = file.file.read()
     if len(contents) > 50 * 1024 * 1024:  # 50 MB limit
         raise HTTPException(status_code=400, detail="File too large (max 50 MB)")
 

@@ -129,7 +129,7 @@ Exact versions and image digests: [`versions.yaml`](../versions.yaml).
 | External credential | A self-reported outside course or certification mapped as a supporting Career Atlas/GPS signal |
 | Track fallback quiz | A `_track_quiz.yaml` general benchmark used when a lab has no lab-specific `quiz.yaml` |
 
-Current catalogue at 5.65.81: **224 lab definitions**, **213 with workbook links**,
+Current catalogue at 5.65.82: **224 lab definitions**, **213 with workbook links**,
 **176 public**, **47 course-scoped**, **14 tracks**, **246 competencies in 16
 domains**. The shared certification question bank has **164 items across 9
 pathways**; there are **26 lab/track quiz banks with 158 questions**.

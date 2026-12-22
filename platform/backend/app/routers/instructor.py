@@ -764,7 +764,7 @@ def _get_track_directory_name(track_slug: str) -> str:
 
 
 @router.post("/labs/upload")
-async def upload_lab_zip(
+def upload_lab_zip(
     request: Request,
     file: UploadFile = File(...),
     track: str = Form(...),
@@ -782,7 +782,7 @@ async def upload_lab_zip(
     # Cap the raw upload before reading it fully into memory (defense against a
     # huge / zip-bomb upload; the extractor also enforces uncompressed limits).
     MAX_ZIP_BYTES = 25 * 1024 * 1024   # 25 MB
-    contents = await file.read(MAX_ZIP_BYTES + 1)
+    contents = file.file.read(MAX_ZIP_BYTES + 1)
     if len(contents) > MAX_ZIP_BYTES:
         raise HTTPException(status_code=413, detail=f"ZIP too large (limit {MAX_ZIP_BYTES // (1024 * 1024)} MB)")
 

@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.auth import enforce_not_impersonating, get_current_active_user
+from app.ratelimit import create_limiter
 from app.database import get_db
 from app.models import User
 from app.security.dependencies import require_permission
@@ -19,6 +20,7 @@ from app.services import reauth as reauth_service
 from app.services.feature_flags import advanced_dna_insights_enabled
 
 router = APIRouter(dependencies=[Depends(enforce_not_impersonating)])
+limiter = create_limiter()
 
 
 class ShareCreate(BaseModel):
@@ -102,6 +104,7 @@ def revoke_share(
 
 
 @router.get("/api/public/portfolio/{token}", summary="Read a shared portfolio")
+@limiter.limit("60/minute")
 def read_shared_portfolio(
     token: str,
     request: Request,

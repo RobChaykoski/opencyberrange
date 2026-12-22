@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     JWT_ISSUER: str = "opencyberrange"
     JWT_AUDIENCE: str = "ocr-api"
     JWT_LEEWAY_SECONDS: int = 30
-    JWT_EXPIRATION_HOURS: int = 24
+    JWT_EXPIRATION_HOURS: int = 1
     REFRESH_TOKEN_DAYS: int = 30
     SESSION_MAX_PER_USER: int = 10
     # Explicit Argon2id baseline. Memory cost is KiB; time cost is iterations.

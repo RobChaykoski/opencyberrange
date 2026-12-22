@@ -27,6 +27,7 @@ from app.models import (
     Level,
     User,
 )
+from app.ratelimit import create_limiter
 from app.routers.courses import calculate_lab_score
 from app.services.achievements import (
     COMPETITION_BADGE_INFO,
@@ -45,6 +46,7 @@ from app.services.event_certificates import (
 from app.services import devfest
 
 router = APIRouter()
+limiter = create_limiter()
 
 _MAX_SPONSOR_LOGO_BYTES = 256 * 1024
 
@@ -563,7 +565,8 @@ def list_competitions(
 
 
 @router.get("/public/{competition_id}")
-def public_competition(competition_id: int, db: Session = Depends(get_db)):
+@limiter.limit("120/minute")
+def public_competition(request: Request, competition_id: int, db: Session = Depends(get_db)):
     """Minimal public event information for a competition sign-up link."""
     competition = _competition_or_404(db, competition_id)
     if not competition.is_active:

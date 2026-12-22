@@ -1176,7 +1176,7 @@ async def coaching_queue_pdf(
 
 @router.post("/reports/verify")
 @limiter.limit("10/minute")
-async def verify_report_file(
+def verify_report_file(
     request: Request,
     report_id: str = Form(...),
     file: UploadFile = File(...),
@@ -1188,7 +1188,7 @@ async def verify_report_file(
     report id and the file. It does not return learner data beyond the report
     metadata.
     """
-    data = await file.read(MAX_VERIFY_BYTES + 1)
+    data = file.file.read(MAX_VERIFY_BYTES + 1)
     if len(data) > MAX_VERIFY_BYTES:
         raise HTTPException(status_code=413, detail="Report file is too large")
     return verify_report(db, report_id.strip(), data)

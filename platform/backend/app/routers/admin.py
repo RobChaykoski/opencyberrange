@@ -3023,7 +3023,7 @@ def export_exercise(
 
 
 @router.post("/labs/import", status_code=201)
-async def import_exercise(
+def import_exercise(
     request: Request,
     file: UploadFile = File(...),
     track: str = Form(...),
@@ -3041,7 +3041,7 @@ async def import_exercise(
     """
     if not file.filename or not file.filename.lower().endswith(".zip"):
         raise HTTPException(status_code=400, detail="Upload must be a .zip file.")
-    contents = await file.read(exercise_transfer.MAX_IMPORT_BYTES + 1)
+    contents = file.file.read(exercise_transfer.MAX_IMPORT_BYTES + 1)
     if len(contents) > exercise_transfer.MAX_IMPORT_BYTES:
         raise HTTPException(
             status_code=413,
@@ -4347,7 +4347,7 @@ def restore_backup(
 
 @router.post("/system/restore/upload")
 @limiter.limit("1/minute")
-async def restore_uploaded_backup(
+def restore_uploaded_backup(
     request: Request,
     file: UploadFile = File(...),
     restore_now: bool = Form(True),
@@ -4383,7 +4383,7 @@ async def restore_uploaded_backup(
     try:
         with open(path, "wb") as output:
             while True:
-                chunk = await file.read(1024 * 1024)
+                chunk = file.file.read(1024 * 1024)
                 if not chunk:
                     break
                 total += len(chunk)
@@ -4406,7 +4406,7 @@ async def restore_uploaded_backup(
             pass
         raise HTTPException(status_code=500, detail=f"Could not save upload: {exc}")
     finally:
-        await file.close()
+        file.file.close()
 
     if total == 0:
         try:

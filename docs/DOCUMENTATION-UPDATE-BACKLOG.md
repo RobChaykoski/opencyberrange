@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.81`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.82`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -110,6 +110,21 @@ and `docs/COUNTS.md` before editing.
   handlers (RangeBox VNC/launch and upload routes), S1-S3 public limits/WS
   ticket fallback/shorter access tokens, P5/P6/P8 and frontend P0 fixes.
 
+## Completed in the P5/S1-S3 pass (5.65.82)
+
+- P5: wrapped RangeBox standalone launch, bridge/IP probes, and VNC relay
+  Docker probes in `run_in_threadpool`; made ZIP/backup/report upload handlers
+  sync and read the spooled upload file directly.
+- S1: added per-IP limiter decorators to Open Badges public routes, public
+  config/community events, public competition view, and shared portfolio reads.
+- S2: WebSocket relays accept only single-use tickets; removed raw JWT query
+  auth fallback and added active/approved/locked checks.
+- S3: changed `JWT_EXPIRATION_HOURS` default from 24 to 1 hour in config,
+  `.env.example`, and both Compose files; updated auth/token docs.
+- Focused checks: 115 selected backend tests passed (open badges/wiki/vpn/jwt
+  plus competitions/portfolio/rangebox/workbook/upload/admin/auth/report
+  verification); ruff passed.
+
 ## Next documentation pass
 
 1. **Refresh the two Career GPS screenshots**:
@@ -127,7 +142,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.81;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.82;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin

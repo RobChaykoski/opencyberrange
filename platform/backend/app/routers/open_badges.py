@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
@@ -14,10 +14,12 @@ from app.models import (
     OpenBadgeCredential,
     User,
 )
+from app.ratelimit import create_limiter
 from app.services import badge_image, open_badges, settings_service
 from app.services.activity import EventTypes, log_activity
 
 router = APIRouter()
+limiter = create_limiter()
 
 
 class IssueRequest(BaseModel):
@@ -161,7 +163,8 @@ def list_badges(
 
 
 @router.get("/badges/issuer")
-def issuer_profile(db: Session = Depends(get_db)):
+@limiter.limit("240/minute")
+def issuer_profile(request: Request, db: Session = Depends(get_db)):
     issuer = open_badges.issuer_url(db)
     return {
         "id": issuer,
@@ -173,12 +176,14 @@ def issuer_profile(db: Session = Depends(get_db)):
 
 
 @router.get("/badges/issuer/jwks")
-def issuer_jwks(db: Session = Depends(get_db)):
+@limiter.limit("240/minute")
+def issuer_jwks(request: Request, db: Session = Depends(get_db)):
     return open_badges.public_jwks(db)
 
 
 @router.get("/badges/achievements/{certificate_id}")
-def achievement_definition(certificate_id: str, db: Session = Depends(get_db)):
+@limiter.limit("240/minute")
+def achievement_definition(request: Request, certificate_id: str, db: Session = Depends(get_db)):
     row = (
         db.query(OpenBadgeCredential)
         .filter(OpenBadgeCredential.certificate_id == certificate_id)
@@ -191,7 +196,8 @@ def achievement_definition(certificate_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/badges/achievements/{certificate_id}/image")
-def achievement_image(certificate_id: str, db: Session = Depends(get_db)):
+@limiter.limit("120/minute")
+def achievement_image(request: Request, certificate_id: str, db: Session = Depends(get_db)):
     row = (
         db.query(OpenBadgeCredential)
         .filter(OpenBadgeCredential.certificate_id == certificate_id)
@@ -214,7 +220,8 @@ def achievement_image(certificate_id: str, db: Session = Depends(get_db)):
 
 
 @router.get("/badges/credentials/{jti}")
-def hosted_credential(jti: str, db: Session = Depends(get_db)):
+@limiter.limit("240/minute")
+def hosted_credential(request: Request, jti: str, db: Session = Depends(get_db)):
     row = _credential_or_404(db, jti)
     return {
         "jti": row.jti,
@@ -225,7 +232,8 @@ def hosted_credential(jti: str, db: Session = Depends(get_db)):
 
 
 @router.get("/badges/credentials/{jti}/jwt")
-def hosted_credential_jwt(jti: str, db: Session = Depends(get_db)):
+@limiter.limit("240/minute")
+def hosted_credential_jwt(request: Request, jti: str, db: Session = Depends(get_db)):
     row = _credential_or_404(db, jti)
     token = open_badges.sign_credential(db, row)
     return Response(
@@ -239,7 +247,8 @@ def hosted_credential_jwt(jti: str, db: Session = Depends(get_db)):
 
 
 @router.get("/badges/credentials/{jti}/status")
-def credential_status(jti: str, db: Session = Depends(get_db)):
+@limiter.limit("240/minute")
+def credential_status(request: Request, jti: str, db: Session = Depends(get_db)):
     row = _credential_or_404(db, jti)
     return {
         "jti": row.jti,

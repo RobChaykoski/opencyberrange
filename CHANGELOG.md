@@ -2,6 +2,23 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.82] - 2026-12-22
+
+### Changed
+
+- **Event-loop responsiveness (P5):** RangeBox standalone launch and VNC
+  relay Docker probes now run in worker threads; ZIP/backup/report upload
+  handlers run synchronously in the threadpool and read the spooled file
+  directly, keeping archive parsing and disk writes off the event loop.
+- **Public endpoint protection (S1):** per-IP rate limits added to Open Badges,
+  public config/community events, the public competition view, and shared
+  portfolio token reads.
+- **WebSocket authentication (S2):** VNC relays accept single-use WebSocket
+  tickets only (no raw JWT query-string fallback) and re-check that the
+  account is active, approved, and unlocked.
+- **Access-token lifetime (S3):** `JWT_EXPIRATION_HOURS` default reduced from
+  24 to 1 across config, `.env.example`, and both Compose files; docs updated.
+
 ## [5.65.81] - 2026-12-22
 
 ### Changed
