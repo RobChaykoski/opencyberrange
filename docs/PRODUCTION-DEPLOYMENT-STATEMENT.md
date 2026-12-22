@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.76 deployment verification
+
+Production and development. Fixes the admin provisional NICE review queue
+(Open now loads draft/unlisted labs by id and unmapped rows no longer offer a
+failing Mark reviewed action), adds a System-tab Disk Management button with
+host disk usage, prunes older rollback tags while keeping the newest rollback
+per repository, and bounds OCR container logs to 10 MB x 3.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.76` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` (no migration change) |
+| Signed tag | `v5.65.76` on `1e150415` |
+| Rollback | `pre-v5.65.76` backend and frontend images on production |
+| Tests | backend focused tests 19 passed / 5 DB-skipped; ruff passed; frontend suite, lint, i18n, a11y, and bundle passed; preflight passed |
+| Disk cleanup | Production reclaimed ~25 GB (195 GB host from 91% to 78% used; 19 GB to 42 GB free): old backend/frontend rollback tags and obsolete rangebox/metasploitable rollback tags removed; 9.8 GB build cache pruned; newest rollback tags kept |
+| Log hygiene | All-time backend/frontend log scan on production and development found 0 flags, JWTs, password hashes/TOTP secrets, passwords, tokens, API keys, or Authorization headers; OCR containers now use bounded json-file rotation (10 MB x 3) |
+| Supply chain | 976 files / 224 lab hashes; `5.65.76` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.76 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.76 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.76` healthy |
+
 ## 5.65.75 deployment verification
 
 Production and development. Fixes the external-credential delete response to a
