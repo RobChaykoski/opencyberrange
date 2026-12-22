@@ -2098,7 +2098,7 @@
       "sha256": "f8f9784de13b5ed033c814c16768952bc0edb4e5a144ec1256aabd029f0c9615"
     },
     "platform/frontend/src/components/__tests__/CareerAtlas.test.js": {
-      "sha256": "c83ac62de367eba7432bcef954ad0d8989f79b9ee12cbd371c00a28124688c82"
+      "sha256": "ef212034317974f0652d03ad2b9cd24be1e72f4226b602c4874f5073145a8284"
     },
     "platform/frontend/src/components/__tests__/CareerGpsCharts.test.js": {
       "sha256": "576b27c578fc251d1e075a933289bc89c0ebcd7bd5f54c1b6238da5557511d36"
@@ -2126,6 +2126,9 @@
     },
     "platform/frontend/src/components/__tests__/ExerciseBrief.test.js": {
       "sha256": "1e9168602e616ad125a2c92559fcc555b8195178b74ec77d4b5b8d89ef922fd1"
+    },
+    "platform/frontend/src/components/__tests__/ExternalCredentialsPanel.test.js": {
+      "sha256": "4f5d2783235b233fd2a0ee631a2ed54d804a6e1cd7ff0a19c5f119b2a9527c9b"
     },
     "platform/frontend/src/components/__tests__/GuestLabAllowlist.test.js": {
       "sha256": "83836bd58db3d76ef6335c39e1898f4250361734de13c2bad3baa0abbe84732c"

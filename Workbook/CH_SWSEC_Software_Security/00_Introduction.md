@@ -71,5 +71,5 @@ only exercise.
 - Quizbun, [Copyright & licenses for people who ship code](https://quizbun.fyi/quizzes/copyright-and-licenses-for-people-who-ship-code/) — fifty-one questions on MIT's one condition, Apache-2.0's patent grant, when AGPL §13 actually triggers, and why "no licence" means all rights reserved. It is the same rule set this platform ships under, and the reason some tools here stay reference-only.
 
 The full register, including the licence position for each source, is
-[Learning resources](../../docs/LEARNING-RESOURCES.md).
+[Free training and certifications](../FREE-TRAINING-AND-CERTIFICATIONS.md).
 

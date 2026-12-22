@@ -297,7 +297,7 @@ the model behind the commands.
 - Quizbun, [Hollywood hacking: real or nonsense?](https://quizbun.fyi/quizzes/hollywood-hacking-real-or-nonsense/) — fourteen short questions on whether a film hack would actually work. It pairs well with the port scanning you meet later.
 
 The full register, including why each source is linked rather than copied, is
-[Learning resources](../../docs/LEARNING-RESOURCES.md).
+[Free training and certifications](../FREE-TRAINING-AND-CERTIFICATIONS.md).
 
 ## Chapter Review
 
