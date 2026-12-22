@@ -2,6 +2,24 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.77] - 2026-12-21
+
+### Added
+
+- **Space track knowledge check:** added `platform/labs/Space/_track_quiz.yaml`
+  with five original telemetry and command-security benchmark questions, so
+  `ntn-1-1-bus-telemetry-and-commands` now has a fallback knowledge check like
+  the other tracks.
+
+### Fixed
+
+- **Question-bank documentation:** corrected the shared certification bank
+  count to 164 items across nine pathways, the OWASP LLM Application count to
+  26, and the lab/track quiz coverage to 26 banks and 158 questions.
+- **Achievement wording:** replaced age-coded "Grade 10-12" and "beginning cyber
+  foundations" copy for the Beginning Cybersecurity explorer and Digital
+  Frontier collection with current track vocabulary.
+
 ## [5.65.76] - 2026-12-21
 
 ### Fixed

@@ -62,8 +62,10 @@ lab contract, every exercise quiz, and reports capstones and badges honestly.
   copyrighted exam questions or braindumps.
 - Every item names the objective it tests and a career pathway.
 - Every pathway declares the career roles it supports.
-- The shared bank currently carries **158 items across 9 pathways**; source and
+- The shared bank currently carries **164 items across 9 pathways**; source and
   licence notes are in [QUESTION-BANK-SOURCES.md](QUESTION-BANK-SOURCES.md).
+  The 26 lab and track quiz banks add 158 more questions, including a Space
+  track fallback bank for the NTN telemetry and command-security lab.
 - Every item has a public `https://` reference that is not the platform itself,
   a local host, a private address, or a placeholder domain.
 - Prefer vendor objectives, standards bodies (NIST, IETF, OWASP, MITRE), and

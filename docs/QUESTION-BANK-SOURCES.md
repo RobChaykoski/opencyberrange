@@ -18,7 +18,7 @@ Status: **admin-curated.** The shared bank is
 
 ## Current coverage
 
-The shared bank carries **158 original items across 9 pathways** (reviewed
+The shared bank carries **164 original items across 9 pathways** (reviewed
 2026-11-24):
 
 | Pathway | Code | Items | Tracks | Career pathways |
@@ -31,7 +31,7 @@ The shared bank carries **158 original items across 9 pathways** (reviewed
 | Microsoft SC-900 | SC-900 | 16 | identity, windows | Identity and access administrator, security operations analyst, compliance analyst, Microsoft 365 administrator |
 | ISC2 Certified in Cybersecurity | CC | 16 | beginning-cybersecurity, network, linux | Security analyst, access control administrator, junior SOC analyst, IT support technician |
 | OWASP Top 10 | 2021 | 20 | web, software-security | Application security engineer, web developer, penetration tester, security code reviewer |
-| OWASP Top 10 for LLM Applications | 2025 | 20 | ai | AI security engineer, ML engineer, AI governance analyst, application security engineer |
+| OWASP Top 10 for LLM Applications | 2025 | 26 | ai | AI security engineer, ML engineer, AI governance analyst, application security engineer |
 
 The lab-specific `quiz.yaml` banks remain the first choice for an exercise.
 The shared bank is the fallback and the source for weekly challenge boards.

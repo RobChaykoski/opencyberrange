@@ -1,0 +1,76 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General space-systems telemetry and command-security benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "ntn-track-1"
+    prompt: "A housekeeping stream shows one reaction wheel's speed stops varying while attitude error grows and heater cycling changes. What is the best first conclusion?"
+    options: [
+      "A corroborated subsystem fault is present; the telemetry alone does not prove a command compromise.",
+      "The ground command interface must have been compromised.",
+      "The telemetry is random noise because one field changed.",
+      "The heater is the root cause and the wheel is healthy."
+    ]
+    correct: 0
+    explanation: "Several independent fields agree on a wheel fault. That is a strong observation, but it does not by itself prove the separate command-authentication flaw."
+    reference:
+      label: "MITRE ATT&CK for ICS"
+      url: "https://attack.mitre.org/matrices/ics/"
+
+  - id: "ntn-track-2"
+    prompt: "A ground command interface accepts a state-changing mode command without a credential. Which control most directly addresses this flaw?"
+    options: [
+      "Require commands to be authenticated from an authorised ground identity.",
+      "Increase the telemetry sampling rate.",
+      "Add a second display to the ground console.",
+      "Rename the command fields."
+    ]
+    correct: 0
+    explanation: "Authentication binds each command to an authorised ground identity. More telemetry or UI changes do not stop an unauthenticated caller from changing state."
+    reference:
+      label: "NIST SP 800-53 Rev 5"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "ntn-track-3"
+    prompt: "Why should an authenticated command also carry a nonce and a short validity window?"
+    options: [
+      "To stop a captured valid command from being replayed later.",
+      "To make the command execute faster.",
+      "To replace the need for authentication.",
+      "To encrypt the telemetry archive."
+    ]
+    correct: 0
+    explanation: "A nonce and short validity window make an old captured command useless even if an attacker observed it. They complement authentication rather than replacing it."
+    reference:
+      label: "NIST SP 800-53 Rev 5"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "ntn-track-4"
+    prompt: "Which combination is the strongest evidence of a stuck reaction wheel rather than ordinary measurement noise?"
+    options: [
+      "A sustained speed plateau, rising attitude error, and a changed heater-duty pattern.",
+      "A single noisy speed sample.",
+      "One telemetry row with a missing timestamp.",
+      "A jump in the command counter."
+    ]
+    correct: 0
+    explanation: "A fault is corroborated when independent subsystem fields show a coherent change over time. One noisy sample or a lone counter jump is weaker evidence."
+    reference:
+      label: "MITRE ATT&CK for ICS"
+      url: "https://attack.mitre.org/matrices/ics/"
+
+  - id: "ntn-track-5"
+    prompt: "How should a triage note distinguish what the telemetry proves from what the analyst suspects?"
+    options: [
+      "State observed fields as facts and label interpretations, confidence, and proposed controls separately.",
+      "Present every inference as a confirmed fact.",
+      "Omit the telemetry fields and write only a conclusion.",
+      "Copy the raw telemetry without any explanation."
+    ]
+    correct: 0
+    explanation: "Defensible triage separates observations from inferences and names the evidence and limits behind each recommendation."
+    reference:
+      label: "NIST SP 800-82 Rev 3"
+      url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"

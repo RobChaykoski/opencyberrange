@@ -204,7 +204,7 @@ ACHIEVEMENT_DESCRIPTIONS = {
     OT_DEFENDER: "Completed all four OT and industrial protocol exercises",
     MALWARE_ANALYST: "Completed every malware analysis exercise",
     METASPLOIT_OPERATOR: "Completed every Metasploit operations exercise",
-    HIGH_SCHOOL_EXPLORER: "Completed all eight beginning cyber foundations exercises",
+    HIGH_SCHOOL_EXPLORER: "Completed all eight Beginning Cybersecurity level 1 foundation exercises",
     FORENSICS_CHAMPION: "Completed all five Digital Forensics exercises, including topology and live memory",
     OSINT_INVESTIGATOR: "Completed all eight OSINT exercises",
     LEARNING_1H: "Spent at least 1 hour learning on exercises",
@@ -261,7 +261,7 @@ FORENSICS_LAB_SLUGS = (
     "forensics-2-1-voip-call-reconstruction",
 )
 
-# Grade 10-12 Digital Frontier collection. Each lab also awards its own badge.
+# Beginning Cybersecurity Digital Frontier collection. Each lab also awards its own badge.
 DIGITAL_FRONTIER_LAB_SLUGS = (
     "beginning-cybersecurity-2-4-mfa-lost-phone",
     "beginning-cybersecurity-3-2-media-provenance",
