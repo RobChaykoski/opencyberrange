@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.74 deployment verification
+
+Production and development. Accessibility follow-up to `5.65.72`/`5.65.73`:
+removes the profile menu link's redundant `aria-label` so the UI smoke
+`label-content-name-mismatch` is clear. No migration change.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.74` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` |
+| Signed tag | `v5.65.74` on `b645ad58` |
+| Rollback | `pre-v5.65.74` backend and frontend images on production |
+| Tests | frontend 277 passed; i18n and a11y baselines passed; preflight passed |
+| Supply chain | 975 files / 224 lab hashes; `5.65.74` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.74 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.74 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.74` healthy |
+
 ## 5.65.73 deployment verification
 
 Production and development. Lint-gate follow-up to `5.65.72`: exports
