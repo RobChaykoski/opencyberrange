@@ -111,6 +111,16 @@ CI-testing capstone. Draft the lab specifications in the existing lab format
 (objectives, Compose file, synthetic data, flags, hints, defensive takeaway) for
 the first two.
 
+## Sources
+
+Links supplied by the reviewer for lab-authoring research (verify current
+wording, versions, and licence terms before adopting):
+
+- [OWASP LLM08:2025 Vector and Embedding Weaknesses](https://genai.owasp.org/llmrisk/llm08)
+- [CSA research note — ChromaDB RCE / vector database exposure](https://labs.cloudsecurityalliance.org/research/csa-research-note-chromadb-rce-ai-vector-database-20260520-c/)
+- [OWASP Agentic AI GOAT](https://owasp.org/projects/agentic-ai-goat)
+- [DVAP — Damn Vulnerable AI Platform](https://github.com/sonuoffsec/DVAP)
+
 ## Related
 
 - [Compliance, post-quantum, and vector search recommendations](COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md)

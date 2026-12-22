@@ -287,6 +287,21 @@ with `tenant_id` and role/visibility filters applied before ranking. Keep exact
 identifiers, hashes, indicators, and flags out of vector-only paths. Confirm the
 target repository before writing migrations or code there.
 
+## Sources
+
+Links supplied by the reviewer for follow-up verification (timelines and legal
+text still need confirmation with counsel):
+
+- [EU AI Omnibus — European Parliament legislative train](https://www.europarl.europa.eu/legislative-train/package-digital-package/file-digital-omnibus-on-ai)
+- [CRA reporting — European Commission](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)
+- [GDPR Omnibus status — European Parliament spotlight](https://www.europarl.europa.eu/legislative-train/spotlight-JD26/file-digital-package)
+- [Canada Bill C-36 — DLA Piper summary](https://www.dlapiper.com/insights/publications/2026/06/canada-tables-bill-c36-the-protecting-privacy-and-consumer-data-act)
+- [Ontario Enhancing Digital Security and Trust Act](https://www.ontario.ca/page/enhancing-digital-security-and-trust-act)
+- [Canada post-quantum cryptography migration roadmap (ITSM.40.01)](https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001)
+- [NIST IR 8547 — Transition to post-quantum cryptography standards](https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf)
+- [NGINX post-quantum cryptography support](https://blog.nginx.org/blog/pqc-nginx)
+- [Shipping post-quantum cryptography to Python — Trail of Bits](https://blog.trailofbits.com/2026/06/30/shipping-post-quantum-cryptography-to-python/)
+
 ## Related
 
 - [CI enforcement, secrets hygiene, and privacy operations recommendations](CI-SECRETS-AND-PRIVACY-RECOMMENDATIONS-2026-12-22.md)
