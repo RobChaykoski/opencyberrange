@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 19 December 2026
+**Statement date:** 21 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,27 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.72 deployment verification
+
+Production and development. External learning opportunities and self-reported
+credentials mapped into Career Atlas and Career GPS, plus production OIDC
+split-horizon routing, UI smoke/a11y fixes, external-link cleanup, and the NTN
+release-proof flag step.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.72` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` |
+| Signed tag | `v5.65.72` on `c9e9d968` |
+| Rollback | `pre-v5.65.72` backend and frontend images on production |
+| Tests | backend 996 passed / 667 skipped (unit suite; migration head test 3 passed after update); frontend 277 passed; lint, a11y baseline, i18n budget, bundle, lab validation, publication audit, content alignment, docs links, OpenAPI/API manual, data dictionary, and Alembic safety gates passed |
+| Lab release proof | 224 labs, 0 fail; `flag_demonstrates_objective` 224; `difficulty_evidence` 180 pass / 44 review |
+| Feature | 27 curated external learning opportunities mapped to Career Atlas families, tracks, competencies, and 6 proposed Beginning Cybersecurity starter-lab references; learner external-credential CRUD with self-reported labelling, migration 0082, tenant RLS, export/erasure coverage; Career Atlas `2026.3` and navigation contract `1.1` bounded supporting credit |
+| OIDC | Production backend resolves the OIDC issuer through the internal reverse proxy (`OIDC_EXTRA_HOST` in the compose override); discovery returned 200 with a trusted certificate |
+| Supply chain | 975 files / 224 lab hashes; `5.65.72` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.72 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.72`; both rebuilt 14 wiki sites and both report `5.65.72` healthy |
 
 ## 5.65.71 deployment verification
 
