@@ -6150,7 +6150,7 @@ Generate PDF report for a single student.
 
 **Get Scoreboard**
 
-Get course scoreboard. Must be enrolled or instructor.
+Get the course scoreboard for course staff only.  Learner-facing course pages show individual progress and feedback, not a peer-visible ranking table. Course owners, institution/platform admins, and assigned course staff may use the staff view for course management.
 
 **Authentication:** OAuth2PasswordBearer
 
