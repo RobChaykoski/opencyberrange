@@ -1726,18 +1726,27 @@ def get_scoreboard(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    """Get course scoreboard. Must be enrolled or instructor."""
+    """Get the course scoreboard for course staff only.
+
+    Learner-facing course pages show individual progress and feedback, not a
+    peer-visible ranking table. Course owners, institution/platform admins, and
+    assigned course staff may use the staff view for course management.
+    """
     course = _get_course_or_404(db, course_id)
-
-    # Check access: enrolled, admin, or course owner
-    is_enrolled = db.query(CourseEnrollment).filter(
-        CourseEnrollment.course_id == course_id,
-        CourseEnrollment.user_id == current_user.id,
-    ).first() is not None
-    is_instructor = (current_user.role == 'admin') or (course.instructor_id == current_user.id)
-
-    if not is_enrolled and not is_instructor:
-        raise HTTPException(status_code=403, detail="Not enrolled in this course")
+    is_instructor = (
+        current_user.role in ("admin", "institution_admin")
+        or course.instructor_id == current_user.id
+        or db.query(CourseStaff).filter(
+            CourseStaff.course_id == course_id,
+            CourseStaff.user_id == current_user.id,
+        ).first() is not None
+    )
+    if not is_instructor:
+        raise HTTPException(
+            status_code=403,
+            detail="Only course staff can view the course scoreboard",
+        )
+    is_enrolled = False
 
     # Get assigned labs
     assignments = db.query(CourseLabAssignment).filter(

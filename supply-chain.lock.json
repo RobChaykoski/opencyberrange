@@ -784,7 +784,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "92a1b50a68ab4338dbcd8f11a56747d04dd157d1c8b32dc14a4bdaf165839685"
+      "sha256": "dc08d3974910e3a31a1b3d2cb32c42b1d86ac34eb1c28e9af734b3e5cdb4962a"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -955,7 +955,7 @@
       "sha256": "55fade894dd4207eb1018f6eb378bdc7873d4734ffeb85e0760e0fdfd7db7b24"
     },
     "platform/backend/app/routers/courses.py": {
-      "sha256": "8103f3413068b1aee3b22d2a96b515ea7d3d865d4402fac617fbeab7c8af130c"
+      "sha256": "516953e4a46686b0bc04ddf28f942bfe90ef226c98c99dae464903dd36f38c0c"
     },
     "platform/backend/app/routers/curriculum.py": {
       "sha256": "1bc6396de82a076517a6e45a9c8dd6fed64518f9b77156ffc9c4310347fe6dd6"
@@ -964,7 +964,7 @@
       "sha256": "01a39da370eae40cdda91b23221718a1b0e15b3bf4c95200e0adede4696a2270"
     },
     "platform/backend/app/routers/dashboard.py": {
-      "sha256": "e7c7d27363385da13da42ffaa0366e948319abd8f174b2141ea2ace8a30a44bb"
+      "sha256": "68270cb8b3e749efa3979263864259468f570b9b91c162213c836d72907de7f4"
     },
     "platform/backend/app/routers/evidence.py": {
       "sha256": "7f56b3260f48ed80b7305ae40015c0e2f8b70df2e7e3944f5ee294ff5c47bdc5"
@@ -1714,7 +1714,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "67da6429753edabb3ade0dbc8892403887580b8433220066e636bb69b4592b3c"
+      "sha256": "1cbbda57f2051bb73966a86c3d08722cec4bdc26ed2db887f689552973ddd23a"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1756,10 +1756,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "7bdc7135c5f0aaff2d61701641d6485b9cba997c4556b1252165548627536b77"
+      "sha256": "ae8f04ec8ca61716f92a44239947ca8f9ad64aee753b656365fcbd0caa0f0629"
     },
     "platform/frontend/package.json": {
-      "sha256": "89bbe81172b486b422fa3eb915f5ba9d118da8bc0b02b09ebdf6e347c7cec6af"
+      "sha256": "8a9908adca330e67f99bbfa0730e43d5363853d658326bd03c1602d57a614165"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -1843,7 +1843,7 @@
       "sha256": "79c1b3547aa6b1c59a8078797868d1c7ee18617c2b181ee6f67790576037edfd"
     },
     "platform/frontend/src/components/CommandPalette.vue": {
-      "sha256": "277dbfe0db2ea3da90d35fba632d110b9a242ee0b386c4b20a6f47e87b80379a"
+      "sha256": "20e954927578af10bbd53c38dea3bc2373d3f963baafeee0449d2f9f66f3214d"
     },
     "platform/frontend/src/components/CommunityEventsCalendar.vue": {
       "sha256": "442463eeb38fc2e3abf415d9bb958ed9c0db726a7bcd98031d9498597d86759e"
@@ -2524,7 +2524,7 @@
       "sha256": "bb2898c1a5b54e0fc07cf0288e06dbc70f52260bd3f06e7b3719e53b819b8a74"
     },
     "platform/frontend/src/views/ChangePassword.vue": {
-      "sha256": "922766dc01e46cac4cf76533cb9efe09de9d5df2820bfecb0a2f5e9733ccbf2b"
+      "sha256": "c1e03c594d26eb2de6dfed20ce5443e9ecd506a2a1c3f1e15820f0740112a6aa"
     },
     "platform/frontend/src/views/CompetitionDetail.vue": {
       "sha256": "eac69ca602459e8ea15d57a1fd1670dd7679b057bbbd338be8763a4a71db527c"
@@ -2536,7 +2536,7 @@
       "sha256": "91b85bad473e6b70472a70c09e0f4cf0935c88b5c401523dae705cb925ef46a3"
     },
     "platform/frontend/src/views/Course.vue": {
-      "sha256": "0ec55c3663f9ee115576ed8755fe4fd056909881e7f2353e7bb4c0c97e5b2f9d"
+      "sha256": "d1c40d11b33eb91e8e9840333b0d9076d7e5a2c516db3c3fe187be00f1dc8c8a"
     },
     "platform/frontend/src/views/CourseList.vue": {
       "sha256": "22a79db09eea5915cf1c6575a7e5ab7d3e0efec8d53c740f51ed0bf34d91cebd"
@@ -2554,7 +2554,7 @@
       "sha256": "2bfb6ce6e147c2d9d10974a75a956d636abf050cad2b3325e6a6224ba0750496"
     },
     "platform/frontend/src/views/Discover.vue": {
-      "sha256": "f52507a2ac7721ac6eaaa0ceead85a5c91dc18dcce3d55954ba1da038678c5f6"
+      "sha256": "aad5846949b17e6e599ec954e2f99dca28a657ea91ba567bbe571ec2ccb0d415"
     },
     "platform/frontend/src/views/EvidenceReview.vue": {
       "sha256": "a8d4fcd3846c9238ff32677cb1b529b15e26263ed3f5b4a3bdb7c2fa03609c82"
@@ -2572,13 +2572,13 @@
       "sha256": "ba264b77b6cbf1fe3829c1e45eb1fe9710bfa1ec43d49d6283475926deb3ce77"
     },
     "platform/frontend/src/views/Impact.vue": {
-      "sha256": "54e3e90b01508344b31e3a54c06e9d348de0e4170520761c474f078f0e5b2aa5"
+      "sha256": "bc026791591ec01eeb94589d78e485bf5e5004dcf5ee95d000e05659cb1a12c8"
     },
     "platform/frontend/src/views/InstructorDashboard.vue": {
       "sha256": "3d546642c35a1c2f71c1050b1df62ae63000f0f678240c92f817318dc645db3c"
     },
     "platform/frontend/src/views/InstructorPanel.vue": {
-      "sha256": "8dbb291535bb27059611a00b634b2b92e65ca352ca779dd6014236c638d2a6c0"
+      "sha256": "2676ef4ba816a3254770182f804f8b10bb0c0acc950c1d03db678d7fec17eb88"
     },
     "platform/frontend/src/views/Journey.vue": {
       "sha256": "640d8480dd8fea7acad4d00cd77c8f094ad75e02691ee1add386da3e47ffa9ac"
@@ -2626,7 +2626,7 @@
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
     },
     "platform/frontend/src/views/StudentDashboard.vue": {
-      "sha256": "569bb440af420cd7c4fc8ec2bfda5dfee2a07520996ebb392d4c4352e7d15ee1"
+      "sha256": "ad5d6e19df37b54038a984e4f1086fb13384bf49e2367b38922bb7ea4c8cda1f"
     },
     "platform/frontend/src/views/SubmissionQueue.vue": {
       "sha256": "a31a1a17e3a3c2ea96ae8939c33462329f6cc8cc2ff91844aa9d378d7d9481c6"
@@ -2650,7 +2650,7 @@
       "sha256": "a2785fde80b59fe19a90d00cae95dab4260fbcd9472acd4f420640e8a2a69145"
     },
     "platform/frontend/src/views/WorkbooksLanding.vue": {
-      "sha256": "2d8f3aacbacfcfc639589071807816a881ded9eacbce8d224881b0cb45c8a790"
+      "sha256": "9f30d39e421d3e3183c6e6673cac7cf9059f393464f5ac283b1117f6530ac29f"
     },
     "platform/frontend/src/views/YouthPrivacy.vue": {
       "sha256": "4dd0dd38ed22c25fe46a0835d39942ecabee1d9d99480795ee6d5eeb43492d43"
@@ -2932,7 +2932,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "96ecf6430b69730a9b02e500ba35408dfe4ac8b928c7088fb5682980a98d981f"
+      "sha256": "48f92cfaa28c02b0f86dc8c8aa3e468839d92c3d5d24efacd6cb83a6da645d9e"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4301,6 +4301,6 @@
       ]
     }
   },
-  "release": "5.65.82",
+  "release": "5.65.83",
   "schema": 1
 }

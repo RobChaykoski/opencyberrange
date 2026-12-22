@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.82`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.83`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -125,6 +125,20 @@ and `docs/COUNTS.md` before editing.
   plus competitions/portfolio/rangebox/workbook/upload/admin/auth/report
   verification); ruff passed.
 
+## Completed in the frontend P0 pass (5.65.83)
+
+- Restricted the legacy course scoreboard endpoint to course staff and removed
+  learner `scoreboard_rank` computation/display and dead Course.vue markup.
+- Fixed CommandPalette Evidence notebook link to `/my-evidence` and removed dead
+  `/studio` instructor-panel navigation.
+- Corrected Discover privacy/duration copy and Impact provisional-points copy.
+- Made WorkbooksLanding cards keyboard-operable and added aria-label/aria-pressed
+  to ChangePassword visibility toggles.
+- Frontend checks: lint (0 errors), i18n and a11y baselines passed (both
+  decreased), 281 Vitest tests passed; backend course/competition/profile tests
+  33 passed. Remaining P0: native confirm/prompt migration and modal focus/trap
+  work.
+
 ## Next documentation pass
 
 1. **Refresh the two Career GPS screenshots**:
@@ -142,7 +156,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.82;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.83;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin

@@ -1473,56 +1473,9 @@ def student_dashboard(
         "client_ip": wg_config.client_ip if wg_config else None,
     }
 
-    # --- Scoreboard rank (first enrolled active course) ---
+    # Learner dashboards do not compute or expose a peer scoreboard rank.
     scoreboard_rank = None
     course_name = None
-
-    enrollment = db.query(CourseEnrollment).join(
-        Course
-    ).filter(
-        CourseEnrollment.user_id == current_user.id,
-        Course.is_active == True,
-    ).first()
-
-    if enrollment:
-        course = db.query(Course).filter(Course.id == enrollment.course_id).first()
-        if course:
-            course_name = f"{course.code}"
-
-            # Get assigned lab IDs
-            assigned_lab_ids = [
-                r[0] for r in db.query(CourseLabAssignment.lab_id).filter(
-                    CourseLabAssignment.course_id == course.id,
-                ).all()
-            ]
-
-            if assigned_lab_ids:
-                # Single aggregated query: compute scores for all enrolled
-                # students in one pass instead of N separate queries.
-                from sqlalchemy import case
-                score_expr = (
-                    func.count(LabCompletion.id) * 100
-                    + func.sum(case((LabCompletion.hints_used == 0, 25), else_=0))
-                    + func.sum(case((LabCompletion.attempts == 1, 25), else_=0))
-                )
-                score_rows = (
-                    db.query(CourseEnrollment.user_id, func.coalesce(score_expr, 0).label("total_score"))
-                    .outerjoin(
-                        LabCompletion,
-                        (LabCompletion.user_id == CourseEnrollment.user_id)
-                        & LabCompletion.lab_id.in_(assigned_lab_ids)
-                        & LabCompletion.flag_submitted.isnot(None)
-                        & (LabCompletion.flag_submitted != ""),
-                    )
-                    .filter(CourseEnrollment.course_id == course.id)
-                    .group_by(CourseEnrollment.user_id)
-                    .order_by(func.coalesce(score_expr, 0).desc())
-                    .all()
-                )
-                for rank, (uid, _score) in enumerate(score_rows, 1):
-                    if uid == current_user.id:
-                        scoreboard_rank = rank
-                        break
 
     # --- Completion matrix: courses (rows) x levels (columns) ---
     # A student may be enrolled in several courses whose exercises come from

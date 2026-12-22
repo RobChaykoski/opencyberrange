@@ -8396,7 +8396,7 @@
   "info": {
     "description": "Cybersecurity training platform, powered by OpenCyberRange.",
     "title": "SWOCTS Cyber Range",
-    "version": "5.65.82"
+    "version": "5.65.83"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -25149,7 +25149,7 @@
     },
     "/api/courses/{course_id}/scoreboard": {
       "get": {
-        "description": "Get course scoreboard. Must be enrolled or instructor.",
+        "description": "Get the course scoreboard for course staff only.\n\nLearner-facing course pages show individual progress and feedback, not a\npeer-visible ranking table. Course owners, institution/platform admins, and\nassigned course staff may use the staff view for course management.",
         "operationId": "get_scoreboard_api_courses__course_id__scoreboard_get",
         "parameters": [
           {

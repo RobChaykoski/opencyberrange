@@ -389,7 +389,6 @@ const data = ref({
   total_labs: 0,
   completed_labs: 0,
   vpn_status: null,
-  scoreboard_rank: null,
   course_name: null,
 })
 
@@ -674,10 +673,6 @@ const heroMeta = computed(() => {
   }
   if (streak.value.current > 0) {
     parts.push(`${streak.value.current}-day streak`)
-  }
-  if (data.value.scoreboard_rank) {
-    const course = data.value.course_name ? ` in ${data.value.course_name}` : ''
-    parts.push(`#${data.value.scoreboard_rank}${course}`)
   }
   return parts.join(' · ')
 })

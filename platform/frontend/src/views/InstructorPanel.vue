@@ -691,21 +691,9 @@
                   <strong>Add exercises to {{ managingCourse.name }}</strong>
                   <button class="addex-close" @click="showAddPicker = false">&times;</button>
                 </div>
-                <button v-if="exerciseAuthoring" class="addex-door" @click="goStudio('templates')">
-                  <span class="addex-door__title">From a template</span>
-                  <span class="addex-door__desc">Browse vetted environments and reskin to this course.</span>
-                </button>
-                <button v-if="exerciseAuthoring" class="addex-door" @click="goStudio('generate')">
-                  <span class="addex-door__title">Generate with AI</span>
-                  <span class="addex-door__desc">Describe, paste, or upload requirements; the agent drafts exercises.</span>
-                </button>
                 <button class="addex-door" @click="showAddPicker = false; scrollToAssignExercises()">
                   <span class="addex-door__title">From an existing lab</span>
                   <span class="addex-door__desc">Pick from labs already in the platform, in the list below.</span>
-                </button>
-                <button v-if="exerciseAuthoring" class="addex-door" @click="goStudio('templates', true)">
-                  <span class="addex-door__title">Fork a template</span>
-                  <span class="addex-door__desc">Clone a template and edit its structure (advanced).</span>
                 </button>
               </div>
             </div>
@@ -1153,7 +1141,6 @@
               <option value="active">Active in period</option>
               <option value="inactive">No activity in period</option>
             </select>
-            <button v-if="exerciseAuthoring" class="btn btn--primary btn--sm" @click="router.push('/studio')" title="Browse templates, generate with AI, and review staged exercises">Exercise Studio</button>
             <button v-if="exerciseAuthoring" class="btn btn--success btn--sm" @click="openUploadModal">+ Upload Exercise</button>
           </div>
 
@@ -1785,13 +1772,6 @@ function scrollToAssignExercises() {
 function onAddExercisesClick() {
   if (exerciseAuthoring.value) showAddPicker.value = true
   else scrollToAssignExercises()
-}
-function goStudio(studioTab, fork) {
-  const query = { tab: studioTab }
-  if (managingCourse.value) query.course = managingCourse.value.id
-  if (fork) query.fork = 1
-  showAddPicker.value = false
-  router.push({ path: '/studio', query })
 }
 const courseManageTab = ref('students')
 const courseStudents = ref([])

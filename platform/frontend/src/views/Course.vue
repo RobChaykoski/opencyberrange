@@ -62,101 +62,6 @@
         />
       </div>
 
-      <!-- Scoreboard Tab (compact expandable rows) -->
-      <div v-if="activeTab === 'scoreboard'" class="tab-content">
-        <div v-if="loadingScoreboard" class="empty-tab">Loading scoreboard...</div>
-        <div v-else-if="scoreboard.length === 0" class="empty-tab">
-          No completions yet. Be the first!
-        </div>
-        <div v-else class="scoreboard-compact">
-          <table class="scoreboard-table">
-            <thead>
-              <tr>
-                <th class="col-rank">#</th>
-                <th class="col-student">Student</th>
-                <th class="col-progress">Progress</th>
-                <th class="col-total">Score</th>
-                <th class="col-badges">Badges</th>
-              </tr>
-            </thead>
-            <tbody>
-              <template v-for="entry in scoreboard" :key="entry.user_id">
-                <tr
-                  :class="{ 'my-row': entry.user_id === currentUserId }"
-                  class="sb-main-row"
-                  @click="toggleScoreboardExpand(entry.user_id)"
-                >
-                  <td class="col-rank">
-                    <span v-if="entry.rank === 1" class="rank-badge gold">1</span>
-                    <span v-else-if="entry.rank === 2" class="rank-badge silver">2</span>
-                    <span v-else-if="entry.rank === 3" class="rank-badge bronze">3</span>
-                    <span v-else class="rank-num">{{ entry.rank }}</span>
-                  </td>
-                  <td class="col-student">
-                    <div class="student-name"><PrivacyText :value="entry.username" fallback="Deleted learner" /></div>
-                    <div v-if="entry.student_id" class="student-id">{{ entry.student_id }}</div>
-                  </td>
-                  <td class="col-progress">
-                    <div class="progress-bar">
-                      <div
-                        class="progress-fill"
-                        :style="{ width: (scoreboardLabs.length ? (entry.labs_completed / scoreboardLabs.length * 100) : 0) + '%' }"
-                      ></div>
-                    </div>
-                    <span class="progress-text">{{ entry.labs_completed }} of {{ scoreboardLabs.length }}</span>
-                  </td>
-                  <td class="col-total">
-                    <strong>{{ entry.total_score }}</strong>
-                  </td>
-                  <td class="col-badges">
-                    <span v-if="entry.achievements.length > 0" class="badge-count-text">
-                      {{ uniqueAchievements(entry.achievements).length }}
-                    </span>
-                    <span v-else class="badge-none">—</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"
-                      class="sb-chevron"
-                      :class="{ 'chevron-open': expandedScoreboardRow === entry.user_id }">
-                      <polyline points="6 9 12 15 18 9"/>
-                    </svg>
-                  </td>
-                </tr>
-                <!-- Expanded per-lab breakdown -->
-                <tr v-if="expandedScoreboardRow === entry.user_id" class="sb-detail-row">
-                  <td colspan="5">
-                    <div class="sb-detail-panel">
-                      <div
-                        v-for="lab in scoreboardLabs"
-                        :key="lab.id"
-                        class="sb-lab-item"
-                      >
-                        <span v-if="entry.lab_scores[String(lab.id)]?.completed" class="sb-lab-status sb-lab-done">✓</span>
-                        <span v-else class="sb-lab-status sb-lab-pending">○</span>
-                        <span class="sb-lab-name">{{ lab.name }}</span>
-                        <span v-if="entry.lab_scores[String(lab.id)]?.completed" class="sb-lab-score">
-                          {{ entry.lab_scores[String(lab.id)].score }}
-                        </span>
-                        <span v-else class="sb-lab-score-empty">—</span>
-                        <div
-                          v-if="entry.lab_scores[String(lab.id)]?.achievements?.length"
-                          class="sb-lab-ach-icons"
-                        >
-                          <span
-                            v-for="a in entry.lab_scores[String(lab.id)].achievements"
-                            :key="a"
-                            :title="achievementLabel(a)"
-                            class="lab-ach-icon"
-                          >{{ achievementIcon(a) }}</span>
-                        </div>
-                      </div>
-                    </div>
-                  </td>
-                </tr>
-              </template>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <!-- Feedback Tab -->
       <div v-if="activeTab === 'feedback'" class="tab-content">
         <CourseFeedbackPanel :course-id="courseId" :is-instructor="viewerIsInstructor" />
@@ -211,7 +116,6 @@ const labs = ref([])
 const isInstructor = ref(false)
 const viewerIsInstructor = ref(false)
 const loading = ref(true)
-const expandedScoreboardRow = ref(null)
 
 const tabFromRoute = () => {
   const tab = route.query.tab
@@ -259,11 +163,6 @@ const downloadingReportUserId = ref(null)
 const settingsForm = ref({ name: '', code: '', semester: '', description: '', start_date: '', end_date: '' })
 const savingSettings = ref(false)
 const regeneratingInvite = ref(false)
-
-// Scoreboard
-const scoreboard = ref([])
-const scoreboardLabs = ref([])
-const loadingScoreboard = ref(false)
 
 // Report
 const downloadingReport = ref(false)
@@ -713,10 +612,6 @@ async function deleteCourse() {
   }
 }
 
-function toggleScoreboardExpand(userId) {
-  expandedScoreboardRow.value = expandedScoreboardRow.value === userId ? null : userId
-}
-
 function openLab(lab) {
   router.push({ path: '/exercises', query: { labId: lab.id, courseId: courseId.value, wikiSlug: course.value?.wiki_slug || '' } })
 }
@@ -735,19 +630,6 @@ async function fetchCourse() {
     console.error('Failed to fetch course', e)
   } finally {
     loading.value = false
-  }
-}
-
-async function fetchScoreboard() {
-  loadingScoreboard.value = true
-  try {
-    const res = await axios.get(`/courses/${courseId.value}/scoreboard`)
-    scoreboard.value = res.data.scoreboard
-    scoreboardLabs.value = res.data.labs
-  } catch (e) {
-    console.error('Failed to fetch scoreboard', e)
-  } finally {
-    loadingScoreboard.value = false
   }
 }
 
@@ -778,7 +660,6 @@ watch(() => route.query.tab, () => {
 
 // Fetch tab data on tab switch
 watch(activeTab, (tab) => {
-  if (tab === 'scoreboard' && scoreboard.value.length === 0) fetchScoreboard()
   if (tab === 'manage-labs' && isInstructor.value && availableLabs.value.length === 0) fetchAvailableLabs()
   if (tab === 'students' && isInstructor.value) {
     fetchCourseStudents()

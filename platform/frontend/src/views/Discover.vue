@@ -6,7 +6,7 @@
         <h1 class="discover__title">Discover your Cyber DNA</h1>
         <p class="discover__lede">
           You do not need to know which certification to chase. Pick what you
-          naturally enjoy; we will start you with three short exercises and
+          naturally enjoy; we will start you with three starter exercises and
           build the rest from your evidence.
         </p>
       </header>
@@ -82,7 +82,7 @@
         <ol class="why-list">
           <li>
             <strong>Three starter challenges</strong>
-            <span>Short exercises from different tracks, so the evidence is not one-note.</span>
+            <span>Starter exercises from different tracks, so the evidence is not one-note.</span>
           </li>
           <li>
             <strong>Cyber DNA report</strong>
@@ -98,8 +98,8 @@
           </li>
         </ol>
         <p class="discover__why-note">
-          Your profile is private. It is never ranked, and instructors see aggregates, not your
-          individual growth.
+          Your profile is never ranked. Staff of courses you are enrolled in can see your
+          course progress and evidence; other instructors cannot see your individual growth.
         </p>
       </aside>
       </div>

@@ -71,7 +71,8 @@
         <h2>Your contributions</h2>
         <p class="impact__muted">
           Self-reported work stays pending until another person verifies it.
-          Points are shown only after verification.
+          Pending contributions show a provisional estimate and earn points only
+          once verified.
         </p>
         <p v-if="!impact.contributions.length" class="impact__muted">
           No contributions yet. Start with something small that another person

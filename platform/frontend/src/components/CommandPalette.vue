@@ -59,7 +59,7 @@ const PAGES = [
   { label: 'Journey & mission', path: '/journey', group: 'Your progress', roles: ALL },
   { label: 'Profile', path: '/profile', group: 'Your progress', roles: ALL },
   { label: 'Security and MFA', path: '/profile?tab=security', group: 'Profile', roles: ALL },
-  { label: 'Evidence notebook', path: '/evidence', group: 'Your progress', roles: ALL },
+  { label: 'Evidence notebook', path: '/my-evidence', group: 'Your progress', roles: ALL },
   { label: 'Reports and analytics', path: '/reports', group: 'Teaching', roles: ['instructor', 'admin'] },
   { label: 'Evidence review', path: '/evidence-review', group: 'Teaching', roles: ['instructor', 'admin'] },
   { label: 'Surveys', path: '/surveys', group: 'Teaching', roles: ['instructor', 'admin'] },

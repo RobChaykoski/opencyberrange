@@ -17,7 +17,12 @@
         :key="wb.id"
         class="wb-card"
         :data-id="wb.id"
+        role="button"
+        tabindex="0"
+        :aria-label="`Open workbook ${wb.name}`"
         @click="open(wb)"
+        @keydown.enter.prevent="open(wb)"
+        @keydown.space.prevent="open(wb)"
       >
         <div class="wb-card__top">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="wb-card__icon">
