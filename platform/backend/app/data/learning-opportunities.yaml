@@ -1,0 +1,616 @@
+# External learning opportunities and starter-lab references.
+#
+# Curated, link-only register for the Career Atlas and Career GPS. Nothing here
+# is vendored or copied; provider content, branding, and certification marks
+# remain their own. A credential a learner records from one of these providers
+# is self-reported and is never treated as verified platform evidence.
+#
+# Subjects map opportunities to career families, canonical track slugs, and
+# competency taxonomy ids. The validator test checks every id exists.
+version: "1.0"
+reviewed_at: "2026-12-21"
+status: "curated external learning register"
+policy:
+  link_only: true
+  learner_rows_shared_with_providers: false
+  self_reported_credentials:
+    accepted: true
+    treated_as: "supporting signal, not verified evidence"
+    career_gps_partial_credit: 35
+    career_gps_note: >-
+      A mapped credential contributes bounded partial credit toward overlap in
+      Career GPS and can unlock a Career Atlas node only with practice evidence
+      or several mapped credentials. It never counts as platform evidence,
+      confidence, or a hiring signal.
+  external_provider_accounts:
+    required: true
+    note: >-
+      Providers use their own accounts and privacy terms. Use a personal account,
+      verify eligibility and current cost with the provider, and never enter
+      learners' flags, platform screenshots, or personal data.
+
+subjects:
+  wellbeing:
+    label: "Wellbeing and sustainable security work"
+    summary: "Recognise stress, burnout, imposter syndrome, and alert fatigue; build support habits for shift work and study."
+    career_family_keys: [defensive, leadership]
+    track_slugs: [beginning-cybersecurity, network]
+    competency_ids: [PROF-004, PROF-007]
+    starter_topics:
+      - "Recognise alert fatigue during a synthetic monitoring shift"
+      - "Plan a check-in, break, or escalation when workload spikes"
+  foundations:
+    label: "Cybersecurity foundations"
+    summary: "Entry-level concepts, safe online habits, and career exploration for new learners."
+    career_family_keys: [defensive, appsec]
+    track_slugs: [beginning-cybersecurity]
+    competency_ids: [PROF-001, PROF-002, PROF-004]
+    starter_topics:
+      - "What is cybersecurity and who does what"
+      - "Safe first steps in a virtual machine or browser"
+  network-analysis:
+    label: "Network analysis"
+    summary: "Read packets, explain protocols, and correlate traffic evidence."
+    career_family_keys: [defensive, intel]
+    track_slugs: [network]
+    competency_ids: [NET-029, NET-030, NET-031, NET-032, NET-035]
+    starter_topics:
+      - "Capture and read one short packet trace"
+      - "Explain a DNS or HTTP exchange from evidence"
+  osint:
+    label: "OSINT and online research"
+    summary: "Plan open-source research, verify sources, and report defensible findings."
+    career_family_keys: [intel, investigative]
+    track_slugs: [osint]
+    competency_ids: [OSINT-001, OSINT-002, OSINT-008, OSINT-012]
+    starter_topics:
+      - "Verify one public claim from two independent sources"
+      - "Separate observed facts from inferences in a research note"
+  forensics:
+    label: "Digital forensics"
+    summary: "Handle evidence, build timelines, and explain what happened."
+    career_family_keys: [investigative, defensive]
+    track_slugs: [forensics]
+    competency_ids: [FOR-001, FOR-005, FOR-006, FOR-009, IR-003]
+    starter_topics:
+      - "Preserve a synthetic artifact and record its provenance"
+      - "Build a three-event timeline from a supplied log"
+  dark-web:
+    label: "Dark web and underground context"
+    summary: "Understand clear, deep, and dark web concepts for lawful investigations."
+    career_family_keys: [intel, investigative]
+    track_slugs: [osint, forensics]
+    competency_ids: [OSINT-001, OSINT-005, OSINT-008, FOR-001]
+    starter_topics:
+      - "Classify public, deep, and dark web examples safely"
+  threat-hunting:
+    label: "Threat hunting and detection"
+    summary: "Turn a hypothesis into a query and test it against evidence."
+    career_family_keys: [defensive, intel]
+    track_slugs: [network, forensics, osint]
+    competency_ids: [TH-001, TH-002, TH-003, TH-007, SOC-001]
+    starter_topics:
+      - "Write one hunt hypothesis and the evidence that would confirm it"
+  vulnerability-management:
+    label: "Vulnerability management"
+    summary: "Scan, triage, prioritise, and report vulnerabilities with business context."
+    career_family_keys: [defensive, appsec, grc]
+    track_slugs: [network, software-security, identity]
+    competency_ids: [PROF-003, PROF-010, NET-033]
+    starter_topics:
+      - "Prioritise a short synthetic finding list by risk and exposure"
+  web-security:
+    label: "Web application security"
+    summary: "Understand web vulnerabilities, test them in authorised labs, and explain fixes."
+    career_family_keys: [appsec, offensive]
+    track_slugs: [web, software-security]
+    competency_ids: [WEB-001, WEB-005, WEB-009, WEB-013, WEB-014, WEB-015, WEB-017, WEB-018, WEB-019]
+    starter_topics:
+      - "Read an HTTP request and response without changing anything"
+      - "Identify one input-validation failure in a synthetic form"
+  offensive-security:
+    label: "Offensive security and penetration testing"
+    summary: "Scope authorised tests, enumerate safely, and write reproducible findings."
+    career_family_keys: [offensive, appsec]
+    track_slugs: [web, linux, windows, network]
+    competency_ids: [PROF-008, WEB-013, WEB-017]
+    starter_topics:
+      - "Write rules of engagement for a fictional lab target"
+  linux-skills:
+    label: "Linux administration and shell"
+    summary: "Navigate the file system, operate services, and compose reliable shell pipelines."
+    career_family_keys: [offensive, defensive]
+    track_slugs: [linux]
+    competency_ids: [LIN-001, LIN-011, LIN-014, LIN-015]
+    starter_topics:
+      - "Find a file, read its metadata, and explain its permissions"
+  windows-skills:
+    label: "Windows administration and scripting"
+    summary: "Use Windows tools and PowerShell to inspect hosts and explain evidence."
+    career_family_keys: [offensive, defensive]
+    track_slugs: [windows]
+    competency_ids: [WIN-001, WIN-008, WIN-018]
+    starter_topics:
+      - "Run three read-only PowerShell commands and interpret the output"
+  scripting:
+    label: "Scripting and automation"
+    summary: "Build small scripts to automate evidence collection and repeatable work."
+    career_family_keys: [appsec, cloud, identity]
+    track_slugs: [software-security, linux, windows]
+    competency_ids: [APP-013, LIN-015, WIN-008]
+    starter_topics:
+      - "Write a small script that renames or summarises synthetic files"
+  virtual-machines:
+    label: "Virtual machines and lab environments"
+    summary: "Understand hypervisors, snapshots, and safe isolation before using hands-on labs."
+    career_family_keys: [offensive, defensive]
+    track_slugs: [beginning-cybersecurity, linux]
+    competency_ids: [LIN-001, PROF-002, PROF-004]
+    starter_topics:
+      - "Explain what a snapshot is and when to take one before a change"
+  dark-reading-industry:
+    label: "Industry awareness and leadership"
+    summary: "Follow current threats, governance, architecture, and security-leadership topics from curated industry reporting."
+    career_family_keys: [leadership, intel, grc]
+    track_slugs: [beginning-cybersecurity, network]
+    competency_ids: [PROF-002, PROF-004, PROF-009]
+    starter_topics:
+      - "Summarise one current threat report for a non-specialist"
+  career-navigation:
+    label: "Career navigation and certification planning"
+    summary: "Compare roles, certification families, and progression routes; verify requirements with the source."
+    career_family_keys: [leadership, grc]
+    track_slugs: [beginning-cybersecurity]
+    competency_ids: [PROF-002, PROF-004, PROF-007]
+    starter_topics:
+      - "Map one role to three skills and one next learning step"
+  governance-risk:
+    label: "Governance, risk, and compliance"
+    summary: "Connect controls, standards, and risk decisions to technical evidence."
+    career_family_keys: [grc, leadership]
+    track_slugs: [beginning-cybersecurity, network]
+    competency_ids: [PROF-003, PROF-010]
+    starter_topics:
+      - "Match one lab activity to a simple control statement"
+  cloud-security:
+    label: "Cloud security foundations"
+    summary: "Understand shared responsibility, cloud identity, and basic cloud security models."
+    career_family_keys: [cloud, identity]
+    track_slugs: [identity, network]
+    competency_ids: [CLD-007, CLD-008, CLD-002]
+    starter_topics:
+      - "Explain who secures what in a shared-responsibility model"
+
+opportunities:
+  - id: centri-mental-health
+    title: "Mental Health in Cybersecurity"
+    provider: "Centri (Security Team Training Ltd)"
+    url: "https://www.centri.org/courses/mental-health-in-cybersecurity"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 1 hour"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [wellbeing]
+    description: >-
+      Covers imposter syndrome, professional burnout, stress and depression, and
+      alert fatigue, with guidance on supporting yourself and others.
+    notes: >-
+      Hosted on Centri's external learning platform; requires a provider account.
+      Offers multiple languages and text-to-speech in beta. Review external
+      registration and data handling before recommending it to under-18 learners.
+  - id: centri-free-courses
+    title: "Centri free cybersecurity courses"
+    provider: "Centri (Security Team Training Ltd)"
+    url: "https://www.centri.org/training?prices=Free"
+    kind: "catalog"
+    cost: "free"
+    level: "beginner"
+    duration: "varies"
+    credential: "Certificate of completion on eligible courses"
+    credential_type: "course"
+    subjects: [foundations, osint, forensics, threat-hunting, vulnerability-management, network-analysis, scripting, virtual-machines, offensive-security, dark-web]
+    description: >-
+      Free introductory defensive-cybersecurity courses covering OSINT, digital
+      forensics, dark web operations, threat hunting, vulnerability management,
+      network analysis, virtual machines, Python, Bash, PowerShell, and an
+      introduction to penetration testing.
+    notes: "Provider catalogue; verify the current course list and certificate terms."
+  - id: centri-intro-osint
+    title: "Introduction to OSINT"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-osint"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [osint]
+    description: "Open-source intelligence gathering, target information, public exposure checks, and investigations."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-digital-forensics
+    title: "Introduction to Digital Forensics"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-digital-forensics"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [forensics]
+    description: "Evidence handling, investigation process, and a practical hard-drive assessment challenge."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-dark-web
+    title: "Introduction to Dark Web Operations"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-dark-web-operations"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [dark-web]
+    description: "Clear, deep, and dark web concepts and how they are used by criminals, governments, law enforcement, and privacy-focused users."
+    notes: "Lawful, classroom-safe framing; verify current availability and provider terms."
+  - id: centri-intro-threat-hunting
+    title: "Introduction to Threat Hunting"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-threat-hunting"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [threat-hunting]
+    description: "Defensive tools and methods for proactively hunting advanced threats inside a network."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-vulnerability-management
+    title: "Introduction to Vulnerability Management"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-vulnerability-management"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [vulnerability-management]
+    description: "Vulnerability management from scanning and analysis through reporting."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-network-analysis
+    title: "Introduction to Network Analysis"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-network-analysis"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [network-analysis]
+    description: "Networking services, Wireshark, TCPDump, live traffic capture, and packet analysis."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-virtual-machines
+    title: "Introduction to Virtual Machines"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-virtual-machines"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [virtual-machines]
+    description: "Hypervisors, virtual machines, and creating and configuring your own VM."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-python
+    title: "Introduction to Python"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-python"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [scripting]
+    description: "Python basics, installation, and writing a first program."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-bash
+    title: "Introduction to Bash"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-bash"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [linux-skills]
+    description: "Bash basics and writing a first shell program."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-powershell
+    title: "Introduction to PowerShell"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-powershell"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [windows-skills]
+    description: "PowerShell architecture, core concepts, practical exercises, and a capstone."
+    notes: "Verify current availability and provider account terms."
+  - id: centri-intro-penetration-testing
+    title: "Introduction to Penetration Testing"
+    provider: "Centri"
+    url: "https://www.centri.org/courses/introduction-to-penetration-testing"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 2 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [offensive-security]
+    description: "Beginner overview of ethical hacking, scoping, legal and ethical considerations, and how pentesting differs from vulnerability scanning."
+    notes: "Verify current availability and provider account terms."
+  - id: portswigger-web-security-academy
+    title: "PortSwigger Web Security Academy labs"
+    provider: "PortSwigger"
+    url: "https://portswigger.net/web-security/all-labs"
+    kind: "practice-labs"
+    cost: "free"
+    level: "beginner-to-advanced"
+    duration: "self-paced"
+    credential: "Provider progress tracking; no OpenCyberRange credential"
+    credential_type: "practice"
+    subjects: [web-security, appsec]
+    description: "Interactive web-security labs and learning paths covering authentication, access control, injection, XSS, CSRF, SSRF, and related topics."
+    notes: >-
+      Authorised practice against PortSwigger's own deliberately vulnerable
+      targets only. Do not point these techniques at OpenCyberRange systems or
+      any system without written permission. Verify provider account terms.
+  - id: dark-reading-resources
+    title: "Dark Reading Resource Library"
+    provider: "Dark Reading (Informa TechTarget)"
+    url: "https://www.darkreading.com/resources"
+    kind: "library"
+    cost: "free with registration for many items"
+    level: "all"
+    duration: "self-paced"
+    credential: "None"
+    credential_type: "reference"
+    subjects: [dark-reading-industry, threat-hunting, governance-risk]
+    description: "Industry reports, whitepapers, webinars, and editorial collections on threats, operations, architecture, identity, AI, and leadership."
+    notes: >-
+      Much of the library is vendor-sponsored and gated by a registration form.
+      Use for background and current-awareness reading, not as assessed content
+      or an endorsement of a vendor.
+  - id: cyberstart-canada
+    title: "CyberStart Canada"
+    provider: "Rogers Cybersecure Catalyst, Toronto Metropolitan University"
+    url: "https://cybersecurecatalyst.ca/cyberstart/"
+    kind: "program"
+    cost: "free"
+    level: "beginner"
+    duration: "self-paced program"
+    credential: "Program participation; no OpenCyberRange credential"
+    credential_type: "program"
+    subjects: [foundations]
+    description: "Gamified introductory cybersecurity learning experience for youth and students, with career-exploration content."
+    notes: >-
+      Eligibility, age range, and participating regions have changed over time;
+      verify current availability directly with the provider before
+      recommending it. The provider page may block automated link checks.
+  - id: great-learning-free-cybersecurity
+    title: "Great Learning Academy free cybersecurity courses"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/cybersecurity/free-courses"
+    kind: "catalog"
+    cost: "free"
+    level: "beginner-to-advanced"
+    duration: "varies, approx. 0.75-4 hours per course"
+    credential: "Certificate of completion on free courses"
+    credential_type: "course"
+    subjects: [foundations, network-analysis, forensics, offensive-security, governance-risk, cloud-security, vulnerability-management]
+    description: "Free introductory cybersecurity courses covering information security, network security, ethical hacking, digital forensics, governance, cloud security, ISO 27001, and certification overviews."
+    notes: >-
+      Provider account required. Course ratings, learner counts, and catalogue
+      entries change; verify the current course and certificate terms.
+  - id: great-learning-intro-cyber-security
+    title: "Introduction to Cyber Security"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-cyber-security"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 3.75 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [foundations]
+    description: "Cybersecurity fundamentals, cryptography, secure-system design, risk assessment, attacks, and security controls."
+    notes: "Good optional preparation for Beginning Cybersecurity; verify current provider terms."
+  - id: great-learning-intro-information-security
+    title: "Introduction to Information Security"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-information-security"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 2.25 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [foundations, governance-risk]
+    description: "Information security fundamentals, risk management, threat assessment, security policies, access control, incident response, and compliance."
+    notes: "Verify current provider terms."
+  - id: great-learning-network-security
+    title: "Network Security"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/network-security"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 1.5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [network-analysis, foundations]
+    description: "OSI and TCP/IP models, network attacks, protocols, vulnerabilities, and defensive best practices."
+    notes: "Verify current provider terms."
+  - id: great-learning-cyber-forensics
+    title: "Cyber Forensics"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/cyber-forensics"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 1.5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [forensics]
+    description: "Digital evidence collection, chain of custody, incident response, network forensics, malware analysis, and reporting."
+    notes: "Verify current provider terms."
+  - id: great-learning-intro-ethical-hacking
+    title: "Introduction to Ethical Hacking"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/introduction-to-ethical-hacking"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 3 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [offensive-security]
+    description: "Legal and ethical aspects of ethical hacking, web application attacks, social engineering, MITRE ATT&CK, and AI in ethical hacking."
+    notes: "Use lawful, authorised targets only; verify current provider terms."
+  - id: great-learning-threats-governance
+    title: "Advanced Cyber Security - Threats and Governance"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/advanced-cyber-security-threats-and-governance"
+    kind: "course"
+    cost: "free"
+    level: "intermediate"
+    duration: "approx. 2.25 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [governance-risk, threat-hunting]
+    description: "Attacks, vulnerabilities, policy, and governance frameworks."
+    notes: "Verify current provider terms."
+  - id: great-learning-iso-27001
+    title: "ISO 9001 and 27001 Essentials"
+    provider: "Great Learning Academy"
+    url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/iso-9001-and-27001-essentials"
+    kind: "course"
+    cost: "free"
+    level: "beginner"
+    duration: "approx. 1.5 hours"
+    credential: "Certificate of completion (provider-issued)"
+    credential_type: "course"
+    subjects: [governance-risk]
+    description: "Overview of ISO 9001 and ISO 27001 quality and information-security management standards."
+    notes: "Verify current provider terms; not a certification."
+  - id: swocts-resources
+    title: "SWOCTS Resources"
+    provider: "SWOCTS Hub"
+    url: "https://www.swocts.com/resources"
+    kind: "directory"
+    cost: "free"
+    level: "beginner-to-advanced"
+    duration: "self-paced"
+    credential: "Varies by linked provider"
+    credential_type: "reference"
+    subjects: [career-navigation, foundations, network-analysis, osint, forensics]
+    description: "Free training platforms, certification programs, community, and academic entry points."
+    notes: "Reviewed 2026-11-08; verify each linked provider's current terms."
+  - id: security-certification-roadmap
+    title: "Security Certification Roadmap"
+    provider: "Paul Jerimy"
+    url: "https://pauljerimy.com/security-certification-roadmap/"
+    kind: "reference"
+    cost: "free"
+    level: "beginner-to-advanced"
+    duration: "self-paced"
+    credential: "None"
+    credential_type: "reference"
+    subjects: [career-navigation]
+    description: "Vendor certification families, entry-to-advanced progression, and role paths."
+    notes: "Linked with attribution; verify every certification requirement with the vendor."
+  - id: ciso-mindmap-2026
+    title: "CISO MindMap 2026"
+    provider: "Rafeeq Rehman"
+    url: "https://rafeeqrehman.com/wp-content/uploads/2026/04/CISO-MindMap-2026.pdf"
+    kind: "reference"
+    cost: "free"
+    level: "advanced"
+    duration: "self-paced"
+    credential: "None"
+    credential_type: "reference"
+    subjects: [career-navigation, dark-reading-industry, governance-risk]
+    description: "Breadth of a security leadership role across operations, IAM, governance, risk, architecture, cloud, AI, OT, data, and team leadership."
+    notes: "Linked with attribution; the platform summarizes only branches that affect curriculum design."
+
+starter_lab_ideas:
+  - id: beginning-cybersecurity-cyberstart-wellbeing-checkin
+    title: "Shift check-in: spotting alert fatigue"
+    status: "proposed reference only; not authored"
+    subject: wellbeing
+    reference_opportunity_ids: [centri-mental-health]
+    competency_ids: [PROF-004, PROF-007]
+    outline: >-
+      Read a short synthetic monitoring-shift log with several repeated alerts.
+      Identify signs of fatigue, choose one healthy pause or escalation, and
+      write a two-sentence wellbeing note beside the evidence.
+  - id: beginning-cybersecurity-cyberstart-first-steps
+    title: "Your first safe lab: what is cybersecurity?"
+    status: "proposed reference only; not authored"
+    subject: foundations
+    reference_opportunity_ids: [cyberstart-canada, great-learning-intro-cyber-security, centri-free-courses]
+    competency_ids: [PROF-001, PROF-002, PROF-004]
+    outline: >-
+      Introduce the lab workspace, a fictional organisation, and one simple
+      evidence task. Learners name the asset, the risk, and the safe next step,
+      then compare with a short reference note.
+  - id: beginning-cybersecurity-web-request-explorer
+    title: "Read one web request"
+    status: "proposed reference only; not authored"
+    subject: web-security
+    reference_opportunity_ids: [portswigger-web-security-academy, centri-intro-network-analysis]
+    competency_ids: [WEB-001, WEB-005, NET-031]
+    outline: >-
+      Use a synthetic capture and a safe local page to identify the method,
+      path, status code, and one header. Connect the request to one PortSwigger
+      Academy lab for optional further practice.
+  - id: beginning-cybersecurity-packet-trace-detective
+    title: "Packet trace detective"
+    status: "proposed reference only; not authored"
+    subject: network-analysis
+    reference_opportunity_ids: [centri-intro-network-analysis, great-learning-network-security]
+    competency_ids: [NET-029, NET-030, NET-031]
+    outline: >-
+      Inspect a short synthetic capture, find one DNS lookup and one HTTP
+      request, and record what the evidence proves versus what it suggests.
+  - id: beginning-cybersecurity-verify-a-claim
+    title: "Verify a claim with two sources"
+    status: "proposed reference only; not authored"
+    subject: osint
+    reference_opportunity_ids: [centri-intro-osint, great-learning-intro-information-security]
+    competency_ids: [OSINT-001, OSINT-002, OSINT-008]
+    outline: >-
+      Given a synthetic public claim and two supplied pages, record source,
+      date, agreement, and one remaining uncertainty. Reinforce that a public
+      mention is evidence to review, not proof of identity.
+  - id: beginning-cybersecurity-safe-vm-snapshot
+    title: "Before you change anything: snapshots and safe practice"
+    status: "proposed reference only; not authored"
+    subject: virtual-machines
+    reference_opportunity_ids: [centri-intro-virtual-machines, cyberstart-canada]
+    competency_ids: [LIN-001, PROF-002, PROF-004]
+    outline: >-
+      Walk through a fictional lab VM change: what to snapshot first, what to
+      record, and how to restore. Links to an optional external VM course for
+      learners who want to build their own practice machine.

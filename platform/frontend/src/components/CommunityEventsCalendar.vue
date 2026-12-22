@@ -28,7 +28,7 @@
         <div class="calendar__weekdays" aria-hidden="true">
           <span v-for="day in weekdays" :key="day">{{ day }}</span>
         </div>
-        <div class="calendar__grid" role="grid" :aria-label="`${monthLabel} events`">
+        <div class="calendar__grid" role="list" :aria-label="`${monthLabel} events`">
           <div
             v-for="cell in calendarDays"
             :key="cell.key"
@@ -38,7 +38,7 @@
               'calendar-day--today': cell.isToday,
               'calendar-day--has-events': cell.events.length,
             }"
-            role="gridcell"
+            role="listitem"
             :aria-label="cell.label"
           >
             <span class="calendar-day__number">{{ cell.date.getDate() }}</span>
@@ -346,7 +346,6 @@ const goToday = () => {
 
 .calendar-day--muted {
   color: var(--text-muted);
-  opacity: 0.45;
 }
 
 .calendar-day--today {

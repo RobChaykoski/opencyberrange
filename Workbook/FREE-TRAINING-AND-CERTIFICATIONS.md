@@ -26,7 +26,24 @@ Source: [SWOCTS Resources](https://www.swocts.com/resources), reviewed
 | OT/ICS (CH OT01) | [Fortinet Training](https://www.fortinet.com/training/cybersecurity-professionals) | [Palo Alto Networks Beacon](https://learn.paloaltonetworks.com/) | [ISC2 CC](https://www.isc2.org/landing/1mcc), [Cisco NetAcad](https://www.netacad.com/) |
 | AI (CH AI01) | [IBM SkillsBuild](https://skillsbuild.org/learning-catalog) | [Linux Foundation](https://training.linuxfoundation.org/resources/) | [ISC2 CC](https://www.isc2.org/landing/1mcc) |
 | Software Security (CH SWSEC) | [PortSwigger Web Security Academy](https://portswigger.net/web-security) | [Linux Foundation](https://training.linuxfoundation.org/resources/) | [ISC2 CC](https://www.isc2.org/landing/1mcc) |
-| Beginning Cybersecurity (CH BC01–BC04) | [Cisco NetAcad](https://www.netacad.com/), [MediaSmarts](https://mediasmarts.ca/) | [TryHackMe](https://tryhackme.com/), [CyLab Security Academy](https://learn.cylabacademy.org/), [FTC crypto scams](https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams) | [ISC2 CC](https://www.isc2.org/landing/1mcc), [IBM SkillsBuild](https://skillsbuild.org/learning-catalog), [Microsoft Learn SC-900](https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/) |
+| Beginning Cybersecurity (CH BC01–BC04) | [Cisco NetAcad](https://www.netacad.com/), [MediaSmarts](https://mediasmarts.ca/), [CyberStart Canada](https://cybersecurecatalyst.ca/cyberstart/) | [TryHackMe](https://tryhackme.com/), [CyLab Security Academy](https://learn.cylabacademy.org/), [Centri free courses](https://www.centri.org/training?prices=Free), [Great Learning Academy](https://www.mygreatlearning.com/cybersecurity/free-courses) | [ISC2 CC](https://www.isc2.org/landing/1mcc), [IBM SkillsBuild](https://skillsbuild.org/learning-catalog), [Microsoft Learn SC-900](https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/) |
+
+## Wellbeing, outside credentials, and Career GPS
+
+These optional free resources are mapped by subject in the Career Atlas and
+Career GPS. You can record an outside course or certificate in
+**Profile → Career GPS → Further learning & outside credentials**; it is
+labelled self-reported and acts as a supporting signal, never as verified lab
+evidence or a hiring signal.
+
+| Subject | Optional resource |
+|---|---|
+| Wellbeing, stress, burnout, alert fatigue | [Centri: Mental Health in Cybersecurity](https://www.centri.org/courses/mental-health-in-cybersecurity) |
+| Introductory defensive-security courses | [Centri free courses](https://www.centri.org/training?prices=Free) |
+| Web application security practice labs | [PortSwigger Web Security Academy labs](https://portswigger.net/web-security/all-labs) |
+| Youth/student cybersecurity exploration | [CyberStart Canada](https://cybersecurecatalyst.ca/cyberstart/) — verify current eligibility with the provider |
+| Free courses with provider certificates | [Great Learning Academy free cybersecurity courses](https://www.mygreatlearning.com/cybersecurity/free-courses) |
+| Industry awareness and leadership | [Dark Reading Resource Library](https://www.darkreading.com/resources) |
 
 ## Web, API, and browser-security references
 

@@ -230,8 +230,17 @@
             <p class="gps-direction__rating">
               Curriculum readiness: {{ direction.readiness_rating }}
             </p>
+            <p v-if="direction.external_boost" class="gps-direction__rating">
+              External credential boost: +{{ direction.external_boost }} (self-reported)
+            </p>
           </article>
         </div>
+
+        <p v-if="data.external_credentials?.length" class="gps-growth">
+          <strong>External credentials:</strong>
+          {{ data.external_credentials.map((credential) => `${credential.title} (${credential.issuer})`).join(', ') }}.
+          Self-reported supporting signals; verify with the provider.
+        </p>
 
         <p v-if="data.pace" class="gps-pace">
           <strong>Pace:</strong> {{ data.pace }}

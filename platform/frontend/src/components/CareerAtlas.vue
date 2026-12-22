@@ -289,6 +289,49 @@
         <strong>Next practice step</strong>
         <p>{{ selectedFamily.next_step }}</p>
       </div>
+
+      <div
+        v-if="selectedFamily.learning_opportunities?.length || selectedFamily.external_credentials?.length"
+        class="atlas-learning"
+      >
+        <h4>Further learning &amp; external credentials</h4>
+        <p v-if="selectedFamily.external_credential_points" class="atlas-learning__note">
+          +{{ selectedFamily.external_credential_points }} supporting points from
+          {{ selectedFamily.external_credential_count }} self-reported external
+          {{ selectedFamily.external_credential_count === 1 ? 'credential' : 'credentials' }}.
+          They never replace demonstrated lab evidence.
+        </p>
+        <div v-if="selectedFamily.external_credentials?.length" class="atlas-learning__block">
+          <span class="atlas-learning__label">Your recorded credentials</span>
+          <ul>
+            <li v-for="credential in selectedFamily.external_credentials" :key="credential.id">
+              <strong>{{ credential.title }}</strong>
+              <span> {{ credential.issuer }} · self-reported</span>
+            </li>
+          </ul>
+        </div>
+        <div v-if="selectedFamily.learning_opportunities?.length" class="atlas-learning__block">
+          <span class="atlas-learning__label">Opportunities by subject</span>
+          <ul>
+            <li v-for="op in selectedFamily.learning_opportunities" :key="op.id">
+              <a
+                v-if="safeHttpUrl(op.url)"
+                :href="safeHttpUrl(op.url)"
+                target="_blank"
+                rel="noopener noreferrer nofollow external"
+                referrerpolicy="no-referrer"
+              >
+                {{ op.title }}
+              </a>
+              <span v-else>{{ op.title }}</span>
+              <span> — {{ op.provider }} · {{ op.kind }} · {{ op.cost }}</span>
+              <span v-if="op.subject_labels?.length" class="atlas-learning__subjects">
+                {{ op.subject_labels.join(', ') }}
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
 
     <div class="atlas-footer">
@@ -484,6 +527,59 @@ function formatMoney(value, currency = null) {
 </script>
 
 <style scoped>
+.atlas-learning {
+  margin-top: 1rem;
+  padding: 0.9rem;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-primary);
+}
+
+.atlas-learning h4 {
+  margin: 0 0 0.4rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.atlas-learning__note {
+  margin: 0 0 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+}
+
+.atlas-learning__block {
+  margin-top: 0.55rem;
+}
+
+.atlas-learning__label {
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.atlas-learning ul {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
+.atlas-learning a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.atlas-learning__subjects {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+}
+
 .atlas {
   margin-top: 1.5rem;
   padding: 1.5rem;

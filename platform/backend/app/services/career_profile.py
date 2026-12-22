@@ -21,6 +21,7 @@ from app.models import Achievement, CourseEnrollment, Lab, LabCompletion, Level,
 from app.services.achievements import ACHIEVEMENT_LABELS
 from app.services.career_explorer import build_career_atlas
 from app.services.feature_flags import advanced_dna_insights_enabled
+from app.services.learning_opportunities import credentials_for_user
 from app.services.skill_dna import build_skill_dna
 from app.services.skill_momentum import build_momentum
 
@@ -65,6 +66,36 @@ EXTERNAL_RESOURCES = (
         "label": "LabShock",
         "url": "https://labshock.io/",
         "use": "External IoT and OT/ICS cybersecurity training reference. Linked for exploration only; content is not copied.",
+    },
+    {
+        "label": "Centri: Mental Health in Cybersecurity",
+        "url": "https://www.centri.org/courses/mental-health-in-cybersecurity",
+        "use": "Free short course on imposter syndrome, burnout, stress, and alert fatigue. Reference only; verify provider terms.",
+    },
+    {
+        "label": "Centri free cybersecurity courses",
+        "url": "https://www.centri.org/training?prices=Free",
+        "use": "Free introductory defensive-security courses. Reference only; verify current course and certificate terms.",
+    },
+    {
+        "label": "PortSwigger Web Security Academy labs",
+        "url": "https://portswigger.net/web-security/all-labs",
+        "use": "Free web-security practice labs on provider-hosted targets. Use authorised targets only.",
+    },
+    {
+        "label": "CyberStart Canada",
+        "url": "https://cybersecurecatalyst.ca/cyberstart/",
+        "use": "Gamified introductory cybersecurity program for youth and students. Verify current eligibility with the provider.",
+    },
+    {
+        "label": "Great Learning Academy free cybersecurity courses",
+        "url": "https://www.mygreatlearning.com/cybersecurity/free-courses",
+        "use": "Free introductory courses with provider-issued certificates of completion. Verify current provider terms.",
+    },
+    {
+        "label": "Dark Reading Resource Library",
+        "url": "https://www.darkreading.com/resources",
+        "use": "Industry reports, webinars, and vendor-sponsored resources for current-awareness reading.",
     },
 )
 
@@ -149,6 +180,7 @@ def build_career_dossier(db: Session, user: User) -> dict:
     """Build a positive, evidence-based career snapshot for one learner."""
     dna = build_skill_dna(db, user)
     advanced = advanced_dna_insights_enabled(db)
+    external_credentials = credentials_for_user(db, user.id)
     if advanced:
         momentum = build_momentum(db, user)
         next_labs = {
@@ -156,7 +188,11 @@ def build_career_dossier(db: Session, user: User) -> dict:
             for row in momentum["branches"]
             if row.get("next_lab")
         }
-        atlas = build_career_atlas(dna, next_labs=next_labs)
+        atlas = build_career_atlas(
+            dna,
+            next_labs=next_labs,
+            external_credentials=external_credentials,
+        )
     else:
         momentum = None
         atlas = None
@@ -216,6 +252,7 @@ def build_career_dossier(db: Session, user: User) -> dict:
         },
         "momentum": momentum,
         "career_atlas": atlas,
+        "external_credentials": external_credentials,
         "learning": {
             "completed_exercises": len(completions),
             "started_exercises": dna["signals"]["started_labs"],
@@ -344,6 +381,28 @@ def _career_atlas_markdown(dossier: dict) -> list[str]:
     return lines
 
 
+def _external_credentials_markdown(dossier: dict) -> list[str]:
+    rows = dossier.get("external_credentials") or []
+    lines = ["", "## External credentials", ""]
+    if not rows:
+        lines.append("No self-reported external credentials recorded.")
+        return lines
+    lines.append(
+        "Self-reported supporting signals, not verified platform evidence."
+    )
+    lines.append("")
+    lines.append("| Credential | Issuer | Type | Earned | Subject | Career families |")
+    lines.append("|---|---|---|---|---|---|")
+    for row in rows:
+        families = ", ".join(row.get("career_family_keys") or []) or "Unmapped"
+        lines.append(
+            f"| {row.get('title', '')} | {row.get('issuer', '')} | "
+            f"{row.get('credential_type', '')} | {row.get('earned_at') or 'Not set'} | "
+            f"{row.get('subject_label') or row.get('subject') or 'Not set'} | {families} |"
+        )
+    return lines
+
+
 def render_markdown(dossier: dict) -> str:
     dna = dossier["cyber_dna"]
     learning = dossier["learning"]
@@ -388,6 +447,7 @@ def render_markdown(dossier: dict) -> str:
         )
     lines.extend(_momentum_markdown(dossier))
     lines.extend(_career_atlas_markdown(dossier))
+    lines.extend(_external_credentials_markdown(dossier))
     lines.extend([
         "",
         "## Recommended next steps",
@@ -525,6 +585,24 @@ def _career_atlas_html(dossier: dict, esc) -> str:
 """
 
 
+def _external_credentials_html(dossier: dict, esc) -> str:
+    rows = dossier.get("external_credentials") or []
+    if not rows:
+        return "<h2>External credentials</h2><p class=\"muted\">No self-reported external credentials recorded.</p>"
+    items = "".join(
+        f"<li><strong>{esc(row.get('title'))}</strong> — {esc(row.get('issuer'))} "
+        f"<span class=\"muted\">({esc(row.get('credential_type'))}; "
+        f"{esc(row.get('subject_label') or row.get('subject') or 'unmapped')}; "
+        f"self-reported)</span></li>"
+        for row in rows
+    )
+    return (
+        "<h2>External credentials</h2>"
+        "<p class=\"muted\">Self-reported supporting signals, not verified platform evidence.</p>"
+        f"<ul>{items}</ul>"
+    )
+
+
 def render_html(dossier: dict) -> str:
     def esc(value) -> str:
         return html.escape(str(value or ""))
@@ -642,6 +720,7 @@ def render_html(dossier: dict) -> str:
 
   {_momentum_html(dossier, esc)}
   {_career_atlas_html(dossier, esc)}
+  {_external_credentials_html(dossier, esc)}
 
   <h2>Recommended next steps</h2>
   <ul>{next_steps}</ul>

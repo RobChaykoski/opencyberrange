@@ -2,6 +2,41 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.72] - 2026-12-21
+
+### Added
+
+- **External learning opportunities for the Career Atlas.** Added
+  `platform/backend/app/data/learning-opportunities.yaml` with curated
+  link-only resources (Centri mental health and free courses, PortSwigger Web
+  Security Academy, CyberStart Canada, Great Learning Academy, Dark Reading,
+  SWOCTS resources, and career references) mapped to career families, track
+  slugs, competency ids, and Beginning Cybersecurity starter-lab reference
+  ideas. Career Atlas family details now include the mapped opportunities and
+  proposed starter-lab ideas.
+- **Learner-supplied external credentials.** Added `external_credentials`
+  (migration `0082_external_credentials`) with learner CRUD endpoints,
+  self-reported labelling, URL/date validation, account-export and erasure
+  coverage, and tenant RLS. Credentials map to Career Atlas families (bounded
+  supporting points) and Career GPS navigation/direction (bounded partial
+  credit and fit boost), never counting as verified platform evidence.
+- **Profile -> Career GPS panel** for recording external credentials and
+  browsing opportunities by subject.
+
+### Fixed
+
+- Production OIDC discovery: documented `OIDC_EXTRA_HOST` for split-horizon
+  issuer resolution and added it to the compose override (production live
+  backend now resolves its internal reverse proxy).
+- Scheduled UI smoke expected the old profile tab count; it now accepts the
+  current gated tab range and the profile/login/events/RangeBox accessibility
+  findings were fixed.
+- Removed dead Kaggle dataset links from the OT ICS PCAP guide and made the
+  external-link checker retry transient timeouts as warnings instead of hard
+  failures.
+- `ntn-1-1` now serves its flag from the unauthenticated command response and
+  its release-proof test expects `OCR{`; `lab-release-proof.py` has 0 failures.
+
 ## [5.65.12] - 2026-12-06
 
 ### Security

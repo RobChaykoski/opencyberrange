@@ -1206,6 +1206,7 @@ async def export_user_data(
         CompetitionParticipant,
         Course,
         CourseEnrollment,
+        ExternalCredential,
         ExternalIdentity,
         FlagAttempt,
         IdentityProvider,
@@ -1289,6 +1290,12 @@ async def export_user_data(
         .join(IdentityProvider, IdentityProvider.id == SsoSession.provider_id, isouter=True)
         .filter(SsoSession.user_id == uid)
         .order_by(SsoSession.created_at)
+        .all()
+    )
+    external_credentials = (
+        db.query(ExternalCredential)
+        .filter(ExternalCredential.user_id == uid)
+        .order_by(ExternalCredential.earned_at.desc().nullslast(), ExternalCredential.id.desc())
         .all()
     )
 
@@ -1393,6 +1400,23 @@ async def export_user_data(
                 "expires_at": session.expires_at,
             }
             for session, provider in sso_sessions
+        ],
+        "external_credentials": [
+            {
+                "title": row.title,
+                "issuer": row.issuer,
+                "credential_type": row.credential_type,
+                "opportunity_id": row.opportunity_id,
+                "subject": row.subject,
+                "credential_id": row.credential_id,
+                "credential_url": row.credential_url,
+                "earned_at": row.earned_at,
+                "expires_at": row.expires_at,
+                "notes": row.notes,
+                "created_at": row.created_at,
+                "updated_at": row.updated_at,
+            }
+            for row in external_credentials
         ],
         "courses": [
             {

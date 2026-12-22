@@ -44,6 +44,7 @@ from app.services.achievements import (
 )
 from app.services.career_explorer import build_career_atlas
 from app.services.career_assessment import public_questions, score_answers
+from app.services.learning_opportunities import credentials_for_user
 from app.consent import service as consent_service
 from app.consent.dependencies import consent_detail
 from app.services.competency_assessment import build_competency_assessment_profile
@@ -314,6 +315,7 @@ def _build_profile_summary(db: Session, current_user: User) -> dict:
 
     skill_dna = build_skill_dna(db, current_user)
     growth_velocity = build_growth_velocity(db, current_user)
+    external_credentials = credentials_for_user(db, current_user.id)
     if advanced_dna_insights_enabled(db):
         momentum = build_momentum(db, current_user)
         next_labs = {
@@ -325,6 +327,7 @@ def _build_profile_summary(db: Session, current_user: User) -> dict:
         skill_dna["career_atlas"] = build_career_atlas(
             skill_dna,
             next_labs=next_labs,
+            external_credentials=external_credentials,
         )
 
     return {
@@ -361,6 +364,7 @@ def _build_profile_summary(db: Session, current_user: User) -> dict:
         "courses": courses,
         "skill_dna": skill_dna,
         "growth_velocity": growth_velocity,
+        "external_credentials": external_credentials,
     }
 
 
@@ -388,6 +392,7 @@ async def get_skill_dna(
     """Return the learner's six traits, class, affinities, and titles."""
     _require_consent(db, current_user, "cyber_dna")
     dna = build_skill_dna(db, current_user)
+    external_credentials = credentials_for_user(db, current_user.id)
     if advanced_dna_insights_enabled(db):
         momentum = build_momentum(db, current_user)
         next_labs = {
@@ -396,7 +401,11 @@ async def get_skill_dna(
             if row.get("next_lab")
         }
         dna["momentum"] = momentum
-        dna["career_atlas"] = build_career_atlas(dna, next_labs=next_labs)
+        dna["career_atlas"] = build_career_atlas(
+            dna,
+            next_labs=next_labs,
+            external_credentials=external_credentials,
+        )
     return JSONResponse(
         content=dna,
         headers={"Cache-Control": "no-store"},

@@ -126,6 +126,11 @@ The GPS combines three signals:
   given, this term is omitted and the evidence and growth weights are used.
 - **Growth** (20%): recent completions in the role's critical competencies, with
   a 30-day window.
+- **External credential boost** (bounded): mapped self-reported external
+  credentials add 5 points per matched credential, capped at 10, and are shown
+  separately with the `self-reported` label. They never count as platform
+  evidence. The navigation contract (v1.1) gives mapped competencies a 35/100
+  partial-credit overlap credit, below the Bronze held line.
 
 Fit labels: **Strong fit** (≥ 75), **Worth exploring** (50–74), **Stretch
 direction** (< 50). A stretch direction is a prompt to explore, not a closed

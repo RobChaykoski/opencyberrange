@@ -2590,6 +2590,118 @@
         "title": "ExerciseReactionRequest",
         "type": "object"
       },
+      "ExternalCredentialRequest": {
+        "properties": {
+          "credential_id": {
+            "anyOf": [
+              {
+                "maxLength": 160,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credential Id"
+          },
+          "credential_type": {
+            "default": "course",
+            "maxLength": 32,
+            "title": "Credential Type",
+            "type": "string"
+          },
+          "credential_url": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Credential Url"
+          },
+          "earned_at": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Earned At"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Expires At"
+          },
+          "issuer": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Issuer",
+            "type": "string"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "maxLength": 2000,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "opportunity_id": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Opportunity Id"
+          },
+          "subject": {
+            "anyOf": [
+              {
+                "maxLength": 64,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subject"
+          },
+          "title": {
+            "maxLength": 160,
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "issuer"
+        ],
+        "title": "ExternalCredentialRequest",
+        "type": "object"
+      },
       "FlagSubmitRequest": {
         "description": "A student's flag submission.\n\nFlags are short training tokens. The explicit type and length cap stop\nmalformed or oversized values from being hashed, logged, or stored.",
         "properties": {
@@ -8284,7 +8396,7 @@
   "info": {
     "description": "Cybersecurity training platform, powered by OpenCyberRange.",
     "title": "SWOCTS Cyber Range",
-    "version": "5.65.71"
+    "version": "5.65.72"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -32770,6 +32882,166 @@
         ]
       }
     },
+    "/api/profile/external-credentials": {
+      "get": {
+        "description": "Return only the signed-in learner's self-reported external credentials.",
+        "operationId": "list_external_credentials_api_profile_external_credentials_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Learner's external credentials",
+        "tags": [
+          "Profile"
+        ]
+      },
+      "post": {
+        "operationId": "create_external_credential_api_profile_external_credentials_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExternalCredentialRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Record an external credential",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
+    "/api/profile/external-credentials/{credential_id}": {
+      "delete": {
+        "operationId": "delete_external_credential_api_profile_external_credentials__credential_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "credential_id",
+            "required": true,
+            "schema": {
+              "title": "Credential Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Delete an external credential",
+        "tags": [
+          "Profile"
+        ]
+      },
+      "put": {
+        "operationId": "update_external_credential_api_profile_external_credentials__credential_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "credential_id",
+            "required": true,
+            "schema": {
+              "title": "Credential Id",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExternalCredentialRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Update an external credential",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
     "/api/profile/gps": {
       "post": {
         "description": "Answer 'where could I go?' from evidence, growth, and optional answers.\n\nAnswers are accepted in the request body for this response only. They are\nnot persisted, logged, or shared with the cohort.",
@@ -32817,6 +33089,31 @@
           }
         ],
         "summary": "Optional cybersecurity GPS direction finder",
+        "tags": [
+          "Profile"
+        ]
+      }
+    },
+    "/api/profile/learning-opportunities": {
+      "get": {
+        "description": "Return the curated opportunities and starter-lab reference register.",
+        "operationId": "get_learning_opportunities_api_profile_learning_opportunities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "security": [
+          {
+            "OAuth2PasswordBearer": []
+          }
+        ],
+        "summary": "Curated external learning opportunities",
         "tags": [
           "Profile"
         ]

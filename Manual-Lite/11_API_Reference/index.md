@@ -639,7 +639,12 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/profile/career-dossier.html` | Career-profile dossier (HTML) | OAuth2PasswordBearer |
 | `GET` | `/api/profile/career-dossier.md` | Career-profile dossier (Markdown) | OAuth2PasswordBearer |
 | `GET` | `/api/profile/competencies` | Learner competency assessment profile | OAuth2PasswordBearer |
+| `GET` | `/api/profile/external-credentials` | Learner's external credentials | OAuth2PasswordBearer |
+| `POST` | `/api/profile/external-credentials` | Record an external credential | OAuth2PasswordBearer |
+| `DELETE` | `/api/profile/external-credentials/{credential_id}` | Delete an external credential | OAuth2PasswordBearer |
+| `PUT` | `/api/profile/external-credentials/{credential_id}` | Update an external credential | OAuth2PasswordBearer |
 | `POST` | `/api/profile/gps` | Optional cybersecurity GPS direction finder | OAuth2PasswordBearer |
+| `GET` | `/api/profile/learning-opportunities` | Curated external learning opportunities | OAuth2PasswordBearer |
 | `GET` | `/api/profile/portfolio` | Professional portfolio (JSON) | OAuth2PasswordBearer |
 | `GET` | `/api/profile/portfolio.html` | Professional portfolio (printable HTML) | OAuth2PasswordBearer |
 | `GET` | `/api/profile/portfolio.md` | Professional portfolio (Markdown) | OAuth2PasswordBearer |
@@ -9990,6 +9995,97 @@ Return the learner's taxonomy evidence and assessment scores.
 
 - `200`: Successful Response
 
+### `GET /api/profile/external-credentials`
+
+**Learner's external credentials**
+
+Return only the signed-in learner's self-reported external credentials.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
+
+### `POST /api/profile/external-credentials`
+
+**Record an external credential**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Request body** (`application/json`)
+
+**Schema:** `ExternalCredentialRequest`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `title` | string | yes |  |
+| `issuer` | string | yes |  |
+| `credential_type` | string | no |  |
+| `opportunity_id` | string or null | no |  |
+| `subject` | string or null | no |  |
+| `credential_id` | string or null | no |  |
+| `credential_url` | string or null | no |  |
+| `earned_at` | string or null | no |  |
+| `expires_at` | string or null | no |  |
+| `notes` | string or null | no |  |
+
+**Responses**
+
+- `201`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `DELETE /api/profile/external-credentials/{credential_id}`
+
+**Delete an external credential**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `credential_id` | path | integer | yes |  |
+
+**Responses**
+
+- `204`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
+### `PUT /api/profile/external-credentials/{credential_id}`
+
+**Update an external credential**
+
+**Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `credential_id` | path | integer | yes |  |
+
+**Request body** (`application/json`)
+
+**Schema:** `ExternalCredentialRequest`
+
+| Field | Type | Required | Description |
+|---|---|---|---|
+| `title` | string | yes |  |
+| `issuer` | string | yes |  |
+| `credential_type` | string | no |  |
+| `opportunity_id` | string or null | no |  |
+| `subject` | string or null | no |  |
+| `credential_id` | string or null | no |  |
+| `credential_url` | string or null | no |  |
+| `earned_at` | string or null | no |  |
+| `expires_at` | string or null | no |  |
+| `notes` | string or null | no |  |
+
+**Responses**
+
+- `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
+
 ### `POST /api/profile/gps`
 
 **Optional cybersecurity GPS direction finder**
@@ -10006,6 +10102,18 @@ Answer 'where could I go?' from evidence, growth, and optional answers.  Answers
 
 - `200`: Successful Response
 - `422`: Validation Error — `HTTPValidationError`
+
+### `GET /api/profile/learning-opportunities`
+
+**Curated external learning opportunities**
+
+Return the curated opportunities and starter-lab reference register.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
 
 ### `GET /api/profile/portfolio`
 

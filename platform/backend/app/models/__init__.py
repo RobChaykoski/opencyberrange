@@ -118,6 +118,7 @@ from app.models.evidence import (
     EvidenceReview,
     LearnerConsent,
 )
+from app.models.credentials import ExternalCredential
 from app.models.submission import LabSubmission
 from app.models.research import ResearchApproval, ResearchRequest
 from app.models.research import CleanroomSession

@@ -554,6 +554,7 @@
         >
           <CareerGps />
           <CareerGpsCharts />
+          <ExternalCredentialsPanel @changed="fetchSummary" />
           <CareerAtlas
             v-if="summary?.skill_dna?.career_atlas"
             :atlas="summary.skill_dna.career_atlas"
@@ -1462,6 +1463,7 @@ import SkillDnaProfile from '../components/SkillDnaProfile.vue'
 import CyberDnaV3Panel from '../components/CyberDnaV3Panel.vue'
 import MomentumPanel from '../components/MomentumPanel.vue'
 import CareerAtlas from '../components/CareerAtlas.vue'
+import ExternalCredentialsPanel from '../components/ExternalCredentialsPanel.vue'
 import PortfolioPanel from '../components/PortfolioPanel.vue'
 import RoleReadinessPanel from '../components/RoleReadinessPanel.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
@@ -1528,9 +1530,10 @@ const ALL_PROFILE_TABS = [
   'security',
 ]
 const hasCareerEvidence = computed(() => Number(summary.value?.skill_dna?.overall || 0) > 0)
-const hasCareerAtlas = computed(
-  () => hasCareerEvidence.value && !!summary.value?.skill_dna?.career_atlas
-)
+// The Career GPS tab also hosts external credentials and the Career Atlas, so
+// show it whenever the advanced insights feature returns an atlas—even for a
+// new learner whose only evidence is a mapped outside credential.
+const hasCareerAtlas = computed(() => !!summary.value?.skill_dna?.career_atlas)
 const canViewAffinity = computed(() => user.value?.role === 'student')
 const PROFILE_TAB_LABELS = {
   overview: 'Overview',

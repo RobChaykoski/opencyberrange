@@ -250,7 +250,10 @@ const desktop = await contextFor({ width: 1280, height: 900 })
 await desktop.page.goto(`${BASE}/profile?tab=overview`, { waitUntil: 'networkidle', timeout: 45000 })
 await desktop.page.waitForTimeout(900)
 const profileTabCount = await desktop.page.locator('[role="tab"]').count()
-check('profile tabs', profileTabCount === 5 || profileTabCount === 6, `${profileTabCount} tabs`)
+// The profile has five baseline tabs and optional gated tabs (Career GPS,
+// Portfolio, and affinity) from the advanced DNA insights feature. Accept the
+// full range so the smoke does not fail when a gated tab is enabled.
+check('profile tabs', profileTabCount >= 5 && profileTabCount <= 8, `${profileTabCount} tabs`)
 await runAxe(desktop.page, 'profile')
 await desktop.page.goto(`${BASE}/events`, { waitUntil: 'networkidle', timeout: 45000 })
 await desktop.page.waitForTimeout(600)

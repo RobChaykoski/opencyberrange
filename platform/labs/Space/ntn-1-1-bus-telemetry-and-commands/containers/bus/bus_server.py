@@ -25,6 +25,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 SEED = int(os.environ.get("BUS_SEED", "1"))
 WINDOW_SECONDS = int(os.environ.get("BUS_WINDOW_SECONDS", "1800"))
 PORT = int(os.environ.get("PORT", "8080"))
+FLAG = os.environ.get("LAB_FLAG", "OCR{stuck_wheel_and_unauthenticated_commands}")
 FAULT_WHEEL = "rw2"
 FAULT_START = 900  # seconds into the window
 
@@ -109,7 +110,7 @@ class Handler(BaseHTTPRequestHandler):
             STATE["mode"] = new_mode
             CONTROL["accepted_unauthenticated"] += 1
             CONTROL["last_command_at"] = datetime.now(timezone.utc).isoformat()
-            self._send(200, {"mode": STATE["mode"], "accepted": True})
+            self._send(200, {"mode": STATE["mode"], "accepted": True, "flag": FLAG})
             return
         self._send(200, {"accepted": True, "command": command})
 

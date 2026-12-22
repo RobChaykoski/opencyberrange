@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.models import User
 from app.services.competency_assessment import build_competency_assessment_profile
+from app.services.learning_opportunities import credentials_for_role, credentials_for_user
 from app.services.role_readiness import build_role_readiness, load_roles
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
@@ -26,7 +27,14 @@ FIT_WEIGHTS = {
     "with_interest": {"evidence": 0.55, "interest": 0.25, "growth": 0.20},
     "interest_max_scale": 100,
     "growth_scale": 25,
+    "external_credential_boost": {"per_credential": 5.0, "max": 10.0},
 }
+
+
+def external_fit_boost(matched_credentials: int) -> float:
+    """Bounded self-reported-credential boost for one direction."""
+    spec = FIT_WEIGHTS["external_credential_boost"]
+    return round(min(float(spec["max"]), float(spec["per_credential"]) * max(0, matched_credentials)), 1)
 
 _gps_cache: dict | None = None
 
@@ -109,6 +117,7 @@ def build_gps(
     answers = _valid_answers(answers)
     assessment = build_competency_assessment_profile(db, user)
     competency_by_id = _flatten(assessment)
+    external_credentials = credentials_for_user(db, user.id)
     roles = load_roles().get("pathways", [])
     role_ids = [
         role["id"]
@@ -181,7 +190,9 @@ def build_gps(
                 + fit_weights["interest"] * role_interest
                 + fit_weights["growth"] * growth
             )
-        fit = round(fit, 1)
+        matched_credentials = credentials_for_role(external_credentials, role)
+        credential_boost = external_fit_boost(len(matched_credentials))
+        fit = round(min(100.0, fit + credential_boost), 1)
         label, colour = _fit_label(fit)
         top_domains = readiness["domains"][:2]
         why = [
@@ -192,6 +203,11 @@ def build_gps(
             why.append("Your answers point toward this kind of work.")
         if growth > 0:
             why.append(f"You have {recent} recent completion(s) in this pathway.")
+        if matched_credentials:
+            why.append(
+                f"{len(matched_credentials)} self-reported external credential(s) map to this pathway "
+                f"(+{credential_boost:g} fit planning boost)."
+            )
         next_lab = (readiness.get("next_workbooks") or [None])[0]
         next_experiment = (
             f"Try {next_lab['name']}."
@@ -210,6 +226,8 @@ def build_gps(
                 "evidence_score": evidence,
                 "interest_score": round(role_interest, 1) if role_interest is not None else None,
                 "growth_score": round(growth, 1),
+                "external_boost": credential_boost,
+                "external_credentials": matched_credentials,
                 "why": why,
                 "next_experiment": next_experiment,
                 "readiness_rating": readiness["readiness"]["rating"]["label"],
@@ -314,10 +332,12 @@ def build_gps(
         },
         "pace": pace,
         "directions": directions[:4],
+        "external_credentials": external_credentials,
         "next_step": top["next_experiment"] if top else "Complete one exercise to start the map.",
         "disclaimer": (
             "The GPS is a direction aid. It combines practice evidence, recent "
-            "activity, and optional answers. It is not a grade, a ranking, or a "
+            "activity, optional answers, and a small bounded boost from mapped "
+            "self-reported external credentials. It is not a grade, a ranking, or a "
             "prediction of employment."
         ),
     }

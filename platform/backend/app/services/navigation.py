@@ -34,9 +34,18 @@ from sqlalchemy.orm import Session
 
 from app.models import User
 from app.services.competency_assessment import build_competency_assessment_profile
+from app.services.learning_opportunities import (
+    credentials_for_competency,
+    credentials_for_role,
+    credentials_for_user,
+)
 from app.services.role_readiness import load_roles
 
-CONTRACT_VERSION = "1.0"
+CONTRACT_VERSION = "1.1"
+# A self-reported external credential gives bounded partial credit toward the
+# mapped competency. It stays below the Bronze held line (45), so it improves
+# overlap/position without claiming demonstrated platform evidence.
+EXTERNAL_CREDIT = 35.0
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 CONTRACTS_FILE = DATA_DIR / "competency-contracts.yaml"
@@ -110,8 +119,11 @@ BIAS_CONTROLS = {
         "optional interest answers, nothing else."
     ),
     "performance_over_credentials": (
-        "Only demonstrated competency evidence is scored. Certificates, job "
-        "titles, and employer names are not inputs."
+        "Demonstrated competency evidence is the primary input. Self-reported "
+        "external credentials are mapped through the learning-opportunities "
+        "catalogue and provide bounded partial credit toward overlap; they never "
+        "count as platform evidence, confidence, a held competency, or a hiring "
+        "signal."
     ),
     "popularity": (
         "Recommendations are ordered by measured overlap, never by how many "
@@ -176,6 +188,40 @@ def _states(assessment: dict) -> dict[str, dict]:
             "territory": _territory(score, evidence),
         }
     return states
+
+
+def apply_external_credentials(
+    states: dict[str, dict],
+    credentials: list[dict] | None,
+) -> dict[str, dict]:
+    """Return a copy of competency states with bounded external-credential credit.
+
+    Platform evidence counts, confidence, and held thresholds are not fabricated:
+    the state keeps its original evidence count, and the external credit never
+    reaches ``HELD_THRESHOLD`` on its own.
+    """
+    adjusted = {cid: dict(state) for cid, state in states.items()}
+    for competency_id, state in adjusted.items():
+        matched = credentials_for_competency(credentials or [], competency_id)
+        if not matched:
+            continue
+        state["external_credentials"] = [
+            {
+                "id": row.get("id"),
+                "title": row.get("title"),
+                "issuer": row.get("issuer"),
+            }
+            for row in matched
+        ]
+        current = state.get("score")
+        if current is None or float(current) < EXTERNAL_CREDIT:
+            state["score"] = EXTERNAL_CREDIT
+            state["external_credential_applied"] = True
+        else:
+            state["external_credential_applied"] = False
+        state["held"] = state["score"] is not None and float(state["score"]) >= HELD_THRESHOLD
+        state["territory"] = _territory(state["score"], int(state.get("evidence") or 0))
+    return adjusted
 
 
 def confidence_for(evidence_total: int) -> str:
@@ -304,6 +350,7 @@ def route_for(states: dict[str, dict], role: dict, weekly_hours: float) -> dict:
                 "held": bool(state.get("held")),
                 "labs": labs,
                 "minutes": cost,
+                "external_credentials": state.get("external_credentials") or [],
             }
         )
 
@@ -595,13 +642,21 @@ def build_navigation(
     assessment: dict | None = None,
 ) -> dict:
     assessment = assessment or build_competency_assessment_profile(db, user)
-    states = _states(assessment)
+    platform_states = _states(assessment)
+    external_credentials = credentials_for_user(db, user.id)
+    states = apply_external_credentials(platform_states, external_credentials)
     evidence_total = sum(state["evidence"] for state in states.values())
     confidence = confidence_for(evidence_total)
     roles = load_roles().get("pathways", [])
     weekly_hours = _weekly_hours(answers)
 
-    entries = [_role_entry(states, role, confidence) for role in roles]
+    entries = []
+    for role in roles:
+        entry = _role_entry(states, role, confidence)
+        matched = credentials_for_role(external_credentials, role)
+        entry["external_credentials"] = matched
+        entry["external_credential_count"] = len(matched)
+        entries.append(entry)
     entries.sort(
         key=lambda row: (
             row["distance"]["percent"] is None,
@@ -625,6 +680,9 @@ def build_navigation(
         )
 
     route = route_for(states, target, weekly_hours) if target else None
+    if route is not None and target is not None:
+        route["external_credentials"] = credentials_for_role(external_credentials, target)
+        route["external_credential_count"] = len(route["external_credentials"])
     pivot = pivot_for(states, anchor_role, target) if target else None
 
     nearby = [
@@ -680,6 +738,15 @@ def build_navigation(
                 }
                 for state in held_rows
             ],
+            "external_learning": {
+                "credentials": external_credentials,
+                "credit_per_competency": EXTERNAL_CREDIT,
+                "note": (
+                    "Self-reported external credentials provide bounded partial "
+                    "credit toward mapped competencies. They never count as platform "
+                    "evidence or replace the demonstration lab."
+                ),
+            },
         },
         "destinations": entries[:DESTINATION_LIMIT],
         "nearby": nearby,

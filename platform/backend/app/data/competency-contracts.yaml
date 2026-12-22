@@ -6248,7 +6248,7 @@ labs:
     - Submit a triage note that names the subsystem and cites the telemetry that supports it.
     - Demonstrate the unauthenticated command with the request, the response, and the bus behaviour after it.
     - Recommend command authentication and replay protection, and say what each does not cover.
-    test_steps: 3
+    test_steps: 4
     flag_required: true
     content_version: 0.1.0
     usage_rank: null

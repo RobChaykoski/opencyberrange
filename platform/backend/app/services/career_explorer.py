@@ -22,13 +22,23 @@ from __future__ import annotations
 
 from statistics import mean
 
+from app.services.learning_opportunities import (
+    credentials_for_family,
+    family_opportunities,
+    load_catalogue,
+)
 from app.services.skill_dna import (
     AFFINITY_OLDER_WEIGHT,
     DIMENSION_BY_KEY,
     DIMENSIONS,
 )
 
-CAREER_ATLAS_VERSION = "2026.2"
+CAREER_ATLAS_VERSION = "2026.3"
+# A mapped, self-reported external credential is a supporting signal. It can
+# move a family from locked to "one step away" and combine with practice, but
+# it is capped and never presented as verified lab evidence.
+EXTERNAL_CREDENTIAL_POINTS = 15
+EXTERNAL_CREDENTIAL_MAX = 30
 
 SALARY_SOURCES = {
     "ca_jobbank": {
@@ -764,17 +774,27 @@ def _salary_payload(band_key: str) -> dict:
 def build_career_atlas(
     dna: dict,
     next_labs: dict[str, dict] | None = None,
+    external_credentials: list[dict] | None = None,
 ) -> dict:
     """Build the Career Atlas from an existing Cyber DNA payload.
 
     ``next_labs`` is an optional branch-to-exercise map from Momentum. It adds a
     concrete practice link to each branch without changing the matching rules.
+    ``external_credentials`` are self-reported credentials mapped through the
+    learning-opportunities catalogue; they add a capped supporting signal only.
     """
     next_labs = next_labs or {}
+    external_credentials = external_credentials or []
     dimensions = {row["key"]: row for row in dna.get("dimensions", [])}
     families = []
     for family in CAREER_FAMILIES:
-        score, evidence_count, dimension_avg = _match_score(family, dna)
+        practice_score, evidence_count, dimension_avg = _match_score(family, dna)
+        family_credentials = credentials_for_family(external_credentials, family["key"])
+        external_points = min(
+            EXTERNAL_CREDENTIAL_MAX,
+            EXTERNAL_CREDENTIAL_POINTS * len(family_credentials),
+        )
+        score = min(100, practice_score + external_points)
         state, hint = _unlock_state(score)
         roles = []
         for role in family["roles"]:
@@ -786,6 +806,7 @@ def build_career_atlas(
                     "salary": _salary_payload(role["salary_band"]),
                 }
             )
+        opportunities = family_opportunities(family["key"])
         families.append(
             {
                 "key": family["key"],
@@ -795,11 +816,17 @@ def build_career_atlas(
                 "branch_label": DIMENSION_BY_KEY[family["branch"]].label,
                 "certification_key": family["certification_key"],
                 "match_score": score,
+                "practice_score": practice_score,
+                "external_credential_points": external_points,
+                "external_credential_count": len(family_credentials),
                 "evidence_count": evidence_count,
                 "dimension_average": round(dimension_avg, 1),
                 "unlock_state": state,
                 "unlock_hint": hint,
                 "next_step": family["next_step"],
+                "learning_opportunities": opportunities,
+                "opportunity_count": len(opportunities),
+                "external_credentials": family_credentials,
                 "roles": roles,
             }
         )
@@ -850,11 +877,18 @@ def build_career_atlas(
         "recommended_family_key": (
             recommended["key"] if recommended is not None else None
         ),
+        "learning_opportunities_reviewed_at": load_catalogue().get("reviewed_at"),
+        "external_credential_note": (
+            "External credentials are self-reported supporting signals mapped to "
+            "this family. Each adds up to 15 points, capped at 30, and they never "
+            "replace demonstrated lab evidence."
+        ),
         "disclaimer": (
-            "Career families unlock from practice evidence. They are not a job "
-            "prediction, a certification, or a ranking. Salary bands are national "
-            "planning ranges from public labour-market data; they are not an offer "
-            "and they change. Verify every figure and requirement with the source."
+            "Career families unlock from practice evidence and mapped self-reported "
+            "external credentials. They are not a job prediction, a certification, "
+            "or a ranking. Salary bands are national planning ranges from public "
+            "labour-market data; they are not an offer and they change. Verify every "
+            "figure and requirement with the source."
         ),
         "salary_note": (
             "Low, median, and high are national 10th, 50th, and 90th percentile "

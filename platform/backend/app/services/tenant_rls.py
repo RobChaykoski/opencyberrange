@@ -64,6 +64,7 @@ TENANT_TABLES: dict[str, dict] = {
     # Release 6 evidence ledger. The record owns the tenant; links and reviews
     # derive it from the evidence record so a client cannot choose a tenant.
     "evidence_records": {"owner": "learner_id", "course": None},
+    "external_credentials": {"owner": "user_id", "course": None},
     "workbook_answers": {"owner": "user_id", "course": None},
     "learner_journeys": {"owner": "user_id", "course": None},
     "impact_contributions": {"owner": "user_id", "course": None},

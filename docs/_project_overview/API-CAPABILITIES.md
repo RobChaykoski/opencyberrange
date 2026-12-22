@@ -1,17 +1,17 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-19T21:18:55+00:00.
+Generated from the live FastAPI application on 2026-12-22T02:16:09+00:00.
 
 | Item | Value |
 |---|---|
-| Product | SWOCTS Cyber Range Release 5.65.71 (Powered by OpenCyberRange) |
-| Platform version | `5.65.71` |
+| Product | SWOCTS Cyber Range Release 5.65.72 (Powered by OpenCyberRange) |
+| Platform version | `5.65.72` |
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
-| API version | `5.65.71` |
-| Paths | 552 |
-| Operations | 618 |
-| Methods | DELETE 38, GET 323, PATCH 7, POST 216, PUT 34 |
+| API version | `5.65.72` |
+| Paths | 555 |
+| Operations | 623 |
+| Methods | DELETE 39, GET 325, PATCH 7, POST 217, PUT 35 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -768,7 +768,12 @@ share with an integrator.
 | GET | `/api/profile/career-dossier.html` | Career-profile dossier (HTML) | OAuth2PasswordBearer |
 | GET | `/api/profile/career-dossier.md` | Career-profile dossier (Markdown) | OAuth2PasswordBearer |
 | GET | `/api/profile/competencies` | Learner competency assessment profile | OAuth2PasswordBearer |
+| GET | `/api/profile/external-credentials` | Learner's external credentials | OAuth2PasswordBearer |
+| POST | `/api/profile/external-credentials` | Record an external credential | OAuth2PasswordBearer |
+| DELETE | `/api/profile/external-credentials/{credential_id}` | Delete an external credential | OAuth2PasswordBearer |
+| PUT | `/api/profile/external-credentials/{credential_id}` | Update an external credential | OAuth2PasswordBearer |
 | POST | `/api/profile/gps` | Optional cybersecurity GPS direction finder | OAuth2PasswordBearer |
+| GET | `/api/profile/learning-opportunities` | Curated external learning opportunities | OAuth2PasswordBearer |
 | GET | `/api/profile/portfolio` | Professional portfolio (JSON) | OAuth2PasswordBearer |
 | GET | `/api/profile/portfolio.html` | Professional portfolio (printable HTML) | OAuth2PasswordBearer |
 | GET | `/api/profile/portfolio.md` | Professional portfolio (Markdown) | OAuth2PasswordBearer |
@@ -1552,7 +1557,12 @@ the application and are documented here for completeness.
 | GET | /api/profile/career-dossier.html | Career-profile dossier (HTML) | OAuth2PasswordBearer |
 | GET | /api/profile/career-dossier.md | Career-profile dossier (Markdown) | OAuth2PasswordBearer |
 | GET | /api/profile/competencies | Learner competency assessment profile | OAuth2PasswordBearer |
+| GET | /api/profile/external-credentials | Learner's external credentials | OAuth2PasswordBearer |
+| POST | /api/profile/external-credentials | Record an external credential | OAuth2PasswordBearer |
+| DELETE | /api/profile/external-credentials/{credential_id} | Delete an external credential | OAuth2PasswordBearer |
+| PUT | /api/profile/external-credentials/{credential_id} | Update an external credential | OAuth2PasswordBearer |
 | POST | /api/profile/gps | Optional cybersecurity GPS direction finder | OAuth2PasswordBearer |
+| GET | /api/profile/learning-opportunities | Curated external learning opportunities | OAuth2PasswordBearer |
 | GET | /api/profile/portfolio | Professional portfolio (JSON) | OAuth2PasswordBearer |
 | GET | /api/profile/portfolio.html | Professional portfolio (printable HTML) | OAuth2PasswordBearer |
 | GET | /api/profile/portfolio.md | Professional portfolio (Markdown) | OAuth2PasswordBearer |

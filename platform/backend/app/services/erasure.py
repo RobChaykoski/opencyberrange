@@ -39,6 +39,7 @@ from app.models import (
     ExerciseReaction,
     ExerciseTemplate,
     ExerciseTestResult,
+    ExternalCredential,
     ExternalIdentity,
     FlagAttempt,
     InstructorApiKey,
@@ -423,6 +424,7 @@ def erase_user(
         # SSO rows hold an external subject, email, and an encrypted ID token.
         # The FKs cascade, but deleting explicitly keeps the erasure ledger
         # accurate and survives an install whose constraints predate the model.
+        (ExternalCredential, ExternalCredential.user_id),
         (ExternalIdentity, ExternalIdentity.user_id),
         (SsoLoginTicket, SsoLoginTicket.user_id),
         (SsoSession, SsoSession.user_id),

@@ -74,6 +74,7 @@ from app.routers import question_bank as question_bank_router
 from app.routers import security_admin as security_admin_router
 from app.routers import portfolio_shares as portfolio_shares_router
 from app.routers import navigation as navigation_router
+from app.routers import learning_opportunities as learning_opportunities_router
 from app.routers import lab_submissions as lab_submissions_router
 from app.services.scheduler import start_scheduler, shutdown_scheduler
 from app.services.db_integrity import ensure_ledger
@@ -1560,6 +1561,7 @@ app.include_router(analytics_router.router, prefix="/api/analytics", tags=["Anal
 app.include_router(competitions.router, prefix="/api/competitions", tags=["Competitions"])
 app.include_router(dashboard.router, prefix="/api/dashboard", tags=["Dashboard"])
 app.include_router(profile.router, prefix="/api/profile", tags=["Profile"])
+app.include_router(learning_opportunities_router.router, prefix="/api/profile", tags=["Profile"])
 app.include_router(dna_router.router, prefix="/api/dna", tags=["Cyber DNA"])
 app.include_router(consent_router.router, prefix="/api/consent", tags=["Consent"])
 app.include_router(identity_router.router, prefix="/api/identity", tags=["Identity Providers"])

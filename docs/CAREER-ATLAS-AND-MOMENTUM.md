@@ -29,7 +29,7 @@ Cyber DNA formula**.
 |---|---|---|---|
 | Cyber DNA | `2026.15` | What have I practised? | Yes, by design |
 | Momentum | `2026.1` | Where is practice gaining or under friction? | No |
-| Career Atlas | `2026.2` | Which career families and roles does that practice resemble? | No |
+| Career Atlas | `2026.3` | Which career families and roles does that practice resemble? | No |
 
 ## Development-only gate
 
@@ -131,11 +131,22 @@ examples, not a job ontology.
 ### Matching
 
 ```text
-match = min(100,
+practice = min(100,
     60 × min(recency_weighted_domain_labs, 6) / 6
   + 40 × average(dimension scores for the family) / 100
 )
+external = min(30, 15 × mapped self-reported external credentials)
+match = min(100, practice + external)
 ```
+
+- `external` is a capped supporting signal from self-reported credentials mapped
+  through `learning-opportunities.yaml`. It is shown separately in the payload
+  (`practice_score`, `external_credential_points`, `external_credentials`) and
+  never counts as verified lab evidence. Three mapped credentials can reach the
+  unlock line; one or two move a family toward it.
+- Each family also carries its curated `learning_opportunities` by subject.
+  The Career GPS tab shows the full register and lets the learner record
+  outside credentials.
 
 - `recency_weighted_domain_labs` counts completed labs in the family's own
   tracks or specific categories, with recent work at full weight and older work
@@ -218,8 +229,12 @@ momentum: {
 }
 career_atlas: {
   version, regions, sources, summary, branches, families,
-  recommended_family_key, disclaimer, salary_note
+  recommended_family_key, learning_opportunities_reviewed_at,
+  external_credential_note, disclaimer, salary_note
 }
+// each family adds: practice_score, external_credential_points,
+// external_credential_count, learning_opportunities, opportunity_count,
+// external_credentials
 ```
 
 `GET /api/profile/career-dossier`, `.md`, and `.html` include `momentum` and

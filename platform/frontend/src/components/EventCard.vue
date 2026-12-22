@@ -98,10 +98,6 @@ const formatDate = (event) =>
   border-color: var(--accent);
 }
 
-.community-event--past {
-  opacity: 0.7;
-}
-
 .community-event--past h4 {
   color: var(--text-secondary);
 }
@@ -162,7 +158,8 @@ const formatDate = (event) =>
   padding: 0.1rem 0.35rem;
   border: 1px solid var(--border-color);
   border-radius: 999px;
-  color: var(--text-muted);
+  background: var(--bg-primary);
+  color: var(--text-secondary);
   font-size: 0.56rem;
   font-weight: 700;
   text-transform: uppercase;

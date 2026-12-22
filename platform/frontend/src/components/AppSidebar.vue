@@ -265,7 +265,7 @@
           </svg>
           <span v-show="!collapsed" class="nav-item__label">Campaign</span>
         </router-link>
-        <router-link to="/impact" aria-label="Impact and recognition" title="Impact and recognition: what your verified work reached" class="nav-item" :class="{ 'nav-item--active': isActive('/impact') }">
+        <router-link to="/impact" title="Impact and recognition: what your verified work reached" class="nav-item" :class="{ 'nav-item--active': isActive('/impact') }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
             <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
           </svg>
@@ -278,7 +278,7 @@
           </svg>
           <span v-show="!collapsed" class="nav-item__label">Cyber DNA</span>
         </router-link>
-        <router-link to="/profile?tab=careers" aria-label="Career paths" title="Career GPS: explore target roles and the path to them" class="nav-item" :class="{ 'nav-item--active': isActive('/profile') && route.query.tab === 'careers' }">
+        <router-link to="/profile?tab=careers" title="Career GPS: explore target roles and the path to them" class="nav-item" :class="{ 'nav-item--active': isActive('/profile') && route.query.tab === 'careers' }">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
             <path d="M12 21s-6-5.33-6-11a6 6 0 1 1 12 0c0 5.67-6 11-6 11z"/>
             <circle cx="12" cy="10" r="2"/>
@@ -473,7 +473,7 @@
         </svg>
         <span class="tour-btn__label">Take the tour</span>
       </button>
-      <router-link to="/profile" aria-label="Profile" title="Profile" class="nav-item nav-item--user" :class="{ 'nav-item--active': isActive('/profile') }">
+      <router-link to="/profile" :aria-label="`${userInitial} ${formattedUsername} ${roleLabel} profile`" title="Profile" class="nav-item nav-item--user" :class="{ 'nav-item--active': isActive('/profile') }">
         <div class="user-avatar">{{ userInitial }}</div>
         <span v-show="!collapsed" class="nav-item__label nav-item__identity">
           <span class="nav-item__name">{{ formattedUsername }}</span>

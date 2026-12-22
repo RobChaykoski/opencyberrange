@@ -25,6 +25,12 @@ learner will pass a certification or get a role.
 | **Nightmare** | Binary exploitation course material for Linux and Windows practice targets. | <https://guyinatuxedo.github.io/index.html> |
 | **Cisco Networking Academy cybersecurity catalog** | Networking and cybersecurity course pathways, including entry-level material. | <https://www.netacad.com/catalogs/learn/cybersecurity> |
 | **NPS cyberspace and military operations course** | Public course announcement for a U.S. Naval Postgraduate School cyberspace and military operations course. Verify eligibility and dates with NPS. | <https://nps.edu/-/nps-launches-cyberspace-and-military-operations-course-open-to-all-students> |
+| **Centri: Mental Health in Cybersecurity** | Free short course on imposter syndrome, professional burnout, stress and depression, and alert fatigue; useful for wellbeing and SOC-study support. | <https://www.centri.org/courses/mental-health-in-cybersecurity> |
+| **Centri free cybersecurity courses** | Free introductory defensive-security courses mapped by subject (OSINT, forensics, dark web, threat hunting, vulnerability management, network analysis, VMs, Python, Bash, PowerShell, penetration testing). | <https://www.centri.org/training?prices=Free> |
+| **PortSwigger Web Security Academy labs** | Free web-security practice labs and learning paths on provider-hosted authorised targets. | <https://portswigger.net/web-security/all-labs> |
+| **CyberStart Canada** | Free gamified introductory cybersecurity program for youth/students; verify current eligibility and availability with Rogers Cybersecure Catalyst. | <https://cybersecurecatalyst.ca/cyberstart/> |
+| **Great Learning Academy free cybersecurity courses** | Free introductory cybersecurity courses with provider-issued certificates of completion; verify current course and certificate terms. | <https://www.mygreatlearning.com/cybersecurity/free-courses> |
+| **Dark Reading Resource Library** | Industry reports, webinars, and vendor-sponsored resources for current-awareness reading. | <https://www.darkreading.com/resources> |
 
 These are third-party works. Link to them; do not copy their content, charts,
 challenge text, or course material into the platform. Attribute the author and
@@ -165,6 +171,35 @@ learner data, or platform screenshots on third-party sites.
 
 The student-facing version is in
 [Free training and certification next steps](../Workbook/FREE-TRAINING-AND-CERTIFICATIONS.md).
+
+### Subject-mapped opportunities and external credentials
+
+`platform/backend/app/data/learning-opportunities.yaml` is the curated,
+link-only register for Career Atlas and Career GPS. Each opportunity records
+its provider, cost, level, duration, credential terms, subject mapping to
+Career Atlas family keys, canonical track slugs, competency taxonomy ids, and
+review date. The register is reviewed **2026-12-21**.
+
+Learners may record an outside course, certification, program, or workshop in
+**Profile -> Career GPS -> Further learning & outside credentials**:
+
+- The record is always marked **self-reported**; the platform does not verify
+  the provider credential and does not copy certificate artifacts.
+- A curated opportunity supplies its subject mapping; a custom credential
+  requires a subject from the same register.
+- Career Atlas shows matched opportunities per family and gives mapped
+  credentials a capped supporting signal (15 points each, maximum 30, separate
+  from practice evidence).
+- Career GPS navigation gives a mapped competency bounded partial credit
+  (35/100, below the Bronze held line of 45); the direction finder adds a
+  small published boost (5 per matched credential, maximum 10). Neither counts
+  as platform evidence, confidence, a held competency, or a hiring signal.
+- External credentials are included in the learner's own dossier and account
+  export, are visible only to that learner, and are deleted with the account.
+
+The register also holds proposed **Beginning Cybersecurity starter-lab
+reference ideas**; see [Learning resources](LEARNING-RESOURCES.md) for the
+subject table and ideas. They are authoring inputs, not authored labs.
 
 ## Design implications for future labs
 

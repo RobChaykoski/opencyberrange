@@ -111,7 +111,7 @@
     "network-2-5-attack-chain-analysis": "76a96da357b397c63cba453209f45e7d7d89aacd85c7cf7152e7fce6f70af716",
     "network-2-6-wstunnel-c2-tunneling": "ffc249fb6be38a227f80192cc93d9c514fd6537d38bb6b79fb6297b7ac6b9d0d",
     "network-2-7-arkime-session-triage": "a1b2c9457ea0fe446a535c48e167ec1a0f91f4e3c06cff0a4954df2e1916bb3c",
-    "ntn-1-1-bus-telemetry-and-commands": "e77905564ec681aaf023132307970452f8654cdf804cddb268b57794466da667",
+    "ntn-1-1-bus-telemetry-and-commands": "9b7c0ef13b2e7251dca2b1de9a04cabc6398e6d0663ba8c00327f140b706619d",
     "osint-1-1-public-footprint": "3f750217503020e8de82f3cf67d45a0dc62f2f96eecf355a2d6363127575fe29",
     "osint-1-2-image-intelligence": "4d417882c33d8ac6e78f0be62c4f9e27051ccf860de9f327fcde777239af2623",
     "osint-1-3-exif-metadata": "00f68e2a3034fa73b4e6ca5d069f8e64133d9b9857bb4dc93cce01726f4ad8c5",
@@ -126,7 +126,7 @@
     "ot-1-2-modbus-setpoint-tampering": "6c0e0de9c1c56a5127a33ddd08934948ff8f13dda8d319505afcf3a5d17df2aa",
     "ot-1-3-modbus-gateway-bypass": "cdad08a6210bcbd7c0c2bee8f8cea9d011842d527b18bf1ae0d6ea334060ada9",
     "ot-2-1-s7comm-register-access": "26ee066e0daf102f617a9722e66d66412cf9232520d782b5ab375619ea91d5ac",
-    "ot-3-1-ics-pcap-forensics": "e75e4984265b5e628e018d2ffb901e5d6107e9db25cf6bab851cd7034a070dd8",
+    "ot-3-1-ics-pcap-forensics": "6aa327ec2694a57140085a38ac586172a4846416a527f97bb535f6362f6d6bfa",
     "software-security-1-1-hidden-export-route": "f9da6c44436f29afc554cb2acac0c1d26e02283871d231a1e85a12adfafd2eca",
     "software-security-2-1-diagnostics-command-injection": "dba8c7e8f5494be83dab6a373764530b9e9b8d2fd2d653c613123c2d690a1081",
     "software-security-3-1-first-karate-feature": "6ce3bfed64d3d726f0e6e540d20a2b3d8e75f1cc7509389c37d45dc01fda30a0",
@@ -226,7 +226,7 @@
     "windows-9-2-multi-service-exploitation": "b72b6394e7723f8c2528399c59613334fafe3cd4508671a5d4756623698eaae5",
     "windows-9-3-complete-windows-penetration-test": "fe3aa4da2adb14a29c3ee86dc09d695834a7dcecd5a4f0c77da7a4e4bd09c8de"
   },
-  "release": "5.65.71",
+  "release": "5.65.72",
   "schema": 1,
   "source_lock": "supply-chain.lock.json"
 }

@@ -13,6 +13,11 @@ background reading around a lab; it is never the assessed path.
 |---|---|---|
 | [The Missing Manual](https://themissingmanual.dev/) | **Not declared.** The project publishes no licence file and GitHub reports `NOASSERTION`, so treat it as all rights reserved | Link only. Do not copy guide text into the Workbook, a lab, or a quiz bank |
 | [Quizbun](https://quizbun.fyi/) | MIT (site and quiz tooling, `a-dev/quizbun`) | Link only. The MIT notice would have to travel if questions were ever vendored, so a link keeps attribution exact |
+| [Centri](https://www.centri.org/) free courses, including [Mental Health in Cybersecurity](https://www.centri.org/courses/mental-health-in-cybersecurity) | Proprietary provider content; free with provider account | Link only. Requires a Centri account; certificate terms and eligibility are provider-controlled |
+| [PortSwigger Web Security Academy labs](https://portswigger.net/web-security/all-labs) | Proprietary provider content; free practice labs | Link only. Authorised provider-hosted targets only; never point techniques at OpenCyberRange or third-party systems |
+| [CyberStart Canada](https://cybersecurecatalyst.ca/cyberstart/) | Proprietary program page; free program with eligibility rules | Link only. Verify current age, region, and availability with Rogers Cybersecure Catalyst |
+| [Great Learning Academy free cybersecurity courses](https://www.mygreatlearning.com/cybersecurity/free-courses) | Proprietary provider content; free with provider account | Link only. Free courses may issue a provider certificate of completion; verify current terms |
+| [Dark Reading Resource Library](https://www.darkreading.com/resources) | Vendor-sponsored and gated content | Link only; background and current-awareness reading, not assessed content |
 
 If either source changes its licence, or if a guide is ever quoted at length,
 record it in `platform/backend/app/data/external-datasets.yaml` first, as the
@@ -64,12 +69,63 @@ worth assigning as a warm-up or a wrap-up, not as an assessment.
 | [Copyright & licenses for people who ship code](https://quizbun.fyi/quizzes/copyright-and-licenses-for-people-who-ship-code/) | 51 | MIT's one condition, Apache-2.0's patent grant, what actually triggers AGPL §13, why "no licence" means all rights reserved, SPDX expressions, DCO vs CLA. It is the best short treatment of the rules this repository is itself subject to: PolyForm licence, GPL tools kept reference-only, bundled notices surviving a build. Fits `SWSEC01` and instructor onboarding |
 | [Hollywood hacking: real or nonsense?](https://quizbun.fyi/quizzes/hollywood-hacking-real-or-nonsense/) | 14 | `nmap -sS`, the SSH default port, why `10.2.2.2` implies where the attacker sits, the real SSH1 CRC32 bug, and why "Enhance!" cannot invent detail. A low-stakes way to make `network-0-*` and `windows-1-2` feel concrete |
 
+## Opportunities and further learning (Career Atlas)
+
+The machine-readable register is
+`platform/backend/app/data/learning-opportunities.yaml` (reviewed
+**2026-12-21**). It maps external opportunities to Career Atlas families,
+canonical track slugs, competency taxonomy ids, and Beginning Cybersecurity
+starter-lab topics. The same records power the **Further learning & outside
+credentials** panel on the Career GPS tab and the opportunities shown in each
+Career Atlas family detail.
+
+Learners can record self-reported external credentials against a curated
+opportunity or a custom subject. The record maps through the same register and
+acts as a bounded supporting signal in Career GPS and Career Atlas. It is always
+labelled **self-reported** and is never treated as verified platform evidence,
+a held competency, or a hiring signal.
+
+| Subject | Example opportunities | Related Career Atlas families |
+|---|---|---|
+| Wellbeing and sustainable security work | Centri: Mental Health in Cybersecurity (stress, burnout, imposter syndrome, alert fatigue) | Defensive / SOC; Leadership / Education |
+| Cybersecurity foundations | CyberStart Canada; Great Learning: Introduction to Cyber Security; Centri free courses | Defensive / SOC; Application Security |
+| Network analysis | Centri: Introduction to Network Analysis; Great Learning: Network Security | Defensive / SOC; Threat Intelligence / OSINT |
+| OSINT and online research | Centri: Introduction to OSINT; Great Learning: Introduction to Information Security | Threat Intelligence / OSINT; DFIR / Investigation |
+| Digital forensics | Centri: Introduction to Digital Forensics; Great Learning: Cyber Forensics | DFIR / Investigation; Defensive / SOC |
+| Threat hunting and detection | Centri: Introduction to Threat Hunting; Great Learning: Advanced Cyber Security – Threats and Governance | Defensive / SOC; Threat Intelligence / OSINT |
+| Web application security | PortSwigger Web Security Academy labs | Application Security; Offensive Security |
+| Linux, Windows, scripting, virtual machines | Centri Introduction to Bash, PowerShell, Python, and Virtual Machines | Builder/AppSec; Defensive / SOC; Offensive Security |
+| Governance, risk, and cloud foundations | Great Learning ISO 27001 Essentials and free catalogue; Dark Reading Resource Library | Governance, Risk & Compliance; Leadership; Cloud Security |
+| Career navigation | SWOCTS Resources; Security Certification Roadmap; CISO MindMap 2026 | Leadership / Education; Governance, Risk & Compliance |
+
+### Beginning Cybersecurity starter-lab references
+
+The register carries proposed, **reference-only** starter-lab ideas for
+Beginning Cybersecurity. They are inputs for authoring new content; they are not
+authored labs and do not affect progress or assessment.
+
+| Proposed starter idea | Reference opportunities | Focus |
+|---|---|---|
+| Shift check-in: spotting alert fatigue | Centri: Mental Health in Cybersecurity | Wellbeing, alert fatigue, escalation |
+| Your first safe lab: what is cybersecurity? | CyberStart Canada; Great Learning: Introduction to Cyber Security; Centri free catalogue | Foundations, safe habits, career exploration |
+| Read one web request | PortSwigger Web Security Academy labs; Centri: Introduction to Network Analysis | HTTP request/response, web fundamentals |
+| Packet trace detective | Centri: Introduction to Network Analysis; Great Learning: Network Security | DNS/HTTP evidence, packet analysis |
+| Verify a claim with two sources | Centri: Introduction to OSINT; Great Learning: Introduction to Information Security | Source verification, OSINT ethics |
+| Before you change anything: snapshots and safe practice | Centri: Introduction to Virtual Machines; CyberStart Canada | Virtual machines, safe practice, evidence |
+
+When an idea becomes a real lab, author synthetic data only, map it to the
+reviewed competency contract, follow the `analyst_finding_required` rollout
+policy, and run the lab validation and QA gates.
+
 ## Rules for using an external resource
 
 - Link, do not copy. Neither source is vendored, and one of them declares no
   licence at all.
 - Never make an external quiz or guide the assessed path. Completion and
-  evidence come from the lab, not the reading.
+  evidence come from the lab, not the reading. A self-reported outside
+  credential is a supporting signal only and never replaces lab evidence.
+- Verify provider eligibility, cost, and certificate terms at each review.
+  Do not copy provider course text, questions, branding, or certificates.
 - Prefer a guide that explains a model over one that lists commands; the labs
   already supply the commands.
 - Re-check the licence before quoting more than a sentence.

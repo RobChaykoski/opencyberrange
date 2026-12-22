@@ -194,7 +194,7 @@ def test_navigation_endpoint_is_consent_gated_and_returns_the_contract(client, d
     response = client.get("/api/navigation/position", headers=headers)
     assert response.status_code == 200, response.text
     body = response.json()
-    assert body["contract_version"] == "1.0"
+    assert body["contract_version"] == "1.1"
     assert body["calibration"]["available"] is False
     # A learner with no evidence gets no fabricated distance.
     assert body["position"]["evidence_total"] == 0

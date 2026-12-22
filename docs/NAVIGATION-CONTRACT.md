@@ -1,7 +1,11 @@
 # Career GPS navigation contract
 
-Status: **v1.0, implemented.** Two read-only endpoints over competency evidence.
+Status: **v1.1, implemented.** Two read-only endpoints over competency evidence.
 The map rendering (2D or 3D) is a separate layer that consumes this contract.
+Version 1.1 adds bounded partial credit for mapped **self-reported external
+credentials** and returns them in `position.external_learning` and per
+destination/route; the core evidence, confidence, and held semantics are
+unchanged.
 
 The question has changed from "who am I?" to "where am I, where can I go, and
 how do I get there". Cyber DNA remains the evidence engine; this is a view on
@@ -176,8 +180,10 @@ Shipped in every response as a contract statement:
 
 - **Demographics.** The builder receives competency evidence and optional
   interest answers. Age, gender, ethnicity, and location are not read.
-- **Performance over credentials.** Certificates, job titles, and employer names
-  are not inputs; demonstrated evidence is.
+- **Performance over credentials.** Demonstrated evidence is primary.
+  Self-reported external credentials are mapped and provide bounded partial
+  credit toward overlap; they never count as platform evidence, confidence, a
+  held competency, or a hiring signal.
 - **Popularity.** Ordering is by measured overlap, never by how many learners
   chose a role.
 - **Survivorship.** Abandoned and pivoted routes stay in the record.
@@ -194,6 +200,25 @@ Shipped in every response as a contract statement:
 | "Similar learners" recommendations | Would expose peer data at a cohort of four learners. Blocked by the small-cohort suppression rule |
 | Route success probability | Cannot be calibrated yet; showing one would be a promise |
 | Single composite reliability score | Would multiply several uncalibrated numbers by invented weights. Bands are shown separately instead |
+
+## External credentials (v1.1)
+
+A learner may record outside courses or certifications in Profile -> Career
+GPS. The credential maps to competency ids through
+`learning-opportunities.yaml`. For each mapped competency with no platform
+score (or a score below 35), the navigation engine uses a bounded **35/100**
+credit for overlap, territory, and pivot similarity:
+
+- It stays below the Bronze held line (**45**), so it never makes a competency
+  "held" on its own and does not replace the demonstration lab in a route.
+- It does not change the competency's evidence count; confidence and
+  uncertainty still come from platform evidence only.
+- The response labels it clearly and carries the credential titles in
+  `position.external_learning.credentials`, destination `external_credentials`,
+  and route step `external_credentials`.
+
+External credentials are therefore a planning aid, not verified evidence or a
+hiring signal.
 
 ## Testing
 

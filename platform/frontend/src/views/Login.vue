@@ -7,11 +7,10 @@
         href="https://github.com/RobChaykoski/opencyberrange"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Powered by OpenCyberRange — open the OpenCyberRange project"
         title="Powered by OpenCyberRange"
       >
         <span>Powered by</span>
-        <img src="/ocr-logo-dark.png" alt="OpenCyberRange" />
+        <img src="/ocr-logo-dark.png" alt="" />
         <span>OpenCyberRange</span>
       </a>
       <span class="login-powered__divider" aria-hidden="true"></span>
@@ -68,7 +67,6 @@
               class="sso-button"
               :class="{ 'sso-button--primary': provider.is_default }"
               :disabled="ssoLoading"
-              :aria-label="`Sign in with ${provider.name}`"
               @click="startSso(provider)"
             >
               <span class="sso-button__mark" aria-hidden="true">{{ provider.name.charAt(0) }}</span>
