@@ -418,12 +418,14 @@
                   Open
                 </button>
                 <button
+                  v-if="item.review_status === 'provisional'"
                   class="btn btn--secondary btn--sm"
                   :disabled="niceReviewBusy === item.lab_id"
                   @click="markNiceReviewed(item)"
                 >
                   {{ niceReviewBusy === item.lab_id ? 'Saving...' : 'Mark reviewed' }}
                 </button>
+                <span v-else class="nice-coverage__unmapped">Seed a mapping first</span>
               </div>
               <div v-if="niceCoverage.review_queue.length > 8" class="nice-coverage__more">
                 +{{ niceCoverage.review_queue.length - 8 }} more provisional labs
@@ -2330,6 +2332,7 @@
           ref="systemTabRef"
           @notify="showAlert"
           @status-loaded="fetchDashboardHealth"
+          @open-disk="openDiskManagement"
         />
 
         </div>
@@ -2452,7 +2455,17 @@
             <div v-if="diskUsageLoading" class="disk-loading">
               Loading disk usage...
             </div>
-            <div v-else-if="diskUsage" class="disk-usage-grid">
+            <template v-else-if="diskUsage">
+              <div v-if="diskUsage.host_disk" class="disk-card disk-card--host">
+                <div class="disk-card__label">Host disk</div>
+                <div class="disk-card__value">{{ formatBytes(diskUsage.host_disk.free_bytes) }} free</div>
+                <div class="disk-card__detail">
+                  {{ formatBytes(diskUsage.host_disk.used_bytes) }} used of
+                  {{ formatBytes(diskUsage.host_disk.total_bytes) }}
+                  ({{ diskUsage.host_disk.used_percent }}%)
+                </div>
+              </div>
+            <div class="disk-usage-grid">
               <div class="disk-card">
                 <div class="disk-card__label">Images</div>
                 <div class="disk-card__value">{{ formatBytes(diskUsage.images.total_bytes) }}</div>
@@ -2474,12 +2487,13 @@
                 <div class="disk-card__detail">{{ diskUsage.volumes.count }} volumes &middot; {{ formatBytes(diskUsage.volumes.reclaimable_bytes) }} reclaimable</div>
               </div>
             </div>
+            </template>
 
             <div style="margin-top: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;">
               <div class="disk-action-row">
                 <div>
                   <strong>Clean Up Superseded Images</strong>
-                  <div class="disk-action-desc">Removes dangling images and old digest tags. <code>:latest</code> images, rollback tags, and images in use are kept.</div>
+                  <div class="disk-action-desc">Removes dangling images, old digest tags, and older rollback tags. <code>:latest</code> images, the newest rollback tag per repository, and images in use are kept.</div>
                 </div>
                 <button @click="pruneImages" :disabled="pruningImages" class="btn btn--danger btn--sm">
                   {{ pruningImages ? 'Pruning...' : 'Prune Images' }}
@@ -6455,8 +6469,11 @@ const markNiceReviewed = async (item) => {
 }
 
 const reviewNiceLab = (item) => {
-  const lab = labs.value.find((entry) => entry.id === item?.lab_id)
-  if (lab) openLabEditModal(lab)
+  if (!item?.lab_id) return
+  // The lab list can exclude draft or newly discovered labs; the details
+  // endpoint is keyed by id, so never require the cached list row to exist.
+  const lab = labs.value.find((entry) => entry.id === item.lab_id) || { id: item.lab_id }
+  openLabEditModal(lab)
 }
 
 const loadRetention = async (courseId) => {
@@ -8224,6 +8241,12 @@ watch(activeTab, (tab) => {
 .nice-coverage__lab small {
   color: var(--text-muted);
   font-size: 0.75rem;
+}
+
+.nice-coverage__unmapped {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .nice-coverage__more,
@@ -11908,6 +11931,10 @@ watch(activeTab, (tab) => {
   border: 1px solid var(--border-color);
   border-radius: 0.5rem;
   padding: 0.75rem 1rem;
+}
+
+.disk-card--host {
+  margin-bottom: 0.75rem;
 }
 
 .disk-card__label {

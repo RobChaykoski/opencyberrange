@@ -1,6 +1,11 @@
 <template>
 <div class="panel">
-  <h2 class="panel-title" style="margin-bottom: 1rem;">System</h2>
+  <div class="system-tab-head">
+    <h2 class="panel-title" style="margin-bottom: 1rem;">System</h2>
+    <button type="button" class="btn btn--secondary btn--sm" @click="emit('open-disk')">
+      Disk Management
+    </button>
+  </div>
   <div class="sub-tabs">
     <button @click="subTab = 'health'" :class="['sub-tab', { active: subTab === 'health' }]">Health</button>
     <button @click="subTab = 'metrics'" :class="['sub-tab', { active: subTab === 'metrics' }]">Metrics</button>
@@ -67,7 +72,7 @@ import AdminSystemSoftwarePanel from './AdminSystemSoftwarePanel.vue'
 import AdminSystemStressPanel from './AdminSystemStressPanel.vue'
 import AdminSystemTesterPanel from './AdminSystemTesterPanel.vue'
 
-const emit = defineEmits(['notify', 'status-loaded'])
+const emit = defineEmits(['notify', 'status-loaded', 'open-disk'])
 
 const { subTab } = useSystemTab()
 const { exerciseTester, stressTester } = useModules()
@@ -84,6 +89,13 @@ defineExpose({ refreshHealth, refreshStress: () => stressRef.value?.refresh() })
 </script>
 
 <style scoped>
+.system-tab-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
 /* Panel */
 .panel {
   background: var(--bg-secondary);

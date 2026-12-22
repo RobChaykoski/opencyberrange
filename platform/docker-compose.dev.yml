@@ -1,7 +1,14 @@
+x-ocr-logging: &ocr-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   db:
     image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
     container_name: ocr-db
+    logging: *ocr-logging
     # Memory ceiling so one run-away query or restore cannot starve the host.
     mem_limit: ${DB_MEM_LIMIT:-8g}
     entrypoint: ["/usr/local/bin/ensure-db-password.sh"]
@@ -44,6 +51,7 @@ services:
     # Valkey is the BSD-3-Clause fork of Redis 7.2 and is RESP-compatible.
     image: valkey/valkey:9.1.3-alpine
     container_name: ocr-valkey
+    logging: *ocr-logging
     mem_limit: ${VALKEY_MEM_LIMIT:-512m}
     command: ["valkey-server", "--save", "", "--appendonly", "no"]
     restart: unless-stopped
@@ -59,6 +67,7 @@ services:
     # docker_control network; lab containers and the frontend stay off it.
     image: tecnativa/docker-socket-proxy:0.3.0
     container_name: ocr-docker-proxy
+    logging: *ocr-logging
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
     environment:
@@ -85,6 +94,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     container_name: ocr-backend
+    logging: *ocr-logging
     mem_limit: ${BACKEND_MEM_LIMIT:-2g}
     # The bind-mounted tree is owned by the host user; run as that user so
     # /app/backups and the workbook volume stay writable.
@@ -181,6 +191,7 @@ services:
       args:
         WIKI_BASE_URL: ${WIKI_BASE_URL:-}
     container_name: ocr-frontend
+    logging: *ocr-logging
     mem_limit: ${FRONTEND_MEM_LIMIT:-256m}
     ports:
       - "80:80"

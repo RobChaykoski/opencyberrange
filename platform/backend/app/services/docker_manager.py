@@ -4666,15 +4666,17 @@ fi
     def prune_all_images(self) -> dict:
         """Remove images that are safe to remove, keeping what a deploy needs.
 
-        Only two kinds of image are removed:
+        Three kinds of image are removed:
 
         * untagged images (dangling layers from an interrupted or superseded build);
-        * superseded digest tags, where the repository still has a ``:latest``.
+        * superseded digest tags, where the repository still has a ``:latest``;
+        * older ``pre-*`` rollback tags, keeping only the newest rollback image
+          per repository so the latest rollback survives.
 
-        ``:latest`` tags, ``pre-*`` rollback tags, and anything a container
-        references are kept. The earlier behaviour pruned every unused image,
-        which on a host with a prebuilt lab catalog deleted all 224 lab images
-        and every rollback tag in one click.
+        ``:latest`` tags, the newest ``pre-*`` rollback tag per repository, and
+        anything a container references are kept. The earlier behaviour pruned
+        every unused image, which on a host with a prebuilt lab catalog deleted
+        all 224 lab images and every rollback tag in one click.
 
         Returns the number of images removed, the space reported freed, and how
         many were preserved on purpose.
@@ -4690,11 +4692,18 @@ fi
 
         hex_tag = re.compile(r"^[0-9a-f]{12,64}$")
         latest_repos = set()
+        newest_pre_by_repo: dict[str, tuple[str, str]] = {}
         for img in images:
+            created = str((img.attrs or {}).get("Created") or "")
             for tag in img.tags or []:
                 repo, _, name = tag.rpartition(":")
                 if name == "latest":
                     latest_repos.add(repo)
+                elif name.startswith("pre-"):
+                    candidate = (created, img.id or "")
+                    current = newest_pre_by_repo.get(repo)
+                    if current is None or candidate > current:
+                        newest_pre_by_repo[repo] = candidate
 
         removed = 0
         preserved = 0
@@ -4706,20 +4715,30 @@ fi
             if tags:
                 keep = any(
                     tag.rpartition(":")[2] == "latest"
-                    or tag.rpartition(":")[2].startswith("pre-")
+                    or (
+                        tag.rpartition(":")[2].startswith("pre-")
+                        and (str((img.attrs or {}).get("Created") or ""), img.id or "")
+                        == newest_pre_by_repo.get(tag.rpartition(":")[0])
+                    )
                     for tag in tags
                 )
                 if keep:
                     preserved += 1
                     continue
-                # Only superseded content-digest tags, and only where the repo
-                # still has a :latest to fall back to.
-                if not all(hex_tag.match(tag.rpartition(":")[2]) for tag in tags):
-                    preserved += 1
-                    continue
-                if not any(tag.rpartition(":")[0] in latest_repos for tag in tags):
-                    preserved += 1
-                    continue
+                # Older pre-* rollback tags are removable once the newest
+                # rollback tag for the repository is kept.
+                all_pre = all(
+                    tag.rpartition(":")[2].startswith("pre-") for tag in tags
+                )
+                if not all_pre:
+                    # Only superseded content-digest tags, and only where the repo
+                    # still has a :latest to fall back to.
+                    if not all(hex_tag.match(tag.rpartition(":")[2]) for tag in tags):
+                        preserved += 1
+                        continue
+                    if not any(tag.rpartition(":")[0] in latest_repos for tag in tags):
+                        preserved += 1
+                        continue
 
             try:
                 size = (img.attrs or {}).get("Size", 0)

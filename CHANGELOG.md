@@ -2,6 +2,21 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.76] - 2026-12-21
+
+### Fixed
+
+- **Admin provisional NICE review queue:** the Open button now opens a lab by id
+  even when the cached lab list does not contain a draft/unlisted lab (such as
+  Orbital Relay). Unmapped queue rows no longer show a `Mark reviewed` action
+  that would return 400; they show "Seed a mapping first" instead.
+- **Disk Management:** added a Disk Management button on the System tab and a
+  Host disk card showing total/used/free/percent. Image pruning now removes
+  older `pre-*` rollback tags while keeping the newest rollback per repository,
+  alongside dangling and superseded digest tags.
+- **Log hygiene:** OCR containers now use bounded `json-file` logging
+  (`max-size=10m`, `max-file=3`) on production and development.
+
 ## [5.65.75] - 2026-12-21
 
 ### Fixed

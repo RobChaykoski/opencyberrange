@@ -41,6 +41,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.76
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.76` | SWOCTS Cyber Range Release 5.65.76 | Fixes the admin provisional NICE review queue (opens draft/unlisted labs, hides Mark reviewed on unmapped labs), makes Disk Management reachable from System and shows host disk usage, prunes older rollback tags safely, and adds bounded container log rotation (10 MB x 3) |
+
 ## Release 5.65.75
 
 | Tag | Release | Status |

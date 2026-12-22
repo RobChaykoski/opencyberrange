@@ -2778,6 +2778,18 @@ def get_docker_disk_usage(
     result = docker_manager.get_disk_usage()
     if "error" in result:
         raise HTTPException(status_code=500, detail="Docker disk usage is unavailable.")
+    try:
+        import shutil
+
+        host = shutil.disk_usage("/labs")
+        result["host_disk"] = {
+            "total_bytes": host.total,
+            "used_bytes": host.used,
+            "free_bytes": host.free,
+            "used_percent": round(host.used / host.total * 100) if host.total else 0,
+        }
+    except OSError:
+        pass
     return result
 
 

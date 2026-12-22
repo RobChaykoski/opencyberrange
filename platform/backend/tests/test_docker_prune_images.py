@@ -13,10 +13,10 @@ from app.services.docker_manager import DockerManager
 
 
 class _FakeImage:
-    def __init__(self, image_id, tags, size=100, fail=False):
+    def __init__(self, image_id, tags, size=100, fail=False, created=""):
         self.id = image_id
         self.tags = tags
-        self.attrs = {"Size": size}
+        self.attrs = {"Size": size, "Created": created}
         self.fail = fail
 
 
@@ -91,6 +91,22 @@ def test_prune_keeps_non_digest_named_tags():
     assert result["images_removed"] == 0
     assert _ids(images) == ["named"]
     assert result["preserved"] == 1
+
+
+def test_prune_keeps_only_the_newest_rollback_tag_per_repository():
+    images = [
+        _FakeImage("old-backend", ["opencyberrange-backend:pre-v5.65.73"], created="2026-12-21T01:00:00Z"),
+        _FakeImage("new-backend", ["opencyberrange-backend:pre-v5.65.74"], created="2026-12-21T02:00:00Z"),
+        _FakeImage("old-frontend", ["ocr-frontend:pre-v5.65.73"], created="2026-12-21T01:00:00Z"),
+        _FakeImage("new-frontend", ["ocr-frontend:pre-v5.65.74"], created="2026-12-21T02:00:00Z"),
+        _FakeImage("latest", ["ocr-lab/web-1-1-target:latest"], created="2026-12-20T00:00:00Z"),
+    ]
+
+    result = DockerManager.prune_all_images(_manager(images))
+
+    assert result["images_removed"] == 2
+    assert set(_ids(images)) == {"new-backend", "new-frontend", "latest"}
+    assert result["preserved"] == 3
 
 
 def test_prune_reports_missing_client():
