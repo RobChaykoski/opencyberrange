@@ -12,7 +12,100 @@ deployment to refuse startup instead.
 
 from __future__ import annotations
 
+import json
 import os
+import re
+from pathlib import Path
+
+_PUBLIC_ALLOWLIST = Path(__file__).with_name("public_routes.json")
+_PATH_PARAM_RE = re.compile(r"\{([^}:]+):[^}]+\}")
+_HTTP_METHODS = ("get", "post", "put", "patch", "delete")
+
+
+def _normalize_path(path: str) -> str:
+    """Match OpenAPI templates while keeping FastAPI path converters intact."""
+    return _PATH_PARAM_RE.sub(r"{\1}", path)
+
+
+def load_public_routes(path: Path | None = None) -> list[dict]:
+    """Load the reviewed public-route allowlist."""
+    target = path or _PUBLIC_ALLOWLIST
+    data = json.loads(target.read_text(encoding="utf-8"))
+    if data.get("schema") != 1 or not isinstance(data.get("routes"), list):
+        raise ValueError(f"invalid public route allowlist: {target}")
+    return data["routes"]
+
+
+def _runtime_operations(app) -> dict[tuple[str, str], object]:
+    operations: dict[tuple[str, str], object] = {}
+    for route in _iter_routes(getattr(app, "routes", [])):
+        path = getattr(route, "path", "")
+        if not path.startswith("/api/"):
+            continue
+        for method in route.methods or set():
+            if method.lower() in _HTTP_METHODS:
+                operations[(method.upper(), _normalize_path(path))] = route
+    return operations
+
+
+def _openapi_operations(app) -> set[tuple[str, str]]:
+    operations: set[tuple[str, str]] = set()
+    for path, methods in (app.openapi().get("paths") or {}).items():
+        if not path.startswith("/api/"):
+            continue
+        for method in methods:
+            if method.lower() in _HTTP_METHODS:
+                operations.add((method.upper(), _normalize_path(path)))
+    return operations
+
+
+def audit_public_routes(app, allowlist: list[dict] | None = None) -> dict:
+    """Audit every OpenAPI operation against auth dependencies and the allowlist.
+
+    The operation list is generated from the live OpenAPI schema. Runtime route
+    objects supply the dependency tree. Any route without a recognized auth or
+    permission dependency must be in the reviewed allowlist; stale allowlist
+    entries and OpenAPI/runtime route drift are reported too.
+    """
+    entries = load_public_routes() if allowlist is None else allowlist
+    allowed = {(str(item["method"]).upper(), _normalize_path(str(item["path"]))) for item in entries}
+    runtime = _runtime_operations(app)
+    openapi_ops = _openapi_operations(app)
+    missing_dependencies: list[dict] = []
+    public_seen: set[tuple[str, str]] = set()
+
+    for method, path in sorted(openapi_ops):
+        route = runtime.get((method, path))
+        if route is None:
+            missing_dependencies.append(
+                {"method": method, "path": path, "name": "", "reason": "openapi route missing from runtime"}
+            )
+            continue
+        names = _dependency_calls(route.dependant)
+        if names & _AUTH_CALLS:
+            continue
+        key = (method, path)
+        if key in allowed:
+            public_seen.add(key)
+        else:
+            missing_dependencies.append(
+                {
+                    "method": method,
+                    "path": path,
+                    "name": getattr(route, "name", ""),
+                    "dependencies": sorted(name for name in names if name),
+                }
+            )
+
+    stale = sorted(allowed - public_seen)
+    return {
+        "total": len(openapi_ops),
+        "public": len(public_seen),
+        "missing": missing_dependencies,
+        "stale": stale,
+        "runtime_only": sorted(set(runtime) - openapi_ops),
+        "openapi_only": sorted(openapi_ops - set(runtime)),
+    }
 
 
 def _iter_routes(routes):

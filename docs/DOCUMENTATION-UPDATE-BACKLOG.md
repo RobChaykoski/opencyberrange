@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.78`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.79`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -11,7 +11,8 @@ and `docs/COUNTS.md` before editing.
   - `index.md`, `VERSIONS.md`, prerequisites, architecture, system requirements,
     browsing exercises, profile, Career Atlas/Momentum, knowledge checks,
     admin overview, lab management, disk management, platform settings,
-    professional, and enterprise pages updated to Release `5.65.78`.
+    professional, and enterprise pages updated to Release `5.65.78` (then
+    version-bumped to `5.65.79` for this release).
   - Added `02_Student_Guide/35_External_Credentials.md` and its nav entry.
   - Refreshed the live screenshot set against development with synthetic demo
     accounts (`demo_career_ready`, `demotest_instructor_01`,
@@ -55,11 +56,33 @@ and `docs/COUNTS.md` before editing.
     `docs/GRADUATION-AND-CONTRIBUTION.md`, and `docs/DEPLOYMENT-RUNBOOK.md`.
   - Moved the stale generated 5.30.2 `status-dashboard.md`/`.json` snapshot to
     `docs/archive/status-dashboard-5.30.*`, updated links, and set
-    `docs/status-hosts.json` expected versions to `5.65.78`.
+    `docs/status-hosts.json` expected versions to `5.65.79`.
   - Refreshed `docs/MANUAL-SCREENSHOTS.md` for `UI_BROWSER_EXECUTABLE`, the
     external-credentials capture, the admin attention landing, and current
     counts. Regenerated the documentation register with
     `documentation_map.py --write`.
+
+## Completed in the route-protection and Alembic pass
+
+- **Generated route-protection gate:** `platform/backend/tests/test_route_protection.py`
+  audits every OpenAPI `/api` operation against runtime auth/permission
+  dependencies and the reviewed 41-entry allowlist in
+  `platform/backend/app/security/public_routes.json`; it also fails on stale
+  allowlist entries and OpenAPI/runtime route drift. The audit helper lives in
+  `platform/backend/app/security/route_audit.py`.
+- **Alembic consolidation:** revision `0083_inline_schema_parity` replaces the
+  legacy inline startup schema block in `app/main.py`; startup now runs Alembic
+  immediately after `create_all` under the schema advisory lock, fails closed in
+  production on migration failure, and has no inline `ALTER TABLE` statements
+  left in `main.py`. `test_alembic_baseline.py` guards both the single head and
+  the no-inline-DDL rule.
+- **Documentation/onboarding:** updated `docs/DATABASE-MIGRATIONS.md`,
+  `.onboarding-docs/database/migrations.md`,
+  `.onboarding-docs/backend/features/roles-and-admin/README.md`,
+  `.onboarding-docs/testing-and-quality-gates.md`, `docs/ARCHITECTURE.md`, and
+  `docs/UPGRADE-WAVES.md` for the new migration head and route gate. The
+  `5.65.79` release/deployment record and `Manual-Lite/VERSIONS.md` are updated
+  in the same release commit; the next docs pass starts with the items below.
 
 ## Next documentation pass
 
@@ -78,7 +101,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.78;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.79;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin
@@ -163,7 +186,7 @@ Prettier/editorconfig, ruff/type checks, lint ratchets), terminology and content
 consistency, and the pre-release final pass. Do the root tidy and changelog
 single-source-of-truth check first; the review's verification notes record that
 `docs/README.md` already has a start-here index and `CHANGELOG.md` was current
-through 5.65.77/5.65.78.
+through 5.65.77 and later releases.
 
 ### Governance, compliance, crypto, and vector search
 
@@ -229,7 +252,7 @@ and `docs/COUNTS.md`.
 - Discover privacy/duration copy, Impact provisional-points copy.
 - RangeBox standalone extend guard, RangeBox theme tokens, and workspace MVP
   plan (`docs/STUDENT-LAB-WORKSPACE-MVP.md`).
-- Consider the unaddressed frontend recommendations from the 5.65.78 review:
+- Consider the unaddressed frontend recommendations from the 22 December all-pages review:
   monolith extraction (`Admin.vue`, `InstructorPanel.vue`, `TrackDetail.vue`),
   shared `useSession()` composable, setup-check retry, `useConfirm()`, error
   taxonomy, chunk-size guardrail after a baseline, and token/theme pass.

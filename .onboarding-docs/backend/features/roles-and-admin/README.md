@@ -67,6 +67,13 @@ Tenant scopes:
 - **Impersonation is explicit and audited.** Exit restores the original session.
 - **Route audit.** `OCR_AUTHZ_STRICT=1` fails startup if a protected route is
   missing an auth or permission dependency.
+- **Generated route-protection gate.** `tests/test_route_protection.py` reads
+  the OpenAPI operations and fails if any `/api` operation has neither a
+  recognized auth/permission dependency nor an entry in the reviewed
+  `platform/backend/app/security/public_routes.json` allowlist. It also fails on
+  stale allowlist entries and runtime/OpenAPI route drift. Add a reason to the
+  allowlist only after security review; never mark a new protected route public
+  to silence the test.
 - **Least privilege.** Deny by default; grant the narrow permission, not the
   broad role.
 
@@ -92,7 +99,7 @@ cd platform/backend
 python -m pytest tests/test_authorization_matrix.py tests/test_access_matrix.py \
   tests/test_authorization_service.py tests/test_admin_users.py \
   tests/test_institution_admin.py tests/test_tenant_rls.py \
-  tests/test_route_authorization.py -q
+  tests/test_route_authorization.py tests/test_route_protection.py -q
 ```
 
 ## Extension checklist
@@ -103,6 +110,9 @@ python -m pytest tests/test_authorization_matrix.py tests/test_access_matrix.py 
 - Add a security event for a privileged action.
 - Update the RBAC matrix with `python scripts/generate-rbac-matrix.py`.
 - Add the route to the access-matrix test.
+- Re-export OpenAPI (`python scripts/export-openapi.py`) and run
+  `tests/test_route_protection.py`; add a reviewed public-route allowlist entry
+  only if the route is intentionally unauthenticated.
 
 ## Related
 

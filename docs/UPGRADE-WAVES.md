@@ -103,8 +103,8 @@ on the candidate image, then promote one host at a time.
 Rehearse with a real 1.1.3 snapshot, not a synthetic schema. The expected path
 is backup -> `upgrade-from-backup.sh` -> Alembic -> smoke. Record the exact
 snapshot, the command output, and the post-upgrade schema head. If Wave 0 is
-not complete, stop: the inline startup migrations are the most likely failure
-point in this jump.
+not complete, stop: legacy schema parity and the Alembic revision chain are the
+most likely failure point in this jump.
 
 ## Wave 6: frontend and maintenance dependencies
 

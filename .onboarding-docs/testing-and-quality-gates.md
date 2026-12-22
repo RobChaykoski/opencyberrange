@@ -48,6 +48,8 @@ Useful focused runs:
 
 ```bash
 python -m pytest tests/test_auth.py tests/test_jwt_validation.py tests/test_login_throttle.py -q
+python -m pytest tests/test_route_protection.py tests/test_route_authorization.py tests/test_object_route_manifest.py -q
+python -m pytest tests/test_alembic_baseline.py tests/test_reports.py::test_schema_initialization_is_idempotent -q
 python -m pytest tests/test_authorization_matrix.py tests/test_idor_matrix.py tests/test_horizontal_privilege.py -q
 python -m pytest tests/test_consent_revocation.py tests/test_privacy.py -q
 python -m pytest tests/test_zip_upload_hardening.py tests/test_input_safety.py -q
@@ -114,6 +116,18 @@ the link check when you pass the docs path explicitly:
 ```bash
 python scripts/check-links.py .onboarding-docs
 ```
+
+## Schema and route safety gates
+
+- `tests/test_route_protection.py` audits every OpenAPI `/api` operation against
+  runtime auth dependencies and the reviewed public-route allowlist
+  (`platform/backend/app/security/public_routes.json`).
+- `tests/test_alembic_baseline.py` asserts a single Alembic head and fails if
+  inline `ALTER TABLE` statements return to `app/main.py`. Schema changes belong
+  in `platform/backend/alembic/versions/` and are applied during startup after
+  `create_all` under the schema advisory lock.
+- `python scripts/check-alembic-safety.py` checks the revision graph without
+  importing the application.
 
 ## Supply chain and release gates
 

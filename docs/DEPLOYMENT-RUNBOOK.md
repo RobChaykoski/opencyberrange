@@ -13,8 +13,8 @@ Operational commands for the two deployed environments.
 > [`MICROSOFT-LEGAL-NOTICE.md`](MICROSOFT-LEGAL-NOTICE.md) and
 > [`WINDOWS-ARTIFACT-POLICY.md`](WINDOWS-ARTIFACT-POLICY.md).
 
-**Current release:** `5.65.78` (signed tag `v5.65.78`, Alembic
-`0082_external_credentials`). The admin **System → Health → Release status**
+**Current release:** `5.65.79` (signed tag `v5.65.79`, Alembic
+`0083_inline_schema_parity`). The admin **System → Health → Release status**
 panel compares the installed version with the latest GitHub release or tag.
 The authoritative deployment state, including whether cutover has run, is in
 [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](PRODUCTION-DEPLOYMENT-STATEMENT.md).
@@ -604,7 +604,7 @@ baseline. Before deploying:
    another wiki hostname.
 4. Build with `PLATFORM_VERSION=5.17.2` and confirm `/api/version`.
 5. Let the backend apply migrations during startup and confirm `alembic current`
-   reports `0040_settings_change_control` (head). Do not run
+   reports `0083_inline_schema_parity` (head). Do not run
    `alembic upgrade head` by hand while the backend is serving.
 
 Production compose build and deploy:

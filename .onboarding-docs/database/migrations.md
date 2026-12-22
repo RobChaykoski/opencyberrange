@@ -1,8 +1,11 @@
 # Migrations
 
 The platform uses Alembic. The current head at the time of writing is
-`0082_external_credentials`; read the live head from the repository, not from
-this page.
+`0083_inline_schema_parity`; read the live head from the repository, not from
+this page. Startup runs `create_all`, then stamps the legacy `0082` baseline
+and upgrades to head when no `alembic_version` row exists, or runs
+`alembic upgrade head` on a stamped database; the legacy inline startup
+`ALTER TABLE` block has been removed from `app/main.py`.
 
 ## Tools
 
@@ -22,8 +25,9 @@ docker compose --env-file .env -f docker-compose.prod.yml exec -T backend \
   alembic upgrade head
 ```
 
-The production deploy script applies migrations with the migrator role. Do not
-run them as the application role.
+The backend startup applies pending migrations with the migrator connection
+(`MIGRATOR_DATABASE_URL`); production fails closed if that step fails. Do not
+run migrations as the application role.
 
 ## Create a migration
 

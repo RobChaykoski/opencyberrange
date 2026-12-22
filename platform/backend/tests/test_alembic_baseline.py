@@ -19,7 +19,7 @@ def _script() -> ScriptDirectory:
 def test_alembic_head_is_the_metadata_revision():
     script = _script()
     heads = script.get_heads()
-    assert heads == ["0082_external_credentials"]
+    assert heads == ["0083_inline_schema_parity"]
 
 
 def test_revision_graph_is_linear():
@@ -30,6 +30,17 @@ def test_revision_graph_is_linear():
     # next row's revision id.
     for current, previous in zip(revisions, revisions[1:], strict=False):
         assert current.down_revision == previous.revision
+
+
+def test_inline_startup_schema_changes_stay_in_alembic():
+    main = (BACKEND / "app" / "main.py").read_text(encoding="utf-8")
+    assert "ALTER TABLE" not in main
+    migration = (
+        BACKEND / "alembic" / "versions" / "0083_inline_schema_parity.py"
+    ).read_text(encoding="utf-8")
+    for table in ("labs", "users", "wireguard_configs", "competitions"):
+        assert table in migration
+    assert "_run_startup_step(\"Alembic migration\", _stamp_or_upgrade_alembic)" in main
 
 
 def test_baseline_revision_exists():
@@ -79,6 +90,7 @@ def test_baseline_revision_exists():
     assert "0068_mfa_replay_guard.py" in names
     assert "0069_redact_tester_flags.py" in names
     assert "0070_lab_submissions.py" in names
+    assert "0083_inline_schema_parity.py" in names
 
 
 

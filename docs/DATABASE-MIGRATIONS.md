@@ -1,15 +1,13 @@
 # Database schema and Alembic migrations
 
 Audience: operators upgrading a deployment, and reviewers answering change-
-management or disaster-recovery questions. Current schema head: **0040**
-(`0040_settings_change_control`). Revisions 0034-0040 add the security event store,
-RBAC tables, break-glass grants, portfolio share tokens,
-`users.institution_id`, tenant columns/triggers/RLS on learner-data tables,
-scoped service credentials, server-side sessions, rotating refresh tokens, MFA
-lifecycle fields, password rehash stamps, the per-user security version that
-invalidates stale tokens on authority changes, enrollment uniqueness, and
-append-only consent evidence, and ticket-gated settings change control with
-encrypted change evidence and a one-way production cutover record. The runtime
+management or disaster-recovery questions. Current schema head:
+**`0083_inline_schema_parity`** (revision `0083_inline_schema_parity`), which
+consolidates the legacy inline startup schema block into the Alembic graph.
+Previous heads added external credentials (`0082_external_credentials`),
+passkeys (`0081_webauthn`), learner journeys, tickets, research requests,
+evidence contracts, lab submissions, tenant RLS, auth lifecycle, and the long
+revision chain documented in `platform/backend/alembic/versions/`. The runtime
 role must not be a superuser, or PostgreSQL RLS is bypassed.
 
 ## Short version for operators
@@ -32,7 +30,7 @@ bypass tenant RLS and so schema work is auditable:
 
 | Identity | Purpose | Key attributes |
 |---|---|---|
-| `ocr_migrator` | Owns schema objects; runs Alembic and inline startup DDL | `BYPASSRLS`, no `SUPERUSER`, no `CREATEDB` |
+| `ocr_migrator` | Owns schema objects; runs Alembic migrations | `BYPASSRLS`, no `SUPERUSER`, no `CREATEDB` |
 | `ocr_runtime` | Backend request traffic and background jobs | `NOBYPASSRLS`, no `SUPERUSER` |
 | `ocr_reporting` | Cross-institution reporting | read-only, `BYPASSRLS` |
 | `ocr_backup` | `pg_dump` and restore verification | read-only, `BYPASSRLS` |
@@ -106,32 +104,36 @@ application.
 
 ## What happens at backend startup
 
-The backend uses a hybrid schema step. The order is deliberate:
+The schema step is ordered so migrations run once under a lock and before any
+seeding or request handling:
 
-1. **Advisory lock.** `_initialize_schema()` takes PostgreSQL advisory lock
-   `20261110` with a 30-second `lock_timeout`, so two workers or replicas cannot
-   race on DDL. Non-PostgreSQL test databases skip the lock.
-2. **`Base.metadata.create_all`.** Creates any table that does not exist. This
-   is safe on an empty database and adds new tables on an existing one; it does
-   not alter existing columns.
-3. **Inline compatibility migrations.** `app/main.py` runs idempotent
-   `ALTER TABLE ... ADD COLUMN IF NOT EXISTS` and similar statements for columns
-   added since the baseline. These keep an older database usable even if it has
-   never been stamped by Alembic.
-4. **Alembic stamp or upgrade.** `_stamp_or_upgrade_alembic()` reads
-   `alembic_version` under the same advisory lock:
-   - no row → `alembic stamp head` (adopt the current schema as the baseline);
-   - a row → `alembic upgrade head`.
-5. **Startup continues.** A failure in step 4 is logged and does not abort
-   startup, because step 3 has already made the schema current for this release.
-   Check the logs after an upgrade; a warning there is a reason to investigate.
+1. **Advisory lock and `create_all`.** `_initialize_schema()` takes PostgreSQL
+   advisory lock `20261110` with a 30-second `lock_timeout`, so two workers or
+   replicas cannot race on DDL, then runs `Base.metadata.create_all`. This
+   creates any missing table on a fresh database and on an existing one; it
+   does not alter existing columns. Non-PostgreSQL test databases skip the lock.
+2. **Alembic stamp or upgrade.** Immediately after `create_all`,
+   `_stamp_or_upgrade_alembic()` runs under the schema advisory lock and passes
+   the locked connection to Alembic:
+   - no `alembic_version` row → `alembic stamp 0082_external_credentials`, then
+     `alembic upgrade head` so the parity revision runs and repairs any missing
+     legacy columns on an old catalog while remaining a no-op on a fresh
+     `create_all` schema;
+   - a row → `alembic upgrade head`, including `0083_inline_schema_parity` on
+     databases still at `0082` or older.
+3. **Startup continues.** Only then do settings/NICE/module seeding, integrity
+   ledger, tenant RLS, RBAC, evidence guards, and the scheduler start. A
+   migration failure fails closed in production via `_run_startup_step`; in
+   development it is logged as a warning so a single-role workstation can still
+   boot. Check the logs after an upgrade.
 
-Why hybrid: the project supports old single-host installs that predate Alembic,
-and it must also support fresh databases. `create_all` plus inline ALTERs keeps
-those installs working; Alembic then records the revision for future migrations.
-This is documented rather than hidden because it changes the normal Alembic
-contract: **the inline step, not Alembic alone, is the schema source of truth
-for this release.**
+Revision `0083_inline_schema_parity` moved the legacy `ALTER TABLE` block out of
+`app/main.py` into the migration graph. All its operations are catalog-checked
+and idempotent, so it is a no-op on databases where the old startup block
+already ran and repairs an older restore. Fresh databases created by
+`create_all` are stamped at the legacy `0082` baseline and run `0083` as a
+no-op before reaching head. **Alembic is now the only schema migration source;
+do not add new `ALTER TABLE` statements to `app/main.py`.**
 
 ## Checking the schema version
 
@@ -140,7 +142,7 @@ docker exec ocr-db psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" \
   -c "SELECT version_num FROM alembic_version;"
 ```
 
-Expected after this release: `0039_db_invariants`.
+Expected after this release: `0083_inline_schema_parity`.
 
 The upgrade verification script also checks for schema drift and reports it.
 
@@ -151,7 +153,7 @@ The upgrade verification script also checks for schema drift and reports it.
 | Normal upgrade | Run `scripts/upgrade-from-backup.sh`; it backs up, updates, rebuilds, and verifies |
 | Backend restarts | No manual migration; startup is idempotent |
 | Two API replicas | Both may start; the advisory lock serializes them |
-| Migration warning in logs | Keep the service up, capture the log, check `alembic_version`, and open an issue |
+| Migration warning in logs (development) | Capture the log, check `alembic_version`, fix the migration, and restart |
 | Need to roll back | Stop the stack, restore the pre-upgrade dump, redeploy the previous release |
 | Fresh install | No manual step; startup creates and stamps the schema |
 | Manual `stamp` | Only for recovery, with a backup and a written reason |
@@ -163,12 +165,18 @@ is not supported.
 ## Maintainer workflow for a new revision
 
 1. Add the migration under `platform/backend/alembic/versions/` with a unique
-   revision id and `down_revision` pointing at the current head.
-2. Add the corresponding idempotent inline ALTER in `app/main.py` so an old
-   install that has never been stamped still gets the column.
-3. Test on a copy of a real database, not only an empty one.
-4. Update this page if the head changes.
-5. Run the backend suite with `TEST_DATABASE_URL` set to a scratch database.
+   revision id and `down_revision` pointing at the current head. Make it
+   idempotent and catalog-checked where it repairs older restores.
+2. Do **not** add a matching inline `ALTER TABLE` to `app/main.py`; the test
+   suite fails if inline startup DDL returns. Use an expand-then-contract
+   approach for changes that may need a rollback window.
+3. Test on a copy of a real database (or a simulated older catalog), not only
+   an empty one, and test a fresh install as well.
+4. Update this page and `.onboarding-docs/database/migrations.md` if the head
+   changes; update the API/manual if a response contract changes.
+5. Run `python scripts/check-alembic-safety.py`, `python scripts/export-openapi.py`
+   if routes changed, the backend suite with `TEST_DATABASE_URL` set to a
+   scratch database, and update/sign the supply-chain lock when committing.
 
 ## Compliance mapping
 
@@ -182,13 +190,13 @@ is not supported.
 
 ## Limits
 
-- The hybrid path is not a substitute for a formal migration audit. A reviewer
-  should read the revision files for the release they deploy.
+- The migration graph is not a substitute for a formal migration audit. A
+  reviewer should read the revision files for the release they deploy.
 - The startup step is not zero-downtime for every migration. A long index build
   can delay readiness; the health check will fail until it finishes.
-- A failed Alembic step is logged but non-fatal. That keeps an existing install
-  online, but it also means the version table can lag the actual schema. Check
-  the logs rather than assuming the revision always matches.
+- Production startup fails closed if the Alembic step fails. Development logs a
+  warning and keeps booting for a single-role workstation; check the logs and
+  the version table after every upgrade.
 - Backups contain personal data and password hashes. Handle them as restricted
   data and apply the retention policy in
   `docs/PRIVACY-AND-DATA-DELETION.md`.

@@ -2,6 +2,27 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.79] - 2026-12-22
+
+### Added
+
+- **Generated route-protection gate:**
+  `platform/backend/tests/test_route_protection.py` audits every OpenAPI
+  `/api` operation against runtime authentication/permission dependencies and
+  the reviewed public-route allowlist
+  (`platform/backend/app/security/public_routes.json`, 41 routes). It also fails
+  on stale allowlist entries and OpenAPI/runtime route drift.
+
+### Changed
+
+- **Alembic schema consolidation:** legacy inline startup schema changes moved
+  from `app/main.py` into migration `0083_inline_schema_parity`, which is
+  catalog-checked and idempotent. Startup now runs Alembic immediately after
+  `create_all` under the schema advisory lock (stamping the legacy `0082`
+  baseline and upgrading to head when no revision row exists) and fails closed
+  in production if migration fails. No inline `ALTER TABLE` statements remain
+  in `main.py`.
+
 ## [5.65.78] - 2026-12-22
 
 ### Changed
