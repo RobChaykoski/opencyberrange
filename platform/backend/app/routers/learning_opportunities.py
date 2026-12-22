@@ -11,7 +11,7 @@ from datetime import date
 from typing import Optional
 from urllib.parse import urlsplit
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session
@@ -205,4 +205,6 @@ def delete_external_credential(
     row = _owned_credential(db, current_user, credential_id)
     db.delete(row)
     db.commit()
-    return JSONResponse(content=None, status_code=204)
+    # 204 responses must not carry a body or JSONResponse's "null" payload
+    # makes uvicorn raise "Response content longer than Content-Length".
+    return Response(status_code=204)

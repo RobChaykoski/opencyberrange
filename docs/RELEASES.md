@@ -41,6 +41,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.75
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.75` | SWOCTS Cyber Range Release 5.65.75 | Returns a bodyless 204 from external-credential delete (fixes the ASGI "Response content longer than Content-Length" log error), plus the frontend credential/atlas tests and workbook free-training link corrections |
+
 ## Release 5.65.74
 
 | Tag | Release | Status |

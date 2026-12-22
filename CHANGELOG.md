@@ -2,6 +2,17 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.75] - 2026-12-21
+
+### Fixed
+
+- `DELETE /api/profile/external-credentials/{id}` now returns a bodyless 204
+  response, removing the uvicorn `Response content longer than Content-Length`
+  ASGI error after a successful delete.
+- Added frontend tests for the external-credentials panel and Career Atlas
+  opportunities; corrected two workbook links to the in-workbook free-training
+  register.
+
 ## [5.65.74] - 2026-12-21
 
 ### Fixed
