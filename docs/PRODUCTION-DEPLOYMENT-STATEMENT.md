@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.81 deployment verification
+
+Production and development. Converts 370 database-only `async def` route
+handlers across 42 files to sync FastAPI handlers so they run in the threadpool.
+Four helpers awaited by async endpoints remain async; one direct-call test was
+updated.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.81` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.81` on `9f7ba6f6` |
+| Rollback | `pre-v5.65.81` backend and frontend images on production |
+| Tests | full backend suite 1,666 passed, 4 skipped against temporary PostgreSQL 17; ruff, docs, publication, migration-safety and OpenAPI checks passed; release preflight passed with all 8 triggered gates green |
+| Supply chain | 978 files / 224 lab hashes; `5.65.81` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.81 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.81 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.81` healthy |
+
 ## 5.65.80 deployment verification
 
 Production and development. Moves Argon2 password hashing and verification off
