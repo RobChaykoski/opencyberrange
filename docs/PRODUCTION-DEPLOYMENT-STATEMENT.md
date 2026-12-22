@@ -9,6 +9,23 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.73 deployment verification
+
+Production and development. Lint-gate follow-up to `5.65.72`: exports
+`ExternalCredential` through the models package `__all__` so the backend ruff
+gate is green. No runtime behavior change and no migration change.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.73` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` |
+| Signed tag | `v5.65.73` on `55a23676` |
+| Rollback | `pre-v5.65.73` backend and frontend images on production |
+| Tests | ruff `app` passed; preflight passed; backend migration test passed; unchanged from 5.65.72 verification |
+| Supply chain | 975 files / 224 lab hashes; `5.65.73` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.73 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.73 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.73` healthy |
+
 ## 5.65.72 deployment verification
 
 Production and development. External learning opportunities and self-reported
