@@ -8,7 +8,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 - **NIST SP 800-53 Rev. 5:** PM-4, PM-9
 - **Owner:** Research lead
 
-31 document(s) in this group.
+32 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -43,5 +43,6 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 | [Compliance, post-quantum, and vector search recommendations — 22 December 2026](../../reviews/COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
 | [Release safety and operations recommendations — 22 December 2026](../../reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
 | [Repository polish and cleanup recommendations — 22 December 2026](../../reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
+| [Vector and embedding security lab recommendations — 22 December 2026](../../reviews/VECTOR-AND-EMBEDDING-SECURITY-LABS-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).

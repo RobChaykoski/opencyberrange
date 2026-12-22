@@ -41,6 +41,7 @@ and `docs/COUNTS.md` before editing.
     [Repository polish and cleanup recommendations](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md),
     [CI enforcement, secrets hygiene, and privacy operations recommendations](reviews/CI-SECRETS-AND-PRIVACY-RECOMMENDATIONS-2026-12-22.md),
     [Compliance, post-quantum, and vector search recommendations](reviews/COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md),
+    [Vector and embedding security lab recommendations](reviews/VECTOR-AND-EMBEDDING-SECURITY-LABS-2026-12-22.md),
     [Student Lab Workspace MVP](STUDENT-LAB-WORKSPACE-MVP.md), and this backlog.
   - Removed the stale generated project overview zip bundle.
   - Sanitised live address/email/account examples in
@@ -197,6 +198,23 @@ cover:
   the same pgvector-first approach to the separate investigation/discovery
   platform when its repository is confirmed, storing vectors beside findings,
   evidence, detector text, and asset metadata with tenant/role filters first.
+
+### AI and vector/embedding security labs
+
+The
+[vector and embedding security lab recommendations](reviews/VECTOR-AND-EMBEDDING-SECURITY-LABS-2026-12-22.md)
+record a ten-lab OWASP LLM08:2025 roadmap for the catalogue: exposed vector
+database, cross-tenant leak, knowledge-base poisoning, indirect prompt
+injection via retrieval, embedding inversion, permission-aware retrieval
+bypass, hub documents, patch-and-contain, RAG regression testing, and a
+threat-modelling capstone. Start with labs 1-2 (no LLM required, existing
+isolation), then poisoning and the CI-testing capstone. Requirements: synthetic
+data only, deterministic observations where possible, pre-baked images with
+local models, no real vector databases/services, conservative CVE labelling, and
+verify open-source licences/maturity before adopting. When labs are authored,
+add the "AI and data-layer security" competency strand, update the catalogue
+counts and quiz banks, and document the new labs in `Manual-Lite/`, `Workbook/`,
+and `docs/COUNTS.md`.
 
 ### Frontend and workspace
 

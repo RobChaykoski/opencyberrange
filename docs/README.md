@@ -115,6 +115,7 @@ scale, federation, then the AI mentor.
 - [Repository polish and cleanup recommendations](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md)
 - [CI enforcement, secrets hygiene, and privacy operations recommendations](reviews/CI-SECRETS-AND-PRIVACY-RECOMMENDATIONS-2026-12-22.md)
 - [Compliance, post-quantum, and vector search recommendations](reviews/COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md)
+- [Vector and embedding security lab recommendations](reviews/VECTOR-AND-EMBEDDING-SECURITY-LABS-2026-12-22.md)
 - [Student Lab Workspace MVP](STUDENT-LAB-WORKSPACE-MVP.md)
 - [Documentation update backlog](DOCUMENTATION-UPDATE-BACKLOG.md)
 - [Code review, 30 November 2026](CODE-REVIEW-2026-11-30.md)
