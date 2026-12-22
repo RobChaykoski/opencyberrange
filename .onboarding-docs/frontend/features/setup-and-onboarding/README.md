@@ -11,11 +11,12 @@ Also host the privacy and usage pages that explain what the platform collects.
 | Route | View | Notes |
 |---|---|---|
 | `/setup` | `Setup.vue` | four-step wizard: account, security, modules, review |
-| `/privacy` | `Privacy.vue` | privacy controls |
-| `/youth-privacy` | `YouthPrivacy.vue` | under-18 safeguards |
-| `/usage` | `Usage.vue` | public usage page |
-| `/about` | `About.vue` | about and inventory |
-| `/accessibility` | `About.vue` (tab) | accessibility position |
+| `/privacy` | `Privacy.vue` | full privacy notice |
+| `/privacy/youth` | `YouthPrivacy.vue` | under-18 safeguards summary |
+| `/usage` | `components/UsageDashboard.vue` | public usage page; authenticated users may also open it |
+| `/about` | `PublicAbout.vue` | public about page |
+| `/about/installation` | `About.vue` | authenticated installation and build inventory |
+| `/badges/:jti` | `BadgeViewer.vue` | public Open Badge 3.0 viewer |
 
 ## API calls
 
@@ -23,9 +24,11 @@ Also host the privacy and usage pages that explain what the platform collects.
 |---|---|
 | Setup status | `GET /api/setup/status` |
 | Create first admin | `POST /api/setup/complete` |
-| Public config | `GET /api/public/config` |
+| Public config | `GET /api/config/public` |
 | Privacy settings | `GET/PUT /api/auth/settings` |
 | Consent | `/api/consent/*` |
+| About inventory | `GET /api/about` |
+| Usage | `GET /api/usage/*` |
 
 ## Behaviour that matters
 
@@ -33,12 +36,13 @@ Also host the privacy and usage pages that explain what the platform collects.
   a stranger claiming the first admin between boot and setup.
 - **One-time setup.** Once an admin exists, `/setup` is closed.
 - **No default credentials.** There is no built-in admin password.
-- **Privacy defaults.** New accounts are private: no scoreboard, no public
-  certificates, no optional email.
+- **Privacy defaults.** New accounts start private: no public scoreboard, no
+  public certificates, no optional email. The administrator privacy-mode default
+  is configurable in Platform settings.
 - **Modules.** Optional modules are mounted by the backend registry; the wizard
   only enables what the edition supports.
-- **Public pages.** The usage and privacy pages must be readable without an
-  account where the edition allows it.
+- **Public pages.** `/usage`, `/privacy`, `/privacy/youth`, `/about`, `/verify`,
+  and `/badges/:jti` are reachable without an account where the build allows it.
 
 ## Storage
 

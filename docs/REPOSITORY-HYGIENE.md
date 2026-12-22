@@ -41,18 +41,18 @@ statement, and the onboarding guide point at the new paths.
 
 ## Images and screenshots
 
-- The manual images were audited. The sampled admin, activity, session, course,
-  and profile screenshots use synthetic names (`alex_chen`, `jordan_lee`,
-  `sso-student`) and `example.edu` addresses. No real learner data was found.
-- `Manual-Lite/04_Admin_Guide/img/admin-diagnostics.png` had no reference and
-  was removed.
-- `Manual-Lite/assets/favicon.png` and
-  `Manual-Lite/assets/opencyberrange-logo.png` are theme assets referenced by
-  MkDocs, not orphans.
+- The manual images were audited and refreshed on Release `5.65.78`
+  (22 December 2026) with Privacy Mode on and synthetic demo accounts
+  (`demo_career_ready`, `demotest_instructor_01`, `demo_shots_admin`,
+  `demo_shots_pending`, `demo_shots_locked`) and `example.edu` addresses. No real
+  learner data was committed.
+- Unreferenced images were removed (`admin-diagnostics.png`,
+  `threat-map-page.png`). `Manual-Lite/assets/favicon.png`,
+  `opencyberrange-logo.png`, and `swocts-cyber-range-mark.png` are theme assets
+  referenced by MkDocs, not orphans.
 - `scripts/check-doc-assets.py` passes for every referenced image.
-- The screenshots were captured on an older build (footer `v5`, 149 exercises),
-  so a refresh is pending operator demo credentials. The procedure and the
-  privacy rules are in [Manual screenshots](MANUAL-SCREENSHOTS.md).
+- The screenshot capture procedure and privacy rules are in
+  [Manual screenshots](MANUAL-SCREENSHOTS.md).
 
 ## Scripts under review
 

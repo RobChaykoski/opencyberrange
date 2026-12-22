@@ -38,8 +38,10 @@ platform into a public ranking.
   enrolled.
 - **Achievements.** Completion can unlock level certificates and badges; badges
   are derived, not purchased.
-- **No learner ranking.** Course scoreboards are course-scoped and opt-in; there
-  is no public global leaderboard.
+- **No learner ranking.** There is no public global leaderboard. The legacy
+  course scoreboard endpoint is course-scoped and requires enrolment or
+  instructor access; the learner-facing course page presents progress and
+  feedback rather than a public league table.
 
 ## Persistent state
 

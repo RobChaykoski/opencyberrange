@@ -25,7 +25,7 @@ For the guided installer, see [Local Deployment](02_Local_Deployment.md) or
 | `dex` (optional) | `ocr-dex` | internal `5556` | Local OIDC test IdP, `--profile sso` only |
 | `ldap` (optional) | `ocr-ldap` | internal `389` | Local directory for the SSO test stack |
 
-Current platform images are `python:3.11-slim` (backend), `node:22-alpine` (frontend build), `nginx:alpine` (frontend runtime), `postgres:15-alpine`, and `valkey/valkey:9.1.3-alpine`. The exact pins are in [`versions.yaml`](https://github.com/RobChaykoski/opencyberrange/blob/main/versions.yaml).
+Current platform images are `python:3.13-slim` (backend), `node:22-alpine` (frontend build), `nginx:alpine` (frontend runtime), `postgres:17-alpine`, and `valkey/valkey:9.1.3-alpine`. The exact pins are in [`versions.yaml`](https://github.com/RobChaykoski/opencyberrange/blob/main/versions.yaml).
 
 Persistent volumes:
 
@@ -130,7 +130,7 @@ For a LAN deployment, generate a self-signed certificate for the address
 students use:
 
 ```bash
-sudo bash scripts/generate-self-signed-cert.sh 192.168.1.50
+sudo bash scripts/generate-self-signed-cert.sh 203.0.113.10
 ```
 
 Replace the address with the server IP or DNS name. The script writes:

@@ -85,8 +85,13 @@ if (!BASE) {
   process.exit(0)
 }
 
+const BROWSER_EXECUTABLE = process.env.UI_BROWSER_EXECUTABLE || ''
+
 const report = []
-const browser = await chromium.launch({ headless: true })
+const browser = await chromium.launch({
+  headless: true,
+  ...(BROWSER_EXECUTABLE ? { executablePath: BROWSER_EXECUTABLE } : {}),
+})
 
 async function login(role) {
   const { username, password } = CREDS[role]
@@ -352,6 +357,7 @@ if (student) {
     await shot(page, '.gps-panel', path.join(IMG.student, 'profile-cyber-gps.png'), 'career gps')
     await shot(page, '.gps-revisit', path.join(IMG.student, 'profile-cyber-gps-signal.png'), 'fading signal')
     await shot(page, '.atlas', path.join(IMG.student, 'profile-careers.png'), 'career atlas')
+    await shot(page, '.external-credentials', path.join(IMG.student, 'profile-external-credentials.png'), 'external credentials')
   }
   if (await tab('Security & privacy').count()) {
     await tab('Security & privacy').click()
@@ -364,7 +370,6 @@ if (student) {
 
   await go(page, '/threat-awareness')
   await shot(page, '.threat-map', path.join(IMG.student, 'threat-map.png'), 'threat map')
-  await viewportShot(page, path.join(IMG.student, 'threat-map-page.png'), 'threat map page')
 
   await go(page, '/toolbox')
   await viewportShot(page, path.join(IMG.student, 'tools-catalogue.png'), 'tools catalogue')
@@ -633,7 +638,6 @@ if (admin) {
   }
 
   await go(page, '/admin?tab=system', 1500)
-  await viewportShot(page, path.join(IMG.admin, 'admin-diagnostics.png'), 'system')
   await viewportShot(page, path.join(IMG.deploy, 'post-install-admin.png'), 'post-install admin')
   await context.close()
 } else {

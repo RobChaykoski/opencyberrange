@@ -1,3 +1,8 @@
+> **Historical snapshot (archived).** This is a generated 5.30.2
+> snapshot retained for provenance, not current host status. Generate a
+> fresh report with `scripts/status-dashboard.py`; current deployment
+> evidence is in [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](../PRODUCTION-DEPLOYMENT-STATEMENT.md).
+
 # Deployment status
 
 Generated: `2026-11-23T00:42:05+00:00`

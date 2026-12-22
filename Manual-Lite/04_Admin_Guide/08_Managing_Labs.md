@@ -36,11 +36,18 @@ Hover the badge to see the content version, review date, and whether a flag is
 recorded. This is a review-record indicator, not proof of a live harness run.
 Use the test-tube action on a row to run the exercise tester.
 
+The **NICE coverage** panel above the table shows mapped, provisional, and
+reviewed lab counts. Its **Provisional review queue** lists labs whose NICE
+mapping is still provisional. **Open** loads the lab by id, including draft or
+unlisted labs that are not in the cached table. **Mark reviewed** confirms a
+provisional mapping; rows with no mapping show **Seed a mapping first** instead.
+Use **Seed provisional mappings** when a new lab has no mapping yet.
+
 ## Header buttons
 
 | Button | Action |
 | --- | --- |
-| Disk Management | Opens the Docker images and build-cache modal |
+| Disk Management | Opens the Docker images and build-cache modal (also available on System health) |
 | Scan for Exercises | Runs lab discovery to pick up new or changed lab definitions |
 | Import Exercise | Uploads an exercise export ZIP as a draft |
 | + Create Exercise | Opens the modal to define a new exercise |

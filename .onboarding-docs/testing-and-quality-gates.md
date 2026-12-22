@@ -147,10 +147,13 @@ variables, and cleanup behaviour.
 
 | Workflow | What it proves |
 |---|---|
-| `ci.yml` | backend tests, frontend tests/build, container builds |
+| `ci.yml` | backend tests, frontend tests/build, generated OpenAPI/API manual checks |
 | `quality.yml` | supply-chain lock, generated records, lab validation, docs links and builds, licences, CSP, external images |
 | `codeql.yml` | static analysis |
 | `trivy.yml` | image and dependency scanning |
+| `image-scan.yml` | image vulnerability scan |
+| `dependency-audit.yml` | scheduled dependency audit |
+| `external-targets.yml` | external-target registry check |
 | `scorecard.yml` | supply-chain posture |
 | `ubuntu-next.yml` | next Ubuntu LTS candidate |
 | `docs-publish.yml` | manual publishing |

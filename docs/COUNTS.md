@@ -17,13 +17,13 @@ when updating the README, release notes, or a deployment record.
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Tracks | **14** | track folders under `platform/labs` |
 
-The badge and headline should use **223 lab definitions** and, when referring
-to workbook coverage, **212 workbook-mapped labs**. A deployment record should
+The badge and headline should use **224 lab definitions** and, when referring
+to workbook coverage, **213 workbook-mapped labs**. A deployment record should
 state the registered count for that host: production **223**, development
 **232** (development keeps extra test rows).
 
 The student dashboard and exercise catalogue show **176 public exercises**,
-because 47 of the 223 are course-scoped. Do not treat the 176 total as a
+because 47 of the 224 are course-scoped. Do not treat the 176 total as a
 missing-content bug; confirm the public/course split before changing the count.
 
 The 5.17.2 wave added 19 pathway labs: 9 Active Directory exercises

@@ -14,6 +14,7 @@ guidance. For the current state use the
 - [2.7.0 release plan](2.7.0-PLAN.md)
 - [Upgrade to latest GA plan](UPGRADE-TO-LATEST-GA-PLAN.md)
 - [UI verification](UI-VERIFICATION.md)
+- [Deployment status snapshot 5.30](status-dashboard-5.30.md)
 - [Release 4 close-out](RELEASE-4-CLOSE-OUT.md)
 - [Release 4 hotfix 4.0.2](RELEASE-4-HOTFIX-4.0.2.md)
 - [V1 release](V1-RELEASE.md)

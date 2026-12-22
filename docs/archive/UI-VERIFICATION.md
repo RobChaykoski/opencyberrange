@@ -1,8 +1,8 @@
 # UI verification
 
 > **Historical record.** The 2.5.3 sections below keep the placeholder
-> management subnet used at the time. Current host status and build assets are
-> in [Deployment status](../status-dashboard.md).
+> management subnet used at the time. The matching generated snapshot is
+> [Deployment status 5.30](status-dashboard-5.30.md).
 
 ## Release 4 production deployment (13 November 2026)
 
@@ -721,11 +721,11 @@ Run **2026-11-10** against the public OCR deployment at
 
 Last run: **2026-11-08** against both deployments:
 
-- development `https://192.168.120.44` (`2.5.3`)
-- production `https://192.168.120.41` (`2.5.3`)
+- development `https://<dev-host-ip>` (`2.5.3`)
+- production `https://<prod-host-ip>` (`2.5.3`)
 
-`192.168.120.0/24` is a placeholder management subnet used throughout the
-documentation. Replace it with your own; the addresses are not real deployments.
+`<private-subnet>` is a placeholder management subnet. Replace it with your
+own; the addresses are not real deployments.
 
 Tool: Playwright with Microsoft Edge, using short-lived test tokens for an
 administrator and the three career-discovery profiles. No learner records were
@@ -849,7 +849,7 @@ node scripts/ui-verify-public.mjs
 
 Required repository configuration:
 
-- variable `UI_BASE_URL` — for example `https://192.168.120.44`
+- variable `UI_BASE_URL` — for example `https://<dev-host-ip>`
 - secret `UI_SMOKE_TOKEN` — a JWT for a student or admin smoke account, **or**
 - secrets `UI_SMOKE_USERNAME` and `UI_SMOKE_PASSWORD` — a smoke account that logs
   in for a short-lived token
@@ -862,7 +862,7 @@ runs daily at 03:30 UTC and on manual dispatch.
 Run it locally with:
 
 ```bash
-UI_BASE_URL=https://192.168.120.44 \
+UI_BASE_URL=https://<dev-host-ip> \
 UI_SMOKE_TOKEN=... \
 node scripts/ui-smoke.mjs
 ```
@@ -907,7 +907,7 @@ CI runs the same static checks on every push:
   `docker compose ps` on each deployment host for that check.
 - A smoke run does not measure capacity. Use the
   [RangeBox capacity test](../RANGEBOX-CAPACITY.md) on each host class.
-- Production `192.168.120.41` was upgraded to `2.4.1`; its admin surface,
+- Production `<prod-host-ip>` was upgraded to `2.4.1`; its admin surface,
   reports, events, profile tabs, skill tree, and mobile layout were verified.
 
 

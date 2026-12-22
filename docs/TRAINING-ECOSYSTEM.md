@@ -148,8 +148,8 @@ Authentik seed creates:
 - Users `student01`..`student08`, `mentor01`, `ta01`, `instructor01`,
   `privacy01`, and `auditor01` in the matching groups.
 
-Default fake password is `TrainLab!2026#Student`; override with
-`TRAINING_PASSWORD`. These accounts are not real people.
+The fake training password is supplied by `TRAINING_PASSWORD` and is not
+committed to documentation. These accounts are not real people.
 
 NetBox seed creates a synthetic tenant, site, manufacturers, device types, roles,
 five devices, and three training prefixes.

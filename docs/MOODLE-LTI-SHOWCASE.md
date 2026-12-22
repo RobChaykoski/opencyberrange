@@ -151,7 +151,7 @@ Useful overrides:
 | `MOODLE_LTI_COURSE` | `OCR-CAP-COHORT` |
 | `MOODLE_LTI_ACTIVITY_NAME` | `Trailline - Suspicious Traffic Analysis` |
 | `MOODLE_LTI_LAB_SLUG` | `network-1-1-packet-capture-analysis` |
-| `TRAINING_PASSWORD` | `TrainLab!2026#Student` |
+| `TRAINING_PASSWORD` | `<training-password>` (from the private deployment env) |
 
 The course tool the seed creates is the same one you can add by hand from
 **Course -> More -> LTI External tools -> Add tool**:

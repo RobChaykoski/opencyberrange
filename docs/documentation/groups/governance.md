@@ -8,7 +8,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 - **NIST SP 800-53 Rev. 5:** PM-1, PM-4, PM-9, CA-2, CA-5, CA-7, RA-3, SI-12
 - **Owner:** Platform lead with the privacy officer
 
-64 document(s) in this group.
+65 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -18,6 +18,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [Compliance posture: privacy, accessibility, automated scoring, and integration](../../COMPLIANCE.md) | `standard` | public | unreviewed |  | unset |
 | [Contributors, branches, and licensing](../../CONTRIBUTORS-AND-BRANCHES.md) | `reference` | public | unreviewed |  | unset |
 | [Data classification](../../DATA-CLASSIFICATION.md) | `standard` | internal | unreviewed |  | unset |
+| [Documentation update backlog](../../DOCUMENTATION-UPDATE-BACKLOG.md) | `procedure` | internal | unreviewed |  | unset |
 | [Data Processing Addendum (DPA) — template](../../DPA-TEMPLATE.md) | `form` | internal | unreviewed |  | unset |
 | [Educational material provenance](../../EDUCATIONAL-PROVENANCE.md) | `standard` | internal | unreviewed |  | unset |
 | [HECVAT answer pack (draft)](../../HECVAT.md) | `reference` | internal | unreviewed |  | unset |

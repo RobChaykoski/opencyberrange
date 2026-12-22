@@ -13,7 +13,7 @@ positive. They are not grades, rankings, job predictions, or salary promises.
 
 The Cyber DNA formula itself does not change. The six traits still use formula
 **2026.15**. Momentum uses its own version (`2026.1`) and the Career Atlas uses
-its own version (`2026.2`), so a change to the reporting layer cannot silently
+its own version (`2026.3`), so a change to the reporting layer cannot silently
 change your trait scores.
 
 A Career Atlas direction opens only from practice in that family's own tracks or
@@ -149,6 +149,51 @@ The salary lens shows three national planning points:
 The lens names the official occupation used for the band, the source, the
 as-of date, and the basis. Open **Salary table (all roles, both regions)** for a
 single table you can copy into a career conversation.
+
+### External learning and outside credentials
+
+The **External learning mapped to your Career GPS** panel is part of the
+**Career GPS** tab. It lets you record courses, certifications, programs, or
+training you completed outside the platform. These are **self-reported
+supporting signals**, shown separately from verified lab evidence. They never
+replace demonstrated platform work, count as a held competency, or act as a
+hiring signal.
+
+<figure markdown>
+
+![External learning and outside credentials panel showing the add form, recorded credentials, curated opportunities by subject, and starter-lab references](img/profile-external-credentials.png)
+
+<figcaption>Record a completed outside credential against a curated opportunity or a custom subject. Only you can see the record; each mapped credential adds a bounded supporting signal.</figcaption>
+</figure>
+
+The panel has three parts:
+
+- **Record a credential.** Choose a curated opportunity (optional), a subject
+  area, title, issuer, type, earned date, credential URL, and credential ID.
+  Choosing a curated opportunity fills the title, issuer, type, and first
+  subject for you.
+- **Your recorded credentials.** Each row is labelled **Self-reported**, shows
+  its subject and mapped career families, and can be edited or deleted. Delete
+  uses an inline confirmation.
+- **Opportunities for further learning by subject.** Curated external links
+  with provider, kind, cost, duration, and credential notes. Verify current
+  cost, eligibility, and certificate terms with the provider. These links are
+  references, not OpenCyberRange assessments or copies of provider content.
+
+How the signal is bounded:
+
+- In the **Career Atlas**, each mapped credential adds up to **15 points** to
+  the family it maps to, capped at **30 points**. That supporting signal can
+  move a family from locked toward "one step away", but it never replaces the
+  practice evidence behind a family.
+- In **Career GPS**, a mapped credential raises the mapped competency's overlap
+  score to at most **35/100**, deliberately below the Bronze held line (45).
+  It never increases the evidence count or confidence band.
+- The record is visible only to you. It is not exported to providers and is
+  not shared with other learners.
+
+See [External learning and credentials](35_External_Credentials.md) for the
+step-by-step procedure.
 
 ### Salary sources
 

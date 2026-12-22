@@ -12,12 +12,12 @@ by the backend; the SPA renders the response.
 |---|---|---|
 | `/dashboard` | `DashboardRouter.vue` → `StudentDashboard.vue` | role-aware landing |
 | `/discover` | `Discover.vue` | catalogue discovery |
-| `/exercises` | `Exercises.vue` | exercise catalogue and focus filter |
-| `/exercises/:trackSlug` | `TrackDetail.vue` | track chapters and labs |
+| `/exercises` | `Curriculum.vue` | exercise catalogue and career focus filter; `/labs` and `/curriculum` redirect here |
+| `/exercises/:trackSlug` | `TrackDetail.vue` | track chapters, labs, and the active-lab workspace |
 | `/courses` | `CourseList.vue` | learner courses |
-| `/courses/:id` | `Course.vue` | course detail and assignments |
-| `/competitions` | `Competitions.vue` | event catalogue |
-| `/competitions/:id` | `CompetitionDetail.vue` | event detail |
+| `/courses/:id` | `Course.vue` | course detail, feedback, data contract, and assignments |
+| `/events` | `Competitions.vue` | event catalogue; `/competitions` redirects here |
+| `/events/:id` | `CompetitionDetail.vue` | event detail; legacy `/competitions/:id` redirects here |
 
 ## API calls
 
@@ -35,7 +35,9 @@ by the backend; the SPA renders the response.
 - **Server-side visibility.** The client never filters a hidden lab into view.
 - **Focus is URL-backed.** `?focus=...` is shareable and reload-safe.
 - **Course scope.** A course lab appears only when assigned and enrolled.
-- **No global ranking.** Course scoreboards are scoped and opt-in.
+- **No global ranking.** There is no public global leaderboard. Course
+  progress and feedback are course-scoped; the legacy course scoreboard
+  endpoint requires enrolment or instructor access.
 - **Empty states.** A learner with no course sees the public catalogue, not an
   error.
 - **Mobile shell.** The same routes render in the compact layout.

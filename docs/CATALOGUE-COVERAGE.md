@@ -1,6 +1,6 @@
 # Catalogue coverage against critical infrastructure
 
-What the 223 labs cover, expressed in the language a critical-infrastructure
+What the 224 labs cover, expressed in the language a critical-infrastructure
 training buyer already uses: the ten sectors and the NIST Cybersecurity
 Framework functions. Counts come from the lab manifests in `platform/labs/`;
 the sector mapping is editorial, based on each track's briefs, not a
@@ -27,6 +27,7 @@ Related: [Why RangeBox exists](WHY-RANGEBOX.md),
 | Forensics | 5 | Incident reconstruction and evidence | All | Respond, Recover |
 | OT | 5 | ICS/SCADA concepts and defence | Energy, water, manufacturing, transport | Protect, Detect |
 | Identity | 4 | Session, MFA, and access-control design | Finance, government, health | Protect |
+| Space | 1 | Satellite bus telemetry and command authentication | Telecom, government, research | Identify, Protect, Detect |
 
 ## By sector
 

@@ -17,6 +17,7 @@ points for a task.
 | [Competency and evidence](competency-and-evidence/README.md) | Contracts, evidence records, reviews, appeals, readiness |
 | [Privacy and consent](privacy-and-consent/README.md) | Consent domains, revocation, erasure, suppression, export |
 | [Cyber DNA](cyber-dna/README.md) | Events, evidence, affinity, snapshots, GPS boundaries |
+| [External credentials](external-credentials/README.md) | Self-reported outside learning mapped to Career Atlas and GPS |
 | [SSO and LTI](sso-and-lti/README.md) | OIDC, SAML, LDAP, LTI 1.3, identity providers |
 | [Uploads and workbook](uploads-and-workbook/README.md) | Lab import, workbook ZIP, workbook answers, wiki build |
 

@@ -28,7 +28,7 @@ docker compose \
 
 | Service | Container | Profile | Purpose |
 |---|---|---|---|
-| `db` | `ocr-db` | always | PostgreSQL 15 |
+| `db` | `ocr-db` | always | PostgreSQL 17 |
 | `redis` | `ocr-valkey` | always | Valkey rate-limit counters |
 | `docker-socket-proxy` | `ocr-docker-proxy` | always | restricted Docker API |
 | `backend` | `ocr-backend` | always | FastAPI, scheduler, orchestration |
@@ -82,6 +82,8 @@ docker compose --env-file .env -f docker-compose.prod.yml exec -T backend \
 - Keep `docker_control` internal.
 - The `wiki-builder` is a one-shot tool; it must not stay running.
 - The `sso` profile is a demo/reference stack. It is not a production IdP.
+- OCR platform services set bounded `json-file` logging (`max-size=10m`,
+  `max-file=3`) in both development and production Compose.
 - Any new port must be justified in [Network and ports](network-and-ports.md).
 
 ## Related

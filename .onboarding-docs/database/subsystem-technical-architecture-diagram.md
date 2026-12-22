@@ -8,7 +8,7 @@ flowchart TB
         BK["Backup service<br/>backup role"]
     end
 
-    subgraph PG["PostgreSQL 15 (ocr-db)"]
+    subgraph PG["PostgreSQL 17 (ocr-db)"]
         subgraph Domains["Domain tables"]
             Identity["users, auth_sessions, external_identities"]
             Learning["courses, enrollments, labs, sessions, completions"]

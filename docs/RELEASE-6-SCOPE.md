@@ -41,7 +41,7 @@ build on it. Design and definition of done:
 [Release 6.5 evidence retention](RELEASE-6.5-EVIDENCE-RETENTION.md) and the
 per-course [course data contract and consent](COURSE-DATA-CONTRACT.md).
 
-Release 5 proved the teaching loop: 223 labs, a competency contract for every
+Release 5 proved the teaching loop: 224 labs, a competency contract for every
 lab, deterministic flag scoring, Cyber DNA v3, and a single-host deployment that
 two campuses can run. Release 6 makes that loop **institution-grade**. It turns
 the competency model into the authoritative vocabulary, makes evidence a
@@ -146,7 +146,7 @@ proof, authentication hardening, and the release rehearsal.
 | Evidence Engine (6.0) | **Shipped** | Records, competency links, rubrics, reviews, appeals, flag/quiz adapters, workbook answers, replay-safe provenance |
 | Rubric registry | **Shipped** | Five versioned rubrics, including the capstone brief |
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
-| Competency contracts | **Complete** | 223 of 223 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
+| Competency contracts | **Complete** | 224 of 224 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
 | Coverage gate for every object | **Partial** | Labs and all 9 quiz pathways map cleanly; audit result is `Foundation (6.0): READY`. Capstones are `not_implemented` and badges are `derived`; decide whether 6.0 ships with those labelled gaps or adds per-badge competency lists |
 | Learner-visible score gate | **Partial** | DNA, portfolio, readiness, competency views, and the portfolio export show unmeasured rather than zero; analytics PDFs print a dash for a zero denominator with a legend. The transcript PDF carries no competency score, so it has nothing to gate |
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |

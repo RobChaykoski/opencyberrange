@@ -28,7 +28,7 @@ flowchart TB
     end
 
     subgraph Data["Subsystem: data"]
-        PG[("PostgreSQL 15<br/>ocr-db")]
+        PG[("PostgreSQL 17<br/>ocr-db")]
         Valkey[("Valkey 9.1.3<br/>ocr-valkey<br/>rate limits only")]
         WorkVol[("workbook_data<br/>Exercise Studio + erasure ledger")]
         BackupVol[("backups_data<br/>snapshots")]

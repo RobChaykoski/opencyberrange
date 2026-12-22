@@ -17,7 +17,7 @@ flowchart TB
     subgraph Core[Core containers]
         FE[ocr-frontend nginx 80 443]
         BE[ocr-backend uvicorn FastAPI 127.0.0.1 8000]
-        DB[ocr-db PostgreSQL 15 5432]
+        DB[ocr-db PostgreSQL 17 5432]
         RD[ocr-valkey Valkey 9.1.3 6379]
     end
 
@@ -57,7 +57,7 @@ flowchart TB
 |-----------|---------|---------|------|
 | `ocr-frontend` | nginx | 80 and 443 | Serves the SPA and the `wiki_data` volume, proxies the API and `/idp` |
 | `ocr-backend` | Python + uvicorn / FastAPI | 127.0.0.1:8000 | API, SSO, lab orchestration, firewall apply |
-| `ocr-db` | PostgreSQL 15 | internal 5432 | PostgreSQL, `max_connections=300` |
+| `ocr-db` | PostgreSQL 17 | internal 5432 | PostgreSQL, `max_connections=300` |
 | `ocr-valkey` | Valkey 9.1.3 | internal 6379 | Shared rate-limit counters |
 | `ocr-dex` (optional) | Dex | internal 5556, behind `/idp` | Local OIDC test IdP |
 | `ocr-ldap` (optional) | OpenLDAP | internal 389 | Local directory for the Dex test stack |
@@ -80,7 +80,9 @@ The backend mounts the Docker socket, the labs directory, the workbook volume, a
     The backend image computes its default worker count as `(nproc * 2) + 1`, capped at 9. The production Compose file currently starts a single worker so the scheduler and file-based session state stay on one process; Redis still keeps rate-limit counters shared if you raise that value.
 
 !!! warning "In-memory state is not shared across workers"
-    With multiple workers running, a Python dictionary held at module level in one worker is invisible to the others. A value written on one request can read back empty on the next. Any state that must survive across requests uses file-based storage under `/tmp`, not a module-level variable. Keep this in mind when you debug intermittent empty responses.
+    With multiple workers running, a Python dictionary held at module level in one worker is invisible to the others. A value written on one request can read back empty on the next. Any state that must survive across requests uses file-based storage under `/app/run-state` (mode 750, or a private OS temp
+directory for local development), not a module-level variable. Keep this in
+mind when you debug intermittent empty responses.
 
 ## Student access and mobile shell
 

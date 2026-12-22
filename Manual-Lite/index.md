@@ -51,28 +51,33 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
-## What's new in Release 5.63
+## What's new in Release 5.65.78
 
-- **223 lab definitions, 211 with workbooks.** Of those, 176 are in the public
-  catalogue and 47 are scoped to an assigned course. The current edition and the
-  content enabled on your server decide what you see.
-- **Stuck? Ask for help.** Every running exercise now carries a help control that
+- **External learning and outside credentials.** The **Career GPS** tab now
+  includes a panel for recording self-reported courses, certifications, and
+  programs you completed outside the platform. Mapped credentials appear as
+  supporting signals in the Career Atlas and Career GPS; they never count as
+  verified platform evidence. See
+  [External learning and credentials](02_Student_Guide/35_External_Credentials.md).
+- **224 lab definitions, 213 with workbooks.** Of those, 176 are in the public
+  catalogue and 47 are scoped to an assigned course. The catalogue now includes
+  the Space Systems (NTN) track. The current edition and the content enabled on
+  your server decide what you see.
+- **Knowledge checks on every track.** The Space/NTN track now has a fallback
+  benchmark bank, and the shared certification bank carries 164 items across
+  nine pathways. See
+  [Knowledge Checks and Level Quizzes](02_Student_Guide/33_Knowledge_Checks_and_Level_Quizzes.md).
+- **Disk and log hygiene.** Disk Management is reachable from the Exercises and
+  System health tabs, the System health view shows host disk usage, older
+  rollback tags are pruned while the newest rollback per repository is kept,
+  and OCR containers use bounded JSON logging (10 MB x 3). See
+  [Disk Management](04_Admin_Guide/24_Disk_Management.md).
+- **Content quality review.** Administrators can review provisional NICE
+  mappings from the Exercise library, open draft or unlisted labs directly, and
+  mark mapped items reviewed.
+- **Stuck? Ask for help.** Every running exercise carries a help control that
   opens a support ticket for a person without stopping the lab. See
   [Getting Help When You Are Stuck](02_Student_Guide/34_Getting_Help_When_Stuck.md).
-- **Learner support queue.** Administrators work those tickets in
-  **Admin → Platform settings → Support**: claim, resolve, and keep a resolution
-  note. See [Learner Support Queue](04_Admin_Guide/31_Learner_Support_Queue.md).
-- **Tool requirements on each lab.** A lab row names up to three tools the
-  exercise expects, so you can pick an exercise that matches the tools you have
-  before you launch it.
-- **Shuffled answer options.** Knowledge checks and level quizzes present answer
-  options in a different order each attempt. Answer by content, not position;
-  scoring still uses the authored answer.
-- **Safer flags.** Per-session flag rotation is verified end to end, and every lab
-  submission path has a regression test. A correct flag is never refused because
-  of rotation.
-- **Workbook fixes.** The workbook renders styled inside the workspace, and a
-  pasted command reaches the terminal without the unsafe-paste dialog.
 
 Earlier releases added the evidence ledger, instructor evidence review, analyst
 answers, multi-path career affinity, Authentik SSO, and forced row-level tenant
@@ -114,6 +119,8 @@ for the deployment record.
   [Navigating your Cyber DNA](02_Student_Guide/22_Navigating_Your_Cyber_DNA.md).
 - Looking for local cybersecurity meetups and community workshops? See
   [Community Events](02_Student_Guide/23_Community_Events.md).
+- Completed a course or certification outside the platform? See
+  [External learning and credentials](02_Student_Guide/35_External_Credentials.md).
 - Exploring where your practice is gaining, what to try next, and how that maps
   to career families and salary context? See
   [Career Atlas and Momentum](02_Student_Guide/21_Career_Atlas_And_Momentum.md)

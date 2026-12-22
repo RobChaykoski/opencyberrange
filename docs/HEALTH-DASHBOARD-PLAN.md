@@ -189,6 +189,6 @@ stopped dashboard both page the on-call channel.
 - [Monitoring stack](../deploy/monitoring/README.md)
 - [Operations monitoring and the external watchdog](OPERATIONS-MONITORING.md)
 - [Deployment runbook](DEPLOYMENT-RUNBOOK.md)
-- [Deployment status](status-dashboard.md)
+- [Deployment status (archived 5.30 snapshot)](archive/status-dashboard-5.30.md)
 - [Backup security](BACKUP-SECURITY.md)
 - [Tenant isolation status](TENANT-ISOLATION-STATUS.md)

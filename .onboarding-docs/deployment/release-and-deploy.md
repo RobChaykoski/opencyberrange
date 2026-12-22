@@ -13,7 +13,7 @@ Bump all version locations together:
 - `platform/frontend/package.json`
 - the manual and release pages that print the version
 
-Update `CHANGELOG.md` and the release scope or deliverables page.
+Update `CHANGELOG.md`, `docs/RELEASES.md`, `Manual-Lite/00_Server_Deployment/01_Prerequisites.md`, and any generated release pages. Run `python scripts/release-preflight.py` before tagging; it requires a clean tree, matching versions, a verified signed lock, a current integrity manifest, and all triggered CI gates green.
 
 ## 2. Regenerate generated records
 
@@ -69,7 +69,8 @@ Confirm `PASSED` before tagging.
 
 ```bash
 git tag -s vX.Y.Z -m "Release X.Y.Z"
-git push origin main --tags
+git push origin main
+git push origin vX.Y.Z
 # Mirror the commit and tag to the self-hosted Forgejo copy as well:
 git push forgejo main --tags
 ```
@@ -82,10 +83,21 @@ and does not trigger deployment.
 
 ## 6. Deploy on the host
 
+In-place production layout:
+
 ```bash
-bash scripts/deploy-inplace.sh --dry-run
-bash scripts/deploy-inplace.sh
+bash scripts/deploy-inplace.sh --tag vX.Y.Z --skip-labs
 ```
+
+Legacy split/development layout:
+
+```bash
+DEPLOY_TAG=vX.Y.Z bash scripts/deploy-updates.sh --platform
+```
+
+Add `--prebuild` only when lab images need rebuilding. Both layouts rebuild the
+14 wiki sites from the checked-out tag, so the live user and admin manual tracks
+the deployed tag. OCR containers use bounded `json-file` logs (10 MB x 3).
 
 The script uses `platform/docker-compose.prod.yml`, plus `adopt` and `override`
 if present. It builds images, applies migrations, recreates services, and checks
@@ -106,6 +118,8 @@ Update:
 - `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`
 - `docs/archive/release-deliverables/RELEASE-X.Y.Z-DELIVERABLES.md`
 - the project overview pack if the API or infrastructure changed
+- `Manual-Lite/` pages and screenshots when the UI changed (`docs/MANUAL-SCREENSHOTS.md`)
+- `.onboarding-docs/` when routes, services, or the stack changed
 
 ## 8. Rollback
 

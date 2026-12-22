@@ -8,14 +8,22 @@ Lab images and Docker build cache accumulate over time and fill the host disk. D
 
 ## Where it lives
 
-Disk Management is a modal launched from the **Exercises** tab, not a standalone screen. Open the **Exercises** link in the left sidebar (or go to `/admin?tab=labs`), then click the **Disk Management** button in the panel header.
+Disk Management is a modal reachable from the **Exercise library** tab and from
+the **System health** tab; it is not a standalone screen. Open either tab in the
+Admin Panel and click the **Disk Management** button in the panel header. The
+**System health** tab also shows a **Host disk** card with total, used, free,
+and percent used.
 
 ## Steps
 
-1. Open the **Exercises** tab from the sidebar.
-2. Click **Disk Management** in the header to open the modal.
+1. Open the **Exercise library** tab (`/admin?tab=exercises`) or **System
+   health** tab (`/admin?tab=system`) from the Admin Panel.
+2. Click **Disk Management** in the panel header to open the modal.
 3. Read the four usage cards: **Images**, **Build Cache**, **Containers**, and **Volumes**. Each shows total size and how much is reclaimable.
-4. Click **Prune Images** to remove all images not used by a running container. Exercises rebuild on their next launch.
+4. Click **Prune Images** to remove dangling and superseded images and older
+   `pre-*` rollback tags. The newest rollback tag for each repository is kept, as
+   are images used by a running container. Exercises rebuild on their next
+   launch.
 5. Click **Prune Cache** to remove cached build layers. Future builds run longer because layers rebuild from scratch.
 6. Click **Refresh** to recompute usage, or **Close** to dismiss the modal.
 
@@ -31,10 +39,18 @@ Disk Management is a modal launched from the **Exercises** tab, not a standalone
 After a prune, the usage cards drop to reflect the reclaimed space. The button shows "Pruning..." while the operation runs.
 
 !!! warning "Pruning forces rebuilds"
-    Both prune actions are destructive to caches. The next spawn or build of an affected exercise is slower because images and layers rebuild. Run a prune when you need space, not as routine maintenance.
+    Both prune actions are destructive to caches. The next spawn or build of an affected exercise is slower because images and layers rebuild. Run a prune when you need space, not as routine maintenance. Do not run a host-level `docker image prune -a`; it removes prebuilt lab images.
 
 !!! tip "Per-exercise image cleanup is separate"
-    To clear the cached image for one exercise only, use the **Delete cached Docker images** action on that exercise's row in the Exercises list rather than pruning everything. The same host disk usage also appears on the **System** tab Health card.
+    To clear the cached image for one exercise only, use the **Delete cached Docker images** action on that exercise's row in the Exercises list rather than pruning everything. The host disk usage also appears on the **System** tab **Host disk** card.
+
+## Container logs
+
+OCR platform containers use bounded `json-file` logging on both the production
+and development Compose files (`max-size=10m`, `max-file=3`). A long-running lab
+or debug session cannot fill the host disk through container logs alone. Lab
+containers follow the same log rotation settings where they are created by the
+platform.
 
 ## If the modal cannot load usage
 

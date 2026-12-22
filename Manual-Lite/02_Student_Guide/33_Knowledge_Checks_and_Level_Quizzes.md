@@ -13,6 +13,13 @@ not the same assessment.
 Both use the same navigation and submission layout so you do not have to learn a
 second pattern.
 
+The shared certification question bank currently carries **164 original items
+across nine pathways**. There are **26 lab and track quiz banks** with **158
+questions**: 14 lab-specific banks and 12 track fallback banks, including a
+Space/NTN track bank for `ntn-1-1-bus-telemetry-and-commands`. Practice exams
+draw from the shared certification bank; they are study signals, not
+certifications.
+
 The platform shows the answer options in a different order for each attempt, and
 the order can differ between two learners on the same question. Answer by
 reading the option, not by remembering its position. The shuffle applies to the

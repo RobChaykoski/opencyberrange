@@ -34,7 +34,7 @@ instructor scoped access, and retain or archive the cohort according to policy.
 | POST | `/api/courses/{id}/archive` | archive a cohort |
 | POST | `/api/courses/{id}/toggle-active` | activate or pause |
 | POST | `/api/courses/{id}/feedback` | course feedback |
-| GET | `/api/courses/{id}/scoreboard` | course-scoped scoreboard |
+| GET | `/api/courses/{id}/scoreboard` | course-scoped legacy scoreboard (enrolment or instructor) |
 | GET/PUT | `/api/admin/courses/{id}/retention` | retention policy |
 | POST | `/api/admin/courses/{id}/retention/preview` | preview deletion |
 
@@ -72,7 +72,7 @@ instructor scoped access, and retain or archive the cohort according to policy.
 ```bash
 cd platform/backend
 python -m pytest tests/test_course_progress_focus.py tests/test_course_feedback.py \
-  tests/test_tenant_rls.py tests/test_course_progress_focus.py -q
+  tests/test_tenant_rls.py -q
 ```
 
 ## Extension checklist

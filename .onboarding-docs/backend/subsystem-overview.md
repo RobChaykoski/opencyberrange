@@ -58,7 +58,8 @@ platform/backend/
 | Analytics and reports | `routers/analytics.py`, `dashboard.py`, `instructor.py`, `reports.py` | `services/analytics_report.py`, `pdf_report.py`, `report_integrity.py` |
 | Competency and evidence | `routers/evidence.py`, `competency_reviews.py` | `services/competency_*`, `evidence*`, `models/evidence.py` |
 | Consent and privacy | `consent/`, `routers/auth.py` | `services/erasure.py`, `erasure_ledger.py`, `privacy.py` |
-| Cyber DNA and GPS | `cyber_dna/`, `routers/profile.py` | `services/cyber_gps.py`, `skill_dna.py` |
+| Cyber DNA and GPS | `cyber_dna/`, `routers/profile.py` | `services/cyber_gps.py`, `skill_dna.py`, `navigation.py` |
+| External learning | `routers/learning_opportunities.py` | `services/learning_opportunities.py`, `data/learning-opportunities.yaml` |
 | SSO and LTI | `routers/sso.py`, `lti.py` | `services/oidc.py`, `saml_auth.py`, `ldap_auth.py`, `lti.py` |
 | Admin and governance | `routers/admin.py`, `governance.py`, `audit.py` | `services/audit.py`, `security_events.py`, `system_metrics.py` |
 | Uploads and workbook | `routers/workbook.py`, `instructor.py`, `admin.py` | `services/workbook_builder.py`, `lab_upload.py`, `exercise_transfer.py` |

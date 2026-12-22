@@ -1,6 +1,6 @@
 # Database subsystem
 
-The platform uses PostgreSQL 15 as its transactional system of record. The
+The platform uses PostgreSQL 17 as its transactional system of record. The
 database stores accounts, courses, labs, sessions, completions, evidence,
 consent, security events, and audit history. It does not store lab images or
 learner filesystem data.
@@ -10,7 +10,7 @@ learner filesystem data.
 | Item | Value |
 |---|---|
 | Container | `ocr-db` |
-| Image | `postgres:15-alpine` |
+| Image | `postgres:17-alpine` |
 | Port | 5432, internal only |
 | Volume | `postgres_data` |
 | Role separation | application, migrator, backup |

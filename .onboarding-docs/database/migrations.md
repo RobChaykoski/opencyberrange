@@ -1,8 +1,8 @@
 # Migrations
 
 The platform uses Alembic. The current head at the time of writing is
-`0067_course_content_rls`; read the live head from the repository, not from this
-page.
+`0082_external_credentials`; read the live head from the repository, not from
+this page.
 
 ## Tools
 

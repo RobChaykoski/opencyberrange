@@ -30,10 +30,19 @@ no foreign keys into them.
 | GET | `/api/dna/v3/interest` | interest signals |
 | GET | `/api/dna/v3/affinity` | career affinity, gated |
 | GET/POST | `/api/dna/v3/snapshots` | immutable snapshots |
+| POST | `/api/profile/gps` | Career GPS directions (consent-gated) |
+| GET | `/api/navigation/position`, `/api/navigation/route/{role_id}` | navigation contract |
+| GET/POST | `/api/profile/external-credentials` | self-reported outside credentials |
+| GET | `/api/profile/learning-opportunities` | curated external learning opportunities |
+| POST | `/api/profile/gps` | Career GPS directions (consent-gated) |
+| GET | `/api/navigation/position`, `/api/navigation/route/{role_id}` | navigation contract |
+| GET/POST | `/api/profile/external-credentials` | self-reported outside credentials |
+| GET | `/api/profile/learning-opportunities` | curated external learning opportunities |
 
 ## Behaviour that matters
 
-- **Versioned events.** `2026.1` v3 event contract; formula version `2026.14`.
+- **Versioned events.** `2026.1` v3 event contract; formula version `2026.15`;
+  Career Atlas `2026.3`; navigation contract `1.1`.
 - **Append-only, idempotent evidence.** A replayed event does not duplicate.
 - **Saturating scores.** Competency scores cap at 99.
 - **Affinity gate.** Below 30 labs, 3 domains, and 100 observations the API
@@ -46,6 +55,18 @@ no foreign keys into them.
 - **No catalogue reads.** The context owns its own identifiers. It must not join
   to `labs`, `lab_completions`, `courses`, or enrolments.
 - **Snapshots are immutable.** A correction is a new snapshot.
+- **External credentials are supporting signals only.** A self-reported outside
+  credential maps through `learning-opportunities.yaml` to a career family and
+  competencies. In Career Atlas each mapped credential adds at most 15 points
+  (capped at 30 per family); in Career GPS it raises mapped competency overlap
+  to at most 35/100, below the Bronze held line 45. It never counts as platform
+  evidence, confidence, a held competency, or a hiring signal.
+- **External credentials are supporting signals only.** A self-reported outside
+  credential maps through `learning-opportunities.yaml` to a career family and
+  competencies. In Career Atlas each mapped credential adds at most 15 points
+  (capped at 30 per family); in Career GPS it raises mapped competency overlap
+  to at most 35/100, below the Bronze held line 45. It never counts as platform
+  evidence, confidence, a held competency, or a hiring signal.
 
 ## Persistent state
 

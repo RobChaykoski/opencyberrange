@@ -94,9 +94,17 @@ The frontend image builds with Node 22 and serves with the pinned nginx image.
 ```bash
 cd platform/frontend
 npm run lint
+npm run check:a11y
+npm run check:i18n
 npm test
 npm run build
+npm run check:bundle
 ```
+
+Playwright and axe-core are used by the deployment smoke scripts
+(`scripts/ui-smoke.mjs`, `scripts/ui-tools-map-smoke.mjs`,
+`scripts/ui-manual-screenshots.mjs`). They are installed on demand, not added to
+the runtime frontend dependencies.
 
 ## Feature pages
 

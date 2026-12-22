@@ -35,7 +35,7 @@ tracked. The transcript and professional portfolio are the shareable evidence.
 
 | File | Purpose | Version |
 |---|---|---|
-| `app/data/competency-taxonomy.yaml` | Domains, categories, and 212 competencies. | 1.0 |
+| `app/data/competency-taxonomy.yaml` | Domains, categories, and 246 competencies. | 1.0 |
 | `app/data/competency-mapping.yaml` | Chapter, track, category, and primary-axis mapping to competencies. | 1.0 |
 | `app/data/competency-assessment.yaml` | Five-dimension rubric, proficiency levels, evidence requirements. | 1.0 |
 | `app/data/curriculum-roles.yaml` | 13 pathways, 5 flagship, critical competencies, readiness model. | 1.0 |

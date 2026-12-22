@@ -19,11 +19,12 @@ features.
 | `/certificate/:trackSlug/:levelId` | `Certificate.vue` | level certificate |
 | `/certificate/event/:eventId/:award` | `Certificate.vue` | event certificate |
 | `/verify` | `VerifyCertificate.vue` | public verification |
-| `/verify/certificate/:id` | `VerifyCertificate.vue` | public result |
+| `/verify/certificate/:certificateId` | `VerifyCertificate.vue` | public result |
 
 Supporting components include `CyberDnaV3Panel.vue`, `CareerAtlas.vue`,
-`CareerGps.vue`, `CompetencyRadar.vue`, `ConsentPanel.vue`,
-`AchievementMedallion.vue`, and `GradingReport.vue`.
+`CareerGps.vue`, `CareerGpsCharts.vue`, `ExternalCredentialsPanel.vue`,
+`CompetencyRadar.vue`, `ConsentPanel.vue`, `AchievementMedallion.vue`, and
+`GradingReport.vue`.
 
 ## API calls
 
@@ -33,6 +34,8 @@ Supporting components include `CyberDnaV3Panel.vue`, `CareerAtlas.vue`,
 | Evidence | `GET /api/evidence`, `/api/evidence/{id}` |
 | Competencies | `GET /api/profile/competencies` |
 | DNA | `GET /api/dna/v3/*` |
+| Career GPS / navigation | `POST /api/profile/gps`, `GET /api/navigation/position`, `GET /api/navigation/route/{role_id}` |
+| External credentials | `GET/POST /api/profile/external-credentials`, `PUT/DELETE /api/profile/external-credentials/{id}`, `GET /api/profile/learning-opportunities` |
 | Consent | `GET /api/consent/`, `POST /api/consent/{type}/revoke|grant` |
 | Export | `GET /api/auth/export` |
 | Certificates | `GET /api/profile/transcript.pdf`, certificate routes |
@@ -49,6 +52,18 @@ Supporting components include `CyberDnaV3Panel.vue`, `CareerAtlas.vue`,
   recent reauthentication.
 - **Export is labelled.** The download carries classification and handling
   metadata.
+- **External credentials are self-reported.** The Career GPS tab records
+  outside courses or certifications as supporting signals. A mapped credential
+  adds at most 15 Career Atlas points (capped at 30 per family) and bounded
+  Career GPS overlap credit (35/100) but never counts as verified evidence,
+  confidence, a held competency, or a hiring signal. See
+  [External credentials](../../../backend/features/external-credentials/README.md).
+- **External credentials are self-reported.** The Career GPS tab records
+  outside courses or certifications as supporting signals. A mapped credential
+  adds at most 15 Career Atlas points (capped at 30 per family) and bounded
+  Career GPS overlap credit (35/100) but never counts as verified evidence,
+  confidence, a held competency, or a hiring signal. See
+  [External credentials](../../../backend/features/external-credentials/README.md).
 
 ## Storage
 

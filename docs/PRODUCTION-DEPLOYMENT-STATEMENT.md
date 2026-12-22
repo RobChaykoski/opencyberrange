@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.77 deployment verification
+
+Production and development. Adds the Space/NTN track knowledge check for
+`ntn-1-1-bus-telemetry-and-commands`, corrects certification and quiz-bank
+counts in the documentation, and refreshes Beginning Cybersecurity achievement
+wording.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.77` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` (no migration change) |
+| Signed tag | `v5.65.77` on `5360cd09` |
+| Rollback | `pre-v5.65.77` backend and frontend images on production |
+| Tests | backend focused tests 63 passed with a temporary PostgreSQL 17 database; ruff passed; frontend 281 passed, build passed; quiz banks 26 valid, question bank 164 items, links clean; preflight passed with all 7 triggered gates green |
+| Supply chain | 976 files / 224 lab hashes; `5.65.77` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.77 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.77 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.77` healthy |
+
 ## 5.65.76 deployment verification
 
 Production and development. Fixes the admin provisional NICE review queue
@@ -2198,7 +2216,7 @@ Clean-build test for the ICS lab, performed on 20 November 2026.
 | Guide | title served; 17 challenges |
 | Evidence | present |
 | tshark | 3.6.2 |
-| TRITON workstation | `192.168.1.88` (ephemeral source port) |
+| TRITON workstation | lab client (ephemeral source port) |
 | TriStation frames | `896` |
 | Flag | `<flag>` |
 | `verify-lab-builds.sh` | **0 errors** on dev and prod |
@@ -2418,13 +2436,13 @@ The pre-deploy production backup is
 ## Production cutover: COMPLETE
 
 The one-way production cutover was executed on **16 November 2026 at
-19:21:54 UTC** by the `swocts` administrator.
+19:21:54 UTC** by the platform administrator.
 
 | Item | Value |
 |---|---|
 | Change ticket | `123456` |
-| Approver | Robert Chaykoski |
-| Actor | `swocts` |
+| Approver | `<approver>` |
+| Actor | `<deploy-user>` |
 | Cutover record | `production_cutovers` id 1, `password_confirmed=true` |
 | Evidence hash | `4f76c44efa7a30f70cb098e8da333013ce1aca79db5aee30a53bc78329afcfdf` |
 | Ticket hash (SHA-256 of `123456`) | `8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92` |
@@ -2453,15 +2471,14 @@ before the cutover. Real users and learner data were preserved.
 | `qa_tester_1115` | student | erased |
 | `qa_release_check_20261116` | admin | erased |
 
-- Accounts: **50 → 47**; administrators: **2 → 1** (`swocts`).
+- Accounts: **50 → 47**; administrators: **2 → 1**.
 - Suppression ledger: 3 `committed` entries with hashed identities.
-- Audit: 3 × `USER_DELETED` under ticket `123456` / approver Robert Chaykoski.
+- Audit: 3 × `USER_DELETED` under ticket `123456` / `<approver>`.
 - Security event: `production.test_account_cleanup` #366.
 
-Two accounts were deliberately retained by the operator: `smoke_tester`
-(`smoke@swocts.com`, deployment smoke account) and `tester`
-(`sgcloudca@gmail.com`, ambiguous one-off). They are not real-user data loss
-risks, but they are not production identities; remove `smoke_tester` in
+Two accounts were deliberately retained by the operator: a deployment smoke
+account and one ambiguous one-off account. They are not real-user data loss
+risks, but they are not production identities; remove the smoke account in
 Admin → Users when convenient.
 
 ## Deployment state

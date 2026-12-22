@@ -26,7 +26,7 @@ spawn before any container starts.
 ```yaml
 x-ocr-topology:
   training_user: analyst
-  training_password: "Topology2026"
+  training_password: "<training-password>"
   nodes:
     h1:
       service: h1

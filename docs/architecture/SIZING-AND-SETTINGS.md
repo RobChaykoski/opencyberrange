@@ -159,9 +159,9 @@ Set by `backend/data/entitlement.json`; no file = Lite defaults.
 | Lab subnets | 10.100.0.0/14 | `WG_NETWORK_BASE` (10.100) |
 | VPN client base | 10.0.0.0 | `WG_CLIENT_BASE` |
 
-Documentation examples use `192.168.120.0/24` as a placeholder management
-subnet. Replace it with your own; never copy the example addresses into a live
-deployment.
+Documentation examples use `<private-subnet>` placeholders and the RFC 5737
+ranges (`192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24`). Replace them with
+your own values; never copy an example address into a live deployment.
 
 ## 8. Virtualization requirement
 

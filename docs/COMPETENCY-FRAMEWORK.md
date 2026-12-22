@@ -12,8 +12,8 @@ not ready for Release 6.
 
 | Piece | Release 5 state |
 |---|---|
-| Taxonomy | 212 competencies across domains and categories (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 223 labs mapped; **223 reviewed**, **0 baseline derived** (`app/data/competency-contracts.yaml`) |
+| Taxonomy | 246 competencies across 16 domains and categories (`app/data/competency-taxonomy.yaml`) |
+| Lab contracts | 224 labs mapped; **224 reviewed**, **0 baseline derived** (`app/data/competency-contracts.yaml`) |
 | Scoring | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Pathways | 13 curriculum roles with critical competencies and capstone briefs (`app/data/curriculum-roles.yaml`) |
 | Mapping | Chapter, track, category, and primary-axis mapping (`app/data/competency-mapping.yaml`) |

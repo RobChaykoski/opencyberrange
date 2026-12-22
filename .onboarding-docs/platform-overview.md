@@ -60,7 +60,7 @@ shape.
 |---|---|---|
 | Edge and SPA | `ocr-frontend` (nginx + built Vue app) | 80/443, 8443 workbook origin |
 | API and orchestration | `ocr-backend` (FastAPI + scheduler) | `127.0.0.1:8000` only |
-| Database | `ocr-db` (PostgreSQL 15) | internal 5432 |
+| Database | `ocr-db` (PostgreSQL 17) | internal 5432 |
 | Rate-limit store | `ocr-valkey` (Valkey 9.1.3) | internal 6379 |
 | Docker control | `ocr-docker-proxy` | internal `docker_control` network |
 | Wiki builder | one-shot `wiki-builder` | tools profile, writes `wiki_data` |
@@ -101,7 +101,7 @@ Full sizing and connection-budget notes:
 | Data access | SQLAlchemy 2.1, psycopg 3, Alembic 1.20 | ORM, migrations, PostgreSQL access |
 | Auth | PyJWT, pwdlib/Argon2id, bcrypt legacy rehash, pyotp | Tokens, password hashing, MFA |
 | Background work | APScheduler, Docker SDK, aiohttp/requests | Session expiry, cleanup, lab orchestration |
-| Database | PostgreSQL 15 | Transactional system of record |
+| Database | PostgreSQL 17 | Transactional system of record |
 | Cache | Valkey 9.1.3 | Shared rate-limit counters only, no persistence |
 | Lab runtime | Docker Compose projects via socket proxy | Isolated per-session lab networks |
 | VPN | WireGuard + Peer Manager | Per-learner `/32` route to a lab `/24` |
@@ -126,6 +126,13 @@ Exact versions and image digests: [`versions.yaml`](../versions.yaml).
 | Evidence record | Append-only proof that a competency was observed |
 | Consent domain | A switch that blocks derived features and purges data on revocation |
 | Tenant | The institution boundary used by row-level security and policy |
+| External credential | A self-reported outside course or certification mapped as a supporting Career Atlas/GPS signal |
+| Track fallback quiz | A `_track_quiz.yaml` general benchmark used when a lab has no lab-specific `quiz.yaml` |
+
+Current catalogue at 5.65.78: **224 lab definitions**, **213 with workbook links**,
+**176 public**, **47 course-scoped**, **14 tracks**, **246 competencies in 16
+domains**. The shared certification question bank has **164 items across 9
+pathways**; there are **26 lab/track quiz banks with 158 questions**.
 
 ## Non-negotiables
 

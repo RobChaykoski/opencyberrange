@@ -126,7 +126,7 @@ services:
     environment:
       FLAG: "OCR{...}"
       TRAINING_USER: "analyst"
-      TRAINING_PASSWORD: "Netlab2026"
+      TRAINING_PASSWORD: "<training-password>"
     cap_add:
       - NET_ADMIN
       - NET_RAW

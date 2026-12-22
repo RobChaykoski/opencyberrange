@@ -15,8 +15,10 @@ safely when the backend rejects a token.
 | `/forgot-password` | `views/ForgotPassword.vue` | request reset |
 | `/reset-password` | `views/ResetPassword.vue` | consume reset token |
 | `/sso/callback` | `views/SsoCallback.vue` | exchange one-time code |
-| `/lti/callback` | `views/LtiCallback.vue` | LTI launch exchange |
+| `/lti/callback` | `views/SsoCallback.vue` | LTI launch exchange (shared handler) |
+| `/lti/deep-link` | `views/DeepLinkPicker.vue` | LTI 1.3 Deep Linking picker |
 | `/setup` | `views/Setup.vue` | first-run wizard |
+| `/change-password` | `views/ChangePassword.vue` | forced or voluntary password change |
 
 ## API calls
 

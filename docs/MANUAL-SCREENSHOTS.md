@@ -10,17 +10,17 @@ images do not drift when the interface changes.
 - Student pages: dashboard, sidebar navigation, exercises hub, track page, lab
   statuses, courses, course overview, VPN setup, the threat map, the tools
   catalogue (including the ZAP card), profile sections (including the AI and
-  career data consent panel), community events, change password, the mobile
-  shell, and a workbook in its own tab.
+  career data consent panel and the external-credentials panel), community
+  events, change password, the mobile shell, and a workbook in its own tab.
 - Lab workspace (opt-in): the active-lab panel, timer controls, flag form, hints,
   the workbook pane, including the resizable desktop/details/workbook split, and
   the **Stuck? Ask for help** form.
 - Instructor pages: panel overview, course cards, and every course-management
   sub-tab.
-- Admin pages: overview, pending approvals, create-user form, locked users,
-  exercises, import-exercise modal, tracks, edit-lab and compose modals,
-  create-lab, disk management, sessions, VPN peers, activity log, settings,
-  features, the system tab, and the learner support queue.
+- Admin pages: attention overview, pending approvals, create-user form, locked
+  users, exercise library, import-exercise modal, tracks, edit-lab and compose
+  modals, create-lab, disk management, sessions, VPN peers, activity log,
+  settings, features, the system tab, and the learner support queue.
 
 ## Run it
 
@@ -44,6 +44,8 @@ Optional flags:
 - `UI_MANUAL_PRIVACY=1` leaves Privacy Mode on, which masks usernames, emails,
   and display names. Use it whenever the capture host mirrors production users;
   the current development host does.
+- `UI_BROWSER_EXECUTABLE` points at an existing Chromium/Chrome executable when
+  the Playwright-managed browser is not installed in the default location.
 - `UI_MANUAL_ONLY=stuck-help,support-queue` refreshes only the named images
   instead of the full set. Use it when one screen changed: it avoids replacing
   every student screenshot with a thin test account. Supported names are
@@ -75,7 +77,7 @@ That is expected on a deployment without demo data.
 - Confirm the served release and catalogue before capturing:
   `curl -k -s "$UI_BASE_URL/api/version"` must return the current version, and
   the student dashboard must show the current **public** exercise total (**176**;
-  production registers 223 labs, of which 47 are course-scoped). A footer
+  production registers 224 lab definitions, of which 47 are course-scoped). A footer
   that shows only `v5`, or an old total such as 149, means the capture is stale.
 - The first capture on a fresh demo account may hit the privacy acknowledgement
   modal. The script clicks **I understand** for that demo account; the choice is

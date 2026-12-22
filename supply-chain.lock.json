@@ -85,7 +85,7 @@
       "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
     },
     "docs/GRADUATION-AND-CONTRIBUTION.md": {
-      "sha256": "e91038a3a43224a73c1768eb5f4b6f5d076c2f5388d3b1b319708478e7f6153c"
+      "sha256": "19dbbde256174e25def8b632d5ec66acdebb01aa46beaa2e9fa1cf96f2f4d194"
     },
     "docs/INCLUSIVITY-SAFETY-AUDIT.md": {
       "sha256": "cd613cdb36d890d4ce96786a37422062554a68bd5c6c2a12753fdd5a8e6fa5ee"
@@ -781,7 +781,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "d255102054d5547e1354202f6ee16ff243e4173fd57ffc40d1a0cd9d3b405400"
+      "sha256": "14079a7c65742ebb199c2bfeb5c47615afe64e51e55705a2574c779760bbcd59"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1708,7 +1708,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "5f0aa14f3ffa31a8ab598b41fbe89f6ca2bdf8c06c497283f91483ba46e184cf"
+      "sha256": "9cd9583d10048a63c15459f0d73b19ea8e765bb9b9184fbe06cef60b0df9fb4f"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1750,10 +1750,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "74255d80bc0b65caabc6d15173c6f4ec45dc407a282d6e1f7227a70c05cbd217"
+      "sha256": "e0d9a0264604b6213fc2b84853fcffff57a29623479bbf437bbdf8ca5011be62"
     },
     "platform/frontend/package.json": {
-      "sha256": "0dced5ff5eb65d99da419974af100da6580d5f56cc108544cf443b586a669994"
+      "sha256": "f85e00cecbbdf64aa5365ca4c728276176190eb974926cb20020fbc6d734d899"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2926,7 +2926,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "334232a951d2cf81fef0d619f9b73f31ebbbde606d0a5879c03f149aba7971ff"
+      "sha256": "4bdba7dcfdba4113bcb6553e46cc2bc071f10e2af942e9c71125d4aa045e9a46"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4295,6 +4295,6 @@
       ]
     }
   },
-  "release": "5.65.77",
+  "release": "5.65.78",
   "schema": 1
 }

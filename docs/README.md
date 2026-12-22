@@ -11,7 +11,7 @@ The signed tag and [`versions.yaml`](../versions.yaml) win over any page.
 | [Production deployment statement](PRODUCTION-DEPLOYMENT-STATEMENT.md) | The deployed release, cutover state, and evidence |
 | [Deployment runbook](DEPLOYMENT-RUNBOOK.md) | Operating the development and production hosts |
 | [Validation report](VALIDATION-REPORT.md) | Historical 5.17.7 validation snapshot; current evidence is CI and the deployment statement |
-| [Lab and content counts](COUNTS.md) | The canonical 223-lab definitions and counts |
+| [Lab and content counts](COUNTS.md) | The canonical 224-lab definitions and counts |
 | [Deployment topology and sizing](DEPLOYMENT-TOPOLOGY-AND-SIZING.md) | Supported shape, ports, and database budget |
 
 ## Browse by intent
@@ -109,6 +109,9 @@ scale, federation, then the AI mentor.
 - [Pilot 2 readiness](PILOT-2-READINESS.md), [operations](PILOT-2-OPERATIONS.md), and [checklist](PILOT-2-CHECKLIST.md)
 - [Lab tool coverage and audit](LAB-TOOL-AUDIT.md)
 - [Refreshing the manual screenshots](MANUAL-SCREENSHOTS.md)
+- [All-pages skill review and recommendations](reviews/ALL-PAGES-SKILL-REVIEW-2026-12-22.md)
+- [Student Lab Workspace MVP](STUDENT-LAB-WORKSPACE-MVP.md)
+- [Documentation update backlog](DOCUMENTATION-UPDATE-BACKLOG.md)
 - [Code review, 30 November 2026](CODE-REVIEW-2026-11-30.md)
 - [Services audit, 30 November 2026](SERVICES-AUDIT-2026-11-30.md)
 - [Release tags and release records](RELEASES.md) — every earlier release, in order
@@ -211,7 +214,7 @@ scale, federation, then the AI mentor.
 - [OS support](OS-SUPPORT.md) and [browser matrix](BROWSER-MATRIX.md)
 - [MinIO object storage design note](MINIO-OBJECT-STORAGE.md)
 - [Simulated cloud range](SIMULATED-CLOUD.md)
-- [Deployment status](status-dashboard.md)
+- [Deployment status](archive/status-dashboard-5.30.md) (archived 5.30 snapshot)
 - [Host health dashboard plan](HEALTH-DASHBOARD-PLAN.md) and [monitoring instance](../deploy/monitoring/README.md)
 - [Community events calendar](COMMUNITY-EVENTS-CALENDAR.md)
 - [2027 curriculum tracks](CURRICULUM-TRACKS-2027.md)

@@ -12,8 +12,9 @@ dedicated origin and keeps access scoped with an HttpOnly cookie.
 |---|---|---|
 | `/workbooks` | `WorkbooksLanding.vue` | workbook landing |
 | `/workbook-answers` | `WorkbookAnswers.vue` | answer workspace |
-| `/exercises/:trackSlug/briefing` | `ExerciseBriefing.vue` | embeds the chapter |
-| `/admin` (Workbook tab) | `Admin.vue` | upload, build, delete |
+| `/exercises/:trackSlug/briefing` | `ExerciseBriefing.vue` | read-only pop-out briefing with workbook link |
+| `/wiki/...` | MkDocs static site | served by nginx from `wiki_data` |
+| `/admin?tab=exercises` (Workbook view) | `Admin.vue` | upload, build, delete workbook chapters |
 
 The wiki itself is served at `/wiki` by nginx from the `wiki_data` volume. A
 separate 8443 origin can be configured with `WIKI_BASE_URL`.

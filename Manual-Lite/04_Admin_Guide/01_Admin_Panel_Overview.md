@@ -27,11 +27,11 @@ links into:
 Tools, Governance, and Resources are separate sections. There is no top
 navigation bar; you move between areas from the sidebar.
 
-The whole Admin Panel is one screen. Each admin tab link sets a `?tab=` value on
-the `/admin` route and swaps the main area, so Users is `/admin?tab=users`,
-Sessions & activity is `/admin?tab=monitoring`, and so on. The manual pages in
-this guide are task oriented, so several of them describe controls that live
-under the same tab.
+The Admin Panel opens on the **Needs attention** tab. Each admin tab link sets a
+`?tab=` value on the `/admin` route and swaps the main area, so Users is
+`/admin?tab=users`, Sessions & activity is `/admin?tab=monitoring`, and so on.
+The manual pages in this guide are task oriented, so several of them describe
+controls that live under the same tab.
 
 **Reports & analytics** is the exception: it opens the separate `/reports` page rather than a tab inside `/admin`. The Admin Panel keeps its current tab while you review reporting, and the Report link is highlighted in the sidebar. See [Reporting and Analytics](28_Reporting_And_Analytics.md).
 
@@ -42,9 +42,9 @@ quality controls, the text-only clipboard guard, and the pop-out workspace. See
 
 <figure markdown>
 
-![Admin Panel Users tab with stat cards across the top and the user table below](img/admin-panel-overview.png)
+![Admin Panel Needs attention tab with shortcut cards and the left sidebar for navigation](img/admin-panel-overview.png)
 
-<figcaption>The Admin Panel opens on the Users tab, with platform stat cards across the top and the left sidebar for navigation.</figcaption>
+<figcaption>The Admin Panel opens on the Needs attention tab, with shortcut cards to pending approvals, locked accounts, active labs, security, system health, and content quality.</figcaption>
 </figure>
 
 ## Stat cards
@@ -63,35 +63,41 @@ The Pending card is the only way to reach the pending list; there is no separate
 
 ## Tab and sub-tab map
 
-The Admin Panel groups every operator task under nine tabs in four groups:
-People, Learning, Operations, and Configuration. Some tabs hold sub-tabs or
-sub-views; one opens a modal. The map below shows which tab holds each task this
-guide covers.
+The Admin Panel groups every operator task under ten tabs in five groups:
+Overview, People, Learning, Operations, and Configuration. Some tabs hold
+sub-tabs or sub-views; Disk Management is a modal reachable from the Exercise
+library and System health tabs. The map below shows which tab holds each task
+this guide covers.
 
 ```mermaid
 flowchart TD
-  A[Admin Panel /admin] --> U[Users tab]
+  A[Admin Panel /admin] --> ATT[Needs attention tab]
+  A --> U[Users tab]
   A --> P[Pending list]
   A --> E[Exercise library tab]
+  A --> Q[Content quality tab]
   A --> M[Sessions & activity tab]
   A --> C[Course catalogue tab]
+  A --> SEC[Security tab]
   A --> SET[Platform settings tab]
   A --> SYS[System health tab]
   A --> R[Reports & analytics page]
 
+  ATT --> ATT1[Pending approvals, locked accounts, active labs, security, system, quality]
   U --> U1[Create, edit, unlock, disable, delete users]
   U --> U2[Import / Export users]
   P --> P1[Approve or reject registrations]
-  E --> E1[Manage exercises]
+  E --> E1[Manage exercises and NICE provisional queue]
   E --> E2[Tracks and Levels]
-  E --> E3[Workbook]
-  E --> E4[Disk Management modal]
+  E --> E3[Disk Management modal]
+  Q --> Q1[Competency contract coverage]
   M --> M1[Sessions]
   M --> M2[VPN Peers]
   M --> M3[Activity Log]
-  SET --> S1[General, Security, Labs, VPN]
-  SET --> S2[Support: learner help queue]
-  SYS --> SY1[Health, snapshots, restore from another system]
+  SEC --> SEC1[Events, break-glass, service identities, roles]
+  SET --> S1[General, Security, Exercises, VPN, Email, Features]
+  SET --> S2[Achievements, Question banks, Support]
+  SYS --> SY1[Health, backups, integrity, metrics, stress, Disk Management]
   R --> R1[Cross-course signals and exports]
   R1 --> R2[Open a course Analytics tab]
 ```
@@ -123,9 +129,15 @@ with **Stuck? Ask for help**. It is the durable record; the email notification i
 only a prompt. Claim a ticket before working it, then resolve it with a short
 note. See [Learner Support Queue](31_Learner_Support_Queue.md).
 
+The **Exercise library** tab also shows the **NICE coverage** panel and
+**Provisional review queue**. Use **Open** to load a draft or unlisted lab by id,
+then **Mark reviewed** when the provisional mapping is correct. Rows with no
+mapping show **Seed a mapping first** instead of a failing review button. See
+[Managing Labs](08_Managing_Labs.md).
+
 ## Users tab at a glance
 
-The Users tab opens by default and shows one row per account:
+The Users tab (`?tab=users`) shows one row per account:
 
 | Column | What it shows |
 | --- | --- |
@@ -185,7 +197,12 @@ Older bookmarks still resolve. The following query values redirect to the curren
 | `?tab=curriculum` | Exercises, Tracks and Levels view |
 
 !!! note "Privacy mode masks identities"
-    Privacy Mode is an optional toggle in the instructor and admin sidebar, off by default. Turn it on to mask usernames and emails in the Users table and any roster, session, or activity view, so you can share the panel during a class even when real accounts are present.
+    Privacy Mode masks usernames and emails in the Users table and any roster,
+    session, or activity view. Administrators start with masking on by default
+    (the platform default is configurable under **Platform settings ->
+    Security**); instructors start with it off unless they turn it on. An
+    explicit per-browser choice always wins. Hover or focus a masked value to
+    reveal it.
 
 !!! tip "Health card reads Checking..."
     A health card that reads "Checking..." has not finished its first poll. Give it a moment, or open System health directly from the card.

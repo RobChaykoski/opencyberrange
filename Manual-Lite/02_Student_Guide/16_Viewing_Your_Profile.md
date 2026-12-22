@@ -15,19 +15,22 @@ Click **Profile** in the sidebar. The page opens with your profile card: avatar,
 
 ## Profile tabs
 
-The profile is split into six tabs so the page stays scannable. A seventh
-**Career GPS** tab and an eighth **Portfolio** tab appear when the advanced DNA
-insights preview is enabled on the deployment.
+The profile tabs are shown according to your role and the deployment features.
+The core tabs are Overview, Cyber DNA, Learning record, Account, and Security &
+privacy. Students also see **Career affinity**; the **Career GPS** and
+**Portfolio** tabs appear when the platform returns Career Atlas data, which is
+gated by **Advanced DNA Insights** on the server.
 
 | Tab | What it holds |
 |---|---|
 | **Overview** | Four signals: your next practice step, learning evidence, Cyber DNA class, and recent recognition. |
 | **Cyber DNA** | The six-branch skill tree, Cyber DNA traits, practice affinities, career alignment, title collection, and the Momentum and friction panel when enabled. |
-| **Career GPS** | The Career GPS signal and the Career Atlas: practice-linked career families, role ladders, and a Canada/US salary lens. Shown only when Advanced DNA Insights is enabled. |
-| **Portfolio** | Role readiness for a chosen pathway, the professional portfolio, and the competency taxonomy. Shown only when Advanced DNA Insights is enabled. |
+| **Career affinity** | The learner-facing Cyber DNA v3 affinity panel (students). |
+| **Career GPS** | The Career GPS signal, the 2D position/route/transfer charts, the Career Atlas, and the **External learning and outside credentials** panel. |
+| **Portfolio** | Role readiness for a chosen pathway, the professional portfolio, and the competency taxonomy. Shown when Career Atlas data is enabled. |
 | **Learning record** | Course achievements, certificates, track progress, and completion details. |
-| **Account** | Personal information, account status, Exercise Studio (when available), and course enrolment. |
-| **Security & privacy** | MFA, password change, survey consent, data export, and account deletion. |
+| **Account** | Personal information, account status, Exercise Studio LLM connections (development builds), and course enrolment. |
+| **Security & privacy** | MFA, password change, survey consent, AI and career data consents, data export, and account deletion. |
 
 The selected tab is kept in the page URL, so you can bookmark or share a link to
 a specific tab without exposing any private data.
@@ -111,6 +114,18 @@ Paul Jerimy's Security Certification Roadmap. Treat it as guidance, not an
 official mapping. The [Career and certification resources](https://github.com/RobChaykoski/opencyberrange/blob/main/docs/CAREER-AND-CERTIFICATION-RESOURCES.md)
 page lists additional external practice and learning references. Those links are
 references only; their content is not copied into the platform.
+
+### External learning and outside credentials
+
+The **Career GPS** tab also contains **External learning mapped to your Career
+GPS**. Use it to record courses, certifications, programs, or training you
+completed outside the platform. A mapped credential is a self-reported
+supporting signal: it can add a small bounded contribution to a mapped career
+family and a mapped competency, but it never counts as verified platform
+evidence, a held competency, or a hiring signal. You can record a curated
+opportunity or a custom credential, edit it, or delete it with an inline
+confirmation. See
+[External learning and credentials](35_External_Credentials.md).
 
 Achievements also unlock cosmetic **titles**. Open **Title collection**, choose
 an unlocked title, and select **Equip**. Select **Clear** to return to your class

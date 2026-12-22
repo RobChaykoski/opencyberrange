@@ -37,8 +37,11 @@ for an instructor decision.
 - **Bank validation.** Question banks are validated for references, categories,
   and answer keys by `scripts/check-question-banks.py` and
   `scripts/check-quiz-banks.py`.
-- **Coverage.** Every track with a fallback bank still offers a check; lab-specific
-  banks cover the labs listed in `Workbook/COVERAGE.md`.
+- **Coverage.** The shared certification bank has 164 items across 9 pathways.
+  There are 26 lab/track quiz banks with 158 questions (14 lab-specific and 12
+  track fallback banks, including Space/NTN for `ntn-1-1`). Every track with a
+  fallback bank still offers a check; lab-specific banks cover the labs listed in
+  `Workbook/COVERAGE.md`.
 - **Feedback is optional.** A quiz can require a check and still accept a
   satisfaction response separately.
 - **No LLM grading.** Quiz scoring is deterministic; subjective work uses the

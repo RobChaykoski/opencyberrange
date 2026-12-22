@@ -229,13 +229,15 @@ itself.
 ## Advanced DNA Insights (development preview)
 
 The **Features** tab contains **Advanced DNA Insights**
-(`advanced_dna_insights_enabled`). It is **Off by default**. When enabled, it
-adds three learner-facing surfaces:
+(`advanced_dna_insights_enabled`). It is **Off by default** in new installs;
+verify the live setting on your deployment before asking learners to look for
+the tab. When enabled, it adds these learner-facing surfaces:
 
 - **Momentum and friction** below the Cyber DNA skill tree.
-- A **Career GPS** profile tab with the Career Atlas.
-- Momentum and Career Atlas sections in the career-profile Markdown and
-  printable HTML dossiers.
+- A **Career GPS** profile tab with the Career Atlas, Career GPS 2D charts, and
+  the **External learning and outside credentials** panel.
+- Momentum, Career Atlas, and external-credential sections in the career-profile
+  Markdown and printable HTML dossiers.
 
 The Cyber DNA formula does not change. Momentum and the Career Atlas are a
 derived reporting layer with their own version numbers. The Career Atlas links

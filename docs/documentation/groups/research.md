@@ -8,7 +8,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 - **NIST SP 800-53 Rev. 5:** PM-4, PM-9
 - **Owner:** Research lead
 
-25 document(s) in this group.
+26 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -37,5 +37,6 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 | [Observation log](../../research/first-time-user-test/observation-log.md) | `report` | internal | unreviewed |  | unset |
 | [Participant brief](../../research/first-time-user-test/participant-brief.md) | `report` | internal | unreviewed |  | unset |
 | [Personas](../../research/first-time-user-test/personas.md) | `report` | internal | unreviewed |  | unset |
+| [All-pages skill review and recommendations — 22 December 2026](../../reviews/ALL-PAGES-SKILL-REVIEW-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).

@@ -2,6 +2,27 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.78] - 2026-12-22
+
+### Changed
+
+- **User and admin manual refresh:** brought the manual to the current release,
+  added the External learning and outside credentials page, updated Career
+  Atlas, knowledge-check, admin, disk-management, platform-settings, and edition
+  pages, and refreshed the live screenshot set with Privacy Mode and synthetic
+  demo accounts.
+- **Documentation cleanup:** corrected stale counts and stack references,
+  replaced live addresses, account names, and training passwords with
+  placeholders, retired the stale 5.30 status snapshot to the archive, and
+  removed the unused project overview zip.
+- **Onboarding documentation:** refreshed `.onboarding-docs` for PostgreSQL 17,
+  current routes and views, external credentials, quiz coverage, deployment and
+  release checks, and quality gates, and added links to the workspace MVP plan
+  and documentation backlog.
+- **Planning and review records:** added the Student Lab Workspace MVP plan,
+  the all-pages skill review and recommendations, and the persistent
+  documentation update backlog.
+
 ## [5.65.77] - 2026-12-21
 
 ### Added

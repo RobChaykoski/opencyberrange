@@ -8,7 +8,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 - **NIST SP 800-53 Rev. 5:** CM-6, CP-10, IR-4, SI-2, SI-4, AU-2, AU-6
 - **Owner:** Platform operator
 
-37 document(s) in this group.
+36 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -48,6 +48,5 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 | [Why RangeBox exists](../../WHY-RANGEBOX.md) | `reference` | internal | unreviewed |  | unset |
 | [Wiki origin split](../../WIKI-ORIGIN-SPLIT.md) | `reference` | internal | unreviewed |  | unset |
 | [Operations](../../operations/index.md) | `reference` | internal | unreviewed |  | unset |
-| [Deployment status](../../status-dashboard.md) | `generated` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).
