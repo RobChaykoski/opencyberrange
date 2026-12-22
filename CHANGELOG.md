@@ -2,6 +2,14 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.74] - 2026-12-21
+
+### Fixed
+
+- Removed the profile menu link's redundant `aria-label` so its accessible
+  name matches the visible user identity text; clears the remaining UI smoke
+  `label-content-name-mismatch` finding.
+
 ## [5.65.73] - 2026-12-21
 
 ### Fixed

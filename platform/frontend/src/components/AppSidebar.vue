@@ -473,7 +473,7 @@
         </svg>
         <span class="tour-btn__label">Take the tour</span>
       </button>
-      <router-link to="/profile" :aria-label="`${userInitial} ${formattedUsername} ${roleLabel} profile`" title="Profile" class="nav-item nav-item--user" :class="{ 'nav-item--active': isActive('/profile') }">
+      <router-link to="/profile" title="Profile" class="nav-item nav-item--user" :class="{ 'nav-item--active': isActive('/profile') }">
         <div class="user-avatar">{{ userInitial }}</div>
         <span v-show="!collapsed" class="nav-item__label nav-item__identity">
           <span class="nav-item__name">{{ formattedUsername }}</span>
