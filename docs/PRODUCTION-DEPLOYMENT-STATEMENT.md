@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.83 deployment verification
+
+Production and development. Frontend privacy, navigation, copy, and
+accessibility fixes: the legacy course scoreboard and achievements listing are
+restricted to course staff, learner dashboards no longer compute a peer rank,
+the command palette opens `/my-evidence`, dead `/studio` navigation was removed
+from the instructor panel, Discover/Impact copy matches behaviour, workbook
+cards are keyboard-operable, password visibility buttons have accessible names,
+and the add-exercises hint no longer advertises removed Studio actions.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.83` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.83` on `249ccf79` |
+| Rollback | `pre-v5.65.83` backend and frontend images on production |
+| Tests | 31 focused backend tests passed against temporary PostgreSQL 17, including 12 scoreboard/achievements privacy regressions; ruff, API manual, OpenAPI export and supply-chain checks passed; CI 4/4 jobs green and release preflight passed with all 6 triggered gates green |
+| Supply chain | 978 files / 224 lab hashes; `5.65.83` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.83 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.83 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.83` healthy |
+
 ## 5.65.82 deployment verification
 
 Production and development. Moves blocking RangeBox and upload work off the

@@ -45,7 +45,7 @@ Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 
 | Tag | Release | Status |
 |---|---|---|
-| `v5.65.83` | SWOCTS Cyber Range Release 5.65.83 | Frontend P0 privacy, navigation, copy, and accessibility fixes plus course-staff-only scoreboard |
+| `v5.65.83` | SWOCTS Cyber Range Release 5.65.83 | Frontend P0 privacy, navigation, copy, and accessibility fixes plus course-staff-only scoreboard and achievements listing |
 
 ## Release 5.65.82
 

@@ -127,17 +127,19 @@ and `docs/COUNTS.md` before editing.
 
 ## Completed in the frontend P0 pass (5.65.83)
 
-- Restricted the legacy course scoreboard endpoint to course staff and removed
-  learner `scoreboard_rank` computation/display and dead Course.vue markup.
+- Restricted the legacy course scoreboard and achievements listing endpoints to
+  course staff, and removed learner `scoreboard_rank` computation/display and
+  dead Course.vue scoreboard markup. Added 12 regression tests in
+  `test_course_scoreboard_privacy.py`.
 - Fixed CommandPalette Evidence notebook link to `/my-evidence` and removed dead
-  `/studio` instructor-panel navigation.
+  `/studio` instructor-panel navigation; cleaned the stale add-exercises hint
+  copy that still advertised templates/AI/fork.
 - Corrected Discover privacy/duration copy and Impact provisional-points copy.
 - Made WorkbooksLanding cards keyboard-operable and added aria-label/aria-pressed
   to ChangePassword visibility toggles.
 - Frontend checks: lint (0 errors), i18n and a11y baselines passed (both
-  decreased), 281 Vitest tests passed; backend course/competition/profile tests
-  33 passed. Remaining P0: native confirm/prompt migration and modal focus/trap
-  work.
+  decreased), 281 Vitest tests passed; focused backend regression 31 passed.
+  Remaining P0: native confirm/prompt migration and modal focus/trap work.
 
 ## Next documentation pass
 
