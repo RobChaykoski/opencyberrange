@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 21 December 2026
+**Statement date:** 22 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,24 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.78 deployment verification
+
+Production and development. Refreshes the user and admin manual and live
+screenshots (including the External learning and credentials page), cleans up
+active documentation and `.onboarding-docs`, and records the Student Lab
+Workspace MVP plus the all-pages, backend, release-safety, repository-polish,
+CI/privacy, compliance/PQC/search, and vector-security-lab recommendations.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.78` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0082_external_credentials` (no migration change) |
+| Signed tag | `v5.65.78` on `9b5c6f21` |
+| Rollback | `pre-v5.65.78` backend and frontend images on production |
+| Tests and checks | release preflight passed with all 6 triggered gates green (CI, CodeQL, Quality checks, Trivy, OpenSSF Scorecard, Security delta review); 1,476 Markdown links clean; 107 doc assets present; publication audit 0 findings; onboarding 9/9; docs register 518 documents; OpenAPI export current; signed lock 976 files / 224 lab hashes; integrity manifest stable |
+| Deploy | Development: `DEPLOY_TAG=v5.65.78 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.78 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.78` healthy |
 
 ## 5.65.77 deployment verification
 
