@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.79 deployment verification
+
+Production and development. Adds the generated route-protection gate (every
+OpenAPI `/api` operation must declare an auth/permission dependency or be on the
+reviewed 41-entry public-route allowlist) and consolidates legacy startup schema
+changes into Alembic revision `0083_inline_schema_parity`. Startup now runs
+Alembic immediately after `create_all` under the schema advisory lock and fails
+closed in production on migration failure; no inline `ALTER TABLE` statements
+remain in `main.py`.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.79` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (head) on production and development |
+| Signed tag | `v5.65.79` on `6c5a934f` |
+| Rollback | `pre-v5.65.79` backend and frontend images on production |
+| Tests | full backend suite 1,666 passed, 4 skipped against temporary PostgreSQL 17; focused route/Alembic/config tests passed; ruff passed; migration verified on fresh and simulated older PostgreSQL catalogs; docs links, content alignment, publication audit, onboarding, OpenAPI export, and migration safety checks passed; release preflight passed with all 6 triggered gates green |
+| Supply chain | 978 files / 224 lab hashes; `5.65.79` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.79 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.79 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.79` healthy |
+
 ## 5.65.78 deployment verification
 
 Production and development. Refreshes the user and admin manual and live
