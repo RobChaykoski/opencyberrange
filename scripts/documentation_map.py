@@ -303,6 +303,8 @@ OVERRIDES: dict[str, tuple[str, str]] = {
     "docs/reviews/BACKEND-SECURITY-PERFORMANCE-REVIEW-2026-12-22.md": ("research", "assessment"),
     "docs/reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md": ("research", "assessment"),
     "docs/reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md": ("research", "assessment"),
+    "docs/reviews/CI-SECRETS-AND-PRIVACY-RECOMMENDATIONS-2026-12-22.md": ("research", "assessment"),
+    "docs/reviews/COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md": ("research", "assessment"),
     "docs/DATA-DICTIONARY.md": ("architecture", "generated"),
     "docs/DATA-LABELS.md": ("security", "reference"),
     "docs/SECURITY-DATASETS.md": ("curriculum", "reference"),

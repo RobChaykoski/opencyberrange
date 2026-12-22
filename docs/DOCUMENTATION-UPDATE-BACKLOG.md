@@ -39,6 +39,8 @@ and `docs/COUNTS.md` before editing.
     [Backend security and performance review](reviews/BACKEND-SECURITY-PERFORMANCE-REVIEW-2026-12-22.md),
     [Release safety and operations recommendations](reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md),
     [Repository polish and cleanup recommendations](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md),
+    [CI enforcement, secrets hygiene, and privacy operations recommendations](reviews/CI-SECRETS-AND-PRIVACY-RECOMMENDATIONS-2026-12-22.md),
+    [Compliance, post-quantum, and vector search recommendations](reviews/COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md),
     [Student Lab Workspace MVP](STUDENT-LAB-WORKSPACE-MVP.md), and this backlog.
   - Removed the stale generated project overview zip bundle.
   - Sanitised live address/email/account examples in
@@ -161,6 +163,40 @@ consistency, and the pre-release final pass. Do the root tidy and changelog
 single-source-of-truth check first; the review's verification notes record that
 `docs/README.md` already has a start-here index and `CHANGELOG.md` was current
 through 5.65.77/5.65.78.
+
+### Governance, compliance, crypto, and vector search
+
+The
+[CI enforcement, secrets hygiene, and privacy operations recommendations](reviews/CI-SECRETS-AND-PRIVACY-RECOMMENDATIONS-2026-12-22.md)
+and
+[compliance, post-quantum, and vector search recommendations](reviews/COMPLIANCE-PQC-AND-SEARCH-RECOMMENDATIONS-2026-12-22.md)
+cover:
+
+- **CI enforcement:** cleanup rules table with check ownership, branch
+  protection/ruleset requirements, CODEOWNERS for sensitive paths, report-only
+  rollout of new gates, and secret-scanning/branch-protection settings that live
+  in GitHub rather than the repository.
+- **Secrets and incident response:** ignore rules, pre-commit and GitHub push
+  protection, rotate-first history cleanup with `git filter-repo`, signed-lock
+  re-signing, a "secret pushed" runbook, and a full-history scan.
+- **Privacy erasure operations:** an Article 17-style request/intake, data map,
+  decision record, repository-specific rules, execution runbook, completion
+  record, reply template, restore/ledger re-application, and quarterly test.
+- **Regulatory readiness (not legal advice):** EU AI Act, CRA, GDPR, Canada
+  Bill C-36, Ontario rules; data/AI inventory, human oversight/appeals, 24-hour
+  vulnerability handling, SBOM/VEX, privacy features, minors' safeguards,
+  procurement documents, accessibility, audit transparency, and per-tenant
+  configurability.
+- **Post-quantum migration:** cryptographic inventory and CI check, hybrid TLS
+  (X25519MLKEM768) at nginx, WireGuard PSKs, crypto-agility layer and `v2`
+  envelope, allowlists, long-lived signature planning, and 2031/2035 targets.
+- **Vector search (pgvector):** public-content semantic/hybrid search first,
+  then instructor duplicate/tag suggestions and support matching, then grounded
+  assistant/recommendations after governance; keep embeddings of personal data
+  under tenant isolation, erasure, retention, and subject-access export. Apply
+  the same pgvector-first approach to the separate investigation/discovery
+  platform when its repository is confirmed, storing vectors beside findings,
+  evidence, detector text, and asset metadata with tenant/role filters first.
 
 ### Frontend and workspace
 
