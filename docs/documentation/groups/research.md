@@ -8,7 +8,7 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 - **NIST SP 800-53 Rev. 5:** PM-4, PM-9
 - **Owner:** Research lead
 
-26 document(s) in this group.
+29 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -38,5 +38,8 @@ Pilots, research notes, community events, UI and experience studies, and proposa
 | [Participant brief](../../research/first-time-user-test/participant-brief.md) | `report` | internal | unreviewed |  | unset |
 | [Personas](../../research/first-time-user-test/personas.md) | `report` | internal | unreviewed |  | unset |
 | [All-pages skill review and recommendations — 22 December 2026](../../reviews/ALL-PAGES-SKILL-REVIEW-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
+| [Backend security and performance review — 22 December 2026](../../reviews/BACKEND-SECURITY-PERFORMANCE-REVIEW-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
+| [Release safety and operations recommendations — 22 December 2026](../../reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
+| [Repository polish and cleanup recommendations — 22 December 2026](../../reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md) | `assessment` | internal | unreviewed |  | unset |
 
 Review a document with the [document review form](../DOCUMENT-REVIEW-FORM.md). Grouping rules and labels are defined in the [documentation standard](../DOCUMENTATION-STANDARDS.md).

@@ -12017,6 +12017,31 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/reviews/BACKEND-SECURITY-PERFORMANCE-REVIEW-2026-12-22.md
+  title: Backend security and performance review — 22 December 2026
+  group: research
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/reviews/BEGINNING-PATHWAY-LEVELS-2-4-REVIEW.md
   title: 'Levels 2–4 Digital Frontier labs: design and student-tester review'
   group: governance
@@ -12270,6 +12295,56 @@ documents:
 - path: docs/reviews/RANGEBOX-SERIES-REVIEW-2026-12-06.md
   title: RangeBox feature family review — 6 December 2026
   group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md
+  title: Release safety and operations recommendations — 22 December 2026
+  group: research
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md
+  title: Repository polish and cleanup recommendations — 22 December 2026
+  group: research
   doc_type: assessment
   audience:
   - developer

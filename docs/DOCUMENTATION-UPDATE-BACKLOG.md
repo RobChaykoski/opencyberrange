@@ -36,8 +36,11 @@ and `docs/COUNTS.md` before editing.
     backlog and the workspace MVP plan.
 - `docs/`:
   - Added [All-pages skill review and recommendations](reviews/ALL-PAGES-SKILL-REVIEW-2026-12-22.md),
+    [Backend security and performance review](reviews/BACKEND-SECURITY-PERFORMANCE-REVIEW-2026-12-22.md),
+    [Release safety and operations recommendations](reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md),
+    [Repository polish and cleanup recommendations](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md),
     [Student Lab Workspace MVP](STUDENT-LAB-WORKSPACE-MVP.md), and this backlog.
-  - Removed the stale generated `docs/_project_overview.zip`.
+  - Removed the stale generated project overview zip bundle.
   - Sanitised live address/email/account examples in
     `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`, `docs/V2-24.04-BUILD-OUT.md`,
     `docs/archive/UI-VERIFICATION.md`, and training passwords in the topology,
@@ -108,7 +111,58 @@ and `docs/COUNTS.md` before editing.
 
 These are the actionable items from
 [All-pages skill review and recommendations](reviews/ALL-PAGES-SKILL-REVIEW-2026-12-22.md)
-that need documentation updates when fixed:
+and the
+[Backend security and performance review](reviews/BACKEND-SECURITY-PERFORMANCE-REVIEW-2026-12-22.md)
+that need documentation or onboarding updates when fixed.
+
+### Backend security and performance (implement next, then document)
+
+The backend review was static analysis only; confirm every candidate before
+changing code, measure first, and then update `.onboarding-docs/backend/`,
+`docs/ARCHITECTURE.md`, deployment/runbook notes, and release notes.
+
+- **P1/P2 (high):** move synchronous DB work and Argon2 password hashing off
+  the uvicorn event loop (threadpool or `def` handlers; budget workers against
+  `max_connections`), then document the worker/pool formula.
+- **P5:** move blocking Docker SDK and file work in async handlers to the
+  existing `run_in_executor` pattern or `def` handlers.
+- **S1/S2/S3:** rate-limit and cache public badge/verification endpoints; retire
+  the WebSocket `?token=` JWT fallback and use the same locked/approved checks;
+  move access-token lifetime from 24 hours to 15-60 minutes using the existing
+  refresh flow.
+- **P3/P4/P6/P7/P8:** adopt pagination limits, batch N+1 queries after
+  measurement, move PDF/image generation to cached/background work, move inline
+  startup `ALTER TABLE` statements into Alembic, and add short-TTL public
+  caches.
+- **S4/S5/S6:** guard LTI outbound fetches against link-local/metadata
+  addresses, assert SQL identifiers against allowlists or quote them, and
+  stream/background large user exports.
+- **Verification:** follow the review's measure-first loop (request timing and
+  query counts, event-loop lag, staging load test with concurrent sign-in and a
+  live RangeBox, `pg_stat_statements`/`EXPLAIN`, and unauthenticated route rate
+  checks).
+- **Release safety priorities:** the
+  [release safety and operations recommendations](reviews/RELEASE-SAFETY-RECOMMENDATIONS-2026-12-22.md)
+  name the **generated route-protection test** and the **Alembic migration move**
+  as the first two cuts, followed by readiness checks, startup config refusal,
+  a repository release checklist, upgrade/restore drills, and feature-flag and
+  compatibility policies. Update the deployment runbook, upgrade guide, and
+  onboarding pages in the same change when these land.
+
+### Repository polish, cleanup, and content
+
+The
+[repository polish and cleanup recommendations](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md)
+cover finishing open fixes, splitting oversized frontend/backend files, shared
+UI/error/backend helpers, root-folder tidying (policy files under
+`docs/policies/`, box and content folders grouped), code hygiene (logging,
+Prettier/editorconfig, ruff/type checks, lint ratchets), terminology and content
+consistency, and the pre-release final pass. Do the root tidy and changelog
+single-source-of-truth check first; the review's verification notes record that
+`docs/README.md` already has a start-here index and `CHANGELOG.md` was current
+through 5.65.77/5.65.78.
+
+### Frontend and workspace
 
 - Legacy course scoreboard dead code and learner `scoreboard_rank` privacy
   conflict.
