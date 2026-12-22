@@ -9,6 +9,24 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.82 deployment verification
+
+Production and development. Moves blocking RangeBox and upload work off the
+event loop, adds per-IP limits on remaining public reads, restricts WebSocket
+relays to single-use tickets with account-status checks, and reduces the default
+access-token lifetime from 24 hours to 1 hour.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.82` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.82` on `fb75c628` |
+| Rollback | `pre-v5.65.82` backend and frontend images on production |
+| Tests | focused backend tests (115) passed against temporary PostgreSQL 17 across badge/wiki/VPN/JWT, competitions, portfolio, RangeBox, workbook, upload, admin, auth and report verification; ruff, docs, publication, migration-safety and OpenAPI checks passed; release preflight passed with all 7 triggered gates green |
+| Supply chain | 978 files / 224 lab hashes; `5.65.82` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.82 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.82 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.82` healthy |
+
 ## 5.65.81 deployment verification
 
 Production and development. Converts 370 database-only `async def` route
