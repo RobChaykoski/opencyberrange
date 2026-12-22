@@ -506,7 +506,7 @@ def _wrong_flag_hint(submitted_flag: str, expected_hash: Optional[str]) -> str:
 # ==================== Track Endpoints ====================
 
 @router.get("/workbooks")
-async def list_workbooks(
+def list_workbooks(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -632,7 +632,7 @@ async def list_workbooks(
 
 
 @router.get("/tracks")
-async def list_tracks(
+def list_tracks(
     role: str | None = Query(
         None,
         max_length=64,
@@ -1389,7 +1389,7 @@ def _load_level_certificate(
     summary="Get a printable level-completion certificate",
     response_description="Certificate metadata for a completed level",
 )
-async def get_level_certificate(
+def get_level_certificate(
     request: Request,
     track_slug: str,
     level_id: int,
@@ -1417,7 +1417,7 @@ async def get_level_certificate(
     summary="Download the certificate as a PDF",
     response_class=Response,
 )
-async def get_level_certificate_pdf(
+def get_level_certificate_pdf(
     request: Request,
     track_slug: str,
     level_id: int,
@@ -1441,7 +1441,7 @@ async def get_level_certificate_pdf(
 
 @router.get("/verify/certificate/{certificate_id}")
 @limiter.limit("30/minute")
-async def verify_certificate(
+def verify_certificate(
     request: Request,
     certificate_id: str,
     db: Session = Depends(get_db),
@@ -1552,7 +1552,7 @@ async def verify_certificate(
 
 
 @router.get("/tracks/{track_slug}")
-async def get_track(
+def get_track(
     track_slug: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
@@ -1756,7 +1756,7 @@ def _track_kvm_available(levels_data) -> bool:
 # ==================== Progress Endpoints ====================
 
 @router.get("/progress")
-async def get_progress(
+def get_progress(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
@@ -1848,7 +1848,7 @@ def _assert_lab_accessible(db: Session, user, lab):
 
 @router.post("/labs/{lab_id}/submit-flag")
 @limiter.limit("10/minute")
-async def submit_flag(
+def submit_flag(
     request: Request,
     lab_id: int,
     flag_data: FlagSubmitRequest,
@@ -2253,7 +2253,7 @@ async def submit_flag(
 # ==================== Hints ====================
 
 @router.get("/labs/{lab_id}/hint")
-async def get_hint(
+def get_hint(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
@@ -2462,7 +2462,7 @@ async def get_hint(
 # ==================== Lab Launch (Extended) ====================
 
 @router.get("/labs/{lab_id}")
-async def get_lab_details(
+def get_lab_details(
     lab_id: int,
     course_id: int = None,
     launch: str | None = None,

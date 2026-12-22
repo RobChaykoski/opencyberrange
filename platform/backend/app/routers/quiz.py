@@ -30,7 +30,7 @@ def _visible_labs(db, level, user):
 
 
 @router.get("/tracks/{track_slug}/levels/{level_id}/quiz")
-async def get_level_quiz(
+def get_level_quiz(
     track_slug: str,
     level_id: int,
     db: Session = Depends(get_db),
@@ -92,7 +92,7 @@ async def get_level_quiz(
 
 
 @router.post("/tracks/{track_slug}/levels/{level_id}/quiz/submit")
-async def submit_level_quiz(
+def submit_level_quiz(
     track_slug: str,
     level_id: int,
     payload: dict,
@@ -168,7 +168,7 @@ async def submit_level_quiz(
 
 
 @router.get("/tracks/{track_slug}/levels/{level_id}/quiz/attempts")
-async def list_quiz_attempts(
+def list_quiz_attempts(
     track_slug: str,
     level_id: int,
     db: Session = Depends(get_db),

@@ -110,7 +110,7 @@ def _serialize(platform: LtiPlatform) -> dict:
 
 
 @router.get("/admin/platforms")
-async def list_platforms(
+def list_platforms(
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
 ):
@@ -119,7 +119,7 @@ async def list_platforms(
 
 
 @router.post("/admin/platforms", status_code=201)
-async def create_platform(
+def create_platform(
     payload: LtiPlatformCreate,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -160,7 +160,7 @@ async def create_platform(
 
 
 @router.patch("/admin/platforms/{platform_id}")
-async def update_platform(
+def update_platform(
     platform_id: int,
     payload: LtiPlatformUpdate,
     db: Session = Depends(get_db),
@@ -188,7 +188,7 @@ async def update_platform(
 
 
 @router.get("/admin/links")
-async def list_links(
+def list_links(
     platform_id: int | None = None,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -216,7 +216,7 @@ async def list_links(
 
 
 @router.get("/admin/links/{link_id}/scores")
-async def list_link_scores(
+def list_link_scores(
     link_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -250,7 +250,7 @@ async def list_link_scores(
 
 
 @router.post("/admin/links/{link_id}/lineitem")
-async def create_link_lineitem(
+def create_link_lineitem(
     link_id: int,
     payload: LtiLineItemRequest,
     db: Session = Depends(get_db),
@@ -278,7 +278,7 @@ async def create_link_lineitem(
 
 
 @router.get("/admin/links/{link_id}/results")
-async def get_link_results(
+def get_link_results(
     link_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -298,7 +298,7 @@ async def get_link_results(
 
 
 @router.get("/admin/links/{link_id}/roster")
-async def get_link_roster(
+def get_link_roster(
     link_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -318,7 +318,7 @@ async def get_link_roster(
 
 
 @router.post("/admin/links/{link_id}/sync-roster")
-async def sync_link_roster(
+def sync_link_roster(
     link_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -338,7 +338,7 @@ async def sync_link_roster(
 
 
 @router.get("/admin/links/{link_id}/roster/saved")
-async def get_saved_roster(
+def get_saved_roster(
     link_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -364,7 +364,7 @@ async def get_saved_roster(
 
 
 @router.post("/admin/links/{link_id}/score")
-async def post_link_score(
+def post_link_score(
     link_id: int,
     payload: LtiScoreRequest,
     db: Session = Depends(get_db),
@@ -428,7 +428,7 @@ async def post_link_score(
 
 
 @router.post("/admin/platforms/{platform_id}/test")
-async def test_platform(
+def test_platform(
     platform_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -443,7 +443,7 @@ async def test_platform(
 
 
 @router.delete("/admin/platforms/{platform_id}", status_code=204)
-async def delete_platform(
+def delete_platform(
     platform_id: int,
     db: Session = Depends(get_db),
     _admin: User = Depends(get_current_admin_user),
@@ -474,7 +474,7 @@ async def delete_platform(
 
 
 @router.get("/jwks")
-async def tool_jwks(
+def tool_jwks(
     db: Session = Depends(get_db),
 ):
     """Public tool keyset used by an LMS to verify our signed messages."""
@@ -548,7 +548,7 @@ async def lti_login_post(
 
 
 @router.get("/deep-link/{session_token}")
-async def deep_link_info(
+def deep_link_info(
     session_token: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -584,7 +584,7 @@ async def deep_link_info(
 
 
 @router.post("/deep-link/{session_token}/response")
-async def deep_link_response(
+def deep_link_response(
     session_token: str,
     payload: LtiDeepLinkResponseRequest,
     db: Session = Depends(get_db),
@@ -637,7 +637,7 @@ async def deep_link_response(
 
 @router.post("/launch")
 @limiter.limit("60/minute")
-async def lti_launch(
+def lti_launch(
     request: Request,
     id_token: str = Form(""),
     state: str = Form(""),

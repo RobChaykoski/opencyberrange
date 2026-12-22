@@ -43,7 +43,7 @@ def _visible_lab_or_403(db: Session, user: User, lab_slug: str) -> Lab:
 
 
 @router.get("/labs/{lab_slug}/quiz")
-async def get_exercise_quiz(
+def get_exercise_quiz(
     lab_slug: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -53,7 +53,7 @@ async def get_exercise_quiz(
 
 
 @router.post("/labs/{lab_slug}/quiz/attempts")
-async def start_exercise_quiz(
+def start_exercise_quiz(
     lab_slug: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -66,7 +66,7 @@ async def start_exercise_quiz(
 
 
 @router.post("/labs/{lab_slug}/quiz/attempts/{attempt_id}/submit")
-async def submit_exercise_quiz(
+def submit_exercise_quiz(
     lab_slug: str,
     attempt_id: int,
     payload: ExerciseQuizSubmitRequest,
@@ -106,7 +106,7 @@ async def submit_exercise_quiz(
 
 
 @router.get("/labs/{lab_slug}/quiz/attempts")
-async def list_exercise_quiz_attempts(
+def list_exercise_quiz_attempts(
     lab_slug: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -116,7 +116,7 @@ async def list_exercise_quiz_attempts(
 
 
 @router.post("/labs/{lab_slug}/quiz/feedback")
-async def submit_exercise_quiz_feedback(
+def submit_exercise_quiz_feedback(
     lab_slug: str,
     payload: ExerciseQuizFeedbackInput,
     db: Session = Depends(get_db),

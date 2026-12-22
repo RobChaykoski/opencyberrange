@@ -1,4 +1,4 @@
 """Single source of truth for the SWOCTS Cyber Range release version."""
 
-APP_VERSION = "5.65.80"
-RELEASE_NAME = "SWOCTS Cyber Range Release 5.65.80 (Powered by OpenCyberRange)"
+APP_VERSION = "5.65.81"
+RELEASE_NAME = "SWOCTS Cyber Range Release 5.65.81 (Powered by OpenCyberRange)"

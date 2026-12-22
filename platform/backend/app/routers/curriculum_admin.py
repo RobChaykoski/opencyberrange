@@ -25,7 +25,7 @@ logger = logging.getLogger(__name__)
 # ==================== Tracks ====================
 
 @router.get("/tracks")
-async def list_tracks(
+def list_tracks(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user)
 ):
@@ -64,7 +64,7 @@ async def list_tracks(
 
 @router.post("/tracks")
 @limiter.limit("10/minute")
-async def create_track(
+def create_track(
     request: Request,
     payload: TrackCreate,
     db: Session = Depends(get_db),
@@ -104,7 +104,7 @@ async def create_track(
 
 
 @router.put("/tracks/reorder")
-async def reorder_tracks(
+def reorder_tracks(
     payload: ReorderRequest,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user)
@@ -119,7 +119,7 @@ async def reorder_tracks(
 
 
 @router.put("/tracks/{track_id}")
-async def update_track(
+def update_track(
     track_id: int,
     payload: TrackUpdate,
     db: Session = Depends(get_db),
@@ -140,7 +140,7 @@ async def update_track(
 
 
 @router.delete("/tracks/{track_id}")
-async def delete_track(
+def delete_track(
     request: Request,
     track_id: int,
     db: Session = Depends(get_db),
@@ -189,7 +189,7 @@ async def delete_track(
 
 @router.post("/tracks/{track_id}/levels")
 @limiter.limit("10/minute")
-async def create_level(
+def create_level(
     request: Request,
     track_id: int,
     payload: LevelCreate,
@@ -231,7 +231,7 @@ async def create_level(
 
 
 @router.put("/levels/{level_id}")
-async def update_level(
+def update_level(
     level_id: int,
     payload: LevelUpdate,
     db: Session = Depends(get_db),
@@ -252,7 +252,7 @@ async def update_level(
 
 
 @router.delete("/levels/{level_id}")
-async def delete_level(
+def delete_level(
     level_id: int,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user)
@@ -284,7 +284,7 @@ async def delete_level(
 
 
 @router.put("/tracks/{track_id}/levels/reorder")
-async def reorder_levels(
+def reorder_levels(
     track_id: int,
     payload: ReorderRequest,
     db: Session = Depends(get_db),

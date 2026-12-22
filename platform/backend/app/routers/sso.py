@@ -112,7 +112,7 @@ def _network_access_denied(
 
 
 @router.get("/providers")
-async def list_sso_providers(db: Session = Depends(get_db)):
+def list_sso_providers(db: Session = Depends(get_db)):
     """List enabled providers for the login screen.
 
     The global switch is evaluated here as well as in every flow endpoint, so
@@ -418,7 +418,7 @@ async def ldap_login(
 
 @router.post("/exchange")
 @limiter.limit("30/minute")
-async def exchange_ticket(
+def exchange_ticket(
     request: Request,
     payload: SsoExchangeRequest,
     db: Session = Depends(get_db),

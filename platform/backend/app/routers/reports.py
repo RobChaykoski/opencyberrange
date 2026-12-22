@@ -765,7 +765,7 @@ def _friction_rows(
 
 
 @router.get("/courses/{course_id}/reports")
-async def list_reports(
+def list_reports(
     course_id: int,
     request: Request,
     db: Session = Depends(get_db),
@@ -968,7 +968,7 @@ async def exercise_diagnostics_csv(
 
 
 @router.get("/courses/{course_id}/reports/lab-friction.csv")
-async def lab_friction_csv(
+def lab_friction_csv(
     course_id: int,
     request: Request,
     min_starts: int = Query(0, ge=0, le=100000),
@@ -1055,7 +1055,7 @@ async def lab_friction_csv(
 
 
 @router.get("/courses/{course_id}/reports/lms-gradebook.csv")
-async def lms_gradebook_csv(
+def lms_gradebook_csv(
     course_id: int,
     request: Request,
     adapter: str = Query("generic"),
@@ -1091,7 +1091,7 @@ async def lms_gradebook_csv(
 
 
 @router.get("/courses/{course_id}/reports/coaching-queue.csv")
-async def coaching_queue_csv(
+def coaching_queue_csv(
     course_id: int,
     request: Request,
     reason: str = Depends(require_export_reason),

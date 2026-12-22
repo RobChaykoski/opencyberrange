@@ -159,7 +159,7 @@ def _access_rule_payload(row: NetworkAccessRule) -> dict:
 
 
 @router.get("/events", summary="Query security, audit, and privacy events")
-async def list_events(
+def list_events(
     category: Optional[str] = Query(None),
     event_type: Optional[str] = Query(None),
     severity: Optional[str] = Query(None),
@@ -204,7 +204,7 @@ async def list_events(
 
 
 @router.get("/events/summary", summary="Security event counts and top event types")
-async def event_summary(
+def event_summary(
     days: int = Query(30, ge=1, le=365),
     db: Session = Depends(get_db),
     viewer: User = Depends(get_current_active_user),
@@ -214,7 +214,7 @@ async def event_summary(
 
 
 @router.get("/events/{event_id}", summary="One security event")
-async def get_event(
+def get_event(
     event_id: int,
     db: Session = Depends(get_db),
     viewer: User = Depends(get_current_active_user),
@@ -242,7 +242,7 @@ def _ensure_seeded(db: Session) -> None:
 
 
 @router.get("/rbac/roles", summary="Roles, grants, and effective permission counts")
-async def list_roles(
+def list_roles(
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
 ):
@@ -251,7 +251,7 @@ async def list_roles(
 
 
 @router.get("/rbac/permissions", summary="Reviewed permission catalog")
-async def list_permissions(
+def list_permissions(
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
 ):
@@ -260,7 +260,7 @@ async def list_permissions(
 
 
 @router.get("/rbac/drift", summary="Reviewed catalog vs live RBAC grants")
-async def rbac_drift(
+def rbac_drift(
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
 ):
@@ -276,7 +276,7 @@ async def rbac_drift(
 
 
 @router.get("/rbac/matrix", summary="Role and policy access matrix")
-async def rbac_matrix(
+def rbac_matrix(
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
 ):
@@ -296,7 +296,7 @@ async def rbac_matrix(
     "/rbac/roles/{role_key}/permissions",
     summary="Replace one role's permission grants",
 )
-async def update_role_permissions(
+def update_role_permissions(
     role_key: str,
     payload: RolePermissionsUpdate,
     db: Session = Depends(get_db),
@@ -317,7 +317,7 @@ async def update_role_permissions(
 
 
 @router.get("/rbac/users/{user_id}", summary="Effective roles and permissions")
-async def user_authorization(
+def user_authorization(
     user_id: int,
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
@@ -336,7 +336,7 @@ async def user_authorization(
 
 
 @router.post("/rbac/users/{user_id}/roles", summary="Grant an expiring extra role")
-async def grant_user_role(
+def grant_user_role(
     user_id: int,
     payload: UserRoleGrant,
     db: Session = Depends(get_db),
@@ -377,7 +377,7 @@ async def grant_user_role(
     "/rbac/users/{user_id}/roles/{role_key}",
     summary="Revoke an extra role",
 )
-async def revoke_user_role(
+def revoke_user_role(
     user_id: int,
     role_key: str,
     db: Session = Depends(get_db),
@@ -396,7 +396,7 @@ async def revoke_user_role(
 
 
 @router.post("/rbac/check", summary="Explain one authorization decision")
-async def check_authorization(
+def check_authorization(
     payload: AuthorizationCheck,
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
@@ -418,7 +418,7 @@ async def check_authorization(
 
 
 @router.get("/service-identities", summary="List non-human service credentials")
-async def list_service_identities(
+def list_service_identities(
     db: Session = Depends(get_db),
     actor: User = Depends(get_current_active_user),
     _decision: PolicyDecision = Depends(require_permission("service.identity.manage")),
@@ -428,7 +428,7 @@ async def list_service_identities(
 
 
 @router.post("/service-identities", summary="Create a scoped service credential")
-async def create_service_identity(
+def create_service_identity(
     payload: ServiceIdentityCreate,
     db: Session = Depends(get_db),
     actor: User = Depends(get_current_active_user),
@@ -461,7 +461,7 @@ async def create_service_identity(
     "/service-identities/{credential_id}",
     summary="Revoke a service credential",
 )
-async def revoke_service_identity(
+def revoke_service_identity(
     credential_id: int,
     db: Session = Depends(get_db),
     actor: User = Depends(get_current_active_user),
@@ -482,7 +482,7 @@ async def revoke_service_identity(
     "/access-rules",
     summary="List sign-in and registration allow/deny rules",
 )
-async def list_access_rules(
+def list_access_rules(
     scope: Optional[str] = Query(None),
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("rbac.manage")),
@@ -517,7 +517,7 @@ async def list_access_rules(
     status_code=201,
     summary="Add a sign-in or registration allow/deny rule",
 )
-async def create_access_rule(
+def create_access_rule(
     payload: AccessRuleCreate,
     request: Request,
     db: Session = Depends(get_db),
@@ -597,7 +597,7 @@ async def create_access_rule(
     "/access-rules/{rule_id}",
     summary="Remove a sign-in or registration allow/deny rule",
 )
-async def delete_access_rule(
+def delete_access_rule(
     rule_id: int,
     request: Request,
     db: Session = Depends(get_db),
@@ -636,7 +636,7 @@ async def delete_access_rule(
     "/access-rules/test",
     summary="Explain how the current rules evaluate one request",
 )
-async def test_access_rule(
+def test_access_rule(
     payload: AccessRuleTest,
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("rbac.manage")),
@@ -664,7 +664,7 @@ async def test_access_rule(
 
 
 @router.get("/break-glass", summary="Break-glass grants and review state")
-async def list_break_glass(
+def list_break_glass(
     status: Optional[str] = Query(None),
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(require_permission("security.events.view")),
@@ -678,7 +678,7 @@ async def list_break_glass(
 
 
 @router.post("/break-glass", summary="Request time-bound emergency access")
-async def request_break_glass(
+def request_break_glass(
     payload: BreakGlassRequest,
     db: Session = Depends(get_db),
     actor: User = Depends(get_current_active_user),
@@ -707,7 +707,7 @@ async def request_break_glass(
 
 
 @router.post("/break-glass/{grant_id}/approve", summary="Approve a pending grant")
-async def approve_break_glass(
+def approve_break_glass(
     grant_id: int,
     db: Session = Depends(get_db),
     actor: User = Depends(get_current_active_user),
@@ -721,7 +721,7 @@ async def approve_break_glass(
 
 
 @router.post("/break-glass/{grant_id}/revoke", summary="Revoke a grant")
-async def revoke_break_glass(
+def revoke_break_glass(
     grant_id: int,
     payload: BreakGlassRevoke | None = None,
     db: Session = Depends(get_db),
@@ -738,7 +738,7 @@ async def revoke_break_glass(
 
 
 @router.post("/break-glass/{grant_id}/review", summary="Close the post-use review")
-async def review_break_glass(
+def review_break_glass(
     grant_id: int,
     payload: BreakGlassReview,
     db: Session = Depends(get_db),

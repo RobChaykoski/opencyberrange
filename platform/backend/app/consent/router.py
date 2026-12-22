@@ -43,7 +43,7 @@ def _spec_or_404(consent_type: str):
 
 @router.get("/", summary="Learner consent and revocation status")
 @limiter.limit("30/minute")
-async def get_consent(
+def get_consent(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -52,7 +52,7 @@ async def get_consent(
 
 
 @router.get("/types", summary="Available consent types")
-async def get_consent_types(
+def get_consent_types(
     current_user: User = Depends(get_current_active_user),
 ):
     return {
@@ -76,7 +76,7 @@ async def get_consent_types(
 
 @router.get("/revocations", summary="The learner's own revocation history")
 @limiter.limit("20/minute")
-async def get_own_revocations(
+def get_own_revocations(
     request: Request,
     limit: int = Query(50, ge=1, le=200),
     db: Session = Depends(get_db),
@@ -91,7 +91,7 @@ async def get_own_revocations(
 
 @router.post("/{consent_type}/revoke", status_code=202)
 @limiter.limit("10/minute")
-async def revoke_consent(
+def revoke_consent(
     request: Request,
     consent_type: str,
     payload: ConsentRevokeRequest | None = None,
@@ -143,7 +143,7 @@ async def revoke_consent(
 
 @router.post("/{consent_type}/grant")
 @limiter.limit("10/minute")
-async def grant_consent(
+def grant_consent(
     request: Request,
     consent_type: str,
     payload: ConsentGrantRequest | None = None,
@@ -191,7 +191,7 @@ async def grant_consent(
 
 
 @router.get("/admin/revocations", summary="All revocation workflows")
-async def admin_revocations(
+def admin_revocations(
     status: Optional[str] = Query(None),
     consent_type: Optional[str] = Query(None),
     limit: int = Query(100, ge=1, le=500),
@@ -212,7 +212,7 @@ async def admin_revocations(
 
 
 @router.post("/admin/run-jobs", summary="Run due purge and verification jobs")
-async def admin_run_jobs(
+def admin_run_jobs(
     payload: RunJobsRequest | None = None,
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(
@@ -224,7 +224,7 @@ async def admin_run_jobs(
 
 
 @router.post("/admin/enforce-suppressions", summary="Apply the suppression ledger")
-async def admin_enforce_suppressions(
+def admin_enforce_suppressions(
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(
         require_permission("privacy.revocation.execute")
@@ -234,7 +234,7 @@ async def admin_enforce_suppressions(
 
 
 @router.get("/admin/metrics", summary="Revocation verification metrics")
-async def admin_metrics(
+def admin_metrics(
     db: Session = Depends(get_db),
     _decision: PolicyDecision = Depends(
         require_permission("privacy.audit.view")

@@ -88,7 +88,7 @@ def _require_course_manager(db: Session, course_id: int, user: User) -> Course:
 
 
 @router.post("/reviews", status_code=201)
-async def request_review(
+def request_review(
     payload: ReviewRequestCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -174,7 +174,7 @@ async def request_review(
 
 
 @router.get("/reviews/mine")
-async def list_my_reviews(
+def list_my_reviews(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -189,7 +189,7 @@ async def list_my_reviews(
 
 
 @router.get("/courses/{course_id}/reviews")
-async def list_course_reviews(
+def list_course_reviews(
     course_id: int,
     status: str = "pending",
     db: Session = Depends(get_db),
@@ -216,7 +216,7 @@ async def list_course_reviews(
 
 
 @router.put("/reviews/{review_id}/decision")
-async def decide_review(
+def decide_review(
     review_id: int,
     payload: ReviewDecision,
     db: Session = Depends(get_db),

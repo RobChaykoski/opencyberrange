@@ -506,7 +506,7 @@ def _leaderboard(
 
 
 @router.get("")
-async def list_competitions(
+def list_competitions(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -563,7 +563,7 @@ async def list_competitions(
 
 
 @router.get("/public/{competition_id}")
-async def public_competition(competition_id: int, db: Session = Depends(get_db)):
+def public_competition(competition_id: int, db: Session = Depends(get_db)):
     """Minimal public event information for a competition sign-up link."""
     competition = _competition_or_404(db, competition_id)
     if not competition.is_active:
@@ -583,7 +583,7 @@ async def public_competition(competition_id: int, db: Session = Depends(get_db))
 
 
 @router.get("/{competition_id}")
-async def get_competition(
+def get_competition(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -613,7 +613,7 @@ async def get_competition(
 
 
 @router.get("/{competition_id}/discovery")
-async def get_event_discovery(
+def get_event_discovery(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -638,7 +638,7 @@ async def get_event_discovery(
 
 
 @router.get("/{competition_id}/discovery/overview")
-async def get_event_discovery_overview(
+def get_event_discovery_overview(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -698,7 +698,7 @@ def _event_certificate_competition(
 
 
 @router.get("/{competition_id}/certificates")
-async def list_event_certificates(
+def list_event_certificates(
     competition_id: int,
     request: Request,
     db: Session = Depends(get_db),
@@ -721,7 +721,7 @@ async def list_event_certificates(
 
 
 @router.get("/{competition_id}/certificate/{award}")
-async def get_event_certificate(
+def get_event_certificate(
     competition_id: int,
     award: str,
     request: Request,
@@ -763,7 +763,7 @@ async def get_event_certificate(
 
 
 @router.post("", status_code=201)
-async def create_competition(
+def create_competition(
     payload: CompetitionCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -819,7 +819,7 @@ async def create_competition(
 
 
 @router.patch("/{competition_id}")
-async def update_competition(
+def update_competition(
     competition_id: int,
     payload: CompetitionUpdate,
     db: Session = Depends(get_db),
@@ -878,7 +878,7 @@ async def update_competition(
 
 
 @router.post("/{competition_id}/archive")
-async def archive_competition(
+def archive_competition(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -895,7 +895,7 @@ async def archive_competition(
 
 
 @router.post("/{competition_id}/unarchive")
-async def unarchive_competition(
+def unarchive_competition(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -908,7 +908,7 @@ async def unarchive_competition(
 
 
 @router.delete("/{competition_id}")
-async def delete_competition(
+def delete_competition(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -927,7 +927,7 @@ async def delete_competition(
 
 
 @router.post("/{competition_id}/join")
-async def join_competition(
+def join_competition(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -951,7 +951,7 @@ async def join_competition(
 
 
 @router.post("/{competition_id}/leave")
-async def leave_competition(
+def leave_competition(
     competition_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

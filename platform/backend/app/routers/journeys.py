@@ -20,7 +20,7 @@ class JourneyChoiceIn(BaseModel):
 
 
 @router.get("")
-async def list_journeys(
+def list_journeys(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -34,7 +34,7 @@ async def list_journeys(
 
 
 @router.get("/mine")
-async def my_journey(
+def my_journey(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -43,7 +43,7 @@ async def my_journey(
 
 
 @router.put("/mine")
-async def choose_journey(
+def choose_journey(
     payload: JourneyChoiceIn,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

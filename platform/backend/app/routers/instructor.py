@@ -380,7 +380,7 @@ def list_my_courses(
 
 
 @router.get("/courses/{course_id}")
-async def get_my_course(
+def get_my_course(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -420,7 +420,7 @@ async def get_my_course(
 
 
 @router.get("/courses/{course_id}/enrollable-users")
-async def list_enrollable_users(
+def list_enrollable_users(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -477,7 +477,7 @@ async def list_enrollable_users(
 
 
 @router.get("/labs")
-async def list_available_labs(
+def list_available_labs(
     start: Optional[str] = Query(None, description="ISO 8601 start datetime for activity"),
     end: Optional[str] = Query(None, description="ISO 8601 end datetime for activity"),
     db: Session = Depends(get_db),
@@ -651,7 +651,7 @@ async def list_available_labs(
 
 
 @router.get("/labs/assignments")
-async def lab_course_assignments(
+def lab_course_assignments(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -682,7 +682,7 @@ async def lab_course_assignments(
 
 
 @router.get("/stats")
-async def instructor_stats(
+def instructor_stats(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -1058,7 +1058,7 @@ class UpdateLabRequest(BaseModel):
 
 
 @router.get("/tracks-and-levels")
-async def list_tracks_and_levels(
+def list_tracks_and_levels(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -1082,7 +1082,7 @@ async def list_tracks_and_levels(
 
 
 @router.get("/labs/{lab_id}/export")
-async def export_own_lab(
+def export_own_lab(
     request: Request,
     lab_id: int,
     db: Session = Depends(get_db),
@@ -1127,7 +1127,7 @@ async def export_own_lab(
 
 
 @router.put("/labs/{lab_id}")
-async def update_own_lab(
+def update_own_lab(
     lab_id: int,
     payload: UpdateLabRequest,
     db: Session = Depends(get_db),
@@ -1196,7 +1196,7 @@ async def update_own_lab(
 
 
 @router.delete("/labs/{lab_id}")
-async def delete_own_lab(
+def delete_own_lab(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1262,7 +1262,7 @@ class VisibilityUpdate(BaseModel):
 
 
 @router.put("/labs/{lab_id}/visibility")
-async def update_lab_visibility(
+def update_lab_visibility(
     lab_id: int,
     body: VisibilityUpdate,
     db: Session = Depends(get_db),
@@ -1346,7 +1346,7 @@ def _load_lab_yaml(lab_slug: str) -> dict:
 
 
 @router.get("/labs/{lab_id}/flag")
-async def reveal_lab_flag(
+def reveal_lab_flag(
     lab_id: int,
     request: Request,
     db: Session = Depends(get_db),

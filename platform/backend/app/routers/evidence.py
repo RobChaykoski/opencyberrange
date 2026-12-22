@@ -87,7 +87,7 @@ def _raise(exc: EvidenceError):
 
 
 @router.post("", status_code=201)
-async def create_evidence(
+def create_evidence(
     payload: EvidenceCreate,
     response: Response,
     db: Session = Depends(get_db),
@@ -130,7 +130,7 @@ async def create_evidence(
 
 
 @router.get("")
-async def list_evidence(
+def list_evidence(
     learner_id: int | None = Query(None, ge=1),
     status: str | None = Query(None, max_length=16),
     source_type: str | None = Query(None, max_length=32),
@@ -168,7 +168,7 @@ async def list_evidence(
 
 
 @router.get("/rubrics")
-async def list_evidence_rubrics(
+def list_evidence_rubrics(
     current_user: User = Depends(get_current_reporting_user),
 ):
     """Return the versioned rubric registry used by the review form."""
@@ -181,7 +181,7 @@ async def list_evidence_rubrics(
 
 
 @router.get("/analytics")
-async def evidence_analytics_overview(
+def evidence_analytics_overview(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_reporting_user),
 ):
@@ -190,7 +190,7 @@ async def evidence_analytics_overview(
 
 
 @router.get("/appeals/queue")
-async def appeal_queue(
+def appeal_queue(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_reporting_user),
 ):
@@ -200,7 +200,7 @@ async def appeal_queue(
 
 
 @router.post("/appeals/{appeal_id}/decision")
-async def decide_appeal(
+def decide_appeal(
     appeal_id: int,
     payload: EvidenceAppealDecisionIn,
     db: Session = Depends(get_db),
@@ -227,7 +227,7 @@ async def decide_appeal(
 
 
 @router.get("/queue")
-async def review_queue(
+def review_queue(
     limit: int = Query(50, ge=1, le=200),
     learner_id: int | None = Query(None, ge=1),
     db: Session = Depends(get_db),
@@ -249,7 +249,7 @@ async def review_queue(
 
 
 @router.get("/export")
-async def export_evidence(
+def export_evidence(
     course_id: int = Query(..., ge=1),
     purpose: str = Query("portfolio_publication", max_length=32),
     db: Session = Depends(get_db),
@@ -295,7 +295,7 @@ async def export_evidence(
 
 
 @router.get("/{evidence_id}")
-async def get_evidence(
+def get_evidence(
     evidence_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -315,7 +315,7 @@ async def get_evidence(
 
 
 @router.post("/{evidence_id}/review")
-async def review_evidence(
+def review_evidence(
     evidence_id: int,
     payload: EvidenceReviewIn,
     db: Session = Depends(get_db),
@@ -347,7 +347,7 @@ async def review_evidence(
 
 
 @router.post("/{evidence_id}/appeal", status_code=201)
-async def appeal_evidence(
+def appeal_evidence(
     evidence_id: int,
     payload: EvidenceAppealIn,
     db: Session = Depends(get_db),
@@ -370,7 +370,7 @@ async def appeal_evidence(
 
 
 @competency_router.get("/{competency_id}/evidence")
-async def competency_evidence(
+def competency_evidence(
     competency_id: str,
     learner_id: int | None = Query(None, ge=1),
     limit: int = Query(50, ge=1, le=200),

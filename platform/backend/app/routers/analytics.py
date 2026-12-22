@@ -966,7 +966,7 @@ def _course_context(db: Session, course: Course):
 
 
 @router.get("/metrics")
-async def metric_dictionary(
+def metric_dictionary(
     current_user: User = Depends(get_current_active_user),
 ):
     """One definition set shared by the UI, exports, and documentation."""
@@ -1101,7 +1101,7 @@ def _ai_prompts(
 
 
 @router.get("/student/me")
-async def student_analytics(
+def student_analytics(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -1337,7 +1337,7 @@ class ReadinessLabReviewRequest(BaseModel):
 
 
 @router.get("/courses/{course_id}/readiness")
-async def course_readiness(
+def course_readiness(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1377,7 +1377,7 @@ async def course_readiness(
 
 
 @router.get("/courses/{course_id}/students/{user_id}/capabilities")
-async def student_capabilities(
+def student_capabilities(
     course_id: int,
     user_id: int,
     db: Session = Depends(get_db),
@@ -1410,7 +1410,7 @@ def _readiness_note_payload(note: ReadinessStudentNote) -> dict:
 
 
 @router.post("/courses/{course_id}/students/{user_id}/notes")
-async def add_readiness_note(
+def add_readiness_note(
     course_id: int,
     user_id: int,
     payload: ReadinessNoteRequest,
@@ -1495,7 +1495,7 @@ async def add_readiness_note(
 
 
 @router.get("/courses/{course_id}/readiness/calibration")
-async def readiness_calibration(
+def readiness_calibration(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1520,7 +1520,7 @@ async def readiness_calibration(
 
 
 @router.post("/courses/{course_id}/labs/{lab_id}/reviews")
-async def add_lab_health_review(
+def add_lab_health_review(
     course_id: int,
     lab_id: int,
     payload: ReadinessLabReviewRequest,
@@ -1686,7 +1686,7 @@ async def reports_overview(
 
 
 @router.get("/reports/activity")
-async def reports_activity(
+def reports_activity(
     start: Optional[str] = None,
     end: Optional[str] = None,
     db: Session = Depends(get_db),
@@ -1939,7 +1939,7 @@ class ReportExportAuditRequest(BaseModel):
 
 
 @router.post("/reports/export-audit")
-async def audit_report_export(
+def audit_report_export(
     payload: ReportExportAuditRequest,
     request: Request,
     current_user: User = Depends(get_current_instructor_user),
@@ -2294,7 +2294,7 @@ async def course_exercises(
 
 
 @router.get("/courses/{course_id}/competency")
-async def course_competency(
+def course_competency(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2312,7 +2312,7 @@ async def course_competency(
 
 
 @router.get("/courses/{course_id}/pulse-comments")
-async def course_pulse_comments(
+def course_pulse_comments(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2383,7 +2383,7 @@ async def course_pulse_comments(
 
 @router.post("/events/workbook-open")
 @limiter.limit("30/minute")
-async def workbook_opened(
+def workbook_opened(
     request: Request,
     payload: WorkbookOpenRequest,
     db: Session = Depends(get_db),
@@ -2402,7 +2402,7 @@ async def workbook_opened(
 
 
 @router.get("/reaction/{lab_id}")
-async def get_exercise_reaction(
+def get_exercise_reaction(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -2427,7 +2427,7 @@ async def get_exercise_reaction(
 
 
 @router.post("/reaction/{lab_id}")
-async def set_exercise_reaction(
+def set_exercise_reaction(
     lab_id: int,
     payload: ExerciseReactionRequest,
     db: Session = Depends(get_db),
@@ -2508,7 +2508,7 @@ async def set_exercise_reaction(
 
 
 @router.get("/pulse/{lab_id}")
-async def get_pulse(
+def get_pulse(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -2530,7 +2530,7 @@ async def get_pulse(
 
 
 @router.post("/pulse/{lab_id}")
-async def submit_pulse(
+def submit_pulse(
     lab_id: int,
     payload: PulseSurveyRequest,
     db: Session = Depends(get_db),
@@ -2627,7 +2627,7 @@ def _survey_payload(db: Session, survey: Survey, response_count: int) -> dict:
 
 
 @router.get("/surveys")
-async def list_surveys(
+def list_surveys(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -2651,7 +2651,7 @@ async def list_surveys(
 
 
 @router.post("/surveys")
-async def create_survey(
+def create_survey(
     payload: SurveyCreateInput,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2685,7 +2685,7 @@ async def create_survey(
 
 
 @router.get("/surveys/templates")
-async def survey_template_bank(
+def survey_template_bank(
     current_user: User = Depends(get_current_instructor_user),
 ):
     """Preloaded onboarding and experience surveys the builder can start from."""
@@ -2701,7 +2701,7 @@ async def survey_template_bank(
 
 
 @router.get("/surveys/available")
-async def available_surveys(
+def available_surveys(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -2743,7 +2743,7 @@ async def available_surveys(
 
 
 @router.post("/surveys/{survey_id}/responses")
-async def submit_survey_response(
+def submit_survey_response(
     survey_id: int,
     payload: SurveyResponseInput,
     db: Session = Depends(get_db),
@@ -2820,7 +2820,7 @@ async def submit_survey_response(
 
 
 @router.get("/surveys/{survey_id}/responses")
-async def survey_responses(
+def survey_responses(
     survey_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2913,7 +2913,7 @@ async def survey_responses(
 
 
 @router.delete("/surveys/{survey_id}")
-async def delete_survey(
+def delete_survey(
     survey_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),

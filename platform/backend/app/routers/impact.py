@@ -59,7 +59,7 @@ def _raise(exc: impact_service.ImpactError):
 
 
 @router.get("/me")
-async def my_impact(
+def my_impact(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -67,7 +67,7 @@ async def my_impact(
 
 
 @router.get("/catalogue")
-async def impact_catalogue(
+def impact_catalogue(
     current_user: User = Depends(get_current_active_user),
 ):
     """The contribution types and their base values."""
@@ -79,7 +79,7 @@ async def impact_catalogue(
 
 
 @router.post("/contributions", status_code=201)
-async def submit_contribution(
+def submit_contribution(
     payload: ContributionIn,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -102,7 +102,7 @@ async def submit_contribution(
 
 
 @router.get("/pending")
-async def pending_contributions(
+def pending_contributions(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -110,7 +110,7 @@ async def pending_contributions(
 
 
 @router.post("/contributions/{contribution_id}/verify")
-async def verify_contribution(
+def verify_contribution(
     contribution_id: int,
     payload: VerificationIn,
     db: Session = Depends(get_db),
@@ -130,7 +130,7 @@ async def verify_contribution(
 
 
 @router.post("/contributions/{contribution_id}/reject")
-async def reject_contribution(
+def reject_contribution(
     contribution_id: int,
     payload: RejectionIn,
     db: Session = Depends(get_db),
@@ -146,7 +146,7 @@ async def reject_contribution(
 
 
 @router.post("/stewardship/{learner_id}", status_code=201)
-async def record_stewardship(
+def record_stewardship(
     learner_id: int,
     payload: StewardshipIn,
     db: Session = Depends(get_db),
@@ -170,7 +170,7 @@ async def record_stewardship(
 
 
 @router.get("/cohort")
-async def cohort_impact(
+def cohort_impact(
     response: Response,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

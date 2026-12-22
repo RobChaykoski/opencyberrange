@@ -20,7 +20,7 @@ router = APIRouter()
 
 
 @router.get("/chapters")
-async def list_chapters(
+def list_chapters(
     current_user: User = Depends(get_current_instructor_user),
 ):
     """List all workbook chapters and their files."""
@@ -98,7 +98,7 @@ async def upload_chapter(
 
 
 @router.post("/build")
-async def trigger_build(
+def trigger_build(
     current_user: User = Depends(get_current_instructor_user),
 ):
     """Trigger a manual mkdocs build of the track wikis.
@@ -116,7 +116,7 @@ async def trigger_build(
 
 
 @router.post("/build-all-course-wikis")
-async def build_all_course_wikis(
+def build_all_course_wikis(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -136,7 +136,7 @@ async def build_all_course_wikis(
 
 
 @router.delete("/chapter/{chapter_dir}")
-async def delete_chapter(
+def delete_chapter(
     chapter_dir: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),

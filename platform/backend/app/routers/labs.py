@@ -326,7 +326,7 @@ def _track_background_task(coro):
 
 
 @router.get("/")
-async def get_labs(
+def get_labs(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
@@ -753,7 +753,7 @@ async def get_spawn_status(
 
 
 @router.get("/prebuild-status")
-async def prebuild_status(current_user: User = Depends(get_current_active_user)):
+def prebuild_status(current_user: User = Depends(get_current_active_user)):
     """Background lab-prebuild progress for the 'still preparing' banner."""
     prog = _prebuild_progress()
     if not prog:
@@ -896,7 +896,7 @@ async def stop_lab(
 
 
 @router.post("/extend")
-async def extend_lab_session(
+def extend_lab_session(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
@@ -963,7 +963,7 @@ class PauseRequest(BaseModel):
 
 
 @router.post("/pause")
-async def pause_lab_session(
+def pause_lab_session(
     payload: PauseRequest,
     request: Request,
     db: Session = Depends(get_db),
@@ -1004,7 +1004,7 @@ async def pause_lab_session(
 
 
 @router.post("/resume")
-async def resume_lab_session(
+def resume_lab_session(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1055,7 +1055,7 @@ async def resume_lab_session(
 
 
 @router.get("/active")
-async def get_active_lab(
+def get_active_lab(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
@@ -1294,7 +1294,7 @@ async def get_vpn_config_qr(
 
 
 @router.get("/vpn-status")
-async def get_vpn_status(
+def get_vpn_status(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):

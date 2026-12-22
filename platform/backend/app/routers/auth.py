@@ -212,7 +212,7 @@ class UsernameReminderRequest(BaseModel):
 
 @router.post("/forgot-username")
 @limiter.limit("3/minute")
-async def forgot_username(
+def forgot_username(
     request: Request,
     payload: UsernameReminderRequest,
     background_tasks: BackgroundTasks,
@@ -266,7 +266,7 @@ class PasswordResetConfirm(BaseModel):
 
 @router.post("/forgot-password")
 @limiter.limit("3/minute")
-async def forgot_password(
+def forgot_password(
     request: Request,
     payload: PasswordResetRequest,
     background_tasks: BackgroundTasks,
@@ -844,7 +844,7 @@ class RecoveryCodeVerifyRequest(BaseModel):
     code: str = Field(..., min_length=6, max_length=32)
 
 @router.get("/settings")
-async def get_user_settings(
+def get_user_settings(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -921,7 +921,7 @@ async def get_user_settings(
 
 @router.put("/settings")
 @limiter.limit("20/minute")
-async def update_user_settings(
+def update_user_settings(
     request: Request,
     payload: UserSettingsUpdate,
     db: Session = Depends(get_db),
@@ -1007,7 +1007,7 @@ def _survey_consent_state(user: User, *, include_statement: bool = False) -> dic
 
 
 @router.get("/survey-consent")
-async def get_survey_consent(
+def get_survey_consent(
     current_user: User = Depends(get_current_active_user),
 ):
     """Return the account's survey opt-in state and the current statement."""
@@ -1015,7 +1015,7 @@ async def get_survey_consent(
 
 
 @router.post("/survey-consent")
-async def update_survey_consent(
+def update_survey_consent(
     payload: SurveyConsentUpdate,
     request: Request,
     db: Session = Depends(get_db),
@@ -1086,7 +1086,7 @@ async def update_survey_consent(
     }
 
 @router.post("/mfa/recovery-codes")
-async def generate_recovery_codes(
+def generate_recovery_codes(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
     _reauth: object = Depends(reauth_service.require_recent_reauth("recovery codes")),
@@ -1106,7 +1106,7 @@ async def generate_recovery_codes(
     }
 
 @router.post("/mfa/recovery-codes/verify")
-async def verify_recovery_code(
+def verify_recovery_code(
     body: RecoveryCodeVerifyRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1125,7 +1125,7 @@ async def verify_recovery_code(
     }
 
 @router.get("/sessions")
-async def list_sessions(
+def list_sessions(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -1146,7 +1146,7 @@ async def list_sessions(
 
 
 @router.delete("/sessions/{session_id}")
-async def revoke_one_session(
+def revoke_one_session(
     session_id: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1169,7 +1169,7 @@ async def revoke_one_session(
 
 
 @router.post("/sessions/revoke-all")
-async def revoke_all_sessions(
+def revoke_all_sessions(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
     _reauth: object = Depends(reauth_service.require_recent_reauth("session revocation")),
@@ -1189,7 +1189,7 @@ async def revoke_all_sessions(
     return {"message": "All sessions revoked. Please log in again.", "sessions": count}
 
 @router.get("/export")
-async def export_user_data(
+def export_user_data(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1543,7 +1543,7 @@ async def export_user_data(
 
 
 @router.get("/export-status")
-async def export_status(
+def export_status(
     current_user: User = Depends(get_current_active_user),
 ):
     """Return when the account last downloaded a copy of its data."""
@@ -1643,7 +1643,7 @@ def delete_my_account(
 
 
 @router.post("/delete-request", status_code=status.HTTP_410_GONE)
-async def request_account_deletion(
+def request_account_deletion(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -1905,7 +1905,7 @@ async def register(
 
 @router.post("/refresh", response_model=Token)
 @limiter.limit("30/minute")
-async def refresh_access_token(
+def refresh_access_token(
     request: Request,
     body: RefreshRequest,
     db: Session = Depends(get_db),
@@ -2005,7 +2005,7 @@ def reauthenticate(
 
 
 @router.get("/me")
-async def get_current_user_info(
+def get_current_user_info(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
@@ -2225,7 +2225,7 @@ def _wiki_cookie_domain(db: Session) -> str | None:
 
 
 @router.post("/wiki-cookie", status_code=204)
-async def issue_wiki_cookie(
+def issue_wiki_cookie(
     request: Request,
     response: Response,
     db: Session = Depends(get_db),
@@ -2263,7 +2263,7 @@ async def issue_wiki_cookie(
 
 
 @router.delete("/wiki-cookie", status_code=204)
-async def clear_wiki_cookie(
+def clear_wiki_cookie(
     request: Request,
     response: Response,
     db: Session = Depends(get_db),
@@ -2284,7 +2284,7 @@ async def clear_wiki_cookie(
 
 
 @router.get("/wiki-released")
-async def wiki_released_chapters(
+def wiki_released_chapters(
     slug: str,
     request: Request,
     db: Session = Depends(get_db),
@@ -2369,7 +2369,7 @@ async def wiki_released_chapters(
 
 
 @router.get("/wiki-access")
-async def check_wiki_access(
+def check_wiki_access(
     request: Request,
     db: Session = Depends(get_db),
     token: str = Depends(oauth2_scheme),
@@ -2468,7 +2468,7 @@ async def check_wiki_access(
 
 
 @router.get("/wiki-admin-access")
-async def check_wiki_admin_access(
+def check_wiki_admin_access(
     request: Request,
     current_user: User = Depends(get_current_active_user)
 ):
@@ -2574,7 +2574,7 @@ async def change_password(
 
 
 @router.post("/logout")
-async def logout(
+def logout(
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -2631,7 +2631,7 @@ class MfaDisableRequest(BaseModel):
 
 @router.post("/mfa/enroll")
 @limiter.limit("5/minute")
-async def enroll_mfa(
+def enroll_mfa(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -2685,7 +2685,7 @@ async def enroll_mfa(
 
 @router.post("/mfa/verify")
 @limiter.limit("10/minute")
-async def verify_mfa(
+def verify_mfa(
     request: Request,
     body: MfaCodeRequest,
     db: Session = Depends(get_db),
@@ -2793,7 +2793,7 @@ def disable_mfa(
 # ==================== Impersonation ====================
 
 @router.post("/impersonate", response_model=ImpersonateResponse)
-async def start_impersonation(
+def start_impersonation(
     body: ImpersonateRequest,
     request: Request,
     db: Session = Depends(get_db),
@@ -2956,7 +2956,7 @@ async def start_impersonation(
 
 
 @router.post("/impersonate/exit")
-async def exit_impersonation(
+def exit_impersonation(
     request: Request,
     token: str = Depends(oauth2_scheme),
     db: Session = Depends(get_db),
@@ -3051,7 +3051,7 @@ async def exit_impersonation(
 
 
 @router.get("/me/impersonation")
-async def get_impersonation_status(
+def get_impersonation_status(
     current_user: User = Depends(get_current_active_user),
 ):
     """Return impersonation metadata for the current session."""

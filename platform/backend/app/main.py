@@ -1221,12 +1221,12 @@ module_registry.mount_routers(app)
 
 
 @app.get("/")
-async def root():
+def root():
     return {"message": "SWOCTS Cyber Range API", "version": APP_VERSION}
 
 
 @app.get("/api/version")
-async def api_version():
+def api_version():
     """Public build identity for the web interface and support reports.
 
     Kept independent of the database so the frontend can show the running

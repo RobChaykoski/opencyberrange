@@ -38,7 +38,7 @@ def _raise(exc: competency_reviews.ReviewError):
 
 
 @router.get("/queue")
-async def review_queue(
+def review_queue(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -49,7 +49,7 @@ async def review_queue(
 
 
 @router.get("/catalogue")
-async def review_catalogue(
+def review_catalogue(
     current_user: User = Depends(get_current_active_user),
 ):
     try:
@@ -59,7 +59,7 @@ async def review_catalogue(
 
 
 @router.get("/export-ready")
-async def export_ready(
+def export_ready(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -70,7 +70,7 @@ async def export_ready(
 
 
 @router.get("/{lab_slug}")
-async def review_detail(
+def review_detail(
     lab_slug: str,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -82,7 +82,7 @@ async def review_detail(
 
 
 @router.post("/{lab_slug}/draft")
-async def save_review_draft(
+def save_review_draft(
     lab_slug: str,
     payload: ReviewIn,
     db: Session = Depends(get_db),
@@ -97,7 +97,7 @@ async def save_review_draft(
 
 
 @router.post("/{lab_slug}/sign")
-async def sign_review(
+def sign_review(
     lab_slug: str,
     payload: ReviewIn,
     db: Session = Depends(get_db),
@@ -112,7 +112,7 @@ async def sign_review(
 
 
 @router.post("/{review_id}/exported")
-async def mark_review_exported(
+def mark_review_exported(
     review_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

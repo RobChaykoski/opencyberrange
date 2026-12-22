@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.80`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.81`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -99,6 +99,17 @@ and `docs/COUNTS.md` before editing.
   Docker/file blocking work, P3/P4 pagination/N+1, P6/P8 background/caching,
   and S1-S6 security follow-ups.
 
+## Completed in the sync-handler pass (5.65.81)
+
+- Converted 370 no-await `async def` route handlers across 42 files to sync
+  `def` handlers (FastAPI runs them in the threadpool); reverted four helpers
+  that async endpoints await (`course_overview`, `course_exercises`,
+  `get_vpn_config`) and updated one direct-call unit test.
+- Full backend suite: 1,666 passed, 4 skipped; ruff passed.
+- Remaining backend work: P5 blocking Docker/file work in the remaining async
+  handlers (RangeBox VNC/launch and upload routes), S1-S3 public limits/WS
+  ticket fallback/shorter access tokens, P5/P6/P8 and frontend P0 fixes.
+
 ## Next documentation pass
 
 1. **Refresh the two Career GPS screenshots**:
@@ -116,7 +127,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.80;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.81;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin

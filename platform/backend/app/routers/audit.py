@@ -148,7 +148,7 @@ def _record_view(db: Session, viewer: User, target: User, request: Request, scop
 
 
 @router.get("/admin/audit/users/by-username/{username}/history")
-async def admin_user_history_by_username(
+def admin_user_history_by_username(
     username: str,
     request: Request,
     limit: int = MAX_EVENTS,
@@ -168,7 +168,7 @@ async def admin_user_history_by_username(
 
 
 @router.get("/admin/audit/users/{user_id}/history")
-async def admin_user_history(
+def admin_user_history(
     user_id: int,
     request: Request,
     limit: int = MAX_EVENTS,
@@ -184,7 +184,7 @@ async def admin_user_history(
 
 
 @router.get("/admin/audit/impersonations")
-async def admin_impersonation_sessions(
+def admin_impersonation_sessions(
     live_only: bool = False,
     limit: int = 100,
     db: Session = Depends(get_db),
@@ -207,7 +207,7 @@ async def admin_impersonation_sessions(
 
 
 @router.get("/courses/{course_id}/students/{user_id}/history")
-async def course_student_history(
+def course_student_history(
     course_id: int,
     user_id: int,
     request: Request,

@@ -63,7 +63,7 @@ def _require_consent(db: Session, user: User) -> None:
 
 @router.get("/v3/evidence", summary="Cyber DNA evidence ledger")
 @limiter.limit("30/minute")
-async def get_evidence(
+def get_evidence(
     request: Request,
     competency_id: Optional[str] = Query(None),
     domain: Optional[str] = Query(None),
@@ -91,7 +91,7 @@ async def get_evidence(
 
 @router.get("/v3/behavior", summary="Cyber DNA behavior profile")
 @limiter.limit("30/minute")
-async def get_behavior(
+def get_behavior(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -107,7 +107,7 @@ async def get_behavior(
 
 @router.get("/v3/interest", summary="Cyber DNA interest vector")
 @limiter.limit("30/minute")
-async def get_interest(
+def get_interest(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -123,7 +123,7 @@ async def get_interest(
 
 @router.get("/v3/affinity", summary="Cyber DNA career affinity")
 @limiter.limit("20/minute")
-async def get_affinity(
+def get_affinity(
     request: Request,
     pathway_id: Optional[str] = Query(None),
     db: Session = Depends(get_db),
@@ -146,7 +146,7 @@ async def get_affinity(
 
 @router.get("/v3/competencies", summary="Cyber DNA competency scores")
 @limiter.limit("30/minute")
-async def get_competencies(
+def get_competencies(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -168,7 +168,7 @@ async def get_competencies(
 
 @router.get("/v3/dna", summary="Cyber DNA learner payload")
 @limiter.limit("20/minute")
-async def get_dna(
+def get_dna(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -184,7 +184,7 @@ async def get_dna(
 
 @router.post("/v3/snapshots", summary="Record a Cyber DNA snapshot")
 @limiter.limit("10/minute")
-async def create_snapshot(
+def create_snapshot(
     request: Request,
     kind: str = Query(
         ...,
@@ -234,7 +234,7 @@ async def create_snapshot(
 
 @router.get("/v3/snapshots", summary="List Cyber DNA snapshots")
 @limiter.limit("30/minute")
-async def get_snapshots(
+def get_snapshots(
     request: Request,
     kind: Optional[str] = Query(None),
     limit: int = Query(20, ge=1, le=100),
@@ -255,7 +255,7 @@ async def get_snapshots(
 
 @router.get("/v3/snapshots/{snapshot_id}", summary="Cyber DNA snapshot")
 @limiter.limit("30/minute")
-async def get_one_snapshot(
+def get_one_snapshot(
     request: Request,
     snapshot_id: int,
     db: Session = Depends(get_db),

@@ -324,7 +324,7 @@ def _validate_for_submit(lab: Lab, row: LabSubmission) -> None:
 
 
 @router.get("/labs/attack-catalog")
-async def get_attack_catalog(
+def get_attack_catalog(
     current_user: User = Depends(get_current_active_user),
 ):
     """MITRE ATT&CK Enterprise IDs and tactics for notebook validation."""
@@ -334,7 +334,7 @@ async def get_attack_catalog(
 
 
 @router.get("/labs/{lab_id}/submission/requirements")
-async def get_submission_requirements(
+def get_submission_requirements(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -356,7 +356,7 @@ async def get_submission_requirements(
 
 
 @router.get("/labs/{lab_id}/submission")
-async def get_my_submission(
+def get_my_submission(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -370,7 +370,7 @@ async def get_my_submission(
 
 
 @router.put("/labs/{lab_id}/submission")
-async def save_my_submission(
+def save_my_submission(
     lab_id: int,
     payload: SubmissionIn,
     db: Session = Depends(get_db),
@@ -415,7 +415,7 @@ async def save_my_submission(
 
 
 @router.post("/labs/{lab_id}/submission/submit")
-async def submit_my_submission(
+def submit_my_submission(
     lab_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -492,7 +492,7 @@ def _grading_payload(lab: Lab, row: LabSubmission, learner: User | None) -> dict
 
 
 @admin_router.get("/labs/{lab_id}/submissions")
-async def list_lab_submissions(
+def list_lab_submissions(
     lab_id: int,
     status: Literal["submitted", "graded"] | None = None,
     db: Session = Depends(get_db),
@@ -532,7 +532,7 @@ async def list_lab_submissions(
 
 
 @admin_router.post("/submissions/{submission_id}/grade")
-async def grade_submission(
+def grade_submission(
     submission_id: int,
     payload: GradeIn,
     request: Request,

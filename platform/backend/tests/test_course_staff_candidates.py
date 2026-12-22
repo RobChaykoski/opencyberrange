@@ -7,7 +7,6 @@ institution members, not just accounts whose global role already matches.
 
 from __future__ import annotations
 
-import asyncio
 import uuid
 from datetime import datetime, timedelta
 
@@ -52,9 +51,7 @@ def test_a_student_can_be_assigned_as_course_staff(db_session):
     db_session.commit()
     db_session.refresh(course)
     try:
-        result = asyncio.run(
-            list_course_staff_candidates(course.id, db_session, instructor)
-        )
+        result = list_course_staff_candidates(course.id, db_session, instructor)
         ids = [row["id"] for row in result["candidates"]]
         assert learner.id in ids
         assert instructor.id not in ids

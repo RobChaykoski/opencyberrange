@@ -50,7 +50,7 @@ def _visible_lab(db: Session, user: User, lab_slug: str) -> Lab:
 
 
 @router.get("/options")
-async def answer_options(
+def answer_options(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -87,7 +87,7 @@ async def answer_options(
 
 
 @router.get("")
-async def list_my_answers(
+def list_my_answers(
     lab_id: int | None = Query(None, ge=1),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -97,7 +97,7 @@ async def list_my_answers(
 
 
 @router.get("/{lab_slug}")
-async def get_my_answer(
+def get_my_answer(
     lab_slug: str,
     prompt_key: str = Query("reflection", min_length=1, max_length=64),
     db: Session = Depends(get_db),
@@ -112,7 +112,7 @@ async def get_my_answer(
 
 
 @router.put("/{lab_slug}")
-async def save_my_answer(
+def save_my_answer(
     lab_slug: str,
     payload: WorkbookAnswerIn,
     db: Session = Depends(get_db),

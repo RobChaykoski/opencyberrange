@@ -38,14 +38,14 @@ def _raise(exc: practice_service.PracticeError):
 
 
 @router.get("/pathways")
-async def practice_pathways(
+def practice_pathways(
     current_user: User = Depends(get_current_active_user),
 ):
     return practice_service.pathways_payload()
 
 
 @router.post("/sessions", status_code=201)
-async def start_session(
+def start_session(
     payload: SessionIn,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -59,7 +59,7 @@ async def start_session(
 
 
 @router.get("/sessions")
-async def practice_history(
+def practice_history(
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -68,7 +68,7 @@ async def practice_history(
 
 
 @router.get("/sessions/{session_id}")
-async def get_session(
+def get_session(
     session_id: int,
     response: Response,
     db: Session = Depends(get_db),
@@ -83,7 +83,7 @@ async def get_session(
 
 
 @router.post("/sessions/{session_id}/submit")
-async def submit_session(
+def submit_session(
     session_id: int,
     payload: SubmitIn,
     db: Session = Depends(get_db),
@@ -101,7 +101,7 @@ async def submit_session(
 
 
 @router.get("/progress")
-async def practice_progress(
+def practice_progress(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):

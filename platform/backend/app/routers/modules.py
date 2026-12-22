@@ -34,7 +34,7 @@ def available_modules() -> dict:
 
 
 @router.get("/")
-async def get_modules_status(
+def get_modules_status(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_active_user),
 ):

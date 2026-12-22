@@ -370,7 +370,7 @@ def _build_profile_summary(db: Session, current_user: User) -> dict:
 
 @router.get("/summary", summary="Profile snapshot with certificates and completions")
 @limiter.limit("60/minute")
-async def profile_summary(
+def profile_summary(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -384,7 +384,7 @@ async def profile_summary(
 
 @router.get("/skill-dna", summary="Learner Skill DNA character sheet")
 @limiter.limit("60/minute")
-async def get_skill_dna(
+def get_skill_dna(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -470,7 +470,7 @@ def _with_html_footer(body: str, row) -> str:
 
 @router.get("/career-dossier", summary="Career-profile dossier (JSON)")
 @limiter.limit("30/minute")
-async def get_career_dossier(
+def get_career_dossier(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -492,7 +492,7 @@ async def get_career_dossier(
 
 @router.get("/career-dossier.md", summary="Career-profile dossier (Markdown)")
 @limiter.limit("20/minute")
-async def get_career_dossier_markdown(
+def get_career_dossier_markdown(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -519,7 +519,7 @@ async def get_career_dossier_markdown(
 
 @router.get("/career-dossier.html", summary="Career-profile dossier (HTML)")
 @limiter.limit("20/minute")
-async def get_career_dossier_html(
+def get_career_dossier_html(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -580,7 +580,7 @@ def _log_portfolio_export(request: Request, current_user: User, export_format: s
 
 @router.get("/portfolio", summary="Professional portfolio (JSON)")
 @limiter.limit("30/minute")
-async def get_portfolio(
+def get_portfolio(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -604,7 +604,7 @@ async def get_portfolio(
 
 @router.get("/portfolio.md", summary="Professional portfolio (Markdown)")
 @limiter.limit("20/minute")
-async def get_portfolio_markdown(
+def get_portfolio_markdown(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -633,7 +633,7 @@ async def get_portfolio_markdown(
 
 @router.get("/portfolio.html", summary="Professional portfolio (printable HTML)")
 @limiter.limit("20/minute")
-async def get_portfolio_html(
+def get_portfolio_html(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -663,7 +663,7 @@ async def get_portfolio_html(
 
 @router.get("/snapshots", summary="Stored report snapshots")
 @limiter.limit("30/minute")
-async def list_report_snapshots(
+def list_report_snapshots(
     request: Request,
     kind: Optional[str] = Query(
         None, pattern="^(career_dossier|portfolio)$"
@@ -712,7 +712,7 @@ def _owned_snapshot(db: Session, current_user: User, snapshot_id: int):
 
 @router.get("/snapshots/{snapshot_id}", summary="Stored report snapshot")
 @limiter.limit("30/minute")
-async def get_report_snapshot(
+def get_report_snapshot(
     request: Request,
     snapshot_id: int,
     db: Session = Depends(get_db),
@@ -731,7 +731,7 @@ async def get_report_snapshot(
 
 @router.get("/snapshots/{snapshot_id}/markdown", summary="Stored report (Markdown)")
 @limiter.limit("20/minute")
-async def get_report_snapshot_markdown(
+def get_report_snapshot_markdown(
     request: Request,
     snapshot_id: int,
     db: Session = Depends(get_db),
@@ -753,7 +753,7 @@ async def get_report_snapshot_markdown(
 
 @router.get("/snapshots/{snapshot_id}/html", summary="Stored report (HTML)")
 @limiter.limit("20/minute")
-async def get_report_snapshot_html(
+def get_report_snapshot_html(
     request: Request,
     snapshot_id: int,
     db: Session = Depends(get_db),
@@ -775,7 +775,7 @@ async def get_report_snapshot_html(
 
 @router.get("/competencies", summary="Learner competency assessment profile")
 @limiter.limit("30/minute")
-async def get_competencies(
+def get_competencies(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -789,7 +789,7 @@ async def get_competencies(
 
 @router.get("/roles", summary="Career pathway catalogue")
 @limiter.limit("30/minute")
-async def get_roles(
+def get_roles(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -801,7 +801,7 @@ async def get_roles(
 
 @router.get("/role-readiness", summary="Role readiness answer")
 @limiter.limit("20/minute")
-async def get_role_readiness(
+def get_role_readiness(
     request: Request,
     role: str = "soc-analyst",
     db: Session = Depends(get_db),
@@ -820,7 +820,7 @@ async def get_role_readiness(
 
 @router.post("/gps", summary="Optional cybersecurity GPS direction finder")
 @limiter.limit("20/minute")
-async def post_gps(
+def post_gps(
     request: Request,
     payload: GpsRequest | None = None,
     db: Session = Depends(get_db),
@@ -840,7 +840,7 @@ async def post_gps(
 
 
 @router.get("/career-assessment", summary="Short career-direction questions")
-async def get_career_assessment(
+def get_career_assessment(
     current_user: User = Depends(get_current_active_user),
 ):
     """Return eight reflection questions. No answers are stored."""
@@ -852,7 +852,7 @@ async def get_career_assessment(
 
 @router.post("/career-assessment", summary="Score a short career-direction check")
 @limiter.limit("20/minute")
-async def post_career_assessment(
+def post_career_assessment(
     request: Request,
     payload: CareerAssessmentRequest,
     current_user: User = Depends(get_current_active_user),
@@ -871,7 +871,7 @@ async def post_career_assessment(
 
 @router.put("/title", summary="Equip an unlocked achievement title")
 @limiter.limit("20/minute")
-async def set_profile_title(
+def set_profile_title(
     request: Request,
     payload: TitleUpdate,
     db: Session = Depends(get_db),
@@ -890,7 +890,7 @@ async def set_profile_title(
 
 @router.get("/transcript.pdf", summary="Download a printable completion transcript")
 @limiter.limit("10/minute")
-async def profile_transcript_pdf(
+def profile_transcript_pdf(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

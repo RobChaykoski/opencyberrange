@@ -26,7 +26,7 @@ def _raise(exc: recognition_service.RecognitionError):
 
 
 @router.get("/me")
-async def my_recognition(
+def my_recognition(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -34,7 +34,7 @@ async def my_recognition(
 
 
 @router.post("/evaluate")
-async def evaluate_recognition(
+def evaluate_recognition(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -43,7 +43,7 @@ async def evaluate_recognition(
 
 
 @router.post("/seen")
-async def mark_seen(
+def mark_seen(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -51,7 +51,7 @@ async def mark_seen(
 
 
 @router.post("/{learner_id}/award", status_code=201)
-async def manual_award(
+def manual_award(
     learner_id: int,
     payload: ManualAwardIn,
     response: Response,

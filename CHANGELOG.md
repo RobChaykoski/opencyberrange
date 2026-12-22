@@ -2,6 +2,16 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.81] - 2026-12-22
+
+### Changed
+
+- **Event-loop responsiveness (P1):** converted 370 no-await `async def` route
+  handlers across 42 files to sync `def` handlers so FastAPI runs their
+  database-only work in the threadpool instead of on the event loop. Handlers
+  that are awaited by other endpoints (course overview/exercises, VPN config)
+  remain async; direct-call tests updated for the sync contract.
+
 ## [5.65.80] - 2026-12-22
 
 ### Changed

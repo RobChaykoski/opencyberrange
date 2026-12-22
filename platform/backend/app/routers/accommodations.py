@@ -60,7 +60,7 @@ def _response(student: User, record) -> dict:
 
 
 @router.get("/courses/{course_id}/students/{student_id}/accommodation")
-async def get_student_accommodation(
+def get_student_accommodation(
     course_id: int,
     student_id: int,
     db: Session = Depends(get_db),
@@ -71,7 +71,7 @@ async def get_student_accommodation(
 
 
 @router.put("/courses/{course_id}/students/{student_id}/accommodation")
-async def set_student_accommodation(
+def set_student_accommodation(
     course_id: int,
     student_id: int,
     payload: AccommodationUpdate,
@@ -109,7 +109,7 @@ async def set_student_accommodation(
 
 
 @router.delete("/courses/{course_id}/students/{student_id}/accommodation")
-async def clear_student_accommodation(
+def clear_student_accommodation(
     course_id: int,
     student_id: int,
     reason: str = Query("", max_length=500),
@@ -135,7 +135,7 @@ async def clear_student_accommodation(
 
 
 @router.get("/accommodations/me")
-async def get_my_accommodation(
+def get_my_accommodation(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):

@@ -130,7 +130,7 @@ def _validate_metadata(group_key: str | None, tier: str | None, difficulty: str 
     summary="Grouped achievement catalogue for the studio",
     response_description="Built-in and custom achievements with group, tier, difficulty, and points",
 )
-async def achievement_catalogue(
+def achievement_catalogue(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
 ):
@@ -148,7 +148,7 @@ async def achievement_catalogue(
     summary="List custom achievements",
     response_description="Admin-defined achievement definitions",
 )
-async def list_custom_achievements(
+def list_custom_achievements(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
 ):
@@ -177,7 +177,7 @@ async def list_custom_achievements(
     summary="Create a custom achievement",
     response_description="The newly created achievement definition",
 )
-async def create_custom_achievement(
+def create_custom_achievement(
     payload: CustomAchievementCreate,
     request: Request,
     db: Session = Depends(get_db),
@@ -234,7 +234,7 @@ async def create_custom_achievement(
     summary="Update a custom achievement",
     response_description="The updated achievement definition",
 )
-async def update_custom_achievement(
+def update_custom_achievement(
     achievement_id: int,
     payload: CustomAchievementUpdate,
     request: Request,
@@ -297,7 +297,7 @@ async def update_custom_achievement(
     summary="Delete a custom achievement",
     response_description="Deletion confirmation",
 )
-async def delete_custom_achievement(
+def delete_custom_achievement(
     achievement_id: int,
     request: Request,
     db: Session = Depends(get_db),
@@ -332,7 +332,7 @@ async def delete_custom_achievement(
 
 
 @router.get("/")
-async def get_all_settings(
+def get_all_settings(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user)
 ):
@@ -341,7 +341,7 @@ async def get_all_settings(
 
 
 @router.get("/change-requests")
-async def list_change_requests(
+def list_change_requests(
     limit: int = 50,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
@@ -351,7 +351,7 @@ async def list_change_requests(
 
 
 @router.post("/change-requests/{change_id}/revert")
-async def revert_change_request(
+def revert_change_request(
     change_id: int,
     payload: SettingsChangeRevert,
     request: Request,
@@ -376,7 +376,7 @@ async def revert_change_request(
 
 
 @router.get("/production/preview")
-async def production_preview(
+def production_preview(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
 ):
@@ -418,7 +418,7 @@ def production_cutover(
 
 
 @router.get("/{category}")
-async def get_settings_by_category(
+def get_settings_by_category(
     category: str,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user)
@@ -434,7 +434,7 @@ async def get_settings_by_category(
 
 
 @router.post("/mail/test")
-async def send_mail_test(
+def send_mail_test(
     payload: MailTestRequest | None = None,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
@@ -479,7 +479,7 @@ async def send_mail_test(
 # what flipping a few switches costs and would reject legitimate use. This is an
 # authenticated admin-only route; the limit is a runaway guard, not a gate.
 @limiter.limit("60/minute")
-async def update_settings(
+def update_settings(
     request: Request,
     payload: SettingsBulkUpdate,
     db: Session = Depends(get_db),

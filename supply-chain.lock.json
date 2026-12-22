@@ -424,7 +424,7 @@
       "sha256": "e1a9434d4ead65939c5ccd4c4d7a2bff1839b9bf78cc93545846948bbcd58a08"
     },
     "platform/backend/app/consent/router.py": {
-      "sha256": "22f3cb794883b8d1c9183f3adab9698c3018a6b33075de7e7182c293bf50351b"
+      "sha256": "9efe01e5e934d32e59fb45d065f1ef20fd2c5887ac6989c589c011711fecaa4c"
     },
     "platform/backend/app/consent/service.py": {
       "sha256": "f5116bdc8269d235325af3ece0f082a7b771d94bf6f455153efbda67b39fac2b"
@@ -445,7 +445,7 @@
       "sha256": "f0ddf216cdbfda349da6398cf93cd8a2f7c40b9713794e7b3eb19f4562a02a5d"
     },
     "platform/backend/app/cyber_dna/router.py": {
-      "sha256": "338e33f269caedbf5c4ac77fd1b3d1717d6708c199f6d8acf1d0d2b296f90c98"
+      "sha256": "db67f7054e44cc9491b8e0de97040026d55cc904e89265850e32f42c3631ba9e"
     },
     "platform/backend/app/cyber_dna/service.py": {
       "sha256": "01fb220ec5785b4ed0baa128c87d3a8d5ab554e7bc64b2a0d9829008a6559407"
@@ -784,7 +784,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "4d96a85477ec9f1c2d069c3bcc6f9f5f3fcea24d092c54b07adae75ba11eb970"
+      "sha256": "d1d06897ac65b60e4f766cc1b50755691309ea886ce3999419972232706b3fdc"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -805,7 +805,7 @@
       "sha256": "df207fa0bd94b22daea9a5bd1a83d304b3d671b797d815ab522a584fa9aa0419"
     },
     "platform/backend/app/main.py": {
-      "sha256": "c5b160658b04d6101fbbd14f46f1bf9dac7ddff5b9d52b65df1961ff23774327"
+      "sha256": "bc2817ce5da14a3e7d1bcb702830428446abe928dc70ab77dd708e70ecdb6d24"
     },
     "platform/backend/app/models/__init__.py": {
       "sha256": "114d44831c0c4eda5fa50dfd17ae4238e986c2508939f17cb1aaff2a878a75f2"
@@ -913,40 +913,40 @@
       "sha256": "49db5ef1b7fbe5d0c7fa4ed7501270f7a1e82a44b03e88ad7dddcd2d590d9d5e"
     },
     "platform/backend/app/routers/about.py": {
-      "sha256": "c11b7b97f1443b70fee903e0794210c464c024f65473eeb5e2ce63fc4faf56b8"
+      "sha256": "262a154c942a24f82188088ab109f7f8e55508b02081ec73a166e4baa4a657e0"
     },
     "platform/backend/app/routers/accommodations.py": {
-      "sha256": "901b001f658a5331ef8e3bedc642fccdfd05b21841a7f0f38e15120132402f4b"
+      "sha256": "e44a2ce19ee497c6a4495f945676dcde0bbdb90b7e1c04e6967698b690e5a86a"
     },
     "platform/backend/app/routers/admin.py": {
       "sha256": "135e9792aa98510158449ad9e4df19b7749046975aff117f064b022a343ff461"
     },
     "platform/backend/app/routers/analytics.py": {
-      "sha256": "c97598bb515f86c89edd7c2415b61c8ec05fddc5d77de84167149c87c9d34e69"
+      "sha256": "aeca6765bcbf25f224dae3ac8507679ff527e19f8733754accdde17c667bcd2a"
     },
     "platform/backend/app/routers/archive.py": {
-      "sha256": "87f44ecc77311193bc8e4147e7fd822b4e3c68a8ade333a472b55cae5a465bc0"
+      "sha256": "077bc097bd970693073f126258a38e5804733647552056c59762beb27ca2d71a"
     },
     "platform/backend/app/routers/audit.py": {
-      "sha256": "7499310498c1662a091d9e9061b360f4cb5247bdca0369218778e05ccc6ba2ae"
+      "sha256": "5bcf30018edf4309670c90526e684e5febaf16622c5ceb0fe485fafa7d3be5d2"
     },
     "platform/backend/app/routers/auth.py": {
-      "sha256": "22993197c5bf9b4c734246fea6742cbaeafbc25969060a60493a7d2c12e5caaf"
+      "sha256": "9ff4f2ad7510706814acbd6bc5f858ed309ba96f945cbb7c3dfe2cc0886cf0f2"
     },
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
     },
     "platform/backend/app/routers/capstones.py": {
-      "sha256": "69c6d48318b5f26e7666ca211bd6e2f9adb3d42238b35b4251637a7368485b96"
+      "sha256": "87283b745298729308c8e8580266170f1471f47210fdd3b278f63e3d729dea47"
     },
     "platform/backend/app/routers/cleanroom.py": {
       "sha256": "b4f6aaef6db3d4d1a8597c60b2aaeede1a088f345a7968bb96d37a20eb5c8cae"
     },
     "platform/backend/app/routers/competency_reviews.py": {
-      "sha256": "0f30d4e0a5e559db1c74b4ed84ae82bac38e2c986aeef50a56e81a34b5662473"
+      "sha256": "4b60550577851893f641e65ee14b34bf3c3b33dbfd1287541fa1db4fa532e8e3"
     },
     "platform/backend/app/routers/competitions.py": {
-      "sha256": "7c8b0b8a857044c2be591c4043aebc2d828b6ccde8d55a1a80e8ef64459f3b62"
+      "sha256": "e3bb6f3ea17a5bb08eeb8fad36ed5c8e287c9f6ccbab6fbd6aa43b9e9544c707"
     },
     "platform/backend/app/routers/consent_statements.py": {
       "sha256": "cc8d4f2c6c1aa2416df8edc83b39fcfe9ab17ff2fed9bd74a39b526b6844f553"
@@ -955,25 +955,25 @@
       "sha256": "55fade894dd4207eb1018f6eb378bdc7873d4734ffeb85e0760e0fdfd7db7b24"
     },
     "platform/backend/app/routers/courses.py": {
-      "sha256": "48827041a00526b20ea69adf8bb6987494ab9100ae4c73061a6d0edf8a4c6324"
+      "sha256": "8103f3413068b1aee3b22d2a96b515ea7d3d865d4402fac617fbeab7c8af130c"
     },
     "platform/backend/app/routers/curriculum.py": {
-      "sha256": "9ad1095b1a7087ec1e9d74d0e6976418bb754a4465ae12dee56208faf779e330"
+      "sha256": "1bc6396de82a076517a6e45a9c8dd6fed64518f9b77156ffc9c4310347fe6dd6"
     },
     "platform/backend/app/routers/curriculum_admin.py": {
-      "sha256": "a2af169c59c9ec3a3414089dafc5f602fecc0778d3ca96e1ddab860bc1672684"
+      "sha256": "01a39da370eae40cdda91b23221718a1b0e15b3bf4c95200e0adede4696a2270"
     },
     "platform/backend/app/routers/dashboard.py": {
-      "sha256": "f9ddf9c213ced22cdce2358db64fb2a0926b59d0927bd7a38b0deb02455d7bcb"
+      "sha256": "e7c7d27363385da13da42ffaa0366e948319abd8f174b2141ea2ace8a30a44bb"
     },
     "platform/backend/app/routers/evidence.py": {
-      "sha256": "cd0f1cfc00912be3f94bcced104943583f1ee86b3dc8c6fdfb9cd4c1f0e86bb6"
+      "sha256": "7f56b3260f48ed80b7305ae40015c0e2f8b70df2e7e3944f5ee294ff5c47bdc5"
     },
     "platform/backend/app/routers/exercise_quiz.py": {
-      "sha256": "65828f060674a736dcf051519d146a4156bc88ef68c827a82f4174d2e086426d"
+      "sha256": "e7d2bcd15f50d8e0e92333a7e6b9874094c87d1d0b3a241d1b65297573122ecc"
     },
     "platform/backend/app/routers/exercise_tester.py": {
-      "sha256": "c66ab8df36bea803f5ae9b920b25156c5632b7c60dd1a7c96dbc5b16880a2eac"
+      "sha256": "db2261df5cb6fe7f7306d698d144b006633352a323643cc36153ba6da79d0bce"
     },
     "platform/backend/app/routers/governance.py": {
       "sha256": "2245bc30420325fd01c7825ca509dd880715ce8e6b34df604bef7c2346a953af"
@@ -982,31 +982,31 @@
       "sha256": "b881924be2546e669e98222271f96e6e9e39b720c0c7426658de87e6bf44803a"
     },
     "platform/backend/app/routers/impact.py": {
-      "sha256": "c3a54c46441b1b4c5f4401ce5da59f5eaaeb933f864d151d9a6611a01fc15403"
+      "sha256": "0d3403ebc2e9732fa02877586e9ea879af35b65aa32becf3a3d9f5db413809a6"
     },
     "platform/backend/app/routers/instructor.py": {
-      "sha256": "7bbe69b20609ba0204f25b63287547221b7f8d3434f7247fc349b1ecf55a2176"
+      "sha256": "05321db37b18b586576d62feb4af2858efe22ff742a8a4e64ffd164c6ec827a8"
     },
     "platform/backend/app/routers/issues.py": {
       "sha256": "6b10147587e32a6792224cd14871a377626847adf07b3f4ca032825ee8f088ac"
     },
     "platform/backend/app/routers/journeys.py": {
-      "sha256": "82392c44f10622667791495cb688f035e095d27c5ccbf5bdf4affca6f1c1830d"
+      "sha256": "de082b50954dd2de024357f631d539bb9e196cc356d4a605812ed230af161c9f"
     },
     "platform/backend/app/routers/lab_submissions.py": {
-      "sha256": "44ee9c17b044c71ad4e91cd5d73d768b9558dfd594275fa207c45b5bf66440ad"
+      "sha256": "fdad21e30bb3b684328d9c23d0e5adaff22a0f84d7e6eaca23e127461f4144d8"
     },
     "platform/backend/app/routers/labs.py": {
-      "sha256": "52cbfd223ccc07257f875e463c09551aa31b3b30d44213d416589e92474b96f3"
+      "sha256": "a5d5c0b72edcf3e84b9aaa994b45047c5a16194cd01082b7c4119f2e0c3ff378"
     },
     "platform/backend/app/routers/learning_opportunities.py": {
       "sha256": "e68aa2a9890a9fc2e53785f1a8853892ad206c91abe453ef005a9ac515cb02bc"
     },
     "platform/backend/app/routers/lti.py": {
-      "sha256": "4d41ebc29bdfc80fae71712306ea68ac47c53bd4302a6a7f735f6c1d08d53f7f"
+      "sha256": "3fefc922d6f2d95b609d6680346adabf2c14fa27b54ecd9d97aadb3e16033365"
     },
     "platform/backend/app/routers/modules.py": {
-      "sha256": "5d58b3be4104644daca94e11a6042709841abb7dd5ee53df8a50076c23bb17ab"
+      "sha256": "5dfb81ab0c4f9821cdecd10bfae428777cf006c3953c094c48a1b1d6c4a81cbb"
     },
     "platform/backend/app/routers/navigation.py": {
       "sha256": "7a40f5277be266becb08c02f8cad26ac162f863cfe307e1cdbb95b507cc1ab48"
@@ -1021,13 +1021,13 @@
       "sha256": "05be40aae943db682d9e5ba042d8ec0f05a03d6b2ab09044244988a0cb9cf976"
     },
     "platform/backend/app/routers/portfolio_shares.py": {
-      "sha256": "c32a44fbe8dbba95f65bfa3f016d6abba9d258d8aa343c5a8e74124f3af0dfbf"
+      "sha256": "af041023ef8164dc8e95175039a04d90f2cbd8d8bfc313a9254e455f6157a642"
     },
     "platform/backend/app/routers/practice.py": {
-      "sha256": "3b419f83cb00fa6fa2d9047f85be97b74ccb06ccf6189e32f660bdef36c25e05"
+      "sha256": "3bee032b78a73f4ac877f3c14498b45489ae8fecad81587c3f04c2adada7658d"
     },
     "platform/backend/app/routers/profile.py": {
-      "sha256": "7b6e5a8e36449064ce4ae076e3f05dec11c2455a1f30023409b99ce516857f41"
+      "sha256": "0bc783f7803de53bb69dd62073164f2e8c32d1d268dae36a7156c54082cd6165"
     },
     "platform/backend/app/routers/public_config.py": {
       "sha256": "7e0da68a176c03e58bff480f56665b0b2a8a41cfcf14635cc4403c41ece9b9b7"
@@ -1036,37 +1036,37 @@
       "sha256": "c46f3090c602c7fa4b3419cc1aa7c6372591f9889bc3172738b803aa6797f0c1"
     },
     "platform/backend/app/routers/question_bank.py": {
-      "sha256": "e74edc0c911891fda6baec88ec132dfbbcf149b2a87f63204e7d622a7c222cbd"
+      "sha256": "1fbc343b46ed75c4b5d88cc4f157e2c922e98447b5d5eb16eee83f4db1f85d72"
     },
     "platform/backend/app/routers/quiz.py": {
-      "sha256": "cd1eecc12625351c0470121bf7497f4d7d050be75a5fd4cceadf372cab99aeec"
+      "sha256": "27c5ea8adc329cf5c3567deb28dea81ccb7f9f89d3f25de191db8f592d7cc235"
     },
     "platform/backend/app/routers/rangebox.py": {
-      "sha256": "ce87f05db2a46c2ab4efd78aa3d39286f8ce937694f02833bb661d194f81361e"
+      "sha256": "903ecd7417789835fa8d913efe053e203eda067e376fcdbb9ecd3bd4b99231ae"
     },
     "platform/backend/app/routers/ransomware_activity.py": {
       "sha256": "6a6b44a15362803819b85fb8d8f537f93f1d414c2e7ef50dad082ca4f6115655"
     },
     "platform/backend/app/routers/recognition.py": {
-      "sha256": "54baa7b7fd691217f85defd7eeba6618891e6b402df88f7553cf4b2061ada377"
+      "sha256": "5f9ff9a7c67bb3bdf44332ca0dff5d2038f1521c2352212811af80e514d798e4"
     },
     "platform/backend/app/routers/reports.py": {
-      "sha256": "aac951f9460a1d941d35613de2620b8130ee4339330f08cd927c4fd71909b09f"
+      "sha256": "4a63725ba212eafb660a38be8d6974893a01bfef6167f7cb750dff16ee06340a"
     },
     "platform/backend/app/routers/reviews.py": {
-      "sha256": "a0dffdff2f0ada41e79c7c30124ffedab5b5b8a71bde5b9e338fee98acd351aa"
+      "sha256": "2f121d595d4d59b643903f9b29e143b7576f2523649d244fa5c22f61bff76e00"
     },
     "platform/backend/app/routers/security_admin.py": {
-      "sha256": "caa1841e6263bb078b61fa075352bbff0e413e886be503510ea46d0e12367d3c"
+      "sha256": "c5ce9e8016e25ad2498edc0d2793d78c211845fc2cb24b01bc674725bd77ede3"
     },
     "platform/backend/app/routers/settings.py": {
-      "sha256": "1ce9bf89f9a64400487c7f78375bb9e0d9e34c664d5fbe35aa2c5037c78d0627"
+      "sha256": "0e460168fcffc0a157871b65b814c961fddecaa83ca1674d60c67ba421121f79"
     },
     "platform/backend/app/routers/setup.py": {
-      "sha256": "c2886ab88bcad576f66494f806e471536511b84f583d85c1922c4cfb164e35c6"
+      "sha256": "fe3d54c7b7ddce5a613f1f2e7a6f69788cbbe421a1136adc26de71dbfb104942"
     },
     "platform/backend/app/routers/sso.py": {
-      "sha256": "234264e883361e75df308dd195cba4cea7c548aab18b62f9030cd96da0a38a1c"
+      "sha256": "140b143c1f6d857f2b38df4735fc34f5fc39bcd420fb4a051d10c72c51afdacf"
     },
     "platform/backend/app/routers/support.py": {
       "sha256": "e0ca97aa5a0dd66e9adbc9cca56f6f3017cd832a9c0b46180ce406a94a607f40"
@@ -1081,13 +1081,13 @@
       "sha256": "21ae12ec7b3fb6ba33b6f5c13e3445611f2a91146cf90bf8d01dd43e64cb3277"
     },
     "platform/backend/app/routers/webauthn.py": {
-      "sha256": "e928f99fe0e2478d6c30b7dbbf9b657f0a0c721bb268d72765924563bee748b2"
+      "sha256": "0960016200e84183a879e699be637d57a9ed7fdf8e90abd09504d7877d792528"
     },
     "platform/backend/app/routers/workbook.py": {
-      "sha256": "1837bc334c3e3cec5945631495d0a40461db6b4b6323be8d0de2cd9c54969318"
+      "sha256": "4dd37152aed62dc3fe2ec630ea7655d4e461ca985ae9065b978a8f0e67c368b2"
     },
     "platform/backend/app/routers/workbook_answers.py": {
-      "sha256": "07c3e3dcfc52eb8c275ccc8e701e7fac98b94a2e7b7f85ad629157a51ced0114"
+      "sha256": "554e003c9d255d1f3d4f8db06a1d7964f8dc6abff11db8482805bd7a4819d41d"
     },
     "platform/backend/app/schemas/__init__.py": {
       "sha256": "33bbefb2219f55ef123135d731bf23bbb38bb61ae3b6d487b672d80a384406fb"
@@ -1714,7 +1714,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "535b97755e9351bf1d9979c95695c3f1cb3838b5da4126bc5542327e05db0acd"
+      "sha256": "c574ab2f1dcb448a0d672b5736169e93e7e6dbb721a924232b235fd51e693281"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1756,10 +1756,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "91e8316ceb634807a16907b5d66058e7fb1c559040c0b16f12f9081de7effa3e"
+      "sha256": "a5f267e6c893ebc8e8dd2216bc1f3abaeccd56cd30a765cca2f90c5cba9b0781"
     },
     "platform/frontend/package.json": {
-      "sha256": "b302a5bc18c37bf445f35bfe19d91727275de929729ff759d02eed8a400bdcc4"
+      "sha256": "cd29cf987facf296cd97d35532d1154d5dce3c2cb3d373c36483a034449ef700"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2932,7 +2932,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "67c6797a6a5a978a40ea6338c467d9c5fa8a1923986cf8e0dd73683ca31aa60a"
+      "sha256": "9092a7e70333c14d7ab07115c66065248b24b9c0a59f0863bee9f32b40c9db7c"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4301,6 +4301,6 @@
       ]
     }
   },
-  "release": "5.65.80",
+  "release": "5.65.81",
   "schema": 1
 }

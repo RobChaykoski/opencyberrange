@@ -1816,7 +1816,7 @@ async def run_exercise_test(
 # ── Active run status + event polling ─────────────────────────────────────
 
 @router.get("/exercise-test/active")
-async def get_active_test_run(
+def get_active_test_run(
     admin: User = Depends(get_current_instructor_user),
 ):
     """Return the currently active test run (if any). Reads file-based state so
@@ -1857,7 +1857,7 @@ async def get_active_test_run(
 
 
 @router.get("/exercise-test/events/{run_id}")
-async def get_test_events(
+def get_test_events(
     run_id: str,
     after: int = 0,
     admin: User = Depends(get_current_instructor_user),
@@ -1883,7 +1883,7 @@ async def get_test_events(
 # ── Lab listing endpoint (for frontend dropdown) ──────────────────────────
 
 @router.get("/exercise-test/labs")
-async def list_testable_labs(
+def list_testable_labs(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_instructor_user),
 ):
@@ -1934,7 +1934,7 @@ async def list_testable_labs(
 # ── Cancel endpoint ───────────────────────────────────────────────────────
 
 @router.post("/exercise-test/cancel")
-async def cancel_exercise_test(
+def cancel_exercise_test(
     body: dict,
     admin: User = Depends(get_current_instructor_user),
 ):
@@ -2167,7 +2167,7 @@ def _generate_exercise_test_pdf(data: dict) -> bytes:
 
 
 @router.post("/exercise-test/report")
-async def generate_exercise_test_report(
+def generate_exercise_test_report(
     body: dict,
     request: Request,
     reason: str = Depends(require_export_reason),
@@ -2203,7 +2203,7 @@ async def generate_exercise_test_report(
 # ── Persisted results endpoints ──────────────────────────────────────────
 
 @router.get("/exercise-test/results")
-async def get_exercise_test_results(
+def get_exercise_test_results(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_instructor_user),
 ):
@@ -2231,7 +2231,7 @@ async def get_exercise_test_results(
 
 
 @router.delete("/exercise-test/results/{lab_slug}")
-async def delete_exercise_test_result(
+def delete_exercise_test_result(
     lab_slug: str,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_instructor_user),
@@ -2251,7 +2251,7 @@ async def delete_exercise_test_result(
 
 
 @router.delete("/exercise-test/results")
-async def clear_all_exercise_test_results(
+def clear_all_exercise_test_results(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_instructor_user),
 ):

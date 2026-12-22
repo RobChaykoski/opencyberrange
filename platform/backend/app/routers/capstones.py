@@ -44,7 +44,7 @@ def _require_reviewer(user: User) -> None:
 
 
 @router.get("/profiles")
-async def capstone_profiles(
+def capstone_profiles(
     current_user: User = Depends(get_current_active_user),
 ):
     _require_reviewer(current_user)
@@ -52,7 +52,7 @@ async def capstone_profiles(
 
 
 @router.post("/plan")
-async def capstone_plan(
+def capstone_plan(
     payload: PlanIn,
     current_user: User = Depends(get_current_active_user),
 ):
@@ -64,7 +64,7 @@ async def capstone_plan(
 
 
 @router.post("/plans", status_code=201)
-async def save_capstone_plan(
+def save_capstone_plan(
     payload: SavedPlanIn,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -78,7 +78,7 @@ async def save_capstone_plan(
 
 
 @router.get("/plans")
-async def list_capstone_plans(
+def list_capstone_plans(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -89,7 +89,7 @@ async def list_capstone_plans(
 
 
 @router.get("/plans/{plan_id}")
-async def get_capstone_plan(
+def get_capstone_plan(
     plan_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -101,7 +101,7 @@ async def get_capstone_plan(
 
 
 @router.put("/plans/{plan_id}")
-async def update_capstone_plan(
+def update_capstone_plan(
     plan_id: int,
     payload: SavedPlanIn,
     db: Session = Depends(get_db),
@@ -118,7 +118,7 @@ async def update_capstone_plan(
 
 
 @router.post("/plans/{plan_id}/approve")
-async def approve_capstone_plan(
+def approve_capstone_plan(
     plan_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -130,7 +130,7 @@ async def approve_capstone_plan(
 
 
 @router.post("/plans/{plan_id}/archive")
-async def archive_capstone_plan(
+def archive_capstone_plan(
     plan_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -142,7 +142,7 @@ async def archive_capstone_plan(
 
 
 @router.get("/plans/{plan_id}/export.md")
-async def export_capstone_markdown(
+def export_capstone_markdown(
     plan_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -164,7 +164,7 @@ async def export_capstone_markdown(
 
 
 @router.get("/plans/{plan_id}/export.pdf")
-async def export_capstone_pdf(
+def export_capstone_pdf(
     plan_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

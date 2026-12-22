@@ -42,7 +42,7 @@ def _consent_required(db: Session, user: User, consent_type: str) -> None:
 
 
 @router.get("/api/profile/shares", summary="List portfolio share links")
-async def list_shares(
+def list_shares(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
     _decision: PolicyDecision = Depends(require_permission("portfolio.share")),
@@ -56,7 +56,7 @@ async def list_shares(
 
 
 @router.post("/api/profile/shares", summary="Create a portfolio share link")
-async def create_share(
+def create_share(
     payload: ShareCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -87,7 +87,7 @@ async def create_share(
 
 
 @router.delete("/api/profile/shares/{share_id}", summary="Revoke a portfolio share link")
-async def revoke_share(
+def revoke_share(
     share_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -102,7 +102,7 @@ async def revoke_share(
 
 
 @router.get("/api/public/portfolio/{token}", summary="Read a shared portfolio")
-async def read_shared_portfolio(
+def read_shared_portfolio(
     token: str,
     request: Request,
     db: Session = Depends(get_db),

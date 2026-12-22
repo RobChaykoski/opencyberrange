@@ -26,7 +26,7 @@ class QuestionReviewRequest(BaseModel):
 
 
 @router.get("/question-banks", summary="List certification question banks")
-async def list_question_banks(
+def list_question_banks(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
 ):
@@ -54,7 +54,7 @@ async def list_question_banks(
     "/question-banks/all",
     summary="Read every question from every bank, with review state",
 )
-async def list_all_questions(
+def list_all_questions(
     source: str = "",
     status: str = "",
     q: str = "",
@@ -79,7 +79,7 @@ async def list_all_questions(
     "/question-banks/reviews",
     summary="Record a human review for one question",
 )
-async def review_question(
+def review_question(
     payload: QuestionReviewRequest,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
@@ -100,7 +100,7 @@ async def review_question(
     "/question-banks/{pathway_id}",
     summary="Read one certification question bank",
 )
-async def get_question_bank(
+def get_question_bank(
     pathway_id: str,
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
@@ -117,7 +117,7 @@ async def get_question_bank(
 
 
 @router.post("/question-banks/validate", summary="Validate the question banks")
-async def validate_question_banks(
+def validate_question_banks(
     db: Session = Depends(get_db),
     admin: User = Depends(get_current_admin_user),
 ):

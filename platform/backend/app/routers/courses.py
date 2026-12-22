@@ -373,7 +373,7 @@ def calculate_lab_score(
 # ==================== Course CRUD ====================
 
 @router.post("/", status_code=201)
-async def create_course(
+def create_course(
     data: CourseCreate,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_admin_user),
@@ -425,7 +425,7 @@ async def create_course(
 
 
 @router.get("/")
-async def list_courses(
+def list_courses(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -469,7 +469,7 @@ async def list_courses(
 
 
 @router.get("/{course_id}")
-async def get_course(
+def get_course(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -730,7 +730,7 @@ def _survey_answer_text(row: SurveyResponse, index: int) -> Optional[str]:
 
 
 @router.post("/{course_id}/feedback", status_code=201)
-async def submit_course_feedback(
+def submit_course_feedback(
     course_id: int,
     body: CourseFeedbackRequest,
     db: Session = Depends(get_db),
@@ -795,7 +795,7 @@ async def submit_course_feedback(
 
 
 @router.get("/{course_id}/feedback/summary")
-async def course_feedback_summary(
+def course_feedback_summary(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1170,7 +1170,7 @@ async def course_feedback_summary(
 
 
 @router.get("/{course_id}/feedback/me")
-async def my_course_feedback(
+def my_course_feedback(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1203,7 +1203,7 @@ async def my_course_feedback(
 
 
 @router.put("/{course_id}")
-async def update_course(
+def update_course(
     course_id: int,
     data: CourseUpdate,
     db: Session = Depends(get_db),
@@ -1232,7 +1232,7 @@ async def update_course(
 
 
 @router.delete("/{course_id}")
-async def delete_course(
+def delete_course(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1246,7 +1246,7 @@ async def delete_course(
 
 
 @router.post("/{course_id}/regenerate-invite")
-async def regenerate_invite(
+def regenerate_invite(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1260,7 +1260,7 @@ async def regenerate_invite(
 
 
 @router.post("/{course_id}/toggle-active")
-async def toggle_course_active(
+def toggle_course_active(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1277,7 +1277,7 @@ async def toggle_course_active(
 
 
 @router.post("/{course_id}/archive")
-async def archive_course(
+def archive_course(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1294,7 +1294,7 @@ async def archive_course(
 
 
 @router.post("/{course_id}/unarchive")
-async def unarchive_course(
+def unarchive_course(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1312,7 +1312,7 @@ async def unarchive_course(
 # ==================== Enrollment ====================
 
 @router.post("/join")
-async def join_course(
+def join_course(
     data: CourseJoinRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1369,7 +1369,7 @@ async def join_course(
 
 
 @router.post("/{course_id}/enroll-bulk")
-async def enroll_students_bulk(
+def enroll_students_bulk(
     course_id: int,
     data: BulkEnrollRequest,
     db: Session = Depends(get_db),
@@ -1437,7 +1437,7 @@ async def enroll_students_bulk(
 
 
 @router.delete("/{course_id}/enroll/{user_id}")
-async def remove_student(
+def remove_student(
     course_id: int,
     user_id: int,
     db: Session = Depends(get_db),
@@ -1460,7 +1460,7 @@ async def remove_student(
 
 
 @router.get("/{course_id}/students")
-async def list_students(
+def list_students(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1503,7 +1503,7 @@ async def list_students(
 
 
 @router.put("/{course_id}/students/{user_id}/consent")
-async def record_minor_consent(
+def record_minor_consent(
     course_id: int,
     user_id: int,
     data: MinorConsentRequest,
@@ -1559,7 +1559,7 @@ async def record_minor_consent(
 # ==================== Lab Assignment ====================
 
 @router.post("/{course_id}/labs")
-async def assign_labs(
+def assign_labs(
     course_id: int,
     data: CourseLabAssignRequest,
     db: Session = Depends(get_db),
@@ -1606,7 +1606,7 @@ async def assign_labs(
     summary="Remove several exercises from a course",
     response_description="Number of assignments removed",
 )
-async def bulk_remove_labs(
+def bulk_remove_labs(
     course_id: int,
     data: CourseLabBulkRemoveRequest,
     db: Session = Depends(get_db),
@@ -1640,7 +1640,7 @@ async def bulk_remove_labs(
 
 
 @router.delete("/{course_id}/labs/{lab_id}")
-async def remove_lab(
+def remove_lab(
     course_id: int,
     lab_id: int,
     db: Session = Depends(get_db),
@@ -1664,7 +1664,7 @@ async def remove_lab(
 
 
 @router.put("/{course_id}/labs/reorder")
-async def reorder_labs(
+def reorder_labs(
     course_id: int,
     data: CourseLabReorderRequest,
     db: Session = Depends(get_db),
@@ -1688,7 +1688,7 @@ async def reorder_labs(
 
 
 @router.put("/{course_id}/labs/{lab_id}")
-async def update_course_lab(
+def update_course_lab(
     course_id: int,
     lab_id: int,
     data: CourseLabUpdateRequest,
@@ -1721,7 +1721,7 @@ async def update_course_lab(
 # ==================== Scoreboard ====================
 
 @router.get("/{course_id}/scoreboard")
-async def get_scoreboard(
+def get_scoreboard(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1882,7 +1882,7 @@ async def get_scoreboard(
 # ==================== Achievements ====================
 
 @router.get("/{course_id}/achievements")
-async def list_achievements(
+def list_achievements(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1953,7 +1953,7 @@ async def list_achievements(
 # ==================== Completion Reset ====================
 
 @router.post("/{course_id}/labs/{lab_id}/reset/{user_id}")
-async def reset_student_lab(
+def reset_student_lab(
     course_id: int,
     lab_id: int,
     user_id: int,
@@ -2019,7 +2019,7 @@ async def reset_student_lab(
 # ==================== Course Staff ====================
 
 @router.get("/{course_id}/staff")
-async def list_course_staff(
+def list_course_staff(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2058,7 +2058,7 @@ async def list_course_staff(
 
 
 @router.get("/{course_id}/staff/candidates")
-async def list_course_staff_candidates(
+def list_course_staff_candidates(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2092,7 +2092,7 @@ async def list_course_staff_candidates(
 
 
 @router.post("/{course_id}/staff")
-async def add_course_staff(
+def add_course_staff(
     course_id: int,
     payload: CourseStaffCreate,
     request: Request,
@@ -2157,7 +2157,7 @@ async def add_course_staff(
 
 
 @router.delete("/{course_id}/staff/{staff_id}")
-async def remove_course_staff(
+def remove_course_staff(
     course_id: int,
     staff_id: int,
     request: Request,
@@ -2192,7 +2192,7 @@ async def remove_course_staff(
 # ==================== PDF Reports ====================
 
 @router.get("/{course_id}/report")
-async def class_report(
+def class_report(
     course_id: int,
     request: Request,
     reason: str = Depends(require_export_reason),
@@ -2277,7 +2277,7 @@ async def class_report(
 
 
 @router.get("/{course_id}/report/{user_id}")
-async def student_report(
+def student_report(
     course_id: int,
     user_id: int,
     request: Request,
@@ -2456,7 +2456,7 @@ def _build_all_students_data(db: Session, course: Course) -> list:
 # ==================== Assignment CRUD ====================
 
 @router.get("/{course_id}/assignments")
-async def list_assignments(
+def list_assignments(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -2569,7 +2569,7 @@ async def list_assignments(
 
 
 @router.post("/{course_id}/assignments", status_code=201)
-async def create_assignment(
+def create_assignment(
     course_id: int,
     data: AssignmentCreate,
     db: Session = Depends(get_db),
@@ -2617,7 +2617,7 @@ async def create_assignment(
 
 
 @router.put("/{course_id}/assignments/reorder")
-async def reorder_assignments(
+def reorder_assignments(
     course_id: int,
     data: AssignmentReorderRequest,
     db: Session = Depends(get_db),
@@ -2640,7 +2640,7 @@ async def reorder_assignments(
 
 
 @router.put("/{course_id}/assignments/{assignment_id}")
-async def update_assignment(
+def update_assignment(
     course_id: int,
     assignment_id: int,
     data: AssignmentUpdate,
@@ -2681,7 +2681,7 @@ async def update_assignment(
 
 
 @router.delete("/{course_id}/assignments/{assignment_id}")
-async def delete_assignment(
+def delete_assignment(
     course_id: int,
     assignment_id: int,
     db: Session = Depends(get_db),
@@ -2706,7 +2706,7 @@ async def delete_assignment(
 # ==================== Assignment Lab Management ====================
 
 @router.post("/{course_id}/assignments/{assignment_id}/labs")
-async def add_labs_to_assignment(
+def add_labs_to_assignment(
     course_id: int,
     assignment_id: int,
     data: AssignmentLabsRequest,
@@ -2767,7 +2767,7 @@ async def add_labs_to_assignment(
 
 
 @router.delete("/{course_id}/assignments/{assignment_id}/labs/{lab_id}")
-async def remove_lab_from_assignment(
+def remove_lab_from_assignment(
     course_id: int,
     assignment_id: int,
     lab_id: int,
@@ -2804,7 +2804,7 @@ async def remove_lab_from_assignment(
 # ==================== Assignment Reports ====================
 
 @router.get("/{course_id}/assignments/{assignment_id}/report")
-async def assignment_class_report(
+def assignment_class_report(
     course_id: int,
     assignment_id: int,
     request: Request,
@@ -2864,7 +2864,7 @@ async def assignment_class_report(
 
 
 @router.get("/{course_id}/assignments/{assignment_id}/report/{user_id}")
-async def assignment_student_report(
+def assignment_student_report(
     course_id: int,
     assignment_id: int,
     user_id: int,
@@ -2946,7 +2946,7 @@ async def assignment_student_report(
 
 
 @router.get("/{course_id}/students/{user_id}/labs/{lab_id}/attempts")
-async def get_student_lab_attempts(
+def get_student_lab_attempts(
     course_id: int,
     user_id: int,
     lab_id: int,

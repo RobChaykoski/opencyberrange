@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 
 @router.get("/status")
-async def setup_status(db: Session = Depends(get_db)):
+def setup_status(db: Session = Depends(get_db)):
     """Check if first-run setup has been completed. No auth required."""
     user_count = db.query(User).count()
     setting = get_setting(db, "setup_complete", "false")
@@ -44,7 +44,7 @@ async def setup_status(db: Session = Depends(get_db)):
 
 
 @router.get("/config")
-async def public_config(db: Session = Depends(get_db)):
+def public_config(db: Session = Depends(get_db)):
     """
     Return non-sensitive platform config for the frontend.
     No auth required — only exposes display-safe values.

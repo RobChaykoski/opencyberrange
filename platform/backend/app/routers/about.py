@@ -394,7 +394,7 @@ def _live_overlay(data: dict, db: Session) -> dict:
 
 
 @router.get("")
-async def get_about(
+def get_about(
     response: Response,
     db: Session = Depends(get_db),
     _user: User = Depends(get_current_user),
@@ -411,7 +411,7 @@ async def get_about(
 
 
 @router.get("/licences/{name}")
-async def get_licence(name: str, _user: User = Depends(get_current_user)):
+def get_licence(name: str, _user: User = Depends(get_current_user)):
     """Serve a project or third-party licence document."""
     path = _safe_file(LICENCES_DIR, name)
     return FileResponse(
@@ -422,7 +422,7 @@ async def get_licence(name: str, _user: User = Depends(get_current_user)):
 
 
 @router.get("/sbom/{name}")
-async def get_sbom(name: str, _user: User = Depends(get_current_user)):
+def get_sbom(name: str, _user: User = Depends(get_current_user)):
     """Serve a generated CycloneDX SBOM as a download."""
     path = _safe_file(SBOM_DIR, name)
     return FileResponse(

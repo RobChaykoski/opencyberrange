@@ -86,13 +86,13 @@ def _token_response(db: Session, user: User, request: Request) -> dict:
 
 
 @router.get("/status")
-async def passkey_status(db: Session = Depends(get_db)):
+def passkey_status(db: Session = Depends(get_db)):
     """Public capability flag so the sign-in page can hide the passkey button."""
     return {"enabled": webauthn_service.enabled(db)}
 
 
 @router.post("/register/begin")
-async def begin_registration(
+def begin_registration(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -107,7 +107,7 @@ async def begin_registration(
 
 
 @router.post("/register/complete")
-async def complete_registration(
+def complete_registration(
     body: CredentialPayload,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -126,7 +126,7 @@ async def complete_registration(
 
 @router.post("/login/begin")
 @limiter.limit(login_rate_limit)
-async def begin_authentication(
+def begin_authentication(
     request: Request,
     body: AuthenticationStart,
     db: Session = Depends(get_db),
@@ -136,7 +136,7 @@ async def begin_authentication(
 
 @router.post("/login/complete")
 @limiter.limit(login_rate_limit)
-async def complete_authentication(
+def complete_authentication(
     body: AuthenticationPayload,
     request: Request,
     db: Session = Depends(get_db),
@@ -148,7 +148,7 @@ async def complete_authentication(
 
 
 @router.get("/credentials")
-async def list_credentials(
+def list_credentials(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -156,7 +156,7 @@ async def list_credentials(
 
 
 @router.delete("/credentials/{credential_id}")
-async def delete_credential(
+def delete_credential(
     credential_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

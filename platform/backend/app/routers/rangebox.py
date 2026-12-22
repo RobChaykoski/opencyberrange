@@ -82,7 +82,7 @@ async def _authenticate_ws(token: str) -> tuple[int | None, bool]:
 # ─── WebSocket ticket endpoint ─────────────────────────────────────
 
 @router.post("/ws-ticket")
-async def get_ws_ticket(
+def get_ws_ticket(
     current_user: User = Depends(get_current_active_user),
 ):
     """Exchange a JWT for a short-lived, single-use WebSocket ticket.
@@ -206,7 +206,7 @@ def rangebox_transport(
 # otherwise FastAPI matches "standalone" as a session_id int and returns 422.
 
 @router.get("/capacity")
-async def rangebox_capacity(
+def rangebox_capacity(
     current_user: User = Depends(get_current_active_user),
 ):
     """Return current and maximum RangeBox capacity."""
@@ -303,7 +303,7 @@ async def standalone_rangebox_launch(
 
 
 @router.get("/standalone/queue")
-async def standalone_queue_status(
+def standalone_queue_status(
     current_user: User = Depends(get_current_active_user),
 ):
     """This learner's place in the launch line, if any."""
@@ -311,7 +311,7 @@ async def standalone_queue_status(
 
 
 @router.post("/standalone/queue")
-async def standalone_queue_join(
+def standalone_queue_join(
     current_user: User = Depends(get_current_active_user),
 ):
     """Take a place in the launch line. Refused when the line is full."""
@@ -325,7 +325,7 @@ async def standalone_queue_join(
 
 
 @router.delete("/standalone/queue")
-async def standalone_queue_leave(
+def standalone_queue_leave(
     current_user: User = Depends(get_current_active_user),
 ):
     """Leave the line: closing the page, or giving up."""
@@ -333,7 +333,7 @@ async def standalone_queue_leave(
 
 
 @router.delete("/standalone/destroy")
-async def standalone_rangebox_destroy(
+def standalone_rangebox_destroy(
     current_user: User = Depends(get_current_active_user),
 ):
     """Stop and remove the standalone RangeBox."""
@@ -342,7 +342,7 @@ async def standalone_rangebox_destroy(
 
 
 @router.get("/standalone/status")
-async def standalone_rangebox_status(
+def standalone_rangebox_status(
     current_user: User = Depends(get_current_active_user),
 ):
     """Get standalone RangeBox container status."""
@@ -589,7 +589,7 @@ def _rangebox_lab_context(db: Session, session: LabSession, current_user: User) 
 
 
 @router.get("/{session_id}/lab")
-async def rangebox_lab(
+def rangebox_lab(
     session_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -605,7 +605,7 @@ async def rangebox_lab(
 
 
 @router.get("/{session_id}/status")
-async def rangebox_status(
+def rangebox_status(
     session_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),

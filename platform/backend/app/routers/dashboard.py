@@ -531,7 +531,7 @@ def _instructor_learning_metrics(
 # ==================== Instructor Endpoints ====================
 
 @router.get("/instructor/stats")
-async def instructor_stats(
+def instructor_stats(
     tz_offset: int = Query(0, description="Client UTC offset in minutes (e.g. -300 for CDT)"),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -665,7 +665,7 @@ async def instructor_stats(
 
 
 @router.get("/instructor/learning")
-async def instructor_learning(
+def instructor_learning(
     start: Optional[str] = Query(None, description="ISO 8601 start datetime"),
     end: Optional[str] = Query(None, description="ISO 8601 end datetime"),
     course_id: Optional[int] = Query(None, description="Filter to a specific course"),
@@ -700,7 +700,7 @@ async def instructor_learning(
 
 
 @router.get("/instructor/pulse")
-async def instructor_pulse(
+def instructor_pulse(
     start: Optional[str] = Query(None, description="ISO 8601 start datetime"),
     end: Optional[str] = Query(None, description="ISO 8601 end datetime"),
     course_id: Optional[int] = Query(None, description="Filter to a specific course"),
@@ -823,7 +823,7 @@ async def instructor_pulse(
 
 
 @router.get("/instructor/feed")
-async def instructor_feed(
+def instructor_feed(
     limit: int = 50,
     offset: int = 0,
     start: Optional[str] = Query(None, description="ISO 8601 start datetime"),
@@ -884,7 +884,7 @@ async def instructor_feed(
 
 
 @router.get("/instructor/filter-options")
-async def instructor_filter_options(
+def instructor_filter_options(
     course_id: Optional[int] = Query(None, description="Get students for a specific course"),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1288,7 +1288,7 @@ def _load_ics_taxonomy():
 
 
 @router.get("/instructor/ics-coverage")
-async def ics_attack_coverage(
+def ics_attack_coverage(
     track: Optional[str] = Query(None, description="Track slug to scope to; default all tracks with tags"),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -1394,7 +1394,7 @@ async def ics_attack_coverage(
 # ==================== Student Endpoint ====================
 
 @router.get("/student")
-async def student_dashboard(
+def student_dashboard(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -1723,7 +1723,7 @@ def _public_achievement_or_404(db: Session, achievement_id: int) -> Achievement:
 
 
 @router.post("/celebrations/{achievement_id}/celebrate")
-async def toggle_celebration(
+def toggle_celebration(
     achievement_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1774,7 +1774,7 @@ async def toggle_celebration(
 
 
 @router.get("/celebrations")
-async def celebration_wall(
+def celebration_wall(
     limit: int = Query(15, ge=1, le=50, description="Recent wins to return"),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
