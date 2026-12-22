@@ -2,6 +2,13 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.73] - 2026-12-21
+
+### Fixed
+
+- Added `ExternalCredential` to the models package `__all__` export so the
+  backend ruff lint gate passes on the release tree.
+
 ## [5.65.72] - 2026-12-21
 
 ### Added

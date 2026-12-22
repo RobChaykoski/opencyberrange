@@ -208,6 +208,7 @@ __all__ = [
     "ExerciseSetItem",
     "ExerciseTemplate",
     "ExerciseTestResult",
+    "ExternalCredential",
     "ExternalIdentity",
     "FlagAttempt",
     "IdentityProvider",
