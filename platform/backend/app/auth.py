@@ -78,11 +78,21 @@ def get_password_hash(password: str) -> str:
     return pwd_context.hash(password)
 
 
-def set_user_password(user: User, password: str) -> None:
-    """Set a user's password and stamp the current rehash policy."""
-    user.hashed_password = get_password_hash(password)
+def set_user_password_hash(user: User, hashed_password: str) -> None:
+    """Set an already-hashed password and stamp the current rehash policy.
+
+    Browser request handlers hash on a worker thread and call this helper so
+    Argon2 never runs on the event loop while the token stamping stays atomic
+    with the model update.
+    """
+    user.hashed_password = hashed_password
     user.password_rehashed_at = datetime.now(timezone.utc)
     bump_security_version(user)
+
+
+def set_user_password(user: User, password: str) -> None:
+    """Set a user's password and stamp the current rehash policy."""
+    set_user_password_hash(user, get_password_hash(password))
 
 
 def bump_security_version(user: User) -> int:

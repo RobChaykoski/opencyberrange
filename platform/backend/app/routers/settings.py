@@ -385,7 +385,7 @@ async def production_preview(
 
 
 @router.post("/production/cutover")
-async def production_cutover(
+def production_cutover(
     payload: ProductionCutoverRequest,
     request: Request,
     db: Session = Depends(get_db),

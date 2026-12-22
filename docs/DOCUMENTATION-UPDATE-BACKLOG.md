@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.79`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.80`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -12,7 +12,7 @@ and `docs/COUNTS.md` before editing.
     browsing exercises, profile, Career Atlas/Momentum, knowledge checks,
     admin overview, lab management, disk management, platform settings,
     professional, and enterprise pages updated to Release `5.65.78` (then
-    version-bumped to `5.65.79` for this release).
+    version-bumped through `5.65.80` for subsequent releases).
   - Added `02_Student_Guide/35_External_Credentials.md` and its nav entry.
   - Refreshed the live screenshot set against development with synthetic demo
     accounts (`demo_career_ready`, `demotest_instructor_01`,
@@ -56,7 +56,7 @@ and `docs/COUNTS.md` before editing.
     `docs/GRADUATION-AND-CONTRIBUTION.md`, and `docs/DEPLOYMENT-RUNBOOK.md`.
   - Moved the stale generated 5.30.2 `status-dashboard.md`/`.json` snapshot to
     `docs/archive/status-dashboard-5.30.*`, updated links, and set
-    `docs/status-hosts.json` expected versions to `5.65.79`.
+    `docs/status-hosts.json` expected versions to `5.65.80`.
   - Refreshed `docs/MANUAL-SCREENSHOTS.md` for `UI_BROWSER_EXECUTABLE`, the
     external-credentials capture, the admin attention landing, and current
     counts. Regenerated the documentation register with
@@ -81,8 +81,23 @@ and `docs/COUNTS.md` before editing.
   `.onboarding-docs/backend/features/roles-and-admin/README.md`,
   `.onboarding-docs/testing-and-quality-gates.md`, `docs/ARCHITECTURE.md`, and
   `docs/UPGRADE-WAVES.md` for the new migration head and route gate. The
-  `5.65.79` release/deployment record and `Manual-Lite/VERSIONS.md` are updated
-  in the same release commit; the next docs pass starts with the items below.
+  `5.65.79` release/deployment record and `Manual-Lite/VERSIONS.md` were updated
+  in that release; the next docs pass starts with the items below.
+
+## Completed in the event-loop hashing pass (5.65.80)
+
+- Moved Argon2 password hashing and verification off the uvicorn event loop in
+  `routers/auth.py`, `routers/admin.py`, `routers/setup.py`, and
+  `routers/settings.py` using `run_in_threadpool` for hash work inside async
+  handlers.
+- Converted `login`, `delete_my_account`, `disable_mfa`, `reauthenticate`, and
+  `production_cutover` to sync FastAPI handlers so they run in the threadpool.
+- Added `set_user_password_hash()` in `app/auth.py` to share the rehash stamp
+  and security-version bump for precomputed hashes.
+- Focused auth/session/MFA/setup/admin tests: 104 passed; ruff passed.
+- Remaining next backend work: P1 DB-only `async def` handlers to `def`, P5
+  Docker/file blocking work, P3/P4 pagination/N+1, P6/P8 background/caching,
+  and S1-S6 security follow-ups.
 
 ## Next documentation pass
 
@@ -101,7 +116,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.79;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.80;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin

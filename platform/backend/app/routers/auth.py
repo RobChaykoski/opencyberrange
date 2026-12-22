@@ -5,6 +5,7 @@ Authentication routes for login and registration
 from datetime import timedelta, datetime, timezone
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Response, status, Form, Request
 from fastapi.security import OAuth2PasswordRequestForm
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field, ValidationInfo, field_validator
@@ -32,7 +33,7 @@ from app.auth import (
     _login_retry_after,
     authenticate_user,
     get_password_hash,
-    set_user_password,
+    set_user_password_hash,
     create_access_token,
     get_user_by_username,
     get_current_active_user,
@@ -353,7 +354,9 @@ async def reset_password(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="New password and confirmation do not match",
         )
-    if verify_password(payload.new_password, user.hashed_password):
+    if await run_in_threadpool(
+        verify_password, payload.new_password, user.hashed_password
+    ):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Choose a password you have not used before.",
@@ -381,7 +384,8 @@ async def reset_password(
 
     await enforce_password_breach_check(db, payload.new_password)
 
-    set_user_password(user, payload.new_password)
+    new_hash = await run_in_threadpool(get_password_hash, payload.new_password)
+    set_user_password_hash(user, new_hash)
     if getattr(user, "must_change_password", False):
         user.must_change_password = False
     # A completed reset is also a recovery path for a locked account.
@@ -415,7 +419,7 @@ async def reset_password(
 
 @router.post("/login", response_model=Token)
 @limiter.limit(login_rate_limit)  # 10/minute normally; burst around an event
-async def login(
+def login(
     request: Request,
     form_data: OAuth2PasswordRequestForm = Depends(),
     totp_code: Optional[str] = Form(None),
@@ -1556,7 +1560,7 @@ class DeleteAccountRequest(BaseModel):
 
 @router.post("/delete-account")
 @limiter.limit("3/minute")
-async def delete_my_account(
+def delete_my_account(
     request: Request,
     body: DeleteAccountRequest,
     db: Session = Depends(get_db),
@@ -1795,7 +1799,7 @@ async def register(
     await enforce_password_breach_check(db, user_data.password)
 
     # Create new user
-    hashed_password = get_password_hash(user_data.password)
+    hashed_password = await run_in_threadpool(get_password_hash, user_data.password)
     new_user = User(
         username=user_data.username,
         email=user_data.email,
@@ -1977,7 +1981,7 @@ async def refresh_access_token(
 
 @router.post("/reauth")
 @limiter.limit("10/minute")
-async def reauthenticate(
+def reauthenticate(
     request: Request,
     body: ReauthRequest,
     db: Session = Depends(get_db),
@@ -2489,7 +2493,9 @@ async def change_password(
     """Change user password - rate limited to 5 per minute"""
     
     # Verify current password
-    if not verify_password(password_data.current_password, current_user.hashed_password):
+    if not await run_in_threadpool(
+        verify_password, password_data.current_password, current_user.hashed_password
+    ):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Current password is incorrect"
@@ -2530,7 +2536,8 @@ async def change_password(
     await enforce_password_breach_check(db, password_data.new_password)
 
     # Update password
-    set_user_password(current_user, password_data.new_password)
+    new_hash = await run_in_threadpool(get_password_hash, password_data.new_password)
+    set_user_password_hash(current_user, new_hash)
     
     # Clear must_change_password flag if set
     if hasattr(current_user, 'must_change_password') and current_user.must_change_password:
@@ -2727,7 +2734,7 @@ async def verify_mfa(
 
 @router.post("/mfa/disable")
 @limiter.limit("5/minute")
-async def disable_mfa(
+def disable_mfa(
     request: Request,
     body: MfaDisableRequest,
     db: Session = Depends(get_db),

@@ -9,6 +9,7 @@ import secrets
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, Request
+from starlette.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 from sqlalchemy import text
 
@@ -117,7 +118,7 @@ async def complete_setup(
         first_name=payload.first_name,
         last_name=payload.last_name,
         organization=payload.organization,
-        hashed_password=get_password_hash(payload.admin_password),  # rehash stamp set below
+        hashed_password=await run_in_threadpool(get_password_hash, payload.admin_password),  # rehash stamp set below
         is_admin=True,
         role="admin",
         is_approved=True,

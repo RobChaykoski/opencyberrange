@@ -400,7 +400,7 @@
       "sha256": "171361e76832c738737afb17401a0542d9689291fd67853cd49e3602049a14c1"
     },
     "platform/backend/app/auth.py": {
-      "sha256": "702c9e4c25e2ceec39947f789f43cfb72d1ff1f9509b2fb60bdeea03fd6ebe9d"
+      "sha256": "55aae24e983ef97c3fcd216cf5e61ee2228d3a3ae1d3e548281d6b59cdb66176"
     },
     "platform/backend/app/config.py": {
       "sha256": "c17aa9832b8ac47d6abcdf930cade906e57b16eb4659fbf956fc4185254aee39"
@@ -784,7 +784,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "5e227d72622a2b83ade5fe12c62d3c80e8269860f3a7870cab71a4515dbf9b49"
+      "sha256": "4d96a85477ec9f1c2d069c3bcc6f9f5f3fcea24d092c54b07adae75ba11eb970"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -919,7 +919,7 @@
       "sha256": "901b001f658a5331ef8e3bedc642fccdfd05b21841a7f0f38e15120132402f4b"
     },
     "platform/backend/app/routers/admin.py": {
-      "sha256": "6593ecb2e256f5774208e5a2a23c53cdc872afafc99c596015bb98668dbb3e9b"
+      "sha256": "135e9792aa98510158449ad9e4df19b7749046975aff117f064b022a343ff461"
     },
     "platform/backend/app/routers/analytics.py": {
       "sha256": "c97598bb515f86c89edd7c2415b61c8ec05fddc5d77de84167149c87c9d34e69"
@@ -931,7 +931,7 @@
       "sha256": "7499310498c1662a091d9e9061b360f4cb5247bdca0369218778e05ccc6ba2ae"
     },
     "platform/backend/app/routers/auth.py": {
-      "sha256": "e67f736f35ef30df6d7b5ef44e48172d6ce2ec027188e626745f2536e73dc2ff"
+      "sha256": "22993197c5bf9b4c734246fea6742cbaeafbc25969060a60493a7d2c12e5caaf"
     },
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
@@ -1060,10 +1060,10 @@
       "sha256": "caa1841e6263bb078b61fa075352bbff0e413e886be503510ea46d0e12367d3c"
     },
     "platform/backend/app/routers/settings.py": {
-      "sha256": "68d88f5b014e3ffcf437662b5d8298d209d9ad0497f8603be976b4dea5c5e6db"
+      "sha256": "1ce9bf89f9a64400487c7f78375bb9e0d9e34c664d5fbe35aa2c5037c78d0627"
     },
     "platform/backend/app/routers/setup.py": {
-      "sha256": "f4b1187ce2443ae311e85c124b0a7fb08ab5c48e40e7a182de8c3d39b792a405"
+      "sha256": "c2886ab88bcad576f66494f806e471536511b84f583d85c1922c4cfb164e35c6"
     },
     "platform/backend/app/routers/sso.py": {
       "sha256": "234264e883361e75df308dd195cba4cea7c548aab18b62f9030cd96da0a38a1c"
@@ -1714,7 +1714,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "0cf590d295fdf59ba958fb5f5f31738def8827e490ddb11f79b26095cb41b3ed"
+      "sha256": "535b97755e9351bf1d9979c95695c3f1cb3838b5da4126bc5542327e05db0acd"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1756,10 +1756,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "c9d71a3204b51ad0a2a7b17681d54b7f1f5c34ceb26b1158997de245404aaead"
+      "sha256": "91e8316ceb634807a16907b5d66058e7fb1c559040c0b16f12f9081de7effa3e"
     },
     "platform/frontend/package.json": {
-      "sha256": "bc375093415375f04f461d8e22c883adcbef215c8ee862212b55683fc4147013"
+      "sha256": "b302a5bc18c37bf445f35bfe19d91727275de929729ff759d02eed8a400bdcc4"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2932,7 +2932,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "63fa25574255872e8ca8df77115fb38c6f5b36076161830cb703c240c8c169d0"
+      "sha256": "67c6797a6a5a978a40ea6338c467d9c5fa8a1923986cf8e0dd73683ca31aa60a"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4301,6 +4301,6 @@
       ]
     }
   },
-  "release": "5.65.79",
+  "release": "5.65.80",
   "schema": 1
 }

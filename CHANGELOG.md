@@ -2,6 +2,20 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.80] - 2026-12-22
+
+### Changed
+
+- **Event-loop responsiveness (P2):** moved Argon2 password hashing and
+  verification off the uvicorn event loop for login, registration, password
+  reset/change, MFA disable, self-service account deletion, admin user
+  creation/reset, reauthentication, production cutover, and first-run setup.
+  Login, delete-account, MFA disable, reauthenticate, and production-cutover
+  handlers now run as sync FastAPI handlers in the threadpool; the async
+  handlers that still await other work hash via `run_in_threadpool`.
+- Added `set_user_password_hash()` so precomputed hashes use the same rehash
+  stamp and security-version bump as `set_user_password()`.
+
 ## [5.65.79] - 2026-12-22
 
 ### Added

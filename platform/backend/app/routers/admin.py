@@ -2,6 +2,7 @@
 Admin routes for user, lab, and session management
 """
 
+from starlette.concurrency import run_in_threadpool
 from fastapi import (
     APIRouter,
     BackgroundTasks,
@@ -56,7 +57,7 @@ from app.auth import (
     get_current_admin_user,
     get_current_institution_admin_user,
     get_password_hash,
-    set_user_password,
+    set_user_password_hash,
     validate_privileged_password,
     revoke_all_user_tokens,
     verify_password,
@@ -724,13 +725,14 @@ async def create_user(
         )
     is_minor = age_band in {"under_13", "13_15", "16_17"}
 
+    hashed_password = await run_in_threadpool(get_password_hash, user_data.password)
     user = User(
         username=user_data.username,
         email=user_data.email,
         student_id=user_data.student_id,
         first_name=user_data.first_name,
         last_name=user_data.last_name,
-        hashed_password=get_password_hash(user_data.password),  # rehash stamp set below
+        hashed_password=hashed_password,  # rehash stamp set below
         is_approved=user_data.is_approved,
         is_admin=is_admin,
         role=role,
@@ -1063,7 +1065,9 @@ async def reset_password(
             detail="Use your profile security settings to change your own password",
         )
 
-    if not verify_password(password_data.admin_password, admin.hashed_password):
+    if not await run_in_threadpool(
+        verify_password, password_data.admin_password, admin.hashed_password
+    ):
         log_admin_action(
             action=AuditActions.PASSWORD_RESET,
             admin_user_id=admin.id,
@@ -1098,7 +1102,8 @@ async def reset_password(
 
     await enforce_password_breach_check(db, password_data.new_password)
 
-    set_user_password(user, password_data.new_password)
+    new_hash = await run_in_threadpool(get_password_hash, password_data.new_password)
+    set_user_password_hash(user, new_hash)
     user.is_locked = False
     user.failed_attempts = 0
     user.locked_at = None

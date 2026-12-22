@@ -51,8 +51,9 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
-## What's new in Release 5.65.79
+## What's new in Release 5.65.80
 
+- **Sign-in responsiveness.** Argon2 password hashing and verification now run off the uvicorn event loop in login, registration, password reset and change, MFA disable, account deletion, admin user creation/reset, and first-run setup, so a burst of class sign-ins does not stall live RangeBox sessions.
 - **Release hardening.** The backend now gates every OpenAPI `/api` route against its authentication dependency or the reviewed public-route allowlist, and legacy startup schema changes run through Alembic (`0083_inline_schema_parity`) before seeding or serving requests.
 - **External learning and outside credentials.** The **Career GPS** tab now
   includes a panel for recording self-reported courses, certifications, and
