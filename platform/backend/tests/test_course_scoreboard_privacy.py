@@ -15,7 +15,7 @@ from fastapi import HTTPException
 
 from app.auth import get_password_hash
 from app.models import Course, CourseEnrollment, CourseStaff, User
-from app.routers.courses import get_scoreboard
+from app.routers.courses import get_scoreboard, list_achievements
 from app.routers.dashboard import student_dashboard
 
 NOW = datetime.now(timezone.utc).replace(tzinfo=None)
@@ -127,3 +127,24 @@ def test_student_dashboard_does_not_expose_peer_rank(db_session, scoreboard_cour
     result = student_dashboard(db_session, scoreboard_course["learner"])
     assert result["scoreboard_rank"] is None
     assert result["course_name"] is None
+
+
+def test_enrolled_learner_cannot_list_peer_achievements(db_session, scoreboard_course):
+    with pytest.raises(HTTPException) as exc:
+        list_achievements(
+            scoreboard_course["course"].id,
+            db_session,
+            scoreboard_course["learner"],
+        )
+    assert exc.value.status_code == 403
+
+
+@pytest.mark.parametrize("role", ["owner", "admin", "inst_admin", "assigned_staff"])
+def test_course_staff_roles_can_list_achievements(db_session, scoreboard_course, role):
+    result = list_achievements(
+        scoreboard_course["course"].id,
+        db_session,
+        scoreboard_course[role],
+    )
+    assert "achievements" in result
+    assert "custom_achievements" in result

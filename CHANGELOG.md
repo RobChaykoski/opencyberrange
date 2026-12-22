@@ -9,7 +9,8 @@ All notable changes to OpenCyberRange are recorded here.
 - **Course scoreboard privacy:** `GET /api/courses/{id}/scoreboard` is now
   course-staff only (owner, admins, assigned course staff); learner dashboards
   no longer compute or display `scoreboard_rank`, and the dead learner
-  scoreboard markup in `Course.vue` was removed.
+  scoreboard markup in `Course.vue` was removed. The course achievements
+  listing is likewise course-staff only.
 - **Broken links:** CommandPalette Evidence notebook now opens `/my-evidence`;
   removed the dead `/studio` navigation buttons from the instructor panel.
 - **Copy truthfulness:** Discover no longer calls long exercises "short" or

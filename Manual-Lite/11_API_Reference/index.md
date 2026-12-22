@@ -5564,7 +5564,7 @@ Update a course. Must be the instructor.
 
 **List Achievements**
 
-List all achievements in a course.
+List achievements in a course for course staff only.
 
 **Authentication:** OAuth2PasswordBearer
 
@@ -6895,7 +6895,7 @@ Rich stat card data for the instructor Ops Center.  Admins see platform-wide sta
 
 **Student Dashboard**
 
-Student dashboard: next objective, progress, VPN, rank.
+Student dashboard: next objective, progress, VPN, completion matrix.
 
 **Authentication:** OAuth2PasswordBearer
 

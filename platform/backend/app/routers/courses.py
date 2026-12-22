@@ -194,6 +194,16 @@ def _require_instructor(course: Course, user: User):
     raise HTTPException(status_code=403, detail="Not authorized to manage this course")
 
 
+def _is_course_staff(db: Session, course: Course, user: User) -> bool:
+    """Return whether a user may use course-staff views for a course."""
+    if user.role in ("admin", "institution_admin") or course.instructor_id == user.id:
+        return True
+    return db.query(CourseStaff).filter(
+        CourseStaff.course_id == course.id,
+        CourseStaff.user_id == user.id,
+    ).first() is not None
+
+
 def _get_course_or_404(db: Session, course_id: int) -> Course:
     course = db.query(Course).filter(Course.id == course_id).first()
     if not course:
@@ -1733,29 +1743,16 @@ def get_scoreboard(
     assigned course staff may use the staff view for course management.
     """
     course = _get_course_or_404(db, course_id)
-    is_instructor = (
-        current_user.role in ("admin", "institution_admin")
-        or course.instructor_id == current_user.id
-        or db.query(CourseStaff).filter(
-            CourseStaff.course_id == course_id,
-            CourseStaff.user_id == current_user.id,
-        ).first() is not None
-    )
-    if not is_instructor:
+    if not _is_course_staff(db, course, current_user):
         raise HTTPException(
             status_code=403,
             detail="Only course staff can view the course scoreboard",
         )
-    is_enrolled = False
 
     # Get assigned labs
     assignments = db.query(CourseLabAssignment).filter(
         CourseLabAssignment.course_id == course_id,
     ).order_by(CourseLabAssignment.sort_order).all()
-    if is_enrolled and not is_instructor:
-        strict_ids = strict_cohort_lab_ids(db, current_user.id, course_id)
-        if strict_ids is not None:
-            assignments = [a for a in assignments if a.lab_id in strict_ids]
 
     labs = []
     lab_map = {}
@@ -1896,17 +1893,13 @@ def list_achievements(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
-    """List all achievements in a course."""
+    """List achievements in a course for course staff only."""
     course = _get_course_or_404(db, course_id)
-
-    is_enrolled = db.query(CourseEnrollment).filter(
-        CourseEnrollment.course_id == course_id,
-        CourseEnrollment.user_id == current_user.id,
-    ).first() is not None
-    is_instructor = (current_user.role == 'admin') or (course.instructor_id == current_user.id)
-
-    if not is_enrolled and not is_instructor:
-        raise HTTPException(status_code=403, detail="Not enrolled in this course")
+    if not _is_course_staff(db, course, current_user):
+        raise HTTPException(
+            status_code=403,
+            detail="Only course staff can view course achievements",
+        )
 
     achievements = db.query(Achievement).options(
         joinedload(Achievement.user),

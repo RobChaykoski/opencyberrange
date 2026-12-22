@@ -22114,7 +22114,7 @@
     },
     "/api/courses/{course_id}/achievements": {
       "get": {
-        "description": "List all achievements in a course.",
+        "description": "List achievements in a course for course staff only.",
         "operationId": "list_achievements_api_courses__course_id__achievements_get",
         "parameters": [
           {
@@ -26653,7 +26653,7 @@
     },
     "/api/dashboard/student": {
       "get": {
-        "description": "Student dashboard: next objective, progress, VPN, rank.",
+        "description": "Student dashboard: next objective, progress, VPN, completion matrix.",
         "operationId": "student_dashboard_api_dashboard_student_get",
         "responses": {
           "200": {

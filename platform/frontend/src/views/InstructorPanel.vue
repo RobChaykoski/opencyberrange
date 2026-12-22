@@ -555,10 +555,10 @@
 
           <!-- Exercises sub-tab -->
           <div v-if="courseManageTab === 'exercises'" class="sub-tab-content">
-            <!-- Door A: Add exercises on-ramp (Exercise Studio) -->
+            <!-- Add exercises on-ramp -->
             <div class="addex-bar">
               <button class="btn btn--primary btn--sm" @click="onAddExercisesClick">+ Add exercises</button>
-              <span class="addex-hint">{{ exerciseAuthoring ? 'Pull a template, generate with AI, pick an existing lab, or fork.' : 'Pick an existing exercise to add it to this course.' }}</span>
+              <span class="addex-hint">Pick an existing exercise to add it to this course.</span>
             </div>
 
             <!-- Assigned Exercises (grouped accordion) -->

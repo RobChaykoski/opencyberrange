@@ -955,7 +955,7 @@
       "sha256": "55fade894dd4207eb1018f6eb378bdc7873d4734ffeb85e0760e0fdfd7db7b24"
     },
     "platform/backend/app/routers/courses.py": {
-      "sha256": "516953e4a46686b0bc04ddf28f942bfe90ef226c98c99dae464903dd36f38c0c"
+      "sha256": "a6608d252ed688742f468e0dc4b9baa01028cdbec3c179bb8cc1b7c9e271dbda"
     },
     "platform/backend/app/routers/curriculum.py": {
       "sha256": "1bc6396de82a076517a6e45a9c8dd6fed64518f9b77156ffc9c4310347fe6dd6"
@@ -964,7 +964,7 @@
       "sha256": "01a39da370eae40cdda91b23221718a1b0e15b3bf4c95200e0adede4696a2270"
     },
     "platform/backend/app/routers/dashboard.py": {
-      "sha256": "68270cb8b3e749efa3979263864259468f570b9b91c162213c836d72907de7f4"
+      "sha256": "6ca7f2b2ff5d191ce22d7201b124c18beb271d3c2cbeb6ffd8ffab9c04095c3b"
     },
     "platform/backend/app/routers/evidence.py": {
       "sha256": "7f56b3260f48ed80b7305ae40015c0e2f8b70df2e7e3944f5ee294ff5c47bdc5"
@@ -2578,7 +2578,7 @@
       "sha256": "3d546642c35a1c2f71c1050b1df62ae63000f0f678240c92f817318dc645db3c"
     },
     "platform/frontend/src/views/InstructorPanel.vue": {
-      "sha256": "2676ef4ba816a3254770182f804f8b10bb0c0acc950c1d03db678d7fec17eb88"
+      "sha256": "a7adb2129c064ab77227a9c554e3494bc98682cabd7f6ffc6c22abdaa78b7552"
     },
     "platform/frontend/src/views/Journey.vue": {
       "sha256": "640d8480dd8fea7acad4d00cd77c8f094ad75e02691ee1add386da3e47ffa9ac"
