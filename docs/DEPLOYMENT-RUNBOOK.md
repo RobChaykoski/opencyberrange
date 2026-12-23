@@ -13,7 +13,7 @@ Operational commands for the two deployed environments.
 > [`MICROSOFT-LEGAL-NOTICE.md`](MICROSOFT-LEGAL-NOTICE.md) and
 > [`WINDOWS-ARTIFACT-POLICY.md`](WINDOWS-ARTIFACT-POLICY.md).
 
-**Current release:** `5.65.87` (signed tag `v5.65.87`, Alembic
+**Current release:** `5.65.88` (signed tag `v5.65.88`, Alembic
 `0083_inline_schema_parity`). The admin **System → Health → Release status**
 panel compares the installed version with the latest GitHub release or tag.
 The authoritative deployment state, including whether cutover has run, is in

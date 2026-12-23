@@ -2,6 +2,33 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.88] - 2026-12-23
+
+### Added
+
+- **ARTEX-reference labs:** six new labs with attack and defence coverage:
+  `web-3-4-postgres-injection-to-rce`, `web-3-5-webshell-upload-filter-bypass`,
+  `web-11-12-kubelet-anonymous-api`,
+  `identity-2-2-managed-identity-to-runcommand`,
+  `identity-2-3-entra-app-secrets-pim`, and
+  `windows-11-10-host-evasion-detection`, plus
+  `docs/ARTEX-DETECTION-COVERAGE.md`.
+
+### Changed
+
+- **Evidence notebook coverage:** all 230 labs are classified for the evidence
+  notebook: 58 opt-in labs (including eight existing labs moved to opt-in) and
+  172 reviewed opt-outs in `evidence-notebook-opt-outs.yaml`, with the
+  `audit-evidence-notebook-coverage.py` gate and
+  `docs/EVIDENCE-NOTEBOOK-COVERAGE.md`.
+- **Career GPS v1.2:** navigation contract adds evidence tiers and freshness
+  bands and `GET /api/navigation/constellation`; the learner profile adds an
+  opt-in, lazily loaded 3D SVG constellation with keyboard, reduced-motion, and
+  list alternatives. Cyber DNA v3 competency scores now include evidence tier
+  and freshness.
+- Regenerated competency contracts, lab outcomes, NICE mappings, OpenAPI/API
+  manual, counts, workbook docs, documentation register, and supply-chain lock.
+
 ## [5.65.87] - 2026-12-22
 
 ### Changed

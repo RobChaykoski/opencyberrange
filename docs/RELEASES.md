@@ -41,6 +41,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.88
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.88` | SWOCTS Cyber Range Release 5.65.88 | Adds six ARTEX-reference labs, completes evidence-notebook opt-in/opt-out coverage for all 230 labs, and builds out Career GPS v1.2 with evidence tiers, freshness bands, and the opt-in 3D constellation plus Cyber DNA evidence depth |
+
 ## Release 5.65.87
 
 | Tag | Release | Status |
