@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 22 December 2026
+**Statement date:** 23 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,25 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.88 deployment verification
+
+Production. Adds six ARTEX-reference labs, completes the evidence-notebook
+opt-in/opt-out register for all 230 labs, ships Career GPS v1.2 with evidence
+tiers, freshness bands, and the opt-in lazy 3D constellation, and adds Cyber
+DNA evidence depth.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.88` on production; development remains on `5.65.87` pending deploy |
+| `/health` | `healthy` after deploy verification |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.88` on `7e38188e` |
+| Rollback | `pre-v5.65.88` backend and frontend images on production |
+| Tests | CI, Quality, CodeQL, Trivy, Image scan, Scorecard, and Security delta review all passed on `7e38188e`; release preflight passed with all 7 triggered gates green |
+| Supply chain | 989 files / 230 lab hashes; `5.65.88` signed lock and stable integrity manifest |
+| Registered labs | 230 on production after post-deploy discovery (six new slugs registered) |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.88`; wiki rebuilt; changed lab images refreshing in the background |
 
 ## 5.65.87 deployment verification
 
