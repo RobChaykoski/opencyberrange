@@ -193,8 +193,8 @@ Older bookmarks still resolve. The following query values redirect to the curren
 | `?tab=sessions` | Sessions & activity, Sessions sub-tab |
 | `?tab=vpn` | Sessions & activity, VPN Peers sub-tab |
 | `?tab=activity` | Sessions & activity, Activity Log sub-tab |
-| `?tab=labs` | Exercises, manage view |
-| `?tab=curriculum` | Exercises, Tracks and Levels view |
+| `?tab=labs` | Exercise library, manage view |
+| `?tab=curriculum` | Exercise library, Tracks and Levels view |
 
 !!! note "Privacy mode masks identities"
     Privacy Mode masks usernames and emails in the Users table and any roster,

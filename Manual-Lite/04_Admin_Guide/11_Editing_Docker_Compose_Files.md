@@ -5,11 +5,11 @@ Each exercise runs from a Docker Compose definition that declares the lab's cont
 ## Prerequisites
 
 - An [admin account](../01_Getting_Started/05_Logging_In.md) signed in to the Admin Panel.
-- The exercise already exists in the Exercises list. To create a brand new one, see [Creating a Lab from the Web UI](12_Creating_a_Lab_from_the_Web_UI.md).
+- The exercise already exists in the Exercise library. To create a brand new one, see [Creating a Lab from the Web UI](12_Creating_a_Lab_from_the_Web_UI.md).
 
 ## Steps
 
-1. In the left sidebar, click **Exercises**. The panel opens at `/admin?tab=labs` and shows the exercise management table.
+1. In the left sidebar, click **Exercise library**. The panel opens at `/admin?tab=exercises` (the legacy `/admin?tab=labs` link also resolves there) and shows the exercise management table.
 2. Find the exercise row you want to change. Use the search box or the topic and status filters in the left column to narrow the list.
 3. Click the **edit** (pencil) action on that row. The **Edit Exercise** modal opens.
 4. At the top of the modal, click the **Compose** tab. The compose YAML for the exercise loads into an editor.

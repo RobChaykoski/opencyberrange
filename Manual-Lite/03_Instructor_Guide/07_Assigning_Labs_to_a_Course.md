@@ -66,11 +66,8 @@ container source, a manifest, and a README.
 
 - The flag is replaced with `OCR{REPLACE_ME}` in instructor exports, so the
   archive is safe to share.
-- An administrator can import the ZIP from **Admin -> Exercises -> Import
-  Exercise** and assign it to a track and level. The imported exercise is a
-  draft with a newly generated flag.
-- To create a new exercise from a template in this platform, use **Exercise
-  Studio** when it is available on the deployment.
+- An administrator can import the ZIP from **Admin → Exercise library → Import Exercise** and assign it to a track and level. The imported exercise is a draft with a newly generated flag.
+- An administrator can create a new exercise directly from **Admin → Exercise library → + Create Exercise**. See [Creating a Lab from the Web UI](../04_Admin_Guide/12_Creating_a_Lab_from_the_Web_UI.md).
 
 The Admin guide's [Managing Labs](../04_Admin_Guide/08_Managing_Labs.md) page
 documents the archive format and the import steps.

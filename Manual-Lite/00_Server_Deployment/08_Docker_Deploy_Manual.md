@@ -209,8 +209,8 @@ from `platform/.env`.
 After setup:
 
 1. Sign in as the administrator.
-2. Open **Admin Panel → System Health** and confirm the checks are green.
-3. Open **Admin Panel → Exercises** and choose **Scan for Exercises**.
+2. Open **Admin Panel → System health** and confirm the checks are green.
+3. Open **Admin Panel → Exercise library** and choose **Scan for Exercises**.
 4. Remove `SETUP_TOKEN` from `platform/.env` and restart the backend:
 
 ```bash
@@ -379,7 +379,7 @@ resurrected from an older dump. See
 | Cannot talk to Docker | `docker info` | Start Docker and add your user to the `docker` group |
 | Setup token rejected | `grep SETUP_TOKEN platform/.env` | Use the same value, or blank it on an isolated network |
 | Database password changed after first start | Reused `postgres_data` volume | See `platform/db/ensure-db-password.sh`; the container reconciles it |
-| Labs missing after update | `Admin Panel → Exercises → Scan` | Run `discover_labs.py` |
+| Labs missing after update | `Admin Panel → Exercise library → Scan for Exercises` | Run `discover_labs.py` |
 | Rate limits reset or behave differently per worker | `docker compose ... ps redis` | Start the bundled Redis service and keep `RATELIMIT_STORAGE_URI=redis://redis:6379/0` |
 
 ## 12. Security checklist

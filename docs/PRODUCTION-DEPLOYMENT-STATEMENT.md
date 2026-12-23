@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.86 deployment verification
+
+Production and development. Fixed the admin modal directive bindings in
+`Admin.vue` (named close-handler references instead of inline state
+assignments) so Create/Edit Track and Level, Disk Management, Create/Edit
+Exercise, and Launch As dialogs stay open and close normally. Added a source
+guard test for `v-modal-dialog` bindings and targeted screenshot capture
+support for Career GPS and admin modals; refreshed the Career GPS figures.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.86` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.86` on `7d87be6b` |
+| Rollback | `pre-v5.65.86` backend and frontend images on production |
+| Tests | frontend 299 passed; lint 0 errors; i18n baseline 5,983/141 and a11y baseline 563/71 passed; build and bundle budget passed; docs, OpenAPI, API manual, publication and supply-chain checks passed; CI 4/4 jobs green and release preflight passed with all 7 triggered gates green |
+| Supply chain | 986 files / 224 lab hashes; `5.65.86` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.86 bash scripts/deploy-updates.sh --platform` (apt mirror retry required); production: `bash scripts/deploy-inplace.sh --tag v5.65.86 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.86` healthy |
+
 ## 5.65.85 deployment verification
 
 Production and development. Confirmation and prompt migration (frontend P0):

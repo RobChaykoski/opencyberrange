@@ -245,6 +245,14 @@ if (ONLY.length) {
       const { context, page } = await contextFor(admin)
       await go(page, '/admin?tab=labs', 1800)
 
+      // Pick a definition whose compose file does not embed a literal lab flag,
+      // so the published manual figure cannot leak an answer.
+      const search = page.locator('input[placeholder="Search exercises..."]').first()
+      if (await search.count()) {
+        await search.fill('Basic Windows Port Scan')
+        await page.waitForTimeout(700)
+      }
+
       const edit = page.locator('button[title="Edit exercise"]').first()
       if (await edit.count()) {
         await edit.click()
@@ -285,7 +293,9 @@ if (ONLY.length) {
       }
       if (await disk.count()) {
         await disk.click()
-        await page.waitForTimeout(1100)
+        await page.waitForTimeout(400)
+        await page.locator('.disk-usage-grid').first().waitFor({ timeout: 15000 }).catch(() => {})
+        await page.waitForTimeout(300)
         await shot(page, '.modal', path.join(IMG.admin, 'admin-disk.png'), 'disk management')
         await closeOverlay(page)
       } else {

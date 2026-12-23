@@ -9,7 +9,7 @@ You create a new exercise without touching the server filesystem by using the Cr
 
 ## Steps
 
-1. In the left sidebar, click **Exercises** to open `/admin?tab=labs`.
+1. In the left sidebar, click **Exercise library** to open `/admin?tab=exercises` (the legacy `/admin?tab=labs` link also resolves there).
 2. In the panel header, click **+ Create Exercise**. The **Create Exercise** modal opens.
 3. Choose a mode with the tab buttons at the top of the modal:
     - **Import from YAML** pastes a complete `lab.yaml` into one field. The form parses it into the exercise definition.
@@ -17,7 +17,7 @@ You create a new exercise without touching the server filesystem by using the Cr
 4. Provide the lab content for the mode you picked. Set the flag in the exact format `OCR{...}` (lowercase letters, digits, and underscores only).
 5. Click **Create** to register the exercise.
 
-**What you should see:** The new exercise appears in the Exercises management table. It does not show in any track until you assign it a track and level.
+**What you should see:** The new exercise appears in the Exercise library table. It does not show in any track until you assign it a track and level.
 
 <figure markdown>
 

@@ -51,6 +51,10 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.87
+
+- **Manual screenshots and consistency.** The two Career GPS figures and the Edit Exercise, Compose, Create Exercise, and Disk Management dialogs were recaptured from the development host. Admin instructions now use the current **Exercise library**, **Platform settings**, and **System health** labels and routes, and Platform settings category and save-button wording matches the UI.
+
 ## What's new in Release 5.65.86
 
 - **Admin modal fix.** Create/Edit Track and Level, Disk Management, Create/Edit Exercise, and Launch As dialogs stay open and close normally again: their modal directive bindings now pass close-handler references instead of inline state assignments that reset the dialog during render.

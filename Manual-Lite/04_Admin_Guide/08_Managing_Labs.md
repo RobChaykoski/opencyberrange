@@ -8,13 +8,13 @@ The Exercise library tab is where you browse, filter, and act on every lab on th
 
 ## Open the Exercise library tab
 
-1. Open the Admin Panel and click **Exercises** in the sidebar. The route is `/admin?tab=labs`.
+1. Open the Admin Panel and click **Exercise library** in the sidebar. The route is `/admin?tab=exercises`; the older `/admin?tab=labs` link still resolves there.
 
-**What you should see:** the Exercises panel with a left sidebar (Topics, Status, Management), header buttons, and the exercise table.
+**What you should see:** the Exercise library panel with a left sidebar (Topics, Status, Management), header buttons, and the exercise table.
 
 <figure markdown>
 
-![Exercises management tab with the lab table and the Topics, Status, and Management sidebar](img/admin-exercises.png)
+![Exercise library tab with the lab table and the Topics, Status, and Management sidebar](img/admin-exercises.png)
 
 <figcaption>The Exercise library tab lists every exercise, with a left sidebar for topic, status, and management views.</figcaption>
 </figure>

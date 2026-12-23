@@ -8,9 +8,9 @@ Platform Settings is where you tune platform-wide behavior: general identity val
 
 ## Where it lives
 
-The settings screen is the **Settings** tab of the Admin Panel, reached from the **Settings** link in the left sidebar (or directly at `/admin?tab=settings`). The settings live behind six category tabs: General, Security, Exercises, VPN, Email, and Features.
+The settings screen is the **Platform settings** tab of the Admin Panel, reached from the **Platform settings** link in the left sidebar (or directly at `/admin?tab=settings`). Category tabs include General, Data labels, Security, Wiki, Exercises, VPN, Email, Notifications, Email templates, Features, Modules, Achievements, Question banks, Support, Identity providers, Open Badges, and LTI platforms.
 
-The six settings categories and what each one controls.
+The main settings tabs and the workspaces that appear alongside them.
 
 ```mermaid
 flowchart LR
@@ -20,6 +20,7 @@ flowchart LR
   S --> V[VPN]
   S --> E[Email]
   S --> F[Features]
+  S --> W[Modules / Achievements / Question banks / Support / Identity / Open Badges / LTI]
   G --> A[Platform wide values]
   SE --> A
   L --> A
@@ -30,16 +31,17 @@ flowchart LR
 
 ## Steps
 
-1. Open the **Settings** tab from the sidebar.
+1. Open the **Platform settings** tab from the sidebar.
 2. Click a category tab: **General**, **Security**, **Exercises**, **VPN**,
-   **Email**, **Features**, **Modules**, **Achievements**, or **Question banks**.
-   The last three appear as their own workspaces rather than key/value rows.
+   **Email**, **Features**, **Modules**, **Achievements**, **Question banks**,
+   **Support**, **Identity providers**, **Open Badges**, or **LTI platforms**.
+   The last workspaces manage their own records rather than key/value rows.
 3. Edit the values in the rows. Each row uses the control that fits its type:
    - A boolean shows an **Enabled** / **Disabled** toggle button.
    - A value whose key contains "color" shows a color picker.
    - Any other value shows a text or password input. Keys with units show the unit beside the input.
 4. Hover the small **i** icon next to a setting name to read its description.
-5. Click **Save Settings** to write your changes.
+5. Click **Save changes** to write your changes.
 
 <figure markdown>
 
@@ -50,7 +52,7 @@ flowchart LR
 
 ## What you should see
 
-After you click **Save Settings**, the button shows "Saving..." and then returns to "Save Settings". The values you entered persist when you switch categories and return.
+After you click **Save changes**, the button shows "Saving..." and then returns to "Save changes". The values you entered persist when you switch categories and return.
 
 !!! warning "No exclamation marks in any value"
     Use `#` instead of `!` in any credential or password setting. An exclamation mark breaks shell handling through bash history expansion.

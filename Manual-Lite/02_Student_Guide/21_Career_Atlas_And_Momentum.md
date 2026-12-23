@@ -258,9 +258,9 @@ questions.
 
 <figure markdown>
 
-![Career GPS showing the signal active badge, domain evidence, strongest competencies, and a fading interest prompt](img/profile-cyber-gps.png)
+![Career GPS showing the signal fading badge, domain evidence, strongest competencies, and a fading interest prompt](img/profile-cyber-gps.png)
 
-<figcaption>The GPS header shows whether the practice signal is active. Domain cards shimmer when they have recent work and fade when a domain has gone quiet.</figcaption>
+<figcaption>The GPS header shows whether the practice signal is active or fading. In this example the header and domain cards show a fading signal after 30 quiet days; recent work makes the cards shimmer.</figcaption>
 </figure>
 
 - **Signal active** means you have at least one completion in the last 30 days.

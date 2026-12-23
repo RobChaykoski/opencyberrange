@@ -226,7 +226,7 @@
     "windows-9-2-multi-service-exploitation": "b72b6394e7723f8c2528399c59613334fafe3cd4508671a5d4756623698eaae5",
     "windows-9-3-complete-windows-penetration-test": "fe3aa4da2adb14a29c3ee86dc09d695834a7dcecd5a4f0c77da7a4e4bd09c8de"
   },
-  "release": "5.65.86",
+  "release": "5.65.87",
   "schema": 1,
   "source_lock": "supply-chain.lock.json"
 }

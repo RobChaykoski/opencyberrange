@@ -2,6 +2,17 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.87] - 2026-12-22
+
+### Changed
+
+- **Manual screenshots and consistency pass:** refreshed the Career GPS and
+  admin modal figures (edit exercise, compose, create exercise, Disk
+  Management) from the development host; updated Admin navigation wording and
+  routes (`Exercise library`, `Platform settings`, `System health`), Platform
+  settings category/save-button copy, instructor import/create steps, and the
+  Career GPS fading-signal caption.
+
 ## [5.65.86] - 2026-12-22
 
 ### Fixed
