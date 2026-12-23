@@ -784,7 +784,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "5159b781727ec8dfa4ac0fb37b7f5ea6771dc867517fafd81dda93b88a84b2ed"
+      "sha256": "66751090e017fdc38ca0b19875b60b6cf9cfaa606f0f326c8c96a495ad94a62e"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1714,7 +1714,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "48726a33f2666f5a9b0164795bb9793c42d3aebae77d0591de34f20fc0e70fe9"
+      "sha256": "c96c27e712bf829093d11aea8c4d7e47e782b6eecd7c32dac4080003c9c1ac55"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
@@ -1756,10 +1756,10 @@
       "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "421e99c73108e046093a2f54927ae7f1aa6a47e656de036acd39620ba1aa3d1e"
+      "sha256": "78b7b4a0f0183c6e4b682bd6b055491eb79161f1befc9c68f437caf34c51d93e"
     },
     "platform/frontend/package.json": {
-      "sha256": "a6e1cf38457eef0e56212eea8bc1e19369e308bcbd149a6621a445dc4d1cf24f"
+      "sha256": "f54380c47fe782663aa1b38c2cab635c47bf80d440b7232cc7e09c0270b71402"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2415,6 +2415,9 @@
     "platform/frontend/src/directives/__tests__/modalDialog.test.js": {
       "sha256": "9de3d286c1dbce526cc800571415d8861ac95f91656205ab47edbff3a697254c"
     },
+    "platform/frontend/src/directives/__tests__/modalDialogBindings.test.js": {
+      "sha256": "ef35885e0ec5ebadf459468d597ad3fb4d17bedb6f3f5dd4f81a8fad0056c5b3"
+    },
     "platform/frontend/src/directives/modalDialog.js": {
       "sha256": "065d2727e99b82079c4883a03ff3c3456be3db67e68e9392870288a33e5d8f34"
     },
@@ -2527,7 +2530,7 @@
       "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
     },
     "platform/frontend/src/views/Admin.vue": {
-      "sha256": "24d61ed04aa8dc39d6748213c4d5afc123e4e474dd150cc50543616c940db639"
+      "sha256": "4c853c4887120e7aa09ffb89d08e64b4475a358367dadff8525a63ffa9d3c03b"
     },
     "platform/frontend/src/views/BadgeViewer.vue": {
       "sha256": "48300d1c4efc4f3481a0ec4ce0774f3138e842eaa10e6e4a954d9ed4f6cd5ca2"
@@ -2953,7 +2956,7 @@
       "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
     },
     "versions.yaml": {
-      "sha256": "2ce3612df100e9c4a0dbf0acf2a24e55f24cbd5e75438e663722d3de20ddcf12"
+      "sha256": "825b07d4b54166aae5ab669caa199ed86c52c56e7dd9c988fbdbf15f5abc06ab"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4322,6 +4325,6 @@
       ]
     }
   },
-  "release": "5.65.85",
+  "release": "5.65.86",
   "schema": 1
 }

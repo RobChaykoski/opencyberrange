@@ -49,9 +49,13 @@ Optional flags:
 - `UI_MANUAL_ONLY=stuck-help,support-queue` refreshes only the named images
   instead of the full set. Use it when one screen changed: it avoids replacing
   every student screenshot with a thin test account. Supported names are
-  `stuck-help` (spawns or reuses `linux-1-1`, captures the help form, and seeds
-  one demo ticket) and `support-queue` (captures Admin → Platform settings →
-  Support, seeding a ticket if the queue is empty).
+  `career-gps` (the two Career GPS figures), `admin-modals` (edit exercise,
+  compose, create exercise, disk management), `stuck-help` (spawns or reuses
+  `linux-1-1`, captures the help form, and seeds one demo ticket) and
+  `support-queue` (captures Admin → Platform settings → Support, seeding a
+  ticket if the queue is empty).
+- `UI_ADMIN_TOTP_SECRET` supplies the TOTP seed for an MFA-enrolled development
+  admin account when `UI_ADMIN_USERNAME` is used for a targeted admin capture.
 
 Install the browser once per machine with `npx playwright install chromium`
 from `platform/frontend/`.

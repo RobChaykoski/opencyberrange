@@ -51,6 +51,11 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.86
+
+- **Admin modal fix.** Create/Edit Track and Level, Disk Management, Create/Edit Exercise, and Launch As dialogs stay open and close normally again: their modal directive bindings now pass close-handler references instead of inline state assignments that reset the dialog during render.
+- **Refreshed Career GPS figures.** The two Career GPS manual screenshots were recaptured from the consenting synthetic demo account, and the screenshot script now supports targeted Career GPS and admin-modal refreshes.
+
 ## What's new in Release 5.65.85
 
 - **Native confirmation and prompt dialogs.** Destructive actions and data-entry prompts now use the platform dialog instead of blocking browser prompts. The object is named, destructive actions use danger styling, prompts have labelled inputs with minimum-length validation, and every dialog keeps focus trapped and returns it when closed. This completes the frontend P0 review items.

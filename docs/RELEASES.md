@@ -41,6 +41,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.86
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.86` | SWOCTS Cyber Range Release 5.65.86 | Fixes admin modal directive bindings, adds targeted screenshot capture support, and refreshes the Career GPS figures |
+
 ## Release 5.65.85
 
 | Tag | Release | Status |

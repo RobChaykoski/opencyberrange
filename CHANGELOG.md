@@ -2,6 +2,21 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.86] - 2026-12-22
+
+### Fixed
+
+- **Admin modal bindings:** `Admin.vue` passed inline assignments such as
+  `v-modal-dialog="showDiskModal = false"` to the modal directive, which
+  evaluated during render and reset the `v-if` before the dialog could stay
+  open. The modal directives now receive named close-handler references, so
+  Create/Edit Track and Level, Disk Management, Create/Edit Exercise, and
+  Launch As dialogs render and close normally. Added a source guard test that
+  rejects non-reference `v-modal-dialog` bindings.
+- **Manual screenshot tooling:** added targeted `career-gps` and `admin-modals`
+  captures plus TOTP admin login support, and refreshed the two Career GPS
+  figures from the consenting synthetic demo account.
+
 ## [5.65.85] - 2026-12-22
 
 ### Changed

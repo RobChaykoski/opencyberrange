@@ -2339,7 +2339,7 @@
 
       <!-- Create Track Modal -->
       <transition name="fade">
-        <div v-if="showCreateTrackModal" class="modal-overlay" v-modal-dialog="showCreateTrackModal = false" @click.self="showCreateTrackModal = false">
+        <div v-if="showCreateTrackModal" class="modal-overlay" v-modal-dialog="closeCreateTrackModal" @click.self="closeCreateTrackModal">
           <div class="modal">
             <h3 class="modal-title">Create Track</h3>
             <div class="form-group">
@@ -2372,7 +2372,7 @@
 
       <!-- Edit Track Modal -->
       <transition name="fade">
-        <div v-if="showEditTrackModal" class="modal-overlay" v-modal-dialog="showEditTrackModal = false" @click.self="showEditTrackModal = false">
+        <div v-if="showEditTrackModal" class="modal-overlay" v-modal-dialog="closeEditTrackModal" @click.self="closeEditTrackModal">
           <div class="modal">
             <h3 class="modal-title">Edit Track</h3>
             <div class="form-group">
@@ -2405,7 +2405,7 @@
 
       <!-- Create Level Modal -->
       <transition name="fade">
-        <div v-if="showCreateLevelModal" class="modal-overlay" v-modal-dialog="showCreateLevelModal = false" @click.self="showCreateLevelModal = false">
+        <div v-if="showCreateLevelModal" class="modal-overlay" v-modal-dialog="closeCreateLevelModal" @click.self="closeCreateLevelModal">
           <div class="modal">
             <h3 class="modal-title">Add Level to {{ levelFormTrack?.name }}</h3>
             <div class="form-group">
@@ -2426,7 +2426,7 @@
 
       <!-- Edit Level Modal -->
       <transition name="fade">
-        <div v-if="showEditLevelModal" class="modal-overlay" v-modal-dialog="showEditLevelModal = false" @click.self="showEditLevelModal = false">
+        <div v-if="showEditLevelModal" class="modal-overlay" v-modal-dialog="closeEditLevelModal" @click.self="closeEditLevelModal">
           <div class="modal">
             <h3 class="modal-title">Edit Level</h3>
             <div class="form-group">
@@ -2447,7 +2447,7 @@
 
       <!-- Disk Management Modal -->
       <transition name="fade">
-        <div v-if="showDiskModal" class="modal-overlay" v-modal-dialog="showDiskModal = false" @click.self="showDiskModal = false">
+        <div v-if="showDiskModal" class="modal-overlay" v-modal-dialog="closeDiskModal" @click.self="closeDiskModal">
           <div class="modal modal--large">
             <h3 class="modal-title">Disk Management</h3>
             <p class="modal-subtitle">Docker images, build cache, and disk usage</p>
@@ -2676,7 +2676,7 @@
 
       <!-- Create Lab Modal -->
       <transition name="fade">
-        <div v-if="showCreateLabModal" class="modal-overlay" v-modal-dialog="showCreateLabModal = false" @click.self="showCreateLabModal = false">
+        <div v-if="showCreateLabModal" class="modal-overlay" v-modal-dialog="closeCreateLabModal" @click.self="closeCreateLabModal">
           <div class="modal modal--xlarge">
             <h3 class="modal-title">Create Exercise</h3>
 
@@ -2862,7 +2862,7 @@ test:
 
       <!-- Edit Exercise Modal (Details + Compose tabs) -->
       <transition name="fade">
-        <div v-if="showLabEditModal" class="modal-overlay" v-modal-dialog="showLabEditModal = false" @click.self="showLabEditModal = false">
+        <div v-if="showLabEditModal" class="modal-overlay" v-modal-dialog="closeLabEditModal" @click.self="closeLabEditModal">
           <div class="modal modal--large">
             <h3 class="modal-title">Edit Exercise</h3>
             <p class="modal-subtitle">{{ editLab?.name }}</p>
@@ -2966,7 +2966,7 @@ test:
 
       <!-- Launch As Student Modal -->
       <transition name="fade">
-        <div v-if="showLaunchAsModal" class="modal-overlay" v-modal-dialog="showLaunchAsModal = false" @click.self="showLaunchAsModal = false">
+        <div v-if="showLaunchAsModal" class="modal-overlay" v-modal-dialog="closeLaunchAsModal" @click.self="closeLaunchAsModal">
           <div class="modal">
             <h3 class="modal-title">Launch Lab As Student</h3>
             <p class="modal-subtitle">Start a lab environment under a student's account. The session will be marked as admin-initiated and your RangeBox will be bridged to their network.</p>
@@ -5259,6 +5259,17 @@ const labEditTab = ref('details')
 // carries the FastAPI 422 normalization this function used to do inline.
 // Kept as a wrapper so the ~150 existing call sites stay unchanged.
 const showAlert = (message, type = 'success') => showToast(message, type, 5000)
+
+// v-modal-dialog takes a handler reference. Passing `showX = false` here would
+// evaluate during render and reset the v-if before the modal can stay open.
+const closeCreateTrackModal = () => { showCreateTrackModal.value = false }
+const closeEditTrackModal = () => { showEditTrackModal.value = false }
+const closeCreateLevelModal = () => { showCreateLevelModal.value = false }
+const closeEditLevelModal = () => { showEditLevelModal.value = false }
+const closeDiskModal = () => { showDiskModal.value = false }
+const closeCreateLabModal = () => { showCreateLabModal.value = false }
+const closeLabEditModal = () => { showLabEditModal.value = false }
+const closeLaunchAsModal = () => { showLaunchAsModal.value = false }
 
 const isDiagnosticEvent = (event) => {
   if (event.actor_role === 'admin') return true

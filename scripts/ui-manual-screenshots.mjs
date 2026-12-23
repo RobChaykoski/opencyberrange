@@ -39,13 +39,14 @@ const require = createRequire(
   new URL('../platform/frontend/package.json', import.meta.url),
 )
 const { chromium, request } = require('playwright')
+import { totp } from '../platform/frontend/scripts/admin-enroll.mjs'
 
 const BASE = (process.env.UI_BASE_URL || '').replace(/\/$/, '')
 const ROOT = process.cwd()
 const ACTIVE_LAB = process.env.UI_MANUAL_ACTIVE_LAB === '1'
 const SKIP_ADMIN = process.env.UI_MANUAL_SKIP_ADMIN === '1'
 // Targeted refresh: capture only the named images instead of the full set.
-// Supported: stuck-help, support-queue.
+// Supported: career-gps, admin-modals, stuck-help, support-queue.
 const ONLY = (process.env.UI_MANUAL_ONLY || '')
   .split(',')
   .map((value) => value.trim())
@@ -77,6 +78,7 @@ const CREDS = {
   admin: {
     username: process.env.UI_ADMIN_USERNAME || '',
     password: process.env.UI_ADMIN_PASSWORD || '',
+    totpSecret: process.env.UI_ADMIN_TOTP_SECRET || '',
   },
 }
 
@@ -93,21 +95,31 @@ const browser = await chromium.launch({
   ...(BROWSER_EXECUTABLE ? { executablePath: BROWSER_EXECUTABLE } : {}),
 })
 
-async function login(role) {
-  const { username, password } = CREDS[role]
+async function login(role, attempt = 1) {
+  const { username, password, totpSecret } = CREDS[role]
   if (!username || !password) return null
+  const form = { username, password }
+  if (totpSecret) form.totp_code = totp(totpSecret)
   const api = await request.newContext({ baseURL: BASE, ignoreHTTPSErrors: true })
   try {
-    const response = await api.post('/api/auth/login', { form: { username, password } })
+    const response = await api.post('/api/auth/login', { form })
     if (!response.ok()) {
-      console.error(`login failed for ${role} (${response.status()})`)
+      const text = await response.text().catch(() => '')
+      // TOTP steps cannot be reused; wait out the step once if the capture
+      // collides with a previous login in the same 30-second window.
+      if (response.status() === 401 && totpSecret && text.includes('Invalid MFA code') && attempt === 1) {
+        const wait = (Math.floor(Date.now() / 30000) + 1) * 30000 - Date.now() + 2000
+        await new Promise((resolve) => setTimeout(resolve, wait))
+        return login(role, 2)
+      }
+      console.error(`login failed for ${role} (${response.status()}): ${text}`)
       return null
     }
     const body = await response.json()
     const me = await api.get('/api/auth/me', {
       headers: { Authorization: `Bearer ${body.access_token}` },
     })
-    return { token: body.access_token, user: me.ok() ? await me.json() : {} }
+    return { token: body.access_token, refresh: body.refresh_token, user: me.ok() ? await me.json() : (body.user || {}) }
   } finally {
     await api.dispose()
   }
@@ -121,8 +133,9 @@ async function contextFor(session, viewport = { width: 1440, height: 1100 }) {
   })
   if (session) {
     await context.addInitScript(
-      ({ token, user, keepPrivacy }) => {
+      ({ token, refresh, user, keepPrivacy }) => {
         localStorage.setItem('token', token)
+        if (refresh) localStorage.setItem('refresh_token', refresh)
         localStorage.setItem('user', JSON.stringify(user))
         localStorage.setItem('theme', 'dark')
         localStorage.setItem('privacy-mode', keepPrivacy ? 'on' : 'off')
@@ -206,6 +219,82 @@ async function seedTicket(api, headers) {
 
 // ---------- Targeted refresh ----------
 if (ONLY.length) {
+  if (ONLY.includes('career-gps')) {
+    const student = await login('student')
+    if (!student) {
+      report.push('SKIP career gps: no student credentials')
+    } else {
+      const { context, page } = await contextFor(student)
+      await go(page, '/profile?tab=careers', 1800)
+      const gpsTab = page.locator('.profile-tab', { hasText: 'Career GPS' }).first()
+      if (await gpsTab.count()) {
+        await gpsTab.click()
+        await page.waitForTimeout(1400)
+      }
+      await shot(page, '.gps-panel', path.join(IMG.student, 'profile-cyber-gps.png'), 'career gps')
+      await shot(page, '.gps-revisit', path.join(IMG.student, 'profile-cyber-gps-signal.png'), 'fading signal')
+      await context.close()
+    }
+  }
+
+  if (ONLY.includes('admin-modals')) {
+    const admin = await login('admin')
+    if (!admin) {
+      report.push('SKIP admin modals: no admin credentials')
+    } else {
+      const { context, page } = await contextFor(admin)
+      await go(page, '/admin?tab=labs', 1800)
+
+      const edit = page.locator('button[title="Edit exercise"]').first()
+      if (await edit.count()) {
+        await edit.click()
+        await page.waitForTimeout(1200)
+        await shot(page, '.modal', path.join(IMG.admin, 'admin-edit-lab.png'), 'edit lab')
+        const composeTab = page.getByRole('button', { name: /^Compose$/ }).first()
+        if (await composeTab.count()) {
+          await composeTab.click()
+          await page.waitForTimeout(800)
+          await shot(page, '.modal', path.join(IMG.admin, 'admin-edit-compose.png'), 'edit compose')
+        } else {
+          report.push('SKIP edit compose: Compose tab not found')
+        }
+        await closeOverlay(page)
+      } else {
+        report.push('SKIP edit lab: Edit exercise button not found')
+      }
+
+      const createLab = page.getByRole('button', { name: /\+ Create Exercise/i }).first()
+      if (await createLab.count()) {
+        await createLab.click()
+        await page.waitForTimeout(1000)
+        await shot(page, '.modal', path.join(IMG.admin, 'admin-create-lab.png'), 'create lab')
+        await closeOverlay(page)
+      } else {
+        report.push('SKIP create lab: Create Exercise button not found')
+      }
+
+      let disk = page.getByRole('button', { name: /Disk Management/i }).first()
+      if (!(await disk.count())) {
+        await go(page, '/admin?tab=system', 1500)
+        const health = page.getByRole('button', { name: /^Health$/ }).first()
+        if (await health.count()) {
+          await health.click()
+          await page.waitForTimeout(900)
+        }
+        disk = page.getByRole('button', { name: /Disk Management/i }).first()
+      }
+      if (await disk.count()) {
+        await disk.click()
+        await page.waitForTimeout(1100)
+        await shot(page, '.modal', path.join(IMG.admin, 'admin-disk.png'), 'disk management')
+        await closeOverlay(page)
+      } else {
+        report.push('SKIP disk management: Disk Management button not found')
+      }
+      await context.close()
+    }
+  }
+
   if (ONLY.includes('stuck-help')) {
     const student = await login('student')
     if (!student) {
