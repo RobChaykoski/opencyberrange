@@ -1,13 +1,20 @@
 import { mount } from '@vue/test-utils'
+import { nextTick } from 'vue'
 import { describe, expect, it } from 'vitest'
 
+import modalDialog from '../../directives/modalDialog'
 import ConfirmDialog from '../ConfirmDialog.vue'
+
+const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve))
 
 const openWith = (props = {}) =>
   mount(ConfirmDialog, {
     props: { open: true, title: 'Delete account', message: 'This cannot be undone.', ...props },
     attachTo: document.body,
-    global: { stubs: { teleport: true } },
+    global: {
+      stubs: { teleport: true },
+      directives: { 'modal-dialog': modalDialog },
+    },
   })
 
 describe('ConfirmDialog', () => {
@@ -37,17 +44,53 @@ describe('ConfirmDialog', () => {
 
   it('closes on Escape unless it is busy', async () => {
     const wrapper = openWith()
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await wrapper.vm.$nextTick()
+    await wrapper.get('[role="dialog"]').trigger('keydown', { key: 'Escape' })
     expect(wrapper.emitted('cancel')).toHaveLength(1)
 
     const busy = openWith({ busy: true })
-    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
-    await busy.vm.$nextTick()
+    await busy.get('[role="dialog"]').trigger('keydown', { key: 'Escape' })
     expect(busy.emitted('cancel')).toBeUndefined()
 
     wrapper.unmount()
     busy.unmount()
+  })
+
+  it('focuses the typed input, traps Tab, and restores focus on close', async () => {
+    const trigger = document.createElement('button')
+    document.body.appendChild(trigger)
+    trigger.focus()
+
+    const wrapper = openWith({ requireText: 'ada' })
+    await nextTick()
+    await nextFrame()
+
+    const dialog = wrapper.get('[role="dialog"]')
+    const input = wrapper.get('input').element
+    const buttons = wrapper.findAll('button')
+    expect(document.activeElement).toBe(input)
+
+    await wrapper.get('input').setValue('ada')
+    buttons[1].element.focus()
+    await dialog.trigger('keydown', { key: 'Tab' })
+    expect(document.activeElement).toBe(input)
+
+    input.focus()
+    await dialog.trigger('keydown', { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(buttons[1].element)
+
+    await wrapper.setProps({ open: false })
+    await nextTick()
+    expect(document.activeElement).toBe(trigger)
+    wrapper.unmount()
+    trigger.remove()
+  })
+
+  it('focuses Cancel when no typed confirmation is required', async () => {
+    const wrapper = openWith()
+    await nextTick()
+    await nextFrame()
+    expect(document.activeElement).toBe(wrapper.findAll('button')[0].element)
+    wrapper.unmount()
   })
 
   it('requires the typed value before it will confirm', async () => {

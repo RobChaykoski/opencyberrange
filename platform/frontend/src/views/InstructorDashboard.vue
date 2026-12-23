@@ -432,9 +432,16 @@
     <!-- Diagnostic Log (admin only) -->
     <div v-if="diagnosticFeed.length && showHealthCard" class="panel panel--diagnostic">
       <div class="panel__header">
-        <h2 class="panel__title" @click="showDiagnosticLog = !showDiagnosticLog" style="cursor: pointer;">
-          Diagnostic Log
-          <span class="diagnostic-chevron" :class="{ 'diagnostic-chevron--open': showDiagnosticLog }">&#9662;</span>
+        <h2 class="panel__title">
+          <button
+            type="button"
+            class="panel__title-toggle"
+            :aria-expanded="showDiagnosticLog"
+            @click="showDiagnosticLog = !showDiagnosticLog"
+          >
+            Diagnostic Log
+            <span class="diagnostic-chevron" :class="{ 'diagnostic-chevron--open': showDiagnosticLog }" aria-hidden="true">&#9662;</span>
+          </button>
         </h2>
         <span class="panel__subtitle feed-count">{{ diagnosticFeed.length }} events</span>
       </div>
@@ -1657,6 +1664,22 @@ onMounted(() => {
 
 .panel--diagnostic { border-color: rgba(245, 158, 11, 0.2); }
 .panel--diagnostic .panel__title { font-size: 0.95rem; }
+.panel__title-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.panel__title-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
 .diagnostic-chevron {
   display: inline-block;
   font-size: 0.7rem;

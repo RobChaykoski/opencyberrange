@@ -1,5 +1,5 @@
 {
-  "total": 6003,
+  "total": 5983,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -103,7 +103,7 @@
     "src/views/CompetitionDetail.vue": 38,
     "src/views/Competitions.vue": 61,
     "src/views/ContractReview.vue": 61,
-    "src/views/Course.vue": 18,
+    "src/views/Course.vue": 6,
     "src/views/CourseList.vue": 19,
     "src/views/Curriculum.vue": 28,
     "src/views/Dashboard.vue": 155,
@@ -116,7 +116,7 @@
     "src/views/Governance.vue": 48,
     "src/views/Impact.vue": 40,
     "src/views/InstructorDashboard.vue": 79,
-    "src/views/InstructorPanel.vue": 307,
+    "src/views/InstructorPanel.vue": 299,
     "src/views/Journey.vue": 22,
     "src/views/LabSubmission.vue": 75,
     "src/views/Login.vue": 98,

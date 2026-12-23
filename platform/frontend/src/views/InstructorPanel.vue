@@ -225,9 +225,15 @@
               <span class="stat">{{ course.lab_count }} exercises</span>
             </div>
             <div class="course-card__footer">
-              <code class="invite-chip" @click.stop="copyToClipboard(course.invite_code)" title="Click to copy invite code">
+              <button
+                type="button"
+                class="invite-chip"
+                :aria-label="`Copy invite code ${course.invite_code}`"
+                :title="`Click to copy ${course.invite_code}`"
+                @click.stop="copyToClipboard(course.invite_code)"
+              >
                 {{ course.invite_code }}
-              </code>
+              </button>
               <div class="course-card__actions" @click.stop>
                 <button @click="openCourseManagerTab(course, 'students')" class="action-btn action-btn--view" title="Students">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1237,13 +1243,17 @@
                   <td>
                     <div class="assigned-courses-cell">
                       <template v-if="labAssignments[lab.id] && labAssignments[lab.id].length">
-                        <span
+                        <button
                           v-for="c in labAssignments[lab.id]"
                           :key="c.id"
+                          type="button"
                           class="course-pill course-pill--removable"
-                          :title="`Click to remove from ${c.name}`"
+                          :title="`Remove from ${c.name}`"
+                          :aria-label="`Remove ${c.code} from ${c.name}`"
                           @click="quickUnassignLab(lab.id, c.id, c.name)"
-                        >{{ c.code }} <span class="pill-x">&times;</span></span>
+                        >
+                          {{ c.code }} <span class="pill-x" aria-hidden="true">&times;</span>
+                        </button>
                       </template>
                       <span v-else class="unassigned-label">—</span>
                     </div>
@@ -4555,9 +4565,12 @@ onUnmounted(() => {
   display: inline-flex;
   align-items: center;
   gap: 0.15rem;
+  font-family: inherit;
   font-size: 0.625rem;
   font-weight: 600;
+  line-height: inherit;
   padding: 0.125rem 0.4rem;
+  border: 0;
   border-radius: 9999px;
   background: rgba(59, 130, 246, 0.15);
   color: #60a5fa;
@@ -4581,7 +4594,8 @@ onUnmounted(() => {
   transition: opacity 0.15s;
 }
 
-.course-pill--removable:hover .pill-x { opacity: 1; }
+.course-pill--removable:hover .pill-x,
+.course-pill--removable:focus-visible .pill-x { opacity: 1; }
 
 .unassigned-label { color: var(--text-muted); font-size: 0.8125rem; }
 
@@ -4888,6 +4902,7 @@ onUnmounted(() => {
   color: var(--warning, #f59e0b);
   background: rgba(245, 158, 11, 0.1);
   padding: 0.2rem 0.5rem;
+  border: 0;
   border-radius: 4px;
   cursor: pointer;
   transition: background 0.15s;

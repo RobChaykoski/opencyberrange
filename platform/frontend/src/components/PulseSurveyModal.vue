@@ -6,6 +6,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="pulse-title"
+        v-modal-dialog="skip"
       >
         <header class="pulse-modal__head">
           <div>

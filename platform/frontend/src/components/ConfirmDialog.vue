@@ -8,24 +8,25 @@
           aria-modal="true"
           :aria-labelledby="titleId"
           :aria-describedby="messageId"
+          v-modal-dialog="cancel"
         >
           <h2 :id="titleId" class="confirm__title">{{ title }}</h2>
           <p :id="messageId" class="confirm__message">{{ message }}</p>
           <label v-if="requireText" class="confirm__field">
             <span class="confirm__field-label">{{ textLabel }}</span>
             <input
-              ref="textInput"
               v-model="typed"
               class="confirm__input"
               type="text"
               autocomplete="off"
               autocapitalize="off"
               spellcheck="false"
+              data-autofocus
               :aria-describedby="messageId"
             />
           </label>
           <div class="confirm__actions">
-            <BaseButton ref="cancelButton" variant="secondary" @click="cancel">
+            <BaseButton variant="secondary" @click="cancel">
               {{ cancelLabel }}
             </BaseButton>
             <BaseButton
@@ -43,7 +44,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 
 import BaseButton from './ui/BaseButton.vue'
 
@@ -63,8 +64,6 @@ const props = defineProps({
 })
 const emit = defineEmits(['confirm', 'cancel'])
 
-const cancelButton = ref(null)
-const textInput = ref(null)
 const typed = ref('')
 const titleId = `confirm-title-${Math.random().toString(36).slice(2, 9)}`
 const messageId = `confirm-message-${Math.random().toString(36).slice(2, 9)}`
@@ -73,13 +72,6 @@ const canConfirm = computed(
   () => !props.requireText || typed.value.trim() === props.requireText,
 )
 
-function onKeydown(event) {
-  if (event.key === 'Escape' && props.open && !props.busy) {
-    event.preventDefault()
-    cancel()
-  }
-}
-
 function cancel() {
   if (props.busy) return
   emit('cancel')
@@ -87,21 +79,10 @@ function cancel() {
 
 watch(
   () => props.open,
-  async (value) => {
+  () => {
     typed.value = ''
-    if (value) {
-      document.addEventListener('keydown', onKeydown)
-      await nextTick()
-      if (props.requireText) textInput.value?.focus()
-      else cancelButton.value?.focus()
-    } else {
-      document.removeEventListener('keydown', onKeydown)
-    }
   },
-  { immediate: true },
 )
-
-onBeforeUnmount(() => document.removeEventListener('keydown', onKeydown))
 </script>
 
 <style scoped>

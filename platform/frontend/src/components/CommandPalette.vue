@@ -5,22 +5,22 @@
     role="dialog"
     aria-modal="true"
     aria-label="Search pages"
+    v-modal-dialog="close"
     @click.self="close"
   >
     <div class="cmdk__panel">
       <label class="cmdk__label" for="cmdk-input">Search pages</label>
       <input
         id="cmdk-input"
-        ref="input"
         v-model="query"
         class="cmdk__input"
         type="search"
         autocomplete="off"
         placeholder="Search pages and settings..."
+        data-autofocus
         @keydown.down.prevent="move(1)"
         @keydown.up.prevent="move(-1)"
         @keydown.enter.prevent="choose"
-        @keydown.esc.prevent="close"
       />
       <ul class="cmdk__list" role="listbox" aria-labelledby="cmdk-input">
         <li
@@ -46,7 +46,7 @@
 </template>
 
 <script setup>
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 const ALL = ['student', 'instructor', 'admin', 'institution_admin', 'privacy_officer', 'auditor']
@@ -75,7 +75,6 @@ const router = useRouter()
 const open = ref(false)
 const query = ref('')
 const active = ref(0)
-const input = ref(null)
 const role = ref('student')
 
 try {
@@ -95,7 +94,6 @@ const show = () => {
   open.value = true
   query.value = ''
   active.value = 0
-  nextTick(() => input.value?.focus())
 }
 const close = () => {
   open.value = false

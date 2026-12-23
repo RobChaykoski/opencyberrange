@@ -1,5 +1,5 @@
 {
-  "total": 571,
+  "total": 563,
   "files": {
     "src/components/AchievementStudio.vue": 14,
     "src/components/AdminSystemBackupsPanel.vue": 2,
@@ -57,8 +57,7 @@
     "src/views/ExerciseQuiz.vue": 3,
     "src/views/ForgotPassword.vue": 1,
     "src/views/Impact.vue": 6,
-    "src/views/InstructorDashboard.vue": 2,
-    "src/views/InstructorPanel.vue": 53,
+    "src/views/InstructorPanel.vue": 49,
     "src/views/LabSubmission.vue": 17,
     "src/views/Login.vue": 5,
     "src/views/MyEvidence.vue": 2,
@@ -72,7 +71,6 @@
     "src/views/Surveys.vue": 7,
     "src/views/TrackDetail.vue": 5,
     "src/views/VerifyCertificate.vue": 1,
-    "src/views/WorkbookAnswers.vue": 2,
-    "src/views/WorkbooksLanding.vue": 2
+    "src/views/WorkbookAnswers.vue": 2
   }
 }

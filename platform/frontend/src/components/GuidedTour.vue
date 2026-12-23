@@ -1,5 +1,5 @@
 <template>
-  <div v-if="open" class="gt" role="dialog" aria-modal="true" :aria-label="'Orientation tour'">
+  <div v-if="open" class="gt" role="dialog" aria-modal="true" :aria-label="'Orientation tour'" v-modal-dialog="cancelTour">
     <!-- catches clicks over the spotlight hole so the page behind stays inert -->
     <div class="gt__blocker"></div>
     <!-- Dim + spotlight. Four panels around the target leave a clear hole; a full
@@ -137,8 +137,7 @@ function teardownListeners() {
   window.removeEventListener('keydown', onKey)
 }
 function onKey(e) {
-  if (e.key === 'Escape') finish(false)
-  else if (e.key === 'ArrowRight' || e.key === 'Enter') next()
+  if (e.key === 'ArrowRight') next()
   else if (e.key === 'ArrowLeft') prev()
 }
 
@@ -154,6 +153,9 @@ function finish(completed) {
   open.value = false
   emit('update:modelValue', false)
   emit('finish', { completed })
+}
+function cancelTour() {
+  finish(false)
 }
 
 onBeforeUnmount(teardownListeners)

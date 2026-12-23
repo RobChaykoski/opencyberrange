@@ -2,6 +2,21 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.84] - 2026-12-22
+
+### Changed
+
+- **Modal accessibility (frontend P0):** `v-modal-dialog` now supports a
+  `[data-autofocus]` initial target and ignores hidden/inert controls. The
+  confirmation, command palette, orientation tour, re-authentication, and pulse
+  survey dialogs use it for initial focus, Tab/Shift+Tab trapping, Escape
+  closure, and focus restoration. The orientation tour no longer advances from
+  a global Enter keypress, and dialogue focus/restore behaviour has component
+  regression tests.
+- **Keyboard controls:** the instructor invite-code copy chip, removable course
+  pills, and Diagnostic Log heading are native buttons with visible focus and
+  accessible labels; the i18n and accessibility baselines were lowered.
+
 ## [5.65.83] - 2026-12-22
 
 ### Fixed

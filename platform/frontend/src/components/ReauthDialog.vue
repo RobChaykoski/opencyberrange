@@ -1,6 +1,6 @@
 <template>
   <div v-if="open" class="reauth-backdrop" role="presentation" @click.self="close">
-    <section class="reauth-dialog" role="dialog" aria-modal="true" aria-labelledby="reauth-title">
+    <section class="reauth-dialog" role="dialog" aria-modal="true" aria-labelledby="reauth-title" v-modal-dialog="close">
       <header>
         <h2 id="reauth-title">Re-authenticate</h2>
         <button type="button" class="reauth-close" aria-label="Close" @click="close">×</button>
@@ -13,11 +13,11 @@
         <label>
           <span>Password</span>
           <input
-            ref="passwordInput"
             v-model="password"
             type="password"
             maxlength="128"
             autocomplete="current-password"
+            data-autofocus
             required
           />
         </label>
@@ -38,7 +38,7 @@
 </template>
 
 <script setup>
-import { nextTick, onMounted, onUnmounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import api from '../api/axios'
 
 const open = ref(false)
@@ -47,7 +47,6 @@ const password = ref('')
 const code = ref('')
 const error = ref('')
 const saving = ref(false)
-const passwordInput = ref(null)
 
 const mfaEnabled = ref(false)
 try {
@@ -62,7 +61,6 @@ function show(event) {
   password.value = ''
   code.value = ''
   open.value = true
-  nextTick(() => passwordInput.value?.focus())
 }
 
 function close() {

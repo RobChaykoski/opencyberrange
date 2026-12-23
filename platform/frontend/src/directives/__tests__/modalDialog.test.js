@@ -56,6 +56,36 @@ describe('v-modal-dialog', () => {
     last.focus()
     await wrapper.get('.modal-overlay').trigger('keydown', { key: 'Tab' })
     expect(document.activeElement).toBe(first)
+
+    first.focus()
+    await wrapper.get('.modal-overlay').trigger('keydown', { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(last)
     wrapper.unmount()
+  })
+
+  it('prefers [data-autofocus] and restores focus on unmount', async () => {
+    const trigger = document.createElement('button')
+    document.body.appendChild(trigger)
+    trigger.focus()
+    const AutoFocusHost = defineComponent({
+      setup() {
+        return () =>
+          withDirectives(
+            h('div', { class: 'modal-overlay' }, [
+              h('h3', { class: 'modal-title' }, 'Confirm'),
+              h('button', { class: 'first' }, 'Cancel'),
+              h('input', { class: 'preferred', 'data-autofocus': '' }),
+            ]),
+            [[modalDialog, () => {}]]
+          )
+      },
+    })
+    const wrapper = mount(AutoFocusHost, { attachTo: document.body })
+    await new Promise((resolve) => requestAnimationFrame(resolve))
+    expect(document.activeElement).toBe(wrapper.get('.preferred').element)
+
+    wrapper.unmount()
+    expect(document.activeElement).toBe(trigger)
+    trigger.remove()
   })
 })

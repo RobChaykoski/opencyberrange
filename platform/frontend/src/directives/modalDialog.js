@@ -9,6 +9,7 @@
  *   - aria-labelledby wired to the first .modal-title, h2, or h3 inside
  *   - Escape closes (when a close handler is passed)
  *   - focus moves into the dialog on open and returns on close
+ *   - an element marked [data-autofocus] receives initial focus when present
  *   - Tab and Shift+Tab stay inside the dialog
  *
  * Usage:
@@ -21,6 +22,7 @@ const FOCUSABLE = [
   'input:not([disabled]):not([type="hidden"])',
   'select:not([disabled])',
   'textarea:not([disabled])',
+  '[contenteditable="true"]',
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
@@ -28,6 +30,7 @@ let sequence = 0
 
 function focusableIn(element) {
   return Array.from(element.querySelectorAll(FOCUSABLE)).filter((node) => {
+    if (node.hasAttribute('hidden') || node.closest('[hidden], [inert]')) return false
     const style = window.getComputedStyle(node)
     return style.display !== 'none' && style.visibility !== 'hidden'
   })
@@ -53,8 +56,9 @@ export default {
       document.activeElement instanceof HTMLElement ? document.activeElement : null
 
     requestAnimationFrame(() => {
-      const [first] = focusableIn(element)
-      ;(first || element).focus({ preventScroll: true })
+      const items = focusableIn(element)
+      const preferred = items.find((node) => node.hasAttribute('data-autofocus'))
+      ;(preferred || items[0] || element).focus({ preventScroll: true })
     })
 
     const onKeydown = (event) => {

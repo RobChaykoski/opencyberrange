@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.83`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.84`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -125,6 +125,18 @@ and `docs/COUNTS.md` before editing.
   plus competitions/portfolio/rangebox/workbook/upload/admin/auth/report
   verification); ruff passed.
 
+## Completed in the dialog/keyboard pass (5.65.84)
+
+- Extended `v-modal-dialog` with `[data-autofocus]` and hidden/inert filtering,
+  then applied it to ConfirmDialog, CommandPalette, GuidedTour, ReauthDialog,
+  and PulseSurveyModal for initial focus, Tab trapping, Escape close, and focus
+  restoration. GuidedTour no longer advances on global Enter.
+- Converted instructor invite-code copy, removable course pills, and the
+  Diagnostic Log heading to native keyboard controls with accessible labels.
+- Added directive and component regression tests; frontend suite 291 passed,
+  lint 0 errors, i18n/a11y baselines lowered and passing, build and bundle
+  budget passing. Remaining P0: native confirm/prompt migration.
+
 ## Completed in the frontend P0 pass (5.65.83)
 
 - Restricted the legacy course scoreboard and achievements listing endpoints to
@@ -158,7 +170,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.83;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.84;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin
