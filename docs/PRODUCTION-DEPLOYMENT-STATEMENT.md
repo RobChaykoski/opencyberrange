@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.87 deployment verification
+
+Production and development. Manual screenshot and consistency pass: refreshed
+the two Career GPS figures and the Edit Exercise, Compose, Create Exercise, and
+Disk Management admin modal figures; updated Admin manual wording and links to
+the current **Exercise library**, **Platform settings**, and **System health**
+labels and routes; aligned Platform settings category and save-button copy,
+instructor import/create steps, and the Career GPS fading-signal caption. The
+same deployment lineage includes the 5.65.86 admin modal directive binding fix.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.87` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.87` on `2575ebe4` |
+| Rollback | `pre-v5.65.87` backend and frontend images on production |
+| Tests | CI 4/4 jobs green, including frontend 299 tests, backend suite, docs/security regression and compose validation; docs 994 links clean, 107 assets present, documentation register 518 documents, API manual and OpenAPI current, publication audit clean; release preflight passed with all 7 triggered gates green |
+| Supply chain | 986 files / 224 lab hashes; `5.65.87` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.87 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.87 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.87` healthy |
+
 ## 5.65.86 deployment verification
 
 Production and development. Fixed the admin modal directive bindings in
