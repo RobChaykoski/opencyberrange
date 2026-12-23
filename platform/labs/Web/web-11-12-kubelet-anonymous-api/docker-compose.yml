@@ -1,0 +1,30 @@
+services:
+  kubelet:
+    mem_limit: 128m
+    cpus: 0.15
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 128M
+        reservations:
+          cpus: '0.05'
+          memory: 64M
+    build:
+      context: ./containers/kubelet
+      dockerfile: Dockerfile
+    hostname: k8s02
+    labels:
+      ip_offset: "30"
+    environment:
+      FLAG: "OCR{k8s_kub3l3t_4n0n_s3cr3ts}"
+      TITLE: "k8s02 kubelet and API training simulation"
+      PORT: "8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped

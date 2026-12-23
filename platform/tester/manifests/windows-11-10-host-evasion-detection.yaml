@@ -1,0 +1,48 @@
+# Generated from platform/labs/Windows/windows-11-10-host-evasion-detection/lab.yaml by scripts/generate-lab-manifests.py.
+# Do not edit by hand; change the lab definition or the generator.
+lab_id: windows-11-10-host-evasion-detection
+track: Windows
+difficulty: advanced
+source: platform/labs/Windows/windows-11-10-host-evasion-detection/lab.yaml
+expected_services:
+- port: 80
+  protocol: tcp
+- port: 8080
+  protocol: tcp
+health_timeout_seconds: 60
+solver:
+  image: ocr-tester:latest
+  command: /tests/windows-11-10-host-evasion-detection.sh
+  steps:
+  - name: SOC telemetry health endpoint responds
+    command: curl -s -o /dev/null -w '%{http_code}' http://{target.telemetry}:8080/health
+    expect: '200'
+  - name: Sysmon shows the renamed tool running from the temp directory
+    command: curl -s http://{target.telemetry}:8080/events/sysmon | grep -o 'mk2.exe' | head -n 1
+    expect: mk2.exe
+  - name: Defender events show an exclusion being added
+    command: curl -s http://{target.telemetry}:8080/events/defender | grep -o 'Add-MpPreference -ExclusionPath' | head -n 1
+    expect: Add-MpPreference -ExclusionPath
+  - name: Sysmon shows an LSASS memory dump through comsvcs.dll
+    command: curl -s http://{target.telemetry}:8080/events/sysmon | grep -o 'comsvcs.dll MiniDump' | head -n 1
+    expect: comsvcs.dll MiniDump
+  - name: Sysmon shows an NTDS IFM copy through ntdsutil
+    command: curl -s http://{target.telemetry}:8080/events/sysmon | grep -o 'ntdsutil.exe' | head -n 1
+    expect: ntdsutil.exe
+  - name: PowerShell script blocks show the SYSVOL cpassword search
+    command: curl -s http://{target.telemetry}:8080/events/powershell | grep -o 'cpassword' | head -n 1
+    expect: cpassword
+  - name: Security events show Kerberos service-ticket requests
+    command: curl -s http://{target.telemetry}:8080/events/security | grep -o '4769' | head -n 1
+    expect: '4769'
+  - name: The recovered loot manifest contains the assessment token
+    command: curl -s http://{target.telemetry}:8080/evidence/loot-manifest | grep -o 'OCR{[^}]*}'
+    expect: '{flag}'
+expected_flag_count: 1
+expected_flag: '{flag}'
+forbidden_networks:
+- control-plane
+- database
+- other-learners
+max_memory_mb: 384
+max_cpu: 0.4

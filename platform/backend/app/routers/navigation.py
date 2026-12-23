@@ -15,7 +15,7 @@ from app.consent import service as consent_service
 from app.consent.dependencies import consent_detail
 from app.database import get_db
 from app.models import User
-from app.services.navigation import build_navigation
+from app.services.navigation import build_constellation, build_navigation
 
 router = APIRouter()
 
@@ -44,6 +44,21 @@ def navigation_position(
     """
     _require_consent(db, current_user)
     return build_navigation(db, current_user)
+
+
+@router.get("/constellation")
+def navigation_constellation(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_active_user),
+):
+    """The Career GPS constellation graph for the opt-in 3D view.
+
+    Competencies are nodes clustered by domain; roles are placed at the
+    centroid of their critical competencies. Fetched only when the learner
+    opens the constellation so the position payload stays small.
+    """
+    _require_consent(db, current_user)
+    return build_constellation(db, current_user)
 
 
 @router.get("/route/{role_id}")

@@ -1818,6 +1818,122 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  identity-2-2-managed-identity-to-runcommand:
+    lab_id: identity-2-2-managed-identity-to-runcommand
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 80
+    prerequisites:
+    - identity-1-3-nhi-oauth-abuse
+    workbook: wiki/range/identity/CH_IAM01_Identity_And_Access/06_Managed_Identity_To_RunCommand/
+    competency_ids:
+    - id: WIN-009
+      weight: 0.4
+    - id: WIN-012
+      weight: 0.3
+    - id: WIN-013
+      weight: 0.2
+    - id: WEB-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-2-2-managed-identity-to-runcommand.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an incident timeline from the metadata token request through the Run Command execution.
+    - Write one detection query for Key Vault secret access by a VM identity and one for Azure Run Command or extension writes.
+    test_steps: 9
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-2-3-entra-app-secrets-pim:
+    lab_id: identity-2-3-entra-app-secrets-pim
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 75
+    prerequisites:
+    - identity-1-2-oauth-oidc-sso
+    workbook: wiki/range/identity/CH_IAM01_Identity_And_Access/07_Entra_Apps_And_PIM/
+    competency_ids:
+    - id: WIN-009
+      weight: 0.4
+    - id: WIN-012
+      weight: 0.3
+    - id: WIN-013
+      weight: 0.2
+    - id: WEB-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-2-3-entra-app-secrets-pim.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an incident timeline from the leaked runbook credential through the mailbox read.
+    - Write one KQL or Sigma rule for password-grant sign-ins that skip MFA and one for Global Administrator assignments outside PIM.
+    test_steps: 9
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   linux-1-1-ssh-service-detection:
     lab_id: linux-1-1-ssh-service-detection
     track: Linux
@@ -8072,6 +8188,64 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  web-11-12-kubelet-anonymous-api:
+    lab_id: web-11-12-kubelet-anonymous-api
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - web-11-8-kubernetes-security
+    workbook: wiki/range/webpt/CH_WEB11_AppSec_Pathway/12_Kubelet_Anonymous_API/
+    competency_ids:
+    - id: WEB-001
+      weight: 0.4
+    - id: WEB-005
+      weight: 0.3
+    - id: WEB-009
+      weight: 0.2
+    - id: WEB-019
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-11-12-kubelet-anonymous-api.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an incident note tracing the path from anonymous kubelet access to the payments secret.
+    - Write one detection rule for kubelet run requests and one for service-account secret enumeration.
+    test_steps: 8
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   web-11-2-api-bola-bfla:
     lab_id: web-11-2-api-bola-bfla
     track: Web
@@ -9036,6 +9210,122 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  web-3-4-postgres-injection-to-rce:
+    lab_id: web-3-4-postgres-injection-to-rce
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 75
+    prerequisites:
+    - web-3-2-sql-injection-to-shell
+    workbook: wiki/range/webpt/CH_WEB03_Advanced_Exploitation/04_Postgres_Injection_To_RCE/
+    competency_ids:
+    - id: WEB-009
+      weight: 0.4
+    - id: WEB-013
+      weight: 0.3
+    - id: WEB-014
+      weight: 0.2
+    - id: WEB-017
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-3-4-postgres-injection-to-rce.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write a short incident note naming the vulnerable parameter, the injection class, and the database privilege that allowed command execution.
+    - Write one detection query or rule for SQL keywords in the request path and one for COPY FROM PROGRAM activity.
+    test_steps: 8
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-3-5-webshell-upload-filter-bypass:
+    lab_id: web-3-5-webshell-upload-filter-bypass
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - web-2-3-command-injection
+    workbook: wiki/range/webpt/CH_WEB03_Advanced_Exploitation/05_Upload_Filter_Bypass_Webshell/
+    competency_ids:
+    - id: WEB-009
+      weight: 0.4
+    - id: WEB-013
+      weight: 0.3
+    - id: WEB-014
+      weight: 0.2
+    - id: WEB-017
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-3-5-webshell-upload-filter-bypass.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write a short incident note naming the uploaded file paths, the bypassed filter, and the command executed.
+    - Write one detection rule for script files in upload directories and one control that would have blocked execution.
+    test_steps: 6
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   windows-1-1-basic-port-scan:
     lab_id: windows-1-1-basic-port-scan
     track: Windows
@@ -9475,6 +9765,64 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  windows-11-10-host-evasion-detection:
+    lab_id: windows-11-10-host-evasion-detection
+    track: Windows
+    difficulty: advanced
+    expected_duration_minutes: 85
+    prerequisites:
+    - windows-11-7-dcsync-tickets
+    workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/10_Host_Evasion_Detection/
+    competency_ids:
+    - id: FOR-001
+      weight: 0.4
+    - id: FOR-005
+      weight: 0.3
+    - id: FOR-006
+      weight: 0.2
+    - id: FOR-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/windows-11-10-host-evasion-detection.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Build a timeline of at least six events with host, time, source endpoint, and technique.
+    - Write two detection rules (Sigma or KQL) with a false-positive note and a triage decision.
+    test_steps: 8
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   windows-11-2-kerberoasting:
     lab_id: windows-11-2-kerberoasting
     track: Windows

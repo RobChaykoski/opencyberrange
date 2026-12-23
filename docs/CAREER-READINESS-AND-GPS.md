@@ -142,8 +142,10 @@ different question — where am I, how far is this destination, what carries ove
 if I pivot — and is documented in
 [`NAVIGATION-CONTRACT.md`](NAVIGATION-CONTRACT.md). The two share the same
 evidence and the same consent purpose; neither replaces the other. The map
-surface that will render the contract is scoped in
-[`RELEASE-6-SCOPE.md`](RELEASE-6-SCOPE.md) under Career GPS charts.
+surface that renders the contract now includes the three 2D charts (position,
+route, transfer) and an opt-in, lazily loaded 3D constellation with keyboard
+and list alternatives. Version 1.2 of the navigation contract also exposes
+evidence tiers and freshness bands on the position and route views.
 
 
 Questions are optional. Answers are sent in the request body, used for that

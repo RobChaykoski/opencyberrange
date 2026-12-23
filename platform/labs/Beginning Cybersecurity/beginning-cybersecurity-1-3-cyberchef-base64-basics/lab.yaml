@@ -17,6 +17,7 @@ assessment_criteria:
   - Submit the correct flag.
   - Pass every automated test step in the lab manifest.
   - Answer the concept check that separates encoding from encryption.
+analyst_finding_required: true
 learning_concepts:
   - data representation
   - encoding versus encryption

@@ -12,10 +12,17 @@ from app.services.competency_coverage import (
 def test_coverage_summary_matches_the_contracts():
     summary = coverage_summary()
     contracts = load_contracts().get("labs") or {}
+    pending = [
+        slug
+        for slug, contract in contracts.items()
+        if contract.get("review_status") != "reviewed"
+    ]
     assert summary["total"] == len(contracts)
     assert summary["reviewed"] + summary["pending"] == summary["total"]
-    assert summary["coverage_percent"] == 100.0
-    assert summary["pending"] == 0
+    assert summary["coverage_percent"] == round(
+        (summary["reviewed"] / summary["total"]) * 100, 1
+    )
+    assert summary["pending"] == len(pending)
 
 
 def test_release6_audit_has_no_structural_mapping_gaps():
@@ -32,7 +39,8 @@ def test_release6_audit_has_no_structural_mapping_gaps():
     assert audit["quiz_pathways"]["unmapped"] == []
     assert audit["exercise_quizzes"]["without_contract"] == []
     assert audit["structural_gaps"] is False
-    assert audit["foundation_ready"] is True  # every contract carries a signed review
+    # Foundation is ready only when every contract carries a signed review.
+    assert audit["foundation_ready"] is (audit["labs"]["pending_review"] == 0)
     assert audit["release_6_ready"] is False
 
 
@@ -45,9 +53,23 @@ def test_review_packet_names_the_contract_and_the_checklist():
 
 
 def test_pending_contracts_filter_by_track():
-    # Every contract is reviewed, so no track has a backlog.
-    assert pending_contracts("AI") == []
-    assert pending_contracts() == []
+    contracts = load_contracts().get("labs") or {}
+    expected = sorted(
+        slug
+        for slug, contract in contracts.items()
+        if contract.get("review_status") != "reviewed"
+    )
+    assert sorted(row["slug"] for row in pending_contracts()) == expected
+    for track in {contract.get("track") for contract in contracts.values()}:
+        expected_track = sorted(
+            slug
+            for slug, contract in contracts.items()
+            if contract.get("review_status") != "reviewed"
+            and contract.get("track") == track
+        )
+        assert sorted(
+            row["slug"] for row in pending_contracts(track)
+        ) == expected_track
 
 
 def test_track_counts_add_up():
@@ -58,5 +80,12 @@ def test_track_counts_add_up():
 
 def test_pending_labs_are_limited_and_labelled():
     summary = coverage_summary()
-    assert summary["pending_labs"] == []
+    expected = sorted(
+        slug
+        for slug, contract in (load_contracts().get("labs") or {}).items()
+        if contract.get("review_status") != "reviewed"
+    )
+    assert [item["slug"] for item in summary["pending_labs"]] == expected[:25]
+    for item in summary["pending_labs"]:
+        assert item["track"] and item["status"]
 

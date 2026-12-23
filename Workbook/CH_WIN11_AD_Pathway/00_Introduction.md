@@ -7,7 +7,7 @@
     **Recommended next:** `LIN01` — Linux Service Enumeration
 <!-- END GENERATED CHAPTER POSITION -->
 
-Nine exercises take a learner from directory enumeration to an evidence-backed attack path and remediation plan. The directory is an LDAP simulation of Active Directory, so the labs run without a Windows domain controller.
+Ten exercises take a learner from directory enumeration to an evidence-backed attack path and remediation plan. The directory is an LDAP simulation of Active Directory, so the labs run without a Windows domain controller. The final exercise adds host telemetry triage and detection-rule authoring.
 
 | Exercise | Focus | Time |
 |---|---|---:|
@@ -20,6 +20,7 @@ Nine exercises take a learner from directory enumeration to an evidence-backed a
 | 11.7 | Credential Dumping and Ticket Abuse | 130 min |
 | 11.8 | GPO, LAPS, and Tiered Administration Defence | 90 min |
 | 11.9 | Attack Path and Remediation Capstone | 160 min |
+| 11.10 | Host Evasion and Credential Theft Telemetry Triage | 85 min |
 
 ## Rules
 

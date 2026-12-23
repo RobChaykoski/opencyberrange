@@ -40,6 +40,29 @@ def test_pilot_requirements_do_not_ask_for_unmapped_sections():
         assert set(sections) <= {"notebook", "timeline", "detection_text", "attack_mapping"}
 
 
+def test_every_lab_is_classified_for_the_evidence_notebook():
+    register = yaml.safe_load(
+        (Path(__file__).resolve().parents[1] / "app" / "data" / "evidence-notebook-opt-outs.yaml").read_text(encoding="utf-8")
+    )
+    entries = register.get("labs") or {}
+    labs = {}
+    for path in sorted(LABS_DIR.rglob("lab.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        labs[path.parent.name] = data
+    assert set(entries) <= set(labs)
+    for slug, data in labs.items():
+        opted_in = bool(data.get("analyst_finding_required"))
+        opted_out = slug in entries
+        assert opted_in ^ opted_out, f"{slug}: must be either opt-in or in the reviewed opt-out register"
+        if opted_out:
+            entry = entries[slug]
+            assert str(entry.get("reason") or "").strip(), f"{slug}: opt-out needs a reason"
+            assert entry.get("reviewed_at"), f"{slug}: opt-out needs a review date"
+            assert entry.get("decision", "opt_out") == "opt_out", slug
+            assert entry.get("review_status") == "reviewed", slug
+    assert len([slug for slug, data in labs.items() if data.get("analyst_finding_required")]) >= 44
+
+
 def _notebook_opt_in_labs():
     for path in sorted(LABS_DIR.rglob("lab.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}

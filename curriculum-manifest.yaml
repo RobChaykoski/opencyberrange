@@ -124,8 +124,8 @@ tracks:
         display_name: "Active Directory Attack Pathway"
         difficulty: "intermediate"
         prerequisites: [WIN10]
-        exercises: 9
-        estimated_minutes: 940
+        exercises: 10
+        estimated_minutes: 1025
         recommended_next: LIN01
         status: published
         intro: CH_WIN11_AD_Pathway/00_Introduction.md
@@ -396,8 +396,8 @@ tracks:
         display_name: "Advanced Web Exploitation"
         difficulty: "intermediate"
         prerequisites: [WEB02B]
-        exercises: 3
-        estimated_minutes: 210
+        exercises: 5
+        estimated_minutes: 345
         recommended_next: WEB11
         status: published
         intro: CH_WEB03_Advanced_Exploitation/00_Introduction.md
@@ -406,8 +406,8 @@ tracks:
         display_name: "Modern Application Security"
         difficulty: "intermediate"
         prerequisites: [WEB02]
-        exercises: 11
-        estimated_minutes: 1020
+        exercises: 12
+        estimated_minutes: 1110
         recommended_next: SWSEC01
         status: published
         intro: CH_WEB11_AppSec_Pathway/00_Introduction.md
@@ -662,8 +662,8 @@ tracks:
         display_name: "Identity and Access Foundations"
         difficulty: "intermediate"
         prerequisites: [NET00]
-        exercises: 4
-        estimated_minutes: 190
+        exercises: 6
+        estimated_minutes: 345
         recommended_next: IAM02
         status: published
         intro: CH_IAM01_Identity_And_Access/00_Introduction.md

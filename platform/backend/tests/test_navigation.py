@@ -134,6 +134,39 @@ def test_territory_separates_known_adjacent_and_unknown():
     assert navigation._territory(None, 0) == "unknown"
 
 
+def test_evidence_tiers_describe_depth_without_changing_scores():
+    assert navigation.evidence_tier_for(
+        evidence=0, knowledge=False, clean_solves=0, advanced_labs=0, recent=0
+    ) == "unseen"
+    assert navigation.evidence_tier_for(
+        evidence=0, knowledge=False, clean_solves=0, advanced_labs=0, recent=0,
+        external_credit=True,
+    ) == "interest"
+    assert navigation.evidence_tier_for(
+        evidence=0, knowledge=True, clean_solves=0, advanced_labs=0, recent=0
+    ) == "knowledge"
+    assert navigation.evidence_tier_for(
+        evidence=1, knowledge=False, clean_solves=0, advanced_labs=0, recent=0
+    ) == "practical"
+    assert navigation.evidence_tier_for(
+        evidence=2, knowledge=False, clean_solves=1, advanced_labs=0, recent=0
+    ) == "applied"
+    assert navigation.evidence_tier_for(
+        evidence=3, knowledge=False, clean_solves=1, advanced_labs=0, recent=1
+    ) == "operational"
+
+
+def test_freshness_bands_are_labels_not_scores():
+    from datetime import datetime, timezone
+
+    now = datetime(2026, 12, 23, tzinfo=timezone.utc)
+    assert navigation.freshness_for(None)["band"] == "unmeasured"
+    assert navigation.freshness_for("2026-12-10T00:00:00", now)["band"] == "current"
+    assert navigation.freshness_for("2026-10-01T00:00:00", now)["band"] == "aging"
+    assert navigation.freshness_for("2025-01-01T00:00:00", now)["band"] == "stale"
+    assert navigation.freshness_for("not-a-date", now)["band"] == "unmeasured"
+
+
 def test_route_steps_name_a_lab_and_a_cost_for_each_gap():
     states = {"NET-001": _state(90), "WIN-001": _state(10)}
     route = navigation.route_for(states, ROLE, weekly_hours=3.5)
@@ -188,13 +221,14 @@ def test_navigation_endpoint_is_consent_gated_and_returns_the_contract(client, d
     blocked = client.get("/api/navigation/position", headers=headers)
     assert blocked.status_code == 403
     assert blocked.headers.get("X-Consent-Status")
+    assert client.get("/api/navigation/constellation", headers=headers).status_code == 403
 
     consent_service.grant(db_session, user.id, "cyber_gps")
 
     response = client.get("/api/navigation/position", headers=headers)
     assert response.status_code == 200, response.text
     body = response.json()
-    assert body["contract_version"] == "1.1"
+    assert body["contract_version"] == "1.2"
     assert body["calibration"]["available"] is False
     # A learner with no evidence gets no fabricated distance.
     assert body["position"]["evidence_total"] == 0
@@ -207,6 +241,17 @@ def test_navigation_endpoint_is_consent_gated_and_returns_the_contract(client, d
     assert route.status_code == 200, route.text
     assert route.json()["route"]["role_id"] == "soc-analyst"
     assert route.json()["pivot"]["lost_percent"] == 0.0
+
+    constellation = client.get("/api/navigation/constellation", headers=headers)
+    assert constellation.status_code == 200, constellation.text
+    graph = constellation.json()
+    assert graph["contract_version"] == "1.2"
+    assert graph["view"] == "constellation"
+    assert graph["nodes"] and graph["roles"] and graph["edges"]
+    assert {"x", "y", "z"} <= set(graph["nodes"][0])
+    assert {"x", "y", "z"} <= set(graph["roles"][0])
+    assert graph["summary"]["competencies"] == len(graph["nodes"])
+    assert graph["summary"]["roles"] == len(graph["roles"])
 
     missing = client.get("/api/navigation/route/not-a-role", headers=headers)
     assert missing.status_code == 404

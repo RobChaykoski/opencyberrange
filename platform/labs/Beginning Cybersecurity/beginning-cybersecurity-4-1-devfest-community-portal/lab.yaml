@@ -19,6 +19,7 @@ assessment_criteria:
   - Submit the correct flag.
   - Pass every automated test step in the lab manifest.
   - Name the metadata field that leaked context and one step to remove it before publishing.
+analyst_finding_required: true
 learning_concepts:
   - metadata leakage
   - file publication

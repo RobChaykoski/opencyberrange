@@ -58,6 +58,22 @@ BANDS = (
     (65, 84, "specialist"),
     (85, 99, "lead"),
 )
+EVIDENCE_TIERS = ("unseen", "interest", "knowledge", "practical", "applied", "operational")
+TIER_LABELS = {
+    "unseen": "No evidence yet",
+    "interest": "Interest only",
+    "knowledge": "Knowledge",
+    "practical": "Practical",
+    "applied": "Applied",
+    "operational": "Operational",
+}
+FRESHNESS_BANDS = ((30, "current"), (90, "aging"), (10**9, "stale"))
+FRESHNESS_LABELS = {
+    "unmeasured": "Not yet practised",
+    "current": "Current (within 30 days)",
+    "aging": "Aging (31-90 days)",
+    "stale": "Stale (over 90 days)",
+}
 
 DEFAULT_BEHAVIOR_WEIGHTS = {
     "defensive": {"consistency": 0.40, "investigation": 0.40, "independence": 0.20},
@@ -212,11 +228,46 @@ def _events(rows: list[DnaEvidenceRecord]) -> list[DnaEvidenceRecord]:
     return sorted(seen.values(), key=lambda item: item.occurred_at, reverse=True)
 
 
+def _freshness(days: int | None) -> dict:
+    if days is None:
+        band = "unmeasured"
+    else:
+        band = next(label for ceiling, label in FRESHNESS_BANDS if days <= ceiling)
+    return {
+        "band": band,
+        "label": FRESHNESS_LABELS[band],
+        "days_since": days,
+    }
+
+
+def _tier_for(
+    *,
+    count: int,
+    clean: int,
+    advanced: int,
+    recent: int,
+) -> str:
+    if count <= 0:
+        return "unseen"
+    if count >= 3 and recent >= 1 and (clean >= 1 or advanced >= 1):
+        return "operational"
+    if clean >= 1 or advanced >= 1:
+        return "applied"
+    return "practical"
+
+
 def competency_scores(db: Session, learner_id: int) -> list[dict]:
     now = _naive_utc_now()
     rows = _rows(db, learner_id)
     buckets: dict[str, dict] = defaultdict(
-        lambda: {"weight": 0.0, "count": 0, "latest": None}
+        lambda: {
+            "weight": 0.0,
+            "count": 0,
+            "clean": 0,
+            "advanced": 0,
+            "recent": 0,
+            "latest": None,
+        }
     )
     for row in rows:
         occurred = _as_naive(row.occurred_at)
@@ -224,6 +275,12 @@ def competency_scores(db: Session, learner_id: int) -> list[dict]:
         bucket = buckets[row.competency_id]
         bucket["weight"] += float(row.score_contribution or 0.0) * _recency(days)
         bucket["count"] += 1
+        if (row.hints_used or 0) == 0 and (row.attempts or 1) <= 1:
+            bucket["clean"] += 1
+        if (row.difficulty or "").lower() in {"advanced", "expert"}:
+            bucket["advanced"] += 1
+        if days is not None and days <= WINDOW_DAYS:
+            bucket["recent"] += 1
         if occurred and (bucket["latest"] is None or occurred > bucket["latest"]):
             bucket["latest"] = occurred
 
@@ -235,6 +292,7 @@ def competency_scores(db: Session, learner_id: int) -> list[dict]:
             continue
         raw = 100.0 * (1.0 - math.exp(-bucket["weight"] / SCORE_SCALE))
         score = max(0, min(MAX_SCORE, round(raw)))
+        days_since = max(0, (now - bucket["latest"]).days) if bucket["latest"] else None
         scores.append(
             {
                 "competency_id": competency_id,
@@ -246,6 +304,16 @@ def competency_scores(db: Session, learner_id: int) -> list[dict]:
                 "score": score,
                 "band": _band(score),
                 "evidence_count": bucket["count"],
+                "recent_count": bucket["recent"],
+                "clean_count": bucket["clean"],
+                "advanced_count": bucket["advanced"],
+                "evidence_tier": _tier_for(
+                    count=bucket["count"],
+                    clean=bucket["clean"],
+                    advanced=bucket["advanced"],
+                    recent=bucket["recent"],
+                ),
+                "freshness": _freshness(days_since),
                 "last_practised_at": (
                     bucket["latest"].isoformat() + "Z" if bucket["latest"] else None
                 ),
@@ -625,6 +693,16 @@ def build_affinity(
 
 def build_dna(db: Session, learner_id: int) -> dict:
     scores = competency_scores(db, learner_id)
+    tier_counts = {tier: 0 for tier in EVIDENCE_TIERS}
+    tier_counts["unseen"] = max(0, len(competency_index()) - len(scores))
+    for item in scores:
+        tier_counts[item["evidence_tier"]] = tier_counts.get(item["evidence_tier"], 0) + 1
+    freshness_counts = {label: 0 for label in FRESHNESS_LABELS}
+    for item in scores:
+        freshness_counts[item["freshness"]["band"]] = (
+            freshness_counts.get(item["freshness"]["band"], 0) + 1
+        )
+    freshness_counts["unmeasured"] = max(0, len(competency_index()) - len(scores))
     return {
         "version": SCHEMA_VERSION,
         "schema_version": SCHEMA_VERSION,
@@ -632,6 +710,10 @@ def build_dna(db: Session, learner_id: int) -> dict:
         "evidence_summary": {
             "competencies_with_evidence": len(scores),
             "evidence_items": sum(item["evidence_count"] for item in scores),
+            "tiers": tier_counts,
+            "tier_labels": TIER_LABELS,
+            "freshness": freshness_counts,
+            "freshness_labels": FRESHNESS_LABELS,
         },
         "competencies": scores,
         "behavior": build_behavior(db, learner_id),

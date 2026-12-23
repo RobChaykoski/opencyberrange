@@ -132,16 +132,37 @@
           <p v-else class="gps-card__empty">Choose a destination to see what carries over.</p>
         </article>
       </div>
+      <div class="gps-charts__constellation">
+        <button
+          type="button"
+          class="btn btn--secondary btn--sm"
+          :aria-expanded="showConstellation"
+          @click="toggleConstellation"
+        >
+          {{ showConstellation ? constellationLabels.hide : constellationLabels.show }}
+        </button>
+        <p class="gps-card__note">{{ constellationLabels.note }}</p>
+        <component :is="ConstellationView" v-if="showConstellation" />
+      </div>
       <p v-if="disclaimer" class="gps-charts__disclaimer">{{ disclaimer }}</p>
     </template>
   </section>
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, onMounted, ref, watch } from 'vue'
 import axios from '../api/axios'
 import EChart from './EChart.vue'
 import { ECHART_COLORS, categoryAxis, tooltipStyle, valueAxis } from './charts/echartsTheme'
+
+// Loaded only when the learner opts in, so the 2D route chunk stays light.
+const ConstellationView = defineAsyncComponent(() => import('./CareerGpsConstellation.vue'))
+
+const constellationLabels = {
+  show: 'Open 3D constellation (opt-in)',
+  hide: 'Hide 3D constellation',
+  note: 'Opt-in and lazily loaded. The list view and keyboard controls are always available inside.',
+}
 
 const FACTOR_LABELS = {
   competency_similarity: 'Competency similarity',
@@ -162,7 +183,12 @@ const route = ref(null)
 const pivot = ref(null)
 const routeLoading = ref(false)
 const routeError = ref('')
+const showConstellation = ref(false)
 let ready = false
+
+function toggleConstellation() {
+  showConstellation.value = !showConstellation.value
+}
 
 function factorLabel(key) {
   return FACTOR_LABELS[key] || key.replaceAll('_', ' ')

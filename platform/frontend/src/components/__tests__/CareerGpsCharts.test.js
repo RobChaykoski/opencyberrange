@@ -112,6 +112,47 @@ describe('CareerGpsCharts', () => {
     expect(get).toHaveBeenCalledWith('/navigation/route/threat-hunter', { params: { time: 'medium' } })
   })
 
+  it('keeps the 3D constellation opt-in and lazily loads it', async () => {
+    mockRoutes()
+    get.mockImplementation((url) => {
+      if (url === '/navigation/position') return Promise.resolve({ data: POSITION })
+      if (url.startsWith('/navigation/route/')) return Promise.resolve({ data: ROUTE })
+      if (url === '/navigation/constellation') {
+        return Promise.resolve({
+          data: {
+            view: 'constellation',
+            nodes: [
+              { id: 'NET-001', name: 'Network Analysis', domain: 'NET', territory: 'adjacent', held: false, score: 30, evidence: 1, evidence_tier: 'practical', freshness: 'current', x: 1, y: 2, z: 3 },
+            ],
+            roles: [
+              { id: 'soc-analyst', title: 'SOC Analyst', distance_percent: 50, x: 1, y: 1, z: 1 },
+            ],
+            edges: [{ role_id: 'soc-analyst', competency_id: 'NET-001' }],
+            summary: { competencies: 1, with_evidence: 1, roles: 1, edges: 1, tiers: {} },
+            legend: { territory: {}, tiers: {} },
+            disclaimer: 'A navigation aid, not a prediction.',
+          },
+        })
+      }
+      return Promise.reject(new Error(`unexpected url ${url}`))
+    })
+    const wrapper = mount(CareerGpsCharts, {
+      global: { stubs: { EChart: EChartStub } },
+    })
+    await flushPromises()
+    expect(get).not.toHaveBeenCalledWith('/navigation/constellation')
+
+    const button = wrapper.find('button[aria-expanded]')
+    expect(button.exists()).toBe(true)
+    expect(button.attributes('aria-expanded')).toBe('false')
+    await button.trigger('click')
+    await vi.waitFor(() => {
+      expect(get).toHaveBeenCalledWith('/navigation/constellation')
+      expect(wrapper.text()).toContain('3D constellation (opt-in)')
+    })
+    expect(wrapper.find('button[aria-expanded]').attributes('aria-expanded')).toBe('true')
+  })
+
   it('explains when Career GPS consent is off', async () => {
     get.mockRejectedValue({ response: { status: 403, data: { detail: 'Consent required' } } })
     const wrapper = mount(CareerGpsCharts, {

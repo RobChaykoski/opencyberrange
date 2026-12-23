@@ -17,6 +17,7 @@ assessment_criteria:
   - Submit the correct flag.
   - Pass every automated test step in the lab manifest.
   - Complete the triage table in the workbook.
+analyst_finding_required: true
 learning_concepts:
   - "open-source intelligence"
   - "identity correlation"

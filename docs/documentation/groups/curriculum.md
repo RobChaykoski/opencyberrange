@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-103 document(s) in this group.
+105 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -19,6 +19,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [AI security and agentic skill labs](../../AI-SECURITY-AGENTIC-LABS.md) | `reference` | internal | unreviewed |  | unset |
 | [Analytics governance](../../ANALYTICS-GOVERNANCE.md) | `reference` | internal | unreviewed |  | unset |
 | [API security labs](../../API-SECURITY-LABS.md) | `reference` | internal | unreviewed |  | unset |
+| [ARTEX detection report: lab coverage and gap closure](../../ARTEX-DETECTION-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [MITRE ATT&CK Navigator tool](../../ATTACK-NAVIGATOR.md) | `reference` | internal | unreviewed |  | unset |
 | [Attack simulation dashboard](../../ATTACK-SIMULATION-DASHBOARD.md) | `reference` | internal | unreviewed |  | unset |
 | [Automated scoring and AI: transparency statement](../../AUTOMATED-SCORING.md) | `reference` | internal | unreviewed |  | unset |
@@ -52,6 +53,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Drone MAVLink hijack worksheet](../../DRONE-MAVLINK-HIJACK-WORKSHEET.md) | `reference` | internal | unreviewed |  | unset |
 | [Event certificates](../../EVENT-CERTIFICATES.md) | `reference` | internal | unreviewed |  | unset |
 | [Evidence Engine](../../EVIDENCE-ENGINE.md) | `reference` | internal | unreviewed |  | unset |
+| [Evidence notebook opt-in and opt-out coverage](../../EVIDENCE-NOTEBOOK-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Exercise export and import](../../EXERCISE-EXPORT-IMPORT.md) | `reference` | internal | unreviewed |  | unset |
 | [Exercise Knowledge Checks](../../EXERCISE-QUIZZES.md) | `reference` | internal | unreviewed |  | unset |
 | [The Age of Foundations](../../FOUNDATIONS.md) | `reference` | internal | unreviewed |  | unset |

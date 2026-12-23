@@ -19,6 +19,7 @@ assessment_criteria:
   - Pass every automated test step in the lab manifest.
   - Name the account that should have been disabled and the token to revoke.
   - Name the mover account and the stale scope that should have been removed.
+analyst_finding_required: true
 learning_concepts:
   - identity lifecycle
   - joiner mover leaver

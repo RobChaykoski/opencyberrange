@@ -19,6 +19,7 @@ assessment_criteria:
   - Pass every automated test step in the lab manifest.
   - Name the logging and scoping controls that were missing.
   - "List the post-discovery steps: revoke, replace, rotate automatically, review logs, and reduce scopes."
+analyst_finding_required: true
 learning_concepts:
   - non-human identity
   - token lifecycle

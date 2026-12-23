@@ -20,14 +20,23 @@ the curriculum matches the labs it runs on.
 | 4 | Pilot measured | Of learners who earn the flag on the pilot labs, at least 60% submit the evidence notebook; median time to first working lab 15 minutes or less |
 | 5 | No regressions | All gates green at tag, signed supply-chain lock, rollback tags on production |
 
-State on 15 December 2026: 224 of 224 contracts reviewed; the evidence notebook
-is live as a **soft-gate pilot** on three labs — BEG02 Logs and Event Review,
-BEG03 Log Detective, and SWSEC02 Negative Tests and Evidence — and has been
-expanded to **44 labs** whose assessment criteria already require a non-flag
-finding, report, or evidence artifact. The remaining 180 labs stay flag-only
-until a reviewed opt-in or opt-out decision. The Career GPS 2D charts
-(position, route, transfer) are implemented in the learner profile on the
-navigation contract; the 3D constellation remains lazy/opt-in. Capstone
+State on 23 December 2026: 230 labs, 224 contracts reviewed and 6 December 2026
+labs (`web-3-4`, `web-3-5`, `web-11-12`, `identity-2-2`, `identity-2-3`,
+`windows-11-10`) baseline-derived pending instructor review sign-off; see
+[ARTEX detection coverage](ARTEX-DETECTION-COVERAGE.md). **Outcome 1 is
+complete:** every lab is classified in
+[EVIDENCE-NOTEBOOK-COVERAGE.md](EVIDENCE-NOTEBOOK-COVERAGE.md) — **58 opt-in**
+labs set `analyst_finding_required: true` and require the evidence notebook,
+and **172 reviewed opt-out** labs are listed with a reason in
+`platform/backend/app/data/evidence-notebook-opt-outs.yaml`. Eight labs whose
+existing assessment criteria already required a non-flag answer (Beginning
+Cybersecurity CyberChef Base64, MFA and Lost Phone, DevFest portal; Identity
+OAuth/OIDC, Non-Human Identity, Identity Lifecycle; OSINT Public Profile and
+Noise in the Nest) were moved into the opt-in set in this review. The Career
+GPS 2D charts (position, route, transfer) and the opt-in, lazily loaded 3D
+constellation are implemented in the learner profile on the navigation
+contract v1.2, together with additive evidence tiers and freshness bands.
+Capstone
 Builder, instructor dashboards, HA/Kubernetes, federation, AI Mentor and the
 French UI are **non-goals for this release**; they stay in the 6.1–6.5 train
 below.
@@ -152,7 +161,7 @@ proof, authentication hardening, and the release rehearsal.
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
 | Career GPS navigation contract (6.1) | **Shipped, post-5.65.15** | `GET /api/navigation/position` and `/route/{role_id}`: position, ranked destinations, territory, ordered gaps with one lab each, and a four-factor pivot. Consent-gated on `cyber_gps`. See [Navigation contract](NAVIGATION-CONTRACT.md) |
-| Career GPS charts (6.1) | **Partial (2D)** | Position map, route chart, and transfer chart render on the navigation contract; the 3D constellation opt-in view remains |
+| Career GPS charts (6.1) | **Shipped** | Position map, route chart, and transfer chart render on the navigation contract v1.2; the opt-in, lazily loaded 3D constellation ships with keyboard controls, reduced-motion handling, and an accessible list view; evidence tiers and freshness bands are exposed on position and route |
 | Six instructor dashboards (6.1) | **Not started** | Definitions exist; the evidence operations summary is not the class-competency dashboard |
 | HA and Kubernetes (6.2) | **Not started** | Single-host Compose remains the reference; no HA control plane or lab node pool |
 | Monitoring (6.2) | **Partial** | The external dashboard exists; the dead-man switch and lab-host agents are blocked on access and a ping URL |

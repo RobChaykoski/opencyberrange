@@ -5,33 +5,39 @@ when updating the README, release notes, or a deployment record.
 
 | Count | Value | Source |
 |---|---:|---|
-| Lab definitions | **224** | every `platform/labs/**/lab.yaml` |
-| Unique lab slugs | **224** | directory name of each `lab.yaml` |
-| Tester manifests | **224** | `platform/tester/manifests/*.yaml` |
-| Competency contracts | **224** | `platform/backend/app/data/competency-contracts.yaml` |
-| Labs with a workbook link | **213** | non-empty `workbook:` in `lab.yaml` |
+| Lab definitions | **230** | every `platform/labs/**/lab.yaml` |
+| Unique lab slugs | **230** | directory name of each `lab.yaml` |
+| Tester manifests | **230** | `platform/tester/manifests/*.yaml` |
+| Competency contracts | **230** | `platform/backend/app/data/competency-contracts.yaml` |
+| Labs with a workbook link | **219** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **11** | remaining `lab.yaml` files |
 | Registered labs (production) | **223** | `labs` table after discovery |
 | Registered labs (development) | **232** | `labs` table; development keeps extra test rows |
-| Public catalogue labs | **176** | `visibility = 'public'`; what a student sees before course enrolment |
+| Public catalogue labs | **182** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Tracks | **14** | track folders under `platform/labs` |
 
-The badge and headline should use **224 lab definitions** and, when referring
-to workbook coverage, **213 workbook-mapped labs**. A deployment record should
+The badge and headline should use **230 lab definitions** and, when referring
+to workbook coverage, **219 workbook-mapped labs**. A deployment record should
 state the registered count for that host: production **223**, development
-**232** (development keeps extra test rows).
+**232** (development keeps extra test rows) until the next lab-discovery run
+registers the six December 2026 labs.
 
-The student dashboard and exercise catalogue show **176 public exercises**,
-because 47 of the 224 are course-scoped. Do not treat the 176 total as a
+The student dashboard and exercise catalogue show **182 public exercises**,
+because 47 of the 230 are course-scoped. Do not treat the 182 total as a
 missing-content bug; confirm the public/course split before changing the count.
 
 The 5.17.2 wave added 19 pathway labs: 9 Active Directory exercises
 (`windows-11-*`) and 10 modern application-security exercises (`web-11-*`).
 The November 2026 wave added the course-visible Arkime and ZAP labs. The
 Software Security track now includes the four `software-security-3-*` Karate
-API-testing labs. The Cloud IAM lab is deferred to 5.37.0 and is not counted
-here.
+API-testing labs. The December 2026 wave added six labs referenced to the
+ARTEX detection report (see `docs/ARTEX-DETECTION-COVERAGE.md`):
+`web-3-4-postgres-injection-to-rce`, `web-3-5-webshell-upload-filter-bypass`,
+`web-11-12-kubelet-anonymous-api`, `identity-2-2-managed-identity-to-runcommand`,
+`identity-2-3-entra-app-secrets-pim`, and
+`windows-11-10-host-evasion-detection`. The older Cloud IAM placeholder is
+superseded by the two identity-2-* labs.
 
 ## Curriculum-manifest state
 

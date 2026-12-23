@@ -231,6 +231,12 @@
               </div>
               <p class="dna-v3__meta">
                 {{ item.domain_label }} &middot; {{ item.evidence_count }} observations
+                <template v-if="item.evidence_tier">
+                  &middot; {{ tierLabel(item.evidence_tier) }}
+                </template>
+                <template v-if="item.freshness && item.freshness.band">
+                  &middot; {{ freshnessLabel(item.freshness.band) }}
+                </template>
                 <template v-if="item.last_practised_at">
                   &middot; last practised {{ formatDate(item.last_practised_at) }}
                 </template>
@@ -401,6 +407,26 @@ function signalLabel(key) {
     consistency: 'Consistency',
     investigation: 'Investigation breadth',
   }[key] || labelize(key)
+}
+
+function tierLabel(tier) {
+  return {
+    unseen: 'No evidence yet',
+    interest: 'Interest only',
+    knowledge: 'Knowledge',
+    practical: 'Practical',
+    applied: 'Applied',
+    operational: 'Operational',
+  }[tier] || labelize(tier)
+}
+
+function freshnessLabel(band) {
+  return {
+    unmeasured: 'Not yet practised',
+    current: 'Current (within 30 days)',
+    aging: 'Aging (31-90 days)',
+    stale: 'Stale (over 90 days)',
+  }[band] || labelize(band)
 }
 
 function componentLabel(key) {

@@ -59,6 +59,9 @@ def test_ingestion_is_idempotent_and_scores_competencies(db_session, test_user):
         scores = competency_scores(db_session, test_user.id)
         assert {item["competency_id"] for item in scores} == {"NET-001", "NET-011"}
         assert all(0 <= item["score"] <= 99 for item in scores)
+        assert all(item["evidence_tier"] in {"practical", "applied", "operational"} for item in scores)
+        assert all(item["freshness"]["band"] in {"current", "aging", "stale"} for item in scores)
+        assert all(item["recent_count"] == 1 for item in scores)
     finally:
         erase_learner(db_session, test_user.id)
         db_session.commit()

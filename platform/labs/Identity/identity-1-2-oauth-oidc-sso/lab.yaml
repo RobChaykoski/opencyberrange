@@ -19,6 +19,7 @@ assessment_criteria:
   - Pass every automated test step in the lab manifest.
   - Name the redirect URI and state controls that were missing.
   - List the ID token claims that must be validated and what each one binds.
+analyst_finding_required: true
 learning_concepts:
   - OAuth authorization-code flow
   - OpenID Connect identity layer

@@ -74,6 +74,8 @@ nav:
     - "OAuth and OIDC": CH_IAM01_Identity_And_Access/02_OAuth_OIDC.md
     - "Identity Lifecycle": CH_IAM01_Identity_And_Access/03_Identity_Lifecycle.md
     - "Non-Human Identity": CH_IAM01_Identity_And_Access/04_NHI_Token_Leak.md
+    - "Managed Identity to Run Command": CH_IAM01_Identity_And_Access/06_Managed_Identity_To_RunCommand.md
+    - "Entra Apps, Secrets, and PIM": CH_IAM01_Identity_And_Access/07_Entra_Apps_And_PIM.md
     - Chapter Review: CH_IAM01_Identity_And_Access/05_Chapter_Review.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

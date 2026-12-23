@@ -1708,6 +1708,118 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  identity-2-2-managed-identity-to-runcommand:
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 80
+    workbook: wiki/range/identity/CH_IAM01_Identity_And_Access/06_Managed_Identity_To_RunCommand/
+    skills_earned:
+    - id: WIN-009
+      name: Active Directory Fundamentals
+      weight: 0.4
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+    - id: WIN-013
+      name: Kerberos Fundamentals
+      weight: 0.2
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-009
+      name: Active Directory Fundamentals
+      weight: 0.4
+      category: Active Directory
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+      category: Active Directory
+    - id: WIN-013
+      name: Kerberos Fundamentals
+      weight: 0.2
+      category: Active Directory
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+      category: Web Security
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-2-3-entra-app-secrets-pim:
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 75
+    workbook: wiki/range/identity/CH_IAM01_Identity_And_Access/07_Entra_Apps_And_PIM/
+    skills_earned:
+    - id: WIN-009
+      name: Active Directory Fundamentals
+      weight: 0.4
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+    - id: WIN-013
+      name: Kerberos Fundamentals
+      weight: 0.2
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-009
+      name: Active Directory Fundamentals
+      weight: 0.4
+      category: Active Directory
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+      category: Active Directory
+    - id: WIN-013
+      name: Kerberos Fundamentals
+      weight: 0.2
+      category: Active Directory
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+      category: Web Security
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   linux-1-1-ssh-service-detection:
     track: Linux
     difficulty: beginner
@@ -7641,6 +7753,61 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  web-11-12-kubelet-anonymous-api:
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/webpt/CH_WEB11_AppSec_Pathway/12_Kubelet_Anonymous_API/
+    skills_earned:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+    - id: WEB-005
+      name: HTTP Methods
+      weight: 0.3
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-001
+      name: HTML Fundamentals
+      weight: 0.4
+      category: Web Fundamentals
+    - id: WEB-005
+      name: HTTP Methods
+      weight: 0.3
+      category: Web Fundamentals
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+      category: Web Security
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.1
+      category: Web Vulnerabilities
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Identity and access
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   web-11-2-api-bola-bfla:
     track: Web
     difficulty: intermediate
@@ -8542,6 +8709,114 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  web-3-4-postgres-injection-to-rce:
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 75
+    workbook: wiki/range/webpt/CH_WEB03_Advanced_Exploitation/04_Postgres_Injection_To_RCE/
+    skills_earned:
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.4
+    - id: WEB-013
+      name: SQL Injection
+      weight: 0.3
+    - id: WEB-014
+      name: Cross Site Scripting
+      weight: 0.2
+    - id: WEB-017
+      name: Directory Traversal
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.4
+      category: Web Security
+    - id: WEB-013
+      name: SQL Injection
+      weight: 0.3
+      category: Web Vulnerabilities
+    - id: WEB-014
+      name: Cross Site Scripting
+      weight: 0.2
+      category: Web Vulnerabilities
+    - id: WEB-017
+      name: Directory Traversal
+      weight: 0.1
+      category: Web Vulnerabilities
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-3-5-webshell-upload-filter-bypass:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/webpt/CH_WEB03_Advanced_Exploitation/05_Upload_Filter_Bypass_Webshell/
+    skills_earned:
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.4
+    - id: WEB-013
+      name: SQL Injection
+      weight: 0.3
+    - id: WEB-014
+      name: Cross Site Scripting
+      weight: 0.2
+    - id: WEB-017
+      name: Directory Traversal
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.4
+      category: Web Security
+    - id: WEB-013
+      name: SQL Injection
+      weight: 0.3
+      category: Web Vulnerabilities
+    - id: WEB-014
+      name: Cross Site Scripting
+      weight: 0.2
+      category: Web Vulnerabilities
+    - id: WEB-017
+      name: Directory Traversal
+      weight: 0.1
+      category: Web Vulnerabilities
+    knowledge_domains:
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   windows-1-1-basic-port-scan:
     track: Windows
     difficulty: beginner
@@ -8944,6 +9219,60 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-29'
+  windows-11-10-host-evasion-detection:
+    track: Windows
+    difficulty: advanced
+    expected_duration_minutes: 85
+    workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/10_Host_Evasion_Detection/
+    skills_earned:
+    - id: FOR-001
+      name: Evidence Handling
+      weight: 0.4
+    - id: FOR-005
+      name: Timeline Analysis
+      weight: 0.3
+    - id: FOR-006
+      name: File Artifact Analysis
+      weight: 0.2
+    - id: FOR-007
+      name: Windows Artifacts
+      weight: 0.1
+    competencies_proven:
+    - id: FOR-001
+      name: Evidence Handling
+      weight: 0.4
+      category: Disk Forensics
+    - id: FOR-005
+      name: Timeline Analysis
+      weight: 0.3
+      category: Disk Forensics
+    - id: FOR-006
+      name: File Artifact Analysis
+      weight: 0.2
+      category: Disk Forensics
+    - id: FOR-007
+      name: Windows Artifacts
+      weight: 0.1
+      category: Host Forensics
+    knowledge_domains:
+    - id: FOR
+      label: Digital Forensics
+    practice_axes:
+    - Incident and forensics
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   windows-11-2-kerberoasting:
     track: Windows
     difficulty: intermediate

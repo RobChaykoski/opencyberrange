@@ -1,0 +1,194 @@
+title: "Host Evasion and Credential Theft Telemetry Triage"
+category: forensics
+difficulty: advanced
+estimated_time: 85
+prerequisites:
+  - windows-11-7-dcsync-tickets
+# By completion students will be able to:
+learning_outcomes:
+  - Correlate Sysmon, PowerShell, Defender, and Security events into a host-attack timeline
+  - Identify renamed hack tools, Defender exclusions, LSASS and registry hive dumps, and NTDS IFM copies
+  - Detect Kerberoasting, DCSync, admin-share mounts, WinRM, and SYSVOL cpassword searches from log evidence
+  - Write Sigma or KQL detection rules for at least two of the observed host techniques
+  - Recommend endpoint, identity, and logging controls that would have prevented or detected the attack earlier
+mapped_skills:
+  - incident_forensics
+  - identity_access
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Build a timeline of at least six events with host, time, source endpoint, and technique.
+  - Write two detection rules (Sigma or KQL) with a false-positive note and a triage decision.
+analyst_finding_required: true
+learning_concepts:
+  - Windows event logs
+  - Sysmon
+  - Defender exclusions
+  - LSASS and NTDS dumping
+  - Kerberoasting and DCSync
+  - detection engineering
+competency_tags:
+  - forensics.host_evasion
+  - forensics.detection
+  - windows.sysmon
+  - windows.defender
+defensive_skills:
+  - alert_on_defender_exclusion_changes
+  - alert_on_lsass_and_hive_dump_access
+  - alert_on_ntdsutil_ifm_creation
+  - alert_on_kerberoasting_and_dcsync
+  - remove_tools_from_user_writable_paths
+  - monitor_winrm_and_admin_share_usage
+  - audit_sysvol_for_gpp_cpassword
+evidence_required:
+  - flag
+  - timeline
+  - detection_rule
+  - detection_query
+  - interpretation
+  - report
+report_questions:
+  - Which events show the attacker renamed a tool before running it, and what made the rename possible?
+  - Which log source best proves credential access on the domain controller, and what does each source not prove on its own?
+  - What does the evidence not prove about how the attacker got domain administrator rights?
+  - Which three endpoint and identity controls would have broken the chain before the vSAN/DCSync step?
+  - What detection rule would you deploy first, and what false positives must it handle?
+mitre_attack:
+  - tactic: Defense Evasion
+    technique: T1562.001
+    technique_name: Disable or Modify Tools
+    detection: Alert on Add-MpPreference exclusion changes and on Defender events showing a detected threat was allowed by an exclusion.
+  - tactic: Credential Access
+    technique: T1003.001
+    technique_name: LSASS Memory
+    detection: Alert on comsvcs.dll MiniDump, procdump, or other process memory access against lsass.exe.
+  - tactic: Credential Access
+    technique: T1003.003
+    technique_name: NTDS
+    detection: Alert on ntdsutil.exe ifm or create full commands and on file writes to ntds.dit copies.
+  - tactic: Credential Access
+    technique: T1003.006
+    technique_name: DCSync
+    detection: Alert on directory replication rights use by non-domain-controller accounts and on 4662 with DS-Replication-Get-Changes.
+  - tactic: Credential Access
+    technique: T1558.003
+    technique_name: Kerberoasting
+    detection: Alert on a burst of 4769 service-ticket requests for multiple service accounts in a short window.
+owner: "OpenCyberRange Curriculum"
+content_version: "1.0.0"
+reviewed_at: "2026-12-23"
+review_status: "authored 2026-12-23; static validation passed; live walkthrough pending"
+description: "A synthetic breach bundle includes Sysmon, Defender, PowerShell, and Security telemetry from a multi-host intrusion. Build the timeline, identify renamed tools, Defender exclusions, credential dumping, DCSync, and share and WinRM abuse, recover the assessment token, and write the detection rules."
+visibility: public
+week: 11
+flag: "OCR{h0st_3v4s10n_d3t3ct10n}"
+tools:
+  - browser
+  - terminal
+  - curl
+scenario: |
+  Trailline's incident-response team collected host telemetry after an attacker
+  used a deployment account to run scripts across web01, dc01, ca01, fs01, and
+  several workstations. The evidence bundle contains Sysmon process and file
+  events, Defender operational events, PowerShell script blocks, Windows
+  Security events, and the recovered loot manifest.
+
+  You are the detection engineer on shift. Read each telemetry stream, find the
+  renamed tools, the Defender exclusions, the credential-access activity, and
+  the directory and lateral-movement steps. Recover the assessment token from
+  the staged manifest, build a short timeline, and write the detection rules
+  and false-positive notes the team will deploy.
+
+  This is a safe, simulated target. All events are synthetic training data
+  served from the lab container; no endpoint is touched.
+troubleshooting: "Each endpoint returns newline-delimited JSON. Pipe through grep or python -m json.tool for readable output. Defender exclusions appear in /events/defender; the staged token is in /evidence/loot-manifest."
+defensive_takeaways: "Treat Defender exclusions and security-tool changes as high-severity alerts. Disable or restrict user-writable execution paths and AppLocker or WDAC rules so renamed tools cannot run from Temp. Monitor LSASS access and registry hive dumps, restrict who can hold replication rights, detect bursts of service-ticket requests, block admin-share access from servers that do not need it, and remove cpassword from SYSVOL. Forward these logs to a central SIEM and alert on the rules you wrote."
+difficulty_evidence: "Static walkthrough of the synthetic telemetry bundle and test steps against the lab definition; live harness walkthrough not recorded; declared difficulty 'advanced' retained as provisional."
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 1
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: "2026-12-23"
+workbook: "wiki/range/winpt/CH_WIN11_AD_Pathway/10_Host_Evasion_Detection/"
+
+hostnames:
+  - ip_offset: "101"
+    hostname: "soc-telemetry.lab"
+    description: "Trailline SOC host telemetry bundle (HTTP 8080)"
+
+topology:
+  nodes:
+    - id: "telemetry"
+      label: "Trailline SOC host telemetry bundle"
+      type: "server"
+      ip_offset: "101"
+      ports: [8080]
+      services: ["http"]
+      x: 1
+      y: 1
+
+hints:
+  - text: |
+      Start at http://soc-telemetry.lab:8080/events/sysmon. Look for a process
+      running from C:\\Temp or C:\\Windows\\Temp. Compare the process name
+      with the target filename written a moment earlier.
+    unlock_after_minutes: 8
+
+  - text: |
+      Check /events/defender for Add-MpPreference exclusion changes and for
+      threat events that were allowed. Then search /events/sysmon for
+      comsvcs.dll, reg.exe save, and ntdsutil.exe.
+    unlock_after_minutes: 18
+
+  - text: |
+      Use /events/security for 4769 service-ticket bursts, 4662 replication
+      rights use, and type 3 logons from web01. Use /events/powershell for the
+      SYSVOL cpassword search and the kubeconfig read.
+    unlock_after_minutes: 32
+
+  - text: |
+      Open /evidence/loot-manifest and find the assessment token in the staged
+      manifest. Then write two detection rules (Sigma or KQL) with a
+      false-positive note and a triage decision.
+    unlock_after_minutes: 50
+
+test:
+  steps:
+    - name: "SOC telemetry health endpoint responds"
+      command: "curl -s -o /dev/null -w '%{http_code}' http://{target.telemetry}:8080/health"
+      expect: "200"
+      timeout: 20
+
+    - name: "Sysmon shows the renamed tool running from the temp directory"
+      command: "curl -s http://{target.telemetry}:8080/events/sysmon | grep -o 'mk2.exe' | head -n 1"
+      expect: "mk2.exe"
+      timeout: 20
+
+    - name: "Defender events show an exclusion being added"
+      command: "curl -s http://{target.telemetry}:8080/events/defender | grep -o 'Add-MpPreference -ExclusionPath' | head -n 1"
+      expect: "Add-MpPreference -ExclusionPath"
+      timeout: 20
+
+    - name: "Sysmon shows an LSASS memory dump through comsvcs.dll"
+      command: "curl -s http://{target.telemetry}:8080/events/sysmon | grep -o 'comsvcs.dll MiniDump' | head -n 1"
+      expect: "comsvcs.dll MiniDump"
+      timeout: 20
+
+    - name: "Sysmon shows an NTDS IFM copy through ntdsutil"
+      command: "curl -s http://{target.telemetry}:8080/events/sysmon | grep -o 'ntdsutil.exe' | head -n 1"
+      expect: "ntdsutil.exe"
+      timeout: 20
+
+    - name: "PowerShell script blocks show the SYSVOL cpassword search"
+      command: "curl -s http://{target.telemetry}:8080/events/powershell | grep -o 'cpassword' | head -n 1"
+      expect: "cpassword"
+      timeout: 20
+
+    - name: "Security events show Kerberos service-ticket requests"
+      command: "curl -s http://{target.telemetry}:8080/events/security | grep -o '4769' | head -n 1"
+      expect: "4769"
+      timeout: 20
+
+    - name: "The recovered loot manifest contains the assessment token"
+      command: "curl -s http://{target.telemetry}:8080/evidence/loot-manifest | grep -o 'OCR{[^}]*}'"
+      expect: "OCR{h0st_3v4s10n_d3t3ct10n}"
+      timeout: 20

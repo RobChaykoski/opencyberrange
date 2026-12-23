@@ -13,7 +13,7 @@ Identity is the control plane for almost everything else. If an attacker can
 become another user, borrow a session, or reuse a leaver's token, the rest of
 the security stack may never see a break-in.
 
-This short course covers four parts of identity and access management:
+This short course covers six parts of identity and access management:
 
 | Lab | Theme | What you will do |
 |---|---|---|
@@ -21,6 +21,8 @@ This short course covers four parts of identity and access management:
 | 2 | OAuth and OpenID Connect | Send an authorization code to the wrong callback and read a victim profile |
 | 3 | Identity lifecycle | Review a directory, find a leaver's active token, and write the offboarding fix |
 | 4 | Non-human identity | Find a leaked service token in debug logs, replay it, and redesign the workload's credentials |
+| 5 | Cloud managed identity | Use an instance metadata token, read a Key Vault secret, and escalate through Azure Run Command |
+| 6 | Entra apps, secrets, and PIM | Abuse a leaked helpdesk password, add app secrets, grant Global Administrator outside PIM, and write the detections |
 
 You do **not** need prior identity experience. You do need to be comfortable
 opening a browser's developer tools or running a short `curl` command. Each lab

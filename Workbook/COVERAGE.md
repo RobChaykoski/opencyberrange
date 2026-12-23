@@ -9,7 +9,7 @@ links.
 | AI | 5 |
 | Beginning Cybersecurity | 18 |
 | Forensics | 5 |
-| Identity | 4 |
+| Identity | 6 |
 | Linux | 30 |
 | Malware | 10 |
 | Metasploit | 8 |
@@ -18,9 +18,9 @@ links.
 | OT | 4 |
 | Software Security | 6 |
 | Space | 1 |
-| Web | 28 |
-| Windows | 62 |
-| **Total** | **213** |
+| Web | 31 |
+| Windows | 63 |
+| **Total** | **219** |
 
 ## Labs
 
@@ -54,6 +54,8 @@ links.
 | Forensics | Topology Forensics - Independent Path Reconstruction (`forensics-2-3-topology-forensics-independent`) | `wiki/range/forensics/CH_FOR03_Topology_Forensics/02_Independent_Path/` |
 | Forensics | VoIP Call Reconstruction (`forensics-2-1-voip-call-reconstruction`) | `wiki/range/forensics/CH_FOR02_Network_Forensics/01_VoIP_Call_Reconstruction/` |
 | Forensics | Windows Memory Analysis with Volatility (`forensics-1-1-windows-memory-volatility`) | `wiki/range/forensics/CH_FOR01_Memory_Forensics/01_Windows_Memory_Volatility/` |
+| Identity | Cloud Identity Path: Managed Identity to Azure Run Command (`identity-2-2-managed-identity-to-runcommand`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/06_Managed_Identity_To_RunCommand/` |
+| Identity | Cloud Identity Path: ROPC Sign-In, App Secrets, and Global Administrator (`identity-2-3-entra-app-secrets-pim`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/07_Entra_Apps_And_PIM/` |
 | Identity | Identity Lifecycle: Joiners, Movers, and Leavers (`identity-2-1-identity-lifecycle`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/03_Identity_Lifecycle/` |
 | Identity | Non-Human Identity: Leaked TrailGuard Service Token (`identity-1-3-nhi-oauth-abuse`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/04_NHI_Token_Leak/` |
 | Identity | OAuth/OIDC: Redirects, State, and Token Trust (`identity-1-2-oauth-oidc-sso`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/02_OAuth_OIDC/` |
@@ -157,15 +159,18 @@ links.
 | Web | Basic Directory Enumeration (`web-1-1-basic-directory-enumeration`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/05_Content_Directory_and_File_Discovery/` |
 | Web | Basic SQL Injection (Login) (`web-2-1-basic-sql-injection-get`) | `wiki/range/webpt/CH_WEB02_Web_Exploitation/01_Basic_SQL_Injection/` |
 | Web | Comprehensive Web Reconnaissance (`web-1-6-comprehensive-web-reconnaissance`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/11_Comprehensive_Web_Reconnaissance/` |
+| Web | DevSecOps: Anonymous Kubelet API and Secret Exposure (`web-11-12-kubelet-anonymous-api`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/12_Kubelet_Anonymous_API/` |
 | Web | DevSecOps: CI/CD Pipeline Security (`web-11-6-devsecops-pipeline`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/06_DevSecOps_Pipeline/` |
 | Web | DevSecOps: Container Security (`web-11-7-container-security`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/07_Container_Security/` |
 | Web | DevSecOps: Kubernetes Security (`web-11-8-kubernetes-security`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/08_Kubernetes_Security/` |
 | Web | DevSecOps: Supply Chain and Artifact Integrity (`web-11-9-supply-chain-integrity`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/09_Supply_Chain_Integrity/` |
 | Web | HTTP Methods Enumeration (`web-1-3-http-methods-enumeration`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/08_Forms_Parameters_APIs_and_Session_Observation/` |
 | Web | Header Analysis (`web-1-4-header-analysis`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/09_TLS_Cookies_and_Security_Headers/` |
+| Web | KYC Upload Filter Bypass to Web Shell (`web-3-5-webshell-upload-filter-bypass`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/05_Upload_Filter_Bypass_Webshell/` |
 | Web | Modern Application Security: Capstone Assessment (`web-11-10-modern-appsec-capstone`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/10_AppSec_Capstone/` |
 | Web | Subdomain Discovery (`web-1-5-subdomain-discovery`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/06_Virtual_Host_and_Subdomain_Discovery/` |
 | Web | Technology Identification (`web-1-2-technology-identification`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/04_Technology_Fingerprinting/` |
+| Web | Tracking Portal SQL Injection to Database RCE (`web-3-4-postgres-injection-to-rce`) | `wiki/range/webpt/CH_WEB03_Advanced_Exploitation/04_Postgres_Injection_To_RCE/` |
 | Web | Trailline - API Enumeration Gauntlet (`web-2-4-api-enumeration-gauntlet`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/03_API_Enumeration_Gauntlet/` |
 | Web | Trailline - Command Injection (`web-2-3-command-injection`) | `wiki/range/webpt/CH_WEB02B_API_And_Injection/02_Command_Injection/` |
 | Web | Trailline - Directory Traversal (`web-1-7-directory-traversal`) | `wiki/range/webpt/CH_WEB01B_Advanced_Recon/01_Directory_Traversal/` |
@@ -194,6 +199,7 @@ links.
 | Windows | Credential Discovery and Reuse Chain (`windows-8-4-credential-discovery-and-reuse-chain`) | `wiki/range/winpt/CH08_Credential_Reuse/04_Credential_Discovery_and_Reuse_Chain/` |
 | Windows | Cross-Service Credential Reuse (`windows-8-2-cross-service-credential-reuse`) | `wiki/range/winpt/CH08_Credential_Reuse/02_Cross_Service_Credential_Reuse/` |
 | Windows | From Directory to Share - Reuse a Service Credential (`windows-2-10-ad-to-smb-scenario`) | `wiki/range/winpt/CH_WIN10_AD_Authentication/02_AD_to_SMB/` |
+| Windows | Host Evasion and Credential Theft Telemetry Triage (`windows-11-10-host-evasion-detection`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/10_Host_Evasion_Detection/` |
 | Windows | LDAP Anonymous Bind Test (`windows-7-2-ldap-anonymous-bind-test`) | `wiki/range/winpt/CH07_LDAP_Enumeration/02_LDAP_Anonymous_Bind_Test/` |
 | Windows | LDAP Base DN Enumeration (`windows-7-3-ldap-base-dn-enumeration`) | `wiki/range/winpt/CH07_LDAP_Enumeration/03_LDAP_Base_DN_Enumeration/` |
 | Windows | LDAP Comprehensive Enumeration (`windows-7-6-ldap-comprehensive-enumeration`) | `wiki/range/winpt/CH07_LDAP_Enumeration/06_LDAP_Comprehensive_Enumeration/` |

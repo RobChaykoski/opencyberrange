@@ -1,0 +1,30 @@
+services:
+  entra:
+    mem_limit: 128m
+    cpus: 0.15
+    deploy:
+      resources:
+        limits:
+          cpus: '0.15'
+          memory: 128M
+        reservations:
+          cpus: '0.05'
+          memory: 64M
+    build:
+      context: ./containers/entra
+      dockerfile: Dockerfile
+    hostname: entra-admin
+    labels:
+      ip_offset: "96"
+    environment:
+      FLAG: "OCR{3ntr4_r0pc_4pp_s3cr3t_p1m}"
+      TITLE: "Trailline Entra admin center"
+      PORT: "8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=8m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped

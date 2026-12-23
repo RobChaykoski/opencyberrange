@@ -1,0 +1,1391 @@
+version: '1.0'
+title: Evidence notebook opt-in and opt-out register
+reviewed_at: '2026-12-23'
+policy:
+  opt_in: 'A lab sets analyst_finding_required: true in its lab.yaml; its workbook evidence notebook is
+    required and its assessment criteria include a non-flag rubric row.'
+  opt_out: Listed here with a reason and review date; the lab is graded by its flag and automated test
+    steps only and does not require the evidence notebook.
+  review_cycle: Revisit when a lab's assessment criteria or workbook gains a non-flag finding, report,
+    or evidence artifact, or at the next curriculum review.
+labs:
+  ai-1-1-prompt-injection-basics:
+    track: AI
+    decision: opt_out
+    reason: 'Simulated AI security lab: graded by the flag and automated test steps; no non-flag report
+      rubric is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  ai-1-2-jailbreak-policy-bypass:
+    track: AI
+    decision: opt_out
+    reason: 'Simulated AI security lab: graded by the flag and automated test steps; no non-flag report
+      rubric is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  ai-1-3-indirect-prompt-injection:
+    track: AI
+    decision: opt_out
+    reason: 'Simulated AI security lab: graded by the flag and automated test steps; no non-flag report
+      rubric is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  ai-2-1-agent-hijacking:
+    track: AI
+    decision: opt_out
+    reason: 'Simulated AI security lab: graded by the flag and automated test steps; no non-flag report
+      rubric is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  beginning-cybersecurity-1-5-cyberchef-layered-message:
+    track: Beginning Cybersecurity
+    decision: opt_out
+    reason: 'Guided beginner exercise: graded by the flag and automated test steps; its workbook concept
+      check is formative, so requiring the evidence notebook would add friction before the soft-gate pilot
+      purpose.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  beginning-cybersecurity-2-1-rangebox-network-basics:
+    track: Beginning Cybersecurity
+    decision: opt_out
+    reason: 'Guided beginner exercise: graded by the flag and automated test steps; its workbook concept
+      check is formative, so requiring the evidence notebook would add friction before the soft-gate pilot
+      purpose.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  beginning-cybersecurity-2-2-rangebox-browser-and-source:
+    track: Beginning Cybersecurity
+    decision: opt_out
+    reason: 'Guided beginner exercise: graded by the flag and automated test steps; its workbook concept
+      check is formative, so requiring the evidence notebook would add friction before the soft-gate pilot
+      purpose.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  beginning-cybersecurity-2-6-rangebox-beginner-challenge:
+    track: Beginning Cybersecurity
+    decision: opt_out
+    reason: 'Guided beginner exercise: graded by the flag and automated test steps; its workbook concept
+      check is formative, so requiring the evidence notebook would add friction before the soft-gate pilot
+      purpose.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-1-ssh-service-detection:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-2-multi-service-discovery:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-3-service-interaction:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-4-non-standard-port-discovery:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-5-nse-script-enumeration:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-6-version-vulnerability-identification:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-7-network-discovery:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-1-8-service-triage:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-1-ssh-basic-login:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-10-snmp-breadcrumb-trail:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-2-ssh-user-discovery:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-3-ssh-file-discovery:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-4-ssh-command-execution:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-5-ssh-history-analysis:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-6-ssh-privilege-escalation:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-7-smb-share-enumeration:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-8-snmp-community-strings:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-2-9-smb-credential-hunt:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-3-1-suid-privilege-escalation:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-3-2-password-hash-cracking:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-3-3-suid-maze:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-3-4-hash-relay:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-4-1-credential-pivot-attack:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-4-2-post-exploitation-data-harvest:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-4-3-three-hop-pivot:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-4-4-encrypted-exfiltration:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-5-4-suricata-live-detection:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-5-5-capstone-ctf:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-5-6-brute-force-detection:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-5-7-black-box-ctf:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-9-1-meridian-data-breach-assessment:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-9-2-cryptovault-recovery-operation:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-final-1-branch-office-practice:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-final-2-clinic-final:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-final-3-architecture-mock:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-midterm-2-full-penetration-test:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  linux-midterm-3-blind-penetration-test:
+    track: Linux
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-1-eicar-triage:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-2-strings-static-analysis:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-3-ghidra-static-reversing:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-4-c2-pcap-wireshark:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-5-inetsim-c2-detection:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-6-email-attachment-analysis:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-1-7-embedded-js-worddoc-inetsim:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-2-1-pe-header-analysis:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-2-2-yara-fundamentals:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  malware-2-3-yara-incident-triage:
+    track: Malware
+    decision: opt_out
+    reason: 'Malware triage or analysis lab: graded by the flag and automated test steps; no non-flag
+      artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-0-1-ping-basics:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-0-2-dns-basics:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-0-3-name-or-network:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-1-1-packet-capture-analysis:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-1-1-port-scan-detection:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-1-2-http-traffic-analysis:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-1-2-log-correlation:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-1-3-dns-anomaly-detection:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-1-4-failed-login-analysis:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-1-firewall-fundamentals:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-2-device-topology-engine:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-2-firewall-policy-hardening:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-3-two-router-transit:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-4-firewall-service-path:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-5-multi-service-router:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-12-6-appliance-segment:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-2-1-ftp-credential-extraction:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-2-2-smtp-email-analysis:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-2-3-http-session-hijacking:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-2-4-dns-exfiltration:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-2-5-attack-chain-analysis:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  network-2-6-wstunnel-c2-tunneling:
+    track: Network
+    decision: opt_out
+    reason: 'Network analysis or configuration lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  osint-1-1-public-footprint:
+    track: OSINT
+    decision: opt_out
+    reason: 'Public-source exercise: graded by the flag and automated test steps; no non-flag artifact
+      is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  osint-2-3-responsive-leak:
+    track: OSINT
+    decision: opt_out
+    reason: 'Public-source exercise: graded by the flag and automated test steps; no non-flag artifact
+      is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  ot-1-2-modbus-setpoint-tampering:
+    track: OT
+    decision: opt_out
+    reason: 'OT protocol lab: graded by the flag and automated test steps; no non-flag artifact is currently
+      in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  ot-1-3-modbus-gateway-bypass:
+    track: OT
+    decision: opt_out
+    reason: 'OT protocol lab: graded by the flag and automated test steps; no non-flag artifact is currently
+      in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  ot-2-1-s7comm-register-access:
+    track: OT
+    decision: opt_out
+    reason: 'OT protocol lab: graded by the flag and automated test steps; no non-flag artifact is currently
+      in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-1-basic-directory-enumeration:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-2-technology-identification:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-3-http-methods-enumeration:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-4-header-analysis:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-5-subdomain-discovery:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-6-comprehensive-web-reconnaissance:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-7-directory-traversal:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-1-8-traversal-scavenger-hunt:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-1-api-inventory:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-10-modern-appsec-capstone:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-2-api-bola-bfla:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-3-graphql-security:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-4-jwt-security:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-5-oauth-abuse:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-6-devsecops-pipeline:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-7-container-security:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-8-kubernetes-security:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-11-9-supply-chain-integrity:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-2-1-basic-sql-injection-get:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-2-2-insecure-api-endpoints:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-2-3-command-injection:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-2-4-api-enumeration-gauntlet:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-2-5-filtered-injection:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-3-1-hidden-login-discovery:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-3-2-sql-injection-to-shell:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  web-3-3-full-web-to-root:
+    track: Web
+    decision: opt_out
+    reason: 'Hands-on exploitation or review lab: graded by the flag and automated test steps; no non-flag
+      report or artifact is currently in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-1-1-basic-port-scan:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-1-2-multiple-port-discovery:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-1-3-windows-service-version-detection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-1-4-windows-os-detection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-1-5-comprehensive-windows-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-10-1-network-enumeration-assessment:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-10-2-midterm-assessment:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-1-ad-domain-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-2-kerberoasting:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-3-asrep-spray:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-4-acl-dacl-abuse:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-5-delegation-abuse:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-6-adcs-abuse:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-7-dcsync-tickets:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-8-gpo-laps-defence:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-11-9-ad-capstone:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-1-smb-connection-test:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-10-ad-to-smb-scenario:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-2-smb-share-listing:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-3-smb-anonymous-share-access:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-4-smb-file-retrieval:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-5-smb-null-session-connection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-6-smb-null-session-share-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-7-smb-user-enumeration-via-null-session:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-8-smb-comprehensive-null-session-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-2-9-ad-fundamentals-basics:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-3-1-smb-manual-credential-test:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-3-2-smb-multiple-credential-testing:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-3-3-smb-single-user-brute-force:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-3-4-smb-username-enumeration-and-brute-force:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-3-5-smb-full-credential-attack:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-4-1-rdp-service-detection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-4-2-rdp-version-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-4-3-rdp-manual-connection-test:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-4-4-rdp-credential-guessing:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-4-5-rdp-brute-force-attack:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-4-6-rdp-session-access-and-flag-retrieval:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-5-1-winrm-service-detection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-5-2-winrm-version-and-configuration-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-5-3-winrm-manual-authentication:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-5-4-winrm-credential-brute-force:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-5-5-winrm-command-execution:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-5-6-winrm-file-retrieval:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-1-mssql-service-detection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-2-mssql-version-and-instance-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-3-mssql-manual-authentication:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-4-mssql-credential-brute-force:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-5-mssql-basic-query-execution:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-6-mssql-xp-cmdshell-activation:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-6-7-mssql-file-system-access-via-xp-cmdshell:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-7-1-ldap-service-detection:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-7-2-ldap-anonymous-bind-test:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-7-3-ldap-base-dn-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-7-4-ldap-user-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-7-5-ldap-group-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-7-6-ldap-comprehensive-enumeration:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-8-1-single-service-credential-discovery:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-8-2-cross-service-credential-reuse:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-8-3-multi-service-credential-reuse:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-8-4-credential-discovery-and-reuse-chain:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-8-5-cme-credential-reuse-automation:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-9-1-windows-network-assessment:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-9-2-multi-service-exploitation:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review
+  windows-9-3-complete-windows-penetration-test:
+    track: Windows
+    decision: opt_out
+    reason: 'Hands-on execution lab: the learning outcome is the target action verified by the flag and
+      automated test steps; no non-flag report or artifact is in its assessment criteria.'
+    review_status: reviewed
+    reviewed_at: '2026-12-23'
+    review_basis: assessment_criteria_review

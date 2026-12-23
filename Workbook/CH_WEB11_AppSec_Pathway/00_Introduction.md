@@ -7,7 +7,7 @@
     **Recommended next:** `SWSEC01` — Software Security Foundations
 <!-- END GENERATED CHAPTER POSITION -->
 
-Eleven exercises cover the modern application-security surface: API inventory, object and function authorization, GraphQL, JWT, OAuth, CI/CD, containers, Kubernetes, supply chain, ZAP baseline triage, and a capstone assessment.
+Twelve exercises cover the modern application-security surface: API inventory, object and function authorization, GraphQL, JWT, OAuth, CI/CD, containers, Kubernetes, kubelet API exposure, supply chain, ZAP baseline triage, and a capstone assessment.
 
 | Exercise | Focus | Time |
 |---|---|---:|
@@ -22,6 +22,7 @@ Eleven exercises cover the modern application-security surface: API inventory, o
 | W11.9 | Supply Chain and Artifact Integrity | 80 min |
 | W11.10 | Modern Application Security Capstone | 160 min |
 | W11.11 | ZAP Baseline Triage | 60 min |
+| W11.12 | Anonymous Kubelet API and Secret Exposure | 90 min |
 
 ## Rules
 

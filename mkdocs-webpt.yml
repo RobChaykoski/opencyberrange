@@ -102,6 +102,8 @@ nav:
     - "Exercise 3.1 -- Hidden Login Discovery": CH_WEB03_Advanced_Exploitation/01_Hidden_Login_Discovery.md
     - "Exercise 3.2 -- SQL Injection to Shell": CH_WEB03_Advanced_Exploitation/02_SQL_Injection_To_Shell.md
     - "Exercise 3.3 -- Full Web-to-Root": CH_WEB03_Advanced_Exploitation/03_Full_Web_To_Root.md
+    - "Exercise 3.4 -- Tracking Portal SQL Injection to Database RCE": CH_WEB03_Advanced_Exploitation/04_Postgres_Injection_To_RCE.md
+    - "Exercise 3.5 -- KYC Upload Filter Bypass to Web Shell": CH_WEB03_Advanced_Exploitation/05_Upload_Filter_Bypass_Webshell.md
   - "WEB11: Modern Application Security":
     - Introduction: CH_WEB11_AppSec_Pathway/00_Introduction.md
     - "Exercise W11.1 -- API Security Inventory": CH_WEB11_AppSec_Pathway/01_API_Inventory.md
@@ -114,6 +116,7 @@ nav:
     - "Exercise W11.8 -- Kubernetes Security": CH_WEB11_AppSec_Pathway/08_Kubernetes_Security.md
     - "Exercise W11.9 -- Supply Chain and Artifact Integrity": CH_WEB11_AppSec_Pathway/09_Supply_Chain_Integrity.md
     - "Exercise W11.11 -- ZAP Baseline Triage": CH_WEB11_AppSec_Pathway/11_ZAP_Baseline_Triage.md
+    - "Exercise W11.12 -- Anonymous Kubelet API and Secret Exposure": CH_WEB11_AppSec_Pathway/12_Kubelet_Anonymous_API.md
     - "Exercise W11.10 -- Modern Application Security Capstone": CH_WEB11_AppSec_Pathway/10_AppSec_Capstone.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

@@ -617,6 +617,7 @@ owner-only unless an explicit share or break-glass grant exists.
 | `GET` | `/api/lti/login` | Lti Login Get | Public |
 | `POST` | `/api/lti/login` | Lti Login Post | Public |
 | `GET` | `/api/modules/` | Get Modules Status | OAuth2PasswordBearer |
+| `GET` | `/api/navigation/constellation` | Navigation Constellation | OAuth2PasswordBearer |
 | `GET` | `/api/navigation/position` | Navigation Position | OAuth2PasswordBearer |
 | `GET` | `/api/navigation/route/{role_id}` | Navigation Route | OAuth2PasswordBearer |
 | `GET` | `/api/nice/components` | Nice Components | OAuth2PasswordBearer |
@@ -9438,6 +9439,18 @@ Return the installed NICE Framework version and component counts.
 - `200`: Successful Response
 
 ## Navigation
+
+### `GET /api/navigation/constellation`
+
+**Navigation Constellation**
+
+The Career GPS constellation graph for the opt-in 3D view.  Competencies are nodes clustered by domain; roles are placed at the centroid of their critical competencies. Fetched only when the learner opens the constellation so the position payload stays small.
+
+**Authentication:** OAuth2PasswordBearer
+
+**Responses**
+
+- `200`: Successful Response
 
 ### `GET /api/navigation/position`
 

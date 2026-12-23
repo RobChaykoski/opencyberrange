@@ -26,6 +26,8 @@ showing an invented figure.
 
 from __future__ import annotations
 
+import math
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -41,7 +43,7 @@ from app.services.learning_opportunities import (
 )
 from app.services.role_readiness import load_roles
 
-CONTRACT_VERSION = "1.1"
+CONTRACT_VERSION = "1.2"
 # A self-reported external credential gives bounded partial credit toward the
 # mapped competency. It stays below the Bronze held line (45), so it improves
 # overlap/position without claiming demonstrated platform evidence.
@@ -87,6 +89,37 @@ PIVOT_WEIGHTS = {
 
 # Fallback if the role file ever drops its level targets.
 DEFAULT_LEVEL_TARGETS = {"Bronze": 45, "Silver": 60, "Gold": 75}
+
+# Evidence-quality tiers describe how deeply a competency has been practised.
+# They are additive to the navigation contract: they never change overlap,
+# confidence, or distance. The ladder is:
+#   unseen      no evidence yet
+#   interest    only self-reported external credit, no platform evidence
+#   knowledge   quiz evidence only, no completed lab
+#   practical   at least one completed lab
+#   applied     at least one clean solve (no hints, first attempt) or an
+#               advanced/expert lab completion
+#   operational applied AND repeated (3+ completions) AND recent (within 30 days)
+EVIDENCE_TIERS = ("unseen", "interest", "knowledge", "practical", "applied", "operational")
+EVIDENCE_TIER_LABELS = {
+    "unseen": "No evidence yet",
+    "interest": "Interest only",
+    "knowledge": "Knowledge",
+    "practical": "Practical",
+    "applied": "Applied",
+    "operational": "Operational",
+}
+FRESHNESS_BANDS = (
+    (30, "current"),
+    (90, "aging"),
+    (10**9, "stale"),
+)
+FRESHNESS_LABELS = {
+    "unmeasured": "Not yet practised",
+    "current": "Current (within 30 days)",
+    "aging": "Aging (31-90 days)",
+    "stale": "Stale (over 90 days)",
+}
 
 NOTHING_LOST = (
     "Nothing is lost. Competencies the destination does not require are banked: "
@@ -168,6 +201,57 @@ def _territory(score, evidence: int) -> str:
     return "unknown"
 
 
+def _days_since(value: str | None, now: datetime | None = None) -> int | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    reference = now or datetime.now(timezone.utc)
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=timezone.utc)
+    if reference.tzinfo is None:
+        reference = reference.replace(tzinfo=timezone.utc)
+    return max(0, (reference - parsed).days)
+
+
+def freshness_for(value: str | None, now: datetime | None = None) -> dict:
+    """Recency of the last practice signal, as a band not a score."""
+    days = _days_since(value, now)
+    if days is None:
+        band = "unmeasured"
+    else:
+        band = next(label for ceiling, label in FRESHNESS_BANDS if days <= ceiling)
+    return {
+        "band": band,
+        "label": FRESHNESS_LABELS[band],
+        "days_since": days,
+        "basis": "Days since the most recent completion on this competency.",
+    }
+
+
+def evidence_tier_for(
+    *,
+    evidence: int,
+    knowledge: bool,
+    clean_solves: int,
+    advanced_labs: int,
+    recent: int,
+    external_credit: bool = False,
+) -> str:
+    """Classify depth of evidence without changing any score."""
+    if evidence <= 0:
+        if external_credit:
+            return "interest"
+        return "knowledge" if knowledge else "unseen"
+    if evidence >= 3 and recent >= 1 and (clean_solves >= 1 or advanced_labs >= 1):
+        return "operational"
+    if clean_solves >= 1 or advanced_labs >= 1:
+        return "applied"
+    return "practical"
+
+
 def _states(assessment: dict) -> dict[str, dict]:
     """Per-competency position: what is held, what is partial, what is absent."""
     states = {}
@@ -175,6 +259,18 @@ def _states(assessment: dict) -> dict[str, dict]:
         scored = competency.get("assessment") or {}
         score = scored.get("score")
         evidence = int(competency.get("evidence_count") or 0)
+        knowledge = any(
+            item.get("key") == "knowledge" and item.get("available")
+            for item in (scored.get("dimensions") or [])
+        )
+        tier = evidence_tier_for(
+            evidence=evidence,
+            knowledge=knowledge,
+            clean_solves=int(competency.get("clean_solves") or 0),
+            advanced_labs=int(competency.get("advanced_labs") or 0),
+            recent=int(competency.get("recent_count") or 0),
+        )
+        latest = competency.get("latest_evidence_at")
         states[competency_id] = {
             "id": competency_id,
             "name": competency.get("name") or competency_id,
@@ -186,6 +282,9 @@ def _states(assessment: dict) -> dict[str, dict]:
             "recent": int(competency.get("recent_count") or 0),
             "held": score is not None and float(score) >= HELD_THRESHOLD,
             "territory": _territory(score, evidence),
+            "tier": tier,
+            "freshness": freshness_for(latest),
+            "last_practised_at": latest,
         }
     return states
 
@@ -221,6 +320,8 @@ def apply_external_credentials(
             state["external_credential_applied"] = False
         state["held"] = state["score"] is not None and float(state["score"]) >= HELD_THRESHOLD
         state["territory"] = _territory(state["score"], int(state.get("evidence") or 0))
+        if state.get("tier") == "unseen":
+            state["tier"] = "interest"
     return adjusted
 
 
@@ -348,6 +449,8 @@ def route_for(states: dict[str, dict], role: dict, weekly_hours: float) -> dict:
                 "domain": state.get("domain"),
                 "have_percent": state.get("score"),
                 "held": bool(state.get("held")),
+                "evidence_tier": state.get("tier"),
+                "freshness": (state.get("freshness") or {}).get("band"),
                 "labs": labs,
                 "minutes": cost,
                 "external_credentials": state.get("external_credentials") or [],
@@ -705,6 +808,12 @@ def build_navigation(
         territory_counts[state["territory"]] = (
             territory_counts.get(state["territory"], 0) + 1
         )
+    tier_counts = {tier: 0 for tier in EVIDENCE_TIERS}
+    freshness_counts = {label: 0 for label in FRESHNESS_LABELS}
+    for state in states.values():
+        tier_counts[state.get("tier") or "unseen"] += 1
+        freshness = state.get("freshness") or {}
+        freshness_counts[freshness.get("band") or "unmeasured"] += 1
 
     return {
         "contract_version": CONTRACT_VERSION,
@@ -726,6 +835,17 @@ def build_navigation(
             ),
             "held_count": len(held_rows),
             "territory": territory_counts,
+            "evidence_depth": {
+                "tiers": tier_counts,
+                "tier_labels": EVIDENCE_TIER_LABELS,
+                "freshness": freshness_counts,
+                "freshness_labels": FRESHNESS_LABELS,
+                "note": (
+                    "Tiers describe how deeply a competency has been practised. "
+                    "They are additive context and do not change overlap, "
+                    "confidence, or distance."
+                ),
+            },
             "held": [
                 {
                     "id": state["id"],
@@ -735,6 +855,9 @@ def build_navigation(
                     "level": state["level"],
                     "evidence": state["evidence"],
                     "territory": state["territory"],
+                    "evidence_tier": state.get("tier"),
+                    "freshness": (state.get("freshness") or {}).get("band"),
+                    "last_practised_at": state.get("last_practised_at"),
                 }
                 for state in held_rows
             ],
@@ -765,10 +888,159 @@ def build_navigation(
                 "A distance is withheld below five pieces of evidence, so a new "
                 "learner is not given a fabricated starting percentage."
             ),
+            "evidence_tiers": (
+                "Evidence tiers are unseen, interest, knowledge, practical, "
+                "applied, and operational. Freshness is current, aging, stale, "
+                "or unmeasured. Both are additive readings."
+            ),
         },
         "disclaimer": (
             "The GPS is a navigation aid built from curriculum evidence. It is "
             "not a grade, a ranking, a hiring signal, or a prediction of "
             "employment."
+        ),
+    }
+
+
+def _domain_centres(domains: list[str]) -> dict[str, tuple[float, float, float]]:
+    """Place each domain on a deterministic sphere in 3D space."""
+    total = max(1, len(domains))
+    centres: dict[str, tuple[float, float, float]] = {}
+    for index, domain in enumerate(domains):
+        theta = 2.0 * math.pi * index / total
+        phi = math.pi * (0.5 + 0.35 * math.sin(index * 1.7 + 0.3))
+        radius = 95.0
+        centres[domain] = (
+            round(radius * math.sin(phi) * math.cos(theta), 2),
+            round(radius * math.cos(phi), 2),
+            round(radius * math.sin(phi) * math.sin(theta), 2),
+        )
+    return centres
+
+
+def build_constellation(
+    db: Session,
+    user: User,
+    *,
+    assessment: dict | None = None,
+) -> dict:
+    """Return the Career GPS constellation graph for the 3D opt-in view.
+
+    Competencies are nodes clustered by domain; roles are placed at the
+    centroid of their critical competencies. Coordinates are deterministic and
+    descriptive: they are a navigation view, not a measurement.
+    """
+    assessment = assessment or build_competency_assessment_profile(db, user)
+    platform_states = _states(assessment)
+    external_credentials = credentials_for_user(db, user.id)
+    states = apply_external_credentials(platform_states, external_credentials)
+    roles = load_roles().get("pathways", [])
+
+    domains = [
+        domain.get("id")
+        for domain in assessment.get("domains", [])
+        if domain.get("id")
+    ]
+    centres = _domain_centres(domains)
+    by_domain: dict[str, list[str]] = {}
+    for competency_id, state in states.items():
+        by_domain.setdefault(state.get("domain") or "", []).append(competency_id)
+
+    nodes: list[dict] = []
+    positions: dict[str, tuple[float, float, float]] = {}
+    golden_angle = math.pi * (3.0 - math.sqrt(5.0))
+    for domain, competency_ids in sorted(by_domain.items()):
+        centre = centres.get(domain, (0.0, 0.0, 0.0))
+        count = max(1, len(competency_ids))
+        for index, competency_id in enumerate(sorted(competency_ids)):
+            state = states[competency_id]
+            # Golden-angle spiral around the domain centre keeps nodes inside
+            # a readable shell and reproduces identically on every request.
+            shell = 14.0 + 26.0 * ((index + 1) / count) ** 0.5
+            y = 1.0 - (2.0 * (index + 0.5) / count)
+            radial = math.sqrt(max(0.0, 1.0 - min(1.0, y * y)))
+            angle = golden_angle * index
+            x = centre[0] + shell * radial * math.cos(angle)
+            yy = centre[1] + shell * y
+            z = centre[2] + shell * radial * math.sin(angle)
+            positions[competency_id] = (round(x, 2), round(yy, 2), round(z, 2))
+            nodes.append(
+                {
+                    "id": competency_id,
+                    "name": state["name"],
+                    "domain": state.get("domain"),
+                    "domain_label": state.get("domain_label"),
+                    "score": state.get("score"),
+                    "evidence": state.get("evidence"),
+                    "held": bool(state.get("held")),
+                    "territory": state.get("territory"),
+                    "evidence_tier": state.get("tier"),
+                    "freshness": (state.get("freshness") or {}).get("band"),
+                    "x": positions[competency_id][0],
+                    "y": positions[competency_id][1],
+                    "z": positions[competency_id][2],
+                }
+            )
+
+    role_rows: list[dict] = []
+    edges: list[dict] = []
+    for role in roles:
+        required = list(role.get("critical_competencies") or [])
+        points = [positions[cid] for cid in required if cid in positions]
+        if points:
+            cx = sum(point[0] for point in points) / len(points)
+            cy = sum(point[1] for point in points) / len(points)
+            cz = sum(point[2] for point in points) / len(points)
+            scale = 1.12
+            coords = (round(cx * scale, 2), round(cy * scale, 2), round(cz * scale, 2))
+        else:
+            coords = (0.0, 0.0, 0.0)
+        entry = _role_entry(states, role, confidence_for(sum(s["evidence"] for s in states.values())))
+        role_rows.append(
+            {
+                "id": role["id"],
+                "title": role["title"],
+                "family": role.get("family"),
+                "flagship": bool(role.get("flagship")),
+                "required": required,
+                "distance_percent": entry["distance"]["percent"],
+                "overlap_percent": entry["overlap_percent"],
+                "x": coords[0],
+                "y": coords[1],
+                "z": coords[2],
+            }
+        )
+        for competency_id in required:
+            if competency_id in positions:
+                edges.append({"role_id": role["id"], "competency_id": competency_id})
+
+    tier_counts = {tier: 0 for tier in EVIDENCE_TIERS}
+    for state in states.values():
+        tier_counts[state.get("tier") or "unseen"] += 1
+    return {
+        "contract_version": CONTRACT_VERSION,
+        "view": "constellation",
+        "nodes": nodes,
+        "roles": role_rows,
+        "edges": edges,
+        "summary": {
+            "competencies": len(nodes),
+            "with_evidence": sum(1 for node in nodes if (node["evidence"] or 0) > 0),
+            "roles": len(role_rows),
+            "edges": len(edges),
+            "tiers": tier_counts,
+        },
+        "legend": {
+            "territory": {
+                "known": "demonstrated and repeated",
+                "adjacent": "some evidence, claim is thin",
+                "unknown": "nothing demonstrated yet",
+            },
+            "tiers": EVIDENCE_TIER_LABELS,
+        },
+        "disclaimer": (
+            "The constellation is a navigation aid built from curriculum "
+            "evidence. Coordinates are descriptive, not a measurement, grade, "
+            "ranking, or prediction."
         ),
     }

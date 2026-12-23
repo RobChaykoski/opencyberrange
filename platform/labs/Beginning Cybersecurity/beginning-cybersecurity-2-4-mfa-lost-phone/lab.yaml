@@ -17,6 +17,7 @@ assessment_criteria:
   - Submit the correct flag.
   - Pass every automated test step in the lab manifest.
   - Name the recovery weakness and rank at least two stronger recovery options.
+analyst_finding_required: true
 learning_concepts:
   - multifactor authentication
   - account recovery design

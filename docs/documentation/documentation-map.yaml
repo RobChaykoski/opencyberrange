@@ -616,6 +616,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/ARTEX-DETECTION-COVERAGE.md
+  title: 'ARTEX detection report: lab coverage and gap closure'
+  group: curriculum
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/ATTACK-NAVIGATOR.md
   title: MITRE ATT&CK Navigator tool
   group: curriculum
@@ -2493,6 +2518,31 @@ documents:
     retention: R2
 - path: docs/EVIDENCE-ENGINE.md
   title: Evidence Engine
+  group: curriculum
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/EVIDENCE-NOTEBOOK-COVERAGE.md
+  title: Evidence notebook opt-in and opt-out coverage
   group: curriculum
   doc_type: reference
   audience:

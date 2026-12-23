@@ -23,6 +23,8 @@ function payload(overrides = {}) {
         score: 47,
         band: 'practitioner',
         evidence_count: 12,
+        evidence_tier: 'operational',
+        freshness: { band: 'current', label: 'Current (within 30 days)', days_since: 4 },
         last_practised_at: '2026-10-29T06:49:50Z',
         formula_version: 'evidence-2026.1',
       },
@@ -110,6 +112,8 @@ describe('CyberDnaV3Panel', () => {
     expect(wrapper.text()).toContain('SOC Analyst')
     expect(wrapper.text()).toContain('20 critical competencies with evidence')
     expect(wrapper.text()).toContain('Investigative Queries')
+    expect(wrapper.text()).toContain('Operational')
+    expect(wrapper.text()).toContain('Current (within 30 days)')
     expect(wrapper.text()).toContain('Voluntary interest')
     expect(wrapper.text()).toContain('Network Analysis')
     expect(wrapper.text()).toContain('381')

@@ -1,6 +1,6 @@
 # API capabilities
 
-Generated from the live FastAPI application on 2026-12-23T03:09:05+00:00.
+Generated from the live FastAPI application on 2026-12-23T20:50:10+00:00.
 
 | Item | Value |
 |---|---|
@@ -9,9 +9,9 @@ Generated from the live FastAPI application on 2026-12-23T03:09:05+00:00.
 | OpenAPI version | `3.1.0` |
 | API title | SWOCTS Cyber Range |
 | API version | `5.65.87` |
-| Paths | 555 |
-| Operations | 623 |
-| Methods | DELETE 39, GET 325, PATCH 7, POST 217, PUT 35 |
+| Paths | 556 |
+| Operations | 624 |
+| Methods | DELETE 39, GET 326, PATCH 7, POST 217, PUT 35 |
 
 The machine-readable contract is [`openapi.json`](openapi.json). It follows the
 OpenAPI specification and can be imported into Swagger UI, Redoc, Postman,
@@ -714,6 +714,7 @@ share with an integrator.
 
 | Method | Path | Summary | Security |
 |---|---|---|---|
+| GET | `/api/navigation/constellation` | Navigation Constellation | OAuth2PasswordBearer |
 | GET | `/api/navigation/position` | Navigation Position | OAuth2PasswordBearer |
 | GET | `/api/navigation/route/{role_id}` | Navigation Route | OAuth2PasswordBearer |
 
@@ -1535,6 +1536,7 @@ the application and are documented here for completeness.
 | GET | /api/lti/login | Lti Login Get | public / none |
 | POST | /api/lti/login | Lti Login Post | public / none |
 | GET | /api/modules/ | Get Modules Status | OAuth2PasswordBearer |
+| GET | /api/navigation/constellation | Navigation Constellation | OAuth2PasswordBearer |
 | GET | /api/navigation/position | Navigation Position | OAuth2PasswordBearer |
 | GET | /api/navigation/route/{role_id} | Navigation Route | OAuth2PasswordBearer |
 | GET | /api/nice/components | Nice Components | OAuth2PasswordBearer |

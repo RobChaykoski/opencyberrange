@@ -192,7 +192,21 @@ Saturating by design. Examples: `E=1 → 22`, `E=2 → 39`, `E=4 → 63`,
 | 65–84 | Specialist | Applied under friction with evidence |
 | 85–99 | Lead | Repeated, varied, current evidence |
 
-Every score carries `evidence_count` and `last_practised_at`.
+Every score carries `evidence_count`, `recent_count`, `clean_count`,
+`advanced_count`, `last_practised_at`, an `evidence_tier`, and a `freshness`
+band:
+
+- **Evidence tier** (depth ladder): `unseen`, `interest`, `knowledge`,
+  `practical`, `applied`, `operational`. A small number of completions with a
+  clean solve is `applied`; three or more completions with a clean or advanced
+  solve and recent practice is `operational`.
+- **Freshness** (recency band): `current` (≤30 days), `aging` (31–90 days),
+  `stale` (>90 days), or `unmeasured`.
+
+The aggregate `/v3/dna` payload includes the tier and freshness counts in
+`evidence_summary`, and the learner panel shows the tier and freshness on each
+competency row. Tiers and freshness are additive descriptors and do not change
+the competency score.
 
 ### 6.2 Behavior profile
 

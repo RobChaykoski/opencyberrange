@@ -19,7 +19,7 @@
       "sha256": "8d522de85e90558736466641b7db443b495b391360ba0a3a25524bef02be205c"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "78f39400b3b4d8f1799b173c02fc9e403f48bd1b3e1c25bb8aaf7400188dce76"
+      "sha256": "d275dbd038491721750a912470b5f5e305b0b0ab1f68d16fc71f2526b190c43e"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -448,7 +448,7 @@
       "sha256": "db67f7054e44cc9491b8e0de97040026d55cc904e89265850e32f42c3631ba9e"
     },
     "platform/backend/app/cyber_dna/service.py": {
-      "sha256": "01fb220ec5785b4ed0baa128c87d3a8d5ab554e7bc64b2a0d9829008a6559407"
+      "sha256": "b352b711a09bd7a011d4d8f943223c725a90ea0b2d1696e00579785f3a46f0f0"
     },
     "platform/backend/app/cyber_dna/taxonomy.py": {
       "sha256": "7b2701c357542e2a24dd028a1f44a784902666d83e43e57b9fcb5c11b35c5731"
@@ -610,7 +610,7 @@
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "7932164066dcbaa6c20567dd592402d2e668b38ec4d375bd83c444ebce2b37fc"
+      "sha256": "f59ee8f469163a5ac19d5c94cecbef8f2677b75f0f0440e650decac3f9ef0070"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
       "sha256": "4aadffab7b6cf192dd33fb3e9eedef6063db5c621c58da1810621ff797f0e83a"
@@ -717,6 +717,9 @@
     "platform/backend/app/data/dfir-pathway.yaml": {
       "sha256": "da3aafd608df8701f6f46f692b0f71a2f04a97878e0f9c72a1146eb6453b40dc"
     },
+    "platform/backend/app/data/evidence-notebook-opt-outs.yaml": {
+      "sha256": "cf7283a3e7747eabdaf7575d4a4b5650787ba88a708169c326dc2d14bd1aeb21"
+    },
     "platform/backend/app/data/exam-labs.yaml": {
       "sha256": "6d8ee7b0634d50e7f7cc6dd062d87e1037eea058d2417a129811affa242ea61e"
     },
@@ -736,7 +739,7 @@
       "sha256": "ce04dde4b6218e9a2635bc2885767d0ecce2f19c3b47803c50ac7cdd8ab4d081"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "89c9d1e44b98bc1c3ec7bc87cd0a6788ef09567618e60f83eb99cdd0f2c08bd9"
+      "sha256": "e3980cd89dfe507c86033d013069b3a36c3cfc56eb35f5c6b2ce25967303bcab"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
@@ -751,7 +754,7 @@
       "sha256": "a89c04cfad035e478fd05249a7e6bcd8cfd3b6d5ecb5eb20403982dd2ba81dd2"
     },
     "platform/backend/app/data/nice/lab-mappings.yaml": {
-      "sha256": "c5274946e4fd3808f12d21c90d3b99e5b50f265610e9d2565ce35ee2efdcfd1b"
+      "sha256": "9fb7f30773a255caf17a630d18da7dbffbe580724e4435788b7fb9d5b93295a6"
     },
     "platform/backend/app/data/nice/nice-v2.2.0.json.gz": {
       "sha256": "462e45859d788197344f6321e9995a2c2e16508e7aa41f03ad26d262b388b41f"
@@ -760,7 +763,7 @@
       "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
     },
     "platform/backend/app/data/opengrc-training-map.json": {
-      "sha256": "e2f37be48d8ff31e4deebc0670504f5740c2e7abdc9fbb0d6fad78f33443131e"
+      "sha256": "6173ebabd4f00424a467c6c034af236e2acddcf6bf3e1d94c08de656186180ee"
     },
     "platform/backend/app/data/owasp-security-baseline.yaml": {
       "sha256": "a67628fe072235c02aeecb19b468f5c71fd4e5d66163f6a3a2c4c3c19caa3fc4"
@@ -784,7 +787,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "16c85afedafbbf47297b56d0888157878134ddb8d4b895d0cb668273068b47d9"
+      "sha256": "5466eda01701980ba0f2b9c1d0798cb41f821fee47d03486bcb129a43910146d"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1009,7 +1012,7 @@
       "sha256": "5dfb81ab0c4f9821cdecd10bfae428777cf006c3953c094c48a1b1d6c4a81cbb"
     },
     "platform/backend/app/routers/navigation.py": {
-      "sha256": "7a40f5277be266becb08c02f8cad26ac162f863cfe307e1cdbb95b507cc1ab48"
+      "sha256": "65f30109b5cd3c4616259ea52f62c199528c92910019f2e4d1130e7cd0d7d810"
     },
     "platform/backend/app/routers/nice.py": {
       "sha256": "5c1cb6aaefdc66fcd6e8a61fbc3490c727101209b3c678287a106e2cac3376b9"
@@ -1507,7 +1510,7 @@
       "sha256": "bde5c3a6a27d91a0350fec5d1c9d24699f5c03afdb2e1b97bcad2c0eaa3d9173"
     },
     "platform/backend/app/services/navigation.py": {
-      "sha256": "e499aabb27b95a57d03e16f30a6536803047ad85e547cae6db27b6105bc76c72"
+      "sha256": "1a29f1aa76fb47a3124509b1a3229e8ebd6cd023936568eb2365c2d0261ac734"
     },
     "platform/backend/app/services/network_access.py": {
       "sha256": "efbb8e60875b480e4708dda40dbf28a7e8c16ee9e15b021defecf17198c5aa25"
@@ -1770,6 +1773,9 @@
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
     },
+    "platform/frontend/src/api/schema.d.ts": {
+      "sha256": "b00cbec3e18e60e55822cc464c4d3480bbc1d92d0bae20ca61a314f8d42a5973"
+    },
     "platform/frontend/src/components/AchievementMedallion.vue": {
       "sha256": "f4744215dec5e850dd1710028cd92d37fa85bc270c48229969f6b1cb21beec0d"
     },
@@ -1840,7 +1846,10 @@
       "sha256": "d4f8a5ac95dc3b7262b3d36e1dae8d54e1e8bcb09d559e09301fda53f9a0a79b"
     },
     "platform/frontend/src/components/CareerGpsCharts.vue": {
-      "sha256": "79c1b3547aa6b1c59a8078797868d1c7ee18617c2b181ee6f67790576037edfd"
+      "sha256": "077d2a5691832c1be3a3ea120f87bb4410c0c1ffe5224826a2541752508e3e2d"
+    },
+    "platform/frontend/src/components/CareerGpsConstellation.vue": {
+      "sha256": "3ad3053c98627d72ce0eb0313f3b26b4e7f2386be3031a5ca021800b831730d4"
     },
     "platform/frontend/src/components/CommandPalette.vue": {
       "sha256": "de1321b7427bf8925a30f563799e1fc90dbbb7cdab6aef5895cd7d6751774937"
@@ -1891,7 +1900,7 @@
       "sha256": "eab6c9187461146d734c6f797dd719977702213cec782980b9f9221c20b34144"
     },
     "platform/frontend/src/components/CyberDnaV3Panel.vue": {
-      "sha256": "fd71ca9cf8e550ff2aa2a5e74f4937bd2b4ec2cc2fac1d19438ce86c60306dce"
+      "sha256": "32cdc9b6f4472f4dba2f7a95102162d0b5a2dc54c6e1bd0a223d4aa1842ced92"
     },
     "platform/frontend/src/components/DiscoverIcon.vue": {
       "sha256": "9b69d50bb30cf02593aa75fd3b46458ee696e80b78b82f46da3cc24f4b7ee6de"
@@ -2110,7 +2119,10 @@
       "sha256": "ef212034317974f0652d03ad2b9cd24be1e72f4226b602c4874f5073145a8284"
     },
     "platform/frontend/src/components/__tests__/CareerGpsCharts.test.js": {
-      "sha256": "576b27c578fc251d1e075a933289bc89c0ebcd7bd5f54c1b6238da5557511d36"
+      "sha256": "194a2ebb331334144f2d4220364c016abae8afee5ea6838961faabe265d1d131"
+    },
+    "platform/frontend/src/components/__tests__/CareerGpsConstellation.test.js": {
+      "sha256": "55973a69c0d62007564ddae395886064be9e4a7b15404a495d103ac20f4f2dea"
     },
     "platform/frontend/src/components/__tests__/CommandPalette.test.js": {
       "sha256": "96706bcebd1b26b6d145e9c50dd2c590cf4667df68b785d0a7e899e72ed4605b"
@@ -2131,7 +2143,7 @@
       "sha256": "9e89400269fdd8f3ccbccd8fd2964de5fcc51c4708c9d714caed32be9126d221"
     },
     "platform/frontend/src/components/__tests__/CyberDnaV3Panel.test.js": {
-      "sha256": "d8f840f1eb9d9745b4e226b5c61ba1b6b25ca2c3a3edee4f5911317e7d827355"
+      "sha256": "543cc63dbe369ead5f3a9e03042bc57b224cdd36b23e2bcb995c90fa7e9ae8b8"
     },
     "platform/frontend/src/components/__tests__/EChart.test.js": {
       "sha256": "f1953ef7b631000390a0e0f23af510f4ff2b47bd82744cc7fa7961fb8d4fef5e"
@@ -3005,7 +3017,7 @@
       ]
     },
     "beginning-cybersecurity-1-3-cyberchef-base64-basics": {
-      "content_hash": "ee43287f913fe3d639d1eb8ef30481134b8158a9dc773a55d73bddee6235ed5b",
+      "content_hash": "698b6b55a9832e6e118da1c9fb25a56933dfb970e96e630c9a905c568ecce158",
       "services": [
         "portal"
       ]
@@ -3059,7 +3071,7 @@
       ]
     },
     "beginning-cybersecurity-2-4-mfa-lost-phone": {
-      "content_hash": "40b9910507791ee406b84b7455815ba6edc12ab8eed227a1e7d9a1a0199217e6",
+      "content_hash": "2440d5b08e0178f85a788fc34f85dc1bedd158104f426a3b93c7e85c3e56085e",
       "services": [
         "portal"
       ]
@@ -3089,7 +3101,7 @@
       ]
     },
     "beginning-cybersecurity-4-1-devfest-community-portal": {
-      "content_hash": "691c2912ef761511ba78aa75a520866a24e83e87a5ab953695fbc1468e0c473e",
+      "content_hash": "c5e6f13fd1bc7f5e02de82127553e6429ba9f91b572bcddc361142a40dba5f25",
       "services": [
         "portal"
       ]
@@ -3131,21 +3143,33 @@
       ]
     },
     "identity-1-2-oauth-oidc-sso": {
-      "content_hash": "c5d1407223dcdfc16edc0076d182ae29f7f8d9505d058d3ac4402a3c4f154ed9",
+      "content_hash": "3657682872f83eafc2312769841f956a3080938363bd6ea913554981b256f42f",
       "services": [
         "portal"
       ]
     },
     "identity-1-3-nhi-oauth-abuse": {
-      "content_hash": "12ae13adacef8aef5e579dc8bb2e9d88b3e8ef3dfe5bbd9be1db4cb7e191b773",
+      "content_hash": "95e4b1d4abd3cd7622e91fa68ce62de9e46b7ffef958fa3d7700c4bbef1f0ae9",
       "services": [
         "nhi"
       ]
     },
     "identity-2-1-identity-lifecycle": {
-      "content_hash": "f1bb2ea648ce5434edc17e6a0104924ce094a6aa4892b421f50297792a0e576b",
+      "content_hash": "887ac764ac3601ede5a592501d602d3468606f8cb9a7646a248829fb4d745e0a",
       "services": [
         "portal"
+      ]
+    },
+    "identity-2-2-managed-identity-to-runcommand": {
+      "content_hash": "b83dd5feedb106dc833cc97034f4584b4832827b48eb342cbb794304d6ba18c7",
+      "services": [
+        "cloud"
+      ]
+    },
+    "identity-2-3-entra-app-secrets-pim": {
+      "content_hash": "015ea5a1d1958a20dcaec0acb4c8a5733cc55c92b20d16be465ccb0df1d63751",
+      "services": [
+        "entra"
       ]
     },
     "linux-1-1-ssh-service-detection": {
@@ -3670,7 +3694,7 @@
       ]
     },
     "osint-2-4-public-profile": {
-      "content_hash": "8def309e987ec4093c14f5c580d76e65049e876db76ea3c1bb38e5fc6b7bb1b0",
+      "content_hash": "2878d20c2bb08ce6ec40be1d7cdeb46982e1b081f53cb3c10accec1d34adb678",
       "services": [
         "intranet"
       ]
@@ -3682,7 +3706,7 @@
       ]
     },
     "osint-3-1-noise-in-the-nest": {
-      "content_hash": "816be308f8c6246c7daf78d0e602282a5284542c90857fe9ce2cd8ebacbec161",
+      "content_hash": "dec45901dccf5ebdfd77755f1b216774355a5e3722e7ca622ee968dd32add5bc",
       "services": [
         "canary",
         "portal"
@@ -3824,6 +3848,12 @@
         "webapp"
       ]
     },
+    "web-11-12-kubelet-anonymous-api": {
+      "content_hash": "810b5e192baa171804a517acd65bc271145b2cd237434f2260f21dc7b39cc945",
+      "services": [
+        "kubelet"
+      ]
+    },
     "web-11-2-api-bola-bfla": {
       "content_hash": "df5dd69a2e15fa3332a8205aa6fd1dd971ac80669390e6b69a2ee50732d92df9",
       "services": [
@@ -3932,6 +3962,18 @@
         "webapp"
       ]
     },
+    "web-3-4-postgres-injection-to-rce": {
+      "content_hash": "66b3824ea56cb75d35f5e40aa7cb722763e822a3769ad20d5fc20188f90bd827",
+      "services": [
+        "webapp"
+      ]
+    },
+    "web-3-5-webshell-upload-filter-bypass": {
+      "content_hash": "531351b5fcd1221596e08751f24dac23703cf34d3b7648463f13a1e7950f348f",
+      "services": [
+        "webapp"
+      ]
+    },
     "windows-1-1-basic-port-scan": {
       "content_hash": "3000ec2337af6bc8b5cad707f3ee941e3327d1b93e17fe05d91b23a348341cf2",
       "services": [
@@ -3983,6 +4025,12 @@
       "content_hash": "a5ef5b3157f511bdbdead6022142e964f4fdf49545710c7e93b48a075c0ddeee",
       "services": [
         "ldap"
+      ]
+    },
+    "windows-11-10-host-evasion-detection": {
+      "content_hash": "bd8c3e9b427f944330ed4c442e2d2a5335edf23af354899d8b858a8a26cf534b",
+      "services": [
+        "telemetry"
       ]
     },
     "windows-11-2-kerberoasting": {

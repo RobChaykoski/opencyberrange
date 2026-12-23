@@ -15,15 +15,15 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 |---|---|---|---|---|---:|---|---|---|---|---|
 | `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 18 | 7h 00m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 22 | 19h 45m | RangeBox with terminal, browser, and network lab targets | `webpt` | Network Defender; SOC Analyst; Network Engineer | published |
-| `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 28 | 38h 35m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
+| `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 31 | 42h 20m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | RangeBox with browser and software-security lab targets | `malware` | Secure Developer; Application Security Engineer; Penetration Tester | published |
 | `malware` | Malware Analysis | Intermediate learners with networking and forensic evidence experience. | intermediate | NET02, FOR01 | 10 | 7h 25m | RangeBox with terminal and isolated malware-analysis targets | `forensics` | Malware Analyst; Incident Responder; Threat Intelligence Analyst | published |
 | `forensics` | Digital Forensics | Intermediate learners who want to investigate memory, disk, endpoint, email, browser, and network evidence. | intermediate | NET02 | 5 | 4h 35m | RangeBox with forensic evidence images, PCAPs, and the synthetic DFIR evidence pack | `osint` | Digital Forensics Examiner; Incident Responder; Threat Intelligence Analyst | published |
 | `osint` | OSINT | Adult learners who want public-source investigation skills; Beginners are not assigned the live extensions. | beginner | NET00 | 10 | 5h 35m | Browser and RangeBox; offline mirrors, with optional read-only adult extensions | `identity` | OSINT Analyst; Threat Intelligence Analyst; Investigator | published |
-| `identity` | Identity & Access | Intermediate learners interested in authentication, federation, and account lifecycle. | intermediate | NET00 | 39 | 75h 10m | RangeBox with browser and identity lab targets; Keycloak, Authentik, and OpenIAM containers or VMs | `forensics` | IAM Analyst; SOC Analyst; Identity Engineer | published |
+| `identity` | Identity & Access | Intermediate learners interested in authentication, federation, and account lifecycle. | intermediate | NET00 | 41 | 77h 45m | RangeBox with browser and identity lab targets; Keycloak, Authentik, and OpenIAM containers or VMs | `forensics` | IAM Analyst; SOC Analyst; Identity Engineer | published |
 | `ot` | OT/ICS Security | Intermediate learners interested in industrial control systems and Modbus. | intermediate | NET00 | 4 | 3h 00m | RangeBox with terminal and Modbus lab target | `ai` | OT Security Analyst; ICS Engineer; SOC Analyst | published |
 | `ai` | AI Hacking | Intermediate learners exploring prompt injection, policy bypass, and AI-assisted security. | intermediate | WEB02 | 5 | 4h 15m | RangeBox with browser and mock AI lab target | `winpt` | AI Security Analyst; Red Team Operator; Secure AI Developer | published |
-| `winpt` | Windows Penetration Testing | Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience. | intermediate | BEG04, NET00 | 62 | 118h 55m | RangeBox with terminal, browser, and Windows lab targets | `linpt` | Penetration Tester; Red Team Operator; SOC Analyst | published |
+| `winpt` | Windows Penetration Testing | Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience. | intermediate | BEG04, NET00 | 63 | 120h 20m | RangeBox with terminal, browser, and Windows lab targets | `linpt` | Penetration Tester; Red Team Operator; SOC Analyst | published |
 | `linpt` | Linux Fundamentals | Intermediate learners building Linux enumeration, SSH access, privilege escalation, and detection skills. | intermediate | WIN09 | 30 | 38h 45m | RangeBox with terminal and Linux lab targets | `webpt` | Penetration Tester; Linux Administrator; Incident Responder | published |
 | `msfpt` | Metasploit Operations | Learners who have completed the beginner pathway or have equivalent Linux and network service experience. | intermediate | LIN01, NET00 | 8 | 13h 15m | RangeBox with terminal, Kali tools, and a KVM-capable isolated Metasploitable 2 target | `soc` | Penetration Tester; Red Team Operator; SOC Analyst | published |
 | `vm` | Vulnerability Management | Learners moving from exploitation into defensive exposure management, asset ownership, and remediation. | intermediate | BEG04, NET00 | 33 | 68h 00m | RangeBox with Linux and Windows targets, OpenVAS/Greenbone, and a synthetic asset inventory | `soc` | Vulnerability Management Analyst; Security Analyst; Risk Analyst; Patch Manager | planned |
@@ -49,8 +49,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `WEB01B` | Advanced Recon and Traversal | `CH_WEB01B_Advanced_Recon` | intermediate | WEB01 | 2 | 1h 15m | `WEB02` | published |
 | `WEB02` | SQL Injection and Web Exploitation | `CH_WEB02_Web_Exploitation` | intermediate | WEB01B | 1 | 2h 00m | `WEB02B` | published |
 | `WEB02B` | API and Injection | `CH_WEB02B_API_And_Injection` | intermediate | WEB02 | 4 | 2h 50m | `WEB03` | published |
-| `WEB03` | Advanced Web Exploitation | `CH_WEB03_Advanced_Exploitation` | intermediate | WEB02B | 3 | 3h 30m | `WEB11` | published |
-| `WEB11` | Modern Application Security | `CH_WEB11_AppSec_Pathway` | intermediate | WEB02 | 11 | 17h 00m | `SWSEC01` | published |
+| `WEB03` | Advanced Web Exploitation | `CH_WEB03_Advanced_Exploitation` | intermediate | WEB02B | 5 | 5h 45m | `WEB11` | published |
+| `WEB11` | Modern Application Security | `CH_WEB11_AppSec_Pathway` | intermediate | WEB02 | 12 | 18h 30m | `SWSEC01` | published |
 | `SWSEC01` | Software Security Foundations | `CH_SWSEC_Software_Security` | intermediate | WEB02 | 2 | 30m | `SWSEC02` | published |
 | `SWSEC02` | API Testing with Karate | `CH_SWSEC_Karate_API_Testing` | intermediate | SWSEC01 | 4 | 2h 25m | `MAL01` | published |
 | `MAL01` | Malware Fundamentals | `CH_MAL01_Malware_Fundamentals` | intermediate | NET02 | 7 | 5h 25m | `MAL02` | published |
@@ -63,7 +63,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `OSINT01` | OSINT Foundations | `CH_OSINT01_OSINT_Foundations` | beginner | NET00 | 6 | 3h 40m | `IAM01` | published |
 | `OSINT02` | Mobile OSINT | `CH_OSINT02_Mobile_OSINT` | beginner | OSINT01 | 3 | 1h 10m | `OSINT03` | published |
 | `OSINT03` | Canary Tokens and Deception | `CH_OSINT03_Canary_And_Deception` | intermediate | OSINT02 | 1 | 45m | `IAM01` | published |
-| `IAM01` | Identity and Access Foundations | `CH_IAM01_Identity_And_Access` | intermediate | NET00 | 4 | 3h 10m | `IAM02` | published |
+| `IAM01` | Identity and Access Foundations | `CH_IAM01_Identity_And_Access` | intermediate | NET00 | 6 | 5h 45m | `IAM02` | published |
 | `IAM02` | Active Directory and Kerberos | `CH_IAM02_Active_Directory_Kerberos` | intermediate | IAM01 | 6 | 12h 00m | `IAM03` | planned |
 | `IAM03` | Entra ID and Hybrid Identity | `CH_IAM03_Entra_ID_Hybrid` | intermediate | IAM02 | 4 | 8h 00m | `IAM04` | planned |
 | `IAM04` | Keycloak and OIDC | `CH_IAM04_Keycloak_OIDC` | intermediate | IAM02 | 5 | 10h 00m | `IAM05` | planned |
@@ -86,7 +86,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `WIN08` | Credential Reuse and Lateral Movement | `CH08_Credential_Reuse` | intermediate | WIN07 | 5 | 10h 00m | `WIN09` | published |
 | `WIN09` | Complete Network Assessment | `CH09_Assessment` | intermediate | WIN08 | 3 | 6h 00m | `WIN10` | published |
 | `WIN10` | Active Directory and Authentication | `CH_WIN10_AD_Authentication` | beginner | WIN02 | 2 | 1h 15m | `WIN11` | published |
-| `WIN11` | Active Directory Attack Pathway | `CH_WIN11_AD_Pathway` | intermediate | WIN10 | 9 | 15h 40m | `LIN01` | published |
+| `WIN11` | Active Directory Attack Pathway | `CH_WIN11_AD_Pathway` | intermediate | WIN10 | 10 | 17h 05m | `LIN01` | published |
 | `LIN01` | Linux Service Enumeration | `CH_LIN01_Linux_Service_Enumeration` | beginner | WIN01 | 6 | 12h 00m | `LIN01B` | published |
 | `LIN01B` | Network Discovery | `CH_LIN01B_Network_Discovery` | beginner | LIN01 | 2 | 1h 10m | `LIN02` | published |
 | `LIN02` | SSH Authentication and Discovery | `CH_LIN02_SSH_Authentication` | intermediate | LIN01B | 3 | 6h 00m | `LIN02B` | published |
@@ -180,8 +180,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** Intermediate learners who can use a terminal and understand HTTP basics.
 - **Difficulty:** intermediate
 - **Track prerequisites:** NET00, NET01
-- **Exercises:** 28
-- **Estimated duration:** 38h 35m
+- **Exercises:** 31
+- **Estimated duration:** 42h 20m
 - **Required environment:** RangeBox with browser, terminal, and web lab targets
 - **Recommended next track:** `software-security`
 - **Role alignment:** Application Security Tester, Penetration Tester, Secure Developer
@@ -273,8 +273,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** Intermediate learners interested in authentication, federation, and account lifecycle.
 - **Difficulty:** intermediate
 - **Track prerequisites:** NET00
-- **Exercises:** 39
-- **Estimated duration:** 75h 10m
+- **Exercises:** 41
+- **Estimated duration:** 77h 45m
 - **Required environment:** RangeBox with browser and identity lab targets; Keycloak, Authentik, and OpenIAM containers or VMs
 - **Recommended next track:** `forensics`
 - **Role alignment:** IAM Analyst, SOC Analyst, Identity Engineer
@@ -331,8 +331,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience.
 - **Difficulty:** intermediate
 - **Track prerequisites:** BEG04, NET00
-- **Exercises:** 62
-- **Estimated duration:** 118h 55m
+- **Exercises:** 63
+- **Estimated duration:** 120h 20m
 - **Required environment:** RangeBox with terminal, browser, and Windows lab targets
 - **Recommended next track:** `linpt`
 - **Role alignment:** Penetration Tester, Red Team Operator, SOC Analyst
