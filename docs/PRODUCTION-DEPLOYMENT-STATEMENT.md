@@ -9,6 +9,28 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.84 deployment verification
+
+Production and development. Modal accessibility and keyboard-control pass:
+`v-modal-dialog` now supports a `[data-autofocus]` target and ignores
+hidden/inert controls, and the confirmation, command palette, orientation tour,
+re-authentication, and pulse survey dialogs use it for initial focus,
+Tab/Shift+Tab trapping, Escape close, and focus restoration. GuidedTour no
+longer advances on a global Enter keypress. Instructor invite-code copy,
+removable course pills, and the Diagnostic Log toggle are native buttons with
+accessible labels; i18n and accessibility baselines were lowered.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.84` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.84` on `9a2ed23b` |
+| Rollback | `pre-v5.65.84` backend and frontend images on production |
+| Tests | frontend 291 passed; lint 0 errors; i18n baseline 5,983/141 and a11y baseline 563/71 passed; build and bundle budget passed; docs, OpenAPI, API manual, publication and supply-chain checks passed; CI 4/4 jobs green and release preflight passed with all 7 triggered gates green |
+| Supply chain | 981 files / 224 lab hashes; `5.65.84` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.84 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.84 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.84` healthy |
+
 ## 5.65.83 deployment verification
 
 Production and development. Frontend privacy, navigation, copy, and
