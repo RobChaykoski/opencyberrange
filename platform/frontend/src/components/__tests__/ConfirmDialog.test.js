@@ -118,6 +118,31 @@ describe('ConfirmDialog', () => {
     wrapper.unmount()
   })
 
+  it('collects a free-text prompt with minimum-length validation', async () => {
+    const wrapper = openWith({
+      prompt: true,
+      textLabel: 'Reason for export',
+      minLength: 5,
+      helpText: 'At least 5 characters.',
+      confirmLabel: 'Continue',
+    })
+    const confirm = () => wrapper.findAll('button')[1]
+
+    expect(wrapper.text()).toContain('Reason for export')
+    expect(wrapper.text()).toContain('At least 5 characters.')
+    expect(confirm().attributes('disabled')).toBeDefined()
+
+    await wrapper.get('input').setValue('  no  ')
+    expect(confirm().attributes('disabled')).toBeDefined()
+
+    await wrapper.get('input').setValue('  export for review  ')
+    expect(confirm().attributes('disabled')).toBeUndefined()
+
+    await confirm().trigger('click')
+    expect(wrapper.emitted('confirm')).toEqual([['export for review']])
+    wrapper.unmount()
+  })
+
   it('clears the typed value each time it opens', async () => {
     const wrapper = openWith({ requireText: 'ada' })
     await wrapper.get('input').setValue('ada')

@@ -1,6 +1,6 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.84`). This is the persistent
+Last reviewed: **22 December 2026** (Release `5.65.85`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
@@ -125,6 +125,19 @@ and `docs/COUNTS.md` before editing.
   plus competitions/portfolio/rangebox/workbook/upload/admin/auth/report
   verification); ruff passed.
 
+## Completed in the confirmation/prompt migration (5.65.85)
+
+- Replaced all remaining native `confirm()`/`prompt()` sites across views and
+  components with `useConfirm()` and the app-wide `ConfirmHost`/`ConfirmDialog`.
+  Confirmations name the object and use danger styling where destructive;
+  prompts have labelled inputs and minimum-length validation; cancel resolves
+  `false`/`null`. Export-reason prompts now await the same dialog.
+- Added `useConfirm`/`ConfirmHost`, prompt-mode `ConfirmDialog`, and
+  `requireExportReason` tests; frontend suite 298 passed, lint 0 errors,
+  i18n/a11y baselines unchanged and green, build and bundle budget passed.
+  The frontend P0 review items (scoreboard privacy, broken links, native
+  confirms/prompts, clickable non-controls, modal focus) are complete.
+
 ## Completed in the dialog/keyboard pass (5.65.84)
 
 - Extended `v-modal-dialog` with `[data-autofocus]` and hidden/inert filtering,
@@ -170,7 +183,7 @@ and `docs/COUNTS.md` before editing.
    refreshed. Update the screenshot script selectors against the current admin
    markup and capture Disk Management from the System health header.
 3. **Manual consistency sweep still worth doing**:
-   - Check every `Manual-Lite` page for release-specific wording after 5.65.84;
+   - Check every `Manual-Lite` page for release-specific wording after 5.65.85;
      some long-lived pages still describe older 2.x/3.x-era details even when
      the core workflow is unchanged.
    - Verify screenshot captions match the current UI labels (for example admin

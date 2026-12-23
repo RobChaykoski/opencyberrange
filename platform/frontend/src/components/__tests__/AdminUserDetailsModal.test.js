@@ -6,12 +6,17 @@ import AdminUserDetailsModal from '../AdminUserDetailsModal.vue'
 
 const get = vi.fn()
 const post = vi.fn()
+const { confirmAction } = vi.hoisted(() => ({ confirmAction: vi.fn() }))
 
 vi.mock('../../api/axios', () => ({
   default: {
     get: (...args) => get(...args),
     post: (...args) => post(...args),
   },
+}))
+
+vi.mock('../../composables/useConfirm', () => ({
+  useConfirm: () => ({ confirm: confirmAction, prompt: vi.fn() }),
 }))
 
 vi.mock('../../composables/usePrivacy', () => ({
@@ -55,6 +60,7 @@ describe('AdminUserDetailsModal', () => {
   beforeEach(() => {
     get.mockReset()
     post.mockReset()
+    confirmAction.mockReset()
     vi.unstubAllGlobals()
     get.mockResolvedValue({ data: details })
     post.mockResolvedValue({ data: { message: 'Exercise reset successfully' } })
@@ -102,15 +108,13 @@ describe('AdminUserDetailsModal', () => {
   })
 
   it('resets an exercise only when confirmed, then reloads and refreshes the table', async () => {
-    const confirmSpy = vi.fn(() => false)
-    vi.stubGlobal('confirm', confirmSpy)
+    confirmAction.mockResolvedValueOnce(false).mockResolvedValueOnce(true)
     const wrapper = mountModal()
     await vi.waitFor(() => expect(wrapper.findAll('tbody tr').length).toBe(2))
 
     await wrapper.find('tbody .btn').trigger('click')
     expect(post).not.toHaveBeenCalled()
 
-    confirmSpy.mockReturnValue(true)
     get.mockClear()
     await wrapper.find('tbody .btn').trigger('click')
 

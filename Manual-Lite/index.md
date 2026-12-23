@@ -51,8 +51,9 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
-## What's new in Release 5.65.84
+## What's new in Release 5.65.85
 
+- **Native confirmation and prompt dialogs.** Destructive actions and data-entry prompts now use the platform dialog instead of blocking browser prompts. The object is named, destructive actions use danger styling, prompts have labelled inputs with minimum-length validation, and every dialog keeps focus trapped and returns it when closed. This completes the frontend P0 review items.
 - **Accessible dialogs and keyboard controls.** Confirmation, command palette, orientation tour, re-authentication, and pulse survey dialogs now move focus inside when opened, trap Tab and Shift+Tab, close on Escape, and restore focus when closed; the orientation tour no longer advances on a global Enter keypress. Instructor invite-code copy, removable course pills, and the Diagnostic Log toggle are native keyboard controls with accessible labels.
 - **Privacy and navigation fixes.** Course scoreboards are course-staff only and the learner dashboard no longer shows a peer rank; the command palette opens the evidence notebook at the correct route; workbook cards are keyboard-operable; password visibility buttons have accessible names; and Discover/Impact copy now matches behaviour.
 - **Public endpoint limits and shorter sessions.** Public badge, config, event, and shared-portfolio endpoints are rate limited; WebSocket connections accept only single-use tickets; and the default access-token lifetime is now 1 hour with refresh-token rotation.

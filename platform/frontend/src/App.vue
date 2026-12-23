@@ -13,6 +13,7 @@
     <!-- Impersonation Banner -->
     <ImpersonationBanner />
     <ReauthDialog />
+    <ConfirmHost />
     <PrivacyAcknowledgement
       :show="privacyAckRequired"
       :saving="privacyAckSaving"
@@ -174,6 +175,7 @@ import FailoverBanner from './components/FailoverBanner.vue'
 import GuidedTour from './components/GuidedTour.vue'
 import ImpersonationBanner from './components/ImpersonationBanner.vue'
 import ReauthDialog from './components/ReauthDialog.vue'
+import ConfirmHost from './components/ConfirmHost.vue'
 import PrivacyAcknowledgement from './components/PrivacyAcknowledgement.vue'
 import MobileTabBar from './components/MobileTabBar.vue'
 import ToolPanel from './components/ToolPanel.vue'

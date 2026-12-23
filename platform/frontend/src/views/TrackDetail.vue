@@ -1377,6 +1377,7 @@ import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { hasRole } from '../utils/roles'
 import { useMobileView } from '../composables/useMobileView'
+import { useConfirm } from '../composables/useConfirm'
 import { useToolPanel } from '../composables/useToolPanel'
 import { setWikiAuthCookie } from '../utils/wikiAuth'
 import { renderLabMarkdown } from '../utils/markdown'
@@ -1414,6 +1415,7 @@ import { CERTIFICATION_ROADMAP_URL, CISO_MINDMAP_URL, SWOCTS_RESOURCES_URL, getC
 
 const route = useRoute()
 const router = useRouter()
+const { prompt: promptAction } = useConfirm()
 const { isMobile } = useMobileView()
 const { toggleTool } = useToolPanel()
 const { effect: celebrationEffect, load: loadCelebrationEffect } = useCelebration()
@@ -2538,8 +2540,15 @@ const applyPausedSession = (data) => {
 
 const pauseSession = async () => {
   if (pausingClock.value) return
-  const reason = window.prompt('Reason for pausing the exercise clock? (recorded in the audit trail)')
-  if (!reason || reason.trim().length < 3) return
+  const reason = await promptAction({
+    title: 'Pause exercise clock',
+    message: 'Give a reason for pausing the clock. It is recorded in the audit trail.',
+    textLabel: 'Reason (minimum 3 characters)',
+    placeholder: 'Why is the clock being paused?',
+    confirmLabel: 'Pause clock',
+    minLength: 3,
+  })
+  if (!reason) return
   pausingClock.value = true
   try {
     const { data } = await axios.post('/labs/pause', { reason: reason.trim() })
@@ -2701,10 +2710,15 @@ const loadReviewRequest = async () => {
 
 const requestHumanReview = async () => {
   if (!activeLab.value?.lab?.id || reviewBusy.value) return
-  const reason = window.prompt(
-    'What should the instructor review? Include what you expected and what happened.'
-  )
-  if (!reason || reason.trim().length < 5) return
+  const reason = await promptAction({
+    title: 'Request instructor review',
+    message: 'Include what you expected and what happened. Your instructor will see this request.',
+    textLabel: 'What should the instructor review? (minimum 5 characters)',
+    placeholder: 'Expected result and what actually happened',
+    confirmLabel: 'Request review',
+    minLength: 5,
+  })
+  if (!reason) return
   reviewBusy.value = true
   reviewMessage.value = ''
   try {

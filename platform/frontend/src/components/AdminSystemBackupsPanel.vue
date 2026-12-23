@@ -168,10 +168,12 @@ import api from '../api/axios'
 import { parseApiError } from '../utils/apiErrors'
 import { downloadBlob } from '../utils/download'
 import { formatDate } from '../utils/timezone'
+import { useConfirm } from '../composables/useConfirm'
 
 import EmptyState from './ui/EmptyState.vue'
 
 const emit = defineEmits(['notify', 'refresh-health'])
+const { confirm: askConfirm, prompt: askPrompt } = useConfirm()
 
 const backups = ref([])
 const backupsLoading = ref(false)
@@ -224,12 +226,19 @@ const createBackup = async () => {
 }
 
 const downloadBackup = async (filename) => {
-  const reason = (prompt(
-    'Why is this backup being downloaded?\n\n' +
-    'A reason of at least 5 characters is required and is recorded in the audit log.'
-  ) || '').trim()
+  const entered = await askPrompt({
+    title: 'Download backup',
+    message: 'Why is this backup being downloaded? The reason is recorded in the audit log.',
+    textLabel: 'Reason for download (minimum 5 characters)',
+    placeholder: 'Explain why this backup is needed',
+    confirmLabel: 'Download',
+    minLength: 5,
+  })
+  const reason = (entered || '').trim()
   if (reason.length < 5) {
-    emit('notify', 'A reason of at least 5 characters is required before downloading a backup.', 'error')
+    if (entered !== null) {
+      emit('notify', 'A reason of at least 5 characters is required before downloading a backup.', 'error')
+    }
     return
   }
   try {
@@ -243,10 +252,20 @@ const downloadBackup = async (filename) => {
   }
 }
 
-const confirmRestore = (backup) => {
+const confirmRestore = async (backup) => {
   const dateStr = formatDate(backup.created)
-  if (!confirm(`RESTORE DATABASE\n\nThis will replace ALL current data with the snapshot from ${dateStr}.\n\nFilename: ${backup.filename}\n\nThis action cannot be undone. Are you sure?`)) return
-  if (!confirm('Final confirmation: All current data will be overwritten. Continue?')) return
+  if (!(await askConfirm({
+    title: 'Restore database',
+    message: `RESTORE DATABASE: This will replace ALL current data with the snapshot from ${dateStr}. Filename: ${backup.filename}. This action cannot be undone.`,
+    confirmLabel: 'Restore database',
+    danger: true,
+  }))) return
+  if (!(await askConfirm({
+    title: 'Final restore confirmation',
+    message: 'All current data will be overwritten. Continue?',
+    confirmLabel: 'Overwrite and restore',
+    danger: true,
+  }))) return
   restoreBackup(backup.filename)
 }
 
@@ -276,11 +295,18 @@ const uploadRestoreBackup = async () => {
   const willRestore = restoreUploadImmediately.value
 
   if (willRestore) {
-    if (!confirm(
-      'RESTORE FROM ANOTHER SYSTEM\n\nThis will replace ALL current data with ' +
-      'the uploaded snapshot. This action cannot be undone.\n\nContinue?'
-    )) return
-    if (!confirm('Final confirmation: every current account, course, and record will be overwritten. Continue?')) return
+    if (!(await askConfirm({
+      title: 'Restore from another system',
+      message: 'RESTORE FROM ANOTHER SYSTEM: This will replace ALL current data with the uploaded snapshot. This action cannot be undone.',
+      confirmLabel: 'Restore snapshot',
+      danger: true,
+    }))) return
+    if (!(await askConfirm({
+      title: 'Final restore confirmation',
+      message: 'Every current account, course, and record will be overwritten. Continue?',
+      confirmLabel: 'Overwrite and restore',
+      danger: true,
+    }))) return
   }
 
   restoreUploadBusy.value = true
@@ -308,8 +334,13 @@ const uploadRestoreBackup = async () => {
   }
 }
 
-const confirmDeleteBackup = (backup) => {
-  if (!confirm(`Delete snapshot "${backup.filename}"?\n\nThis cannot be undone.`)) return
+const confirmDeleteBackup = async (backup) => {
+  if (!(await askConfirm({
+    title: 'Delete snapshot',
+    message: `Delete snapshot "${backup.filename}"? This cannot be undone.`,
+    confirmLabel: 'Delete snapshot',
+    danger: true,
+  }))) return
   deleteBackup(backup.filename)
 }
 

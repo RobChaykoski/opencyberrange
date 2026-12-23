@@ -363,6 +363,9 @@
 import { onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
 import { downloadBlob } from '../utils/download'
+import { useConfirm } from '../composables/useConfirm'
+
+const { confirm: askConfirm } = useConfirm()
 
 const providers = ref([])
 const loading = ref(true)
@@ -498,11 +501,11 @@ const importProviders = async (event) => {
     return
   }
   const names = items.map((item) => item.name).join(', ')
-  const proceed = window.confirm(
-    `Import ${items.length} provider(s): ${names}?\n\n` +
-      'Existing names are skipped. Secrets are not included in the export, so ' +
-      'providers that need them import disabled until you add the secrets.'
-  )
+  const proceed = await askConfirm({
+    title: 'Import identity providers',
+    message: `Import ${items.length} provider(s): ${names}? Existing names are skipped. Secrets are not included in the export, so providers that need them import disabled until you add the secrets.`,
+    confirmLabel: 'Import providers',
+  })
   if (!proceed) return
   importing.value = true
   try {
@@ -626,7 +629,12 @@ const makeDefault = async (provider) => {
 }
 
 const removeProvider = async (provider) => {
-  if (!window.confirm(`Delete identity provider “${provider.name}”? This cannot be undone.`)) return
+  if (!(await askConfirm({
+    title: 'Delete identity provider',
+    message: `Delete identity provider “${provider.name}”? This cannot be undone.`,
+    confirmLabel: 'Delete provider',
+    danger: true,
+  }))) return
   error.value = ''
   try {
     await axios.delete(`/identity/providers/${provider.id}`)

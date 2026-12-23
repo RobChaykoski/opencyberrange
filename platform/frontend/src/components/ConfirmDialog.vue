@@ -12,7 +12,7 @@
         >
           <h2 :id="titleId" class="confirm__title">{{ title }}</h2>
           <p :id="messageId" class="confirm__message">{{ message }}</p>
-          <label v-if="requireText" class="confirm__field">
+          <label v-if="requireText || prompt" class="confirm__field">
             <span class="confirm__field-label">{{ textLabel }}</span>
             <input
               v-model="typed"
@@ -22,9 +22,13 @@
               autocapitalize="off"
               spellcheck="false"
               data-autofocus
+              :placeholder="placeholder"
               :aria-describedby="messageId"
             />
           </label>
+          <p v-if="prompt && minLength > 1" class="confirm__help">
+            {{ helpText }}
+          </p>
           <div class="confirm__actions">
             <BaseButton variant="secondary" @click="cancel">
               {{ cancelLabel }}
@@ -32,7 +36,7 @@
             <BaseButton
               :variant="danger ? 'danger' : 'primary'"
               :disabled="busy || !canConfirm"
-              @click="$emit('confirm')"
+              @click="confirm"
             >
               {{ busy ? busyLabel : confirmLabel }}
             </BaseButton>
@@ -61,6 +65,12 @@ const props = defineProps({
   // for an irreversible action where a stray click must not be enough.
   requireText: { type: String, default: '' },
   textLabel: { type: String, default: 'Type to confirm' },
+  // Free-text prompt mode: collect a value such as an audit reason.
+  prompt: { type: Boolean, default: false },
+  placeholder: { type: String, default: '' },
+  minLength: { type: Number, default: 0 },
+  helpText: { type: String, default: '' },
+  initialValue: { type: String, default: '' },
 })
 const emit = defineEmits(['confirm', 'cancel'])
 
@@ -68,9 +78,16 @@ const typed = ref('')
 const titleId = `confirm-title-${Math.random().toString(36).slice(2, 9)}`
 const messageId = `confirm-message-${Math.random().toString(36).slice(2, 9)}`
 
-const canConfirm = computed(
-  () => !props.requireText || typed.value.trim() === props.requireText,
-)
+const canConfirm = computed(() => {
+  if (props.requireText) return typed.value.trim() === props.requireText
+  if (props.prompt) return typed.value.trim().length >= props.minLength
+  return true
+})
+
+function confirm() {
+  if (props.busy || !canConfirm.value) return
+  emit('confirm', props.prompt ? typed.value.trim() : undefined)
+}
 
 function cancel() {
   if (props.busy) return
@@ -79,8 +96,8 @@ function cancel() {
 
 watch(
   () => props.open,
-  () => {
-    typed.value = ''
+  (value) => {
+    typed.value = value && props.prompt ? props.initialValue : ''
   },
 )
 </script>
@@ -138,6 +155,11 @@ watch(
 .confirm__input:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+.confirm__help {
+  margin: -0.65rem 0 0.85rem;
+  color: var(--text-muted);
+  font-size: 0.78rem;
 }
 .confirm__actions {
   display: flex;

@@ -96,6 +96,7 @@ import axios from '../api/axios'
 import PrivacyText from '../components/PrivacyText.vue'
 import { getUserTimeZone } from '../utils/timezone'
 import { requireExportReason } from '../utils/exportReason'
+import { useConfirm } from '../composables/useConfirm'
 import { downloadBlob } from '../utils/download'
 import CourseFeedbackPanel from '../components/CourseFeedbackPanel.vue'
 import CourseDataContractPanel from '../components/CourseDataContractPanel.vue'
@@ -109,6 +110,7 @@ const CourseAnalytics = defineAsyncComponent(
 
 const route = useRoute()
 const router = useRouter()
+const { confirm: askConfirm } = useConfirm()
 const courseId = computed(() => route.params.id)
 
 const course = ref(null)
@@ -449,7 +451,12 @@ async function enrollSelectedStudents() {
 }
 
 async function removeStudent(student) {
-  if (!confirm(`Remove ${student.username} from this course?`)) return
+  if (!(await askConfirm({
+    title: 'Remove student',
+    message: `Remove ${student.username} from this course?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${courseId.value}/enroll/${student.id}`)
     await fetchCourseStudents()
@@ -496,7 +503,12 @@ async function toggleStudentLabs(student) {
 }
 
 async function resetStudentLab(student, lab) {
-  if (!confirm(`Reset "${lab.lab_name}" for ${student.username}? They will need to resubmit.`)) return
+  if (!(await askConfirm({
+    title: 'Reset exercise',
+    message: `Reset "${lab.lab_name}" for ${student.username}? They will need to resubmit.`,
+    confirmLabel: 'Reset',
+    danger: true,
+  }))) return
   resettingCourseLab.value = `${student.id}-${lab.lab_id}`
   try {
     await axios.post(`/courses/${courseId.value}/labs/${lab.lab_id}/reset/${student.id}`)
@@ -509,7 +521,7 @@ async function resetStudentLab(student, lab) {
 }
 
 async function downloadStudentReport(student) {
-  const reason = requireExportReason('Why are you exporting this student report?')
+  const reason = await requireExportReason('Why are you exporting this student report?')
   if (!reason) return
   downloadingReportUserId.value = student.id
   try {
@@ -584,7 +596,11 @@ async function toggleCourseActive() {
 }
 
 async function archiveCourse() {
-  if (!confirm(`Archive "${course.value?.name}"? It will be deactivated and hidden from students.`)) return
+  if (!(await askConfirm({
+    title: 'Archive course',
+    message: `Archive "${course.value?.name}"? It will be deactivated and hidden from students.`,
+    confirmLabel: 'Archive',
+  }))) return
   try {
     await axios.post(`/courses/${courseId.value}/archive`)
     await fetchCourse()
@@ -603,7 +619,12 @@ async function unarchiveCourse() {
 }
 
 async function deleteCourse() {
-  if (!confirm(`Delete course "${course.value?.name}"? This cannot be undone.`)) return
+  if (!(await askConfirm({
+    title: 'Delete course',
+    message: `Delete course "${course.value?.name}"? This cannot be undone.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${courseId.value}`)
     router.push('/courses')
@@ -634,7 +655,7 @@ async function fetchCourse() {
 }
 
 async function downloadClassReport() {
-  const reason = requireExportReason('Why are you exporting the class report?')
+  const reason = await requireExportReason('Why are you exporting the class report?')
   if (!reason) return
   downloadingReport.value = true
   try {

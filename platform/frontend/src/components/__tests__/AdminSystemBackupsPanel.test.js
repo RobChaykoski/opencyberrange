@@ -7,6 +7,10 @@ const get = vi.fn()
 const post = vi.fn()
 const del = vi.fn()
 const downloadBlob = vi.fn()
+const { confirmAction, promptAction } = vi.hoisted(() => ({
+  confirmAction: vi.fn(),
+  promptAction: vi.fn(),
+}))
 
 vi.mock('../../api/axios', () => ({
   default: {
@@ -14,6 +18,10 @@ vi.mock('../../api/axios', () => ({
     post: (...args) => post(...args),
     delete: (...args) => del(...args),
   },
+}))
+
+vi.mock('../../composables/useConfirm', () => ({
+  useConfirm: () => ({ confirm: confirmAction, prompt: promptAction }),
 }))
 
 vi.mock('../../utils/download', () => ({
@@ -68,6 +76,8 @@ describe('AdminSystemBackupsPanel', () => {
     post.mockReset()
     del.mockReset()
     downloadBlob.mockReset()
+    confirmAction.mockReset()
+    promptAction.mockReset()
     vi.unstubAllGlobals()
     mockApi()
   })
@@ -108,7 +118,7 @@ describe('AdminSystemBackupsPanel', () => {
 
   it('requires a download reason of at least five characters', async () => {
     const wrapper = await mountPanel()
-    vi.stubGlobal('prompt', vi.fn(() => '  no  '))
+    promptAction.mockResolvedValue('  no  ')
 
     await wrapper.findAll('.backup-actions button')[0].trigger('click')
 
@@ -123,7 +133,7 @@ describe('AdminSystemBackupsPanel', () => {
       if (url === '/admin/system/activity-calendar') return Promise.resolve({ data: calendar })
       return Promise.resolve({ data: new Blob(['select 1']) })
     })
-    vi.stubGlobal('prompt', vi.fn(() => 'incident review'))
+    promptAction.mockResolvedValue('incident review')
 
     await wrapper.findAll('.backup-actions button')[0].trigger('click')
 
@@ -138,32 +148,28 @@ describe('AdminSystemBackupsPanel', () => {
 
   it('restores only after both confirmations', async () => {
     const wrapper = await mountPanel()
-    const confirmSpy = vi.fn(() => false)
-    vi.stubGlobal('confirm', confirmSpy)
+    confirmAction.mockResolvedValueOnce(false).mockResolvedValue(true)
 
     await wrapper.findAll('.backup-actions button')[1].trigger('click')
     expect(post).not.toHaveBeenCalled()
 
-    confirmSpy.mockReturnValue(true)
     await wrapper.findAll('.backup-actions button')[1].trigger('click')
 
     await vi.waitFor(() =>
       expect(post).toHaveBeenCalledWith('/admin/system/restore', { filename: 'ocr-20261212.sql' })
     )
-    expect(confirmSpy).toHaveBeenCalledTimes(3)
+    expect(confirmAction).toHaveBeenCalledTimes(3)
     expect(wrapper.emitted('refresh-health')).toHaveLength(1)
     expect(wrapper.find('.restore-overlay').exists()).toBe(false)
   })
 
   it('deletes only when confirmed', async () => {
     const wrapper = await mountPanel()
-    const confirmSpy = vi.fn(() => false)
-    vi.stubGlobal('confirm', confirmSpy)
+    confirmAction.mockResolvedValueOnce(false).mockResolvedValueOnce(true)
 
     await wrapper.findAll('.backup-actions button')[2].trigger('click')
     expect(del).not.toHaveBeenCalled()
 
-    confirmSpy.mockReturnValue(true)
     await wrapper.findAll('.backup-actions button')[2].trigger('click')
 
     await vi.waitFor(() => expect(del).toHaveBeenCalledWith('/admin/system/backups/ocr-20261212.sql'))
@@ -172,7 +178,7 @@ describe('AdminSystemBackupsPanel', () => {
 
   it('uploads a snapshot with restore_now matching the checkbox', async () => {
     const wrapper = await mountPanel()
-    vi.stubGlobal('confirm', vi.fn(() => true))
+    confirmAction.mockResolvedValue(true)
 
     await wrapper.find('.expand-btn').trigger('click')
 

@@ -7,12 +7,17 @@ const get = vi.fn()
 const post = vi.fn()
 const requireExportReason = vi.fn()
 const downloadBlob = vi.fn()
+const { confirmAction } = vi.hoisted(() => ({ confirmAction: vi.fn() }))
 
 vi.mock('../../api/axios', () => ({
   default: {
     get: (...args) => get(...args),
     post: (...args) => post(...args),
   },
+}))
+
+vi.mock('../../composables/useConfirm', () => ({
+  useConfirm: () => ({ confirm: confirmAction, prompt: vi.fn() }),
 }))
 
 vi.mock('../../utils/exportReason', () => ({
@@ -58,6 +63,7 @@ describe('AdminSystemStressPanel', () => {
     post.mockReset()
     requireExportReason.mockReset()
     downloadBlob.mockReset()
+    confirmAction.mockReset()
     vi.unstubAllGlobals()
     mockApi()
   })
@@ -163,15 +169,14 @@ describe('AdminSystemStressPanel', () => {
   })
 
   it('cleans up only after confirmation and surfaces the messages', async () => {
-    const confirmSpy = vi.fn(() => false)
-    vi.stubGlobal('confirm', confirmSpy)
+    confirmAction.mockResolvedValueOnce(false)
     const wrapper = await mountPanel()
 
     const cleanup = () => wrapper.findAll('button').find((b) => b.text() === 'Cleanup')
     await cleanup().trigger('click')
     expect(post).not.toHaveBeenCalled()
 
-    confirmSpy.mockReturnValue(true)
+    confirmAction.mockResolvedValueOnce(true)
     post.mockResolvedValueOnce({ data: { messages: ['removed 45 users', 'removed 2 labs'] } })
     await cleanup().trigger('click')
 

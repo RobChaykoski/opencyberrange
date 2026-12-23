@@ -427,6 +427,7 @@ import SponsorShowcase from '../components/SponsorShowcase.vue'
 import CommunityEventsCalendar from '../components/CommunityEventsCalendar.vue'
 import { COMMUNITY_EVENTS, COMMUNITY_EVENT_SOURCES, mergeCommunityEvents } from '../data/communityEvents'
 import { resizeImageFile } from '../utils/imageResize'
+import { useConfirm } from '../composables/useConfirm'
 
 const competitions = ref([])
 const communityEvents = ref([...COMMUNITY_EVENTS])
@@ -711,6 +712,8 @@ const leaveSelected = async () => {
   }
 }
 
+const confirmAction = useConfirm().confirm
+
 const toggleArchiveSelected = async () => {
   if (!selectedId.value || !selected.value) return
   archiving.value = true
@@ -731,10 +734,12 @@ const toggleArchiveSelected = async () => {
 const deleteSelected = async () => {
   if (!selectedId.value || !selected.value) return
   const name = selected.value.competition.name
-  const confirmed = window.confirm(
-    `Delete "${name}"?\n\nThis removes the event and its leaderboard rows permanently. ` +
-    'Archive it instead if you only want it out of the active list.'
-  )
+  const confirmed = await confirmAction({
+    title: 'Delete competition',
+    message: `Delete "${name}"? This removes the event and its leaderboard rows permanently. Archive it instead if you only want it out of the active list.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  })
   if (!confirmed) return
   deleting.value = true
   actionError.value = ''

@@ -2,6 +2,18 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.85] - 2026-12-22
+
+### Changed
+
+- **Confirmation and prompt migration (frontend P0):** replaced all remaining
+  native `window.confirm()` and `window.prompt()` calls with the shared
+  `useConfirm()` service and `ConfirmHost`/`ConfirmDialog`. Confirmations now
+  name the object, use danger styling for destructive actions, and keep the
+  modal focus/Escape behaviour; prompts have labelled inputs with minimum-length
+  validation and resolve `null` on cancel. Export-reason prompts are awaited
+  through the same dialog. Added service/host/prompt regression tests.
+
 ## [5.65.84] - 2026-12-22
 
 ### Changed

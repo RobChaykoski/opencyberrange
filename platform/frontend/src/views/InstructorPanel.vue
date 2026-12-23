@@ -1595,11 +1595,13 @@ import CoursePlanningPanel from '../components/CoursePlanningPanel.vue'
 import { useImpersonation } from '../composables/useImpersonation'
 import { useModules } from '../composables/useModules'
 import { usePeriodFilter } from '../composables/usePeriod'
+import { useConfirm } from '../composables/useConfirm'
 import { getUserTimeZone } from '../utils/timezone'
 import { requireExportReason } from '../utils/exportReason'
 import { downloadBlob, filenameFromDisposition } from '../utils/download'
 
 const { startImpersonation } = useImpersonation()
+const { confirm: askConfirm, prompt: askPrompt } = useConfirm()
 const { exerciseAuthoring, exerciseTester, fetchModules } = useModules()
 
 // Current user from localStorage
@@ -2036,7 +2038,11 @@ const sortedFilteredCourses = computed(() => {
 })
 
 async function archiveCourse(course) {
-  if (!confirm(`Archive "${course.name}"? Students will no longer see this course.`)) return
+  if (!(await askConfirm({
+    title: 'Archive course',
+    message: `Archive "${course.name}"? Students will no longer see this course.`,
+    confirmLabel: 'Archive',
+  }))) return
   try {
     await axios.put(`/courses/${course.id}`, { is_archived: true })
     showAlert('Course archived')
@@ -2057,7 +2063,12 @@ async function unarchiveCourse(course) {
 }
 
 async function deleteCourse(course) {
-  if (!confirm(`Delete "${course.name}"? This cannot be undone.`)) return
+  if (!(await askConfirm({
+    title: 'Delete course',
+    message: `Delete "${course.name}"? This cannot be undone.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${course.id}`)
     showAlert('Course deleted')
@@ -2215,7 +2226,12 @@ function toggleAllAssigned() {
 async function bulkUnassignSelected() {
   const ids = [...selectedAssignedLabIds.value]
   if (ids.length === 0 || !managingCourse.value) return
-  if (!confirm(`Remove ${ids.length} selected exercise(s) from this course?`)) return
+  if (!(await askConfirm({
+    title: 'Remove exercises',
+    message: `Remove ${ids.length} selected exercise(s) from this course?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   bulkRemoving.value = true
   try {
     await axios.post(`/courses/${managingCourse.value.id}/labs/bulk-remove`, { lab_ids: ids })
@@ -2398,12 +2414,17 @@ async function fetchCourseReviews() {
 }
 
 async function decideReview(review, status) {
-  const note = window.prompt(
-    status === 'approved'
-      ? 'Note for the learner (what did you review?):'
-      : 'Reason for rejecting the request:',
-    ''
-  )
+  const note = await askPrompt({
+    title: status === 'approved' ? 'Approve review request' : 'Reject review request',
+    message: status === 'approved'
+      ? 'Add a note for the learner describing what you reviewed.'
+      : 'Give the learner a reason for rejecting the request.',
+    textLabel: status === 'approved' ? 'Note for the learner' : 'Reason for rejection',
+    placeholder: status === 'approved' ? 'What did you review?' : 'Why is this being rejected?',
+    confirmLabel: status === 'approved' ? 'Approve' : 'Reject',
+    danger: status === 'rejected',
+    minLength: 0,
+  })
   if (note === null) return
   reviewsBusy.value = review.id
   try {
@@ -2468,7 +2489,12 @@ async function assignSelectedLabs() {
 async function removeAllInGroup(levelKey) {
   const group = assignedLabsByTrackLevel.value[levelKey]
   if (!group) return
-  if (!confirm(`Remove all ${group.labs.length} exercise(s) from ${group.track_name} > ${group.level_name}?`)) return
+  if (!(await askConfirm({
+    title: 'Remove exercises from level',
+    message: `Remove all ${group.labs.length} exercise(s) from ${group.track_name} > ${group.level_name}?`,
+    confirmLabel: 'Remove all',
+    danger: true,
+  }))) return
   try {
     for (const lab of group.labs) {
       await axios.delete(`/courses/${managingCourse.value.id}/labs/${lab.id}`)
@@ -2483,7 +2509,12 @@ async function removeAllInGroup(levelKey) {
 
 async function unassignLab(lab) {
   if (!managingCourse.value) return
-  if (!confirm(`Remove "${lab.name}" from this course?`)) return
+  if (!(await askConfirm({
+    title: 'Remove exercise',
+    message: `Remove "${lab.name}" from this course?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${managingCourse.value.id}/labs/${lab.id}`)
     showAlert('Exercise removed from course')
@@ -2554,7 +2585,12 @@ async function toggleStudentLabs(student) {
 }
 
 async function resetStudentLab(student, lab) {
-  if (!confirm(`Reset "${lab.lab_name}" for ${student.username}?`)) return
+  if (!(await askConfirm({
+    title: 'Reset exercise',
+    message: `Reset "${lab.lab_name}" for ${student.username}? They will need to resubmit.`,
+    confirmLabel: 'Reset',
+    danger: true,
+  }))) return
   resettingCourseLab.value = `${student.id}-${lab.lab_id}`
   try {
     await axios.post(`/courses/${managingCourse.value.id}/labs/${lab.lab_id}/reset/${student.id}`)
@@ -2619,7 +2655,12 @@ async function saveAccommodation() {
 
 async function clearAccommodation() {
   if (!accommodationStudent.value) return
-  if (!confirm(`Clear accommodations for ${accommodationStudent.value.username}?`)) return
+  if (!(await askConfirm({
+    title: 'Clear accommodations',
+    message: `Clear accommodations for ${accommodationStudent.value.username}?`,
+    confirmLabel: 'Clear',
+    danger: true,
+  }))) return
   accommodationBusy.value = true
   accommodationError.value = ''
   try {
@@ -2641,10 +2682,15 @@ async function recordConsent(student) {
   const current = student.consent_reference
     ? `Current reference: ${student.consent_reference}\n\n`
     : ''
-  const reference = window.prompt(
-    `${current}Institution parental/guardian consent reference for ${student.username}:`
-  )
-  if (!reference || reference.trim().length < 3) return
+  const reference = await askPrompt({
+    title: 'Record parental/guardian consent',
+    message: `${current}Enter the institution consent reference for ${student.username}.`,
+    textLabel: 'Consent reference (minimum 3 characters)',
+    placeholder: 'Institution consent reference',
+    confirmLabel: 'Record consent',
+    minLength: 3,
+  })
+  if (!reference) return
   consentBusy.value = student.id
   try {
     const { data } = await axios.put(
@@ -2663,7 +2709,12 @@ async function recordConsent(student) {
 }
 
 async function removeStudent(student) {
-  if (!confirm(`Remove ${student.username} from this course?`)) return
+  if (!(await askConfirm({
+    title: 'Remove student',
+    message: `Remove ${student.username} from this course?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${managingCourse.value.id}/enroll/${student.id}`)
     showAlert('Student removed')
@@ -2679,7 +2730,7 @@ async function removeStudent(student) {
 }
 
 async function downloadStudentReport(student) {
-  const reason = requireExportReason('Why are you exporting this student report?')
+  const reason = await requireExportReason('Why are you exporting this student report?')
   if (!reason) return
   downloadingReportUserId.value = student.id
   try {
@@ -2731,7 +2782,7 @@ async function fetchReportCatalog() {
 
 async function downloadReport(report, format) {
   if (!managingCourse.value) return
-  const reason = requireExportReason(`Why are you exporting the ${report.title}?`)
+  const reason = await requireExportReason(`Why are you exporting the ${report.title}?`)
   if (!reason) return
   const key = `${report.id}-${format.id}`
   downloadingReportId.value = key
@@ -2887,7 +2938,12 @@ async function saveEditAssignment(asnId) {
 }
 
 async function deleteAssignment(asn) {
-  if (!confirm(`Delete assignment "${asn.name}"? Exercises will remain in the course.`)) return
+  if (!(await askConfirm({
+    title: 'Delete assignment',
+    message: `Delete assignment "${asn.name}"? Exercises will remain in the course.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${managingCourse.value.id}/assignments/${asn.id}`)
     showAlert('Assignment deleted')
@@ -2910,7 +2966,11 @@ function isAssignmentUnavailable(asn) {
 async function toggleAssignmentAvailability(asn) {
   const locked = isAssignmentLocked(asn)
   const action = locked ? 'unlock' : 'lock'
-  if (!confirm(`${locked ? 'Unlock' : 'Lock'} "${asn.name}"${locked ? ' (students can access exercises)' : ' (students cannot access exercises)'}?`)) return
+  if (!(await askConfirm({
+    title: locked ? 'Unlock assignment' : 'Lock assignment',
+    message: `${locked ? 'Unlock' : 'Lock'} "${asn.name}"${locked ? ' (students can access exercises)' : ' (students cannot access exercises)'}?`,
+    confirmLabel: locked ? 'Unlock' : 'Lock',
+  }))) return
   try {
     await axios.put(`/courses/${managingCourse.value.id}/assignments/${asn.id}`, { locked: !locked })
     showAlert(locked ? 'Assignment unlocked' : 'Assignment locked')
@@ -2964,7 +3024,7 @@ async function removeLabFromAssignment(asnId, labId) {
 }
 
 async function downloadAssignmentReport(asn) {
-  const reason = requireExportReason('Why are you exporting this assignment report?')
+  const reason = await requireExportReason('Why are you exporting this assignment report?')
   if (!reason) return
   try {
     const res = await axios.get(
@@ -3146,7 +3206,12 @@ async function quickAssignLab(labId, courseId) {
 }
 
 async function quickUnassignLab(labId, courseId, courseName) {
-  if (!confirm(`Remove this exercise from ${courseName}?`)) return
+  if (!(await askConfirm({
+    title: 'Remove exercise from course',
+    message: `Remove this exercise from ${courseName}?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${courseId}/labs/${labId}`)
     await fetchLabAssignments()
@@ -3229,7 +3294,12 @@ async function changeVisibility(lab, newVis) {
 }
 
 async function deleteExercise(lab) {
-  if (!confirm(`Delete "${lab.name}"? This removes the exercise from the database and disk permanently.`)) return
+  if (!(await askConfirm({
+    title: 'Delete exercise',
+    message: `Delete "${lab.name}"? This removes the exercise from the database and disk permanently.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/instructor/labs/${lab.id}`)
     showAlert(`Exercise "${lab.name}" deleted`)

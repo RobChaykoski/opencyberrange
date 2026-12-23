@@ -3044,6 +3044,7 @@ import { usePrivacy } from '../composables/usePrivacy'
 import { useReleaseCheck } from '../composables/useReleaseCheck'
 import { useExerciseTester } from '../composables/useExerciseTester'
 import { useSystemTab } from '../composables/useSystemTab'
+import { useConfirm } from '../composables/useConfirm'
 
 // Admin tabs and side panels load on demand. Keeping them out of the initial
 // admin chunk is the difference between a usable console on a laptop and a
@@ -3065,6 +3066,7 @@ const NiceMappingPicker = defineAsyncComponent(() => import('../components/NiceM
 const route = useRoute()
 const router = useRouter()
 const { privacyMode, maskUsername, maskEmail, togglePrivacy, setAdminPrivacyDefault } = usePrivacy()
+const { confirm: askConfirm, prompt: askPrompt } = useConfirm()
 
 const legacyTabMap = { sessions: 'monitoring', vpn: 'monitoring', activity: 'monitoring', labs: 'exercises', curriculum: 'exercises', tester: 'system' }
 const legacySubTabMap = { sessions: 'sessions', vpn: 'vpn', activity: 'activity', labs: 'manage', curriculum: 'tracks' }
@@ -3270,7 +3272,12 @@ async function triggerWorkbookBuild() {
 }
 
 async function deleteWorkbookChapter(dir) {
-  if (!confirm(`Delete chapter "${dir}" and all its files? This cannot be undone.`)) return
+  if (!(await askConfirm({
+    title: 'Delete workbook chapter',
+    message: `Delete chapter "${dir}" and all its files? This cannot be undone.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/api/admin/workbook/chapter/${encodeURIComponent(dir)}`)
     await loadWorkbookChapters()
@@ -3762,11 +3769,22 @@ async function fetchChangeControl() {
 }
 
 async function revertChange(change) {
-  const reason = window.prompt(
-    `Why revert ticket ${change.ticket_number || change.id}? (required, minimum 5 characters)`
-  )
-  if (!reason || reason.trim().length < 5) return
-  if (!window.confirm(`Revert the settings change set for ticket ${change.ticket_number || change.id}?`)) {
+  const ticket = change.ticket_number || change.id
+  const reason = await askPrompt({
+    title: 'Revert settings change set',
+    message: `Why revert ticket ${ticket}? The reason is required and must be at least 5 characters.`,
+    textLabel: 'Reason for revert',
+    placeholder: 'Explain why this change set is being reverted',
+    confirmLabel: 'Continue',
+    minLength: 5,
+  })
+  if (!reason) return
+  if (!(await askConfirm({
+    title: 'Revert settings change set',
+    message: `Revert the settings change set for ticket ${ticket}?`,
+    confirmLabel: 'Revert',
+    danger: true,
+  }))) {
     return
   }
   revertingChange.value = change.id
@@ -3796,7 +3814,14 @@ async function runCutover() {
     `Sample/test accounts: ${summary?.sample_users || 0}\n` +
     `This permanently deletes those accounts and their learner records, ` +
     `locks the deployment, and cannot be reversed from the application.`
-  if (!window.confirm(message)) return
+  if (!(await askConfirm({
+    title: 'Complete production cutover',
+    message,
+    confirmLabel: 'Complete cutover',
+    danger: true,
+    requireText: cutoverForm.ticket_number.trim(),
+    textLabel: `Type ticket ${cutoverForm.ticket_number.trim()} to confirm the one-way cutover`,
+  }))) return
   cutoverBusy.value = true
   try {
     const { data } = await axios.post('/settings/production/cutover', {
@@ -4378,9 +4403,12 @@ const toggleSetting = async (key) => {
   if (
     key === 'sso_enabled' &&
     next === 'false' &&
-    !window.confirm(
-      'Disable institution SSO? The sign-in panel will be hidden and new SSO logins will be rejected. Local password login and the break-glass administrator remain available. Existing SSO sessions are not signed out.'
-    )
+    !(await askConfirm({
+      title: 'Disable institution SSO',
+      message: 'Disable institution SSO? The sign-in panel will be hidden and new SSO logins will be rejected. Local password login and the break-glass administrator remain available. Existing SSO sessions are not signed out.',
+      confirmLabel: 'Disable SSO',
+      danger: true,
+    }))
   ) {
     return
   }
@@ -4443,17 +4471,20 @@ const saveSettings = async () => {
   }
   const summary = changeSummary.value
   const ticketText = changeTicket.value.trim()
-  const confirmation = window.confirm(
-    `Apply ${summary.length} settings change(s)` +
+  const confirmation = await askConfirm({
+    title: 'Apply settings changes',
+    message:
+      `Apply ${summary.length} settings change(s)` +
       (ticketText ? ` under ticket ${ticketText}` : '') +
-      '?\n\n' +
+      '? ' +
       summary
         .map((row) => `${row.key}: ${row.before} → ${row.after}`)
-        .join('\n') +
+        .join('; ') +
       (isProduction.value
-        ? '\n\nThis is production. The change set is tracked and may be reverted.'
-        : '')
-  )
+        ? ' This is production. The change set is tracked and may be reverted.'
+        : ''),
+    confirmLabel: 'Apply changes',
+  })
   if (!confirmation) return
 
   savingSettings.value = true
@@ -4529,11 +4560,12 @@ const runCapacityTest = async () => {
     showAlert('Refresh the capacity information before running a test.', 'error')
     return
   }
-  const confirmed = window.confirm(
-    `Run a Level 4 ceiling test with up to ${ceiling} RangeBoxes? ` +
-    'This spawns real desktop containers and may take several minutes. ' +
-    'Run it only on an idle host.'
-  )
+  const confirmed = await askConfirm({
+    title: 'Run RangeBox ceiling test',
+    message: `Run a Level 4 ceiling test with up to ${ceiling} RangeBoxes? This spawns real desktop containers and may take several minutes. Run it only on an idle host.`,
+    confirmLabel: 'Run ceiling test',
+    danger: true,
+  })
   if (!confirmed) return
 
   rangeboxCapacityStarting.value = true
@@ -5050,7 +5082,12 @@ const deleteTrack = async (track) => {
   const msg = track.lab_count > 0
     ? `Delete track "${track.name}"?\n\nThis will remove ${track.level_count} levels and unassign ${track.lab_count} labs. Labs will not be deleted but will no longer belong to this track.`
     : `Delete track "${track.name}" and its ${track.level_count} levels?\n\nThis cannot be undone.`
-  if (!confirm(msg)) return
+  if (!(await askConfirm({
+    title: 'Delete track',
+    message: msg,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     const { data } = await axios.delete(`/admin/curriculum/tracks/${track.id}`)
     fetchCurriculum()
@@ -5095,7 +5132,12 @@ const updateLevel = async () => {
 }
 
 const deleteLevel = async (level) => {
-  if (!confirm(`Delete level "${level.name}"?`)) return
+  if (!(await askConfirm({
+    title: 'Delete level',
+    message: `Delete level "${level.name}"?`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/admin/curriculum/levels/${level.id}`)
     fetchCurriculum()
@@ -5664,7 +5706,12 @@ const openDiskManagement = () => {
 }
 
 const pruneImages = async () => {
-  if (!confirm('Remove dangling images and superseded digest tags?\n\n:latest images, rollback tags, and images in use are kept. This cannot be undone.')) return
+  if (!(await askConfirm({
+    title: 'Prune Docker images',
+    message: 'Remove dangling images and superseded digest tags? :latest images, rollback tags, and images in use are kept. This cannot be undone.',
+    confirmLabel: 'Prune images',
+    danger: true,
+  }))) return
   pruningImages.value = true
   try {
     const { data } = await axios.post('/admin/docker/prune-images?confirm=true')
@@ -5678,7 +5725,12 @@ const pruneImages = async () => {
 }
 
 const pruneBuildCache = async () => {
-  if (!confirm('Remove Docker build cache?\n\nFuture image builds will take longer as cached layers must be rebuilt from scratch.')) return
+  if (!(await askConfirm({
+    title: 'Prune Docker build cache',
+    message: 'Remove Docker build cache? Future image builds will take longer as cached layers must be rebuilt from scratch.',
+    confirmLabel: 'Prune cache',
+    danger: true,
+  }))) return
   pruningBuildCache.value = true
   try {
     const { data } = await axios.post('/admin/docker/prune-build-cache')
@@ -5692,7 +5744,12 @@ const pruneBuildCache = async () => {
 }
 
 const deleteLabImages = async (lab) => {
-  if (!confirm(`Delete cached Docker images for "${lab.name}"?\n\nThe exercise will rebuild on its next launch (1-3 minute delay for the first student).`)) return
+  if (!(await askConfirm({
+    title: 'Delete cached Docker images',
+    message: `Delete cached Docker images for "${lab.name}"? The exercise will rebuild on its next launch (1-3 minute delay for the first student).`,
+    confirmLabel: 'Delete images',
+    danger: true,
+  }))) return
   deletingLabImages.value = { ...deletingLabImages.value, [lab.id]: true }
   try {
     const { data } = await axios.delete(`/admin/labs/${lab.id}/images`)
@@ -6042,7 +6099,12 @@ const terminateSession = async (id) => {
 }
 
 const resetStaleSession = async (sessionId, username) => {
-  if (!confirm(`Reset stale session for ${username}? This marks the session as stopped so they can start a new lab.`)) return
+  if (!(await askConfirm({
+    title: 'Reset stale session',
+    message: `Reset stale session for ${username}? This marks the session as stopped so they can start a new lab.`,
+    confirmLabel: 'Reset session',
+    danger: true,
+  }))) return
   try {
     const res = await axios.post(`/admin/sessions/${sessionId}/reset-stale`)
     showAlert(res.data.message)
@@ -6053,7 +6115,12 @@ const resetStaleSession = async (sessionId, username) => {
 }
 
 const resyncSessionVpn = async (sessionId, username) => {
-  if (!confirm(`Re-sync VPN for ${username}? This removes and re-adds their WireGuard peer and refreshes firewall rules.`)) return
+  if (!(await askConfirm({
+    title: 'Re-sync VPN peer',
+    message: `Re-sync VPN for ${username}? This removes and re-adds their WireGuard peer and refreshes firewall rules.`,
+    confirmLabel: 'Re-sync VPN',
+    danger: true,
+  }))) return
   try {
     const res = await axios.post(`/admin/sessions/${sessionId}/resync-vpn`)
     showAlert(res.data.message)
@@ -6064,7 +6131,12 @@ const resyncSessionVpn = async (sessionId, username) => {
 }
 
 const terminateAll = async () => {
-  if (!confirm('Are you sure you want to terminate ALL active sessions?')) return
+  if (!(await askConfirm({
+    title: 'Terminate all active sessions',
+    message: 'Are you sure you want to terminate ALL active sessions?',
+    confirmLabel: 'Terminate all',
+    danger: true,
+  }))) return
   try {
     const res = await axios.post('/admin/sessions/terminate-all')
     showAlert(res.data.message)
@@ -6095,7 +6167,12 @@ const fetchSessionHistory = async (page = 1) => {
 }
 
 const clearSessionHistory = async () => {
-  if (!confirm('Are you sure you want to clear all session history? This cannot be undone.')) return
+  if (!(await askConfirm({
+    title: 'Clear session history',
+    message: 'Are you sure you want to clear all session history? This cannot be undone.',
+    confirmLabel: 'Clear history',
+    danger: true,
+  }))) return
   try {
     const res = await axios.delete('/admin/sessions/history')
     showAlert(res.data.message)
@@ -6133,7 +6210,12 @@ const registerPeer = async (userId) => {
 }
 
 const removePeer = async (userId) => {
-  if (!confirm('Are you sure you want to remove this VPN peer?')) return
+  if (!(await askConfirm({
+    title: 'Remove VPN peer',
+    message: 'Are you sure you want to remove this VPN peer?',
+    confirmLabel: 'Remove peer',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/admin/vpn/peer/${userId}`)
     showAlert('Peer removed')
@@ -6144,7 +6226,12 @@ const removePeer = async (userId) => {
 }
 
 const removePeerByKey = async (publicKey) => {
-  if (!confirm('Are you sure you want to remove this unknown VPN peer?')) return
+  if (!(await askConfirm({
+    title: 'Remove unknown VPN peer',
+    message: 'Are you sure you want to remove this unknown VPN peer?',
+    confirmLabel: 'Remove peer',
+    danger: true,
+  }))) return
   try {
     // URL encode the public key for the path
     const encodedKey = encodeURIComponent(publicKey)
@@ -6157,7 +6244,12 @@ const removePeerByKey = async (publicKey) => {
 }
 
 const repairPeer = async (userId) => {
-  if (!confirm('Repair this peer? Any conflicting peer registrations will be removed and the DB peer will be re-added.')) return
+  if (!(await askConfirm({
+    title: 'Repair VPN peer',
+    message: 'Repair this peer? Any conflicting peer registrations will be removed and the DB peer will be re-added.',
+    confirmLabel: 'Repair peer',
+    danger: true,
+  }))) return
   try {
     const res = await axios.post(`/admin/vpn/peers/${userId}/repair`)
     const removedCount = (res.data?.removed_peers || []).length
@@ -6534,8 +6626,15 @@ const previewRetention = async () => {
 
 const completeRetention = async () => {
   if (!managingCourse.value) return
-  const reference = window.prompt('Reference for the completed purge (ticket, runbook id):')
-  if (!reference || reference.trim().length < 2) return
+  const reference = await askPrompt({
+    title: 'Record completed retention purge',
+    message: 'Enter the reference for the completed purge (ticket or runbook id).',
+    textLabel: 'Purge reference (minimum 2 characters)',
+    placeholder: 'Ticket or runbook id',
+    confirmLabel: 'Record completion',
+    minLength: 2,
+  })
+  if (!reference) return
   retentionBusy.value = true
   retentionMessage.value = ''
   try {
@@ -6602,7 +6701,12 @@ const fetchAllLabsForAssign = async () => {
 }
 
 const removeStudent = async (student) => {
-  if (!confirm(`Remove ${student.username} from this course?`)) return
+  if (!(await askConfirm({
+    title: 'Remove student',
+    message: `Remove ${student.username} from this course?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${managingCourse.value.id}/enroll/${student.id}`)
     showAlert('Student removed')
@@ -6645,7 +6749,12 @@ const toggleStudentLabs = async (student) => {
 }
 
 const resetStudentLab = async (student, lab) => {
-  if (!confirm(`Reset "${lab.lab_name}" for ${student.username}? They will need to resubmit.`)) return
+  if (!(await askConfirm({
+    title: 'Reset exercise',
+    message: `Reset "${lab.lab_name}" for ${student.username}? They will need to resubmit.`,
+    confirmLabel: 'Reset',
+    danger: true,
+  }))) return
   resettingCourseLab.value = `${student.id}-${lab.lab_id}`
   try {
     await axios.post(`/courses/${managingCourse.value.id}/labs/${lab.lab_id}/reset/${student.id}`)
@@ -6675,7 +6784,12 @@ const assignSelectedLabs = async () => {
 }
 
 const unassignLab = async (lab) => {
-  if (!confirm(`Remove "${lab.name}" from this course?`)) return
+  if (!(await askConfirm({
+    title: 'Remove exercise',
+    message: `Remove "${lab.name}" from this course?`,
+    confirmLabel: 'Remove',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${managingCourse.value.id}/labs/${lab.id}`)
     showAlert('Exercise removed from course')
@@ -6698,7 +6812,11 @@ const toggleCourseActive = async (course) => {
 }
 
 const archiveCourse = async (course) => {
-  if (!confirm(`Archive "${course.name}"? It will be deactivated and hidden from students.`)) return
+  if (!(await askConfirm({
+    title: 'Archive course',
+    message: `Archive "${course.name}"? It will be deactivated and hidden from students.`,
+    confirmLabel: 'Archive',
+  }))) return
   try {
     await axios.post(`/courses/${course.id}/archive`)
     showAlert('Course archived')
@@ -6719,7 +6837,12 @@ const unarchiveCourse = async (course) => {
 }
 
 const deleteCourse = async (course) => {
-  if (!confirm(`Delete course "${course.name}"? This cannot be undone.`)) return
+  if (!(await askConfirm({
+    title: 'Delete course',
+    message: `Delete course "${course.name}"? This cannot be undone.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/courses/${course.id}`)
     showAlert('Course deleted')
@@ -6733,7 +6856,7 @@ const deleteCourse = async (course) => {
 }
 
 const downloadStudentReport = async (student) => {
-  const reason = requireExportReason('Why are you exporting this student report?')
+  const reason = await requireExportReason('Why are you exporting this student report?')
   if (!reason) return
   try {
     const res = await axios.get(`/courses/${managingCourse.value.id}/report/${student.id}`, {
@@ -6750,7 +6873,7 @@ const downloadStudentReport = async (student) => {
 }
 
 const downloadClassReportAdmin = async () => {
-  const reason = requireExportReason('Why are you exporting the class report?')
+  const reason = await requireExportReason('Why are you exporting the class report?')
   if (!reason) return
   downloadingAdminReport.value = true
   try {

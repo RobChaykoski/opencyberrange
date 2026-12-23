@@ -78,8 +78,11 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
+import { useConfirm } from '../composables/useConfirm'
 import PrivacyText from './PrivacyText.vue'
 import EmptyState from './ui/EmptyState.vue'
+
+const { confirm: askConfirm, prompt: askPrompt } = useConfirm()
 
 const settings = ref(null)
 const credentials = ref([])
@@ -125,7 +128,11 @@ const saveSettings = async () => {
       await send(false)
     } catch (e) {
       if (e.response?.status === 409) {
-        const proceed = window.confirm(`${e.response.data.detail}\n\nContinue?`)
+        const proceed = await askConfirm({
+          title: 'Confirm issuer settings change',
+          message: `${e.response.data.detail} Continue?`,
+          confirmLabel: 'Continue',
+        })
         if (!proceed) return
         await send(true)
       } else {
@@ -142,7 +149,12 @@ const saveSettings = async () => {
 }
 
 const rotateKey = async () => {
-  if (!window.confirm('Rotate the signing key? Existing credentials stay valid through the published old key.')) return
+  if (!(await askConfirm({
+    title: 'Rotate signing key',
+    message: 'Rotate the signing key? Existing credentials stay valid through the published old key.',
+    confirmLabel: 'Rotate key',
+    danger: true,
+  }))) return
   rotating.value = true
   error.value = ''
   message.value = ''
@@ -158,7 +170,15 @@ const rotateKey = async () => {
 }
 
 const revoke = async (row) => {
-  const reason = window.prompt('Reason for revoking this credential (recorded in the audit log):', '')
+  const reason = await askPrompt({
+    title: 'Revoke credential',
+    message: 'Give a reason for revoking this credential. It is recorded in the audit log.',
+    textLabel: 'Reason for revocation (minimum 3 characters)',
+    placeholder: 'Why is this credential being revoked?',
+    confirmLabel: 'Revoke credential',
+    danger: true,
+    minLength: 3,
+  })
   if (reason === null) return
   if (reason.trim().length < 3) {
     error.value = 'A revocation reason of at least three characters is required.'

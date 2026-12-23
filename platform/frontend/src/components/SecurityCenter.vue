@@ -853,7 +853,10 @@
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import axios from '../api/axios'
+import { useConfirm } from '../composables/useConfirm'
 import { showToast } from './Toast.vue'
+
+const { confirm: askConfirm, prompt: askPrompt } = useConfirm()
 
 const tabs = [
   { key: 'events', label: 'Events' },
@@ -1109,7 +1112,12 @@ async function createAccessRule() {
 }
 
 async function deleteAccessRule(row) {
-  if (!window.confirm(`Remove the ${row.action} rule for ${row.value}?`)) return
+  if (!(await askConfirm({
+    title: 'Remove access rule',
+    message: `Remove the ${row.action} rule for ${row.value}?`,
+    confirmLabel: 'Remove rule',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/admin/security/access-rules/${row.id}`)
     await loadAccessRules()
@@ -1378,7 +1386,14 @@ async function revokeGrant(row) {
 }
 
 async function reviewGrant(row) {
-  const note = window.prompt('Review note (required)')
+  const note = await askPrompt({
+    title: 'Record grant review',
+    message: 'Add a review note for this break-glass grant.',
+    textLabel: 'Review note',
+    placeholder: 'What did you verify?',
+    confirmLabel: 'Save review',
+    minLength: 1,
+  })
   if (!note?.trim()) return
   try {
     await axios.post(`/admin/security/break-glass/${row.id}/review`, { note })
@@ -1410,7 +1425,12 @@ async function createService() {
 }
 
 async function revokeService(row) {
-  if (!window.confirm(`Revoke service identity "${row.name}"?`)) return
+  if (!(await askConfirm({
+    title: 'Revoke service identity',
+    message: `Revoke service identity "${row.name}"?`,
+    confirmLabel: 'Revoke identity',
+    danger: true,
+  }))) return
   try {
     await axios.delete(`/admin/security/service-identities/${row.id}`)
     await loadServices()

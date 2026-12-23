@@ -217,8 +217,11 @@
 <script setup>
 import { onMounted, reactive, ref, watch } from 'vue'
 import axios from '../api/axios'
+import { useConfirm } from '../composables/useConfirm'
 import PrivacyText from './PrivacyText.vue'
 import EmptyState from './ui/EmptyState.vue'
+
+const { confirm: askConfirm } = useConfirm()
 
 const props = defineProps({
   courseId: { type: Number, required: true },
@@ -305,8 +308,13 @@ const createCohort = () =>
     cohortForm.description = ''
   }, 'Cohort created.')
 
-const deleteCohort = (cohort) => {
-  if (!window.confirm(`Delete cohort “${cohort.name}” and its requirements?`)) return
+const deleteCohort = async (cohort) => {
+  if (!(await askConfirm({
+    title: 'Delete cohort',
+    message: `Delete cohort “${cohort.name}” and its requirements?`,
+    confirmLabel: 'Delete cohort',
+    danger: true,
+  }))) return
   run(
     () => axios.delete(`/courses/${props.courseId}/cohorts/${cohort.id}`),
     'Cohort deleted.'
@@ -332,8 +340,13 @@ const createSet = () =>
     setForm.description = ''
   }, 'Exercise set created.')
 
-const deleteSet = (set) => {
-  if (!window.confirm(`Delete exercise set “${set.name}”?`)) return
+const deleteSet = async (set) => {
+  if (!(await askConfirm({
+    title: 'Delete exercise set',
+    message: `Delete exercise set “${set.name}”?`,
+    confirmLabel: 'Delete set',
+    danger: true,
+  }))) return
   run(
     () => axios.delete(`/courses/${props.courseId}/exercise-sets/${set.id}`),
     'Exercise set deleted.'
@@ -383,8 +396,13 @@ const createRequirement = () =>
     requirementForm.note = ''
   }, 'Requirement created.')
 
-const deleteRequirement = (id) => {
-  if (!window.confirm('Delete this requirement?')) return
+const deleteRequirement = async (id) => {
+  if (!(await askConfirm({
+    title: 'Delete requirement',
+    message: 'Delete this requirement?',
+    confirmLabel: 'Delete requirement',
+    danger: true,
+  }))) return
   run(
     () => axios.delete(`/courses/${props.courseId}/requirements/${id}`),
     'Requirement deleted.'

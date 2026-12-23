@@ -283,7 +283,7 @@ async function checkActive() {
 async function report(slug) {
   const result = results.value[slug]
   if (!result) return
-  const reason = requireExportReason('Why are you exporting this exercise test report?')
+  const reason = await requireExportReason('Why are you exporting this exercise test report?')
   if (!reason) return
   try {
     const res = await api.post('/admin/exercise-test/report', result, {

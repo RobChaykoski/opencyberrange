@@ -273,8 +273,11 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
 import axios from '../api/axios'
+import { useConfirm } from '../composables/useConfirm'
 
 const platforms = ref([])
+const { confirm: askConfirm } = useConfirm()
+
 const loading = ref(true)
 const error = ref('')
 const showForm = ref(false)
@@ -428,7 +431,12 @@ const testPlatform = async (platform) => {
 }
 
 const removePlatform = async (platform) => {
-  if (!window.confirm(`Delete LTI platform "${platform.name}"? The LMS will no longer be able to launch.`)) return
+  if (!(await askConfirm({
+    title: 'Delete LTI platform',
+    message: `Delete LTI platform "${platform.name}"? The LMS will no longer be able to launch.`,
+    confirmLabel: 'Delete',
+    danger: true,
+  }))) return
   error.value = ''
   try {
     await axios.delete(`/lti/admin/platforms/${platform.id}`)

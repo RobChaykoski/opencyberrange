@@ -301,6 +301,7 @@ import { computed, ref, watch } from 'vue'
 
 import axios from '../api/axios'
 import { usePrivacy } from '../composables/usePrivacy'
+import { useConfirm } from '../composables/useConfirm'
 import { parseApiError } from '../utils/apiErrors'
 import { displayName, userAccountStatusLabel, userInitials } from '../utils/userDisplay'
 import { formatDate } from '../utils/timezone'
@@ -315,6 +316,7 @@ const props = defineProps({
 const emit = defineEmits(['close', 'edit', 'notify', 'refreshed'])
 
 const { privacyMode } = usePrivacy()
+const { confirm: askConfirm } = useConfirm()
 
 const userDetails = ref(null)
 const loadingUserDetails = ref(false)
@@ -392,7 +394,12 @@ async function load() {
 const retryLoad = () => load()
 
 const resetLabForUser = async (userId, labId, labName) => {
-  if (!confirm(`Are you sure you want to reset "${labName}" for this user? This will:\n\n- Delete the completion record\n- Clear all flag attempts and hint requests\n- Stop any active session for this exercise\n\nThe user will be able to replay this exercise from the beginning.`)) {
+  if (!(await askConfirm({
+    title: 'Reset exercise for user',
+    message: `Reset "${labName}" for this user? This deletes the completion record, clears all flag attempts and hint requests, stops any active session for this exercise, and lets the user replay it from the beginning.`,
+    confirmLabel: 'Reset exercise',
+    danger: true,
+  }))) {
     return
   }
 

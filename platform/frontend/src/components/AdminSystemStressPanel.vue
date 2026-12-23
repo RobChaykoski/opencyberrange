@@ -150,8 +150,10 @@ import { nextTick, onMounted, onUnmounted, ref } from 'vue'
 import api from '../api/axios'
 import { downloadBlob } from '../utils/download'
 import { requireExportReason } from '../utils/exportReason'
+import { useConfirm } from '../composables/useConfirm'
 
 const emit = defineEmits(['notify'])
+const { confirm: askConfirm } = useConfirm()
 
 const stressLevel = ref(1)
 const stressUsers = ref(45)
@@ -299,7 +301,7 @@ const checkActiveStressTest = async () => {
 
 const downloadStressReport = async () => {
   if (!stressResults.value) return
-  const reason = requireExportReason('Why are you exporting this stress test report?')
+  const reason = await requireExportReason('Why are you exporting this stress test report?')
   if (!reason) return
   try {
     const res = await api.post('/admin/stress-test/report', stressResults.value, {
@@ -317,7 +319,12 @@ const downloadStressReport = async () => {
 }
 
 const stressCleanup = async () => {
-  if (!confirm('Remove all stress test users and data from the database?')) return
+  if (!(await askConfirm({
+    title: 'Clean up stress test data',
+    message: 'Remove all stress test users and data from the database?',
+    confirmLabel: 'Remove data',
+    danger: true,
+  }))) return
   try {
     const res = await api.post('/admin/stress-test/cleanup')
     emit('notify', res.data.messages?.join('; ') || 'Cleanup complete')
