@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.85 deployment verification
+
+Production and development. Confirmation and prompt migration (frontend P0):
+replaced all remaining native `window.confirm()` and `window.prompt()` calls
+with the shared `useConfirm()` service and `ConfirmHost`/`ConfirmDialog`.
+Confirmations name the object and use danger styling for destructive actions;
+prompts use labelled inputs with minimum-length validation; Escape cancels and
+focus returns when closed. Export-reason prompts now await the same dialog.
+This completes the frontend P0 review items.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.85` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.85` on `0bea5af2` |
+| Rollback | `pre-v5.65.85` backend and frontend images on production |
+| Tests | frontend 298 passed; lint 0 errors; i18n baseline 5,983/141 and a11y baseline 563/71 passed; build and bundle budget passed; docs, OpenAPI, API manual, publication and supply-chain checks passed; CI 4/4 jobs green and release preflight passed with all 7 triggered gates green |
+| Supply chain | 985 files / 224 lab hashes; `5.65.85` signed lock and stable integrity manifest |
+| Deploy | Development: `DEPLOY_TAG=v5.65.85 bash scripts/deploy-updates.sh --platform`; production: `bash scripts/deploy-inplace.sh --tag v5.65.85 --skip-labs`; both rebuilt 14 wiki sites and report `5.65.85` healthy |
+
 ## 5.65.84 deployment verification
 
 Production and development. Modal accessibility and keyboard-control pass:
