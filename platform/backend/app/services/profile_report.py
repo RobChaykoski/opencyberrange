@@ -269,6 +269,142 @@ def _draw_completions(pdf: FPDF, completions: list, local_tz=UTC):
         pdf.ln()
 
 
+def competency_score_label(assessment: dict | None) -> str:
+    """Render one competency score under the learner-visible rule.
+
+    No evidence is "Not measured", never zero. A provisional score names the
+    state so the transcript does not present partial evidence as final.
+    """
+    if not isinstance(assessment, dict):
+        return "Not measured"
+    score = assessment.get("score")
+    if score is None:
+        return "Not measured"
+    level = (assessment.get("level") or {}).get("label") or ""
+    suffix = " - provisional" if assessment.get("provisional") else ""
+    if level:
+        return f"{score} ({level}{suffix})"
+    return f"{score}{suffix}"
+
+
+def competency_transcript_rows(competency_profile: dict | None) -> tuple[list[dict], list[dict]]:
+    """Return (domain summary rows, evidenced competency rows) for the PDF."""
+    if not isinstance(competency_profile, dict):
+        return [], []
+    domains = []
+    evidenced = []
+    for domain in competency_profile.get("domains") or []:
+        total = 0
+        with_evidence = 0
+        scored: list[float] = []
+        for category in domain.get("categories") or []:
+            for competency in category.get("competencies") or []:
+                total += 1
+                assessment = competency.get("assessment") or {}
+                score = assessment.get("score")
+                count = int(competency.get("evidence_count") or 0)
+                if count > 0 or score is not None:
+                    with_evidence += 1
+                if score is not None:
+                    scored.append(float(score))
+                if count > 0 or score is not None:
+                    evidenced.append(
+                        {
+                            "name": competency.get("name") or competency.get("id") or "",
+                            "domain": domain.get("label") or domain.get("id") or "",
+                            "score": competency_score_label(assessment),
+                            "evidence": count,
+                        }
+                    )
+        mean = round(sum(scored) / len(scored), 1) if scored else None
+        domains.append(
+            {
+                "domain": domain.get("label") or domain.get("id") or "",
+                "total": total,
+                "with_evidence": with_evidence,
+                "mean": "Not measured" if mean is None else f"{mean} ({len(scored)} scored)",
+            }
+        )
+    return domains, evidenced
+
+
+def _draw_competencies(pdf: FPDF, competency_profile: dict | None):
+    _section_heading(pdf, "Competency Evidence")
+    pdf.set_font("Helvetica", "I", 8.5)
+    pdf.set_text_color(100, 116, 139)
+    if not isinstance(competency_profile, dict):
+        pdf.multi_cell(
+            0, 5,
+            "Competency evidence is not included in this transcript. It is "
+            "derived from your practice record and is available in your profile "
+            "when Career DNA insights are enabled and consent is on.",
+            new_x="LMARGIN", new_y="NEXT",
+        )
+        return
+    domains, evidenced = competency_transcript_rows(competency_profile)
+    if not evidenced:
+        pdf.multi_cell(
+            0, 5,
+            "No competency evidence yet. Scores are unmeasured, not zero. "
+            "Complete an exercise with evidence to begin a competency record.",
+            new_x="LMARGIN", new_y="NEXT",
+        )
+    pdf.set_text_color(51, 65, 85)
+    pdf.set_font("Helvetica", "", 8)
+    pdf.multi_cell(
+        0, 4.5,
+        "A competency with no evidence is shown as Not measured, never as "
+        "zero. Scores are provisional where some assessment dimensions have no "
+        "evidence.",
+        new_x="LMARGIN", new_y="NEXT",
+    )
+    pdf.ln(2)
+    widths = [90, 46, 46]
+    headers = ["Domain", "Competencies with evidence", "Mean assessment score"]
+    _table_header(pdf, headers, widths)
+    for index, row in enumerate(domains):
+        if pdf.get_y() > 267:
+            pdf.add_page()
+            _table_header(pdf, headers, widths)
+        if index % 2 == 0:
+            pdf.set_fill_color(250, 251, 253)
+        else:
+            pdf.set_fill_color(255, 255, 255)
+        pdf.set_font("Helvetica", "", 7.5)
+        values = [
+            _truncate(row["domain"], 68),
+            f"{row['with_evidence']}/{row['total']}",
+            _truncate(row["mean"], 36),
+        ]
+        for column, (value, width) in enumerate(zip(values, widths, strict=False)):
+            pdf.cell(width, 6, value, fill=True, align="L" if column == 0 else "C")
+        pdf.ln()
+    if evidenced:
+        pdf.ln(2)
+        _section_heading(pdf, "Evidenced Competencies")
+        widths = [82, 44, 36, 20]
+        headers = ["Competency", "Domain", "Score", "Evidence"]
+        _table_header(pdf, headers, widths)
+        for index, row in enumerate(evidenced):
+            if pdf.get_y() > 267:
+                pdf.add_page()
+                _table_header(pdf, headers, widths)
+            if index % 2 == 0:
+                pdf.set_fill_color(250, 251, 253)
+            else:
+                pdf.set_fill_color(255, 255, 255)
+            pdf.set_font("Helvetica", "", 7.5)
+            values = [
+                _truncate(row["name"], 60),
+                _truncate(row["domain"], 32),
+                _truncate(row["score"], 28),
+                str(row["evidence"]),
+            ]
+            for column, (value, width) in enumerate(zip(values, widths, strict=False)):
+                pdf.cell(width, 6, value, fill=True, align="L" if column <= 1 else "C")
+            pdf.ln()
+
+
 def _draw_achievements(pdf: FPDF, achievements: list):
     _section_heading(pdf, "Achievements")
     if not achievements:
@@ -305,7 +441,11 @@ def _draw_achievements(pdf: FPDF, achievements: list):
             pdf.set_text_color(51, 65, 85)
 
 
-def generate_profile_transcript(summary: dict, timezone_name: str | None = None) -> bytes:
+def generate_profile_transcript(
+    summary: dict,
+    timezone_name: str | None = None,
+    competency_profile: dict | None = None,
+) -> bytes:
     """Build the transcript PDF from a profile summary payload."""
     pdf = ProfileTranscriptPDF()
     apply_pdf_metadata(pdf, "Learner transcript", "Profile transcript")
@@ -321,6 +461,7 @@ def generate_profile_transcript(summary: dict, timezone_name: str | None = None)
     _draw_track_progress(pdf, summary.get("tracks", []))
     _draw_completions(pdf, summary.get("completions", []), local_tz)
     _draw_achievements(pdf, summary.get("achievements", []))
+    _draw_competencies(pdf, competency_profile)
 
     pdf.ln(6)
     pdf.set_font("Helvetica", "I", 7.5)

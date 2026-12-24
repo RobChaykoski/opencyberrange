@@ -897,7 +897,14 @@ def profile_transcript_pdf(
 ):
     """Render the profile summary as a PDF transcript."""
     summary = _build_profile_summary(db, current_user)
-    pdf_bytes = generate_profile_transcript(summary, current_user.timezone)
+    competency_profile = None
+    if advanced_dna_insights_enabled(db) and consent_service.blocked_status(
+        db, current_user.id, "cyber_dna"
+    ) is None:
+        competency_profile = build_competency_assessment_profile(db, current_user)
+    pdf_bytes = generate_profile_transcript(
+        summary, current_user.timezone, competency_profile
+    )
     filename = f"SWOCTS-Cyber-Range-Transcript-{current_user.username}.pdf"
     log_admin_action(
         action=AuditActions.USER_DATA_EXPORTED,

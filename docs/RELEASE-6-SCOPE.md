@@ -159,7 +159,7 @@ proof, authentication hardening, and the release rehearsal.
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
 | Competency contracts | **Complete** | 224 of 224 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
 | Coverage gate for every object | **Complete** | Labs, all 9 quiz pathways, and all 13 role-profile capstones map cleanly; every level badge carries an explicit competency list in `badge-competencies.yaml` (50 level badges), generated from the reviewed lab contracts and gated in CI. Audit result: `READY for Release 6 object coverage` |
-| Learner-visible score gate | **Partial** | DNA, portfolio, readiness, competency views, and the portfolio export show unmeasured rather than zero; analytics PDFs print a dash for a zero denominator with a legend. The transcript PDF carries no competency score, so it has nothing to gate |
+| Learner-visible score gate | **Complete** | DNA, portfolio, readiness, competency views, analytics PDFs, and the portfolio export show unmeasured rather than zero. The transcript PDF now renders a Competency Evidence section where missing scores read **Not measured** and provisional scores are labelled; competency evidence is included only when advanced DNA insights are enabled and `cyber_dna` consent is on |
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
 | Career GPS navigation contract (6.1) | **Shipped, post-5.65.15** | `GET /api/navigation/position` and `/route/{role_id}`: position, ranked destinations, territory, ordered gaps with one lab each, and a four-factor pivot. Consent-gated on `cyber_gps`. See [Navigation contract](NAVIGATION-CONTRACT.md) |
@@ -184,10 +184,12 @@ proof, authentication hardening, and the release rehearsal.
    `platform/backend/app/data/badge-competencies.yaml`, derived from the
    reviewed lab contracts and checked by `scripts/generate-badge-competencies.py
    --check`.
-3. **Close the learner-visible rule.** The portfolio export now says *Not
-   measured* and analytics PDFs print a dash for a zero denominator with a
-   legend. The transcript PDF carries no competency score. Keep the regression
-   test (`tests/test_unmeasured_exports.py`) as exports change.
+3. **Learner-visible rule (closed).** The portfolio export says *Not measured*,
+   analytics PDFs print a dash for a zero denominator with a legend, and the
+   transcript PDF now renders competency evidence with **Not measured** for
+   missing scores and provisional labels for partial evidence (consent and
+   feature-gated). Keep the regression tests in
+   `tests/test_unmeasured_exports.py` as exports change.
 4. **Prove analytics at cohort scale.** Done 10 December 2026:
    `scripts/analytics-scale-proof.py` seeded 200 learners into a scratch
    PostgreSQL database and timed the six dashboards. All six were under the 2 s

@@ -1033,7 +1033,7 @@
       "sha256": "3bee032b78a73f4ac877f3c14498b45489ae8fecad81587c3f04c2adada7658d"
     },
     "platform/backend/app/routers/profile.py": {
-      "sha256": "0bc783f7803de53bb69dd62073164f2e8c32d1d268dae36a7156c54082cd6165"
+      "sha256": "19c08289d61206a6f0346e1e2a144743341f8f886f7db72a302694be66381e6c"
     },
     "platform/backend/app/routers/public_config.py": {
       "sha256": "cb4e119f63f01503986fd7b55c989273f3a6c87d3e65c8be16142a794705d85e"
@@ -1561,7 +1561,7 @@
       "sha256": "79191e58f3c06bd97d5212087b9a7b135cf06a0e9fd3949e341a22625c2f48af"
     },
     "platform/backend/app/services/profile_report.py": {
-      "sha256": "a755fce90fd908fdaefc1254a9e465ae705f4c9a0e04ba92e739b7fb9bb9816e"
+      "sha256": "ad9ecac35845913d0f02ac2b0f6c7542d4dd921362a512aacd487ba7b1590267"
     },
     "platform/backend/app/services/question_bank.py": {
       "sha256": "145c60b7643f2da62e2c7237be5c70782585427c8d23787d18ae4ba360689ae8"

@@ -1,7 +1,8 @@
 # Learner-visible scores
 
-Status: **implemented for DNA, portfolio, readiness, and competency views; regression-tested**.
-The transcript PDF and exported reports still need the same audit.
+Status: **implemented for DNA, portfolio, readiness, competency views, and the
+transcript PDF; regression-tested**. Exported CSV/formats and admin aggregates
+continue to be audited as they change.
 
 Release 6.0 requires that a learner never sees a low score where the honest
 answer is **no evidence**.
@@ -44,10 +45,21 @@ use `score || 0` internally, but display may not.
 component with `overall: null` and asserts that `0/99` is absent and the
 unmeasured text is present. It also asserts a real score still renders.
 
+## Transcript PDF and profile report
+
+`platform/backend/app/services/profile_report.py` now renders a **Competency
+Evidence** section with a per-domain summary and evidenced competency rows.
+`competency_score_label()` maps a missing score to **Not measured** and marks
+provisional scores; `competency_transcript_rows()` keeps the evidence count and
+never converts absence to zero. Competency evidence is included only when the
+advanced DNA insights feature is enabled and `cyber_dna` consent is on;
+otherwise the transcript states that competency evidence is not included.
+The regression tests live in `tests/test_unmeasured_exports.py` (plus the
+existing transcript endpoint test).
+
 ## Remaining audit
 
-- Transcript PDF and profile report.
-- Exported CSV/PDF competency rows.
+- Exported CSV/PDF competency rows in other reports.
 - Admin and instructor aggregate exports.
 - Any new component that formats a competency score.
 
