@@ -61,9 +61,12 @@ def print_report(audit: dict) -> None:
     )
     print(
         f"Capstones: {audit['capstones']['status']} "
-        f"({audit['capstones']['objects']} objects)"
+        f"({audit['capstones']['mapped']} mapped / {audit['capstones']['objects']} objects)"
     )
-    print(f"Badges: {audit['badges']['status']}")
+    print(
+        f"Badges: {audit['badges']['status']} "
+        f"({audit['badges']['mapped']} mapped / {audit['badges']['total']})"
+    )
     if audit["release_6_ready"]:
         print("Result: READY for Release 6 object coverage")
     else:

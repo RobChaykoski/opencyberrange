@@ -19,7 +19,7 @@
       "sha256": "8d522de85e90558736466641b7db443b495b391360ba0a3a25524bef02be205c"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "d275dbd038491721750a912470b5f5e305b0b0ab1f68d16fc71f2526b190c43e"
+      "sha256": "d5c469591ed3c475b2a71be06e0b17a51191e7a16affffa4f5a58d75a3b5a2fb"
     },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
@@ -593,6 +593,9 @@
     },
     "platform/backend/app/data/attack-techniques.yaml": {
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
+    },
+    "platform/backend/app/data/badge-competencies.yaml": {
+      "sha256": "3186fe0f23d76a865855a6084656252c3ed867e7d0127ba6d959b69621a4634a"
     },
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
       "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
@@ -1321,7 +1324,7 @@
       "sha256": "1fc6b9c641bf79a804f5b55e826cbbe30cdee76c4e6e790fb4c97b07d3613b59"
     },
     "platform/backend/app/services/competency_coverage.py": {
-      "sha256": "f24d4fe4153ec82bfeeccaa1b1db3baa9a2c39568253131c889b884dbd4235b6"
+      "sha256": "cac25e18e3c971eac840fa1039aaae01788657a4c64de94f4f7a0e1e90eab6b9"
     },
     "platform/backend/app/services/competency_model.py": {
       "sha256": "b8c40f2a611857323d3cab77e9b6afc1e202f40f0a23ca74345f1ccab6273856"

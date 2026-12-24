@@ -62,6 +62,9 @@ jobs:
       - name: Audit evidence notebook coverage
         run: python scripts/audit-evidence-notebook-coverage.py --check
 
+      - name: Verify badge competency lists are current
+        run: python scripts/generate-badge-competencies.py --check
+
       - name: Guard the Alembic revision graph
         run: python scripts/check-alembic-safety.py
 

@@ -158,7 +158,7 @@ proof, authentication hardening, and the release rehearsal.
 | Rubric registry | **Shipped** | Five versioned rubrics, including the capstone brief |
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
 | Competency contracts | **Complete** | 224 of 224 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
-| Coverage gate for every object | **Partial** | Labs and all 9 quiz pathways map cleanly; audit result is `Foundation (6.0): READY`. Capstones are `not_implemented` and badges are `derived`; decide whether 6.0 ships with those labelled gaps or adds per-badge competency lists |
+| Coverage gate for every object | **Complete** | Labs, all 9 quiz pathways, and all 13 role-profile capstones map cleanly; every level badge carries an explicit competency list in `badge-competencies.yaml` (50 level badges), generated from the reviewed lab contracts and gated in CI. Audit result: `READY for Release 6 object coverage` |
 | Learner-visible score gate | **Partial** | DNA, portfolio, readiness, competency views, and the portfolio export show unmeasured rather than zero; analytics PDFs print a dash for a zero denominator with a legend. The transcript PDF carries no competency score, so it has nothing to gate |
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
@@ -176,10 +176,14 @@ proof, authentication hardening, and the release rehearsal.
 1. **Keep the contracts current.** All 223 are reviewed; the campaign is closed.
    When a lab changes, re-attest rather than re-run the campaign. Workflow:
    [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
-2. **Decide the coverage shape.** `python scripts/audit-release6-coverage.py
-   --fail-on-gaps` reports `Foundation (6.0): READY`. Capstones are
-   `not_implemented` and badges are `derived`; either label those gaps in the
-   release notes or add per-badge competency lists.
+2. **Coverage shape (resolved).** `python scripts/audit-release6-coverage.py
+   --fail-on-gaps` reports `READY for Release 6 object coverage` and
+   `Foundation (6.0): READY`. The 13 role-profile capstones map to their
+   critical competencies through the reviewed role file and Capstone Builder;
+   all 50 level badges have explicit competency lists in
+   `platform/backend/app/data/badge-competencies.yaml`, derived from the
+   reviewed lab contracts and checked by `scripts/generate-badge-competencies.py
+   --check`.
 3. **Close the learner-visible rule.** The portfolio export now says *Not
    measured* and analytics PDFs print a dash for a zero denominator with a
    legend. The transcript PDF carries no competency score. Keep the regression

@@ -41,7 +41,13 @@ def test_release6_audit_has_no_structural_mapping_gaps():
     assert audit["structural_gaps"] is False
     # Foundation is ready only when every contract carries a signed review.
     assert audit["foundation_ready"] is (audit["labs"]["pending_review"] == 0)
-    assert audit["release_6_ready"] is False
+    assert audit["capstones"]["status"] == "role_profile_capstones"
+    assert audit["capstones"]["objects"] == audit["capstones"]["mapped"] > 0
+    assert audit["badges"]["status"] == "explicit_competency_lists"
+    assert audit["badges"]["individually_mapped"] is True
+    assert audit["badges"]["mapped"] == audit["badges"]["total"] > 0
+    # Every object category is mapped when the lab contracts are reviewed.
+    assert audit["release_6_ready"] is (audit["foundation_ready"] and audit["structural_gaps"] is False)
 
 
 def test_review_packet_names_the_contract_and_the_checklist():

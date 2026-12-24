@@ -21,10 +21,13 @@ from app.services.competency_contract import (
     taxonomy_ids,
     taxonomy_names,
 )
+from app.services.lab_naming import parse_lab_slug
 from app.services.rubrics import load_rubrics
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 BANK_FILE = DATA_DIR / "certification-question-banks.yaml"
+ROLES_FILE = DATA_DIR / "curriculum-roles.yaml"
+BADGE_FILE = DATA_DIR / "badge-competencies.yaml"
 PLATFORM_DIR = Path(__file__).resolve().parents[3]
 LABS_DIR = PLATFORM_DIR / "labs"
 WEIGHT_EPSILON = 0.001
@@ -83,6 +86,111 @@ def _weight_sum(items: list) -> float:
     return total
 
 
+def _capstone_coverage(known: set[str]) -> tuple[dict, bool]:
+    """Map the role-profile capstones (Capstone Builder inputs) to competencies."""
+    try:
+        payload = yaml.safe_load(ROLES_FILE.read_text(encoding="utf-8")) or {}
+    except OSError:
+        payload = {}
+    pathways = [row for row in (payload.get("pathways") or []) if isinstance(row, dict) and row.get("id")]
+    missing: list[str] = []
+    unknown: list[str] = []
+    mapped = 0
+    for pathway in pathways:
+        profile_id = str(pathway.get("id"))
+        capstone = pathway.get("capstone") or {}
+        critical = [str(item) for item in (pathway.get("critical_competencies") or []) if str(item)]
+        if not isinstance(capstone, dict) or not str(capstone.get("title") or "").strip() or not critical:
+            missing.append(profile_id)
+        for competency_id in critical:
+            if competency_id not in known:
+                unknown.append(f"{profile_id}:{competency_id}")
+        if profile_id not in missing and not any(item.startswith(f"{profile_id}:") for item in unknown):
+            mapped += 1
+    report = {
+        "status": "role_profile_capstones",
+        "objects": len(pathways),
+        "mapped": mapped,
+        "missing": missing,
+        "unknown_competencies": unknown,
+        "rubric": "capstone-brief",
+        "note": (
+            "Each role profile defines a capstone with critical competencies; "
+            "the Capstone Builder plans from those reviewed competency lists."
+        ),
+    }
+    return report, bool(missing or unknown or not pathways)
+
+
+def _expected_badges(contracts: dict) -> dict[str, dict]:
+    expected: dict[str, dict] = {}
+    for path in sorted(LABS_DIR.rglob("lab.yaml")):
+        slug = path.parent.name
+        contract = contracts.get(slug)
+        if not isinstance(contract, dict):
+            continue
+        track, level, _number = parse_lab_slug(slug)
+        if not track or level is None:
+            continue
+        key = f"{track}:{level}"
+        entry = expected.setdefault(key, {"labs": set(), "competencies": set()})
+        entry["labs"].add(slug)
+        for item in contract.get("competency_ids") or []:
+            if isinstance(item, dict) and item.get("id"):
+                entry["competencies"].add(str(item["id"]))
+    return expected
+
+
+def _badge_coverage(contracts: dict, known: set[str]) -> tuple[dict, bool]:
+    """Validate the explicit per-level badge competency list."""
+    try:
+        payload = yaml.safe_load(BADGE_FILE.read_text(encoding="utf-8")) or {}
+    except OSError:
+        payload = {}
+    badges = payload.get("badges") or {}
+    expected = _expected_badges(contracts)
+    missing = sorted(set(expected) - set(badges))
+    stale = sorted(set(badges) - set(expected))
+    mismatched: list[str] = []
+    unknown: list[str] = []
+    mapped = 0
+    for key, entry in sorted(badges.items()):
+        if not isinstance(entry, dict):
+            mismatched.append(key)
+            continue
+        labs = {str(item) for item in (entry.get("labs") or [])}
+        competencies = {str(item) for item in (entry.get("competencies") or [])}
+        for competency_id in competencies:
+            if competency_id not in known:
+                unknown.append(f"{key}:{competency_id}")
+        want = expected.get(key)
+        if want is None:
+            continue
+        if labs != want["labs"] or competencies != want["competencies"]:
+            mismatched.append(key)
+            continue
+        if not any(item.startswith(f"{key}:") for item in unknown):
+            mapped += 1
+    problems = bool(missing or stale or mismatched or unknown or not expected)
+    report = {
+        "status": "explicit_competency_lists",
+        "individually_mapped": not problems,
+        "total": len(expected),
+        "mapped": mapped,
+        "missing": missing,
+        "stale": stale,
+        "mismatched": mismatched,
+        "unknown_competencies": unknown,
+        "source": "platform/backend/app/data/badge-competencies.yaml",
+        "note": (
+            "Each level badge lists the competencies of the reviewed lab "
+            "contracts in its track level. Event badges are defined by their "
+            "event experience, not by the curriculum levels."
+        ),
+    }
+    return report, problems
+
+
 def release6_audit() -> dict:
     """Check every object that must carry a competency mapping for 6.0."""
     contracts = load_contracts().get("labs") or {}
@@ -133,7 +241,7 @@ def release6_audit() -> dict:
         for contract in contracts.values()
         if isinstance(contract, dict) and contract.get("review_status") == "reviewed"
     )
-    gaps = (
+    base_gaps = (
         bool(missing_competencies)
         or bool(unknown_competencies)
         or bool(bad_weights)
@@ -142,13 +250,17 @@ def release6_audit() -> dict:
         or bool(labs_without_contract)
         or bool(quizzes_without_contract)
     )
+    capstones, capstone_gaps = _capstone_coverage(known)
+    badges, badge_gaps = _badge_coverage(contracts, known)
+    gaps = base_gaps or capstone_gaps or badge_gaps
     foundation_ready = (
-        not gaps
+        not base_gaps
         and len(contracts) > 0
         and reviewed == len(contracts)
         and len(pathways) > 0
         and not quiz_unmapped
     )
+    release_6_ready = foundation_ready and not capstone_gaps and not badge_gaps
     return {
         "labs": {
             "total": len(lab_slugs),
@@ -171,20 +283,11 @@ def release6_audit() -> dict:
             "with_contract": len(quiz_slugs) - len(quizzes_without_contract),
             "without_contract": quizzes_without_contract,
         },
-        "capstones": {
-            "status": "not_implemented",
-            "objects": 0,
-            "mapped": 0,
-        },
-        "badges": {
-            "status": "derived_from_level_certificates",
-            "individually_mapped": False,
-            "note": "A badge inherits the competencies of the reviewed labs in its level.",
-        },
+        "capstones": capstones,
+        "badges": badges,
         "structural_gaps": gaps,
         "foundation_ready": foundation_ready,
-        # Capstone objects and per-badge competency lists do not exist yet.
-        "release_6_ready": False,
+        "release_6_ready": release_6_ready,
     }
 
 

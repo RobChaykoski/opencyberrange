@@ -1,0 +1,795 @@
+version: '1.0'
+generated_by: scripts/generate-badge-competencies.py
+source: platform/backend/app/data/competency-contracts.yaml
+note: Each entry is the explicit competency list for the level badge of that track and level, derived
+  from the reviewed contracts of the labs in the level.
+badges:
+  ai:1:
+    track_slug: ai
+    level_number: 1
+    labs:
+    - ai-1-1-prompt-injection-basics
+    - ai-1-2-jailbreak-policy-bypass
+    - ai-1-3-indirect-prompt-injection
+    competencies:
+    - AI-001
+    - AI-002
+    - AI-003
+    - AI-004
+  ai:2:
+    track_slug: ai
+    level_number: 2
+    labs:
+    - ai-2-1-agent-hijacking
+    - ai-2-2-multi-agent-privilege-escalation
+    competencies:
+    - AI-001
+    - AI-005
+    - AI-006
+    - AI-008
+  beginning-cybersecurity:1:
+    track_slug: beginning-cybersecurity
+    level_number: 1
+    labs:
+    - beginning-cybersecurity-1-1-rangebox-first-steps
+    - beginning-cybersecurity-1-2-rangebox-file-hunt
+    - beginning-cybersecurity-1-3-cyberchef-base64-basics
+    - beginning-cybersecurity-1-4-cyberchef-caesar-shift
+    - beginning-cybersecurity-1-5-cyberchef-layered-message
+    - beginning-cybersecurity-1-6-read-the-link
+    - beginning-cybersecurity-1-7-know-the-file
+    - beginning-cybersecurity-1-8-forwarded-message
+    competencies:
+    - PROF-001
+    - PROF-004
+    - PROF-007
+    - WEB-001
+    - WEB-002
+    - WEB-003
+    - WEB-004
+  beginning-cybersecurity:2:
+    track_slug: beginning-cybersecurity
+    level_number: 2
+    labs:
+    - beginning-cybersecurity-2-1-rangebox-network-basics
+    - beginning-cybersecurity-2-2-rangebox-browser-and-source
+    - beginning-cybersecurity-2-3-email-metadata
+    - beginning-cybersecurity-2-4-mfa-lost-phone
+    - beginning-cybersecurity-2-5-rangebox-log-review
+    - beginning-cybersecurity-2-6-rangebox-beginner-challenge
+    competencies:
+    - CLD-002
+    - NET-001
+    - NET-011
+    - NET-021
+    - NET-033
+    - WEB-001
+    - WEB-005
+    - WEB-007
+    - WEB-009
+    - WEB-010
+    - WEB-019
+    - WIN-012
+  beginning-cybersecurity:3:
+    track_slug: beginning-cybersecurity
+    level_number: 3
+    labs:
+    - beginning-cybersecurity-3-1-rangebox-log-detective
+    - beginning-cybersecurity-3-2-media-provenance
+    competencies:
+    - FOR-001
+    - FOR-005
+    - FOR-006
+    - FOR-007
+    - NET-001
+    - NET-011
+    - NET-021
+    - NET-033
+  beginning-cybersecurity:4:
+    track_slug: beginning-cybersecurity
+    level_number: 4
+    labs:
+    - beginning-cybersecurity-4-1-devfest-community-portal
+    - beginning-cybersecurity-4-2-crypto-rug-pull
+    competencies:
+    - OSINT-001
+    - OSINT-002
+    - OSINT-003
+    - OSINT-004
+    - PROF-001
+    - PROF-004
+    - PROF-007
+  forensics:1:
+    track_slug: forensics
+    level_number: 1
+    labs:
+    - forensics-1-1-windows-memory-volatility
+    competencies:
+    - FOR-001
+    - FOR-002
+    - FOR-012
+    - FOR-013
+  forensics:2:
+    track_slug: forensics
+    level_number: 2
+    labs:
+    - forensics-2-1-voip-call-reconstruction
+    - forensics-2-2-topology-forensics-guided
+    - forensics-2-3-topology-forensics-independent
+    competencies:
+    - FOR-001
+    - FOR-002
+    - FOR-005
+    - FOR-006
+    - FOR-009
+    - FOR-011
+  forensics:3:
+    track_slug: forensics
+    level_number: 3
+    labs:
+    - forensics-3-1-live-linux-memory
+    competencies:
+    - FOR-001
+    - FOR-002
+    - FOR-005
+    - FOR-011
+  identity:1:
+    track_slug: identity
+    level_number: 1
+    labs:
+    - identity-1-1-secure-authentication
+    - identity-1-2-oauth-oidc-sso
+    - identity-1-3-nhi-oauth-abuse
+    competencies:
+    - WEB-007
+    - WIN-009
+    - WIN-012
+    - WIN-013
+  identity:2:
+    track_slug: identity
+    level_number: 2
+    labs:
+    - identity-2-1-identity-lifecycle
+    - identity-2-2-managed-identity-to-runcommand
+    - identity-2-3-entra-app-secrets-pim
+    competencies:
+    - WEB-007
+    - WIN-009
+    - WIN-012
+    - WIN-013
+  linux:1:
+    track_slug: linux
+    level_number: 1
+    labs:
+    - linux-1-1-ssh-service-detection
+    - linux-1-2-multi-service-discovery
+    - linux-1-3-service-interaction
+    - linux-1-4-non-standard-port-discovery
+    - linux-1-5-nse-script-enumeration
+    - linux-1-6-version-vulnerability-identification
+    - linux-1-7-network-discovery
+    - linux-1-8-service-triage
+    competencies:
+    - LIN-008
+    - LIN-011
+    - LIN-014
+    - LIN-019
+    - LIN-021
+    - NET-011
+    - NET-013
+    - NET-023
+    - NET-031
+    - NET-033
+    - PROF-001
+    - PROF-003
+  linux:2:
+    track_slug: linux
+    level_number: 2
+    labs:
+    - linux-2-1-ssh-basic-login
+    - linux-2-10-snmp-breadcrumb-trail
+    - linux-2-2-ssh-user-discovery
+    - linux-2-3-ssh-file-discovery
+    - linux-2-4-ssh-command-execution
+    - linux-2-5-ssh-history-analysis
+    - linux-2-6-ssh-privilege-escalation
+    - linux-2-7-smb-share-enumeration
+    - linux-2-8-snmp-community-strings
+    - linux-2-9-smb-credential-hunt
+    competencies:
+    - LIN-003
+    - LIN-004
+    - LIN-005
+    - LIN-006
+    - LIN-011
+    - LIN-014
+    - LIN-019
+    - LIN-020
+    - LIN-021
+    - NET-023
+  linux:3:
+    track_slug: linux
+    level_number: 3
+    labs:
+    - linux-3-1-suid-privilege-escalation
+    - linux-3-2-password-hash-cracking
+    - linux-3-3-suid-maze
+    - linux-3-4-hash-relay
+    competencies:
+    - LIN-003
+    - LIN-004
+    - LIN-019
+    - LIN-020
+  linux:4:
+    track_slug: linux
+    level_number: 4
+    labs:
+    - linux-4-1-credential-pivot-attack
+    - linux-4-2-post-exploitation-data-harvest
+    - linux-4-3-three-hop-pivot
+    - linux-4-4-encrypted-exfiltration
+    competencies:
+    - LIN-003
+    - LIN-005
+    - LIN-021
+    - LIN-024
+  linux:5:
+    track_slug: linux
+    level_number: 5
+    labs:
+    - linux-5-4-suricata-live-detection
+    - linux-5-5-capstone-ctf
+    - linux-5-6-brute-force-detection
+    - linux-5-7-black-box-ctf
+    competencies:
+    - IR-008
+    - IR-009
+    - LIN-018
+    - LIN-022
+    - LIN-024
+    - LIN-025
+    - PROF-003
+    - PROF-010
+  linux:9:
+    track_slug: linux
+    level_number: 9
+    labs:
+    - linux-9-1-meridian-data-breach-assessment
+    - linux-9-2-cryptovault-recovery-operation
+    - linux-final-1-branch-office-practice
+    - linux-final-2-clinic-final
+    - linux-final-3-architecture-mock
+    - linux-midterm-2-full-penetration-test
+    - linux-midterm-3-blind-penetration-test
+    competencies:
+    - IR-001
+    - IR-008
+    - IR-009
+    - LIN-019
+    - LIN-021
+    - LIN-024
+    - PROF-003
+    - PROF-010
+  malware:1:
+    track_slug: malware
+    level_number: 1
+    labs:
+    - malware-1-1-eicar-triage
+    - malware-1-2-strings-static-analysis
+    - malware-1-3-ghidra-static-reversing
+    - malware-1-4-c2-pcap-wireshark
+    - malware-1-5-inetsim-c2-detection
+    - malware-1-6-email-attachment-analysis
+    - malware-1-7-embedded-js-worddoc-inetsim
+    competencies:
+    - MAL-001
+    - MAL-002
+    - MAL-003
+    - MAL-004
+  malware:2:
+    track_slug: malware
+    level_number: 2
+    labs:
+    - malware-2-1-pe-header-analysis
+    - malware-2-2-yara-fundamentals
+    - malware-2-3-yara-incident-triage
+    competencies:
+    - IR-001
+    - MAL-005
+    - MAL-006
+    - MAL-008
+    - MAL-009
+    - NET-035
+  metasploit:1:
+    track_slug: metasploit
+    level_number: 1
+    labs:
+    - metasploit-1-1-workspace-and-modules
+    - metasploit-1-2-service-discovery
+    - metasploit-1-3-validate-before-exploit
+    - metasploit-1-4-first-shell
+    competencies:
+    - NET-033
+    - OSINT-002
+    - OSINT-005
+    - PROF-001
+    - PROF-004
+    - PROF-007
+    - WEB-013
+    - WEB-014
+    - WEB-017
+    - WEB-018
+  metasploit:2:
+    track_slug: metasploit
+    level_number: 2
+    labs:
+    - metasploit-2-1-meterpreter-session
+    - metasploit-2-2-database-credentials
+    - metasploit-2-3-pivot-to-local-service
+    - metasploit-2-4-persistence-and-reporting
+    competencies:
+    - IR-004
+    - IR-009
+    - PROF-010
+  network:0:
+    track_slug: network
+    level_number: 0
+    labs:
+    - network-0-1-ping-basics
+    - network-0-2-dns-basics
+    - network-0-3-name-or-network
+    competencies:
+    - NET-001
+    - NET-011
+    - NET-021
+    - NET-033
+  network:1:
+    track_slug: network
+    level_number: 1
+    labs:
+    - network-1-1-packet-capture-analysis
+    - network-1-1-port-scan-detection
+    - network-1-2-http-traffic-analysis
+    - network-1-2-log-correlation
+    - network-1-3-dns-anomaly-detection
+    - network-1-4-failed-login-analysis
+    competencies:
+    - LIN-018
+    - NET-029
+    - NET-030
+    - NET-031
+    - NET-032
+    - NET-035
+    - SOC-001
+    - TH-003
+  network:2:
+    track_slug: network
+    level_number: 2
+    labs:
+    - network-2-1-ftp-credential-extraction
+    - network-2-2-smtp-email-analysis
+    - network-2-3-http-session-hijacking
+    - network-2-4-dns-exfiltration
+    - network-2-5-attack-chain-analysis
+    - network-2-6-wstunnel-c2-tunneling
+    - network-2-7-arkime-session-triage
+    competencies:
+    - NET-029
+    - NET-030
+    - NET-031
+    - NET-032
+  network:12:
+    track_slug: network
+    level_number: 12
+    labs:
+    - network-12-1-firewall-fundamentals
+    - network-12-2-device-topology-engine
+    - network-12-2-firewall-policy-hardening
+    - network-12-3-two-router-transit
+    - network-12-4-firewall-service-path
+    - network-12-5-multi-service-router
+    - network-12-6-appliance-segment
+    competencies:
+    - NET-001
+    - NET-011
+    - NET-021
+    - NET-033
+  ntn:1:
+    track_slug: ntn
+    level_number: 1
+    labs:
+    - ntn-1-1-bus-telemetry-and-commands
+    competencies:
+    - NTN-001
+    - NTN-002
+    - NTN-003
+    - NTN-004
+  osint:1:
+    track_slug: osint
+    level_number: 1
+    labs:
+    - osint-1-1-public-footprint
+    - osint-1-2-image-intelligence
+    - osint-1-3-exif-metadata
+    - osint-1-4-researcher-self-audit
+    competencies:
+    - OSINT-001
+    - OSINT-002
+    - OSINT-003
+    - OSINT-005
+  osint:2:
+    track_slug: osint
+    level_number: 2
+    labs:
+    - osint-2-1-source-code-intelligence
+    - osint-2-2-public-homepage
+    - osint-2-3-responsive-leak
+    - osint-2-4-public-profile
+    - osint-2-5-public-banner
+    competencies:
+    - OSINT-001
+    - OSINT-002
+    - OSINT-003
+    - OSINT-004
+    - OSINT-005
+    - OSINT-006
+    - OSINT-008
+  osint:3:
+    track_slug: osint
+    level_number: 3
+    labs:
+    - osint-3-1-noise-in-the-nest
+    competencies:
+    - OSINT-001
+    - OSINT-002
+    - OSINT-008
+    - OSINT-012
+  ot:1:
+    track_slug: ot
+    level_number: 1
+    labs:
+    - ot-1-1-modbus-register-analysis
+    - ot-1-2-modbus-setpoint-tampering
+    - ot-1-3-modbus-gateway-bypass
+    competencies:
+    - OT-001
+    - OT-002
+    - OT-003
+    - OT-004
+  ot:2:
+    track_slug: ot
+    level_number: 2
+    labs:
+    - ot-2-1-s7comm-register-access
+    competencies:
+    - OT-001
+    - OT-002
+    - OT-006
+    - OT-010
+  ot:3:
+    track_slug: ot
+    level_number: 3
+    labs:
+    - ot-3-1-ics-pcap-forensics
+    competencies:
+    - OT-001
+    - OT-002
+    - OT-006
+    - OT-010
+  software-security:1:
+    track_slug: software-security
+    level_number: 1
+    labs:
+    - software-security-1-1-hidden-export-route
+    competencies:
+    - WEB-001
+    - WEB-005
+    - WEB-009
+    - WEB-019
+  software-security:2:
+    track_slug: software-security
+    level_number: 2
+    labs:
+    - software-security-2-1-diagnostics-command-injection
+    competencies:
+    - WEB-013
+    - WEB-014
+    - WEB-017
+    - WEB-018
+  software-security:3:
+    track_slug: software-security
+    level_number: 3
+    labs:
+    - software-security-3-1-first-karate-feature
+    - software-security-3-2-assertions-and-examples
+    - software-security-3-3-authentication-and-reuse
+    - software-security-3-4-negative-tests-and-evidence
+    competencies:
+    - CLD-002
+    - WEB-001
+    - WEB-005
+    - WEB-007
+    - WEB-009
+    - WEB-010
+    - WEB-019
+    - WIN-012
+  web:1:
+    track_slug: web
+    level_number: 1
+    labs:
+    - web-1-1-basic-directory-enumeration
+    - web-1-2-technology-identification
+    - web-1-3-http-methods-enumeration
+    - web-1-4-header-analysis
+    - web-1-5-subdomain-discovery
+    - web-1-6-comprehensive-web-reconnaissance
+    - web-1-7-directory-traversal
+    - web-1-8-traversal-scavenger-hunt
+    competencies:
+    - NET-022
+    - NET-033
+    - WEB-001
+    - WEB-003
+    - WEB-004
+    - WEB-005
+    - WEB-009
+    - WEB-017
+    - WEB-019
+  web:2:
+    track_slug: web
+    level_number: 2
+    labs:
+    - web-2-1-basic-sql-injection-get
+    - web-2-1-http-status-trust
+    - web-2-2-insecure-api-endpoints
+    - web-2-3-command-injection
+    - web-2-4-api-enumeration-gauntlet
+    - web-2-5-filtered-injection
+    competencies:
+    - WEB-001
+    - WEB-005
+    - WEB-007
+    - WEB-009
+    - WEB-012
+    - WEB-013
+    - WEB-014
+    - WEB-018
+    - WEB-019
+  web:3:
+    track_slug: web
+    level_number: 3
+    labs:
+    - web-3-1-hidden-login-discovery
+    - web-3-2-sql-injection-to-shell
+    - web-3-3-full-web-to-root
+    - web-3-4-postgres-injection-to-rce
+    - web-3-5-webshell-upload-filter-bypass
+    competencies:
+    - WEB-009
+    - WEB-013
+    - WEB-014
+    - WEB-017
+  web:11:
+    track_slug: web
+    level_number: 11
+    labs:
+    - web-11-1-api-inventory
+    - web-11-10-modern-appsec-capstone
+    - web-11-11-zap-baseline-triage
+    - web-11-12-kubelet-anonymous-api
+    - web-11-2-api-bola-bfla
+    - web-11-3-graphql-security
+    - web-11-4-jwt-security
+    - web-11-5-oauth-abuse
+    - web-11-6-devsecops-pipeline
+    - web-11-7-container-security
+    - web-11-8-kubernetes-security
+    - web-11-9-supply-chain-integrity
+    competencies:
+    - IR-008
+    - IR-009
+    - PROF-003
+    - PROF-010
+    - WEB-001
+    - WEB-005
+    - WEB-009
+    - WEB-019
+  windows:1:
+    track_slug: windows
+    level_number: 1
+    labs:
+    - windows-1-1-basic-port-scan
+    - windows-1-2-multiple-port-discovery
+    - windows-1-3-windows-service-version-detection
+    - windows-1-4-windows-os-detection
+    - windows-1-5-comprehensive-windows-enumeration
+    competencies:
+    - NET-031
+    - NET-033
+    - PROF-001
+    - WIN-001
+    - WIN-003
+    - WIN-020
+  windows:2:
+    track_slug: windows
+    level_number: 2
+    labs:
+    - windows-2-1-smb-connection-test
+    - windows-2-10-ad-to-smb-scenario
+    - windows-2-2-smb-share-listing
+    - windows-2-3-smb-anonymous-share-access
+    - windows-2-4-smb-file-retrieval
+    - windows-2-5-smb-null-session-connection
+    - windows-2-6-smb-null-session-share-enumeration
+    - windows-2-7-smb-user-enumeration-via-null-session
+    - windows-2-8-smb-comprehensive-null-session-enumeration
+    - windows-2-9-ad-fundamentals-basics
+    competencies:
+    - FOR-006
+    - NET-027
+    - NET-028
+    - PROF-001
+    - WIN-002
+    - WIN-009
+    - WIN-012
+    - WIN-013
+    - WIN-020
+  windows:3:
+    track_slug: windows
+    level_number: 3
+    labs:
+    - windows-3-1-smb-manual-credential-test
+    - windows-3-2-smb-multiple-credential-testing
+    - windows-3-3-smb-single-user-brute-force
+    - windows-3-4-smb-username-enumeration-and-brute-force
+    - windows-3-5-smb-full-credential-attack
+    competencies:
+    - IR-002
+    - NET-001
+    - NET-002
+    - NET-003
+    - NET-004
+    - PROF-004
+    - PROF-008
+    - WIN-002
+    - WIN-012
+    - WIN-020
+  windows:4:
+    track_slug: windows
+    level_number: 4
+    labs:
+    - windows-4-1-rdp-service-detection
+    - windows-4-2-rdp-version-enumeration
+    - windows-4-3-rdp-manual-connection-test
+    - windows-4-4-rdp-credential-guessing
+    - windows-4-5-rdp-brute-force-attack
+    - windows-4-6-rdp-session-access-and-flag-retrieval
+    competencies:
+    - NET-001
+    - NET-002
+    - NET-003
+    - NET-004
+  windows:5:
+    track_slug: windows
+    level_number: 5
+    labs:
+    - windows-5-1-winrm-service-detection
+    - windows-5-2-winrm-version-and-configuration-enumeration
+    - windows-5-3-winrm-manual-authentication
+    - windows-5-4-winrm-credential-brute-force
+    - windows-5-5-winrm-command-execution
+    - windows-5-6-winrm-file-retrieval
+    competencies:
+    - NET-001
+    - NET-002
+    - NET-003
+    - NET-004
+    - WEB-013
+    - WEB-014
+    - WEB-017
+    - WEB-018
+  windows:6:
+    track_slug: windows
+    level_number: 6
+    labs:
+    - windows-6-1-mssql-service-detection
+    - windows-6-2-mssql-version-and-instance-enumeration
+    - windows-6-3-mssql-manual-authentication
+    - windows-6-4-mssql-credential-brute-force
+    - windows-6-5-mssql-basic-query-execution
+    - windows-6-6-mssql-xp-cmdshell-activation
+    - windows-6-7-mssql-file-system-access-via-xp-cmdshell
+    competencies:
+    - NET-001
+    - NET-002
+    - NET-003
+    - NET-004
+    - WEB-013
+    - WEB-014
+    - WEB-017
+    - WEB-018
+  windows:7:
+    track_slug: windows
+    level_number: 7
+    labs:
+    - windows-7-1-ldap-service-detection
+    - windows-7-2-ldap-anonymous-bind-test
+    - windows-7-3-ldap-base-dn-enumeration
+    - windows-7-4-ldap-user-enumeration
+    - windows-7-5-ldap-group-enumeration
+    - windows-7-6-ldap-comprehensive-enumeration
+    competencies:
+    - NET-001
+    - NET-002
+    - NET-003
+    - NET-004
+  windows:8:
+    track_slug: windows
+    level_number: 8
+    labs:
+    - windows-8-1-single-service-credential-discovery
+    - windows-8-2-cross-service-credential-reuse
+    - windows-8-3-multi-service-credential-reuse
+    - windows-8-4-credential-discovery-and-reuse-chain
+    - windows-8-5-cme-credential-reuse-automation
+    competencies:
+    - NET-001
+    - NET-002
+    - NET-003
+    - NET-004
+  windows:9:
+    track_slug: windows
+    level_number: 9
+    labs:
+    - windows-9-1-windows-network-assessment
+    - windows-9-2-multi-service-exploitation
+    - windows-9-3-complete-windows-penetration-test
+    competencies:
+    - IR-008
+    - IR-009
+    - PROF-003
+    - PROF-010
+  windows:10:
+    track_slug: windows
+    level_number: 10
+    labs:
+    - windows-10-1-network-enumeration-assessment
+    - windows-10-2-midterm-assessment
+    competencies:
+    - IR-008
+    - IR-009
+    - PROF-003
+    - PROF-010
+  windows:11:
+    track_slug: windows
+    level_number: 11
+    labs:
+    - windows-11-1-ad-domain-enumeration
+    - windows-11-10-host-evasion-detection
+    - windows-11-2-kerberoasting
+    - windows-11-3-asrep-spray
+    - windows-11-4-acl-dacl-abuse
+    - windows-11-5-delegation-abuse
+    - windows-11-6-adcs-abuse
+    - windows-11-7-dcsync-tickets
+    - windows-11-8-gpo-laps-defence
+    - windows-11-9-ad-capstone
+    competencies:
+    - CLD-002
+    - FOR-001
+    - FOR-005
+    - FOR-006
+    - FOR-007
+    - IR-008
+    - IR-009
+    - LIN-020
+    - PROF-003
+    - PROF-010
+    - WEB-007
+    - WEB-010
+    - WIN-001
+    - WIN-002
+    - WIN-003
+    - WIN-004
+    - WIN-012
+    - WIN-021
