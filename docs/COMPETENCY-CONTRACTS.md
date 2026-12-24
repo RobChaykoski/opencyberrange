@@ -21,8 +21,8 @@ history. Those signals are prohibited for every lab.
 ## Coverage
 
 - Labs: **230**
-- Reviewed: **224**
-- Baseline derived, awaiting review: **6**
+- Reviewed: **230**
+- Baseline derived, awaiting review: **0**
 
 ## Highest-use reviewed labs
 
@@ -87,6 +87,8 @@ Ranked by recorded completions in the production database on 2026-11-16.
 | - | - | `identity-1-2-oauth-oidc-sso` | Identity | intermediate | 50 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
 | - | - | `identity-1-3-nhi-oauth-abuse` | Identity | intermediate | 55 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
 | - | - | `identity-2-1-identity-lifecycle` | Identity | beginner | 40 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
+| - | - | `identity-2-2-managed-identity-to-runcommand` | Identity | advanced | 80 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
+| - | - | `identity-2-3-entra-app-secrets-pim` | Identity | advanced | 75 | `WIN-009` 0.40, `WIN-012` 0.30, `WIN-013` 0.20, `WEB-007` 0.10 | medium (0.65) |
 | - | - | `linux-1-7-network-discovery` | Linux | beginner | 30 | `LIN-011` 0.40, `LIN-014` 0.30, `NET-011` 0.20, `NET-013` 0.10 | medium (0.65) |
 | - | - | `linux-1-8-service-triage` | Linux | beginner | 40 | `LIN-011` 0.40, `LIN-014` 0.30, `NET-011` 0.20, `NET-013` 0.10 | medium (0.65) |
 | - | - | `linux-2-1-ssh-basic-login` | Linux | beginner | 20 | `LIN-005` 0.40, `LIN-006` 0.30, `LIN-011` 0.20, `LIN-021` 0.10 | medium (0.65) |
@@ -189,6 +191,7 @@ Ranked by recorded completions in the production database on 2026-11-16.
 | - | - | `web-11-1-api-inventory` | Web | beginner | 60 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
 | - | - | `web-11-10-modern-appsec-capstone` | Web | advanced | 160 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
 | - | - | `web-11-11-zap-baseline-triage` | Web | intermediate | 60 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
+| - | - | `web-11-12-kubelet-anonymous-api` | Web | advanced | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
 | - | - | `web-11-2-api-bola-bfla` | Web | intermediate | 80 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
 | - | - | `web-11-3-graphql-security` | Web | intermediate | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
 | - | - | `web-11-4-jwt-security` | Web | intermediate | 90 | `WEB-001` 0.40, `WEB-005` 0.30, `WEB-009` 0.20, `WEB-019` 0.10 | medium (0.65) |
@@ -206,9 +209,12 @@ Ranked by recorded completions in the production database on 2026-11-16.
 | - | - | `web-3-1-hidden-login-discovery` | Web | intermediate | 60 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
 | - | - | `web-3-2-sql-injection-to-shell` | Web | intermediate | 60 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
 | - | - | `web-3-3-full-web-to-root` | Web | advanced | 90 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
+| - | - | `web-3-4-postgres-injection-to-rce` | Web | advanced | 75 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
+| - | - | `web-3-5-webshell-upload-filter-bypass` | Web | intermediate | 60 | `WEB-009` 0.40, `WEB-013` 0.30, `WEB-014` 0.20, `WEB-017` 0.10 | medium (0.65) |
 | - | - | `windows-10-1-network-enumeration-assessment` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
 | - | - | `windows-10-2-midterm-assessment` | Windows | intermediate | 120 | `IR-008` 0.40, `IR-009` 0.30, `PROF-003` 0.20, `PROF-010` 0.10 | medium (0.65) |
 | - | - | `windows-11-1-ad-domain-enumeration` | Windows | beginner | 60 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
+| - | - | `windows-11-10-host-evasion-detection` | Windows | advanced | 85 | `FOR-001` 0.40, `FOR-005` 0.30, `FOR-006` 0.20, `FOR-007` 0.10 | medium (0.65) |
 | - | - | `windows-11-2-kerberoasting` | Windows | intermediate | 90 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
 | - | - | `windows-11-3-asrep-spray` | Windows | intermediate | 80 | `WIN-001` 0.40, `WIN-002` 0.30, `WIN-003` 0.20, `WIN-004` 0.10 | medium (0.65) |
 | - | - | `windows-11-4-acl-dacl-abuse` | Windows | advanced | 110 | `LIN-020` 0.40, `WIN-012` 0.35, `WIN-021` 0.25 | medium (0.65) |

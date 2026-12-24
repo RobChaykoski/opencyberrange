@@ -15,19 +15,15 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 | Measure | Value |
 |---|---:|
 | Contracts | **230** |
-| Reviewed | **224** |
-| Awaiting review | **6** |
-| Review coverage | **97.4%** |
+| Reviewed | **230** |
+| Awaiting review | **0** |
+| Review coverage | **100.0%** |
 
 | Track | Awaiting review |
 |---|---:|
-| Identity | 2 |
-| Web | 3 |
-| Windows | 1 |
 
 | Contract status | Count |
 |---|---:|
-| `baseline_derived` | 6 |
 
 ## Review campaign
 
@@ -65,12 +61,6 @@ Per-track worksheets: [`docs/reviews/competency/`](reviews/competency/README.md)
 
 | Lab | Track | Difficulty | Visibility | Minutes | Competencies | Evidence | Status |
 |---|---|---|---|---:|---|---|---|
-| `identity-2-2-managed-identity-to-runcommand` Cloud Identity Path: Managed Identity to Azure Run Command | Identity | advanced | public | 80 | WIN-009, WIN-012, WIN-013, WEB-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
-| `identity-2-3-entra-app-secrets-pim` Cloud Identity Path: ROPC Sign-In, App Secrets, and Global Administrator | Identity | advanced | public | 75 | WIN-009, WIN-012, WIN-013, WEB-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
-| `web-11-12-kubelet-anonymous-api` DevSecOps: Anonymous Kubelet API and Secret Exposure | Web | advanced | public | 90 | WEB-001, WEB-005, WEB-009, WEB-019 | flag, validation_step, analyst_answer, artifact | baseline_derived |
-| `web-3-4-postgres-injection-to-rce` Tracking Portal SQL Injection to Database RCE | Web | advanced | public | 75 | WEB-009, WEB-013, WEB-014, WEB-017 | flag, validation_step, analyst_answer, artifact | baseline_derived |
-| `web-3-5-webshell-upload-filter-bypass` KYC Upload Filter Bypass to Web Shell | Web | intermediate | public | 60 | WEB-009, WEB-013, WEB-014, WEB-017 | flag, validation_step, analyst_answer, artifact | baseline_derived |
-| `windows-11-10-host-evasion-detection` Host Evasion and Credential Theft Telemetry Triage | Windows | advanced | public | 85 | FOR-001, FOR-005, FOR-006, FOR-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 
 ## Review rule
 

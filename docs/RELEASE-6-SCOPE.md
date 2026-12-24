@@ -20,9 +20,11 @@ the curriculum matches the labs it runs on.
 | 4 | Pilot measured | Of learners who earn the flag on the pilot labs, at least 60% submit the evidence notebook; median time to first working lab 15 minutes or less |
 | 5 | No regressions | All gates green at tag, signed supply-chain lock, rollback tags on production |
 
-State on 23 December 2026: 230 labs, 224 contracts reviewed and 6 December 2026
-labs (`web-3-4`, `web-3-5`, `web-11-12`, `identity-2-2`, `identity-2-3`,
-`windows-11-10`) baseline-derived pending instructor review sign-off; see
+State on 24 December 2026: 230 labs and **230 of 230 contracts reviewed**,
+including the six December 2026 labs (`web-3-4`, `web-3-5`, `web-11-12`,
+`identity-2-2`, `identity-2-3`, `windows-11-10`) signed off after the 5.65.88
+production deploy; `audit-release6-coverage.py` reports
+`Foundation (6.0): READY`. See
 [ARTEX detection coverage](ARTEX-DETECTION-COVERAGE.md). **Outcome 1 is
 complete:** every lab is classified in
 [EVIDENCE-NOTEBOOK-COVERAGE.md](EVIDENCE-NOTEBOOK-COVERAGE.md) — **58 opt-in**
