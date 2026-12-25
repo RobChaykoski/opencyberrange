@@ -1,0 +1,73 @@
+"""Host boot units stay recoverable across slow cold boots and power loss."""
+
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parents[3]
+SYSTEMD = REPO / "deploy" / "systemd"
+SETUP_SCRIPT = REPO / "scripts" / "setup-range-server.sh"
+
+
+def _unit(name: str) -> str:
+    return (SYSTEMD / name).read_text(encoding="utf-8")
+
+
+def _directive_values(unit: str, section: str, key: str) -> list[str]:
+    values: list[str] = []
+    active = False
+    for raw in unit.splitlines():
+        line = raw.strip()
+        if line.startswith("[") and line.endswith("]"):
+            active = line == f"[{section}]"
+            continue
+        if active and line.startswith(f"{key}="):
+            values.append(line.split("=", 1)[1].strip())
+    return values
+
+
+def test_platform_watchdog_timer_does_not_depend_on_boot_activation_time():
+    timer = _unit("ocr-platform-watchdog.timer")
+    assert _directive_values(timer, "Timer", "OnCalendar") == ["*:0/2"]
+    assert _directive_values(timer, "Timer", "Persistent") == ["true"]
+    # OnBootSec/OnUnitActiveSec can leave the timer "elapsed" with no next run
+    # when a slow boot activates the timer after OnBootSec has passed.
+    assert not _directive_values(timer, "Timer", "OnBootSec")
+    assert not _directive_values(timer, "Timer", "OnUnitActiveSec")
+
+
+def test_platform_watchdog_waits_for_docker_in_the_script_not_the_unit():
+    service = _unit("ocr-platform-watchdog.service")
+    after = " ".join(_directive_values(service, "Unit", "After"))
+    assert "docker.service" not in after
+    assert any(
+        "ensure-platform.sh" in value
+        for value in _directive_values(service, "Service", "ExecStart")
+    )
+
+
+def test_deployment_monitor_timer_is_calendar_driven():
+    timer = _unit("ocr-monitor.timer")
+    assert _directive_values(timer, "Timer", "OnCalendar") == ["*:0/5"]
+    assert _directive_values(timer, "Timer", "Persistent") == ["true"]
+    assert not _directive_values(timer, "Timer", "OnBootSec")
+    assert not _directive_values(timer, "Timer", "OnUnitActiveSec")
+
+
+def test_deployment_monitor_checks_after_the_platform_has_started():
+    service = _unit("ocr-monitor.service")
+    after = " ".join(_directive_values(service, "Unit", "After"))
+    assert "ocr-platform.service" in after
+
+
+def test_peer_manager_waits_for_docker_bridge():
+    script = SETUP_SCRIPT.read_text(encoding="utf-8")
+    marker = "cat > /etc/systemd/system/ocr-peer-manager.service <<EOF"
+    start = script.index(marker) + len(marker)
+    block = script[start : script.index("\nEOF", start)]
+    after = next(
+        line for line in block.splitlines() if line.startswith("After=")
+    )
+    wants = next(
+        line for line in block.splitlines() if line.startswith("Wants=")
+    )
+    assert "docker.service" in after
+    assert "docker.service" in wants

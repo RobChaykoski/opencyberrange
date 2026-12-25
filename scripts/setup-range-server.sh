@@ -1007,8 +1007,10 @@ EOF
     cat > /etc/systemd/system/ocr-peer-manager.service <<EOF
 [Unit]
 Description=OpenCyberRange WireGuard Peer Management API
-After=network.target wg-quick@${VPN_INTERFACE}.service
-Wants=wg-quick@${VPN_INTERFACE}.service
+# Peer Manager binds the Docker bridge address, so wait for wg-quick and
+# Docker rather than retrying until 172.17.0.1 appears on a cold boot.
+After=network.target wg-quick@${VPN_INTERFACE}.service docker.service
+Wants=wg-quick@${VPN_INTERFACE}.service docker.service
 
 [Service]
 Type=simple

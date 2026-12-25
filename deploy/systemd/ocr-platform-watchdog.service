@@ -1,7 +1,10 @@
 [Unit]
 Description=OpenCyberRange platform watchdog
 Documentation=file:@PLATFORM_DIR@/docs/DEPLOYMENT-RUNBOOK.md
-After=docker.service network-online.target
+# Do not order after docker.service. ensure-platform.sh waits for dockerd
+# itself, so a slow cold boot must not leave the timer-triggered service
+# queued behind the unit the watchdog is meant to recover.
+After=network-online.target
 Wants=network-online.target
 StartLimitIntervalSec=0
 

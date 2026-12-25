@@ -12,8 +12,8 @@ The boot units make that recovery automatic and visible:
 | Unit | What it does |
 |---|---|
 | `ocr-platform.service` | Starts the stack once, waiting for `dockerd` instead of dependency-failing. |
-| `ocr-platform-watchdog.service` | Runs the same idempotent ensure script from the timer. |
-| `ocr-platform-watchdog.timer` | Every two minutes, including two minutes after boot. |
+| `ocr-platform-watchdog.service` | Runs the same idempotent ensure script from the timer; it waits for Docker itself instead of queuing behind `docker.service`. |
+| `ocr-platform-watchdog.timer` | Every two minutes on the calendar; a missed run is caught up after boot. |
 | `containerd-timeout.conf` | Raises the containerd start timeout to 300 seconds. |
 
 Install on each application host from the release checkout:

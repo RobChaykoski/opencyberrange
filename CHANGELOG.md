@@ -2,6 +2,24 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.89] - 2026-12-24
+
+### Fixed
+
+- **Cold-boot watchdog recovery:** `ocr-platform-watchdog.timer` now uses a
+  calendar schedule (`*:0/2`) with persistent catch-up instead of
+  `OnBootSec`/`OnUnitActiveSec`, which left the timer `active (elapsed)` with no
+  next run after the 24 December power outage. The watchdog service is no longer
+  ordered behind `docker.service`; `ensure-platform.sh` waits for dockerd itself.
+- **Deployment monitor boot ordering:** `ocr-monitor.timer` now runs on
+  `*:0/5` with persistent catch-up, and `ocr-monitor.service` checks after
+  `ocr-platform.service`, avoiding a false failure alert while the stack starts.
+- **Peer Manager boot ordering:** `ocr-peer-manager.service` now waits for
+  `docker.service` because it binds the Docker bridge address `172.17.0.1`,
+  stopping the cold-boot retry loop (37 restarts on development).
+- Added `tests/test_host_boot_units.py` guarding the host-unit schedules and
+  ordering, and refreshed the signed supply-chain lock.
+
 ## [5.65.88] - 2026-12-23
 
 ### Added

@@ -2,9 +2,10 @@
 Description=OpenCyberRange platform watchdog every two minutes
 
 [Timer]
-OnBootSec=2min
-OnUnitActiveSec=2min
-RandomizedDelaySec=15s
+# Calendar-aligned so a slow cold boot cannot activate the timer after
+# OnBootSec has already passed and leave it elapsed with no next run.
+OnCalendar=*:0/2
+AccuracySec=15s
 Persistent=true
 Unit=ocr-platform-watchdog.service
 

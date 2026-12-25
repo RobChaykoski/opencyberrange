@@ -41,6 +41,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.89
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.89` | SWOCTS Cyber Range Release 5.65.89 | Fixes cold-boot host-unit recovery after the 24 December power outage: calendar watchdog and monitor timers, no Docker ordering on the watchdog, monitor checks after the platform starts, and Peer Manager waits for Docker |
+
 ## Release 5.65.88
 
 | Tag | Release | Status |
