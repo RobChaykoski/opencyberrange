@@ -2662,7 +2662,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "f3d042fb1238dddfb3487d73af2f75a6935a876eeb7aedd221eac96814d87c10"
+      "sha256": "5592a00c1b3698bae91e3070fec9d3590973950a47fe6d6802ca097bf83008d0"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"

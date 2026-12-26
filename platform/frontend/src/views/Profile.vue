@@ -1597,15 +1597,21 @@ const careerSections = [
   { key: 'credentials', label: 'External credentials' },
 ]
 const mfaEnrollmentRequired = computed(() => route.query.mfa === 'required')
+const summaryLoading = ref(true)
+const profileTabsReady = computed(() => !loading.value && !summaryLoading.value)
 
-watch(profileTabKeys, (keys) => {
-  if (!keys.includes(activeTab.value)) {
-    activeTab.value = 'overview'
+const normalizeProfileTab = () => {
+  if (!profileTabsReady.value) return
+  if (profileTabKeys.value.includes(activeTab.value)) return
+  activeTab.value = 'overview'
+  if (String(route.query.tab || '')) {
     const query = { ...route.query }
     delete query.tab
     router.replace({ query })
   }
-})
+}
+
+watch([profileTabKeys, profileTabsReady], normalizeProfileTab)
 
 const setTab = (tab) => {
   if (!profileTabKeys.value.includes(tab)) return
@@ -1637,7 +1643,13 @@ const moveTab = (direction) => {
 watch(
   () => route.query.tab,
   (tab) => {
-    const next = profileTabKeys.value.includes(String(tab || '')) ? String(tab) : 'overview'
+    const requested = String(tab || '')
+    const allowed = ALL_PROFILE_TABS.includes(requested) ? requested : 'overview'
+    if (!profileTabsReady.value) {
+      activeTab.value = allowed
+      return
+    }
+    const next = profileTabKeys.value.includes(allowed) ? allowed : 'overview'
     if (next !== activeTab.value) activeTab.value = next
   }
 )
@@ -1648,12 +1660,6 @@ watch(hasCareerAtlas, (enabled) => {
   }
 })
 
-watch(summary, () => {
-  if (!profileTabKeys.value.includes(activeTab.value)) {
-    activeTab.value = 'overview'
-  }
-})
-const summaryLoading = ref(true)
 const summaryError = ref('')
 const titleSaving = ref(false)
 const titleMessage = ref('')
