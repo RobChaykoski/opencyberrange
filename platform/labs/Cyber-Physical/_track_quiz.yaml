@@ -1,0 +1,57 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General cyber-physical security benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "cp-track-1"
+    prompt: "Why is availability and safety often prioritised over confidentiality in operational technology (OT)?"
+    options: [
+      "Operational and physical processes can cause safety or continuity harm if disrupted.",
+      "OT systems never contain sensitive information.",
+      "OT networks are always air-gapped.",
+      "Confidentiality controls are impossible to apply in OT."
+    ]
+    correct: 0
+    explanation: "In OT, disruptive or unsafe process conditions can have physical consequences, so security decisions weigh availability, integrity, and safety heavily."
+    reference:
+      label: "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security"
+      url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+
+  - id: "cp-track-2"
+    prompt: "What does the Purdue Enterprise Reference Architecture model describe?"
+    options: [
+      "Hierarchical levels separating enterprise IT from industrial control processes.",
+      "A method for generating strong passwords.",
+      "A routing protocol used by PLCs.",
+      "A regulatory standard for medical records."
+    ]
+    correct: 0
+    explanation: "The Purdue model groups OT/ICS components into levels, from field devices through supervisory and control layers up to enterprise IT, guiding segmentation decisions."
+    reference:
+      label: "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security"
+      url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+
+  - id: "cp-track-3"
+    prompt: "Why is passive network monitoring often preferred to active scanning on a live control network?"
+    options: [
+      "Active scanning can disturb fragile controllers or process sequences; passive monitoring observes without injecting traffic.",
+      "Passive monitoring requires no network visibility.",
+      "Active scanning never discovers OT assets.",
+      "Passive monitoring encrypts all traffic."
+    ]
+    correct: 0
+    explanation: "Active probes can cause unintended behaviour in sensitive industrial equipment. Passive monitoring derives asset and protocol visibility from mirrored traffic without adding load."
+    reference:
+      label: "NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security"
+      url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+
+  - id: "cp-track-4"
+    prompt: "Which IEC standard provides a framework of security requirements for industrial automation and control systems?"
+    options: ["IEC 62443", "PCI DSS", "HIPAA", "RFC 1918"]
+    correct: 0
+    explanation: "IEC 62443 defines industrial automation and control system security requirements and guidance across zones, conduits, and system lifecycle phases."
+    reference:
+      label: "IEC 62443 series: Security for industrial automation and control systems"
+      url: "https://www.isa.org/standards-and-publications/isa-standards/isa-iec-62443-series-of-standards"

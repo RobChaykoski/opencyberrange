@@ -1,0 +1,57 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General network-engineering security benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "neteng-track-1"
+    prompt: "What role does an IPAM/source-of-truth system such as NetBox play in network operations?"
+    options: [
+      "It records authoritative network inventory, addressing, and relationships for automation and documentation.",
+      "It replaces routing protocols on core switches.",
+      "It encrypts all LAN traffic.",
+      "It prevents VLAN misconfigurations automatically."
+    ]
+    correct: 0
+    explanation: "A source of truth centralises authoritative data about sites, prefixes, addresses, devices, and cabling so documentation and automation stay consistent."
+    reference:
+      label: "NetBox Documentation"
+      url: "https://docs.netbox.dev/en/stable/"
+
+  - id: "neteng-track-2"
+    prompt: "Why should network device configurations be backed up and versioned?"
+    options: [
+      "To detect unexpected changes, compare against baselines, and restore after failures.",
+      "To increase routing convergence time.",
+      "To eliminate the need for change control.",
+      "To allow plaintext credentials in configuration files."
+    ]
+    correct: 0
+    explanation: "Configuration backups and diffs provide change visibility, audit evidence, and recovery capability after mistakes or incidents."
+    reference:
+      label: "NIST SP 800-53 Rev. 5: Configuration Management (CM)"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "neteng-track-3"
+    prompt: "Which technique detects BGP route hijacking by checking whether an AS is authorised to announce a prefix?"
+    options: ["RPKI validation", "DHCP snooping", "Spanning Tree Protocol", "Port mirroring"]
+    correct: 0
+    explanation: "Resource Public Key Infrastructure (RPKI) cryptographically binds address prefixes to authorised ASes, allowing relying parties to flag invalid route announcements."
+    reference:
+      label: "RFC 6480: An Infrastructure to Support Secure Internet Routing"
+      url: "https://www.rfc-editor.org/rfc/rfc6480"
+
+  - id: "neteng-track-4"
+    prompt: "What is the benefit of automated network compliance checks against intended state?"
+    options: [
+      "Drift and policy violations are detected quickly and consistently before they persist.",
+      "They remove the need to monitor the network.",
+      "They make manual change approval unnecessary in all cases.",
+      "They eliminate the need for configuration backups."
+    ]
+    correct: 0
+    explanation: "Automated checks continuously compare device state and configuration to policy, catching drift consistently and providing evidence for remediation."
+    reference:
+      label: "NIST SP 800-53 Rev. 5: Configuration Management (CM)"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"

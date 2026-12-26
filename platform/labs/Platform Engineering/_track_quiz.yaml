@@ -1,0 +1,62 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General platform-engineering security benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "platform-track-1"
+    prompt: "Why should a container run as a non-root user where possible?"
+    options: [
+      "To limit the impact of a compromise and the privileges available inside the container.",
+      "To make the image download faster.",
+      "To remove the need for an image registry.",
+      "To allow it to access the host kernel directly."
+    ]
+    correct: 0
+    explanation: "Least privilege reduces the blast radius of a container compromise. Running as non-root also supports host-level controls such as user namespace remapping."
+    reference:
+      label: "OWASP Docker Security Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html"
+
+  - id: "platform-track-2"
+    prompt: "What is the risk of mounting the Docker socket into a container?"
+    options: [
+      "The container can effectively control the Docker daemon and the host.",
+      "It only prevents the container from using DNS.",
+      "It disables container logging.",
+      "It makes the container read-only."
+    ]
+    correct: 0
+    explanation: "Access to the Docker socket is equivalent to root-level control of the host daemon, allowing an attacker to launch privileged containers or read host data."
+    reference:
+      label: "Docker Docs: Protect the Docker daemon socket"
+      url: "https://docs.docker.com/engine/security/protect-access/"
+
+  - id: "platform-track-3"
+    prompt: "Which practice best reduces the risk of leaked credentials in CI/CD pipelines?"
+    options: [
+      "Use short-lived scoped secrets injected at runtime and keep them out of logs and source.",
+      "Commit secrets to the repository for convenience.",
+      "Print environment variables during every build for debugging.",
+      "Share one long-lived administrator token across projects."
+    ]
+    correct: 0
+    explanation: "Short-lived, scoped secrets injected at runtime minimise exposure. Secrets must not be committed or echoed into build logs."
+    reference:
+      label: "OWASP CI/CD Security Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+
+  - id: "platform-track-4"
+    prompt: "Why should container images be scanned before deployment?"
+    options: [
+      "To detect vulnerable packages and misconfigurations before they reach production.",
+      "To increase the container's network throughput.",
+      "To replace runtime monitoring.",
+      "To remove the need for signed images."
+    ]
+    correct: 0
+    explanation: "Image scanning shifts detection left, catching known vulnerable packages and misconfigurations at build time. It complements, but does not replace, runtime monitoring and image signing."
+    reference:
+      label: "CIS Docker Benchmark"
+      url: "https://www.cisecurity.org/benchmark/docker"

@@ -37,7 +37,7 @@ The current tree has:
 - **21 lab-specific certification banks** for high-value exercises across
   Windows, Linux, Web, Network, Forensics, OSINT, Malware, AI, Identity,
   Space/NTN, and Beginning Cybersecurity.
-- **14 track fallback banks**, so every exercise in every track has a check even
+- **20 track fallback banks**, so every exercise in every track has a check even
   when no lab-specific certification bank exists yet.
 
 Run the checker to see the current numbers:

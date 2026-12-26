@@ -1,0 +1,62 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General security-operations benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "soc-track-1"
+    prompt: "What is the primary purpose of a SIEM in a security operations centre?"
+    options: [
+      "To collect, normalise, correlate, and alert on security telemetry from multiple sources.",
+      "To replace endpoint antivirus agents.",
+      "To store user credentials for single sign-on.",
+      "To encrypt backups at rest."
+    ]
+    correct: 0
+    explanation: "A SIEM aggregates and correlates telemetry from endpoints, network, identity, and cloud sources so analysts can detect and investigate activity."
+    reference:
+      label: "NIST SP 800-61r3: Incident Response Recommendations and Considerations"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+
+  - id: "soc-track-2"
+    prompt: "What should an analyst do first when an alert fires with high confidence?"
+    options: [
+      "Validate the alert, scope affected assets, and follow the triage runbook.",
+      "Immediately reimage every host on the network.",
+      "Delete the alert to keep the queue clear.",
+      "Publish the suspected indicator publicly."
+    ]
+    correct: 0
+    explanation: "Triage validates the signal, determines scope and impact, and follows the documented escalation and containment steps in proportion to the finding."
+    reference:
+      label: "NIST SP 800-61r3: Incident Response Recommendations and Considerations"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+
+  - id: "soc-track-3"
+    prompt: "Why is a documented runbook valuable during incident response?"
+    options: [
+      "It provides consistent, repeatable triage and escalation steps under pressure.",
+      "It removes the need to collect evidence.",
+      "It guarantees that no incident will occur.",
+      "It replaces logging and monitoring."
+    ]
+    correct: 0
+    explanation: "Runbooks encode validated steps for common scenarios, reducing mistakes and improving consistency and handoffs during high-stress incidents."
+    reference:
+      label: "NIST SP 800-61r3: Incident Response Recommendations and Considerations"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+
+  - id: "soc-track-4"
+    prompt: "What is the difference between containment and eradication during incident response?"
+    options: [
+      "Containment limits spread and impact; eradication removes the root cause and adversary presence.",
+      "Containment deletes logs; eradication restores backups.",
+      "They are the same activity.",
+      "Eradication happens before detection; containment happens after recovery."
+    ]
+    correct: 0
+    explanation: "Containment stops an incident from spreading, while eradication removes malware, persistence, and access established by the adversary before recovery."
+    reference:
+      label: "NIST SP 800-61r3: Incident Response Recommendations and Considerations"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"

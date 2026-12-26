@@ -1,0 +1,52 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General detection-engineering benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "detection-track-1"
+    prompt: "Which Windows Security event ID records a successful logon?"
+    options: ["4624", "4625", "4688", "7045"]
+    correct: 0
+    explanation: "Event 4624 records a successful logon. 4625 records a failed logon, 4688 records process creation, and 7045 records a service installation."
+    reference:
+      label: "Microsoft Learn: 4624(S) An account was successfully logged on"
+      url: "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/event-4624"
+
+  - id: "detection-track-2"
+    prompt: "What does Sysmon Event ID 1 capture?"
+    options: ["Process creation", "Network connection", "File creation time change", "Driver load"]
+    correct: 0
+    explanation: "Sysmon Event ID 1 is process creation and includes image, command line, parent process, hashes, and user context. Event 3 is network connection."
+    reference:
+      label: "Microsoft Learn: Sysmon events"
+      url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon"
+
+  - id: "detection-track-3"
+    prompt: "Why should a detection engineer baseline legitimate administrative activity before alerting on it?"
+    options: [
+      "To reduce false positives from routine sanctioned behaviour.",
+      "To disable logging on domain controllers.",
+      "To increase the alert volume for the SOC.",
+      "To avoid capturing process command lines."
+    ]
+    correct: 0
+    explanation: "Baselines separate routine administrative activity from anomalous behaviour, reducing alert fatigue while keeping visibility of meaningful deviations."
+    reference:
+      label: "NIST SP 800-61r3: Incident Response Recommendations and Considerations"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+
+  - id: "detection-track-4"
+    prompt: "A process spawned by a word processor and making an outbound connection to an unusual host is best evaluated using which combination?"
+    options: [
+      "Process creation telemetry correlated with network connection telemetry.",
+      "Only DHCP lease logs.",
+      "Only the host's uptime counter.",
+      "Only a quarterly asset inventory."
+    ]
+    correct: 0
+    explanation: "Correlating parent/child process telemetry with network connections links the suspicious execution to its outbound activity and improves detection fidelity."
+    reference:
+      label: "MITRE ATT&CK: Phishing (T1566)"
+      url: "https://attack.mitre.org/techniques/T1566/"
