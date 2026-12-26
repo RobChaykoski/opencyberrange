@@ -61,6 +61,7 @@ group, a label set, a review cadence, and a storage/retention class.
 
 ## Release and governance
 
+- [Competition evaluation package](../competition/README.md)
 - [Release tags](RELEASES.md)
 - [Changelog](../CHANGELOG.md)
 - [Contributors and branches](CONTRIBUTORS-AND-BRANCHES.md)

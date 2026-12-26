@@ -86,7 +86,7 @@ replace the detailed pages it references.
 | ID | Item | Status | Next action |
 |---|---|---|---|
 | LG-01 | Relicence to AGPL-3.0-or-later + CC BY-SA 4.0 | **Blocked** | Written permission from Lewis Heuermann; draft in [UPSTREAM-LICENSE-PERMISSION-REQUEST.md](UPSTREAM-LICENSE-PERMISSION-REQUEST.md). |
-| LG-02 | Flag injection before pilot announcements | **In progress** | 149 of 222 rotate; 73 static. See [FLAG-EXPOSURE.md](FLAG-EXPOSURE.md). |
+| LG-02 | Flag injection before pilot announcements | **In progress** | 156 of 230 rotate; 74 static. See [FLAG-EXPOSURE.md](FLAG-EXPOSURE.md). |
 | LG-03 | Entity, insurance, ToS/AUP, minors' privacy template | Open | See [LEGAL-READINESS.md](LEGAL-READINESS.md). |
 | LG-04 | CLA grantee to the entity | Open | Incorporation first; then re-paper before external signatures. |
 | LG-05 | CLA enforcement gate | Partial | PR checkbox added; CLA-assistant or a status check is the next step. |

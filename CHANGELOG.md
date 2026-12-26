@@ -6,6 +6,10 @@ All notable changes to OpenCyberRange are recorded here.
 
 ### Changed
 
+- **Competition evaluation package:** added `competition/` with a judge-facing
+  map, seven-lab learning-outcomes evidence matrix, demo guide, testing
+  summary, accessibility and security references, known limitations, licence
+  and attribution, and submission checklist.
 - **Documentation accuracy:** reconciled active pages with the 5.65.90 release
   and catalogue: 230 lab definitions, 219 workbook-mapped labs, 14 tracks, 182
   public catalogue labs, 74 static-flag labs, and current competency-contract
