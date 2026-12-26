@@ -18,3 +18,28 @@ Resolved before this baseline: direct `/profile?tab=careers` and
 `/profile?tab=portfolio` links now keep the tab after loading; Career GPS
 overview now shows strengths and growth areas first and splits secondary
 sections behind sub-tabs.
+
+## Remediation status (27 December 2026)
+
+- **AF-01** fixed in `c2e75922`: standalone RangeBox receives
+  `OCR_PROXY_CIDR` for its `10.50.x.0/24` network; dev launch reached
+  `running` with `ready: true` immediately and stopped cleanly.
+- **AF-02** fixed in `c2e75922`: light-theme success/warning/danger tokens
+  updated; `/exercises` axe serious/critical = 0.
+- **AF-03** fixed in `c2e75922` and `ea9e39ac`: chapter/locked-row contrast
+  corrected and the level header was changed from a role=button container to a
+  real button plus sibling controls; `/exercises/detection` axe = 0.
+- **AF-04** fixed in `c2e75922`: workbook card accessible names now come from
+  visible content; `/workbooks` axe = 0.
+- **AF-05** fixed in `c2e75922`: light-theme danger token darkened;
+  `/profile?tab=security` axe = 0.
+- **AF-06** fixed in `c2e75922` and `ea9e39ac`: Career GPS and Portfolio
+  consent errors expose a direct "Open Privacy & consent" action; consent
+  defaults remain opt-in.
+- **AF-07** documented as intentional: nine dev-only `demotest-*` rows and
+  eleven assessment/midterm labs without workbooks; warning remains for
+  visibility.
+- Dark, light, and high-contrast axe checks on dashboard, exercises, track,
+  workbooks, security, Career GPS, and RangeBox report zero serious/critical
+  violations in the follow-up tree. Re-verify after future changes.
+

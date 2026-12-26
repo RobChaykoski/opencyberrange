@@ -3675,7 +3675,7 @@ watch(timeRemaining, (val) => {
   min-height: 24px;
   border: 0;
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.7rem;
   font-weight: 600;
   cursor: pointer;

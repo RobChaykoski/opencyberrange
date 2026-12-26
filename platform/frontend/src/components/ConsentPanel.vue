@@ -647,7 +647,7 @@ onUnmounted(() => {
 }
 
 .consent-panel__notice a {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 @media (max-width: 640px) {

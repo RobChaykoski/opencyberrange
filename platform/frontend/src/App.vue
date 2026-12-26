@@ -620,11 +620,12 @@ if (typeof window !== 'undefined') {
   --bg-secondary: #1e293b;
   --bg-tertiary: #334155;
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #94a3b8;
+  --text-secondary: #b6c2d4;
+  --text-muted: #b6c2d4;
   --border-color: #334155;
   --accent: #2563eb;
   --accent-text: #60a5fa;
+  --on-accent: #ffffff;
   --badge-blue: #60a5fa;
   --badge-slate: #94a3b8;
   --badge-green: #4ade80;
@@ -634,9 +635,11 @@ if (typeof window !== 'undefined') {
   --badge-cyan: #22d3ee;
   --badge-pink: #f472b6;
   --success: #22c55e;
+  --success-text: #22c55e;
   --warning: #f59e0b;
   --warning-text: #fbbf24;
-  --danger: #ef4444;
+  --danger: #f87171;
+  --danger-text: #f87171;
   --nav-label: #94a3b8;
   --hover-bg: rgba(51, 65, 85, 0.5);
   --hover-text: #f1f5f9;
@@ -670,9 +673,11 @@ if (typeof window !== 'undefined') {
   --badge-cyan: #0e7490;
   --badge-pink: #9d174d;
   --success: #166534;
+  --success-text: #166534;
   --warning: #92400e;
   --warning-text: #92400e;
   --danger: #b91c1c;
+  --danger-text: #b91c1c;
   --nav-label: #475569;
   --hover-bg: rgba(0, 0, 0, 0.05);
   --hover-text: #0f172a;
@@ -698,6 +703,7 @@ if (typeof window !== 'undefined') {
   --border-color: #ffffff;
   --accent: #22d3ee;
   --accent-text: #67e8f9;
+  --on-accent: #000000;
   --badge-blue: #67e8f9;
   --badge-slate: #e5e5e5;
   --badge-green: #4ade80;
@@ -707,9 +713,11 @@ if (typeof window !== 'undefined') {
   --badge-cyan: #67e8f9;
   --badge-pink: #f9a8d4;
   --success: #4ade80;
+  --success-text: #4ade80;
   --warning: #fbbf24;
   --warning-text: #fbbf24;
   --danger: #f87171;
+  --danger-text: #f87171;
   --nav-label: #e5e5e5;
   --hover-bg: #1f1f1f;
   --hover-text: #ffffff;
@@ -769,7 +777,7 @@ body {
   cursor: pointer; text-decoration: none; transition: all 0.15s;
 }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.btn--primary { background: var(--accent); color: #fff; }
+.btn--primary { background: var(--accent); color: var(--on-accent, #fff); }
 .btn--primary:hover:not(:disabled) { background: #2563eb; }
 .btn--secondary { background: var(--bg-tertiary); color: var(--text-secondary); border: 1px solid var(--border-color); }
 .btn--secondary:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }

@@ -3302,7 +3302,7 @@ onUnmounted(() => {
 }
 
 .profile-tab--active {
-  color: var(--accent);
+  color: var(--accent-text);
   border-bottom-color: var(--accent);
 }
 
@@ -3316,7 +3316,7 @@ onUnmounted(() => {
   padding: 0.05rem 0.35rem;
   border-radius: 999px;
   background: var(--accent-bg);
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.6875rem;
   text-align: center;
 }
@@ -3697,7 +3697,7 @@ onUnmounted(() => {
 
 .btn--primary {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent, white);
 }
 
 .btn--primary:hover:not(:disabled) {

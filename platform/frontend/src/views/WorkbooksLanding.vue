@@ -270,7 +270,7 @@ onUnmounted(() => { if (sortable) { sortable.destroy(); sortable = null } })
   gap: 0.35rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-text);
 }
 .wb-card__arrow {
   width: 15px;

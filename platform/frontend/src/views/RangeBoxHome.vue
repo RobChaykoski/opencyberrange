@@ -648,7 +648,7 @@ onUnmounted(() => {
 
 .rangebox-image-toggle__btn--active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent, #ffffff);
 }
 
 .rangebox-card__actions {
@@ -665,7 +665,7 @@ onUnmounted(() => {
 
 .btn--rangebox {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--on-accent, #ffffff);
 }
 
 .btn--rangebox:hover:not(:disabled) {
