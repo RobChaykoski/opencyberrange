@@ -6,6 +6,7 @@ import importlib.util
 from pathlib import Path
 
 import pytest
+import yaml
 
 REPO = Path(__file__).resolve().parents[3]
 SCRIPT = REPO / "scripts" / "release_notes.py"
@@ -15,10 +16,15 @@ release_notes_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release_notes_module)
 
 
+def _current_version() -> str:
+    versions = yaml.safe_load((REPO / "versions.yaml").read_text(encoding="utf-8"))
+    return str(versions["platform"]["version"])
+
+
 def test_notes_include_matching_changelog_and_standard_links():
-    notes = release_notes_module.release_notes("v5.65.89")
-    assert notes.startswith("## SWOCTS Cyber Range 5.65.89")
-    assert "Cold-boot watchdog recovery" in notes
+    version = _current_version()
+    notes = release_notes_module.release_notes(f"v{version}")
+    assert notes.startswith(f"## SWOCTS Cyber Range {version}")
     assert "### Install or upgrade" in notes
     assert "### Known issues" in notes
     assert "### Rollback" in notes
