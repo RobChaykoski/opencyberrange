@@ -34,8 +34,8 @@ def test_release6_audit_has_no_structural_mapping_gaps():
     assert audit["labs"]["missing_competencies"] == []
     assert audit["labs"]["unknown_competencies"] == []
     assert audit["labs"]["bad_weights"] == []
-    assert audit["quiz_pathways"]["total"] == 9
-    assert audit["quiz_pathways"]["mapped"] == 9
+    assert audit["quiz_pathways"]["total"] == 11
+    assert audit["quiz_pathways"]["mapped"] == 11
     assert audit["quiz_pathways"]["unmapped"] == []
     assert audit["exercise_quizzes"]["without_contract"] == []
     assert audit["structural_gaps"] is False
