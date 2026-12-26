@@ -2983,7 +2983,7 @@
       "sha256": "f08f563a56860357a3c246993e4fd3da16cf1df35cce49f9890c0b09eb1ab769"
     },
     "scripts/verify-upgrade.sh": {
-      "sha256": "9507ee78a10c50b3ab1133a4daaa40a2b9ff0271de969c8fac1849d42fa394a9"
+      "sha256": "e6167bfe4c081dbe5a7495e9cb46ee794e234978e3e460d4e62b9e26217f19a6"
     },
     "versions.yaml": {
       "sha256": "96c670c7ad63576873860f26c2849a024211d0b7b6798584f5b2844113ec11dd"

@@ -212,14 +212,20 @@ else
 fi
 
 if [[ -f "$SCRIPT_DIR/prebuild-labs.sh" ]]; then
-  PREBUILD_COUNT="$(bash "$SCRIPT_DIR/prebuild-labs.sh" --dry-run 2>/dev/null \
+  PREBUILD_OUT="$(bash "$SCRIPT_DIR/prebuild-labs.sh" --dry-run 2>&1)"
+  PREBUILD_RC=$?
+  PREBUILD_COUNT="$(printf '%s\n' "$PREBUILD_OUT" \
     | grep -cE '^[[:space:]]*\[[0-9]+/[0-9]+\].*Would build:')"
-  if [[ "$PREBUILD_COUNT" =~ ^[0-9]+$ ]] && (( PREBUILD_COUNT > 0 )); then
+  if [[ "$PREBUILD_RC" -ne 0 ]]; then
+    fail "lab prebuild dry-run failed"
+  elif [[ "$PREBUILD_COUNT" =~ ^[0-9]+$ ]] && (( PREBUILD_COUNT > 0 )); then
     if [[ "$LAB_COUNT" =~ ^[0-9]+$ ]] && (( PREBUILD_COUNT < LAB_COUNT )); then
       pass "lab prebuild script discovered $PREBUILD_COUNT buildable labs ($((LAB_COUNT - PREBUILD_COUNT)) use shared images)"
     else
       pass "lab prebuild script discovered $PREBUILD_COUNT buildable labs"
     fi
+  elif printf '%s' "$PREBUILD_OUT" | grep -q 'No labs found to build'; then
+    pass "lab prebuild script reports all lab images are current"
   else
     fail "lab prebuild script did not discover any buildable labs"
   fi

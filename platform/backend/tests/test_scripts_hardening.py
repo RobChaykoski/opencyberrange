@@ -54,6 +54,12 @@ def test_post_install_check_uses_python_for_backend_health():
     assert "exec -T backend curl" not in text
 
 
+def test_post_install_check_accepts_up_to_date_lab_images():
+    text = (SCRIPTS / "verify-upgrade.sh").read_text(encoding="utf-8")
+    assert "No labs found to build" in text
+    assert "lab prebuild script reports all lab images are current" in text
+
+
 def test_backend_trusts_proxy_headers_only_from_private_bridges():
     """Per-IP limits and audit rows need the real client address.
 

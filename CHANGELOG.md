@@ -2,6 +2,14 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [Unreleased]
+
+### Fixed
+
+- **Post-install prebuild check:** `scripts/verify-upgrade.sh` now treats
+  `prebuild-labs.sh --dry-run` reporting "No labs found to build" as a pass
+  when every lab image is current, instead of failing the check.
+
 ## [5.65.90] - 2026-12-25
 
 ### Changed
