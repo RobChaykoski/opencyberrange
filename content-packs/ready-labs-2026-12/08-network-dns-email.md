@@ -34,7 +34,7 @@ real domain, mailbox, or credential.
 ## `network-0-5-dkim-signature-verification`
 
 **Title:** DKIM Signature Verification · **Track/Level:** network / 0 · **Difficulty:** beginner · **Minutes:** 40 · **Points:** 250 · **Prerequisites:** `network-0-4-dmarc-policy-alignment`
-**Flag:** `OCR{body_modified_after_dkim_signing}` 
+**Flag:** `OCR{body_modified_after_dkim_signing}`
 **Scenario:** Retrieve the selector public key from DNS, verify a valid DKIM-signed message, then verify a second message whose body was changed after signing. Inspect `DKIM-Signature`, `b=`, `bh=`, canonicalization, and selector.
 **Objective:** Explain what DKIM signs and does not sign, verify signatures with a local tool, and explain why a valid DKIM signature is not proof of sender trustworthiness.
 **Environment:** `dns-sim:5380` serves `selector1._domainkey.mail.range.local` TXT; `mail-sim:8080` (`/messages/valid.eml`, `/messages/tampered.eml`); `python3` with `dkimpy` or lab verifier endpoint `/verify/dkim`.
@@ -58,7 +58,7 @@ real domain, mailbox, or credential.
 ## `network-0-6-dnssec-chain-of-trust`
 
 **Title:** DNSSEC Chain of Trust · **Track/Level:** network / 0 · **Difficulty:** intermediate · **Minutes:** 45 · **Points:** 300 · **Prerequisites:** `network-0-5-dkim-signature-verification`
-**Flag:** `OCR{broken_ds_link_causes_bogus_answer}` 
+**Flag:** `OCR{broken_ds_link_causes_bogus_answer}`
 **Scenario:** Query the signed `range.local` zone with `dig +dnssec`, read `DNSKEY`, `DS`, and `RRSIG`, and validate a signed answer. A second synthetic zone has a broken DS link or expired signature, causing validation failure. Name the broken link and the evidence.
 **Objective:** Describe the trust chain from root anchor to zone, validate signed answers, and distinguish DNSSEC `SERVFAIL`/`bogus` from unreachable server.
 **Environment:** `dns-sim:5380` hosts `signed.range.local` and `broken.range.local`; local resolver/helper `validate-zone`; synthetic root/DS fixtures.

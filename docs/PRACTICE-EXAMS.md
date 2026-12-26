@@ -61,11 +61,13 @@ validator.
 
 The current bank is small (about 176 items across eleven pathways). A mock exam is
 therefore a short drill, not a full-length replica. Each pathway declares an
-`exam` block in the bank: today 20 questions, 30 minutes, and a 70% practice
-pass mark. The server clamps the question count to what the pathway actually
-contains, so a 14-question pathway produces a 14-question mock. The UI shows
-the real count rather than pretending otherwise. Expanding the bank is content
-work with its own review and provenance requirements.
+`exam` block in the bank: the original nine use 20 questions and 30 minutes,
+the two December 2026 practice pathways use 12 questions and 20 minutes, and
+all use a 70% practice pass mark. The server clamps the question count to what
+the pathway actually contains, so a 14-question pathway produces a
+14-question mock. The UI shows the real count rather than pretending otherwise.
+Expanding the bank is content work with its own review and provenance
+requirements.
 
 ## Practice is not evidence
 

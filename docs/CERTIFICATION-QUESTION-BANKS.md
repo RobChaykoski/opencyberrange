@@ -115,7 +115,7 @@ Current mappings:
 | beginning-cybersecurity | ISC2 Certified in Cybersecurity |
 | forensics, malware, osint, ot | CompTIA CySA+ |
 | detection, soc | Detection Engineering Practice |
-| ntn | Space Systems Security Practice |
+| ntn, cyber-physical | Space Systems Security Practice |
 
 Broad Security+ items remain available to pathways that list the track when a
 more specific pathway does not.
