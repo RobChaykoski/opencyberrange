@@ -1360,7 +1360,7 @@
       "sha256": "eff721f5e04c6bb8c815f3694a0aa2d4bddd611471219e163636bb6d0dce32a3"
     },
     "platform/backend/app/services/cyber_gps.py": {
-      "sha256": "c7fbea6475e26507153b97495da98f4aa5af192fb2d95082ac7efbe39061540c"
+      "sha256": "d528691220efc43fda595a7d8cfd772a4c6fc952da15a4cb78ce94e9b76e1810"
     },
     "platform/backend/app/services/data_labels.py": {
       "sha256": "0d9665336d41b6612061454e6669afa943d4c7ad20bf5e43e728b46c264c8a18"
@@ -1846,7 +1846,7 @@
       "sha256": "689671d5d188473ff6b98c3d3bf72bc5405111e8e638ab64d9df12dcf3bdf765"
     },
     "platform/frontend/src/components/CareerGps.vue": {
-      "sha256": "d4f8a5ac95dc3b7262b3d36e1dae8d54e1e8bcb09d559e09301fda53f9a0a79b"
+      "sha256": "3db29728c32c3c599bea96e907993c0451cfc9944bd4bb7ca0906d6ed8920119"
     },
     "platform/frontend/src/components/CareerGpsCharts.vue": {
       "sha256": "077d2a5691832c1be3a3ea120f87bb4410c0c1ffe5224826a2541752508e3e2d"
@@ -2126,6 +2126,9 @@
     },
     "platform/frontend/src/components/__tests__/CareerAtlas.test.js": {
       "sha256": "ef212034317974f0652d03ad2b9cd24be1e72f4226b602c4874f5073145a8284"
+    },
+    "platform/frontend/src/components/__tests__/CareerGps.test.js": {
+      "sha256": "e9dd350ddc9594f7488563e8088ea38d44ce86000490981d3b2de84d9791f9a7"
     },
     "platform/frontend/src/components/__tests__/CareerGpsCharts.test.js": {
       "sha256": "194a2ebb331334144f2d4220364c016abae8afee5ea6838961faabe265d1d131"
@@ -2659,7 +2662,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "d01850dc3dd9636bb5da94f677fe46c015f1964fad50d3879d7923a9d5e3a5b8"
+      "sha256": "f3d042fb1238dddfb3487d73af2f75a6935a876eeb7aedd221eac96814d87c10"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"

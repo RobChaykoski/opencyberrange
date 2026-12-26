@@ -108,6 +108,31 @@ def _fit_label(score: float) -> tuple[str, str]:
     return "Stretch direction", "red"
 
 
+def _competency_highlights(competency_by_id: dict) -> tuple[list[dict], list[dict]]:
+    """Return the strongest measured competencies and the clearest growth areas."""
+    measured = sorted(
+        [
+            {
+                "id": competency["id"],
+                "name": competency["name"],
+                "domain": competency["domain_label"],
+                "score": (competency.get("assessment") or {}).get("score"),
+                "level": (competency.get("assessment") or {}).get("level", {}).get("label"),
+            }
+            for competency in competency_by_id.values()
+            if (competency.get("assessment") or {}).get("score") is not None
+        ],
+        key=lambda row: (-(row["score"] or 0), row["name"]),
+    )
+    strongest = measured[:5]
+    strongest_ids = {row["id"] for row in measured[:3]}
+    growth = sorted(
+        [row for row in measured if row["id"] not in strongest_ids],
+        key=lambda row: ((row["score"] or 0), row["name"]),
+    )[:3]
+    return strongest, growth
+
+
 def build_gps(
     db: Session,
     user: User,
@@ -278,20 +303,7 @@ def build_gps(
         key=lambda row: (-row["score"], -row["evidence_count"]),
     )[:4]
 
-    strongest = sorted(
-        [
-            {
-                "id": competency["id"],
-                "name": competency["name"],
-                "domain": competency["domain_label"],
-                "score": (competency.get("assessment") or {}).get("score"),
-                "level": (competency.get("assessment") or {}).get("level", {}).get("label"),
-            }
-            for competency in competency_by_id.values()
-            if (competency.get("assessment") or {}).get("score") is not None
-        ],
-        key=lambda row: (-(row["score"] or 0), row["name"]),
-    )[:5]
+    strongest, growth_competencies = _competency_highlights(competency_by_id)
 
     time_choice = answers.get("time")
     pace = load_gps().get("pace", {}).get(time_choice) if time_choice else None
@@ -309,6 +321,7 @@ def build_gps(
         "where_you_are": {
             "top_domains": top_domains,
             "strongest_competencies": strongest,
+            "growth_competencies": growth_competencies,
             "competencies_with_evidence": assessment["summary"].get(
                 "competencies_with_evidence", 0
             ),

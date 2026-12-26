@@ -35,7 +35,7 @@
         <div class="gps-panel__head">
           <div>
             <p class="gps-eyebrow">Where you are</p>
-            <h3 id="gps-where-title">Your current evidence</h3>
+            <h3 id="gps-where-title">Strengths and growth areas</h3>
           </div>
           <div class="gps-panel__chips">
             <span
@@ -50,10 +50,48 @@
           </div>
         </div>
 
-        <div class="gps-where">
+        <div class="gps-insights">
+          <article class="gps-insight gps-insight--strengths">
+            <h4>Strengths</h4>
+            <ul v-if="strongestCompetencies.length" class="gps-insight__list">
+              <li v-for="skill in strongestCompetencies" :key="`strength-${skill.id}`">
+                <div>
+                  <strong>{{ skill.name }}</strong>
+                  <span>{{ skill.domain }} &middot; {{ skill.level || 'No level yet' }}</span>
+                </div>
+                <span class="gps-score">{{ skill.score }}</span>
+              </li>
+            </ul>
+            <p v-else class="gps-empty">
+              No measured strengths yet. Complete one exercise to place the first point.
+            </p>
+          </article>
+
+          <article class="gps-insight gps-insight--growth">
+            <h4>Growth areas</h4>
+            <ul v-if="growthCompetencies.length" class="gps-insight__list">
+              <li v-for="skill in growthCompetencies" :key="`growth-${skill.id}`">
+                <div>
+                  <strong>{{ skill.name }}</strong>
+                  <span>{{ skill.domain }} &middot; {{ skill.level || 'No level yet' }}</span>
+                </div>
+                <span class="gps-score">{{ skill.score }}</span>
+              </li>
+            </ul>
+            <p v-else class="gps-empty">
+              Practice across another competency and the areas to grow will appear here.
+            </p>
+          </article>
+        </div>
+
+        <details v-if="topDomains.length" class="gps-domains-details">
+          <summary>
+            <span>Domain evidence</span>
+            <span class="gps-chip">{{ topDomains.length }}</span>
+          </summary>
           <div class="gps-domains">
             <article
-              v-for="domain in data.where_you_are.top_domains"
+              v-for="domain in topDomains"
               :key="domain.key"
               class="gps-domain"
               :class="[
@@ -76,27 +114,10 @@
                 </strong>
                 <span>{{ domain.score }}%</span>
               </div>
-              <p>{{ domain.evidence_count }} evidence · {{ domain.recent_count }} in the last 30 days</p>
+              <p>{{ domain.evidence_count }} evidence &middot; {{ domain.recent_count }} in the last 30 days</p>
             </article>
-            <p v-if="!data.where_you_are.top_domains.length" class="gps-empty">
-              No domain evidence yet. Complete one exercise to place the first point.
-            </p>
           </div>
-
-          <div class="gps-strengths">
-            <p class="gps-eyebrow">Strongest competencies</p>
-            <ul v-if="data.where_you_are.strongest_competencies.length">
-              <li v-for="skill in data.where_you_are.strongest_competencies" :key="skill.id">
-                <div>
-                  <strong>{{ skill.name }}</strong>
-                  <span>{{ skill.domain }} · {{ skill.level || 'No level yet' }}</span>
-                </div>
-                <span class="gps-score">{{ skill.score }}</span>
-              </li>
-            </ul>
-            <p v-else class="gps-empty">Your first completed exercise starts this list.</p>
-          </div>
-        </div>
+        </details>
 
         <p class="gps-growth">
           <strong>{{ data.where_you_are.recent_total }} recent completion(s)</strong>
@@ -115,55 +136,6 @@
           You have worked in {{ fadingDomains.length === 1 ? 'this area' : 'these areas' }}
           before, so a short exercise can show whether the interest is still there.
         </p>
-      </section>
-
-      <section class="gps-panel" aria-labelledby="gps-questions-title">
-        <div class="gps-panel__head">
-          <div>
-            <p class="gps-eyebrow">Optional questions</p>
-            <h3 id="gps-questions-title">Help the compass point</h3>
-            <p class="gps-panel__intro">{{ data.answers_note }}</p>
-          </div>
-          <span v-if="data.answers_received" class="gps-chip gps-chip--active">Answers applied</span>
-        </div>
-
-        <form class="gps-questions" @submit.prevent="submitAnswers">
-          <fieldset v-for="question in data.questions" :key="question.id" class="gps-question">
-            <legend>{{ question.prompt }}</legend>
-            <p v-if="question.help" class="gps-question__help">{{ question.help }}</p>
-            <div class="gps-options">
-              <label
-                v-for="option in question.options"
-                :key="option.id"
-                class="gps-option"
-                :class="{ 'gps-option--selected': answers[question.id] === option.id }"
-              >
-                <input
-                  v-model="answers[question.id]"
-                  type="radio"
-                  :name="`gps-${question.id}`"
-                  :value="option.id"
-                />
-                <span>{{ option.label }}</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <div class="gps-actions">
-            <button type="submit" class="btn btn--primary btn--sm" :disabled="submitting">
-              {{ submitting ? 'Updating…' : 'Update my map' }}
-            </button>
-            <button
-              type="button"
-              class="btn btn--secondary btn--sm"
-              :disabled="submitting || !hasAnswers"
-              @click="clearAnswers"
-            >
-              Clear answers
-            </button>
-            <span class="gps-actions__note">You can change or skip these at any time.</span>
-          </div>
-        </form>
       </section>
 
       <section class="gps-panel" aria-labelledby="gps-directions-title">
@@ -207,7 +179,7 @@
                 <div class="gps-bar gps-bar--interest">
                   <span :style="{ width: `${direction.interest_score ?? 0}%` }"></span>
                 </div>
-                <small>{{ direction.interest_score === null ? '—' : direction.interest_score }}</small>
+                <small>{{ direction.interest_score === null ? '-' : direction.interest_score }}</small>
               </div>
               <div>
                 <span>Growth</span>
@@ -247,6 +219,56 @@
         </p>
       </section>
 
+      <details class="gps-panel gps-optional">
+        <summary class="gps-optional__summary">
+          <span class="gps-optional__heading">
+            <span class="gps-eyebrow">Optional questions</span>
+            <strong id="gps-questions-title">Help the compass point</strong>
+          </span>
+          <span v-if="data.answers_received" class="gps-chip gps-chip--active">Answers applied</span>
+        </summary>
+        <div class="gps-optional__body">
+          <p class="gps-panel__intro">{{ data.answers_note }}</p>
+          <form class="gps-questions" @submit.prevent="submitAnswers">
+            <fieldset v-for="question in data.questions" :key="question.id" class="gps-question">
+              <legend>{{ question.prompt }}</legend>
+              <p v-if="question.help" class="gps-question__help">{{ question.help }}</p>
+              <div class="gps-options">
+                <label
+                  v-for="option in question.options"
+                  :key="option.id"
+                  class="gps-option"
+                  :class="{ 'gps-option--selected': answers[question.id] === option.id }"
+                >
+                  <input
+                    v-model="answers[question.id]"
+                    type="radio"
+                    :name="`gps-${question.id}`"
+                    :value="option.id"
+                  />
+                  <span>{{ option.label }}</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="gps-actions">
+              <button type="submit" class="btn btn--primary btn--sm" :disabled="submitting">
+                {{ submitting ? 'Updating...' : 'Update my map' }}
+              </button>
+              <button
+                type="button"
+                class="btn btn--secondary btn--sm"
+                :disabled="submitting || !hasAnswers"
+                @click="clearAnswers"
+              >
+                Clear answers
+              </button>
+              <span class="gps-actions__note">You can change or skip these at any time.</span>
+            </div>
+          </form>
+        </div>
+      </details>
+
       <p class="gps-disclaimer">{{ data.disclaimer }}</p>
     </template>
   </section>
@@ -264,6 +286,13 @@ const data = ref(null)
 const { answers } = useGpsAnswers()
 
 const hasAnswers = computed(() => Object.values(answers).some(Boolean))
+const strongestCompetencies = computed(() =>
+  (data.value?.where_you_are?.strongest_competencies || []).slice(0, 3),
+)
+const growthCompetencies = computed(
+  () => data.value?.where_you_are?.growth_competencies || [],
+)
+const topDomains = computed(() => data.value?.where_you_are?.top_domains || [])
 
 const signalActive = computed(
   () => (data.value?.where_you_are?.recent_total || 0) > 0,
@@ -577,14 +606,93 @@ onMounted(() => load())
   }
 }
 
-.gps-where {
+.gps-insights {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.gps-insight {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+}
+
+.gps-insight h4 {
+  margin: 0 0 0.25rem;
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.gps-insight__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gps-insight__list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.gps-insight__list li:first-child {
+  border-top: 0;
+}
+
+.gps-insight__list strong {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+}
+
+.gps-insight__list div span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.6rem;
+}
+
+.gps-domains-details {
+  margin-top: 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-primary);
+}
+
+.gps-domains-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem;
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gps-domains-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.gps-domains-details summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.gps-domains-details .gps-domains {
+  padding: 0 0.6rem 0.6rem;
 }
 
 .gps-domains {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.45rem;
 }
 
@@ -646,44 +754,6 @@ onMounted(() => load())
   border-style: dashed;
 }
 
-.gps-strengths {
-  padding: 0.55rem 0.65rem;
-  border: 1px solid var(--border-color);
-  border-radius: 8px;
-  background: var(--bg-primary);
-}
-
-.gps-strengths ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.gps-strengths li {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.5rem;
-  padding: 0.35rem 0;
-  border-top: 1px solid var(--border-color);
-}
-
-.gps-strengths li:first-child {
-  border-top: 0;
-}
-
-.gps-strengths strong {
-  display: block;
-  color: var(--text-primary);
-  font-size: 0.72rem;
-}
-
-.gps-strengths div span {
-  display: block;
-  color: var(--text-muted);
-  font-size: 0.6rem;
-}
-
 .gps-score {
   flex: 0 0 auto;
   color: var(--accent-text);
@@ -703,6 +773,42 @@ onMounted(() => load())
 
 .gps-growth strong {
   color: var(--text-secondary);
+}
+
+.gps-optional__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.gps-optional__summary::-webkit-details-marker {
+  display: none;
+}
+
+.gps-optional__summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.gps-optional__heading {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.gps-optional__heading strong {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.gps-optional__body {
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .gps-questions {
@@ -957,7 +1063,7 @@ onMounted(() => load())
 
 @media (max-width: 900px) {
   .gps-hero,
-  .gps-where {
+  .gps-insights {
     grid-template-columns: minmax(0, 1fr);
   }
 

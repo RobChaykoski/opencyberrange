@@ -455,8 +455,18 @@ if (student) {
     await page.waitForTimeout(1200)
     await shot(page, '.gps-panel', path.join(IMG.student, 'profile-cyber-gps.png'), 'career gps')
     await shot(page, '.gps-revisit', path.join(IMG.student, 'profile-cyber-gps-signal.png'), 'fading signal')
-    await shot(page, '.atlas', path.join(IMG.student, 'profile-careers.png'), 'career atlas')
-    await shot(page, '.external-credentials', path.join(IMG.student, 'profile-external-credentials.png'), 'external credentials')
+    const careerSection = (label) =>
+      page.locator('#profile-panel-careers .profile-tab', { hasText: label }).first()
+    if (await careerSection('Career Atlas').count()) {
+      await careerSection('Career Atlas').click()
+      await page.waitForTimeout(600)
+      await shot(page, '.atlas', path.join(IMG.student, 'profile-careers.png'), 'career atlas')
+    }
+    if (await careerSection('External credentials').count()) {
+      await careerSection('External credentials').click()
+      await page.waitForTimeout(600)
+      await shot(page, '.external-credentials', path.join(IMG.student, 'profile-external-credentials.png'), 'external credentials')
+    }
   }
   if (await tab('Security & privacy').count()) {
     await tab('Security & privacy').click()

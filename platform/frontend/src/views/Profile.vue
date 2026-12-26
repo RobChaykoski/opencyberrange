@@ -288,7 +288,7 @@
         </section>
 
         <div
-          v-if="gpsQuestions.length && !gpsBannerDismissed && hasCareerEvidence"
+          v-if="gpsQuestions.length && !gpsBannerDismissed && hasCareerEvidence && activeTab !== 'careers'"
           class="gps-card"
           role="region"
           aria-label="Optional Career GPS questions"
@@ -548,22 +548,43 @@
         <div
           v-show="activeTab === 'careers'"
           id="profile-panel-careers"
-          class="profile-panel"
+          class="profile-panel profile-panel--careers"
           role="tabpanel"
           aria-labelledby="profile-tab-careers"
         >
-          <CareerGps />
-          <CareerGpsCharts />
-          <ExternalCredentialsPanel @changed="fetchSummary" />
-          <CareerAtlas
-            v-if="summary?.skill_dna?.career_atlas"
-            :atlas="summary.skill_dna.career_atlas"
-            :dna="summary.skill_dna"
+          <div class="profile-tabs-wrap">
+            <div class="profile-tabs" role="group" aria-label="Career GPS sections">
+              <button
+                v-for="section in careerSections"
+                :key="section.key"
+                type="button"
+                class="profile-tab"
+                :class="{ 'profile-tab--active': careerSection === section.key }"
+                :aria-pressed="careerSection === section.key"
+                @click="careerSection = section.key"
+              >
+                {{ section.label }}
+              </button>
+            </div>
+          </div>
+
+          <CareerGps v-if="careerSection === 'overview'" />
+          <CareerGpsCharts v-else-if="careerSection === 'map'" />
+          <ExternalCredentialsPanel
+            v-else-if="careerSection === 'credentials'"
+            @changed="fetchSummary"
           />
-          <p v-else class="help-text">
-            The Career GPS view is not enabled on this deployment. Ask an administrator
-            to enable it in Settings &rarr; Features.
-          </p>
+          <template v-else-if="careerSection === 'atlas'">
+            <CareerAtlas
+              v-if="summary?.skill_dna?.career_atlas"
+              :atlas="summary.skill_dna.career_atlas"
+              :dna="summary.skill_dna"
+            />
+            <p v-else class="help-text">
+              The Career GPS view is not enabled on this deployment. Ask an administrator
+              to enable it in Settings &rarr; Features.
+            </p>
+          </template>
         </div>
 
         <div
@@ -1568,6 +1589,13 @@ const lastProfileTab = computed(
 const activeTab = ref(
   ALL_PROFILE_TABS.includes(String(route.query.tab || '')) ? String(route.query.tab) : 'overview'
 )
+const careerSection = ref('overview')
+const careerSections = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'map', label: 'Navigation map' },
+  { key: 'atlas', label: 'Career Atlas' },
+  { key: 'credentials', label: 'External credentials' },
+]
 const mfaEnrollmentRequired = computed(() => route.query.mfa === 'required')
 
 watch(profileTabKeys, (keys) => {
@@ -3297,6 +3325,10 @@ onUnmounted(() => {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.profile-panel--careers {
+  gap: 1rem;
 }
 
 .overview-section__head {

@@ -6,7 +6,13 @@ These tests stay off the database so they run without TEST_DATABASE_URL.
 from __future__ import annotations
 
 from app.services.competency_taxonomy import load_taxonomy
-from app.services.cyber_gps import _fit_label, _interest_scores, _valid_answers, load_gps
+from app.services.cyber_gps import (
+    _competency_highlights,
+    _fit_label,
+    _interest_scores,
+    _valid_answers,
+    load_gps,
+)
 from app.services.role_readiness import (
     _colour,
     _coverage_colour,
@@ -141,3 +147,25 @@ def test_gps_fit_labels_are_encouraging_not_absolute():
     assert _fit_label(90) == ("Strong fit", "green")
     assert _fit_label(60) == ("Worth exploring", "amber")
     assert _fit_label(20) == ("Stretch direction", "red")
+
+
+def test_gps_competency_highlights_separate_strengths_and_growth():
+    measured = {
+        f"c{index}": {
+            "id": f"c{index}",
+            "name": f"Competency {index}",
+            "domain_label": "Domain",
+            "assessment": {"score": score, "level": {"label": "Applied"}},
+        }
+        for index, score in [(1, 20), (2, 90), (3, 40), (4, 70), (5, 55)]
+    }
+    measured["unmeasured"] = {
+        "id": "unmeasured",
+        "name": "Unmeasured",
+        "domain_label": "Domain",
+        "assessment": {"score": None},
+    }
+    strongest, growth = _competency_highlights(measured)
+    assert [row["id"] for row in strongest] == ["c2", "c4", "c5", "c3", "c1"]
+    assert [row["id"] for row in growth] == ["c1", "c3"]
+    assert "unmeasured" not in {row["id"] for row in growth}

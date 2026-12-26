@@ -1,5 +1,5 @@
 {
-  "total": 6010,
+  "total": 6013,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -23,7 +23,7 @@
     "src/components/AvailableSurveys.vue": 9,
     "src/components/CareerAssessmentPanel.vue": 8,
     "src/components/CareerAtlas.vue": 55,
-    "src/components/CareerGps.vue": 42,
+    "src/components/CareerGps.vue": 44,
     "src/components/CareerGpsCharts.vue": 38,
     "src/components/CohortOverview.vue": 27,
     "src/components/CommandPalette.vue": 5,
@@ -124,7 +124,7 @@
     "src/views/MyEvidence.vue": 13,
     "src/views/Practice.vue": 34,
     "src/views/Privacy.vue": 128,
-    "src/views/Profile.vue": 206,
+    "src/views/Profile.vue": 207,
     "src/views/PublicAbout.vue": 52,
     "src/views/RangeBoxHome.vue": 26,
     "src/views/RangeBoxView.vue": 4,
