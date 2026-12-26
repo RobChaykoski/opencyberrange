@@ -87,6 +87,12 @@
         >{{ topic.label }} <b>{{ topic.count }}</b></span>
       </div>
 
+      <CohortOverview
+        :overview="overview"
+        :competency="competency"
+        :exercises="exercises"
+      />
+
       <CompetencyRadar v-if="competency" :data="competency" />
 
       <section
@@ -224,6 +230,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import axios from '../api/axios'
+import CohortOverview from './CohortOverview.vue'
 import CompetencyRadar from './CompetencyRadar.vue'
 import ExerciseHeatmap from './ExerciseHeatmap.vue'
 import EChart from './EChart.vue'

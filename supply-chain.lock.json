@@ -1854,6 +1854,9 @@
     "platform/frontend/src/components/CareerGpsConstellation.vue": {
       "sha256": "3ad3053c98627d72ce0eb0313f3b26b4e7f2386be3031a5ca021800b831730d4"
     },
+    "platform/frontend/src/components/CohortOverview.vue": {
+      "sha256": "2523842baed20effde0ab711188a86eeb0df3a23b30c2664b9709a0e438d353b"
+    },
     "platform/frontend/src/components/CommandPalette.vue": {
       "sha256": "de1321b7427bf8925a30f563799e1fc90dbbb7cdab6aef5895cd7d6751774937"
     },
@@ -1879,7 +1882,7 @@
       "sha256": "bdb8c2d0913f11fc24f491f09d61f59f2622d9614ab2dda7160be63f1c594f61"
     },
     "platform/frontend/src/components/CourseAnalytics.vue": {
-      "sha256": "17026673c2267f5417266465cd7e79b44e34cfbde71f8472e1853146d917d8ac"
+      "sha256": "973bc41bb8bfd3a42292e31a43e4074473a4924281eedc00fa92f189d1f4f498"
     },
     "platform/frontend/src/components/CourseDataContractPanel.vue": {
       "sha256": "d0c1830043f8778fdd5f7abaacb5ce9809e9658f4b4525ae3ef07cf48de7196c"
@@ -2129,6 +2132,9 @@
     },
     "platform/frontend/src/components/__tests__/CareerGpsConstellation.test.js": {
       "sha256": "55973a69c0d62007564ddae395886064be9e4a7b15404a495d103ac20f4f2dea"
+    },
+    "platform/frontend/src/components/__tests__/CohortOverview.test.js": {
+      "sha256": "a21cacdc75ad5500dc7cd28858e750938d372ea1b9af86b807244e358cfb6c4b"
     },
     "platform/frontend/src/components/__tests__/CommandPalette.test.js": {
       "sha256": "96706bcebd1b26b6d145e9c50dd2c590cf4667df68b785d0a7e899e72ed4605b"

@@ -1,5 +1,5 @@
 {
-  "total": 5983,
+  "total": 6010,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -25,6 +25,7 @@
     "src/components/CareerAtlas.vue": 55,
     "src/components/CareerGps.vue": 42,
     "src/components/CareerGpsCharts.vue": 38,
+    "src/components/CohortOverview.vue": 27,
     "src/components/CommandPalette.vue": 5,
     "src/components/CommunityEventsCalendar.vue": 18,
     "src/components/CompetencyRadar.vue": 30,

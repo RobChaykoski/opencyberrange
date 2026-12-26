@@ -70,6 +70,22 @@ CSV button is a convenience export of the loaded aggregate, not a signed report.
 Signed report exports and course/term scoping remain 6.1 work. The tiles below
 remain the 6.1 plan.
 
+An additive **Cohort overview** card now sits at the top of the course
+Analytics tab (`components/CohortOverview.vue`). It reads the existing course
+overview, competency, and exercise endpoints and shows:
+
+- the cohort progression funnel (enrolled → started → completed) and its
+  largest drop-off;
+- the weakest competency areas with evidence qualifiers (`No evidence`,
+  `Suppressed`, `Low evidence`, `Low score`, `Developing`, `On track`);
+- technical failures and learning friction as separate lists, so a session
+  error is not mistaken for a hard exercise;
+- suppressed rows omitted and aggregate-only wording throughout.
+
+It adds no new endpoint, dependency, or learner-level data. It is a first
+additive slice of the drop-off and weakest-domain ideas below, not a replacement
+for the remaining 6.1 dashboards.
+
 ## Metric definitions
 
 ### 1. Class Average Competency
