@@ -194,3 +194,38 @@ The design skill decides what to build and owns the tokens and conventions. This
 skill checks the result. If the two disagree, the design skill wins on intent
 and tokens; this skill wins on evidence and release readiness. Record the
 disagreement instead of quietly restyling the page.
+
+
+## Cohort usability, affordance, and WCAG 2.2 AA audit
+
+Expand the review above for the final cohort. The guiding principle is
+**grade-school simple to use and PhD-level capable**: a first-time learner
+should not need a manual for the critical path.
+
+- **Task success over aesthetics.** Walk the primary task and count clicks or
+  choices needed to reach it. Flag unnecessary steps, duplicate actions,
+  hidden primary actions, truncated essential copy without a title/detail view,
+  and inconsistent page layouts.
+- **Visible feedback and state.** Every action gives immediate feedback
+  (loading, success, error, disabled reason). No dead controls or silent
+  failures. Disabled buttons explain why or how to fix it.
+- **Affordance heuristics.** Run `python scripts/audit-ui-affordances.py
+  --json`; review real controls in context (do not flag intentional modal
+  backdrops). Verify clickable cards/rows are keyboard-operable and have hover
+  and focus-visible states; links have real destinations; buttons have explicit
+  types.
+- **WCAG 2.2 AA.** Run axe-core on every critical page in both themes and mobile
+  width; fail on serious/critical findings. Check color contrast for badges,
+  muted/locked text, danger buttons, and table/card text; keyboard operation,
+  focus order, skip link, labels/names, target size, no horizontal overflow at
+  320/390/768/1024/1440, and reduced-motion.
+- **States.** Explicitly inspect loading, empty, error, permission-denied,
+  locked, offline/unavailable, and long-content states. Empty states need a
+  clear next action.
+- **First-login and responsive.** Check `/login`, onboarding/Discover/tour,
+  dashboard, RangeBox, exercises/track, workbooks, evidence, and profile/Career
+  GPS at desktop and mobile widths (including mobile navigation drawer/tab bar).
+- **Evidence.** Save screenshots, axe JSON, DOM/console errors, and exact
+  reproduction steps under an ignored artifact directory. Report findings with
+  `.opencode/skills/cohort-test-orchestrator/references/findings-schema.md`
+  (P0-P3, verified vs suspected); do not restyle while auditing.

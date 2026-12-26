@@ -247,3 +247,33 @@ boundary, a proxy, a client/server split, or where a check is missing.
   safe pattern.
 - `references/teaching-patterns.md` — lesson templates, snippet rules, question
   ladders, and review workflow.
+
+
+## Platform security hardening and role-boundary audit
+
+Use this section for the final cohort **security hardening** pass, separate from
+content authoring. Work only against development or an authorized cohort host
+with synthetic accounts; never probe real external targets or production data.
+
+- **Authentication and session security.** Verify MFA for privileged roles,
+  reauthentication on high-impact actions, password/reset flows, WebAuthn and
+  recovery-code handling, session revocation, cookie flags, and token lifetime.
+- **Authorization and object boundaries.** Build an allowed/denied matrix for
+  student, instructor, institution_admin, and admin across course/cohort/lab/
+  evidence/quiz/admin routes. Test cross-student and cross-tenant IDs, forged
+  params, mass assignment, and UI-only guards that lack server enforcement.
+- **Lab isolation.** Verify lab networks cannot reach the management LAN,
+  another student's lab, Docker API/socket, or the public internet unless
+  explicitly allowed. Run `python scripts/audit-lab-isolation.py` and check
+  RangeBox firewall/proxy rules (standalone and lab-scoped subnets, VNC port).
+- **Secrets, privacy, and headers.** Confirm no secrets/credentials/flags in
+  logs, error bodies, committed config, or screenshots; check CSP/security
+  headers, rate limits on public/auth endpoints, and privacy/consent gates.
+- **Scans.** Run the repository-supported gates where available:
+  `python scripts/security-delta-review.py`, Trivy/dependency checks, and
+  focused `pytest` suites (`test_authorization*.py`, `test_tenant_isolation.py`,
+  `test_security_admin.py`, `test_review_hardening.py`). Record tool versions
+  and unresolved critical/high findings.
+- **Disposition.** Any exploitable critical/high finding is P0/P1 in
+  `.opencode/skills/cohort-test-orchestrator/references/findings-schema.md`,
+  with a reproducible authorized test and minimal fix recommendation.

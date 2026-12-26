@@ -168,3 +168,36 @@ A learning-impact report is done when:
 - `assets/metrics-schema.json` — machine-readable metric contract.
 - `scripts/compute_session_metrics.py` — reference calculator for one session.
 - `templates/` — fill-in report templates.
+
+
+## Educational quality and learning-outcome validation
+
+Use this section for the final cohort's **educational quality** audit. It is an
+alignment check, not a new analytics feature.
+
+- **Constructive alignment.** For a representative sample (including new
+  December 2026 labs and foundational tracks), map each lab's stated learning
+  outcomes -> brief/scenario -> workbook activities -> required evidence
+  (flag, validation steps, analyst answer, artifact) -> assessment criteria and
+  rubric. Every objective needs an observable assessment; remove or flag
+  objectives no evidence measures.
+- **Assessment integrity.** Verify flag/completion/evidence results persist and
+  remain scoped to the learner; resubmission, hints, evidence notebook, and quiz
+  scoring behave as documented. Do not rely on scores alone; confirm a human
+  reviewer can understand and defend the evidence.
+- **Outcome and freshness gates.** Run
+  `python scripts/audit-release6-coverage.py --fail-on-gaps`,
+  `python scripts/validate-competency-contracts.py`,
+  `python scripts/generate-lab-outcomes.py --check`,
+  `python scripts/check-content-alignment.py`, and
+  `python scripts/audit-evidence-notebook-coverage.py`. Report pending human
+  reviews honestly; never mark contracts/questions reviewed on a human's behalf.
+- **NICE and Bloom alignment.** Check `docs/COMPETENCY-*` / NICE mapping
+  artifacts and lab level/difficulty vs cognitive demand: introductory labs
+  should mostly remember/understand/apply, intermediate apply/analyse,
+  advanced/expert evaluate/create. Flag mismatches with file/line evidence.
+- **Workbook quality.** Confirm workbook pages render, exercises are named,
+  instructions match the lab, glossary/prerequisites are present, and no
+  placeholder/flag leaks remain. Sample across tracks.
+- Report findings in
+  `.opencode/skills/cohort-test-orchestrator/references/findings-schema.md`.

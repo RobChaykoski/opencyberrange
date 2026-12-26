@@ -189,3 +189,31 @@ A lab or course passes when:
   future-texture bank, and language edits.
 - `../opencyberrange-design/references/course-content.md` — lab contract,
   workbook structure, AI-safety rules, and certificate rules.
+
+
+## Beginner accessibility and prior-knowledge review
+
+Use this section for the **beginner readiness** portion of the cohort audit.
+
+- **Zero hidden prerequisites.** In introductory labs and the first-login
+  journey, verify every required tool, account, command, file path, protocol,
+  and browser/OS assumption is stated before first use. No undocumented prior
+  knowledge; no "obviously" or "simply" steps that hide a missing prerequisite.
+- **Plain-language ladder.** Check terms are defined at first use (or linked to
+  the glossary), instructions use short direct steps with expected output, and
+  errors explain what to try next without blame. Prefer one concept per step.
+- **Accessible by construction.** Check keyboard-only paths, screen-reader
+  labels/landmarks, captions/transcripts or text alternatives where media is
+  used, readable contrast/zoom, low-bandwidth offline options, and a no-VPN or
+  mobile-appropriate path where promised.
+- **Representation and harm.** Confirm inclusive scenario framing, no
+  stereotype-as-explanation, no real personal data/credentials/malware, and no
+  victim blaming in new labs and onboarding copy.
+- **Checks.** Run the repo's relevant gates where present:
+  `python scripts/check-beginner-help.py`,
+  `python scripts/check-age-inclusive.py`,
+  `python scripts/check-inclusive-language.py`,
+  `python scripts/audit-professional-language.py`,
+  `python scripts/validate_lab_metadata.py --quiet`.
+- Report findings in
+  `.opencode/skills/cohort-test-orchestrator/references/findings-schema.md`.

@@ -141,3 +141,33 @@ Also confirm that a document you delete or merge has no remaining inbound links
 - Stale and duplicate content is removed or merged, and inbound links are fixed.
 - The change summary names the files touched and any screenshot refresh that
   still needs operator credentials.
+
+
+## Cohort documentation completeness audit
+
+Use this section when the documentation skill is called for final cohort
+readiness. Verify the documentation set lets each audience complete its job
+without tribal knowledge:
+
+| Audience | Required coverage |
+|---|---|
+| Student | Login/registration, onboarding/first lab, RangeBox/VPN, workbook, evidence submission, quiz, privacy/consent, troubleshooting, accessibility |
+| Instructor | Course/cohort setup, enrollment, assignments, monitoring/analytics, evidence review, interventions, privacy limits |
+| Administrator | Users/roles/MFA, settings/features, sessions, health/disk/backups, question/competency review, audit logs, destructive-action recovery |
+| Operator | Install/upgrade/rollback, backups/restore, TLS/certs, wiki build, image prebuild, monitoring/timers, incident triage, offline/air-gap constraints |
+| Troubleshooter | Known failure states (failed provisioning, stuck RangeBox, full capacity, expired session, failed deploy) with diagnosis and safe recovery steps |
+
+- Check every link resolves, generated API/lab docs are current, and
+  screenshots/diagrams are synthetic and privacy-safe.
+- Compare claims (counts, roles, supported lab paths, deployment version) with
+  the signed release/`versions.yaml` and repository code; fix lower sources
+  rather than duplicating truth.
+- Run:
+  `python scripts/check-links.py Manual-Lite docs Workbook --mkdocs`,
+  `python scripts/check-doc-assets.py`,
+  `python scripts/check-lab-counts.py --check`,
+  `python scripts/check-content-alignment.py`, and
+  `python -m mkdocs build -f mkdocs-manual-lite.yml --strict` where available.
+- Report gaps in
+  `.opencode/skills/cohort-test-orchestrator/references/findings-schema.md`
+  with file/page references and minimal correction.

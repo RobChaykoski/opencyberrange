@@ -233,3 +233,34 @@ A HA design is ready for review only when it includes:
 - Using a public leaderboard-style "node health" that hides degraded states.
 - Calling a design HA when a node loss still requires manual database surgery.
 - Adding HA to the v2 branch or to a single-host classroom deployment.
+
+
+## Reliability, recovery, and capacity cohort audit
+
+Use this section to test whether a real cohort can run safely, not just whether
+the architecture diagrams are sound.
+
+- **Failure and recovery.** Test interrupted lab/RangeBox sessions, backend or
+  container restarts during startup/running, network drop/reload, expired or
+  paused sessions, and database connection loss where safe on development. Each
+  must recover or fail safely without corrupting completion/evidence records.
+- **Backup and restore.** Review backup freshness and run a restore drill on
+  development (`scripts/backup-production.sh` patterns,
+  `scripts/restore-drill.sh`, `scripts/check-db-integrity-host.sh` where
+  available); record RTO/RPO and any data-integrity check. Do not run destructive
+  drills on production without explicit operator approval.
+- **Capacity and performance.** Measure concurrent logins, lab launches, resets,
+  and RangeBox starts at expected cohort size (or a documented scaled rehearsal
+  with k6/Playwright/API load). Record provisioning latency, failure rate,
+  container resource limits, host CPU/RAM/disk headroom, and queue behavior.
+  Never exceed the host's documented safety reserve.
+- **Observability.** Confirm health/version endpoints, deployment verification,
+  database integrity checks, and monitoring signals agree. Verify deploy
+  warnings (`labs_missing_*`) are understood and intentional, not silently
+  ignored.
+- **Acceptance targets.** Provisioning >= 99%, 100% tested resets to baseline,
+  safe session recovery, no record corruption, no critical/high unresolved
+  security finding, zero open P0 blockers.
+- Report findings in
+  `.opencode/skills/cohort-test-orchestrator/references/findings-schema.md` with
+  runtime measurements and exact commands.

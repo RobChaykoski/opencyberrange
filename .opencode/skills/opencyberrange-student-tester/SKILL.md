@@ -170,3 +170,42 @@ useful. "The lab was confusing" is not.
   path works.
 - Do not test on a production host with a real account, and do not send traffic
   outside the lab network.
+
+
+## Final cohort student journey and onboarding audit
+
+Use this skill for the P0 **student journey** audit as well as per-lab
+walkthroughs. The journey is the assessment: start from a fresh browser context
+with no localStorage, synthetic student account, and no instructor help.
+
+Check and record:
+
+1. **Registration and approval** - can a new learner register, understand
+   approval/pending state, sign in, and recover a password? Capture exact
+   validation/error messages.
+2. **First login** - does onboarding explain the platform without prior
+   knowledge? Check Discover/interest onboarding, orientation tour replay
+   (`Take the tour`), privacy acknowledgement, and consent controls (Cyber DNA,
+   Career GPS, portfolio). A learner should never hit a dead end that only an
+   instructor can explain.
+3. **Navigation and discovery** - from the landing page, can the learner find
+   Dashboard, Exercises, Workbooks, My Evidence, Profile/Career GPS, and
+   RangeBox in the expected number of clicks? Note confusing labels or duplicate
+   calls to action.
+4. **Reach first lab** - select a track, open the first exercise, read the brief,
+   start the lab, and open the workbook without help. Record time to first lab
+   and any assistance request.
+5. **Complete and submit** - find the flag, submit it, complete the evidence
+   notebook/analyst finding where required, and verify completion/records.
+6. **Access control and feedback** - check locked levels explain why they are
+   locked; disabled buttons explain how to enable them; errors are recoverable.
+7. **Responsive and accessible path** - repeat the critical path at a mobile
+   width and keyboard-only; no horizontal overflow, focus is visible, primary
+   actions have accessible names.
+
+Use Playwright with a synthetic account on development or an authorized cohort
+host. Capture screenshots, console/page errors, task timings, and accessibility
+results (`axe-core` serious/critical; see `opencyberrange-design-tester`).
+Report findings in the shared schema at
+`.opencode/skills/cohort-test-orchestrator/references/findings-schema.md`, with
+severity P0-P3 and verified vs suspected status. Do not approve your own fixes.
