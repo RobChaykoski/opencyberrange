@@ -2,6 +2,30 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.94] - 2026-12-26
+
+### Added
+
+- **Instructor cohort overview:** the course Analytics tab now opens with an
+  additive cohort card showing the enrolled → started → completed funnel and
+  largest drop-off, weakest competency areas with evidence qualifiers, and
+  technical failures separated from learning friction. It uses the existing
+  analytics endpoints, omits suppressed rows, and adds no new dependency.
+- **Quiz and certification expansion:** added Identity and Metasploit track
+  fallback quizzes, lab-specific quizzes for the newest Space, Web, Identity,
+  and Windows labs, and expanded both practice certification pathways to 12
+  questions each (35 quiz banks / 203 questions; 11 certification pathways /
+  188 questions).
+
+### Changed
+
+- **Ready-lab content pack polish:** repaired mojibake in the 2027 packs, added
+  missing evidence/assessment fields to 55 labs, normalized Track/Level
+  metadata, and reconciled quiz and certification counts in the manual and docs.
+- **Production deploy hardening:** `deploy-inplace.sh` now force-recreates the
+  backend and frontend and fails if the running frontend is not the rebuilt
+  `ocr-frontend:latest` image, fixing the repeated stale-frontend deploy issue.
+
 ## [5.65.93] - 2026-12-26
 
 ### Added
