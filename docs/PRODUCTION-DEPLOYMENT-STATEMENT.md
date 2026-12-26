@@ -9,6 +9,26 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.94 deployment verification
+
+Production and development. Release 5.65.94 adds the additive instructor cohort
+overview card on the course Analytics tab, expands quizzes and certification
+practice, polishes the ready-lab content pack, and hardens in-place deploys so
+the rebuilt frontend image is force-recreated and verified.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.94` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.94` on `c5881478` |
+| Rollback | `pre-v5.65.94` backend and frontend images on production |
+| Tests | CI 4/4 jobs and all triggered gates (Quality, CodeQL, Trivy, Security delta review, OpenSSF Scorecard, Image scan) passed on `c5881478`; release preflight passed; frontend suite 318 passed; new cohort overview tests 4 passed; lint 0 errors; a11y baseline passed; i18n baseline updated for the new component and passed; bundle and build passed; question bank validator PASS (11 pathways / 188 questions); quiz validator PASS (35 banks / 203 questions) |
+| Supply chain | 999 files / 230 lab hashes; `5.65.94` signed lock and stable integrity manifest |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.94` — the new force-recreate and image-equality check ran without manual intervention and production frontend runs the rebuilt `ocr-frontend:latest` image; development: `DEPLOY_TAG=v5.65.94 bash scripts/deploy-updates.sh --platform`; both rebuilt 14 wiki sites and report `5.65.94` healthy |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.94> |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 29 passed / 0 failed / 2 warnings. Runtime checks passed on both hosts |
+
 ## 5.65.93 deployment verification
 
 Production and development. Release 5.65.93 adds the ready-labs CTF content
