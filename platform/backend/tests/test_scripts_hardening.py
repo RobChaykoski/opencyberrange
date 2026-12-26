@@ -121,6 +121,16 @@ def test_deploy_inplace_keeps_the_rollback_tag_and_backup_reachable():
     assert '-x "$REPO_DIR/scripts/backup-production.sh"' not in text
 
 
+def test_deploy_inplace_always_recreates_services_and_verifies_frontend_image():
+    """Compose can leave a container on its old image after a local tag rebuild;
+    force recreate and fail if the rebuilt frontend image is not the running one."""
+    text = (SCRIPTS / "deploy-inplace.sh").read_text(encoding="utf-8")
+    assert 'up -d --force-recreate backend frontend' in text
+    assert 'FRONTEND_RUNNING_IMAGE' in text
+    assert 'FRONTEND_BUILT_IMAGE' in text
+    assert 'ocr-frontend is not running the rebuilt image' in text
+
+
 def test_platform_services_carry_memory_limits():
     """An unbounded container can take the host down; every long-lived service
     has a ceiling that an installer can override per host."""

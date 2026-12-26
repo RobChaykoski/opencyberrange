@@ -192,7 +192,10 @@ log "Building frontend"
 
 log "Recreating backend and frontend"
 check_active_sessions
-"${COMPOSE[@]}" up -d backend frontend
+# Compose can leave an existing container on its old image when only the local
+# image tag was rebuilt (the production frontend did this repeatedly). Force the
+# recreate, then verify the running frontend is the image we just built.
+"${COMPOSE[@]}" up -d --force-recreate backend frontend
 
 if [[ "$SKIP_WIKI" == "0" ]]; then
     log "Rebuilding the wiki volume"
@@ -218,6 +221,10 @@ EXPECTED="${TAG#v}"
 docker exec ocr-frontend nginx -t >/dev/null 2>&1 || fail "nginx configuration test failed"
 docker ps --format '{{.Names}}' | grep -qx 'ocr-backend' || fail "ocr-backend is not running"
 docker ps --format '{{.Names}}' | grep -qx 'ocr-frontend' || fail "ocr-frontend is not running"
+FRONTEND_RUNNING_IMAGE="$(docker inspect --format '{{.Image}}' ocr-frontend 2>/dev/null || true)"
+FRONTEND_BUILT_IMAGE="$(docker image inspect --format '{{.Id}}' ocr-frontend:latest 2>/dev/null || true)"
+[[ -n "$FRONTEND_RUNNING_IMAGE" && "$FRONTEND_RUNNING_IMAGE" == "$FRONTEND_BUILT_IMAGE" ]] \
+    || fail "ocr-frontend is not running the rebuilt image (running ${FRONTEND_RUNNING_IMAGE:-unknown}, built ${FRONTEND_BUILT_IMAGE:-unknown})"
 
 if [[ "$CANARY" == "1" ]]; then
     CANARY_LAB="${OCR_CANARY_LAB:-linux-1-1-ssh-service-detection}"

@@ -2881,7 +2881,7 @@
       "sha256": "954f26ed113e4b8bc9b2f86f5fd53dba2618a926b8fd832a2d034edda43b4a7e"
     },
     "scripts/deploy-inplace.sh": {
-      "sha256": "940177c0143f56c47a5042099a90caa7cfb80d4fad967d851fd2a116c5b678db"
+      "sha256": "c752763d8a3df3dbca7d60a58b1265c02dc59c18e4dd0885d850e97c0f48747c"
     },
     "scripts/deploy-updates.sh": {
       "sha256": "8fba368ec08cc0c13fdad46b8501163e174ed0e088e558239e8ecedc2c5e3a01"
