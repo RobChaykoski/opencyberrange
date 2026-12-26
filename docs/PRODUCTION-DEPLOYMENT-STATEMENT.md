@@ -9,6 +9,27 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.91 deployment verification
+
+Production and development. Release 5.65.91 ships actionable API error
+guidance, empty-state guidance and single-primary-action cleanup in
+TrackDetail/InstructorPanel, the unprivileged Peer Manager unit configuration,
+the RB-05 register closure, two live-harness passes on development, the
+documentation reconciliation, and the post-install lab-image check fix.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.91` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.91` on `e5c0e7a8` |
+| Rollback | `pre-v5.65.91` backend and frontend images on production |
+| Tests | CI 4/4 jobs, Quality checks, CodeQL, Trivy, Image scan, Scorecard, Security delta review, Publish release, and Publish documentation all passed on `e5c0e7a8`; release preflight passed with all 7 triggered gates green; frontend 314 passed and backend targeted tests passed locally; development live harness passed `linux-1-1-ssh-service-detection` and `network-0-2-dns-basics` |
+| Supply chain | 997 files / 230 lab hashes; `5.65.91` signed lock and stable integrity manifest |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.91`; development: `DEPLOY_TAG=v5.65.91 bash scripts/deploy-updates.sh --platform`; both rebuilt 14 wiki sites and report `5.65.91` healthy; production frontend uses the rebuilt image |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.91> |
+| Post-install | Production 31 passed / 1 failed; development 28 passed / 1 failed. Every application check passed (containers, compose, schema, users, backend health, frontend HTTP/HTTPS, prebuilt lab image check). The single failure on both hosts is the known `database-integrity` host timer state, which needs interactive `sudo` to install the updated systemd units. |
+
 ## 5.65.90 deployment verification
 
 Production and development. Release 5.65.90 ships the RangeBox theme-token
