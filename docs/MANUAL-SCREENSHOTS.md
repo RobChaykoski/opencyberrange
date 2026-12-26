@@ -80,8 +80,8 @@ That is expected on a deployment without demo data.
   `example.edu` / `example.invalid` addresses.
 - Confirm the served release and catalogue before capturing:
   `curl -k -s "$UI_BASE_URL/api/version"` must return the current version, and
-  the student dashboard must show the current **public** exercise total (**176**;
-  production registers 224 lab definitions, of which 47 are course-scoped). A footer
+  the student dashboard must show the current **public** exercise total (**182**;
+  the catalogue has 230 lab definitions, of which 47 are course-scoped). A footer
   that shows only `v5`, or an old total such as 149, means the capture is stale.
 - The first capture on a fresh demo account may hit the privacy acknowledgement
   modal. The script clicks **I understand** for that demo account; the choice is

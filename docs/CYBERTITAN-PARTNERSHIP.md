@@ -23,9 +23,9 @@ still register and compete in CyberPatriot to reach the National Finals.
 
 | CyberTitan characteristic | OCR capability | Evidence |
 |---|---|---|
-| CyberPatriot-lineage Windows and network defence | Windows, Active Directory, and network tracks with hands-on labs | 224 labs / 14 tracks; `windows-11-*` AD series; network track |
-| Classroom answer-sharing defeats static exercises | Per-session flag rotation and evidence-based grading | 73 labs rotate per session; `audit_flag_exposure.py --fail-on-leaks` reports 0 leaked answers |
-| Educators are subject generalists, not security engineers | Workbook, lab briefs, hints that name the phase and evidence rather than the answer | 213 workbook-mapped labs; instructor kit; answer-key-free hints |
+| CyberPatriot-lineage Windows and network defence | Windows, Active Directory, and network tracks with hands-on labs | 230 labs / 14 tracks; `windows-11-*` AD series; network track |
+| Classroom answer-sharing defeats static exercises | Per-session flag rotation and evidence-based grading | 156 labs rotate per session; 74 keep static flags; `audit_flag_exposure.py --fail-on-leaks` reports 0 leaked answers |
+| Educators are subject generalists, not security engineers | Workbook, lab briefs, hints that name the phase and evidence rather than the answer | 219 workbook-mapped labs; instructor kit; answer-key-free hints |
 | Middle and secondary students | Age-neutral Beginning Cybersecurity pathway | 18 labs, levels 1-4, age-inclusive gate |
 | Teams run in schools with variable connectivity | Single-host, offline-capable deployment with a local wiki | One modest box; no cloud dependency; offline tooling |
 | Program reporting to funders | Evidence records, completion analytics, quarterly-capable metrics | Evidence engine, Cyber DNA, `scripts/pilot-metrics.py` |

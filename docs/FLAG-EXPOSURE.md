@@ -1,7 +1,7 @@
 # Flag exposure
 
-Status: **audit and answer-leak gate in place; static-flag migration not
-started.**
+Status: **audit and answer-leak gate in place; static-flag migration in
+progress (74 static labs).**
 
 Flags are the graded answers for a lab. The platform must know them, but a
 learner must not be able to read them from the public repository before class.
@@ -9,9 +9,9 @@ This page records the current exposure and the plan to close it.
 
 ## How flags work today
 
-- **222 labs.** **149** labs rotate per session: 75 environment-driven labs match a
-  `FLAG` / `*_FLAG` compose value to the graded hash, and 74 baked labs declare a
-  render contract. **73** labs keep a static value. Their flag is written in
+- **230 labs.** **156** labs rotate per session: environment-driven labs match a
+  `FLAG` / `*_FLAG` compose value to the graded hash, and baked labs declare a
+  render contract. **74** labs keep a static value. Their flag is written in
   `lab.yaml`, and often again in the compose environment or the lab source. That
   value is public.
 - A render contract has two modes. `write` (default) writes the flag file.
@@ -37,7 +37,7 @@ python scripts/audit_flag_exposure.py
 python scripts/audit_flag_exposure.py --fail-on-leaks
 ```
 
-Current result: **96 static labs**, **0 leaked answers** outside the lab tree.
+Current result: **74 static labs**, **0 leaked answers** outside the lab tree.
 The Workbook capstone page that printed a real marker was replaced with a
 read-the-route instruction. The rotation batches so far:
 

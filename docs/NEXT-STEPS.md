@@ -1,14 +1,14 @@
 # Next steps
 
-Status: **Release `5.62.0` is deployed to development and production.** This
+Status: **Release `5.65.90` is deployed to development and production.** This
 page tracks what is left; the deployed state is
 [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](PRODUCTION-DEPLOYMENT-STATEMENT.md).
 
 ## Now
 
-1. **Competency review is the hard blocker.** 25 of 222 contracts are reviewed;
-   197 baseline contracts await subject-matter review. Work the
-   [review queue](COMPETENCY-REVIEW-QUEUE.md) in track-sized batches.
+1. **Keep competency contracts current.** All 230 lab contracts are reviewed
+   and the review campaign is closed; re-attest a contract when its lab
+   changes using the [review guide](COMPETENCY-REVIEW-GUIDE.md).
 2. **Capstone Builder (6.1).** The planner, saved plans, approval gate, API,
    `/capstone-builder` editor, and Markdown/PDF exports exist; publication to a
    course and LMS packaging remain.
@@ -18,9 +18,9 @@ page tracks what is left; the deployed state is
 4. **Cyber DNA decisions.** Confirm whether `advanced_dna_insights_enabled`
    stays on in production while the Career Atlas review is unsigned, and record
    which strand is the new pathway.
-5. **Rotate the remaining static lab flags.** 111 labs still publish their graded
-   value in `lab.yaml` and the compose file; see
-   [flag exposure](FLAG-EXPOSURE.md). Start with the graded, high-stakes labs.
+5. **Rotate the remaining static lab flags.** 74 labs still publish a static
+   flag value; see [flag exposure](FLAG-EXPOSURE.md). Start with the graded,
+   high-stakes labs.
 6. **Licensing and legal readiness.** No licence change until the upstream author
    gives written permission ([request draft](UPSTREAM-LICENSE-PERMISSION-REQUEST.md));
    work the [legal readiness](LEGAL-READINESS.md) checklist before pilots.

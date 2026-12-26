@@ -1,6 +1,7 @@
 # Exercise and RangeBox design review
 
-Status: **Review complete; combined workspace implemented and verified for 2.6.0**
+Status: **Historical review; combined workspace implemented and verified for 2.6.0**
+(current release is 5.65.90; see [RELEASES.md](RELEASES.md))
 Scope: Community / Academic profile and Professional 2.6.0
 Owner: Design and Product
 

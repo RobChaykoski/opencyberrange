@@ -4,7 +4,7 @@ This file records the platform baseline, the target for the latest-supported-GA
 upgrade, and the reason for every exception. It is the human-readable companion
 to `versions.yaml`.
 
-Last reviewed: **2026-12-05**. Current **platform release: 5.65.8**;
+Last reviewed: **2026-12-25**. Current **platform release: 5.65.90**;
 [`versions.yaml`](../versions.yaml) is authoritative and the
 [production deployment statement](PRODUCTION-DEPLOYMENT-STATEMENT.md) records
 what each host actually runs. **Community / Academic**, **Professional**, and

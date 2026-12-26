@@ -52,7 +52,7 @@ build on it. Design and definition of done:
 [Release 6.5 evidence retention](RELEASE-6.5-EVIDENCE-RETENTION.md) and the
 per-course [course data contract and consent](COURSE-DATA-CONTRACT.md).
 
-Release 5 proved the teaching loop: 224 labs, a competency contract for every
+Release 5 proved the teaching loop: 230 labs, a competency contract for every
 lab, deterministic flag scoring, Cyber DNA v3, and a single-host deployment that
 two campuses can run. Release 6 makes that loop **institution-grade**. It turns
 the competency model into the authoritative vocabulary, makes evidence a
@@ -116,7 +116,7 @@ Release 6 builds on shipped pieces; it is not a blank page.
 | Foundation | Current state |
 |---|---|
 | Competency taxonomy | 246 competencies in 16 domains (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 224 labs mapped; **224 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
+| Lab contracts | 230 labs mapped; **230 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
 | Scoring model | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Rubric registry | Three versioned rubrics: blue-team timeline, vulnerability report, capstone brief (`app/data/rubrics/`) |
 | Pathways | 13 curriculum roles, including SOC Analyst, Incident Responder, and Detection Engineer |
@@ -157,7 +157,7 @@ proof, authentication hardening, and the release rehearsal.
 | Evidence Engine (6.0) | **Shipped** | Records, competency links, rubrics, reviews, appeals, flag/quiz adapters, workbook answers, replay-safe provenance |
 | Rubric registry | **Shipped** | Five versioned rubrics, including the capstone brief |
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
-| Competency contracts | **Complete** | 224 of 224 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
+| Competency contracts | **Complete** | 230 of 230 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
 | Coverage gate for every object | **Complete** | Labs, all 9 quiz pathways, and all 13 role-profile capstones map cleanly; every level badge carries an explicit competency list in `badge-competencies.yaml` (50 level badges), generated from the reviewed lab contracts and gated in CI. Audit result: `READY for Release 6 object coverage` |
 | Learner-visible score gate | **Complete** | DNA, portfolio, readiness, competency views, analytics PDFs, and the portfolio export show unmeasured rather than zero. The transcript PDF now renders a Competency Evidence section where missing scores read **Not measured** and provisional scores are labelled; competency evidence is included only when advanced DNA insights are enabled and `cyber_dna` consent is on |
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
@@ -173,7 +173,7 @@ proof, authentication hardening, and the release rehearsal.
 
 ### Critical path to 6.0
 
-1. **Keep the contracts current.** All 223 are reviewed; the campaign is closed.
+1. **Keep the contracts current.** All 230 are reviewed; the campaign is closed.
    When a lab changes, re-attest rather than re-run the campaign. Workflow:
    [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 2. **Coverage shape (resolved).** `python scripts/audit-release6-coverage.py
@@ -302,7 +302,7 @@ Release 6 is designed for the questions an academic review actually asks.
 
 | Measure | Target |
 |---|---|
-| Labs with a reviewed competency contract | 223 of 223 |
+| Labs with a reviewed competency contract | 230 of 230 |
 | Objects with a competency mapping | 100% of labs, quizzes, assessments, capstones, badges |
 | Evidence records with a rubric version and provenance | 100% |
 | Capstone generation coverage of a role profile | At least 90% of critical competencies |

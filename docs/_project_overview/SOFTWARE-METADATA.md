@@ -1,6 +1,8 @@
 # Software metadata and versions
 
-Status: **current for release 5.62.0** (28 November 2026).
+Status: **product identity and API contract current for release 5.65.90**
+(25 December 2026); the dependency "latest available" snapshot is from
+26 November 2026.
 
 Latest-version checks were made on 26 November 2026 from PyPI, the npm
 registry, GitHub releases, and endoflife.date. "Latest available" is the
@@ -13,14 +15,14 @@ major line; major upgrades need their own wave.
 | Item | Value |
 |---|---|
 | Product | SWOCTS Cyber Range (powered by OpenCyberRange) |
-| Release | `5.62.0` |
-| Latest signed release | `v5.62.0` (current) |
-| Signed tag | `v5.62.0` |
-| Release date | 28 November 2026 |
+| Release | `5.65.90` |
+| Latest signed release | `v5.65.90` (current) |
+| Signed tag | `v5.65.90` |
+| Release date | 25 December 2026 |
 | Edition profile | Community / Academic (`lite`, single-host) |
 | Licence | PolyForm Noncommercial License 1.0.0 |
 | Repository | `RobChaykoski/opencyberrange` |
-| API contract | [openapi.json](openapi.json) — OpenAPI 3.1.0, 490 paths, 548 operations |
+| API contract | [openapi.json](openapi.json) — OpenAPI 3.1.0, 556 paths, 624 operations |
 | API capability index | [API-CAPABILITIES.md](API-CAPABILITIES.md) |
 | Data dictionary | [DATA-DICTIONARY.md](DATA-DICTIONARY.md) |
 

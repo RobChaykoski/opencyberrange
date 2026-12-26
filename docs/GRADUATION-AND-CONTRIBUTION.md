@@ -153,7 +153,7 @@ prove, and the narrative may not imply verification it does not have.
 
 ## What "finished" means
 
-Not "224 of 224 labs". Completion is **pathway-scoped**: every exercise in the
+Not "230 of 230 labs". Completion is **pathway-scoped**: every exercise in the
 learner's pathway, its required competencies demonstrated by accepted evidence,
 and its assessment lab passed. A Linux pathway graduate has finished something
 real even though web, malware, and OT remain.

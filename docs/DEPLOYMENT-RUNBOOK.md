@@ -82,8 +82,8 @@ Manual fallback:
 cd ~/opencyberrange
 git fetch --tags origin
 gpg --import docs/release-signing-key.asc
-git verify-tag v5.54.1
-git checkout --detach v5.54.1
+git verify-tag v5.65.90
+git checkout --detach v5.65.90
 
 python3 scripts/supply_chain.py --check \
   --signature supply-chain.lock.json.asc \

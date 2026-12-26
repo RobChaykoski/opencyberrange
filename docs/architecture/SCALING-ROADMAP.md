@@ -24,7 +24,7 @@ These are release blockers, not future architecture.
 
 | Item | Why it comes first | Action |
 |---|---|---|
-| Per-session flags | 112 of 222 labs rotate: 75 env-driven plus 37 Dockerfile-baked through the render wrapper | Roll the render contract through the remaining 110 baked labs |
+| Per-session flags | 156 of 230 labs rotate: environment-driven labs plus baked labs through the render wrapper; 74 keep static flags | Roll the render contract through the remaining 74 static labs |
 | Upstream image pinning | Moving tags cause build rot and unexpected CVEs | Pin `ubuntu`, `python`, `alpine`, `debian`, and Kali bases by `@sha256:`. Add `scripts/check-image-pins.py --strict` to CI after the pin pass. |
 | Off-host integrity evidence | A database superuser can disable triggers | Keep the signed manifest, ledger archive, and WAL/backups off-host. A restore is not trusted until it matches the off-host manifest. |
 | Lab schema gate | Missing limits, privileged flags, or inconsistent metadata | Keep `validate_lab_metadata.py`, `validate-lab.py`, and `lab_qa.py --static` mandatory in CI. Add image-pin and per-session-flag checks. |
@@ -100,7 +100,7 @@ a long flat list.
 
 | Theme | Current state | Next step |
 |---|---|---|
-| Lab metadata and workbook rhythm | All 222 labs now carry the five metadata fields; `validate_lab_metadata.py` and `validate-lab.py` pass | Standardise every workbook to Scenario → Objectives → Environment → Guided tasks → Flag → Remediation |
+| Lab metadata and workbook rhythm | All 230 labs now carry the five metadata fields; `validate_lab_metadata.py` and `validate-lab.py` pass | Standardise every workbook to Scenario → Objectives → Environment → Guided tasks → Flag → Remediation |
 | Lab smoke tests | `lab_qa.py --static` and `lab_harness.py` cover workbook accuracy and live startup/solve/teardown | Run the harness nightly on a canary set and publish the result |
 | Right-size the runtime | RangeBox is a full desktop; browser tools cover many labs | Tag CLI-only labs for a fast web terminal and reserve the full desktop for tools that need it |
 | Error and expiry states | Generic errors still exist; expiry is a background cleanup | Plain-English recovery actions, 10/2-minute warnings, and “Extend session” |

@@ -9,7 +9,7 @@
 
 ## Why this is the right next category
 
-The catalogue is 224 labs across 14 tracks. That is the practitioner
+The catalogue is 230 labs across 14 tracks. That is the practitioner
 market, where HTB, TryHackMe, RangeForce, and CyberDefenders already compete on
 volume. The underserved buyer is the leader who must decide, fund, and defend
 cyber risk — and who will never run Nmap.

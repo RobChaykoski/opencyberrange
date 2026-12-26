@@ -1,6 +1,6 @@
 # Catalogue coverage against critical infrastructure
 
-What the 224 labs cover, expressed in the language a critical-infrastructure
+What the 230 labs cover, expressed in the language a critical-infrastructure
 training buyer already uses: the ten sectors and the NIST Cybersecurity
 Framework functions. Counts come from the lab manifests in `platform/labs/`;
 the sector mapping is editorial, based on each track's briefs, not a
@@ -14,9 +14,9 @@ Related: [Why RangeBox exists](WHY-RANGEBOX.md),
 
 | Track | Labs | What it builds | Sectors it fits | CSF 2.0 |
 |---|---:|---|---|---|
-| Windows | 64 | Active Directory, endpoint, identity abuse and defence | All, especially government, finance, health | Protect, Detect, Respond |
+| Windows | 65 | Active Directory, endpoint, identity abuse and defence | All, especially government, finance, health | Protect, Detect, Respond |
 | Linux | 37 | Server hardening, services, privilege, host forensics | ICT, energy, water, manufacturing | Protect, Detect |
-| Web | 28 | Public-facing application exploitation and fixes | Finance, health, government, ICT | Identify, Protect |
+| Web | 31 | Public-facing application exploitation and fixes | Finance, health, government, ICT | Identify, Protect |
 | Network | 23 | Segmentation, traffic analysis, DNS, protocol abuse | ICT and every sector with an IT/OT boundary | Detect, Respond |
 | Beginning Cybersecurity | 18 | Onboarding, safe failure, first evidence | All | Govern, Identify |
 | Malware | 10 | Analysis, containment, indicators | All | Detect, Respond |
@@ -26,7 +26,7 @@ Related: [Why RangeBox exists](WHY-RANGEBOX.md),
 | AI | 5 | LLM and AI-system security | ICT and any sector adopting AI | Identify, Govern |
 | Forensics | 5 | Incident reconstruction and evidence | All | Respond, Recover |
 | OT | 5 | ICS/SCADA concepts and defence | Energy, water, manufacturing, transport | Protect, Detect |
-| Identity | 4 | Session, MFA, and access-control design | Finance, government, health | Protect |
+| Identity | 6 | Session, MFA, and access-control design | Finance, government, health | Protect |
 | Space | 1 | Satellite bus telemetry and command authentication | Telecom, government, research | Identify, Protect, Detect |
 
 ## By sector

@@ -4,6 +4,15 @@ All notable changes to OpenCyberRange are recorded here.
 
 ## [Unreleased]
 
+### Changed
+
+- **Documentation accuracy:** reconciled active pages with the 5.65.90 release
+  and catalogue: 230 lab definitions, 219 workbook-mapped labs, 14 tracks, 182
+  public catalogue labs, 74 static-flag labs, and current competency-contract
+  coverage; refreshed the overview product identity and API contract; updated
+  the deployment runbook fallback tag and marked the 2.6.0 workspace review as
+  historical.
+
 ### Fixed
 
 - **Post-install prebuild check:** `scripts/verify-upgrade.sh` now treats
