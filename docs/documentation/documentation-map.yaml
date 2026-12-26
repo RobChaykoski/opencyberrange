@@ -12767,6 +12767,56 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/reviews/competency/cyber-physical.md
+  title: Cyber-Physical competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/competency/detection.md
+  title: Detection competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/reviews/competency/forensics.md
   title: Forensics competency review packet
   group: governance
@@ -12892,6 +12942,31 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/reviews/competency/network-engineering.md
+  title: Network Engineering competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/reviews/competency/network.md
   title: Network competency review packet
   group: governance
@@ -12967,8 +13042,108 @@ documents:
     published: true
     evidence: true
     retention: R0
+- path: docs/reviews/competency/platform-engineering.md
+  title: Platform Engineering competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/competency/security-operations.md
+  title: Security Operations competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/reviews/competency/software-security.md
   title: Software Security competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/competency/space.md
+  title: Space competency review packet
+  group: governance
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
+- path: docs/reviews/competency/vulnerability-management.md
+  title: Vulnerability Management competency review packet
   group: governance
   doc_type: assessment
   audience:

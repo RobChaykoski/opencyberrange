@@ -8,7 +8,7 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 - **NIST SP 800-53 Rev. 5:** PM-1, PM-4, PM-9, CA-2, CA-5, CA-7, RA-3, SI-12
 - **Owner:** Platform lead with the privacy officer
 
-65 document(s) in this group.
+72 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -66,15 +66,22 @@ Policy, control mapping, risk, privacy, retention, procurement, audit, and revie
 | [Competency review packets](../../reviews/competency/README.md) | `assessment` | internal | unreviewed |  | unset |
 | [AI competency review packet](../../reviews/competency/ai.md) | `assessment` | internal | unreviewed |  | unset |
 | [Beginning Cybersecurity competency review packet](../../reviews/competency/beginning-cybersecurity.md) | `assessment` | internal | unreviewed |  | unset |
+| [Cyber-Physical competency review packet](../../reviews/competency/cyber-physical.md) | `assessment` | internal | unreviewed |  | unset |
+| [Detection competency review packet](../../reviews/competency/detection.md) | `assessment` | internal | unreviewed |  | unset |
 | [Forensics competency review packet](../../reviews/competency/forensics.md) | `assessment` | internal | unreviewed |  | unset |
 | [Identity competency review packet](../../reviews/competency/identity.md) | `assessment` | internal | unreviewed |  | unset |
 | [Linux competency review packet](../../reviews/competency/linux.md) | `assessment` | internal | unreviewed |  | unset |
 | [Malware competency review packet](../../reviews/competency/malware.md) | `assessment` | internal | unreviewed |  | unset |
 | [Metasploit competency review packet](../../reviews/competency/metasploit.md) | `assessment` | internal | unreviewed |  | unset |
+| [Network Engineering competency review packet](../../reviews/competency/network-engineering.md) | `assessment` | internal | unreviewed |  | unset |
 | [Network competency review packet](../../reviews/competency/network.md) | `assessment` | internal | unreviewed |  | unset |
 | [OSINT competency review packet](../../reviews/competency/osint.md) | `assessment` | internal | unreviewed |  | unset |
 | [OT competency review packet](../../reviews/competency/ot.md) | `assessment` | internal | unreviewed |  | unset |
+| [Platform Engineering competency review packet](../../reviews/competency/platform-engineering.md) | `assessment` | internal | unreviewed |  | unset |
+| [Security Operations competency review packet](../../reviews/competency/security-operations.md) | `assessment` | internal | unreviewed |  | unset |
 | [Software Security competency review packet](../../reviews/competency/software-security.md) | `assessment` | internal | unreviewed |  | unset |
+| [Space competency review packet](../../reviews/competency/space.md) | `assessment` | internal | unreviewed |  | unset |
+| [Vulnerability Management competency review packet](../../reviews/competency/vulnerability-management.md) | `assessment` | internal | unreviewed |  | unset |
 | [Web competency review packet](../../reviews/competency/web.md) | `assessment` | internal | unreviewed |  | unset |
 | [Windows competency review packet](../../reviews/competency/windows.md) | `assessment` | internal | unreviewed |  | unset |
 
