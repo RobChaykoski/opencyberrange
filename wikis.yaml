@@ -1,4 +1,4 @@
-﻿tracks:
+tracks:
   winpt:
     config: mkdocs-winpt.yml
     docs_dir: Workbook
