@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.91
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.91` | SWOCTS Cyber Range Release 5.65.91 | Actionable API error guidance and empty states, single-primary-action cleanup in TrackDetail/InstructorPanel, Peer Manager unprivileged unit configuration, RB-05 register closure, live-harness evidence for two labs, documentation reconciliation, and the post-install lab-image check fix |
+
 ## Release 5.65.90
 
 | Tag | Release | Status |
