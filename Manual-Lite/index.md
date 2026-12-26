@@ -80,8 +80,8 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
   the Space Systems (NTN) track. The current edition and the content enabled on
   your server decide what you see.
 - **Knowledge checks on every track.** The Space/NTN track now has a fallback
-  benchmark bank, and the shared certification bank carries 164 items across
-  nine pathways. See
+  benchmark bank, and the shared certification bank carries 176 items across
+  eleven pathways. See
   [Knowledge Checks and Level Quizzes](02_Student_Guide/33_Knowledge_Checks_and_Level_Quizzes.md).
 - **Disk and log hygiene.** Disk Management is reachable from the Exercises and
   System health tabs, the System health view shows host disk usage, older

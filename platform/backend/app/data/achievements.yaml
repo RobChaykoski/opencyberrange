@@ -364,3 +364,153 @@ achievements:
     chain: legacy_chain
     stage: 5
     requires: [helping_4]
+  - key: signal_keeper
+    title: "The Signal Keeper"
+    marker: "Keeper of the First Rule"
+    tradition: "Protection"
+    category: "Real-World Impact"
+    tier: secret
+    clue: "The loudest alert is not always the right one."
+    earned_message: "You saw what others missed."
+    status: planned
+    rule: detection_pathway_progress
+  - key: calm_analyst
+    title: "The Calm Analyst"
+    marker: "Keeper of the Calm Call"
+    tradition: "Protection"
+    category: "Real-World Impact"
+    tier: secret
+    clue: "Confidence with evidence is a quiet skill."
+    earned_message: "You made the hard call calmly."
+    status: manual
+    rule: manual
+  - key: orbital_steward
+    title: "Orbital Steward"
+    marker: "Keeper of the Far Signal"
+    tradition: "Discovery"
+    category: "Real-World Impact"
+    tier: secret
+    clue: "Some systems can only be known through their data."
+    earned_message: "You listened to the signal from far away."
+    status: planned
+    rule: ntn_pathway_progress
+  - key: boundary_guardian
+    title: "Boundary Guardian"
+    marker: "Keeper of the Data Boundary"
+    tradition: "Judgment"
+    category: "Integrity"
+    tier: legendary
+    clue: "A boundary is a promise kept in code."
+    earned_message: "You protected the line between data classes."
+    status: manual
+    rule: manual
+  - key: capture_integrity
+    title: "Capture Integrity"
+    marker: "Keeper of the Synthetic Truth"
+    tradition: "Judgment"
+    category: "Integrity"
+    tier: secret
+    clue: "Simulation is safest when it is honest."
+    earned_message: "You proved the chain from sensor to decision."
+    status: planned
+    rule: cyber_physical_progress
+  - key: evidence_architect
+    title: "Evidence Architect"
+    marker: "Keeper of the Reviewable Finding"
+    tradition: "Stewardship"
+    category: "Builders"
+    tier: secret
+    clue: "A finding without evidence is only an opinion."
+    earned_message: "You made your reasoning reviewable."
+    status: planned
+    rule: evidence_notebook_progress
+  - key: first_cohort_guide
+    title: "First Cohort Guide"
+    marker: "Guide of the First Cohort"
+    tradition: "Illumination"
+    category: "The Hidden Helpers"
+    tier: public
+    clue: "Every pilot needs someone to guide the first group."
+    earned_message: "You made the first cohort's path clearer."
+    status: manual
+    rule: manual
+  - key: assessment_architect
+    title: "Assessment Architect"
+    marker: "Keeper of the Fair Rubric"
+    tradition: "Stewardship"
+    category: "Builders"
+    tier: secret
+    clue: "A fair rubric outlives the course it was written for."
+    earned_message: "You designed assessment people can trust."
+    status: manual
+    rule: manual
+  - key: review_mentor
+    title: "Review Mentor"
+    marker: "Guide of the Next Step"
+    tradition: "Illumination"
+    category: "The Hidden Helpers"
+    tier: secret
+    clue: "Feedback that changes a learner's next step is teaching."
+    earned_message: "You turned review into progress."
+    status: planned
+    rule: evidence_review_progress
+  - key: range_steward
+    title: "Range Steward"
+    marker: "Keeper of the Ready Range"
+    tradition: "Stewardship"
+    category: "Builders"
+    tier: secret
+    clue: "The platform stays healthy because someone maintains it."
+    earned_message: "You kept the range ready for others."
+    status: manual
+    rule: manual
+  - key: programme_builder
+    title: "Programme Builder"
+    marker: "Keeper of the Learning Path"
+    tradition: "Creation"
+    category: "Builders"
+    tier: secret
+    clue: "A programme is more than a list of labs."
+    earned_message: "You built a path someone could follow."
+    status: manual
+    rule: manual
+  - key: accessibility_champion
+    title: "Accessibility Champion"
+    marker: "Keeper of the Open Door"
+    tradition: "Service"
+    category: "Real-World Impact"
+    tier: secret
+    clue: "Design for the person who arrives last."
+    earned_message: "You opened the door wider."
+    status: manual
+    rule: manual
+  - key: data_guardian
+    title: "Data Guardian"
+    marker: "Keeper of the Learner Trust"
+    tradition: "Judgment"
+    category: "Integrity"
+    tier: legendary
+    clue: "Privacy is a promise kept when no one checks."
+    earned_message: "You protected learners with care."
+    status: manual
+    rule: manual
+  - key: release_sentinel
+    title: "Release Sentinel"
+    marker: "Keeper of the Safe Change"
+    tradition: "Stewardship"
+    category: "Builders"
+    tier: secret
+    clue: "Trust is rebuilt every release."
+    earned_message: "You made change safe and reversible."
+    status: manual
+    rule: manual
+  - key: community_classroom
+    title: "The Classroom Bridge"
+    marker: "Bridge Between Practice and Learning"
+    tradition: "Connection"
+    category: "Community Legends"
+    tier: secret
+    clue: "The distance between industry and class is one conversation."
+    earned_message: "You connected practice to learning."
+    status: manual
+    rule: manual

@@ -123,9 +123,10 @@ only when the exercise has no `quiz.yaml` of its own.
 ## Shared certification bank
 
 The shared bank at `platform/backend/app/data/certification-question-banks.yaml`
-carries **81 original items across 9 pathways**: Security+, CySA+ (CS0-004),
+carries **176 original items across 11 pathways**: Security+, CySA+ (CS0-004),
 PenTest+ (PT0-003), Network+, Linux+ (XK0-006), SC-900, ISC2 CC, OWASP Top 10,
-and OWASP LLM Top 10. Every pathway declares the career roles it supports, and
+OWASP LLM Top 10, Detection Engineering Practice, and Space Systems Security
+Practice. Every pathway declares the career roles it supports, and
 every item names a career and a public reference.
 
 Use it as the fallback for an exercise without a lab-specific bank and as the

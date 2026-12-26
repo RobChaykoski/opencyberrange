@@ -2,6 +2,29 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.93] - 2026-12-26
+
+### Added
+
+- **Ready-labs content pack:** `content-packs/ready-labs-2026-12/` contains
+  CTF-format content for 82 ready-to-build labs — detection engineering (7),
+  non-terrestrial Space/NTN (7), 2027 tracks IAM/VM/SOC/Platform/Network
+  Engineering (42), cyber-physical CTF pack (3), AI agentic skills (10), API
+  security (10), and DNS/email integrity (3) — plus student, instructor, and
+  administrator success requirements and lab-to-recognition alignment.
+- **Recognition expansion:** `achievements.yaml` gains 15 planned/manual
+  entries for detection, space, cyber-physical, evidence, teaching, platform
+  stewardship, accessibility, privacy, release, and community-connected
+  learning (49 catalogue entries total).
+- **Certification practice expansion:** two original 6-question practice
+  pathways, Detection Engineering Practice and Space Systems Security Practice,
+  bring the shared bank to 11 pathways and 176 questions.
+
+### Changed
+
+- Reconciled active manual and documentation counts for the expanded shared
+  certification question bank.
+
 ## [5.65.92] - 2026-12-26
 
 ### Fixed

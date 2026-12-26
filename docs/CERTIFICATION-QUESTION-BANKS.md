@@ -1,6 +1,6 @@
 # Certification question banks
 
-Status: **admin-curated; original exam-style practice** (reviewed 24 November
+Status: **admin-curated; original exam-style practice** (reviewed 26 December
 2026).
 
 The exercise knowledge check draws three questions from a certification pathway
@@ -62,7 +62,7 @@ lab contract, every exercise quiz, and reports capstones and badges honestly.
   copyrighted exam questions or braindumps.
 - Every item names the objective it tests and a career pathway.
 - Every pathway declares the career roles it supports.
-- The shared bank currently carries **164 items across 9 pathways**; source and
+- The shared bank currently carries **176 items across 11 pathways**; source and
   licence notes are in [QUESTION-BANK-SOURCES.md](QUESTION-BANK-SOURCES.md).
   The 26 lab and track quiz banks add 158 more questions, including a Space
   track fallback bank for the NTN telemetry and command-security lab.
@@ -114,6 +114,8 @@ Current mappings:
 | identity, windows | Microsoft SC-900 |
 | beginning-cybersecurity | ISC2 Certified in Cybersecurity |
 | forensics, malware, osint, ot | CompTIA CySA+ |
+| detection, soc | Detection Engineering Practice |
+| ntn | Space Systems Security Practice |
 
 Broad Security+ items remain available to pathways that list the track when a
 more specific pathway does not.

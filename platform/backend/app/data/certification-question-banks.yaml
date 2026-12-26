@@ -1,5 +1,5 @@
 version: '1.0'
-reviewed_at: '2026-11-24'
+reviewed_at: '2026-12-26'
 status: admin-curated; original practice mapped to current public objectives and career pathways
 notes: 'These are original practice items written to published objectives and public, openly available references.
   They are not copied exam questions and are not a certification exam. Every item carries the objective it tests,
@@ -3407,6 +3407,277 @@ pathways:
   - AI-006
   - AI-007
   - AI-008
+- id: detection-engineering-practice
+  name: Detection Engineering Practice
+  code: DET-PRACTICE
+  exam:
+    question_count: 12
+    duration_minutes: 20
+    pass_mark: 70
+  url: https://attack.mitre.org/
+  objectives_url: https://csrc.nist.gov/projects/cybersecurity-framework
+  tracks:
+  - detection
+  - soc
+  - network
+  domains:
+  - id: '1'
+    name: Endpoint and Identity Telemetry
+    weight: 30
+  - id: '2'
+    name: Network Evidence
+    weight: 30
+  - id: '3'
+    name: Detection Engineering and Response
+    weight: 40
+  questions:
+  - id: det-1-01
+    domain: '1'
+    objective: DET-01 Windows event triage
+    difficulty: standard
+    style: scenario
+    prompt: A new account is created and a privileged logon follows minutes later from a workstation IP. Which sequence best supports escalation?
+    options:
+    - Event 4720, then 4624 and 4672 for the same account
+    - A single 4624 logon from any host
+    - A 4688 process event with no user context
+    - A 4634 logoff event
+    correct: 0
+    explanation: Account creation (4720) followed by a successful logon (4624) and special privileges assigned (4672) is a strong correlation. A lone logon or logoff does not show the sequence, and 4688 without user context is insufficient.
+    reference:
+      label: MITRE ATT&CK T1136 Create Account
+      url: https://attack.mitre.org/techniques/T1136/
+    career: SOC analyst
+  - id: det-1-02
+    domain: '1'
+    objective: DET-02 Sysmon process telemetry
+    difficulty: standard
+    style: scenario
+    prompt: A word-processing process spawns PowerShell with an encoded command. Which Sysmon Event ID most directly records the parent-child relationship?
+    options:
+    - Event ID 1 process creation
+    - Event ID 3 network connection
+    - Event ID 10 process access
+    - Event ID 11 file creation
+    correct: 0
+    explanation: Sysmon Event ID 1 records process creation including ParentImage and CommandLine. Network connection events show flow context but not parentage, process access shows handle operations, and file creation is separate.
+    reference:
+      label: Microsoft Sysmon documentation
+      url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+    career: detection engineer
+  - id: det-2-01
+    domain: '2'
+    objective: DET-04 Zeek DNS evidence
+    difficulty: standard
+    style: scenario
+    prompt: DNS logs show many TXT queries with a 70-character subdomain label from one workstation. What is the most reasonable first hypothesis?
+    options:
+    - Possible DNS tunnelling that needs flow correlation
+    - Normal web browsing with no follow-up needed
+    - A guaranteed false positive because DNS is trusted
+    - Proof of credential theft without further evidence
+    correct: 0
+    explanation: Long, high-entropy labels repeated from one host are consistent with DNS tunnelling. They are a lead, not proof, so correlate with Zeek connection/HTTP logs and endpoint activity before concluding.
+    reference:
+      label: NIST SP 800-81 Secure Domain Name System Deployment
+      url: https://csrc.nist.gov/pubs/sp/800/81/r3/final
+    career: network security analyst
+  - id: det-2-02
+    domain: '2'
+    objective: DET-05 Suricata alert triage
+    difficulty: standard
+    style: scenario
+    prompt: A Suricata scan alert fires from an internal host that is listed in the authorised scanner inventory and has a change ticket. What is the best disposition?
+    options:
+    - Benign authorised scan with ticket evidence and monitoring note
+    - Critical incident because any scan alert is an attack
+    - Close without evidence because scanners are trusted
+    - Ignore every port-scan signature permanently
+    correct: 0
+    explanation: Context changes disposition. An authorised scanner with an active ticket supports a benign disposition, but the record needs evidence and monitoring. Trusting all scanners blindly or ignoring the signature would create blind spots.
+    reference:
+      label: MITRE ATT&CK T1046 Network Service Discovery
+      url: https://attack.mitre.org/techniques/T1046/
+    career: SOC analyst
+  - id: det-3-01
+    domain: '3'
+    objective: DET-03 Sigma rule authoring
+    difficulty: standard
+    style: scenario
+    prompt: You write a Sigma rule for encoded PowerShell and test it only against one positive sample. What is the most important missing validation step?
+    options:
+    - Test the rule against benign near-match events and document false positives
+    - Add more author metadata to the rule title
+    - Increase the rule severity to critical
+    - Remove the logsource to broaden coverage
+    correct: 0
+    explanation: A detection needs a negative test to show it does not flood the queue. Benign near-matches reveal false positives, and documenting them makes the rule reviewable. Severity or broad logsource changes do not prove quality.
+    reference:
+      label: Sigma rule specification
+      url: https://sigmahq.io/docs/basics/rules.html
+    career: detection engineer
+  - id: det-3-02
+    domain: '3'
+    objective: DET-06 KQL-style hunting
+    difficulty: standard
+    style: scenario
+    prompt: A KQL hunt uses a field name that exists in one telemetry index but not another. What should the analyst record with the query?
+    options:
+    - Index name, field mappings, and timestamp assumptions
+    - Only the final row count
+    - The analyst's display name and nothing else
+    - A statement that field names never change
+    correct: 0
+    explanation: Queries are reproducible only with their data contract — index, field mapping, and timestamp field. Recording only the count or assuming field names never change hides the assumption that caused the miss.
+    reference:
+      label: NIST SP 800-92 Guide to Computer Security Log Management
+      url: https://csrc.nist.gov/pubs/sp/800/92/final
+    career: threat hunter
+  careers:
+  - SOC analyst
+  - detection engineer
+  - network security analyst
+  - threat hunter
+  competencies:
+  - SOC-001
+  - TH-007
+  - TH-008
+  - SIEM-002
+- id: space-systems-practice
+  name: Space Systems Security Practice
+  code: NTN-PRACTICE
+  exam:
+    question_count: 12
+    duration_minutes: 20
+    pass_mark: 70
+  url: https://public.ccsds.org/
+  objectives_url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  tracks:
+  - ntn
+  - cyber-physical
+  domains:
+  - id: '1'
+    name: Telemetry and Housekeeping
+    weight: 35
+  - id: '2'
+    name: Command Authentication and Replay
+    weight: 35
+  - id: '3'
+    name: Ground Segment and Supply Chain
+    weight: 30
+  questions:
+  - id: ntn-1-01
+    domain: '1'
+    objective: NTN-001 Telemetry triage
+    difficulty: standard
+    style: scenario
+    prompt: A ground archive differs from the authentic telemetry stream in one field, and the bus provides a per-field digest manifest. What does a matching bus digest prove?
+    options:
+    - The bus copy is internally consistent with the manifest, not that the sensor was honest
+    - The archive copy is malicious
+    - The sensor calibration is correct
+    - Nothing at all about the data
+    correct: 0
+    explanation: A digest proves integrity of the series against the manifest. It does not prove the original measurement was truthful or identify intent, which still requires provenance and human analysis.
+    reference:
+      label: NIST SP 800-53 Security and Privacy Controls
+      url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    career: space systems analyst
+  - id: ntn-1-02
+    domain: '1'
+    objective: NTN-002 Spacecraft subsystem recognition
+    difficulty: standard
+    style: scenario
+    prompt: Telemetry shows one reaction wheel speed flat-lining while attitude error grows and heater cycling increases. What is the best initial triage conclusion?
+    options:
+    - A wheel fault is supported by three correlated fields and needs confirmation
+    - The heater is the root cause because it cycles
+    - The telemetry is false because one field is flat
+    - Nothing can be concluded from housekeeping
+    correct: 0
+    explanation: Three correlated fields point to an attitude-control fault, with the heater cycling as a consequence. The conclusion should cite the evidence and still be labelled an interpretation until confirmed.
+    reference:
+      label: MITRE ATT&CK T0855 Unauthorized Command Message
+      url: https://attack.mitre.org/techniques/T0855/
+    career: spacecraft operations analyst
+  - id: ntn-2-01
+    domain: '2'
+    objective: NTN-004 Command authentication and replay protection
+    difficulty: standard
+    style: scenario
+    prompt: A command interface authenticates senders with a static secret but accepts the same signed message twice. Which control most directly prevents replay?
+    options:
+    - A unique nonce with a short validity window and receiver replay cache
+    - Longer password length
+    - Encrypting the telemetry downlink only
+    - Hiding the command endpoint address
+    correct: 0
+    explanation: Authentication alone does not stop replay. A nonce plus bounded time window and replay cache makes duplicate commands detectable. Longer secrets or hiding endpoints do not address replay.
+    reference:
+      label: NIST SP 800-57 Key Management
+      url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+    career: space systems engineer
+  - id: ntn-2-02
+    domain: '2'
+    objective: NTN-003 Ground command interface security
+    difficulty: standard
+    style: scenario
+    prompt: An operator role can submit a safety-critical command through the API even though the UI hides the button. What is the correct fix?
+    options:
+    - Enforce role-to-command authorization server-side and deny by default
+    - Hide the button behind a longer menu
+    - Rely on the operator's training
+    - Log the action after it succeeds and do nothing else
+    correct: 0
+    explanation: Authorization must be enforced on the server for every command. Hiding UI controls is cosmetic; training and after-the-fact logging do not prevent an unauthorised state change.
+    reference:
+      label: OWASP Authorization Cheat Sheet
+      url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    career: mission security engineer
+  - id: ntn-3-01
+    domain: '3'
+    objective: NTN-005 Ground-segment segmentation
+    difficulty: standard
+    style: scenario
+    prompt: A ground software update reaches ring 1 with a valid signature by an untracked key. Which control should have rejected it?
+    options:
+    - Pin the expected signer key and match the artifact digest to an approved release record
+    - Trust any signature from any key
+    - Disable rollout rings to speed deployment
+    - Rely only on the vendor filename
+    correct: 0
+    explanation: Signature validation must pin the trusted signer and tie the artifact digest to an approved release. A signature by an unexpected key proves only that some key signed the package.
+    reference:
+      label: NIST Secure Software Development Framework
+      url: https://csrc.nist.gov/Projects/ssdf
+    career: supply chain analyst
+  - id: ntn-3-02
+    domain: '3'
+    objective: NTN-005 Ground-segment segmentation
+    difficulty: standard
+    style: scenario
+    prompt: Payload customer identifiers appear in a housekeeping telemetry stream. What is the primary corrective control?
+    options:
+    - Enforce separate schemas and allowlist fields at the housekeeping boundary, with a contract test
+    - Delete the logs after review
+    - Rename the field to hide it
+    - Move the payload data to another column in the same stream
+    correct: 0
+    explanation: A data-boundary leak is fixed by separating data classes, enforcing schema allowlists, and testing the contract. Hiding or renaming fields does not stop the disclosure and deleting logs destroys evidence.
+    reference:
+      label: NIST Privacy Framework
+      url: https://www.nist.gov/privacy-framework
+    career: mission data steward
+  careers:
+  - space systems analyst
+  - spacecraft operations analyst
+  - mission security engineer
+  - supply chain analyst
+  competencies:
+  - NTN-001
+  - NTN-003
+  - NTN-004
+  - NTN-005
 sources:
 - name: NIST Computer Security Resource Center
   url: https://csrc.nist.gov/

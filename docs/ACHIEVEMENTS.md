@@ -48,7 +48,7 @@ is server-side; the browser never receives the trigger.
 | Category | Examples |
 |---|---|
 | The Hidden Helpers | First Responder, No One Left Behind, The Bridge, Ripple Effect |
-| Curiosity | The Rabbit Hole, What Happens If…, Cartographer |
+| Curiosity | The Rabbit Hole, What Happens Ifâ€¦, Cartographer |
 | Builders | Left It Better, Hidden Foundation, Toolmaker, Architect |
 | Integrity | The Honest Report, Responsible, Trust Earned |
 | Community Legends | Campfire Keeper, The Welcome Committee, Community Builder |
@@ -81,11 +81,17 @@ Every rule is deterministic and reads only **verified** records:
 | `myth` | verified contributions | 10,000 people reached, 100 organizations, or five years |
 | `legacy` | verified contributions | protect + teach + mentor + build used, over three years |
 
-Rules that need telemetry the platform does not yet collect — optional-resource
+Rules that need telemetry the platform does not yet collect â€” optional-resource
 views, alternative-solution discovery, question answering, introductions, study
-groups, peer thanks — are **manual** in v1. An administrator records the award
+groups, peer thanks â€” are **manual** in v1. An administrator records the award
 with an evidence reference and a note, and the action is audited. They are not
 inferred from clicks.
+
+The December 2026 ready-lab expansion adds planned/manual recognition entries
+for detection, space, cyber-physical, evidence, teaching, platform stewardship,
+accessibility, privacy, release, and community-connected learning. Their
+definitions, tier rules, and student/instructor/admin success requirements are
+in [`../content-packs/ready-labs-2026-12/09-success-and-recognition.md`](../content-packs/ready-labs-2026-12/09-success-and-recognition.md).
 
 Time-based and percentile-based rules are deliberately deferred:
 

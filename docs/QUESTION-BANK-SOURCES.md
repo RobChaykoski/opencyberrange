@@ -18,8 +18,9 @@ Status: **admin-curated.** The shared bank is
 
 ## Current coverage
 
-The shared bank carries **164 original items across 9 pathways** (reviewed
-2026-11-24):
+The shared bank carries **176 original items across 11 pathways** (reviewed
+2026-12-26; the original nine reviewed 2026-11-24 and two practice pathways
+added 2026-12-26):
 
 | Pathway | Code | Items | Tracks | Career pathways |
 |---|---|---:|---|---|
@@ -32,6 +33,8 @@ The shared bank carries **164 original items across 9 pathways** (reviewed
 | ISC2 Certified in Cybersecurity | CC | 16 | beginning-cybersecurity, network, linux | Security analyst, access control administrator, junior SOC analyst, IT support technician |
 | OWASP Top 10 | 2021 | 20 | web, software-security | Application security engineer, web developer, penetration tester, security code reviewer |
 | OWASP Top 10 for LLM Applications | 2025 | 26 | ai | AI security engineer, ML engineer, AI governance analyst, application security engineer |
+| Detection Engineering Practice (internal practice, not a certification) | DET-PRACTICE | 6 | detection, soc, network | SOC analyst, detection engineer, network security analyst, threat hunter |
+| Space Systems Security Practice (internal practice, not a certification) | NTN-PRACTICE | 6 | ntn, cyber-physical | Space systems analyst, spacecraft operations analyst, mission security engineer, supply chain analyst |
 
 The lab-specific `quiz.yaml` banks remain the first choice for an exercise.
 The shared bank is the fallback and the source for weekly challenge boards.

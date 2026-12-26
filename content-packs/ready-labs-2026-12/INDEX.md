@@ -1,0 +1,65 @@
+# Ready-labs content pack — December 2026
+
+Status: **generated content for review, not yet wired into the catalogue.**
+This pack supplies the CTF-format content for the lab backlogs that already had
+enough design to build out. The platform catalogue is unchanged until a lab is
+copied into `platform/labs/<Track>/<slug>/`, added to `curriculum-manifest.yaml`,
+and its generated records are refreshed.
+
+| Batch | File | Labs |
+|---|---|---:|
+| Detection-engineering pathway | [01-detection-pathway.md](01-detection-pathway.md) | 7 |
+| Non-terrestrial (Space) track | [02-space-ntn.md](02-space-ntn.md) | 7 |
+| 2027 tracks — IAM and Vulnerability Management | [03-2027-identity-vm.md](03-2027-identity-vm.md) | 16 |
+| 2027 tracks — SOC, Platform, Network Engineering | [04-2027-soc-platform-neteng.md](04-2027-soc-platform-neteng.md) | 26 |
+| Cyber-physical CTF pack | [05-cyber-physical-ctf.md](05-cyber-physical-ctf.md) | 3 |
+| AI agentic-skill labs | [06-ai-agentic-labs.md](06-ai-agentic-labs.md) | 10 |
+| API security labs | [07-api-security-labs.md](07-api-security-labs.md) | 10 |
+| DNS and email integrity labs | [08-network-dns-email.md](08-network-dns-email.md) | 3 |
+| **Total** | | **82** |
+
+## CTF format
+
+Each lab entry uses the same fields the platform's `lab.yaml` and harness need:
+
+- **Slug, title, track, level, difficulty, minutes, points, prerequisites**
+- **Flag** — `OCR{...}` in the lab definition; public copies use `<flag_n>`
+- **Scenario and objective** — the learner's brief, synthetic only
+- **Environment** — service/host names and ports (never a hardcoded subnet)
+- **Tasks** — the observable work the learner must do
+- **Hints** — three staged hints; the last points at evidence, not the flag
+- **Test steps** — manifest checks with command and expected output
+- **Evidence and assessment** — notebook/artefact fields for the rubric
+- **Alignment** — competency IDs, NICE role codes, ATT&CK mappings
+- **Workbook and quiz** — page title, questions, and concept checks
+- **Instructor key** — the intended path and what a correct answer proves
+- **Defensive takeaway** — the control, the detection, and its limits
+
+## Alignment needed when a lab is brought back
+
+1. Create `platform/labs/<Track>/<slug>/lab.yaml` and the `docker-compose.yml`
+   plus any container source or fixture data. Use synthetic prose and data only.
+2. Add the chapter and lab to `curriculum-manifest.yaml`, the track's
+   `_track_quiz.yaml` (or lab `quiz.yaml`), and any workbook page under
+   `Workbook/`.
+3. Generate the tester manifest (`scripts/generate-lab-manifests.py`), then
+   competency contracts, lab outcomes, badge competencies, and NICE mappings
+   with their `--check` commands; never hand-edit generated records.
+4. Classify the lab for the evidence notebook: either set
+   `analyst_finding_required: true` (the default in this pack) or add a reviewed
+   reason to `evidence-notebook-opt-outs.yaml`.
+5. Add any new achievement or recognition entry in
+   `platform/backend/app/data/achievements.yaml` (see
+   [09-success-and-recognition.md](09-success-and-recognition.md)) and keep the
+   generated `badge-competencies.yaml` regenerated from the contracts.
+6. Refresh counts, documentation, integrity manifest, and the signed supply
+   chain lock in the same change.
+
+## Guardrails used in this pack
+
+- No real addresses, hostnames, personal data, credentials, or live targets.
+- Every hosted lab is deterministic, offline, and reads only synthetic data.
+- Offensive steps are paired with a defensive control and detection question.
+- A flag proves solvability; the evidence notebook and rubric carry the grade.
+- CTF pack public templates use `<flag_n>`; real `OCR{...}` values stay in lab
+  definitions and the private flag store.

@@ -13,8 +13,9 @@ not the same assessment.
 Both use the same navigation and submission layout so you do not have to learn a
 second pattern.
 
-The shared certification question bank currently carries **164 original items
-across nine pathways**. There are **26 lab and track quiz banks** with **158
+The shared certification question bank currently carries **176 original items
+across eleven pathways**, including Detection Engineering Practice and Space
+Systems Security Practice. There are **26 lab and track quiz banks** with **158
 questions**: 14 lab-specific banks and 12 track fallback banks, including a
 Space/NTN track bank for `ntn-1-1-bus-telemetry-and-commands`. Practice exams
 draw from the shared certification bank; they are study signals, not
