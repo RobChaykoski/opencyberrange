@@ -118,7 +118,10 @@
         </header>
         <FailoverBanner v-if="userRole === 'admin'" :identity="instanceIdentity" />
         <AppErrorBoundary>
-          <router-view :key="authState.token || 'guest'" />
+          <Suspense>
+            <router-view :key="authState.token || 'guest'" />
+            <template #fallback><RouteLoading /></template>
+          </Suspense>
         </AppErrorBoundary>
         <MobileTabBar v-if="isMobile && isStudent" />
       </main>
@@ -128,7 +131,10 @@
     <!-- Guest (no sidebar) -->
     <main v-else-if="!isBareRoute" class="main-content main-content--guest">
       <AppErrorBoundary>
-        <router-view :key="'guest'" />
+        <Suspense>
+          <router-view :key="'guest'" />
+          <template #fallback><RouteLoading /></template>
+        </Suspense>
       </AppErrorBoundary>
     </main>
 
@@ -136,7 +142,10 @@
          without app chrome so they fit inside an LMS iframe. -->
     <main v-else class="main-content main-content--guest main-content--bare">
       <AppErrorBoundary>
-        <router-view :key="'bare'" />
+        <Suspense>
+          <router-view :key="'bare'" />
+          <template #fallback><RouteLoading /></template>
+        </Suspense>
       </AppErrorBoundary>
     </main>
 
@@ -189,6 +198,7 @@ import { useImpersonation } from './composables/useImpersonation'
 import api, { clearSession } from './api/axios'
 import CommandPalette from './components/CommandPalette.vue'
 import AppErrorBoundary from './components/AppErrorBoundary.vue'
+import RouteLoading from './components/RouteLoading.vue'
 const router = useRouter()
 const route = useRoute()
 const isBareRoute = computed(() => route.meta.bare === true)

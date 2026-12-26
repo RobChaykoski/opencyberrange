@@ -115,6 +115,7 @@
           :standalone="true"
           :image-name="image"
           :status-data="statusData"
+          :ready="boxReady"
         />
       </section>
 

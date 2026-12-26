@@ -215,8 +215,8 @@ if [[ -f "$SCRIPT_DIR/prebuild-labs.sh" ]]; then
   PREBUILD_COUNT="$(bash "$SCRIPT_DIR/prebuild-labs.sh" --dry-run 2>/dev/null \
     | grep -cE '^[[:space:]]*\[[0-9]+/[0-9]+\].*Would build:')"
   if [[ "$PREBUILD_COUNT" =~ ^[0-9]+$ ]] && (( PREBUILD_COUNT > 0 )); then
-    if [[ "$LAB_COUNT" =~ ^[0-9]+$ ]] && (( PREBUILD_COUNT != LAB_COUNT )); then
-      warn "lab prebuild script found $PREBUILD_COUNT labs but $LAB_COUNT lab definitions exist"
+    if [[ "$LAB_COUNT" =~ ^[0-9]+$ ]] && (( PREBUILD_COUNT < LAB_COUNT )); then
+      pass "lab prebuild script discovered $PREBUILD_COUNT buildable labs ($((LAB_COUNT - PREBUILD_COUNT)) use shared images)"
     else
       pass "lab prebuild script discovered $PREBUILD_COUNT buildable labs"
     fi
@@ -358,7 +358,10 @@ fi
 # ---------------------------------------------------------------------------
 
 if [[ ${#COMPOSE[@]} -gt 0 ]]; then
-  if compose_in exec -T backend curl -fsS http://localhost:8000/health 2>/dev/null | grep -q '"status":"healthy"'; then
+  # The backend image is Python-based and does not ship curl; query the health
+  # endpoint with the runtime's own urllib so a healthy backend is not reported
+  # as failed because the HTTP client is absent.
+  if compose_in exec -T backend python -c "import json, urllib.request; data = json.load(urllib.request.urlopen('http://localhost:8000/health', timeout=5)); raise SystemExit(0 if data.get('status') == 'healthy' else 1)" 2>/dev/null; then
     pass "backend health endpoint reports healthy"
   else
     fail "backend health endpoint is not healthy"

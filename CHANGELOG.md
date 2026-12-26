@@ -10,6 +10,15 @@ All notable changes to OpenCyberRange are recorded here.
   flag form, overlays, and controls now use the shared theme CSS variables
   instead of hardcoded colours, so light and high-contrast themes render
   consistently. Added a source-guard test for the theme tokens.
+- **RangeBox responsiveness:** a parent-confirmed ready desktop now skips the
+  two-second startup delay, and viewport resize scaling is debounced so the
+  desktop no longer jumps while a window is dragged.
+- **Route loading state:** lazy route views render a theme-aware
+  `RouteLoading` fallback while resolving instead of a blank area.
+- **Post-install health check:** `scripts/verify-upgrade.sh` probes the backend
+  health endpoint with the runtime's Python `urllib` instead of `curl` (which
+  the backend image does not ship), and reports buildable-vs-shared lab counts
+  without a false warning.
 - **Release publication:** a `Publish release` workflow now verifies the signed
   tag, version agreement, supply-chain lock, and runtime integrity manifest,
   then publishes the GitHub Release from the matching `CHANGELOG.md` section

@@ -1774,7 +1774,7 @@
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "e8a0f3aa8ae7630c80026d6305439cc20c5b3ba66f7c78daa459f942e5e1dfba"
+      "sha256": "c18806c9c33215dd5592afb688076c1e4c63b764abf940c9f295da0128e32c74"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -2020,7 +2020,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "1d0353ffb51be79e6f96ce2bbda6b1f9e4d380d4f729f3d4a9a678ed89f065cc"
+      "sha256": "5dcf6ea79300a28cf4e482c012ba51fe17b3f6fa610ca2ee391dad863ef4782a"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "3273e2fe9060ab4a0c6d79453b49022b6ef039f2a357e4186c557e301d67c4d5"
@@ -2030,6 +2030,9 @@
     },
     "platform/frontend/src/components/RoleReadinessPanel.vue": {
       "sha256": "8ec04da72da7eabd1afc63c0a8caa43c58452314157dbf49d63f79ecb86062da"
+    },
+    "platform/frontend/src/components/RouteLoading.vue": {
+      "sha256": "990913bc8cd7d55279099270c51baf8d6feda96d359220e1d617e68d039a537c"
     },
     "platform/frontend/src/components/SecurityCenter.vue": {
       "sha256": "2fdbe71db0d54a71b2ae1562bbe1cdd24f1d7aac42b56bbd656a9ae64538dbfe"
@@ -2181,6 +2184,9 @@
     "platform/frontend/src/components/__tests__/QuizFlow.test.js": {
       "sha256": "649decbc4323acc83d1c375d78456a063bde99e00a2122ee7a2a1fc8d962bfb7"
     },
+    "platform/frontend/src/components/__tests__/RangeBoxConnection.test.js": {
+      "sha256": "cd2858f1f0c5e7be758eefe4a693c461f71ffb89c9d0f581e8c50d1afec9fec6"
+    },
     "platform/frontend/src/components/__tests__/RangeBoxThemeTokens.test.js": {
       "sha256": "475d22be8a292b7dcaaea45583ef854fb96b42e6e6a86b265d4700a52b7113e5"
     },
@@ -2189,6 +2195,9 @@
     },
     "platform/frontend/src/components/__tests__/ReportIssue.test.js": {
       "sha256": "ccf4f1f9ecbaec60fdd207daa1f3b1720de8be79d12b72a6a21f4fe54a84b638"
+    },
+    "platform/frontend/src/components/__tests__/RouteLoading.test.js": {
+      "sha256": "8b950ff331eb25cbe2e8c062a7afb2e29efc331498fba0407e3ca8325779d0f2"
     },
     "platform/frontend/src/components/__tests__/SecuritySignalsCard.test.js": {
       "sha256": "3ec5238e1cf34687b293be1a217361e5d41945674091f9634961d0d8fef0287f"
@@ -2647,7 +2656,7 @@
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
-      "sha256": "9a2191c74685099e5c393c8af4a045643a82cd87e7a1aa52667a8151a7f71d79"
+      "sha256": "9cf91e2b3e8bec7cc1eb69a524098277b5083a0ef84762959e90929d337d0c01"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
       "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"
@@ -2974,7 +2983,7 @@
       "sha256": "f08f563a56860357a3c246993e4fd3da16cf1df35cce49f9890c0b09eb1ab769"
     },
     "scripts/verify-upgrade.sh": {
-      "sha256": "59ef33e2c8793e8dc0f81b7e1cfcb975dcca0460191e1181e92a09f31e692f03"
+      "sha256": "9507ee78a10c50b3ab1133a4daaa40a2b9ff0271de969c8fac1849d42fa394a9"
     },
     "versions.yaml": {
       "sha256": "8e71c6d7b4edaf48521f482b0e08a97656c51dfcc205b3d1b017414f20246b1d"

@@ -292,6 +292,8 @@ const props = defineProps({
   labContext: { type: Object, default: null },
   showClose: { type: Boolean, default: false },
   showTimer: { type: Boolean, default: true },
+  // Parent already confirmed the desktop is running and accepting connections.
+  ready: { type: Boolean, default: false },
 })
 
 const router = useRouter()
@@ -430,6 +432,7 @@ let rfb = null
 let reconnectTimer = null
 let initialConnectTimer = null
 let scaleTimer = null
+let resizeTimer = null
 let reconnectAttempts = 0
 let resizeObserver = null
 let timerInterval = null
@@ -1039,13 +1042,19 @@ onMounted(async () => {
   document.addEventListener('fullscreenchange', handleFullscreenChange)
   document.addEventListener('fullscreenerror', handleFullscreenError)
 
-  // Watch viewport container for size changes and re-trigger noVNC scaling
+  // Watch viewport container for size changes and re-trigger noVNC scaling.
+  // Debounce so dragging a window edge does not flip scaleViewport on every
+  // frame (which made the desktop visibly jump).
   if (vncContainer.value) {
     resizeObserver = new ResizeObserver(() => {
-      if (rfb) {
+      if (!rfb) return
+      if (resizeTimer) clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
+        resizeTimer = null
+        if (!rfb || unmounted) return
         rfb.scaleViewport = false
         rfb.scaleViewport = true
-      }
+      }, 150)
     })
     resizeObserver.observe(vncContainer.value)
   }
@@ -1055,8 +1064,13 @@ onMounted(async () => {
     impersonationPoll.start()
   }
 
-  // Delay connection slightly to let the container's VNC server start
-  initialConnectTimer = setTimeout(connect, 2000)
+  // Skip the startup grace period when the parent already knows the desktop
+  // is ready; otherwise wait briefly for the container's VNC server to start.
+  if (props.ready) {
+    connect()
+  } else {
+    initialConnectTimer = setTimeout(connect, 2000)
+  }
 })
 
 onUnmounted(() => {
@@ -1074,6 +1088,7 @@ onUnmounted(() => {
   if (reconnectTimer) clearTimeout(reconnectTimer)
   if (initialConnectTimer) clearTimeout(initialConnectTimer)
   if (scaleTimer) clearTimeout(scaleTimer)
+  if (resizeTimer) clearTimeout(resizeTimer)
   kasmUrl.value = ''
   if (rfb) {
     try { rfb.disconnect() } catch {}

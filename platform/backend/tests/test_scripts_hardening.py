@@ -46,6 +46,14 @@ def test_lab_isolation_audit_has_no_unsudoed_rangebox_privilege_finding():
     assert "entrypoint-privilege" not in result.stdout
 
 
+def test_post_install_check_uses_python_for_backend_health():
+    """The backend image has no curl; the health probe must use Python urllib."""
+    text = (SCRIPTS / "verify-upgrade.sh").read_text(encoding="utf-8")
+    assert "backend python -c" in text
+    assert "urllib.request.urlopen('http://localhost:8000/health'" in text
+    assert "exec -T backend curl" not in text
+
+
 def test_backend_trusts_proxy_headers_only_from_private_bridges():
     """Per-IP limits and audit rows need the real client address.
 
