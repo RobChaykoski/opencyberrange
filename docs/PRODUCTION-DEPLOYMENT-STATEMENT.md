@@ -9,6 +9,29 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.93 deployment verification
+
+Production and development. Release 5.65.93 adds the ready-labs CTF content
+pack for 82 labs across eight batches, expands recognition with 15 planned or
+manual achievements (49 catalogue entries total), adds two original
+certification practice pathways (Detection Engineering Practice and Space
+Systems Security Practice), reconciles active question-bank counts, and aligns
+the Release 6 coverage test with the 11 practice pathways.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.93` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.93` on `02f3ba74` |
+| Rollback | `pre-v5.65.93` backend and frontend images on production |
+| Tests | CI, Quality checks, CodeQL, Trivy, Scorecard, and Security delta review passed on `02f3ba74`; release preflight passed; local targeted recognition/quiz/achievement tests 17 passed / 25 DB-skipped; question-bank validator PASS (11 pathways / 176 questions); docs links (1,484 files), documentation map, and publication audit passed |
+| Supply chain | 997 files / 230 lab hashes; `5.65.93` signed lock and stable integrity manifest |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.93`; development: `DEPLOY_TAG=v5.65.93 bash scripts/deploy-updates.sh --platform`; both rebuilt 14 wiki sites and report `5.65.93` healthy. Production frontend was recreated with the rebuilt `ocr-frontend:latest` image (HTTPS 200, HTTP 301 to HTTPS) |
+| Runtime data | Backend containers on both hosts load 49 recognition entries and 11 question-bank pathways / 176 questions |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.93> |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 29 passed / 0 failed / 2 warnings. Runtime checks passed on both hosts |
+
 ## 5.65.92 deployment verification
 
 Production and development. Release 5.65.92 restarts already-active host timers
