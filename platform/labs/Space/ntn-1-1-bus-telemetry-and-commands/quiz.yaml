@@ -1,0 +1,77 @@
+certification:
+  name: "Space Systems Security Practice"
+  code: "NTN-PRACTICE"
+  url: "https://public.ccsds.org/"
+  scope: "Benchmark practice for satellite bus telemetry triage and ground-command security. Not a certification exam item."
+
+questions:
+  - id: "ntn11-1"
+    prompt: "Housekeeping telemetry shows one reaction wheel's speed plateauing while attitude error grows and heater cycling changes. What is the best first conclusion?"
+    options:
+      [
+        "A wheel subsystem fault is supported by three correlated fields and should be confirmed.",
+        "The ground command interface must have been used by an attacker.",
+        "The heater caused the fault because it is cycling.",
+        "The telemetry can be ignored because one field stopped moving."
+      ]
+    correct: 0
+    explanation: "Three independent fields changing together support a subsystem fault hypothesis. They do not by themselves prove who caused it or why, so the note should label the interpretation and its confidence."
+    reference:
+      label: "MITRE ATT&CK for ICS: T0855"
+      url: "https://attack.mitre.org/techniques/T0855/"
+
+  - id: "ntn11-2"
+    prompt: "A ground interface accepts a mode-changing command with no credential and no nonce. Which control most directly addresses both flaws?"
+    options: [
+      "Require authenticated commands bound to a unique nonce and a short validity window.",
+      "Poll telemetry more often so the operator notices sooner.",
+      "Rename the mode command to a less obvious path.",
+      "Disable the ground console's confirmation prompt."
+    ]
+    correct: 0
+    explanation: "Authentication stops unauthenticated state changes, and a nonce with a validity window prevents replay of a captured valid command. Monitoring or obscurity does not enforce either control."
+    reference:
+      label: "NIST SP 800-53 Rev 5 Access Control"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "ntn11-3"
+    prompt: "A telemetry dashboard shows no active alarms while one wheel is failing. What lesson should the analyst record?"
+    options: [
+      "A quiet bus is not a healthy bus; inspect telemetry trends rather than relying only on alarms.",
+      "No alarm means the subsystem is healthy by definition.",
+      "The telemetry should be deleted to avoid confusion.",
+      "The dashboard's green colour proves the bus is safe."
+    ]
+    correct: 0
+    explanation: "Alarms are configured thresholds and can miss slow faults. Triage compares telemetry fields over time and records what the data shows even when no alarm fired."
+    reference:
+      label: "NIST SP 800-82 Rev 3"
+      url: "https://csrc.nist.gov/pubs/sp/800/82/r3/final"
+
+  - id: "ntn11-4"
+    prompt: "What best demonstrates that an unauthenticated mode change affected the bus?"
+    options: [
+      "The command response and a matching subsequent telemetry state change are both captured.",
+      "The request was sent without a password.",
+      "The flag contains the word command.",
+      "The console displayed an HTTP 200 for the page load."
+    ]
+    correct: 0
+    explanation: "Evidence should connect the accepted request to an observable state change. A page load or the absence of a credential alone is weaker than a response plus bus behaviour."
+    reference:
+      label: "NIST SP 800-61 Rev 2"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+
+  - id: "ntn11-5"
+    prompt: "Why should payload data and housekeeping telemetry use separate data classes and validation boundaries?"
+    options: [
+      "Payload fields can leak customer or mission data into a stream with different retention and access rules.",
+      "Housekeeping telemetry is never sensitive and needs no schema validation.",
+      "Separate streams are only a performance optimisation.",
+      "Payload data belongs in every status message for convenience."
+    ]
+    correct: 0
+    explanation: "Data classes have different owners, retention, and access expectations. Schema validation and namespace separation at the boundary stop payload fields from appearing in housekeeping."
+    reference:
+      label: "NIST Privacy Framework"
+      url: "https://www.nist.gov/privacy-framework"

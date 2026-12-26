@@ -1,0 +1,76 @@
+certification:
+  name: "Microsoft SC-900"
+  code: "SC-900"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+  scope: "Benchmark practice inspired by Azure managed identity and least-privilege objectives. Not an actual exam item."
+
+questions:
+  - id: "ident22-1"
+    prompt: "Why is a managed identity preferred over storing a service principal secret on an Azure virtual machine?"
+    options: [
+      "Azure issues short-lived tokens to the workload without a stored application password that could leak.",
+      "Managed identities disable all logging on the virtual machine.",
+      "Managed identities grant owner rights automatically to every resource.",
+      "They remove the need to assign any RBAC permissions."
+    ]
+    correct: 0
+    explanation: "Managed identities avoid long-lived stored credentials and issue tokens through the platform identity endpoint. RBAC permissions and monitoring still must be scoped and reviewed."
+    reference:
+      label: "Microsoft Learn: Managed identities for Azure resources"
+      url: "https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview"
+
+  - id: "ident22-2"
+    prompt: "An attacker steals a managed identity token from instance metadata. What should the defender check first?"
+    options: [
+      "Which roles and resource scopes the identity had, and whether the token could reach Key Vault or control-plane actions.",
+      "The virtual machine's desktop wallpaper.",
+      "Whether the identity had a long display name.",
+      "The number of browser bookmarks on the host."
+    ]
+    correct: 0
+    explanation: "The token's effective permissions define the blast radius. Reviewing role assignments, scope, and recent use of Key Vault or compute actions is the first containment step."
+    reference:
+      label: "MITRE ATT&CK: T1552.001 Credentials In Files"
+      url: "https://attack.mitre.org/techniques/T1552/001/"
+
+  - id: "ident22-3"
+    prompt: "Why is the Azure Run Command capability a high-risk permission for a compromised identity?"
+    options: [
+      "It can execute scripts on a virtual machine with high privilege, so writers need tight role scoping and privileged activation.",
+      "It only reads public pricing information.",
+      "It automatically deletes all log entries after running.",
+      "It can only be used by the virtual machine's owner without any role."
+    ]
+    correct: 0
+    explanation: "Run Command executes scripts in the guest context and can lead to full host compromise. Restrict the action to tightly scoped roles, use just-in-time privilege, and alert on its use."
+    reference:
+      label: "Microsoft Learn: Azure RBAC built-in roles"
+      url: "https://learn.microsoft.com/en-us/azure/role-based-access-control/built-in-roles"
+
+  - id: "ident22-4"
+    prompt: "Which Azure activity-log signal is most relevant to detecting unauthorised script execution via Run Command?"
+    options: [
+      "A Run Command or extension write operation from an unexpected identity or source, correlated with a guest process or script change.",
+      "A successful sign-in from a normal user during business hours.",
+      "A virtual machine backup completing on schedule.",
+      "A new resource tag added by the platform team."
+    ]
+    correct: 0
+    explanation: "Control-plane Run Command and extension operations, especially from unexpected identities or sources, are the primary detection signal. Correlate with guest telemetry where available."
+    reference:
+      label: "Microsoft Learn: Azure Activity Log"
+      url: "https://learn.microsoft.com/en-us/azure/azure-monitor/essentials/activity-log"
+
+  - id: "ident22-5"
+    prompt: "Which control set best limits an identity that can read Key Vault secrets?"
+    options: [
+      "Least-privilege secret permissions scoped to required secrets, PIM or approval for elevation, and alerting on unusual secret reads.",
+      "Granting subscription owner so the identity can find the right vault quickly.",
+      "Disabling Key Vault logging to protect user privacy.",
+      "Sharing one identity across all environments and teams."
+    ]
+    correct: 0
+    explanation: "Scoped access, controlled elevation, and monitoring reduce both credential theft impact and misuse. Broad owner roles and shared identities expand the blast radius."
+    reference:
+      label: "Microsoft Learn: Azure Key Vault RBAC"
+      url: "https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide"

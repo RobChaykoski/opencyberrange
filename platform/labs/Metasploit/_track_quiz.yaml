@@ -1,0 +1,78 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General adversary-emulation and Metasploit benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "metasploit-track-1"
+    prompt: "Which Metasploit console command best helps validate that a service is vulnerable without immediately running an exploit?"
+    options:
+      [
+        "Use check with an appropriate module and review the returned state and target options.",
+        "Run exploit -j against the first target option available.",
+        "Set RHOSTS to the whole internet and run auxiliary/scanner/portscan/tcp.",
+        "Use sessions -K to close every active session."
+      ]
+    correct: 0
+    explanation: "The check action queries a module's vulnerability state where supported and helps validate a candidate without assuming exploitation. Running an exploit blindly or scanning unrelated hosts is unsafe and not validation."
+    reference:
+      label: "Metasploit documentation"
+      url: "https://docs.metasploit.com/"
+
+  - id: "metasploit-track-2"
+    prompt: "An authorised test has a verified initial foothold. Which action is appropriate next in the scenario?"
+    options:
+      [
+        "Record the evidence, map the local network and privileges, and stay within the agreed scope.",
+        "Pivot into unrelated production subnets because the foothold is already proven.",
+        "Disable logging on the host to avoid noise.",
+        "Delete the exploited account to clean up immediately."
+      ]
+    correct: 0
+    explanation: "Adversary emulation stays within authorised scope and preserves evidence. Expanding beyond scope or destroying logs/accounts can invalidate an engagement and harm the organisation."
+    reference:
+      label: "MITRE ATT&CK: Discovery"
+      url: "https://attack.mitre.org/tactics/TA0007/"
+
+  - id: "metasploit-track-3"
+    prompt: "What is the key difference between a Meterpreter session and a normal shell session in Metasploit?"
+    options: [
+      "Meterpreter runs in memory and provides post-exploitation modules over a staged or stageless payload session, while a shell delegates to an OS shell.",
+      "A shell session always provides in-memory modules and encrypted transport.",
+      "Meterpreter sessions cannot be interactive.",
+      "A shell session automatically pivots through all routable networks."
+    ]
+    correct: 0
+    explanation: "Meterpreter is an in-memory payload with extension commands and post modules; a normal shell gives a command interpreter directly. Neither automatically pivots or avoids operational controls."
+    reference:
+      label: "Metasploit documentation"
+      url: "https://docs.metasploit.com/"
+
+  - id: "metasploit-track-4"
+    prompt: "During an authorised campaign, a target is reachable only from a compromised host. Which Metasploit capability is designed for this pivot?"
+    options: [
+      "Adding a route through the existing session with route add and running modules via the pivot session.",
+      "Using search to list modules on the compromised host.",
+      "Running db_import to load a previous vulnerability scan.",
+      "Changing the workspace name to the internal subnet."
+    ]
+    correct: 0
+    explanation: "Metasploit routes traffic through an active session so modules can reach networks visible from that session. Search, workspace names, and database imports organise data but do not provide network reachability."
+    reference:
+      label: "Metasploit documentation"
+      url: "https://docs.metasploit.com/"
+
+  - id: "metasploit-track-5"
+    prompt: "A test establishes persistence on a lab target. What should the report require?"
+    options: [
+      "The mechanism, its residual risk, a detection or monitoring recommendation, and evidence of clean removal or rollback.",
+      "Only the flag value from the final target.",
+      "A list of every credential found, stored outside the report.",
+      "No documentation because persistence is self-explanatory."
+    ]
+    correct: 0
+    explanation: "Persistence is an operational risk that must be documented, monitored, and cleaned up. A defensible report couples the mechanism and impact with detection guidance and removal evidence."
+    reference:
+      label: "NIST SP 800-115 Technical Guide to Information Security Testing"
+      url: "https://csrc.nist.gov/pubs/sp/800/115/final"

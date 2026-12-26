@@ -1,0 +1,76 @@
+certification:
+  name: "OWASP Top 10"
+  code: "2021"
+  url: "https://owasp.org/Top10/"
+  scope: "Benchmark practice inspired by insecure design and file-upload controls. Not an actual exam item."
+
+questions:
+  - id: "web35-1"
+    prompt: "A web application blocks uploads named .aspx but accepts .ASHX. What is the core validation defect?"
+    options: [
+      "The extension denylist is case-sensitive and incomplete; use a case-insensitive allowlist plus content and storage checks.",
+      "The server should block every upload from all users permanently.",
+      "The browser should hide the file extension.",
+      "The upload directory should be inside the application source tree."
+    ]
+    correct: 0
+    explanation: "Case-sensitive denylists are bypassed trivially. An allowlist of expected types, independent of case, combined with content validation and safe storage is the robust control."
+    reference:
+      label: "OWASP File Upload Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"
+
+  - id: "web35-2"
+    prompt: "Where should uploaded files be stored to reduce the risk of a web shell executing?"
+    options: [
+      "Outside the web root on storage without script execution, with random names and a separate serving path.",
+      "Inside the web root next to executable pages for easy linking.",
+      "In the application's bin directory with execute permissions.",
+      "In a database column only to avoid all scanning."
+    ]
+    correct: 0
+    explanation: "Files that cannot execute as server script limit the impact of a bypass. Random names and a non-executable storage location also reduce direct path access."
+    reference:
+      label: "MITRE ATT&CK: T1505.003 Web Shell"
+      url: "https://attack.mitre.org/techniques/T1505/003/"
+
+  - id: "web35-3"
+    prompt: "Which combination best detects a web shell after upload?"
+    options: [
+      "Correlate upload events, creation of unexpected script files in the web root, and child process creation by the web server.",
+      "Monitor only login failures.",
+      "Check the website's public CSS for colour changes.",
+      "Watch disk free space only."
+    ]
+    correct: 0
+    explanation: "The exploit chain spans upload, file placement, and execution. Correlating these events catches the behavior even when the file name or extension changes."
+    reference:
+      label: "OWASP Top 10 2021: A05 Security Misconfiguration"
+      url: "https://owasp.org/Top10/A05_2021-Security_Misconfiguration/"
+
+  - id: "web35-4"
+    prompt: "You find a suspicious .ASHX file in an upload directory. What is the safest immediate response?"
+    options: [
+      "Preserve evidence, isolate the host/account if compromise is suspected, remove the shell, and review logs for execution and persistence.",
+      "Only rename the file and continue the lab.",
+      "Immediately delete all web server logs.",
+      "Restart the database server without investigation."
+    ]
+    correct: 0
+    explanation: "Response must preserve evidence, contain the compromise, remove the malicious artifact, and check for further persistence. Destroying logs or cosmetic renaming loses evidence and leaves access."
+    reference:
+      label: "NIST SP 800-61 Rev 2"
+      url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final"
+
+  - id: "web35-5"
+    prompt: "Why does server-side MIME or magic-byte validation alone not replace safe file storage?"
+    options: [
+      "A valid-looking content type can still contain executable or script content; storage location and execution controls remain necessary.",
+      "MIME headers can never be forged.",
+      "Magic bytes identify every malicious payload.",
+      "Storing files in the web root prevents web shell execution."
+    ]
+    correct: 0
+    explanation: "Content checks reduce risk but are not a complete control. Defense in depth combines validation, safe storage outside the web root, and execution prevention."
+    reference:
+      label: "OWASP File Upload Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html"

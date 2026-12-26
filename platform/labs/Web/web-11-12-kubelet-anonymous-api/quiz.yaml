@@ -1,0 +1,76 @@
+certification:
+  name: "OpenCyberRange API Security practice"
+  code: "API-PRACTICE"
+  url: "https://owasp.org/API-Security/"
+  scope: "Benchmark practice inspired by Kubernetes API and workload identity security. Not a certification exam item."
+
+questions:
+  - id: "web1112-1"
+    prompt: "Why is anonymous authentication enabled on a kubelet dangerous?"
+    options: [
+      "It lets unauthenticated clients query node and pod APIs such as /pods and /run without credentials.",
+      "It automatically encrypts all container images.",
+      "It only affects the cluster's DNS service.",
+      "It disables the container runtime for every pod."
+    ]
+    correct: 0
+    explanation: "Anonymous kubelet access exposes node and workload information and can allow actions if authorization permits. Disable anonymous auth and require webhook authorization."
+    reference:
+      label: "Kubernetes: Kubelet authentication and authorization"
+      url: "https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/"
+
+  - id: "web1112-2"
+    prompt: "An attacker reads a service-account token from one compromised pod. What limits the blast radius most?"
+    options: [
+      "Scoped RBAC for that service account, short-lived projected tokens, and NetworkPolicy restricting pod egress.",
+      "Storing the same token in every pod for consistency.",
+      "Using cluster-admin for all service accounts so permissions are predictable.",
+      "Disabling audit logs so attackers cannot read them."
+    ]
+    correct: 0
+    explanation: "Least-privilege RBAC and short-lived tokens limit what a stolen token can do, while network policy limits where the attacker can reach."
+    reference:
+      label: "Kubernetes: RBAC good practices"
+      url: "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+
+  - id: "web1112-3"
+    prompt: "Which network control prevents a workload from reaching the kubelet or API server unnecessarily?"
+    options: [
+      "A default-deny NetworkPolicy with explicit allowlisted egress to required destinations.",
+      "A longer container name.",
+      "Disabling container health probes.",
+      "Running all pods in the same namespace."
+    ]
+    correct: 0
+    explanation: "Default-deny network policy reduces lateral movement and unintended control-plane access. Names or probes do not enforce network boundaries."
+    reference:
+      label: "MITRE ATT&CK: T1610 Deploy Container"
+      url: "https://attack.mitre.org/techniques/T1610/"
+
+  - id: "web1112-4"
+    prompt: "What is the most direct sign in Kubernetes audit logs that an anonymous client accessed the kubelet or API?"
+    options: [
+      "Requests with an anonymous or system:unauthenticated user identity to kubelet/API resources from an unexpected source.",
+      "A scheduled pod restart with an authenticated controller identity.",
+      "An administrator reading their own audit log.",
+      "A normal image pull from the configured registry."
+    ]
+    correct: 0
+    explanation: "Audit identity and request source make anonymous access visible. Legitimate controllers and image pulls carry authenticated identities and expected sources."
+    reference:
+      label: "Kubernetes: Auditing"
+      url: "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/"
+
+  - id: "web1112-5"
+    prompt: "A pod log exposes a settlement API key. What is the best immediate remediation?"
+    options: [
+      "Rotate or revoke the exposed secret, remove it from logs, restrict pod-log access, and review log-access audit events.",
+      "Delete the pod only and keep using the key.",
+      "Make the log file read-only without rotating the key.",
+      "Rename the logging namespace."
+    ]
+    correct: 0
+    explanation: "A leaked secret is compromised and must be rotated. Removing it from logs, restricting access, and checking who read the logs address detection and containment."
+    reference:
+      label: "MITRE ATT&CK: T1552.001 Credentials In Files"
+      url: "https://attack.mitre.org/techniques/T1552/001/"

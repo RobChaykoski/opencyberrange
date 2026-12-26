@@ -16,7 +16,7 @@ questions:
     explanation: "A rug pull is an exit scam: the operators remove the liquidity that supported the token and leave holders unable to sell."
     reference:
       label: "FTC: What to know about cryptocurrency scams"
-      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
 
   - id: "rugpull-2"
     prompt: "Why is a 'free airdrop' that asks you to connect a wallet dangerous?"
@@ -29,7 +29,7 @@ questions:
     explanation: "A malicious site can request approvals that let it move tokens later. Connecting a wallet to an unknown site is the risk; a legitimate airdrop does not need your seed phrase."
     reference:
       label: "FTC: Cryptocurrency scams"
-      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
 
   - id: "rugpull-3"
     prompt: "Which is a red flag in a token offer?"
@@ -42,7 +42,7 @@ questions:
     explanation: "Guaranteed returns are a classic fraud signal. Legitimate investments do not guarantee returns, and crypto is volatile."
     reference:
       label: "FTC: Cryptocurrency scams"
-      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
 
   - id: "rugpull-4"
     prompt: "What is a recovery-agent scam?"
@@ -55,7 +55,7 @@ questions:
     explanation: "Recovery agents often target victims and ask for an upfront fee. They rarely recover anything and may steal more."
     reference:
       label: "FTC: What to know about cryptocurrency scams"
-      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
 
   - id: "rugpull-5"
     prompt: "How can you trace a suspected rug pull in a public ledger?"
@@ -68,7 +68,7 @@ questions:
     explanation: "The ledger records the movement of funds. Follow the liquidity from the community wallet to the wallet that received and forwarded it."
     reference:
       label: "FTC: Cryptocurrency scams"
-      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"
 
   - id: "rugpull-6"
     prompt: "Why is prevention more important than recovery in crypto fraud?"
@@ -81,4 +81,4 @@ questions:
     explanation: "Crypto transfers are generally irreversible. Consumer protection is limited, so avoiding the scam is the main control."
     reference:
       label: "FTC: Cryptocurrency scams"
-      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-scams"
+      url: "https://consumer.ftc.gov/articles/what-know-about-cryptocurrency-and-scams"

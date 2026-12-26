@@ -59,7 +59,7 @@ The bank is the reviewed certification bank in
 same questions as the exercise check, so there is one source of truth and one
 validator.
 
-The current bank is small (about 176 items across eleven pathways). A mock exam is
+The current bank is small (about 188 items across eleven pathways). A mock exam is
 therefore a short drill, not a full-length replica. Each pathway declares an
 `exam` block in the bank: the original nine use 20 questions and 30 minutes,
 the two December 2026 practice pathways use 12 questions and 20 minutes, and

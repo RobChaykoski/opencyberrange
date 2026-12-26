@@ -34,9 +34,10 @@ check understanding, guide the next study step, and add evidence to Cyber DNA.
 
 The current tree has:
 
-- **13 lab-specific certification banks** for high-value exercises across
-  Windows, Linux, Web, Network, Forensics, OSINT, Malware, AI, and Beginning Cybersecurity.
-- **11 track fallback banks**, so every exercise in every track has a check even
+- **21 lab-specific certification banks** for high-value exercises across
+  Windows, Linux, Web, Network, Forensics, OSINT, Malware, AI, Identity,
+  Space/NTN, and Beginning Cybersecurity.
+- **14 track fallback banks**, so every exercise in every track has a check even
   when no lab-specific certification bank exists yet.
 
 Run the checker to see the current numbers:
@@ -119,11 +120,18 @@ only when the exercise has no `quiz.yaml` of its own.
 | Beginning Cybersecurity | MFA and the Lost Phone | CompTIA Security+ |
 | Beginning Cybersecurity | Media Provenance | CompTIA CySA+ |
 | Beginning Cybersecurity | Crypto Rug Pull | CompTIA Security+ |
+| Identity | Managed Identity to Run Command | Microsoft SC-900 |
+| Identity | Entra App Secrets and PIM | Microsoft SC-900 |
+| Windows | Host Evasion Detection | CompTIA CySA+ |
+| Web | Postgres Injection to RCE | OWASP Top 10 |
+| Web | Webshell Upload Filter Bypass | OWASP Top 10 |
+| Web | Kubelet Anonymous API | OpenCyberRange API Security practice |
+| Space/NTN | Bus Telemetry and Commands | Space Systems Security Practice |
 
 ## Shared certification bank
 
 The shared bank at `platform/backend/app/data/certification-question-banks.yaml`
-carries **176 original items across 11 pathways**: Security+, CySA+ (CS0-004),
+carries **188 original items across 11 pathways**: Security+, CySA+ (CS0-004),
 PenTest+ (PT0-003), Network+, Linux+ (XK0-006), SC-900, ISC2 CC, OWASP Top 10,
 OWASP LLM Top 10, Detection Engineering Practice, and Space Systems Security
 Practice. Every pathway declares the career roles it supports, and

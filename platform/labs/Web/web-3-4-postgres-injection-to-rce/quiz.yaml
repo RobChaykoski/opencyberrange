@@ -1,0 +1,77 @@
+certification:
+  name: "OWASP Top 10"
+  code: "2021"
+  url: "https://owasp.org/Top10/"
+  scope: "Benchmark practice inspired by injection prevention and database least privilege. Not an actual exam item."
+
+questions:
+  - id: "web34-1"
+    prompt: "A tracking page builds a SQL query by concatenating a user-supplied ref parameter. What is the most effective fix?"
+    options:
+      [
+        "Use parameterized queries and validate the ref value against expected format.",
+        "Escape only single quotes in JavaScript before submitting.",
+        "Rename the parameter so attackers cannot guess it.",
+        "Disable the page's error messages only."
+      ]
+    correct: 0
+    explanation: "Parameterized queries keep data separate from SQL syntax. Client-side escaping, obscurity, and hiding errors are not reliable injection defenses."
+    reference:
+      label: "OWASP SQL Injection Prevention Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+
+  - id: "web34-2"
+    prompt: "In PostgreSQL, a low-privilege SQL injection becomes OS command execution through which risky feature in the lab?"
+    options: [
+      "COPY ... FROM PROGRAM executed by a database role with elevated server-program privileges.",
+      "Using UNION SELECT to read rows.",
+      "Sending a second HTTP request with curl.",
+      "Changing the browser's user-agent header."
+    ]
+    correct: 0
+    explanation: "PostgreSQL's COPY ... FROM PROGRAM can run a server-side program for roles with the privilege. Revoking pg_execute_server_program and keeping the web role least-privileged blocks it even if SQL injection exists."
+    reference:
+      label: "PostgreSQL COPY documentation"
+      url: "https://www.postgresql.org/docs/current/sql-copy.html"
+
+  - id: "web34-3"
+    prompt: "Why is adding a web application firewall alone insufficient after confirming SQL injection?"
+    options: [
+      "WAF rules can be bypassed or miss encoded variants; the query itself must be parameterized and privileges reduced.",
+      "WAFs automatically rewrite every SQL query to use parameters.",
+      "A WAF removes the need for database backups.",
+      "A WAF changes the database authentication model."
+    ]
+    correct: 0
+    explanation: "A WAF is compensating defense in depth. The root flaw is unsafe query construction; parameterized queries and least-privilege database roles are required to fix it."
+    reference:
+      label: "OWASP Top 10 2021: A03 Injection"
+      url: "https://owasp.org/Top10/A03_2021-Injection/"
+
+  - id: "web34-4"
+    prompt: "Which detection signal best identifies the exploit's command-execution stage from database and web telemetry?"
+    options: [
+      "A query or catalog call invoking COPY FROM PROGRAM, correlated with an application request and a new child process on the database host.",
+      "Any HTTP 200 response from the application.",
+      "A user submitting the same browser refresh twice.",
+      "A database backup finishing on schedule."
+    ]
+    correct: 0
+    explanation: "Correlating suspicious database activity with application requests and server process creation ties the alert to the exploit stage. Normal HTTP traffic or backups are weak context."
+    reference:
+      label: "MITRE ATT&CK: T1190 Exploit Public-Facing Application"
+      url: "https://attack.mitre.org/techniques/T1190/"
+
+  - id: "web34-5"
+    prompt: "After confirming command execution from the database, which remediation reduces blast radius beyond fixing the injection?"
+    options: [
+      "Use a least-privilege database role without server-program privileges and restrict outbound egress.",
+      "Add more columns to the vulnerable SELECT statement.",
+      "Move the database to a larger instance.",
+      "Enable verbose SQL errors in production."
+    ]
+    correct: 0
+    explanation: "Least privilege removes the powerful feature from the application role, and egress restrictions limit what an attacker can reach if code execution occurs. Verbose errors and larger instances do not reduce impact."
+    reference:
+      label: "MITRE ATT&CK: T1059.004 Command and Scripting Interpreter"
+      url: "https://attack.mitre.org/techniques/T1059/004/"

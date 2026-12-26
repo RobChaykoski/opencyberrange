@@ -24,6 +24,7 @@ pathways:
   - forensics
   - identity
   - beginning-cybersecurity
+  - platform
   domains:
   - id: '1'
     name: General Security Concepts
@@ -409,6 +410,7 @@ pathways:
   - windows
   - network
   - ot
+  - vm
   domains:
   - id: '1'
     name: Security Operations
@@ -1106,6 +1108,7 @@ pathways:
   objectives_url: https://www.comptia.org/certifications/network#examdetails
   tracks:
   - network
+  - neteng
   domains:
   - id: '1'
     name: Networking Concepts
@@ -3533,6 +3536,108 @@ pathways:
       label: NIST SP 800-92 Guide to Computer Security Log Management
       url: https://csrc.nist.gov/pubs/sp/800/92/final
     career: threat hunter
+  - id: det-1-03
+    domain: '1'
+    objective: DET-01 Windows event triage
+    difficulty: standard
+    style: scenario
+    prompt: Several accounts each fail a few logons from one external address in a short window. Which pattern does this most resemble?
+    options:
+    - A single account lockout from a forgotten password
+    - A password spray across multiple accounts
+    - A scheduled service account logon
+    - A normal VPN reconnection
+    correct: 1
+    explanation: A few failures across many accounts from one source is a spray pattern, not one user mistyping a password. Correlate source, timing, and successful logons before deciding severity.
+    reference:
+      label: MITRE ATT&CK T1110.003 Password Spraying
+      url: https://attack.mitre.org/techniques/T1110/003/
+    career: SOC analyst
+  - id: det-1-04
+    domain: '1'
+    objective: DET-02 Sysmon process telemetry
+    difficulty: standard
+    style: scenario
+    prompt: Which Sysmon Event ID records a process opening another process's memory, such as LSASS access?
+    options:
+    - Event ID 1
+    - Event ID 3
+    - Event ID 10
+    - Event ID 11
+    correct: 2
+    explanation: Sysmon Event ID 10 is ProcessAccess and includes source and target process and granted access. Event ID 1 is process creation, 3 is network connection, and 11 is file creation.
+    reference:
+      label: Microsoft Sysmon documentation
+      url: https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon
+    career: detection engineer
+  - id: det-2-03
+    domain: '2'
+    objective: DET-04 Zeek network evidence
+    difficulty: standard
+    style: scenario
+    prompt: Which Zeek conn.log pattern is the strongest lead for beaconing?
+    options:
+    - Many one-off connections to diverse domains
+    - Repeated connections to the same destination at regular intervals with consistent byte counts
+    - A single large backup transfer during a maintenance window
+    - DNS PTR lookups for local printers
+    correct: 1
+    explanation: Regular interval, repeated destination, and consistent payload size are classic beacon features. One-off browsing or a scheduled backup has different timing and volume context.
+    reference:
+      label: MITRE ATT&CK T1071.001 Web Protocols
+      url: https://attack.mitre.org/techniques/T1071/001/
+    career: network security analyst
+  - id: det-2-04
+    domain: '2'
+    objective: DET-05 Suricata alert triage
+    difficulty: standard
+    style: scenario
+    prompt: A Suricata alert fires for an informational 'ET POLICY' signature during a legitimate software update. What is the best first action?
+    options:
+    - Treat it as a confirmed compromise and wipe the host
+    - Correlate flow, asset criticality, and signature context, then record a disposition
+    - Disable Suricata entirely to stop future alerts
+    - Change the signature severity to critical so it is noticed
+    correct: 1
+    explanation: Informational policy signatures are context-dependent. Triage needs flow and asset context before a disposition; wiping the host or disabling detection is disproportionate and destructive.
+    reference:
+      label: Suricata documentation
+      url: https://docs.suricata.io/
+    career: SOC analyst
+  - id: det-3-03
+    domain: '3'
+    objective: DET-03 Sigma rule authoring
+    difficulty: standard
+    style: scenario
+    prompt: A Sigma rule matches every command line containing 'powershell'. What is the main problem?
+    options:
+    - It is too broad and will generate excessive false positives from normal administration
+    - Sigma rules cannot inspect command lines at all
+    - It lacks a logsource field so the rule cannot run anywhere
+    - It automatically disables logging while active
+    correct: 0
+    explanation: Keyword-only matching floods the queue with legitimate PowerShell use. A useful rule combines parent process, encoded or suspicious arguments, and context, with benign tests and false-positive notes.
+    reference:
+      label: Sigma rule specification
+      url: https://sigmahq.io/docs/basics/rules.html
+    career: detection engineer
+  - id: det-3-04
+    domain: '3'
+    objective: DET-07 Multi-stage hunt
+    difficulty: advanced
+    style: scenario
+    prompt: In a multi-stage hunt, which evidence set best supports a containment decision?
+    options:
+    - Only the highest-severity alert without context
+    - A single unverified vendor report
+    - A correlated timeline across endpoint, network, and identity telemetry with confidence noted
+    - The analyst's first guess before querying
+    correct: 2
+    explanation: Containment decisions need a defensible chain across telemetry sources with confidence and gaps stated. A lone alert, unverified report, or guess is insufficient evidence.
+    reference:
+      label: NIST SP 800-61 Rev 2
+      url: https://csrc.nist.gov/pubs/sp/800/61/r2/final
+    career: threat hunter
   careers:
   - SOC analyst
   - detection engineer
@@ -3668,6 +3773,108 @@ pathways:
       label: NIST Privacy Framework
       url: https://www.nist.gov/privacy-framework
     career: mission data steward
+  - id: ntn-1-03
+    domain: '1'
+    objective: NTN-001 Telemetry triage
+    difficulty: standard
+    style: scenario
+    prompt: A housekeeping field differs between a ground archive and the authentic bus replay, and the bus publishes per-field digests. Which check is most reliable to decide which copy is authentic?
+    options:
+    - Compare the field series against the bus digest manifest and verify provenance of the replay copy
+    - Pick the more plausible-looking value
+    - Trust the archive because archives are read-only by policy
+    - Delete the field before comparing
+    correct: 0
+    explanation: A digest ties the series to the authentic stream, and provenance explains where each copy came from. Plausibility or an archive label is not evidence of integrity.
+    reference:
+      label: NIST SP 800-53 Rev 5
+      url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    career: space systems analyst
+  - id: ntn-1-04
+    domain: '1'
+    objective: NTN-002 Spacecraft subsystem recognition
+    difficulty: standard
+    style: scenario
+    prompt: Which sentence in a triage note correctly distinguishes observation from interpretation?
+    options:
+    - The telemetry proves the bus was attacked.
+    - Wheel speed plateaued while attitude error grew; this is consistent with a wheel fault (moderate confidence).
+    - The heater is definitely the root cause because it cycles.
+    - No alarm showed, so the bus is healthy.
+    correct: 1
+    explanation: The second sentence cites observed fields and labels the inference and confidence. The others present unsupported conclusions as fact or treat no alarm as proof of health.
+    reference:
+      label: NIST SP 800-82 Rev 3
+      url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    career: spacecraft operations analyst
+  - id: ntn-2-03
+    domain: '2'
+    objective: NTN-004 Command authentication and replay protection
+    difficulty: standard
+    style: scenario
+    prompt: A command receiver checks a timestamp but keeps no nonce cache and accepts commands within a 24-hour window. What is the main remaining risk?
+    options:
+    - The receiver runs too slowly
+    - A captured command can be replayed many times inside the long window
+    - The ground clock cannot be monitored
+    - Telemetry will become unreadable
+    correct: 1
+    explanation: A wide timestamp window without nonce tracking leaves replay viable for hours. Short windows, a receiver replay cache, and clock monitoring are all part of anti-replay design.
+    reference:
+      label: NIST SP 800-57 Part 1 Rev 5
+      url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+    career: space systems engineer
+  - id: ntn-2-04
+    domain: '2'
+    objective: NTN-003 Ground command interface security
+    difficulty: standard
+    style: scenario
+    prompt: The ground policy says only the engineering role may send set_mode, but the API accepts the command from an operator token. What is the best fix?
+    options:
+    - Remove the button from the UI and keep the API unchanged
+    - Enforce a server-side role-to-command allowlist with deny-by-default and log the violation
+    - Ask operators not to call the endpoint
+    - Move the endpoint to a less obvious URL
+    correct: 1
+    explanation: Authorization must be enforced on the server for every command attempt. UI changes, policy reminders, and URL obscurity do not stop an authorised-session caller from invoking an unauthorised command.
+    reference:
+      label: OWASP Authorization Cheat Sheet
+      url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+    career: mission security engineer
+  - id: ntn-3-03
+    domain: '3'
+    objective: NTN-005 Ground-segment segmentation
+    difficulty: standard
+    style: scenario
+    prompt: A handover policy trusts a neighbour entry supplied by an unauthenticated peer without identity evidence. Which control best addresses this?
+    options:
+    - Increase the handover timeout
+    - Mutual authentication and signed neighbour records before handover
+    - Use a shorter cell identifier
+    - Disable all session logging
+    correct: 1
+    explanation: A neighbour list is only a trust list if entries are verified. Mutual authentication and signed neighbour records bind the handover to a verified peer; timeouts and names do not establish identity.
+    reference:
+      label: MITRE ATT&CK T1557 Adversary-in-the-Middle
+      url: https://attack.mitre.org/techniques/T1557/
+    career: mission security engineer
+  - id: ntn-3-04
+    domain: '3'
+    objective: NTN-005 Ground-segment segmentation
+    difficulty: standard
+    style: scenario
+    prompt: A ground software update is signed, staged across rings, and digest-pinned to an approved release. Which statement is most accurate?
+    options:
+    - It removes all supply-chain risk permanently
+    - It reduces risk but still needs key-custody controls, rollback, and monitoring
+    - It makes vendor review unnecessary
+    - It guarantees the update has no vulnerabilities
+    correct: 1
+    explanation: Signing, staging, and pinning reduce risk substantially, but key custody, rollback, and monitoring remain necessary. No control guarantees an update is vulnerability-free.
+    reference:
+      label: NIST Secure Software Development Framework
+      url: https://csrc.nist.gov/Projects/ssdf
+    career: supply chain analyst
   careers:
   - space systems analyst
   - spacecraft operations analyst

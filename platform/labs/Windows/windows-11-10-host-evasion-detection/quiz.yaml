@@ -1,0 +1,76 @@
+certification:
+  name: "CompTIA CySA+"
+  code: "CS0-004"
+  url: "https://www.comptia.org/certifications/cybersecurity-analyst"
+  scope: "Benchmark practice inspired by endpoint detection and host-evasion triage. Not an actual exam item."
+
+questions:
+  - id: "win1110-1"
+    prompt: "An alert shows Microsoft Defender exclusions were added on a server outside the change window. Which telemetry best confirms the change and its context?"
+    options: [
+      "Defender configuration-change events around the exclusion update, correlated with the initiating account and process.",
+      "A single failed SSH login from a lab host.",
+      "The server's disk free space remaining constant.",
+      "The user's display name containing an unusual character."
+    ]
+    correct: 0
+    explanation: "Exclusion changes are high-signal attribution events. Correlating Defender configuration telemetry with the account and process that made the change separates malicious tampering from approved administration."
+    reference:
+      label: "Microsoft Learn: Configure exclusions"
+      url: "https://learn.microsoft.com/en-us/defender-endpoint/configure-exclusions-microsoft-defender-antivirus"
+
+  - id: "win1110-2"
+    prompt: "Which process chain is most consistent with an LSASS credential dump using a signed Windows utility?"
+    options: [
+      "rundll32.exe invoking comsvcs.dll MiniDump targeting the lsass process.",
+      "notepad.exe opening a text file in Documents.",
+      "explorer.exe launching a browser shortcut.",
+      "sqlservr.exe performing a scheduled backup."
+    ]
+    correct: 0
+    explanation: "comsvcs.dll MiniDump through rundll32 targeting LSASS is a known credential-access pattern. Normal document, browser, and backup processes do not target LSASS memory."
+    reference:
+      label: "MITRE ATT&CK: T1003.001 LSASS Memory"
+      url: "https://attack.mitre.org/techniques/T1003/001/"
+
+  - id: "win1110-3"
+    prompt: "An attacker renames a system binary to look harmless. What evidence is most reliable for detection?"
+    options: [
+      "The original file name, hash or signer, parent process, and command line from endpoint telemetry rather than the new name alone.",
+      "The icon colour shown in File Explorer.",
+      "The file's creation folder name only.",
+      "Whether the file name contains an underscore."
+    ]
+    correct: 0
+    explanation: "Names are easily changed. Original file metadata, hash, signature, command line, and process ancestry reveal the tool's real identity and context."
+    reference:
+      label: "MITRE ATT&CK: T1036 Masquerading"
+      url: "https://attack.mitre.org/techniques/T1036/"
+
+  - id: "win1110-4"
+    prompt: "Which activity best supports a DCSync detection on a domain controller?"
+    options: [
+      "Directory replication-rights access from an unusual account, correlated with credential-dumping tooling and event 4662.",
+      "A normal user changing their desktop wallpaper.",
+      "A scheduled backup completing with the backup operator account.",
+      "A DNS client querying the domain controller for an A record."
+    ]
+    correct: 0
+    explanation: "DCSync abuses directory replication permissions. Detection combines replication-rights events with unusual account context, source host, and tooling behaviour."
+    reference:
+      label: "MITRE ATT&CK: T1003.006 DCSync"
+      url: "https://attack.mitre.org/techniques/T1003/006/"
+
+  - id: "win1110-5"
+    prompt: "What makes a Sigma rule more reviewable and production-safe?"
+    options: [
+      "A clear logsource, selection, and condition, plus positive and benign tests and documented false positives.",
+      "A rule that matches every event so nothing is missed.",
+      "No condition clause so the engine uses defaults.",
+      "A title that hides the behaviour to prevent attackers reading it."
+    ]
+    correct: 0
+    explanation: "A detection rule is operational code. Logsource and condition make intent clear; positive/benign tests and false-positive notes show how it behaves in a real queue."
+    reference:
+      label: "Sigma rule specification"
+      url: "https://sigmahq.io/docs/basics/rules.html"

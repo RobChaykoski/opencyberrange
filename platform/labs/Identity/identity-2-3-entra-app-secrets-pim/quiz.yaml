@@ -1,0 +1,76 @@
+certification:
+  name: "Microsoft SC-900"
+  code: "SC-900"
+  url: "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/"
+  scope: "Benchmark practice inspired by Entra ID app governance, PIM, and Conditional Access. Not an actual exam item."
+
+questions:
+  - id: "ident23-1"
+    prompt: "A leaked helpdesk credential is used through legacy ROPC authentication without MFA. Which control most directly reduces this path?"
+    options: [
+      "Block legacy authentication and ROPC, require MFA through Conditional Access for sign-ins.",
+      "Add a second helpdesk account with the same password.",
+      "Increase the password length to 128 characters only.",
+      "Disable Entra sign-in logs for helpdesk users."
+    ]
+    correct: 0
+    explanation: "Legacy authentication and ROPC can bypass modern MFA controls. Blocking them and enforcing Conditional Access with MFA closes the path while logs preserve detection."
+    reference:
+      label: "Microsoft Learn: Conditional Access overview"
+      url: "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview"
+
+  - id: "ident23-2"
+    prompt: "An account is granted Global Administrator permanently instead of through Privileged Identity Management. What should the review flag?"
+    options: [
+      "Standing privileged access; require eligible, just-in-time activation with approval and alert on outside-PIM assignments.",
+      "The account's display name formatting.",
+      "The number of groups the user belongs to only.",
+      "Whether the user has a profile photo."
+    ]
+    correct: 0
+    explanation: "Permanent global admin increases impact if the account is compromised. PIM makes the role eligible with activation controls, approval, and audit; assignments outside PIM should alert."
+    reference:
+      label: "Microsoft Learn: Privileged Identity Management"
+      url: "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"
+
+  - id: "ident23-3"
+    prompt: "Which Entra audit event is most directly relevant to detecting an attacker adding a credential to an existing application?"
+    options: [
+      "Add service principal credentials / application credential changes from AuditLogs.",
+      "User changed their profile picture.",
+      "A normal password self-service registration.",
+      "A user signed in from a managed device."
+    ]
+    correct: 0
+    explanation: "Adding a credential to an application grants persistent access and appears in directory audit logs. Monitoring credential changes and restricting app ownership exposes this activity."
+    reference:
+      label: "Microsoft Learn: Microsoft Entra audit logs"
+      url: "https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-audit-logs"
+
+  - id: "ident23-4"
+    prompt: "What does the MailItemsAccessed alert indicate during an incident review?"
+    options: [
+      "A mailbox was accessed; correlate the acting identity, client, and time to decide whether it was authorised.",
+      "A mailbox message was permanently deleted by the platform.",
+      "The user changed their password successfully.",
+      "A calendar reminder failed to send."
+    ]
+    correct: 0
+    explanation: "MailItemsAccessed logs mailbox access events. Context from the identity, application, source, and time separates legitimate access from abuse after account compromise."
+    reference:
+      label: "Microsoft Learn: Audit search"
+      url: "https://learn.microsoft.com/en-us/purview/audit-search"
+
+  - id: "ident23-5"
+    prompt: "Which approach limits an over-privileged application that could read executive mailboxes with a broad Graph permission?"
+    options: [
+      "Replace application-wide permissions with scoped application access policies or Exchange role scoping and review consent grants.",
+      "Store the application's client secret in the public repository.",
+      "Disable audit logging for the application to avoid noise.",
+      "Give all helpdesk users the same application secret."
+    ]
+    correct: 0
+    explanation: "Application permissions can be overly broad. Scoping mailbox access through application access policies or Exchange RBAC limits what a compromised app can read, while reviews catch unnecessary consent."
+    reference:
+      label: "Microsoft Learn: Application access policies"
+      url: "https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac"

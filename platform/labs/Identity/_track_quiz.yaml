@@ -1,0 +1,80 @@
+certification:
+  name: "OpenCyberRange track benchmark"
+  code: ""
+  url: ""
+  scope: "General identity and access management benchmark for this track. Not a certification exam item."
+
+questions:
+  - id: "identity-track-1"
+    prompt: "A web application hides the Admin link from normal users but still exposes the admin API route. What is the correct security conclusion?"
+    options:
+      [
+        "The server must enforce the role check on the API route; hiding the UI control is not authorization.",
+        "Hiding the link is sufficient because users cannot discover the URL.",
+        "A longer random link name replaces the need for a server-side role check.",
+        "Only administrators need MFA because the route is hidden."
+      ]
+    correct: 0
+    explanation: "UI hiding is presentation, not authorization. Every sensitive route must enforce role and object checks on the server, independent of whether a button is visible."
+    reference:
+      label: "OWASP Authorization Cheat Sheet"
+      url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+
+  - id: "identity-track-2"
+    prompt: "An OIDC client validates the ID token signature but ignores the aud and exp claims. Which risk is MOST direct?"
+    options:
+      [
+        "A token issued for another application or an expired token may be accepted.",
+        "The user's password will be stored in plaintext.",
+        "The provider's TLS certificate becomes invalid.",
+        "The client can no longer request a refresh token."
+      ]
+    correct: 0
+    explanation: "Audience validation ensures the token was issued for this client, and expiry validation limits replay. Ignoring either can let a token for a different client or an old session be accepted."
+    reference:
+      label: "OpenID Connect Core 1.0"
+      url: "https://openid.net/specs/openid-connect-core-1_0.html"
+
+  - id: "identity-track-3"
+    prompt: "Which control most directly limits damage from a compromised non-human service account with broad API access?"
+    options:
+      [
+        "Scope the account to the minimum required permissions and rotate its credentials automatically.",
+        "Give the account a longer password that never changes.",
+        "Store the credential in the application source code for easy rotation.",
+        "Disable audit logging for service accounts to reduce noise."
+      ]
+    correct: 0
+    explanation: "Least-privilege scoping limits what a stolen service credential can do, and automatic rotation shortens its useful lifetime. Long-lived shared secrets and source-code storage increase exposure."
+    reference:
+      label: "NIST SP 800-53 Rev 5 Access Control"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "identity-track-4"
+    prompt: "An employee moved from finance to engineering last quarter but still has a finance approval entitlement. Which process should have caught this?"
+    options:
+      [
+        "Joiner, mover, leaver provisioning with periodic access review and owner certification.",
+        "Annual password rotation only.",
+        "Blocking all approvals after an employee changes teams.",
+        "Relying on the employee to request removal of every old permission."
+      ]
+    correct: 0
+    explanation: "A mover event must update entitlements. Access reviews let system and entitlement owners certify or revoke stale rights instead of relying on self-reporting or password changes."
+    reference:
+      label: "NIST SP 800-53 Rev 5 Account Management"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "identity-track-5"
+    prompt: "Why is a FIDO2 security key or passkey more resistant to phishing than an SMS one-time code?"
+    options: [
+      "The credential is bound to the relying party origin and cannot be replayed to a lookalike site.",
+      "It never expires and does not need a recovery plan.",
+      "It transmits the user's password over SMS.",
+      "It relies on the user recognising the website address before typing a code."
+    ]
+    correct: 0
+    explanation: "Origin-bound public-key credentials do not release a reusable secret to a lookalike domain. SMS codes can be relayed by an attacker in real time through a phishing proxy, and recovery planning is still required."
+    reference:
+      label: "FIDO Alliance: Passkeys"
+      url: "https://fidoalliance.org/passkeys/"

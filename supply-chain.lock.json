@@ -604,7 +604,7 @@
       "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
     },
     "platform/backend/app/data/certification-question-banks.yaml": {
-      "sha256": "8e66eb21e5e861b5b795242685cbbb43cec93511a8626087d85985cd47302fd5"
+      "sha256": "64c2179a2d336a164a70ff5ccb0ba383fc8742415d95c3c73046886ad6e16d00"
     },
     "platform/backend/app/data/competency-assessment.yaml": {
       "sha256": "07302c05358ebc6b147894ad28f66dcbc2fd40764754cac911d07c9ff26b808f"
@@ -793,7 +793,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "e4599cc008e46bd7c6e7a110b091aec0af0e98c53abf26321cf2999c56ef60ff"
+      "sha256": "f78bfa929a2cc215fde45e869151d8356fccb9a17d6e69a80fbcf2ceb528ff8e"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3128,7 +3128,7 @@
       ]
     },
     "beginning-cybersecurity-4-2-crypto-rug-pull": {
-      "content_hash": "71447e4fce97dbe4d8369b73dfe75857fa10d7e803ffe2d91b7b78c61182a031",
+      "content_hash": "4dcd668e43c9a7dc5a883feea918716cde7566da278432c47ad0ede433a4abc9",
       "services": [
         "portal"
       ]
@@ -3182,13 +3182,13 @@
       ]
     },
     "identity-2-2-managed-identity-to-runcommand": {
-      "content_hash": "b83dd5feedb106dc833cc97034f4584b4832827b48eb342cbb794304d6ba18c7",
+      "content_hash": "1f964c4980426fce7fefe54ccd3199c1a157ac581a4d8c8ba096df07b501975e",
       "services": [
         "cloud"
       ]
     },
     "identity-2-3-entra-app-secrets-pim": {
-      "content_hash": "015ea5a1d1958a20dcaec0acb4c8a5733cc55c92b20d16be465ccb0df1d63751",
+      "content_hash": "54ba634341018e5e1dd19beb03a5b4804920f91ae954493d2cf32bee4b6b4c5c",
       "services": [
         "entra"
       ]
@@ -3667,7 +3667,7 @@
       ]
     },
     "ntn-1-1-bus-telemetry-and-commands": {
-      "content_hash": "9b7c0ef13b2e7251dca2b1de9a04cabc6398e6d0663ba8c00327f140b706619d",
+      "content_hash": "69a76e1fbd6805f3cbdc372e6d886d1ec9db38c39e5735b200573c55b835d7b6",
       "services": [
         "bus"
       ]
@@ -3870,7 +3870,7 @@
       ]
     },
     "web-11-12-kubelet-anonymous-api": {
-      "content_hash": "810b5e192baa171804a517acd65bc271145b2cd237434f2260f21dc7b39cc945",
+      "content_hash": "7394a7d9b58c1f3d2a6bed145eb2f1cd66e1d7d337454990d36dd9b542440b87",
       "services": [
         "kubelet"
       ]
@@ -3984,13 +3984,13 @@
       ]
     },
     "web-3-4-postgres-injection-to-rce": {
-      "content_hash": "66b3824ea56cb75d35f5e40aa7cb722763e822a3769ad20d5fc20188f90bd827",
+      "content_hash": "eac7d891e99bd42778186cff1d618fd7f230f31546bb664b970c8a4f28fd1de7",
       "services": [
         "webapp"
       ]
     },
     "web-3-5-webshell-upload-filter-bypass": {
-      "content_hash": "531351b5fcd1221596e08751f24dac23703cf34d3b7648463f13a1e7950f348f",
+      "content_hash": "08df43f14cebe8f3b77490b132f079bc62867d73eefb4f73dd4f4d782cf4a367",
       "services": [
         "webapp"
       ]
@@ -4049,7 +4049,7 @@
       ]
     },
     "windows-11-10-host-evasion-detection": {
-      "content_hash": "bd8c3e9b427f944330ed4c442e2d2a5335edf23af354899d8b858a8a26cf534b",
+      "content_hash": "82bbe57f5eab7685d125ee742c1c82d34cc73c7414d0d6dd42fd02c190507660",
       "services": [
         "telemetry"
       ]

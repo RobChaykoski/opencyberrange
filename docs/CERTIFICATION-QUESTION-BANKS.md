@@ -62,10 +62,11 @@ lab contract, every exercise quiz, and reports capstones and badges honestly.
   copyrighted exam questions or braindumps.
 - Every item names the objective it tests and a career pathway.
 - Every pathway declares the career roles it supports.
-- The shared bank currently carries **176 items across 11 pathways**; source and
+- The shared bank currently carries **188 items across 11 pathways**; source and
   licence notes are in [QUESTION-BANK-SOURCES.md](QUESTION-BANK-SOURCES.md).
-  The 26 lab and track quiz banks add 158 more questions, including a Space
-  track fallback bank for the NTN telemetry and command-security lab.
+  The 35 lab and track quiz banks add 203 more questions, including lab-specific
+  checks for the Space/NTN and December 2026 labs and fallback banks for every
+  track.
 - Every item has a public `https://` reference that is not the platform itself,
   a local host, a private address, or a placeholder domain.
 - Prefer vendor objectives, standards bodies (NIST, IETF, OWASP, MITRE), and
@@ -107,13 +108,14 @@ Current mappings:
 
 | Track | Preferred pathway |
 |---|---|
-| network | CompTIA Network+ |
+| network, neteng | CompTIA Network+ |
 | linux | CompTIA Linux+ |
 | web, software-security | OWASP Top 10 |
 | ai | OWASP Top 10 for LLM Applications |
 | identity, windows | Microsoft SC-900 |
 | beginning-cybersecurity | ISC2 Certified in Cybersecurity |
-| forensics, malware, osint, ot | CompTIA CySA+ |
+| forensics, malware, osint, ot, vm | CompTIA CySA+ |
+| platform | CompTIA Security+ |
 | detection, soc | Detection Engineering Practice |
 | ntn, cyber-physical | Space Systems Security Practice |
 
