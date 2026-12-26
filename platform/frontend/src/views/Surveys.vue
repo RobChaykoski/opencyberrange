@@ -107,7 +107,9 @@
     </section>
 
     <p v-if="loading" class="surveys-state">Loading surveys...</p>
-    <div v-else-if="!surveys.length" class="surveys-state">No surveys yet.</div>
+    <div v-else-if="!surveys.length" class="surveys-state">
+      No surveys are open right now. Check back after your instructor publishes one.
+    </div>
     <div v-else class="survey-list">
       <article v-for="survey in surveys" :key="survey.id" class="survey-card">
         <header class="survey-card__head">
@@ -136,11 +138,11 @@
               <strong>{{ summary.prompt }}</strong>
               <div v-if="summary.type === 'text'" class="response-texts">
                 <p v-for="(text, i) in summary.texts" :key="i">{{ text }}</p>
-                <span v-if="!summary.texts.length">No text responses yet.</span>
+                <span v-if="!summary.texts.length">No written responses yet. Responses appear here as learners submit them.</span>
               </div>
               <div v-else class="response-counts">
                 <span v-for="(count, value) in summary.counts" :key="value">{{ value }}: {{ count }}</span>
-                <span v-if="!Object.keys(summary.counts).length">No responses yet.</span>
+                <span v-if="!Object.keys(summary.counts).length">No responses yet. Share the survey with learners to start collecting feedback.</span>
               </div>
             </div>
             <div v-if="responseData.responses.length" class="response-recent">

@@ -6,6 +6,23 @@ All notable changes to OpenCyberRange are recorded here.
 
 ### Changed
 
+- **Learner and instructor error guidance:** `apiErrors.js` now maps HTTP status
+  codes, validation details, session expiry, permission failures, and network
+  failures to actionable next-step guidance; Admin user transfer uses the shared
+  parser. TrackDetail and InstructorPanel error handlers and empty states now
+  point to the next action, and their competing primary buttons were reduced to
+  one per workflow.
+- **Peer Manager hardening:** `setup-range-server.sh` now creates a dedicated
+  `ocr-peer` system user, runs the unit with minimal `CAP_NET_ADMIN` and
+  `CAP_NET_RAW` capabilities, and gives group access only to the WireGuard
+  config directory and config (`660 root:ocr-peer`), with matching secret-hygiene
+  validation. Needs a host rollout test before being marked verified.
+- **Analytics privacy register:** RB-05 is closed; both `pulse-comments` and
+  `survey_responses` filter under-18 learners before suppression and the
+  existing regression tests pass.
+- **Live harness evidence:** `linux-1-1-ssh-service-detection` and
+  `network-0-2-dns-basics` each passed a live one-run harness execution on
+  development (health, network isolation, flag, and resource checks).
 - **Competition evaluation package:** added `competition/` with a judge-facing
   map, seven-lab learning-outcomes evidence matrix, demo guide, testing
   summary, accessibility and security references, known limitations, licence

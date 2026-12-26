@@ -296,7 +296,7 @@
                 <button
                   v-if="lab.is_active"
                   @click.stop="openActiveLab(lab)"
-                  class="btn btn--primary btn--sm"
+                  class="btn btn--secondary btn--sm"
                 >
                   Continue
                 </button>
@@ -324,7 +324,7 @@
                 <button
                   v-else-if="lab.is_unlocked"
                   @click.stop="launchLab(lab)"
-                  class="btn btn--primary btn--sm"
+                  class="btn btn--secondary btn--sm"
                   :disabled="hasActiveLab && !lab.is_active"
                 >
                   Launch
@@ -722,7 +722,7 @@
                   <p v-if="activeLab.session.network_subnet" class="desktop-fallback__meta">
                     Lab subnet: <code>{{ activeLab.session.network_subnet }}</code>
                   </p>
-                  <router-link to="/vpn-setup" class="btn btn--primary btn--sm">
+                  <router-link to="/vpn-setup" class="btn btn--secondary btn--sm">
                     Open VPN Setup
                   </router-link>
                 </template>
@@ -812,7 +812,7 @@
                   open beside the desktop so you can work through the steps.
                 </p>
               </div>
-              <button type="button" class="btn btn--primary btn--sm" @click="focusWorkbook">
+              <button type="button" class="btn btn--secondary btn--sm" @click="focusWorkbook">
                 Open workbook
               </button>
             </div>
@@ -1122,7 +1122,9 @@
               >
                 {{ requestingHint ? 'Loading...' : (hintUnlockSeconds > 0 ? 'Waiting...' : 'Request Hint') }}
               </button>
-              <p v-else-if="receivedHints.length === 0 && !hintMessage" class="no-hints">No hints available for this exercise</p>
+              <p v-else-if="receivedHints.length === 0 && !hintMessage" class="no-hints">
+      No hints are available yet. Re-read the workbook steps, or use the help option above if a step is unclear.
+    </p>
             </div>
             </div>
 
@@ -1383,6 +1385,7 @@ import { setWikiAuthCookie } from '../utils/wikiAuth'
 import { renderLabMarkdown } from '../utils/markdown'
 import { resolveWorkbookUrl, workbookSandbox as workbookSandboxFor } from '../utils/workbook'
 import axios from '../api/axios'
+import { parseApiError } from '../utils/apiErrors'
 import ExerciseBrief from '../components/ExerciseBrief.vue'
 import ReportIssue from '../components/ReportIssue.vue'
 import StuckHelp from '../components/StuckHelp.vue'
@@ -2119,7 +2122,7 @@ const openQuiz = async (level) => {
     quizAnswers.value = new Array(data.questions?.length || data.question_count).fill(null)
   } catch (e) {
     quizData.value = null
-    alert(e.response?.data?.detail || 'No quiz available for this level.')
+    alert(parseApiError(e, 'No quiz is available for this level yet.'))
     showQuizModal.value = false
   } finally {
     quizLoading.value = false
@@ -2182,7 +2185,7 @@ const submitQuiz = async () => {
     )
     quizResult.value = data
   } catch (e) {
-    alert(e.response?.data?.detail || 'Failed to submit quiz.')
+    alert(parseApiError(e, 'Could not submit the quiz.'))
   } finally {
     quizSubmitting.value = false
   }
@@ -2281,7 +2284,7 @@ const setReaction = async (value) => {
       : 'Feedback cleared.'
   } catch (error) {
     reactionError.value = true
-    reactionMessage.value = error.response?.data?.detail || 'Could not save your feedback.'
+    reactionMessage.value = parseApiError(error, 'Could not save your feedback.')
   } finally {
     reactionSaving.value = false
   }
@@ -2429,7 +2432,7 @@ const launchLab = async (lab) => {
   } catch (error) {
     console.error('Failed to launch lab:', error)
     stopSpawnTimer()
-    setSpawnFailure(error.response?.data?.detail || error.message)
+    setSpawnFailure(parseApiError(error, 'The lab environment failed to start.'))
     // Surface the error in the panel banner; open the panel if it was not
     // already showing so the recovery actions are visible
     if (!activeLab.value) {
@@ -2472,7 +2475,7 @@ const launchWithImage = async (image) => {
     }
   } catch (error) {
     console.error('Failed to launch lab:', error)
-    setSpawnFailure(error.response?.data?.detail || error.message)
+    setSpawnFailure(parseApiError(error, 'The lab environment failed to start.'))
   } finally {
     stopSpawnTimer()
     launchingLab.value = false
@@ -2502,8 +2505,7 @@ const confirmStopLab = async () => {
     fetchTrack(route.params.trackSlug).catch(err => console.error('Failed to refresh track:', err))
   } catch (error) {
     console.error('Failed to stop lab:', error)
-    stopError.value = error.response?.data?.detail
-      || 'Could not stop the exercise. Try again, or refresh the page.'
+    stopError.value = parseApiError(error, 'Could not stop the exercise. Try again, or refresh the page.')
   } finally {
     stoppingLab.value = false
   }
@@ -2520,7 +2522,7 @@ const extendSession = async () => {
     localTimeRemaining.value += 3600
   } catch (error) {
     console.error('Failed to extend session:', error)
-    alert(error.response?.data?.detail || 'Failed to extend session')
+    alert(parseApiError(error, 'Could not extend the session.'))
   } finally {
     extendingSession.value = false
   }
@@ -2555,7 +2557,7 @@ const pauseSession = async () => {
     applyPausedSession(data)
   } catch (error) {
     console.error('Failed to pause session:', error)
-    alert(error.response?.data?.detail || 'Failed to pause the exercise clock')
+    alert(parseApiError(error, 'Could not pause the exercise clock.'))
   } finally {
     pausingClock.value = false
   }
@@ -2569,7 +2571,7 @@ const resumeSession = async () => {
     applyPausedSession(data)
   } catch (error) {
     console.error('Failed to resume session:', error)
-    alert(error.response?.data?.detail || 'Failed to resume the exercise clock')
+    alert(parseApiError(error, 'Could not resume the exercise clock.'))
   } finally {
     resumingClock.value = false
   }
@@ -2735,7 +2737,7 @@ const requestHumanReview = async () => {
       await loadReviewRequest()
       reviewMessage.value = 'You already have a pending review for this exercise.'
     } else {
-      reviewMessage.value = e.response?.data?.detail || 'Could not request a review.'
+      reviewMessage.value = parseApiError(e, 'Could not request a review.')
     }
   } finally {
     reviewBusy.value = false
@@ -2825,7 +2827,7 @@ const submitFlag = async () => {
       })
     }
   } catch (error) {
-    flagMessage.value = error.response?.data?.detail || 'Submission failed'
+    flagMessage.value = parseApiError(error, 'Could not submit the flag. Check the value and try again.')
     flagError.value = true
     nextTick(() => document.getElementById('lab-flag-input')?.focus())
   } finally {

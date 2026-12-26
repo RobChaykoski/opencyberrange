@@ -35,6 +35,17 @@ def test_peer_manager_fails_closed_and_validates_inputs():
     assert '"preshared_key": None' in text
 
 
+def test_peer_manager_runs_unprivileged_with_minimal_capabilities():
+    text = (SCRIPTS / "setup-range-server.sh").read_text(encoding="utf-8")
+    assert "User=ocr-peer" in text
+    assert "Group=ocr-peer" in text
+    assert "AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW" in text
+    assert "CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW" in text
+    assert "groupadd --system ocr-peer" in text
+    assert 'chmod 660 "/etc/wireguard/${VPN_INTERFACE}.conf"' in text
+    assert 'chgrp ocr-peer "/etc/wireguard/${VPN_INTERFACE}.conf"' in text
+
+
 def test_lab_isolation_audit_has_no_unsudoed_rangebox_privilege_finding():
     result = subprocess.run(
         [sys.executable, str(SCRIPTS / "audit-lab-isolation.py"), "--json"],

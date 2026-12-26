@@ -124,6 +124,7 @@ import { computed, ref } from 'vue'
 import ConfirmDialog from './ConfirmDialog.vue'
 import { showToast } from './Toast.vue'
 import axios from '../api/axios'
+import { parseApiError } from '../utils/apiErrors'
 import { downloadBlob, filenameFromDisposition } from '../utils/download'
 
 const emit = defineEmits(['refresh'])
@@ -146,22 +147,6 @@ const confirmMessage = computed(() => {
     : 'Existing usernames will be skipped.'
   return `Import users from ${importFileName.value || 'the selected file'}?\n\n${mode}`
 })
-
-function parseApiError(error, fallback = 'An error occurred') {
-  const detail = error.response?.data?.detail
-  if (!detail) return fallback
-  if (typeof detail === 'string') return detail
-  if (Array.isArray(detail)) {
-    return detail
-      .map((err) => {
-        const field = err.loc?.slice(-1)[0] || 'field'
-        const label = field.replace(/_/g, ' ')
-        return `${label.charAt(0).toUpperCase() + label.slice(1)}: ${err.msg}`
-      })
-      .join('. ')
-  }
-  return fallback
-}
 
 async function exportUsers() {
   const reason = exportReason.value.trim()

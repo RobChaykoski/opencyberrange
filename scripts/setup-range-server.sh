@@ -491,6 +491,21 @@ phase_4_peer_manager() {
         warn "Set PEER_MANAGER_BIND to the Docker bridge gateway if the backend runs in Docker."
     fi
 
+    # Run the Peer Manager as a dedicated unprivileged user. It receives only
+    # CAP_NET_ADMIN and CAP_NET_RAW so wg and iptables work; group access to
+    # the WireGuard config directory lets `wg-quick save` persist peer changes.
+    if ! getent group ocr-peer >/dev/null 2>&1; then
+        groupadd --system ocr-peer
+    fi
+    if ! id -u ocr-peer >/dev/null 2>&1; then
+        useradd --system --gid ocr-peer --no-create-home --shell /usr/sbin/nologin ocr-peer
+    fi
+    install -d -m 750 -g ocr-peer /etc/wireguard
+    if [ -f "/etc/wireguard/${VPN_INTERFACE}.conf" ]; then
+        chgrp ocr-peer "/etc/wireguard/${VPN_INTERFACE}.conf"
+        chmod 660 "/etc/wireguard/${VPN_INTERFACE}.conf"
+    fi
+
     mkdir -p "$PEER_MANAGER_DIR"
 
     # Create Python virtual environment and install Flask
@@ -1003,6 +1018,12 @@ EOF
     chmod 600 "${PEER_MANAGER_DIR}/peer_manager.env"
     log "Peer Manager env written to ${PEER_MANAGER_DIR}/peer_manager.env"
 
+    # Make the service tree readable by the unprivileged service user. The env
+    # file stays root-only because systemd reads EnvironmentFile as root.
+    chown -R root:ocr-peer "$PEER_MANAGER_DIR"
+    chmod -R g+rX "$PEER_MANAGER_DIR"
+    chmod 600 "${PEER_MANAGER_DIR}/peer_manager.env"
+
     # Create systemd service for Peer Manager
     cat > /etc/systemd/system/ocr-peer-manager.service <<EOF
 [Unit]
@@ -1014,12 +1035,16 @@ Wants=wg-quick@${VPN_INTERFACE}.service docker.service
 
 [Service]
 Type=simple
+User=ocr-peer
+Group=ocr-peer
 EnvironmentFile=${PEER_MANAGER_DIR}/peer_manager.env
 ExecStart=${PEER_MANAGER_DIR}/venv/bin/python ${PEER_MANAGER_DIR}/peer_manager.py
 Restart=on-failure
 RestartSec=5
 
 # Security hardening
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW
 NoNewPrivileges=true
 ProtectSystem=strict
 ReadWritePaths=/etc/wireguard
@@ -1514,8 +1539,13 @@ check_secrets() {
             continue
         fi
         mode=$(stat -c '%a' "$path" 2>/dev/null || echo "")
+        if [ "$path" = "$conf_file" ] && [ "$mode" = "660" ] \
+            && [ "$(stat -c '%G' "$path" 2>/dev/null || echo '')" = "ocr-peer" ]; then
+            # The unprivileged Peer Manager needs group write for wg-quick save.
+            continue
+        fi
         if [ "$mode" != "600" ] && [ "$mode" != "400" ]; then
-            err "$path is mode ${mode:-unknown}; expected 600"
+            err "$path is mode ${mode:-unknown}; expected 600 (or 660 root:ocr-peer for the WireGuard config)"
             failures=$((failures + 1))
         fi
     done

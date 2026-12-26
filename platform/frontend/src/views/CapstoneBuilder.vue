@@ -25,7 +25,9 @@
           <h2>Saved plans</h2>
           <button type="button" class="btn btn--secondary btn--xs" @click="newPlan">New</button>
         </div>
-        <p v-if="!plans.length" class="capstone__empty">No saved plans yet.</p>
+        <p v-if="!plans.length" class="capstone__empty">
+          No saved plans yet. Create a plan to map a capstone's competencies, evidence, and deliverables.
+        </p>
         <ul v-else class="capstone__plan-list">
           <li v-for="row in plans" :key="row.id">
             <button

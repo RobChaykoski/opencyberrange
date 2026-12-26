@@ -156,7 +156,9 @@
               </tbody>
             </table>
           </div>
-          <EmptyState v-else variant="tight" space-paragraphs>No courses are assigned to you yet.</EmptyState>
+          <EmptyState v-else variant="tight" space-paragraphs>
+            No courses are assigned to you yet. Ask an administrator to assign a course, then refresh this page.
+          </EmptyState>
         </template>
       </div>
     </div>
@@ -276,7 +278,7 @@
           </div>
         </div>
         <EmptyState v-else-if="courses.length > 0 && sortedFilteredCourses.length === 0" variant="tight" space-paragraphs>
-          No courses match the current filter.
+          No courses match the current filter. Clear the filter or switch back to All to see every course.
         </EmptyState>
 
         <!-- Inline Course Management Panel -->
@@ -395,10 +397,12 @@
                   <span class="enroll-user-detail">{{ u.student_id || u.email || '' }}</span>
                 </label>
                 <EmptyState v-if="filteredEnrollableUsers.length === 0" variant="tight" space-paragraphs>
-                  No users match "{{ enrollSearch }}"
+                  No users match "{{ enrollSearch }}". Try a shorter name or clear the search to see everyone available.
                 </EmptyState>
               </div>
-              <EmptyState v-else as="p" variant="tight" space-paragraphs>All users are already enrolled.</EmptyState>
+              <EmptyState v-else as="p" variant="tight" space-paragraphs>
+                Everyone matching this list is already enrolled. Clear the search to check other students.
+              </EmptyState>
             </div>
             <div v-else class="students-note">
               Students are enrolled by an administrator. You can view progress, download reports, and remove students.
@@ -478,7 +482,9 @@
                       <td colspan="4">
                         <div class="student-labs-detail">
                           <div v-if="studentLabDetails[s.id] === 'loading'" class="loading-text">Loading exercise details...</div>
-                          <EmptyState v-else-if="studentLabDetails[s.id].length === 0" variant="tight" space-paragraphs>No exercises assigned.</EmptyState>
+                          <EmptyState v-else-if="studentLabDetails[s.id].length === 0" variant="tight" space-paragraphs>
+              No exercises are assigned yet. Assigned exercises will appear here once the course team adds them.
+            </EmptyState>
                           <table v-else class="data-table data-table--nested">
                             <thead>
                               <tr>
@@ -525,7 +531,9 @@
                               <tr v-if="attemptsKey(s.id, lab.lab_id) in studentAttempts" class="attempts-row">
                                 <td colspan="6">
                                   <div v-if="studentAttempts[attemptsKey(s.id, lab.lab_id)] === 'loading'" class="loading-text">Loading attempts...</div>
-                                  <EmptyState v-else-if="!studentAttempts[attemptsKey(s.id, lab.lab_id)].length" variant="tight" space-paragraphs>No attempts recorded.</EmptyState>
+                                  <EmptyState v-else-if="!studentAttempts[attemptsKey(s.id, lab.lab_id)].length" variant="tight" space-paragraphs>
+                                    This learner has not submitted an attempt for this exercise yet.
+                                  </EmptyState>
                                   <table v-else class="data-table data-table--nested attempts-table">
                                     <thead>
                                       <tr><th>#</th><th>When</th><th>Gap</th><th>Submitted</th><th>Result</th></tr>
@@ -556,7 +564,9 @@
                 </tbody>
               </table>
             </div>
-            <EmptyState v-else as="p" variant="tight" space-paragraphs>No students enrolled yet.</EmptyState>
+            <EmptyState v-else as="p" variant="tight" space-paragraphs>
+              No students are enrolled yet. Use the enroll search above to add students to this course.
+            </EmptyState>
           </div>
 
           <!-- Exercises sub-tab -->
@@ -648,7 +658,9 @@
                   </div>
                 </div>
               </div>
-              <EmptyState v-else as="p" variant="tight" space-paragraphs style="margin-top: 0.5rem;">No exercises assigned yet.</EmptyState>
+              <EmptyState v-else as="p" variant="tight" space-paragraphs style="margin-top: 0.5rem;">
+                No exercises are assigned yet. Use + Add exercises above or Assign Exercises below to add the first one.
+              </EmptyState>
             </div>
 
             <div class="section-divider"></div>
@@ -719,7 +731,11 @@
             <!-- Create assignment form -->
             <div class="assign-header-row" style="margin-bottom: 1rem;">
               <h4>Assignments</h4>
-              <button @click="showCreateAssignment = !showCreateAssignment" class="btn btn--primary btn--sm">
+              <button
+                @click="showCreateAssignment = !showCreateAssignment"
+                class="btn btn--sm"
+                :class="showCreateAssignment ? 'btn--secondary' : 'btn--primary'"
+              >
                 {{ showCreateAssignment ? 'Cancel' : '+ New Assignment' }}
               </button>
             </div>
@@ -728,7 +744,7 @@
                 <input v-model="newAssignment.name" type="text" placeholder="Assignment name" class="form-input" />
                 <label class="form-label-inline">Start <input v-model="newAssignment.start_date" type="datetime-local" class="form-input" /></label>
                 <label class="form-label-inline">Due <input v-model="newAssignment.due_date" type="datetime-local" class="form-input" /></label>
-                <button @click="createAssignment" :disabled="!newAssignment.name.trim()" class="btn btn--success btn--sm">Create</button>
+                <button @click="createAssignment" :disabled="!newAssignment.name.trim()" class="btn btn--primary btn--sm">Create</button>
               </div>
               <input v-model="newAssignment.description" type="text" placeholder="Description (optional)" class="form-input" style="margin-top: 0.5rem;" />
             </div>
@@ -833,7 +849,7 @@
                     <h5>Add Exercises</h5>
                     <button v-if="assignmentLabSelection.length > 0"
                             @click="addLabsToAssignment(asn.id)"
-                            class="btn btn--primary btn--sm">
+                            class="btn btn--secondary btn--sm">
                       Add {{ assignmentLabSelection.length }} exercise(s)
                     </button>
                   </div>
@@ -971,7 +987,7 @@
             <p v-if="reviewsLoading" class="loading-text">Loading review requests...</p>
             <p v-else-if="reviewsError" class="form-error" role="alert">{{ reviewsError }}</p>
             <EmptyState v-else-if="!courseReviews.length" variant="tight" space-paragraphs>
-              No pending review requests.
+              Nothing needs approval right now. New review requests will appear here.
             </EmptyState>
             <div v-else class="table-container">
               <table class="data-table">
@@ -1186,7 +1202,7 @@
               </thead>
               <tbody>
                 <tr v-if="filteredLabs.length === 0">
-                  <td colspan="7" class="empty-row">No exercises match your filters</td>
+                  <td colspan="7" class="empty-row">No exercises match your filters. Adjust or clear the filters to see more.</td>
                 </tr>
                 <tr v-for="lab in filteredLabs" :key="lab.id">
                   <td>
@@ -1586,6 +1602,7 @@ services:
 import { ref, computed, onMounted, watch, nextTick, onUnmounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import axios from '../api/axios'
+import { parseApiError } from '../utils/apiErrors'
 import PrivacyText from '../components/PrivacyText.vue'
 import EmptyState from '../components/ui/EmptyState.vue'
 import MobileEfficiencyNotice from '../components/MobileEfficiencyNotice.vue'
@@ -1651,7 +1668,7 @@ const fetchOverview = async () => {
     const { data } = await axios.get(`/instructor/overview?${params.toString()}`)
     overview.value = data
   } catch (e) {
-    overviewError.value = e.response?.data?.detail || 'Could not load the teaching overview.'
+    overviewError.value = parseApiError(e, 'Could not load the teaching overview.')
   } finally {
     overviewLoading.value = false
   }
@@ -2048,7 +2065,7 @@ async function archiveCourse(course) {
     showAlert('Course archived')
     fetchCourses()
   } catch (e) {
-    showAlert(e.response?.data?.detail || 'Failed to archive course', 'error')
+    showAlert(parseApiError(e, 'Failed to archive course'), 'error')
   }
 }
 
@@ -2058,7 +2075,7 @@ async function unarchiveCourse(course) {
     showAlert('Course unarchived')
     fetchCourses()
   } catch (e) {
-    showAlert(e.response?.data?.detail || 'Failed to unarchive course', 'error')
+    showAlert(parseApiError(e, 'Failed to unarchive course'), 'error')
   }
 }
 
@@ -2077,7 +2094,7 @@ async function deleteCourse(course) {
     }
     fetchCourses()
   } catch (e) {
-    showAlert(e.response?.data?.detail || 'Failed to delete course', 'error')
+    showAlert(parseApiError(e, 'Failed to delete course'), 'error')
   }
 }
 
@@ -2294,7 +2311,7 @@ async function enrollSelectedStudents() {
     await fetchEnrollableUsers()
     fetchCourses()
   } catch (e) {
-    showAlert('Failed to enroll: ' + (e.response?.data?.detail || e.message), 'error')
+    showAlert(parseApiError(e, 'Failed to enroll the selected students.'), 'error')
   } finally {
     enrolling.value = false
   }
@@ -2336,7 +2353,7 @@ async function saveCourseSettings() {
     fetchCourses()
     showAlert('Course settings saved')
   } catch (e) {
-    showAlert('Failed to save settings: ' + (e.response?.data?.detail || e.message), 'error')
+    showAlert(parseApiError(e, 'Failed to save the course settings.'), 'error')
   } finally {
     savingSettings.value = false
   }
@@ -2407,7 +2424,7 @@ async function fetchCourseReviews() {
     const res = await axios.get(`/courses/${managingCourse.value.id}/reviews?status=pending`)
     courseReviews.value = res.data.reviews || []
   } catch (e) {
-    reviewsError.value = e.response?.data?.detail || 'Could not load review requests.'
+    reviewsError.value = parseApiError(e, 'Could not load review requests.')
   } finally {
     reviewsLoading.value = false
   }
@@ -2432,7 +2449,7 @@ async function decideReview(review, status) {
     await fetchCourseReviews()
     showAlert(status === 'approved' ? 'Review approved' : 'Review rejected')
   } catch (e) {
-    showAlert(e.response?.data?.detail || 'Could not decide the review.', 'error')
+    showAlert(parseApiError(e, 'Could not decide the review.'), 'error')
   } finally {
     reviewsBusy.value = null
   }
