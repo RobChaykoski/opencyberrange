@@ -1726,7 +1726,7 @@
       "sha256": "35a06338ffec3dda48942b748223dad97c88aae9a2e5b6f6c6671a1f67a42402"
     },
     "platform/backend/app/wiki_registry.json": {
-      "sha256": "0dadb0feee12758d542ce75ba8bcbbe4bac32b10c97f1e2b4bd0a8a5bfb3d2e6"
+      "sha256": "ed61b288208cfaaf7b23aa1e928572987984c7ac71ca950f569291a900a8c9fd"
     },
     "platform/backend/lab_metadata.schema.json": {
       "sha256": "2bc7b30eb77e9c66d0545544f2d08441d90ea4d7707bf94efc257664ed490750"
@@ -1759,10 +1759,10 @@
       "sha256": "5e773728234f776d387017e7fe46368a308fc80167c64ffdd6d2a46e86cf4b9e"
     },
     "platform/frontend/nginx-ssl.conf": {
-      "sha256": "c5ca96e7e04917e3a098d4d50e2d86759b92e248005d7f7808e59baecb343526"
+      "sha256": "25d2be37fd837c257547cf0cb6bed1375aee109bf833394cc47808a2749e5a9a"
     },
     "platform/frontend/nginx.conf": {
-      "sha256": "4f73473d7ef063e48c6e8fae9fb72c2bb38ae6571909634db1ba7eb844ee830f"
+      "sha256": "29f332e400080f7921b87d29db3010fd9824055937ea7fb11484402cb99218b8"
     },
     "platform/frontend/package-lock.json": {
       "sha256": "b9df291c97c049434349a81ed23c91884e078bfdcefb7490a7f115510a8696d4"

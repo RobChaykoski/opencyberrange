@@ -1,4 +1,4 @@
-site_name: "SWOCTS Cyber Range - Cyber-Physical Security"
+﻿site_name: "SWOCTS Cyber Range - Cyber-Physical Security"
 site_description: "Navigation, ICS safety, and space-link command integrity"
 site_url: ""
 docs_dir: Workbook
@@ -13,13 +13,13 @@ theme:
   favicon: assets/favicon.png
   palette:
     - scheme: slate
-      primary: green
+      primary: teal
       accent: amber
       toggle:
         icon: material/brightness-4
         name: Switch to light mode
     - scheme: default
-      primary: green
+      primary: teal
       accent: amber
       toggle:
         icon: material/brightness-7

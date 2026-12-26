@@ -3,6 +3,14 @@
   max-width: 1440px !important;
 }
 
+/* Material's header topic is a 0.9rem bold title. At 18px it sits just below
+   the WCAG large-text threshold for several primary palettes (teal, pink,
+   red, green), producing a 3.7-4.0:1 contrast failure against white. Raise
+   it to 1.2rem so the 3:1 large-text threshold applies and the headers pass. */
+.md-header__topic .md-ellipsis {
+  font-size: 1.2rem;
+}
+
 /* Remove the fixed max-width on the content column so it fills the grid */
 .md-content__inner {
   max-width: none !important;

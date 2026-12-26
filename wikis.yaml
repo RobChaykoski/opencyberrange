@@ -1,4 +1,4 @@
-tracks:
+﻿tracks:
   winpt:
     config: mkdocs-winpt.yml
     docs_dir: Workbook
@@ -93,12 +93,12 @@ tracks:
     config: mkdocs-neteng.yml
     docs_dir: Workbook
     auth: student
-    theme: cyan
+    theme: blue
   cyber-physical:
     config: mkdocs-cyber-physical.yml
     docs_dir: Workbook
     auth: student
-    theme: green
+    theme: teal
 
 reference:
   manual:
