@@ -29,7 +29,15 @@ hosts. Deploying a tag is a layout decision:
    file hash is unchanged between runs.
 6. On development, run `docker exec -i ocr-backend python - < scripts/check-tenant-isolation.py`
    and confirm `PASSED`.
-7. Sign the lock, verify it, then tag.
+7. Sign the lock, verify it, then create and push the signed tag.
+8. The **Publish release** workflow runs on the tag push, re-verifies the signed
+   tag, version agreement, lock, and runtime integrity manifest, and publishes
+   the GitHub Release from the matching `CHANGELOG.md` section plus the standard
+   install, upgrade, known-issue, and rollback links. Confirm the release at
+   <https://github.com/RobChaykoski/opencyberrange/releases> and check that the
+   workflow run is green. To backfill a tag from before the workflow existed,
+   run `python scripts/release_notes.py --tag <tag> --output <file>` and
+   `gh release create <tag> --verify-tag --latest --title "SWOCTS Cyber Range <version>" --notes-file <file>`.
 
 Any commit — not only a release — that changes a file under
 `platform/backend/app`, `platform/backend/alembic`, or `platform/frontend/src`

@@ -7,8 +7,8 @@ Students open a web portal, launch isolated Docker labs (including an in-browser
 Current release: see [Release tags](docs/RELEASES.md); the signed tag and [`versions.yaml`](versions.yaml) are authoritative. Edition: **Community / Academic**, single host
 
 [![Platform](https://img.shields.io/badge/platform-Release%205-8b5cf6)](docs/RELEASES.md)
-[![Labs](https://img.shields.io/badge/labs-223-blue)](platform/labs/)
-[![Tracks](https://img.shields.io/badge/tracks-13-green)](platform/labs/)
+[![Labs](https://img.shields.io/badge/labs-230-blue)](platform/labs/)
+[![Tracks](https://img.shields.io/badge/tracks-14-green)](platform/labs/)
 [![Platform](https://img.shields.io/badge/platform-Docker%20%2B%20WireGuard-orange)](Manual-Lite/00_Server_Deployment/06_Architecture.md)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 [![AI-assisted](https://img.shields.io/badge/AI-assisted%20build-8b5cf6)](#ai-assistance-disclosure)
@@ -89,7 +89,7 @@ merge forward. See [Editions](docs/EDITIONS.md) and
 ## Tracks at a glance
 
 The table counts every declared chapter, **including planned tracks**. The
-published catalogue is **223 lab definitions**; see [COUNTS.md](docs/COUNTS.md).
+repository defines **230 labs**; see [COUNTS.md](docs/COUNTS.md).
 
 <!-- BEGIN GENERATED CURRICULUM INVENTORY -->
 The curriculum is generated from `curriculum-manifest.yaml`. The table
@@ -135,8 +135,8 @@ Recommended pathway:
 
 ## What is in the box
 
-**223 lab definitions**, **211 workbook-mapped labs**, **13 published tracks**,
-and **176 public catalogue exercises** (47 more are course-scoped). Every lab has
+**230 lab definitions**, **219 workbook-mapped labs**, **14 tracks**,
+and **182 public catalogue exercises** (47 more are course-scoped). Every lab has
 a competency contract, defensive takeaways, and automated flag checks. The
 exact definitions are in [COUNTS.md](docs/COUNTS.md).
 
@@ -165,6 +165,8 @@ current test and deployment evidence: [validation report](docs/VALIDATION-REPORT
 | [Documentation index](docs/README.md) | The map of the whole set |
 | [Server deployment](Manual-Lite/00_Server_Deployment/) | Installing and upgrading a host |
 | [Student guide](Manual-Lite/02_Student_Guide/01_Student_Dashboard.md) | Using exercises, courses, profiles, and certificates |
+| [Instructor guide](docs/INSTRUCTOR-WORKFLOW-GUIDE.md) | Course delivery, assessment, and learner progress |
+| [Operations runbook](docs/DEPLOYMENT-RUNBOOK.md) | Running, upgrading, backing up, and recovering a host |
 | [Workbook](Workbook/index.md) | Step-by-step lab walkthroughs |
 | [Architecture](docs/ARCHITECTURE.md) | Components, trust boundaries, and volumes |
 | [Supported versions](docs/SUPPORTED-VERSIONS.md) | Runtime, dependency, and image pins |

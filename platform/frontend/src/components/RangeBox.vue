@@ -1094,10 +1094,11 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--border-color, #2a2a3e);
+  border: 1px solid var(--border-color);
   border-radius: 8px;
   overflow: hidden;
-  background: #1a1a2e;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
   margin-bottom: 1rem;
 }
 
@@ -1122,8 +1123,8 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   align-items: center;
   justify-content: space-between;
   padding: 0.5rem 0.75rem;
-  background: #16162a;
-  border-bottom: 1px solid var(--border-color, #2a2a3e);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
   flex-shrink: 0;
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -1146,7 +1147,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__label {
   font-size: 0.8rem;
   font-weight: 600;
-  color: #a0a0c0;
+  color: var(--text-secondary);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1154,10 +1155,10 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__fullscreen-note {
   max-width: 34rem;
   padding: 0.15rem 0.5rem;
-  border: 1px solid rgba(240, 173, 78, 0.4);
+  border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
   border-radius: 4px;
-  background: rgba(240, 173, 78, 0.12);
-  color: #f0ad4e;
+  background: var(--warning-bg);
+  color: var(--warning-text);
   font-size: 0.68rem;
   line-height: 1.4;
 }
@@ -1165,8 +1166,8 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__impersonate-badge {
   font-size: 0.7rem;
   font-weight: 700;
-  color: #fff;
-  background: rgba(217, 83, 79, 0.85);
+  color: var(--bg-primary);
+  background: var(--danger);
   padding: 0.15rem 0.6rem;
   border-radius: 4px;
   letter-spacing: 0.06em;
@@ -1177,16 +1178,16 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__timer {
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 0.8rem;
-  color: #5cb85c;
-  background: rgba(92, 184, 92, 0.1);
+  color: var(--success);
+  background: var(--success-bg);
   padding: 0.15rem 0.5rem;
   border-radius: 4px;
   letter-spacing: 0.05em;
 }
 
 .rangebox__timer--warning {
-  color: #d9534f;
-  background: rgba(217, 83, 79, 0.15);
+  color: var(--danger);
+  background: var(--danger-bg);
   animation: pulse 1.5s infinite;
 }
 
@@ -1195,27 +1196,27 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   align-items: center;
   gap: 0.35rem;
   font-size: 0.75rem;
-  color: #808090;
+  color: var(--text-muted);
 }
 
 .rangebox__status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #808090;
+  background: var(--text-muted);
 }
 
 .rangebox__status--connecting .rangebox__status-dot {
-  background: #f0ad4e;
+  background: var(--warning);
   animation: pulse 1.5s infinite;
 }
 
 .rangebox__status--connected .rangebox__status-dot {
-  background: #5cb85c;
+  background: var(--success);
 }
 
 .rangebox__status--disconnected .rangebox__status-dot {
-  background: #d9534f;
+  background: var(--danger);
 }
 
 @keyframes pulse {
@@ -1226,42 +1227,43 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__btn {
   padding: 0.25rem 0.6rem;
   font-size: 0.75rem;
-  border: 1px solid var(--border-color, #2a2a3e);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   background: transparent;
-  color: #a0a0c0;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s;
 }
 
 .rangebox__select {
   padding: 0.25rem 0.4rem;
-  border: 1px solid var(--border-color, #2a2a3e);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background: #12122a;
-  color: #a0a0c0;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
   font-size: 0.72rem;
 }
 
 .rangebox__btn:hover {
-  background: rgba(255,255,255,0.05);
-  color: #e0e0f0;
+  background: var(--hover-bg);
+  color: var(--hover-text);
 }
 
 .rangebox__btn--active {
-  background: rgba(100,100,255,0.15);
-  border-color: rgba(100,100,255,0.4);
-  color: #a0a0ff;
+  background: var(--accent-bg);
+  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  color: var(--accent-text);
 }
 
 .rangebox__btn--primary {
-  background: rgba(92, 184, 92, 0.2);
-  border-color: rgba(92, 184, 92, 0.4);
-  color: #5cb85c;
+  background: var(--success-bg);
+  border-color: color-mix(in srgb, var(--success) 40%, transparent);
+  color: var(--success);
 }
 
 .rangebox__btn--primary:hover {
-  background: rgba(92, 184, 92, 0.3);
+  background: color-mix(in srgb, var(--success) 28%, transparent);
+  color: var(--success);
 }
 
 .rangebox__btn:disabled {
@@ -1284,16 +1286,16 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 /* Clipboard panel */
 .rangebox__clipboard {
   padding: 0.5rem 0.75rem;
-  background: #12122a;
-  border-bottom: 1px solid var(--border-color, #2a2a3e);
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .rangebox__clipboard textarea {
   width: 100%;
-  background: #1a1a2e;
-  border: 1px solid var(--border-color, #2a2a3e);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  color: #e0e0f0;
+  color: var(--text-primary);
   padding: 0.5rem;
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 0.8rem;
@@ -1322,13 +1324,13 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 
 .rangebox__clipboard-note {
   margin: 0.35rem 0 0;
-  color: #808090;
+  color: var(--text-muted);
   font-size: 0.66rem;
 }
 
 .rangebox__clipboard-warning {
   margin: 0.25rem 0 0;
-  color: #f0ad4e;
+  color: var(--warning-text);
   font-size: 0.7rem;
   font-weight: 600;
 }
@@ -1367,8 +1369,8 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   align-items: center;
   gap: 0.5rem 0.9rem;
   padding: 0.55rem 0.75rem;
-  background: #12122a;
-  border-top: 1px solid var(--border-color, #2a2a3e);
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
 }
 
 .rangebox__lab-meta {
@@ -1380,7 +1382,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 }
 
 .rangebox__lab-name {
-  color: #e0e0f0;
+  color: var(--text-primary);
   font-size: 0.8rem;
   white-space: nowrap;
 }
@@ -1388,40 +1390,40 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__lab-network,
 .rangebox__lab-target,
 .rangebox__ip-chip {
-  color: #a0a0c0;
+  color: var(--text-secondary);
   font-size: 0.72rem;
   white-space: nowrap;
 }
 
 .rangebox__lab-hint {
-  color: #8f8fb0;
+  color: var(--text-muted);
   font-size: 0.68rem;
   font-style: italic;
 }
 
 .rangebox__ip-chip {
   padding: 0.12rem 0.45rem;
-  border: 1px solid rgba(100, 100, 255, 0.28);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
   border-radius: 999px;
-  background: rgba(100, 100, 255, 0.1);
+  background: var(--accent-bg);
   cursor: pointer;
   font: inherit;
   color: inherit;
 }
 
 .rangebox__ip-chip:hover {
-  border-color: rgba(100, 100, 255, 0.55);
-  background: rgba(100, 100, 255, 0.18);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .rangebox__ip-chip:focus-visible {
-  outline: 2px solid #8b9cff;
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
 }
 
 .rangebox__ip-copied {
   margin-left: 0.2rem;
-  color: #5cb85c;
+  color: var(--success);
   font-size: 0.62rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1430,11 +1432,11 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__lab-network code,
 .rangebox__lab-target code,
 .rangebox__ip-chip code {
-  color: #c7d2fe;
+  color: var(--accent-text);
 }
 
 .rangebox__flag-accepted {
-  color: #5cb85c;
+  color: var(--success);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1451,7 +1453,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 }
 
 .rangebox__flag-label {
-  color: #a0a0c0;
+  color: var(--text-secondary);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -1461,16 +1463,16 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__flag-input {
   width: min(260px, 40vw);
   padding: 0.35rem 0.55rem;
-  border: 1px solid var(--border-color, #2a2a3e);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
-  background: #1a1a2e;
-  color: #e0e0f0;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
   font-family: 'JetBrains Mono', 'Fira Code', monospace;
   font-size: 0.78rem;
 }
 
 .rangebox__flag-input:focus {
-  outline: 2px solid rgba(100, 100, 255, 0.55);
+  outline: 2px solid var(--accent-text);
   outline-offset: 1px;
 }
 
@@ -1484,10 +1486,10 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   width: 1.75rem;
   height: 1.75rem;
   padding: 0;
-  border: 1px solid var(--border-color, #2a2a3e);
+  border: 1px solid var(--border-color);
   border-radius: 4px;
   background: transparent;
-  color: #8f8fb0;
+  color: var(--text-secondary);
   cursor: pointer;
   transition: all 0.15s;
 }
@@ -1498,13 +1500,13 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 }
 
 .rangebox__icon-btn:hover {
-  border-color: rgba(100, 100, 255, 0.5);
-  background: rgba(100, 100, 255, 0.12);
-  color: #c7d2fe;
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
 }
 
 .rangebox__icon-btn:focus-visible {
-  outline: 2px solid rgba(100, 100, 255, 0.55);
+  outline: 2px solid var(--accent-text);
   outline-offset: 1px;
 }
 
@@ -1522,13 +1524,13 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 
 .rangebox__flag-message {
   flex-basis: 100%;
-  color: #5cb85c;
+  color: var(--success);
   font-size: 0.72rem;
 }
 
 .rangebox__flag-hint {
   margin: 0.35rem 0 0;
-  color: #808090;
+  color: var(--text-muted);
   font-size: 0.68rem;
   line-height: 1.4;
 }
@@ -1536,7 +1538,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 .rangebox__disconnected-hint {
   max-width: 32rem;
   margin: 0.35rem 0 0.75rem;
-  color: #f0ad4e;
+  color: var(--warning-text);
   font-size: 0.78rem;
   line-height: 1.45;
   text-align: center;
@@ -1544,7 +1546,7 @@ watch(() => props.sessionId, (newVal, oldVal) => {
 
 .rangebox__flag-message--error,
 .rangebox__flag-done {
-  color: #f0ad4e;
+  color: var(--warning-text);
 }
 
 .rangebox__flag-done {
@@ -1565,22 +1567,22 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.85);
-  color: #a0a0c0;
+  background: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+  color: var(--text-secondary);
   z-index: 10;
 }
 
 .rangebox__connecting-hint {
   font-size: 0.8rem;
-  color: #606080;
+  color: var(--text-muted);
   margin-top: 0.25rem;
 }
 
 .rangebox__spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid #2a2a3e;
-  border-top-color: #5cb85c;
+  border: 3px solid var(--border-color);
+  border-top-color: var(--success);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;

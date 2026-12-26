@@ -284,6 +284,7 @@ COVERED_FILES = [
     "scripts/status-dashboard.py",
     "scripts/check-built-docs.py",
     "scripts/validate_lab_metadata.py",
+    "scripts/release_notes.py",
     ".github/workflows/ci.yml",
     ".github/workflows/quality.yml",
     ".github/workflows/codeql.yml",
@@ -293,6 +294,7 @@ COVERED_FILES = [
     ".github/workflows/ui-smoke.yml",
     ".github/workflows/image-scan.yml",
     ".github/workflows/docs-publish.yml",
+    ".github/workflows/release.yml",
     ".trivyignore.yaml",
 ]
 

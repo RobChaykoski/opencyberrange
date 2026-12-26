@@ -2,6 +2,22 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [Unreleased]
+
+### Changed
+
+- **RangeBox theme tokens:** the RangeBox toolbar, clipboard panel, lab dock,
+  flag form, overlays, and controls now use the shared theme CSS variables
+  instead of hardcoded colours, so light and high-contrast themes render
+  consistently. Added a source-guard test for the theme tokens.
+- **Release publication:** a `Publish release` workflow now verifies the signed
+  tag, version agreement, supply-chain lock, and runtime integrity manifest,
+  then publishes the GitHub Release from the matching `CHANGELOG.md` section
+  with install, upgrade, known-issue, and rollback links.
+- **Documentation:** corrected the published lab counts in the README,
+  documentation index, and student guide to match `docs/COUNTS.md`, and added
+  instructor and operations entry points to the README documentation table.
+
 ## [5.65.89] - 2026-12-24
 
 ### Fixed

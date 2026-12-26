@@ -1,0 +1,75 @@
+name: Publish release
+
+# Publishing a GitHub Release is a tag event, not a branch event. The job
+# re-verifies the signed tag, version agreement, supply-chain lock, and runtime
+# integrity manifest before it writes a release, then uses the matching
+# CHANGELOG.md section plus the standard install, known-issue, and rollback
+# links. Existing releases are left untouched so a re-run cannot rewrite them.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.13"
+
+      - name: Install verifier dependency
+        run: pip install pyyaml==6.0.3
+
+      - name: Verify signed tag, versions, lock, and manifest
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          # Import only the published release key into a throwaway keyring, so
+          # verify-tag cannot succeed on an unrelated signer.
+          gpg_home="$(mktemp -d)"
+          trap 'rm -rf "$gpg_home"' EXIT
+          GNUPGHOME="$gpg_home" gpg --batch --import docs/release-signing-key.asc
+          GNUPGHOME="$gpg_home" git verify-tag "$tag"
+          python scripts/release-preflight.py --skip-ci
+
+      - name: Build release notes
+        run: |
+          set -euo pipefail
+          python scripts/release_notes.py \
+            --tag "$GITHUB_REF_NAME" \
+            --output "$RUNNER_TEMP/release-notes.md"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists; leaving it unchanged."
+            exit 0
+          fi
+          case "$version" in
+            *-*) release_flag="--prerelease" ;;
+            *) release_flag="--latest" ;;
+          esac
+          gh release create "$tag" \
+            --verify-tag \
+            "$release_flag" \
+            --title "SWOCTS Cyber Range ${version}" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"

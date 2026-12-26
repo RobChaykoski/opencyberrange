@@ -21,6 +21,9 @@
     ".github/workflows/quality.yml": {
       "sha256": "d5c469591ed3c475b2a71be06e0b17a51191e7a16affffa4f5a58d75a3b5a2fb"
     },
+    ".github/workflows/release.yml": {
+      "sha256": "81ccd1e8492f546c70354b24f7687c8b9601b6e515bd5e1fd8b2e30dcafe3bc9"
+    },
     ".github/workflows/trivy.yml": {
       "sha256": "9d8a13938d08e4e67a30178d876c9f2241eb09a83ba3169014865a51d176978d"
     },
@@ -2017,7 +2020,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "ab58468343de6d5572d8ccf1d5acc78b9c6b3288c61c44eef69fda9ed5c2a593"
+      "sha256": "1d0353ffb51be79e6f96ce2bbda6b1f9e4d380d4f729f3d4a9a678ed89f065cc"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "3273e2fe9060ab4a0c6d79453b49022b6ef039f2a357e4186c557e301d67c4d5"
@@ -2177,6 +2180,9 @@
     },
     "platform/frontend/src/components/__tests__/QuizFlow.test.js": {
       "sha256": "649decbc4323acc83d1c375d78456a063bde99e00a2122ee7a2a1fc8d962bfb7"
+    },
+    "platform/frontend/src/components/__tests__/RangeBoxThemeTokens.test.js": {
+      "sha256": "475d22be8a292b7dcaaea45583ef854fb96b42e6e6a86b265d4700a52b7113e5"
     },
     "platform/frontend/src/components/__tests__/ReauthDialog.test.js": {
       "sha256": "62a3408f6a1a8492ecd7bb87d5c44a4c941c3bfc49fd023ee4573ac94723900a"
@@ -2922,6 +2928,9 @@
     "scripts/prebuild-labs.sh": {
       "sha256": "6b215c6c3e2cc060b51651ba93e1ede77f9644ffe77c31657d2319d0b493c55e"
     },
+    "scripts/release_notes.py": {
+      "sha256": "03786c929defa15ab37290a23035d530cd5f3f7cc2cc42e7e209346e907953e2"
+    },
     "scripts/retention-dispose.py": {
       "sha256": "fd91d9945cbe434c054844dad21fe326d5d42ca4a8122e31c741fbc3edaca169"
     },
@@ -2938,7 +2947,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "22a00ec3ba9b8c3023f23d4704e861d479798114d3fc4dba2774ea7da51a4231"
+      "sha256": "3684e95eeaac0c61caa07e1af81d52851103e149b6a4bc104f5c3475d9620aff"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
