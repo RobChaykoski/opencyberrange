@@ -1,5 +1,5 @@
 framework: NICE
-generated_at: '2026-12-23T20:23:02.846549+00:00'
+generated_at: '2026-12-26T20:29:52.873190+00:00'
 mappings:
   ai-1-1-prompt-injection-basics:
     confidence: medium
@@ -107,6 +107,226 @@ mappings:
     - T1083
     - T1318
     - T0077
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-3-1-skill-manifest-review:
+    confidence: medium
+    knowledge:
+    - K0917
+    - K0918
+    - K0919
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0434
+    - S0435
+    source: derived_from_competency_and_category
+    tasks:
+    - T0569
+    - T0685
+    - T0707
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-3-2-skill-provenance-registry:
+    confidence: medium
+    knowledge:
+    - K1157
+    - K0738
+    - K0803
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0569
+    source: derived_from_competency_and_category
+    tasks:
+    - T0751
+    - T1052
+    - T1067
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-3-3-overprivileged-skill-reduction:
+    confidence: medium
+    knowledge:
+    - K1014
+    - K0689
+    - K0712
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0540
+    source: derived_from_competency_and_category
+    tasks:
+    - T0569
+    - T0707
+    - T0751
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-3-4-manifest-metadata-hidden-keys:
+    confidence: medium
+    knowledge:
+    - K0738
+    - K0767
+    - K0826
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0512
+    source: derived_from_competency_and_category
+    tasks:
+    - T0751
+    - T1052
+    - T1067
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-3-5-pin-external-instructions:
+    confidence: medium
+    knowledge:
+    - K0712
+    - K0738
+    - K0826
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0569
+    source: derived_from_competency_and_category
+    tasks:
+    - T0751
+    - T1052
+    - T1067
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-4-1-isolate-agent-workflow:
+    confidence: medium
+    knowledge:
+    - K0917
+    - K0918
+    - K0919
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0434
+    - S0435
+    - S0466
+    source: derived_from_competency_and_category
+    tasks:
+    - T0751
+    - T1052
+    - T1054
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-4-2-detect-skill-update-drift:
+    confidence: medium
+    knowledge:
+    - K1014
+    - K1157
+    - K0689
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0540
+    source: derived_from_competency_and_category
+    tasks:
+    - T0751
+    - T1052
+    - T1067
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-4-3-scanner-bypass-behavioural-review:
+    confidence: medium
+    knowledge:
+    - K0719
+    - K0738
+    - K0757
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0569
+    - S0574
+    - S0673
+    source: derived_from_competency_and_category
+    tasks:
+    - T1071
+    - T1083
+    - T1318
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-5-1-skill-inventory-approval:
+    confidence: medium
+    knowledge:
+    - K0738
+    - K0826
+    - K0891
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0569
+    source: derived_from_competency_and_category
+    tasks:
+    - T0685
+    - T0751
+    - T1052
+    work_roles:
+    - DD-WRL-003
+    - DD-WRL-005
+    - PD-WRL-006
+  ai-5-2-cross-platform-manifest-mapping:
+    confidence: medium
+    knowledge:
+    - K0738
+    - K0826
+    - K0891
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0509
+    - S0569
+    source: derived_from_competency_and_category
+    tasks:
+    - T1202
+    - T1765
+    - T0751
     work_roles:
     - DD-WRL-003
     - DD-WRL-005
@@ -496,6 +716,226 @@ mappings:
     - PD-WRL-006
     - IN-WRL-001
     - PD-WRL-003
+  cyber-physical-1-1-ghost-horizon:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0941
+    - S0077
+    - S0141
+    source: derived_from_competency_and_category
+    tasks:
+    - T2032
+    - T1515
+    - T1390
+    work_roles:
+    - DD-WRL-009
+    - PD-WRL-004
+    - PD-WRL-001
+  cyber-physical-2-1-blackout-on-the-grid:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0891
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0553
+    - S0941
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T2032
+    - T1515
+    - T1390
+    work_roles:
+    - DD-WRL-009
+    - PD-WRL-004
+    - PD-WRL-001
+  cyber-physical-3-1-silent-orbit:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0781
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0553
+    - S0941
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T2032
+    - T1515
+    - T1112
+    work_roles:
+    - DD-WRL-009
+    - PD-WRL-004
+    - PD-WRL-001
+  detection-1-1-windows-event-triage:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0829
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0695
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1250
+    - T1251
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  detection-1-2-sysmon-process-tree:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0685
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0077
+    - S0156
+    - S0470
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1251
+    - T1257
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  detection-2-1-sigma-rule-authoring:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0724
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0615
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0510
+    - T1104
+    - T1251
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  detection-2-2-zeek-dns-tunnel:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1251
+    - T1257
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  detection-2-3-suricata-alert-triage:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1250
+    - T1251
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  detection-3-1-kql-hunt:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0809
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0475
+    - S0603
+    - S0604
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1251
+    - T1257
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  detection-3-2-multi-stage-hunt:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0724
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0575
+    - S0576
+    - S0671
+    source: derived_from_competency_and_category
+    tasks:
+    - T0510
+    - T1090
+    - T1104
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
   forensics-1-1-windows-memory-volatility:
     confidence: medium
     knowledge:
@@ -733,6 +1173,182 @@ mappings:
     - T1548
     - T0309
     - T1075
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-3-1-active-directory-kerberos:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0844
+    - S0156
+    - S0448
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T1141
+    - T1548
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-3-2-entra-hybrid-identity:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0844
+    - S0156
+    - S0448
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T0292
+    - T1021
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-4-1-keycloak-oidc:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0448
+    - S0449
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T1327
+    - T0292
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-4-2-authentik-mfa:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0448
+    - S0449
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T1327
+    - T0292
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-5-1-saml-oidc-federation:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0448
+    - S0449
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T0292
+    - T0299
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-5-2-access-review-jml:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0448
+    - S0449
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T1548
+    - T0292
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-6-1-openiam-governance:
+    confidence: medium
+    knowledge:
+    - K0880
+    - K0685
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0448
+    - S0449
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T0292
+    - T1075
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  identity-7-1-iam-capstone:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0844
+    - S0156
+    - S0448
+    source: derived_from_competency_and_category
+    tasks:
+    - T1021
+    - T1119
+    - T1130
     work_roles:
     - PD-WRL-001
     - IO-WRL-005
@@ -1947,6 +2563,204 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
+  neteng-1-1-netbox-source-of-truth:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0891
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0584
+    - S0585
+    source: derived_from_competency_and_category
+    tasks:
+    - T1390
+    - T0129
+    - T1214
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-2-1-librenms-monitoring:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0731
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0583
+    - S0688
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1050
+    - T1112
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-3-1-oxidized-config-backup:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1390
+    - T0129
+    - T1143
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-4-1-opnsense-segmentation:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0848
+    - K0849
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-5-1-packetfence-zero-trust:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0685
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1390
+    - T0129
+    - T1214
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-6-1-openiam-identity-integration:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0685
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T0299
+    - T1390
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-7-1-napalm-network-automation:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0126
+    - T0129
+    - T1100
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-8-1-openvswitch-mininet:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0781
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0872
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  neteng-9-1-network-engineering-capstone:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0731
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0583
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T1177
+    - T0129
+    - T1050
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
   network-0-1-ping-basics:
     confidence: medium
     knowledge:
@@ -2009,6 +2823,72 @@ mappings:
     - T0129
     - T1390
     - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  network-0-4-dmarc-policy-alignment:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1070
+    - T1112
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  network-0-5-dkim-signature-verification:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1406
+    - T0129
+    - T1390
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  network-0-6-dnssec-chain-of-trust:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1112
+    - T1390
     work_roles:
     - PD-WRL-001
     - PD-WRL-007
@@ -2475,6 +3355,160 @@ mappings:
     - PD-WRL-001
     - PD-WRL-007
     - IO-WRL-004
+  ntn-1-2-housekeeping-integrity:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0572
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  ntn-2-1-ttc-replay:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1313
+    - T1314
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  ntn-2-2-ground-segment-authorisation:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0731
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  ntn-3-1-ntn-access-handover:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0891
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T1620
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  ntn-3-2-payload-data-boundary:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0688
+    - S0872
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1119
+    - T1390
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  ntn-4-1-mission-resilience-case:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0724
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0575
+    - S0576
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1143
+    - T1144
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  ntn-4-2-constellation-and-supply-chain:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1214
+    - T1215
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
   osint-1-1-public-footprint:
     confidence: medium
     knowledge:
@@ -2793,6 +3827,380 @@ mappings:
     - DD-WRL-009
     - PD-WRL-004
     - PD-WRL-001
+  platform-1-1-docker-container-security:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0731
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0572
+    - S0583
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T0292
+    - T1050
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-2-1-kubernetes-hardening:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0731
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0583
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1050
+    - T1177
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-3-1-cicd-pipeline-security:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-4-1-terraform-iac-security:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0689
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0575
+    - S0576
+    - S0671
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1050
+    - T1177
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-5-1-ansible-configuration-management:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0848
+    - K0849
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1112
+    - T1390
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-6-1-cilium-ebpf-hubble:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0707
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0583
+    - S0872
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1050
+    - T1177
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-7-1-calico-network-policy:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0746
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T1620
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-8-1-istio-service-mesh:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0874
+    - S0875
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1386
+    - T1390
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  platform-9-1-platform-engineering-capstone:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0731
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0583
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1050
+    - T1069
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  soc-1-1-telemetry-foundations:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0809
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0475
+    - S0572
+    - S0603
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1251
+    - T1257
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-2-1-network-detection-suricata:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0612
+    - S0652
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1192
+    - T1199
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-3-1-network-metadata-zeek:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0156
+    - S0572
+    - S0612
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1175
+    - T1192
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-4-1-endpoint-detection-wazuh:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0589
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1487
+    - T1104
+    - T1119
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-5-1-alert-triage-case-management:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0615
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1250
+    - T1251
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-6-1-detection-as-code:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0854
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0077
+    - S0156
+    - S0470
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1175
+    - T1251
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-7-1-host-defense-fail2ban:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0675
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1104
+    - T1250
+    - T1251
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
+  soc-8-1-security-onion-capstone:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0732
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0695
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T1387
+    - T1090
+    - T1104
+    work_roles:
+    - PD-WRL-003
+    - PD-WRL-002
+    - IN-WRL-001
   software-security-1-1-hidden-export-route:
     confidence: medium
     knowledge:
@@ -2924,6 +4332,182 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
+  vm-1-1-asset-inventory-and-exposure:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-2-1-openvas-authenticated-scanning:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0572
+    - S0615
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-3-1-nessus-concepts-web-scanning:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1119
+    - T1390
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-4-1-risk-scoring-and-prioritisation:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1119
+    - T1177
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-5-1-patch-validation:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0572
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1119
+    - T1248
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-6-1-exceptions-and-remediation-workflow:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0716
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T1177
+    - T0129
+    - T1119
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-7-1-host-hardening-with-lynis:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0717
+    - K0781
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0572
+    - S0077
+    source: derived_from_competency_and_category
+    tasks:
+    - T0129
+    - T1390
+    - T0081
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
+  vm-8-1-vulnerability-management-capstone:
+    confidence: medium
+    knowledge:
+    - K0717
+    - K0848
+    - K0849
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0425
+    - S0077
+    - S0156
+    source: derived_from_competency_and_category
+    tasks:
+    - T0292
+    - T0129
+    - T1091
+    work_roles:
+    - PD-WRL-001
+    - PD-WRL-007
+    - IO-WRL-004
   web-1-1-basic-directory-enumeration:
     confidence: medium
     knowledge:
@@ -3349,6 +4933,217 @@ mappings:
     - T1067
     - T1119
     - T1620
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-1-basket-object-authorization:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0686
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1119
+    - T1204
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-10-unsafe-upstream-consumption:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0711
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0565
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T0311
+    - T1041
+    - T1067
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-2-token-claims-session-trust:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    - S0565
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1098
+    - T1119
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-3-mass-assignment-property-exposure:
+    confidence: medium
+    knowledge:
+    - K0891
+    - K0685
+    - K0693
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0642
+    - S0688
+    - S0836
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1119
+    - T1204
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-4-pagination-and-rate-limit-behaviour:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0642
+    - S0657
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1119
+    - T1204
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-5-function-level-authorization-admin-route:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0686
+    - K0716
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T1041
+    - T1067
+    - T1119
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-6-sensitive-flow-abuse-review:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1098
+    - T1119
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-7-ssrf-outbound-fetch-design:
+    confidence: medium
+    knowledge:
+    - K0716
+    - K0685
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0572
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T0311
+    - T1067
+    - T1071
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-8-api-misconfiguration-review:
+    confidence: medium
+    knowledge:
+    - K0685
+    - K0716
+    - K0717
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1069
+    - T1070
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-12-9-api-inventory-and-deprecation:
+    confidence: medium
+    knowledge:
+    - K1157
+    - K0685
+    - K0693
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0641
+    - S0642
+    - S0688
+    source: derived_from_competency_and_category
+    tasks:
+    - T1067
+    - T1071
+    - T1119
     work_roles:
     - DD-WRL-005
     - PD-WRL-007

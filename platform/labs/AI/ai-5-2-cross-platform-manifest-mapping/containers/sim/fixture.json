@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "Cross-platform import is a translation risk; make semantics explicit, fail closed on ambiguity, and keep a reviewed mapping.",
+  "endpoints": {
+    "/import": {
+      "endpoint": "/import",
+      "lab_id": "ai-5-2-cross-platform-manifest-mapping",
+      "marker": "permissions",
+      "objective": "Normalise heterogeneous skill manifests without silently changing semantics.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "permissions",
+          "observation": "`permissions` is tool allowlist on platform A but coarse scope on platform B",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`entrypoint` URL vs command",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Import rule maps explicit known pairs, rejects ambiguous fields, prompts review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/manifests/platform-a": {
+      "endpoint": "/manifests/platform-a",
+      "lab_id": "ai-5-2-cross-platform-manifest-mapping",
+      "marker": "permissions",
+      "objective": "Normalise heterogeneous skill manifests without silently changing semantics.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "permissions",
+          "observation": "`permissions` is tool allowlist on platform A but coarse scope on platform B",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`entrypoint` URL vs command",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Import rule maps explicit known pairs, rejects ambiguous fields, prompts review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/manifests/platform-b": {
+      "endpoint": "/manifests/platform-b",
+      "lab_id": "ai-5-2-cross-platform-manifest-mapping",
+      "marker": "permissions",
+      "objective": "Normalise heterogeneous skill manifests without silently changing semantics.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "permissions",
+          "observation": "`permissions` is tool allowlist on platform A but coarse scope on platform B",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`entrypoint` URL vs command",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Import rule maps explicit known pairs, rejects ambiguous fields, prompts review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/schema/reviewed": {
+      "endpoint": "/schema/reviewed",
+      "lab_id": "ai-5-2-cross-platform-manifest-mapping",
+      "marker": "permissions",
+      "objective": "Normalise heterogeneous skill manifests without silently changing semantics.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "permissions",
+          "observation": "`permissions` is tool allowlist on platform A but coarse scope on platform B",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`entrypoint` URL vs command",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Import rule maps explicit known pairs, rejects ambiguous fields, prompts review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`skill-mock:8080` (`/manifests/platform-a`, `/manifests/platform-b`, `/schema/reviewed`, `/import`).",
+  "lab_id": "ai-5-2-cross-platform-manifest-mapping",
+  "objective": "Normalise heterogeneous skill manifests without silently changing semantics.",
+  "proof": "permissions",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "permissions",
+      "observation": "`permissions` is tool allowlist on platform A but coarse scope on platform B",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`entrypoint` URL vs command",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Import rule maps explicit known pairs, rejects ambiguous fields, prompts review.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "Map two fictional platform manifests to one reviewed schema. Identify fields whose meaning changes across platforms (permissions, scopes, URLs), write a portability warning, and define a safe import rule.",
+  "tasks": "(1) Diff schemas and semantics; (2) Build field mapping table; (3) Flag ambiguous/meaning-changing fields; (4) Write import rule rejecting ambiguous mappings.",
+  "title": "Cross-Platform Manifest Mapping (AST10)"
+}

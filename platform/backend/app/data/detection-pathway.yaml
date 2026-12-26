@@ -35,8 +35,8 @@ modules:
       - {id: WIN-005, weight: 0.40}
       - {id: WIN-017, weight: 0.30}
       - {id: TH-003, weight: 0.30}
-    existing_labs: []
-    planned_labs: [detection-1-1-windows-event-triage]
+    existing_labs: [detection-1-1-windows-event-triage]
+    planned_labs: []
     evidence: [query_result, triage_note, artifact]
     assessment:
       deterministic: true
@@ -57,8 +57,8 @@ modules:
       - {id: WIN-018, weight: 0.35}
       - {id: WIN-021, weight: 0.35}
       - {id: TH-004, weight: 0.30}
-    existing_labs: []
-    planned_labs: [detection-1-2-sysmon-process-tree]
+    existing_labs: [detection-1-2-sysmon-process-tree]
+    planned_labs: []
     evidence: [query_result, triage_note, artifact]
     assessment:
       deterministic: true
@@ -79,8 +79,8 @@ modules:
       - {id: TH-007, weight: 0.35}
       - {id: TH-008, weight: 0.45}
       - {id: PROF-001, weight: 0.20}
-    existing_labs: []
-    planned_labs: [detection-2-1-sigma-rule-authoring]
+    existing_labs: [detection-2-1-sigma-rule-authoring]
+    planned_labs: []
     evidence: [detection_rule, query_result, triage_note]
     assessment:
       deterministic: true
@@ -102,8 +102,8 @@ modules:
       - {id: NET-031, weight: 0.30}
       - {id: NET-035, weight: 0.20}
       - {id: TH-003, weight: 0.20}
-    existing_labs: [network-1-2-log-correlation, network-1-3-dns-anomaly-detection]
-    planned_labs: [detection-2-2-zeek-dns-tunnel]
+    existing_labs: [network-1-2-log-correlation, network-1-3-dns-anomaly-detection, detection-2-2-zeek-dns-tunnel]
+    planned_labs: []
     evidence: [query_result, triage_note, artifact]
     assessment:
       deterministic: true
@@ -125,8 +125,8 @@ modules:
       - {id: SOC-002, weight: 0.25}
       - {id: NET-031, weight: 0.20}
       - {id: IR-002, weight: 0.20}
-    existing_labs: [linux-5-4-suricata-live-detection, network-1-4-failed-login-analysis]
-    planned_labs: [detection-2-3-suricata-alert-triage]
+    existing_labs: [linux-5-4-suricata-live-detection, network-1-4-failed-login-analysis, detection-2-3-suricata-alert-triage]
+    planned_labs: []
     evidence: [triage_note, query_result, artifact]
     assessment:
       deterministic: true
@@ -148,8 +148,8 @@ modules:
       - {id: SIEM-002, weight: 0.30}
       - {id: SIEM-003, weight: 0.20}
       - {id: TH-003, weight: 0.30}
-    existing_labs: [malware-1-4-c2-pcap-wireshark, malware-1-5-inetsim-c2-detection]
-    planned_labs: [detection-3-1-kql-hunt]
+    existing_labs: [malware-1-4-c2-pcap-wireshark, malware-1-5-inetsim-c2-detection, detection-3-1-kql-hunt]
+    planned_labs: []
     evidence: [query_result, detection_rule, triage_note, artifact]
     assessment:
       deterministic: true
@@ -172,8 +172,8 @@ modules:
       - {id: IR-001, weight: 0.20}
       - {id: IR-003, weight: 0.15}
       - {id: PROF-010, weight: 0.20}
-    existing_labs: [network-1-3-dns-anomaly-detection, network-1-4-failed-login-analysis, malware-1-4-c2-pcap-wireshark, malware-1-5-inetsim-c2-detection]
-    planned_labs: [detection-3-2-multi-stage-hunt]
+    existing_labs: [network-1-3-dns-anomaly-detection, network-1-4-failed-login-analysis, malware-1-4-c2-pcap-wireshark, malware-1-5-inetsim-c2-detection, detection-3-2-multi-stage-hunt]
+    planned_labs: []
     evidence: [query_result, detection_rule, triage_note, artifact]
     assessment:
       deterministic: true

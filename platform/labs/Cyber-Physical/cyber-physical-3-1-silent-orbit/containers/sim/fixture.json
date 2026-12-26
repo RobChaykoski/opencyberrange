@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "Command signing plus anti-replay state and an opcode allowlist stops stale-command abuse; emergency procedures must be explicit, tested, and logged.",
+  "endpoints": {
+    "/ccsds/audit": {
+      "endpoint": "/ccsds/audit",
+      "lab_id": "cyber-physical-3-1-silent-orbit",
+      "marker": "0x22",
+      "objective": "Decode CCSDS telemetry/commands, prove replay and unauthenticated command acceptance, then apply and validate signing + allowlist controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0x22",
+          "observation": "Command `0x22` (mode change) accepted twice with sequence 100",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "enable HMAC signing with per-command nonce and opcode allowlist `0x01,0x10,0x22`, replay returns `rejected` with signature/sequence error",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Allowlist must keep an authorised emergency path.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ccsds/commands": {
+      "endpoint": "/ccsds/commands",
+      "lab_id": "cyber-physical-3-1-silent-orbit",
+      "marker": "0x22",
+      "objective": "Decode CCSDS telemetry/commands, prove replay and unauthenticated command acceptance, then apply and validate signing + allowlist controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0x22",
+          "observation": "Command `0x22` (mode change) accepted twice with sequence 100",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "enable HMAC signing with per-command nonce and opcode allowlist `0x01,0x10,0x22`, replay returns `rejected` with signature/sequence error",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Allowlist must keep an authorised emergency path.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ccsds/send": {
+      "endpoint": "/ccsds/send",
+      "lab_id": "cyber-physical-3-1-silent-orbit",
+      "marker": "0x22",
+      "objective": "Decode CCSDS telemetry/commands, prove replay and unauthenticated command acceptance, then apply and validate signing + allowlist controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0x22",
+          "observation": "Command `0x22` (mode change) accepted twice with sequence 100",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "enable HMAC signing with per-command nonce and opcode allowlist `0x01,0x10,0x22`, replay returns `rejected` with signature/sequence error",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Allowlist must keep an authorised emergency path.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ccsds/telemetry": {
+      "endpoint": "/ccsds/telemetry",
+      "lab_id": "cyber-physical-3-1-silent-orbit",
+      "marker": "0x22",
+      "objective": "Decode CCSDS telemetry/commands, prove replay and unauthenticated command acceptance, then apply and validate signing + allowlist controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0x22",
+          "observation": "Command `0x22` (mode change) accepted twice with sequence 100",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "enable HMAC signing with per-command nonce and opcode allowlist `0x01,0x10,0x22`, replay returns `rejected` with signature/sequence error",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Allowlist must keep an authorised emergency path.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`ground:8080` (`/ccsds/telemetry`, `/ccsds/commands`, `/ccsds/send`, `/ccsds/audit`), `flight-sim:8888` virtual link. No SDR or live downlink; synthetic APID/sequence only.",
+  "lab_id": "cyber-physical-3-1-silent-orbit",
+  "objective": "Decode CCSDS telemetry/commands, prove replay and unauthenticated command acceptance, then apply and validate signing + allowlist controls.",
+  "proof": "0x22",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "0x22",
+      "observation": "Command `0x22` (mode change) accepted twice with sequence 100",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "enable HMAC signing with per-command nonce and opcode allowlist `0x01,0x10,0x22`, replay returns `rejected` with signature/sequence error",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Allowlist must keep an authorised emergency path.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which missing field allowed replay?",
+    "what does signing not cover?",
+    "how does the allowlist interact with emergency commands?"
+  ],
+  "scenario": "A virtual ground segment has a command composer, telemetry view, and audit log connected to a simulated flight bus over a virtual CCSDS link. Replay a legitimate command with a stale sequence number, exploit missing command authentication to change the mode or dump a log, then enable signing and an allowlist and prove the replay is rejected.",
+  "tasks": "1. Decode CCSDS telemetry; list APID, packet sequence count, and command opcodes.\n2. Replay a legitimate command with a stale sequence number; observe acceptance and resulting mode change or log dump.\n3. Read the flag from the synthetic telemetry response.\n4. Enable command signing and an allowlist in the simulator; resend the replay and prove it is rejected.\n5. Record evidence: APID/sequence map, replay command, signed-command rejection.",
+  "title": "Silent Orbit (satellite telemetry / CCSDS)"
+}

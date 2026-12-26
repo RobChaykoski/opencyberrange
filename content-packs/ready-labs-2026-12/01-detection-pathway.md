@@ -9,7 +9,7 @@ egress is required.
 ## `detection-1-1-windows-event-triage`
 
 **Title:** Windows Event Log Triage · **Track/Level:** detection / 1 · **Difficulty:** beginner · **Minutes:** 90 · **Points:** 200 · **Prerequisites:** beginning pathway or equivalent terminal experience
-**Flag:** `OCR{correlate_account_4720_then_4672}`
+**Flag:** `<flag_n>`
 **Scenario:** Trailline's helpdesk reports a suspicious new account on a file server. You are given a 20-minute slice of synthetic Windows Security events from `win-file01.lab.example`. Decide whether the account creation is malicious, which host and source initiated it, and what happened next.
 **Objective:** Explain 4624/4625/4688/4720/4672, pivot from the failed-logon cluster to the account and source host, and write a triage note with a decision and confidence.
 **Environment:** `sensor:8080` serves `/datasets/windows-security.jsonl` (fields: `EventID`, `TimeCreated`, `TargetUserName`, `SubjectUserName`, `IpAddress`, `LogonType`, `NewProcessName`, `Computer`). Tools: `python3`, `curl`, `jq`-style Python parsing.
@@ -33,7 +33,7 @@ egress is required.
 ## `detection-1-2-sysmon-process-tree`
 
 **Title:** Sysmon Process and Network Telemetry · **Track/Level:** detection / 1 · **Difficulty:** beginner · **Minutes:** 120 · **Points:** 250 · **Prerequisites:** `detection-1-1-windows-event-triage`
-**Flag:** `OCR{winword_spawns_powershell_lsass_access}`
+**Flag:** `<flag_n>`
 **Scenario:** An analyst suspects a malicious document opened on `fin-laptop07.lab.example`. Sysmon events are available for the same window. Reconstruct the process tree, find the outbound connection, and identify the credential-access attempt.
 **Objective:** Reconstruct an Office-to-PowerShell process tree from Sysmon Event ID 1, correlate Event ID 3 with DNS/TLS flow names, and identify Event ID 10 LSASS access.
 **Environment:** `sensor:8080` serves `/datasets/sysmon.jsonl` and `/datasets/zeek-dns.jsonl`.
@@ -57,7 +57,7 @@ egress is required.
 ## `detection-2-1-sigma-rule-authoring`
 
 **Title:** Sigma Rule Authoring and Review · **Track/Level:** detection / 2 · **Difficulty:** intermediate · **Minutes:** 150 · **Points:** 350 · **Prerequisites:** `detection-1-2-sysmon-process-tree`
-**Flag:** `OCR{sigma_rule_matches_negative_test_clean}`
+**Flag:** `<flag_n>`
 **Scenario:** The detection team needs a maintainable rule for encoded PowerShell launched from Office. Draft a Sigma rule, test it against the synthetic positive event and a benign administrative script, and document false positives.
 **Objective:** Translate a behaviour into a Sigma logsource, selection, and condition; test positive and benign events; document false positives and a response recommendation.
 **Environment:** `sensor:8080` serves `/sigma/encoded_powershell.yml`, `/datasets/sysmon.jsonl`, and `/datasets/sysmon-benign.jsonl`.
@@ -81,7 +81,7 @@ egress is required.
 ## `detection-2-2-zeek-dns-tunnel`
 
 **Title:** Zeek Network Evidence · **Track/Level:** detection / 2 · **Difficulty:** intermediate · **Minutes:** 150 · **Points:** 350 · **Prerequisites:** `detection-1-2-sysmon-process-tree`
-**Flag:** `OCR{long_txt_label_correlates_to_http_post}`
+**Flag:** `<flag_n>`
 **Scenario:** A workstation is beaconing to a domain that resolves normally for everyone else, but one label is unusually long and repeated. Use Zeek `conn`, `dns`, and `http` logs to build a baseline and identify the tunnel.
 **Objective:** Build a baseline from Zeek conn and DNS logs, identify a long-label TXT query consistent with DNS tunnelling, and correlate the DNS answer, HTTP POST, and host process evidence.
 **Environment:** `sensor:8080` serves `zeek-conn.jsonl`, `zeek-dns.jsonl`, `zeek-http.jsonl`, and `sysmon.jsonl`.
@@ -105,7 +105,7 @@ egress is required.
 ## `detection-2-3-suricata-alert-triage`
 
 **Title:** Suricata Alert Triage · **Track/Level:** detection / 2 · **Difficulty:** intermediate · **Minutes:** 120 · **Points:** 300 · **Prerequisites:** `detection-2-2-zeek-dns-tunnel`
-**Flag:** `OCR{true_positive_http_encoded_post_noisy_scan}`
+**Flag:** `<flag_n>`
 **Scenario:** The SOC queue has three Suricata alerts for the same window: an HTTP encoded POST, a broad port scan signature, and a policy notice. Triage each using flow context and endpoint evidence.
 **Objective:** Separate a true positive from a noisy signature using context, map an alert to its underlying flow and host evidence, and record disposition, severity, and escalation decision.
 **Environment:** `sensor:8080` serves `suricata-eve.jsonl`, `zeek-http.jsonl`, and `sysmon.jsonl`.
@@ -129,7 +129,7 @@ egress is required.
 ## `detection-3-1-kql-hunt`
 
 **Title:** OpenSearch, Elastic, and KQL-Style Hunting · **Track/Level:** detection / 3 · **Difficulty:** intermediate · **Minutes:** 180 · **Points:** 400 · **Prerequisites:** `detection-2-1-sigma-rule-authoring`, `detection-2-3-suricata-alert-triage`
-**Flag:** `OCR{kql_hunt_finds_encoded_process_and_dns_tunnel}`
+**Flag:** `<flag_n>`
 **Scenario:** A hypothesis says an attacker used encoded PowerShell and tunnelled data over DNS. You have ECS-style documents in `opensearch-events.jsonl` and a Sigma rule. Write KQL-style queries to test the hypothesis and translate one Sigma rule.
 **Objective:** Write KQL-style queries for process, authentication, DNS, and alert data, translate a Sigma rule into an OpenSearch/Elastic query, and explain index, field, and timestamp assumptions.
 **Environment:** `sensor:8080` serves `opensearch-events.jsonl`, `sigma/encoded_powershell.yml`, and `kql-queries.yaml`.
@@ -153,7 +153,7 @@ egress is required.
 ## `detection-3-2-multi-stage-hunt`
 
 **Title:** Capstone — Multi-Stage Intrusion Hunt · **Track/Level:** detection / 3 · **Difficulty:** advanced · **Minutes:** 240 · **Points:** 600 · **Prerequisites:** `detection-1-1-windows-event-triage`, `detection-1-2-sysmon-process-tree`, `detection-2-1-sigma-rule-authoring`, `detection-2-2-zeek-dns-tunnel`, `detection-2-3-suricata-alert-triage`, `detection-3-1-kql-hunt`
-**Flag:** `OCR{full_kill_chain_timeline_and_containment_note}`
+**Flag:** `<flag_n>`
 **Scenario:** Trailline's SOC has one week of synthetic telemetry across Windows Security, Sysmon, Zeek, Suricata, and OpenSearch after a suspected intrusion. Build a hypothesis, select the minimum telemetry, and produce one timeline, a detection rule, and an incident note for the response lead.
 **Objective:** Correlate Windows, Sysmon, Zeek, Suricata, and SIEM evidence into one timeline; write a detection rule and an incident note with containment and recovery recommendations.
 **Environment:** `sensor:8080` serves all datasets under `/datasets/` and a read-only hunt workspace API `/hunt/notes` (the learner's note is stored only in the session).

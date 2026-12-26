@@ -11,26 +11,32 @@ Register reviewed: **2026-12-23**.
 
 ## Summary
 
-- Labs total: **230**
-- Opt-in (evidence notebook required): **58**
+- Labs total: **312**
+- Opt-in (evidence notebook required): **140**
 - Reviewed opt-out: **172**
 - Unclassified: **0**
 
 | Track | Opt-in | Opt-out | Total |
 |---|---:|---:|---:|
-| AI | 1 | 4 | 5 |
+| AI | 11 | 4 | 15 |
 | Beginning Cybersecurity | 14 | 4 | 18 |
+| Cyber-Physical | 3 | 0 | 3 |
+| Detection | 7 | 0 | 7 |
 | Forensics | 5 | 0 | 5 |
-| Identity | 6 | 0 | 6 |
+| Identity | 14 | 0 | 14 |
 | Linux | 0 | 37 | 37 |
 | Malware | 0 | 10 | 10 |
 | Metasploit | 8 | 0 | 8 |
-| Network | 1 | 22 | 23 |
+| Network | 4 | 22 | 26 |
+| Network Engineering | 9 | 0 | 9 |
 | OSINT | 8 | 2 | 10 |
 | OT | 2 | 3 | 5 |
+| Platform Engineering | 9 | 0 | 9 |
+| Security Operations | 8 | 0 | 8 |
 | Software Security | 6 | 0 | 6 |
-| Space | 1 | 0 | 1 |
-| Web | 5 | 26 | 31 |
+| Space | 8 | 0 | 8 |
+| Vulnerability Management | 8 | 0 | 8 |
+| Web | 15 | 26 | 41 |
 | Windows | 1 | 64 | 65 |
 
 ## Opt-in labs
@@ -38,6 +44,16 @@ Register reviewed: **2026-12-23**.
 | Lab | Track | Title |
 |---|---|---|
 | `ai-2-2-multi-agent-privilege-escalation` | AI | Shadow Deputy: Multi-Agent Privilege Escalation Capstone |
+| `ai-3-1-skill-manifest-review` | AI | Inspect a Malicious Skill Manifest (AST01) |
+| `ai-3-2-skill-provenance-registry` | AI | Skill Provenance and Registry Trust (AST02) |
+| `ai-3-3-overprivileged-skill-reduction` | AI | Reduce an Over-Privileged Skill (AST03) |
+| `ai-3-4-manifest-metadata-hidden-keys` | AI | Insecure Metadata and Hidden Keys (AST04) |
+| `ai-3-5-pin-external-instructions` | AI | Pin Untrusted External Instructions (AST05) |
+| `ai-4-1-isolate-agent-workflow` | AI | Isolate an Agent Workflow (AST06) |
+| `ai-4-2-detect-skill-update-drift` | AI | Detect Update Drift (AST07) |
+| `ai-4-3-scanner-bypass-behavioural-review` | AI | Scanner Bypass and Behavioural Review (AST08) |
+| `ai-5-1-skill-inventory-approval` | AI | Skill Inventory and Approval (AST09) |
+| `ai-5-2-cross-platform-manifest-mapping` | AI | Cross-Platform Manifest Mapping (AST10) |
 | `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | RangeBox First Steps |
 | `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | RangeBox File Hunt |
 | `beginning-cybersecurity-1-3-cyberchef-base64-basics` | Beginning Cybersecurity | CyberChef: Decode a Base64 Message |
@@ -52,6 +68,16 @@ Register reviewed: **2026-12-23**.
 | `beginning-cybersecurity-3-2-media-provenance` | Beginning Cybersecurity | Media Provenance: Is It Real? |
 | `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | Community Dev Day Portal |
 | `beginning-cybersecurity-4-2-crypto-rug-pull` | Beginning Cybersecurity | Crypto Rug Pull: Follow the Liquidity |
+| `cyber-physical-1-1-ghost-horizon` | Cyber-Physical | Ghost Horizon (GNSS spoofing) |
+| `cyber-physical-2-1-blackout-on-the-grid` | Cyber-Physical | Blackout on the Grid (ICS/SCADA substation) |
+| `cyber-physical-3-1-silent-orbit` | Cyber-Physical | Silent Orbit (satellite telemetry / CCSDS) |
+| `detection-1-1-windows-event-triage` | Detection | Windows Event Log Triage |
+| `detection-1-2-sysmon-process-tree` | Detection | Sysmon Process and Network Telemetry |
+| `detection-2-1-sigma-rule-authoring` | Detection | Sigma Rule Authoring and Review |
+| `detection-2-2-zeek-dns-tunnel` | Detection | Zeek Network Evidence |
+| `detection-2-3-suricata-alert-triage` | Detection | Suricata Alert Triage |
+| `detection-3-1-kql-hunt` | Detection | OpenSearch, Elastic, and KQL-Style Hunting |
+| `detection-3-2-multi-stage-hunt` | Detection | Capstone — Multi-Stage Intrusion Hunt |
 | `forensics-1-1-windows-memory-volatility` | Forensics | Windows Memory Analysis with Volatility |
 | `forensics-2-1-voip-call-reconstruction` | Forensics | VoIP Call Reconstruction |
 | `forensics-2-2-topology-forensics-guided` | Forensics | Topology Forensics - Guided Path Reconstruction |
@@ -63,6 +89,14 @@ Register reviewed: **2026-12-23**.
 | `identity-2-1-identity-lifecycle` | Identity | Identity Lifecycle: Joiners, Movers, and Leavers |
 | `identity-2-2-managed-identity-to-runcommand` | Identity | Cloud Identity Path: Managed Identity to Azure Run Command |
 | `identity-2-3-entra-app-secrets-pim` | Identity | Cloud Identity Path: ROPC Sign-In, App Secrets, and Global Administrator |
+| `identity-3-1-active-directory-kerberos` | Identity | Active Directory and Kerberos — Ticket Granting in a Simulated Domain |
+| `identity-3-2-entra-hybrid-identity` | Identity | Entra ID and Hybrid Identity — Sync Trust and Conditional Access |
+| `identity-4-1-keycloak-oidc` | Identity | Keycloak and OIDC — Clients, Mappers, and Token Trust |
+| `identity-4-2-authentik-mfa` | Identity | Authentik and MFA — Policy Bindings and Recovery Paths |
+| `identity-5-1-saml-oidc-federation` | Identity | Federation — SAML and OIDC Trust Boundaries |
+| `identity-5-2-access-review-jml` | Identity | Access Review and Joiner/Mover/Leaver |
+| `identity-6-1-openiam-governance` | Identity | OpenIAM Identity Governance — Roles, SoD, and Certification |
+| `identity-7-1-iam-capstone` | Identity | IAM Capstone — Federated Access Incident |
 | `metasploit-1-1-workspace-and-modules` | Metasploit | Workspace and Module Discipline |
 | `metasploit-1-2-service-discovery` | Metasploit | Auxiliary Service Discovery |
 | `metasploit-1-3-validate-before-exploit` | Metasploit | Validate Before You Exploit |
@@ -71,7 +105,19 @@ Register reviewed: **2026-12-23**.
 | `metasploit-2-2-database-credentials` | Metasploit | Database Credentials and Data Access |
 | `metasploit-2-3-pivot-to-local-service` | Metasploit | Pivot to a Local-Only Service |
 | `metasploit-2-4-persistence-and-reporting` | Metasploit | Persistence, Evidence, and Cleanup |
+| `network-0-4-dmarc-policy-alignment` | Network | DMARC Policy and Alignment |
+| `network-0-5-dkim-signature-verification` | Network | DKIM Signature Verification |
+| `network-0-6-dnssec-chain-of-trust` | Network | DNSSEC Chain of Trust |
 | `network-2-7-arkime-session-triage` | Network | Trailline - Full Packet Capture Triage |
+| `neteng-1-1-netbox-source-of-truth` | Network Engineering | Network Source of Truth with NetBox |
+| `neteng-2-1-librenms-monitoring` | Network Engineering | Monitoring with LibreNMS |
+| `neteng-3-1-oxidized-config-backup` | Network Engineering | Configuration Backup with Oxidized |
+| `neteng-4-1-opnsense-segmentation` | Network Engineering | Firewall and Segmentation with OPNsense/pfSense |
+| `neteng-5-1-packetfence-zero-trust` | Network Engineering | NAC and Zero Trust with PacketFence |
+| `neteng-6-1-openiam-identity-integration` | Network Engineering | Identity Integration with OpenIAM |
+| `neteng-7-1-napalm-network-automation` | Network Engineering | Network Automation with NAPALM |
+| `neteng-8-1-openvswitch-mininet` | Network Engineering | Open vSwitch and Mininet Virtual Networks |
+| `neteng-9-1-network-engineering-capstone` | Network Engineering | Network Engineering Capstone — Secure Campus Segmentation |
 | `osint-1-2-image-intelligence` | OSINT | Badge Photo Intelligence |
 | `osint-1-3-exif-metadata` | OSINT | EXIF Metadata Investigation |
 | `osint-1-4-researcher-self-audit` | OSINT | The Researcher's Mirror |
@@ -82,6 +128,23 @@ Register reviewed: **2026-12-23**.
 | `osint-3-1-noise-in-the-nest` | OSINT | Noise in the Nest |
 | `ot-1-1-modbus-register-analysis` | OT | Trailline Industrial - Modbus Register Triage |
 | `ot-3-1-ics-pcap-forensics` | OT | ICS/OT PCAP Forensics - TRITON, Industroyer2, and GOOSE |
+| `platform-1-1-docker-container-security` | Platform Engineering | Docker and Container Security |
+| `platform-2-1-kubernetes-hardening` | Platform Engineering | Kubernetes Fundamentals and Hardening |
+| `platform-3-1-cicd-pipeline-security` | Platform Engineering | CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check |
+| `platform-4-1-terraform-iac-security` | Platform Engineering | Terraform and Infrastructure as Code |
+| `platform-5-1-ansible-configuration-management` | Platform Engineering | Ansible and Configuration Management |
+| `platform-6-1-cilium-ebpf-hubble` | Platform Engineering | Cilium eBPF Networking, Security, and Hubble |
+| `platform-7-1-calico-network-policy` | Platform Engineering | Calico Network Policy and eBPF |
+| `platform-8-1-istio-service-mesh` | Platform Engineering | Istio Service Mesh — mTLS, Authorization, and Traffic Shift |
+| `platform-9-1-platform-engineering-capstone` | Platform Engineering | Platform Engineering Capstone — Secure Delivery Pipeline |
+| `soc-1-1-telemetry-foundations` | Security Operations | Telemetry Foundations |
+| `soc-2-1-network-detection-suricata` | Security Operations | Network Detection with Suricata |
+| `soc-3-1-network-metadata-zeek` | Security Operations | Network Metadata and Hunting with Zeek |
+| `soc-4-1-endpoint-detection-wazuh` | Security Operations | Endpoint and Vulnerability Detection with Wazuh |
+| `soc-5-1-alert-triage-case-management` | Security Operations | Alert Triage and Case Management |
+| `soc-6-1-detection-as-code` | Security Operations | Detection as Code |
+| `soc-7-1-host-defense-fail2ban` | Security Operations | Host Defense with Fail2Ban |
+| `soc-8-1-security-onion-capstone` | Security Operations | Security Onion Capstone |
 | `software-security-1-1-hidden-export-route` | Software Security | Hidden Export Route |
 | `software-security-2-1-diagnostics-command-injection` | Software Security | Diagnostics Command Injection |
 | `software-security-3-1-first-karate-feature` | Software Security | Karate 101: Your First API Test |
@@ -89,8 +152,33 @@ Register reviewed: **2026-12-23**.
 | `software-security-3-3-authentication-and-reuse` | Software Security | Authenticate Once, Reuse Everywhere |
 | `software-security-3-4-negative-tests-and-evidence` | Software Security | Negative Tests and Evidence Reports |
 | `ntn-1-1-bus-telemetry-and-commands` | Space | Orbital Relay - Bus Telemetry and Command Authentication |
+| `ntn-1-2-housekeeping-integrity` | Space | Housekeeping Integrity — Telemetry That Lies |
+| `ntn-2-1-ttc-replay` | Space | TT&C Replay — One Command Accepted Twice |
+| `ntn-2-2-ground-segment-authorisation` | Space | Ground-Segment Authorisation — Policy vs Behaviour |
+| `ntn-3-1-ntn-access-handover` | Space | NTN Access Handover — Trusting an Unverified Neighbour |
+| `ntn-3-2-payload-data-boundary` | Space | Payload Data Boundary — Crossing into Housekeeping |
+| `ntn-4-1-mission-resilience-case` | Space | Mission Resilience Case — Fault, Weak Command, Operator Error |
+| `ntn-4-2-constellation-and-supply-chain` | Space | Constellation and Supply Chain — Ground Software Update Path |
+| `vm-1-1-asset-inventory-and-exposure` | Vulnerability Management | Asset Inventory and Exposure |
+| `vm-2-1-openvas-authenticated-scanning` | Vulnerability Management | Authenticated Scanning with OpenVAS |
+| `vm-3-1-nessus-concepts-web-scanning` | Vulnerability Management | Nessus Concepts and Web Scanning with Nikto and ZAP |
+| `vm-4-1-risk-scoring-and-prioritisation` | Vulnerability Management | Risk Scoring and Prioritisation |
+| `vm-5-1-patch-validation` | Vulnerability Management | Patch Validation |
+| `vm-6-1-exceptions-and-remediation-workflow` | Vulnerability Management | Exceptions and Remediation Workflow |
+| `vm-7-1-host-hardening-with-lynis` | Vulnerability Management | Host Hardening with Lynis |
+| `vm-8-1-vulnerability-management-capstone` | Vulnerability Management | Vulnerability Management Capstone |
 | `web-11-11-zap-baseline-triage` | Web | Trailline - ZAP Baseline Triage |
 | `web-11-12-kubelet-anonymous-api` | Web | DevSecOps: Anonymous Kubelet API and Secret Exposure |
+| `web-12-1-basket-object-authorization` | Web | API1 — Basket Object Authorization |
+| `web-12-10-unsafe-upstream-consumption` | Web | API10 — Unsafe Upstream Consumption |
+| `web-12-2-token-claims-session-trust` | Web | API2 — Token Claims and Session Trust |
+| `web-12-3-mass-assignment-property-exposure` | Web | API3 — Mass Assignment and Property Exposure |
+| `web-12-4-pagination-and-rate-limit-behaviour` | Web | API4 — Pagination and Rate-Limit Behaviour |
+| `web-12-5-function-level-authorization-admin-route` | Web | API5 — Function-Level Authorization on an Admin Route |
+| `web-12-6-sensitive-flow-abuse-review` | Web | API6 — Sensitive Flow Abuse Review |
+| `web-12-7-ssrf-outbound-fetch-design` | Web | API7 — SSRF and Outbound Fetch Design |
+| `web-12-8-api-misconfiguration-review` | Web | API8 — API Misconfiguration Review |
+| `web-12-9-api-inventory-and-deprecation` | Web | API9 — API Inventory and Deprecation |
 | `web-2-1-http-status-trust` | Web | Trailline - Status Code Trust |
 | `web-3-4-postgres-injection-to-rce` | Web | Tracking Portal SQL Injection to Database RCE |
 | `web-3-5-webshell-upload-filter-bypass` | Web | KYC Upload Filter Bypass to Web Shell |

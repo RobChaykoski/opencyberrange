@@ -1,0 +1,117 @@
+title: Network Source of Truth with NetBox
+category: network
+difficulty: beginner
+estimated_time: 60
+prerequisites: []
+# By completion learners will be able to:
+learning_outcomes:
+- Read a network source-of-truth model and reconcile IPAM/VLAN/device data.
+- Analyse the synthetic evidence for Network Source of Truth with NetBox and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, control rationale.'
+learning_concepts:
+- Network Source of Truth with NetBox
+- data model diagram
+- IPAM reconciliation
+competency_tags:
+- net-034
+- net-008
+- net-011
+- net-014
+- neteng.1.1.netbox.source.of.truth
+defensive_skills:
+- a_source_of_truth_is_only_useful_when_it_is_reconciled
+- automate_drift_checks_for_vlan_prefix_device_data
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- control_rationale
+report_questions:
+- what is the intended network path?
+- what evidence proves the gap?
+- what does the fix leave open?
+mitre_attack:
+- tactic: Reconnaissance
+  technique: T1595
+  technique_name: Active Scanning
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Source of Truth with NetBox.
+- tactic: Discovery
+  technique: T1016
+  technique_name: System Network Configuration Discovery
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Source of Truth with NetBox.
+workbook: wiki/range/neteng/CH_NENG01_NetBox_Source_Of_Truth/01_Network_Source_of_Truth_with_NetBox/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{netbox_site_prefix_vlan_mismatch_found}
+description: A mock NetBox API holds sites, racks, devices, interfaces, prefixes, and VLANs for a small campus. One interface is assigned to a VLAN that does not match its prefix. Find the mismatch, correct it via the mock API, and verify.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock NetBox API holds sites, racks, devices, interfaces, prefixes, and VLANs for a small campus. One interface is assigned to a VLAN that does not match its prefix. Find the mismatch, correct it via the mock API, and verify.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: A source of truth is only useful when it is reconciled; automate drift checks for VLAN/prefix/device data.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: A prefix carries a VLAN id
+  unlock_after_minutes: 5
+- text: Join on prefix containment
+  unlock_after_minutes: 20
+- text: Fix the record, not the query.
+  unlock_after_minutes: 40
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='neteng-1-1-netbox-source-of-truth' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/netbox/api/sites',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'sw-access-02' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'sw-access-02'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=sw-access-02',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

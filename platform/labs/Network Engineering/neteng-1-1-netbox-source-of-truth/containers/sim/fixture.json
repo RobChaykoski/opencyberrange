@@ -1,0 +1,137 @@
+{
+  "defensive_takeaway": "A source of truth is only useful when it is reconciled; automate drift checks for VLAN/prefix/device data.",
+  "endpoints": {
+    "/devices": {
+      "endpoint": "/devices",
+      "lab_id": "neteng-1-1-netbox-source-of-truth",
+      "marker": "sw-access-02",
+      "objective": "Read a network source-of-truth model and reconcile IPAM/VLAN/device data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sw-access-02",
+          "observation": "`sw-access-02 Gi0/12` has VLAN 20 but sits in prefix 10.20.20.0/24 which is VLAN 30",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix interface VLAN to 30.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/interfaces": {
+      "endpoint": "/interfaces",
+      "lab_id": "neteng-1-1-netbox-source-of-truth",
+      "marker": "sw-access-02",
+      "objective": "Read a network source-of-truth model and reconcile IPAM/VLAN/device data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sw-access-02",
+          "observation": "`sw-access-02 Gi0/12` has VLAN 20 but sits in prefix 10.20.20.0/24 which is VLAN 30",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix interface VLAN to 30.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/netbox/api/sites": {
+      "endpoint": "/netbox/api/sites",
+      "lab_id": "neteng-1-1-netbox-source-of-truth",
+      "marker": "sw-access-02",
+      "objective": "Read a network source-of-truth model and reconcile IPAM/VLAN/device data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sw-access-02",
+          "observation": "`sw-access-02 Gi0/12` has VLAN 20 but sits in prefix 10.20.20.0/24 which is VLAN 30",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix interface VLAN to 30.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/prefixes": {
+      "endpoint": "/prefixes",
+      "lab_id": "neteng-1-1-netbox-source-of-truth",
+      "marker": "sw-access-02",
+      "objective": "Read a network source-of-truth model and reconcile IPAM/VLAN/device data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sw-access-02",
+          "observation": "`sw-access-02 Gi0/12` has VLAN 20 but sits in prefix 10.20.20.0/24 which is VLAN 30",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix interface VLAN to 30.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/vlans": {
+      "endpoint": "/vlans",
+      "lab_id": "neteng-1-1-netbox-source-of-truth",
+      "marker": "sw-access-02",
+      "objective": "Read a network source-of-truth model and reconcile IPAM/VLAN/device data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sw-access-02",
+          "observation": "`sw-access-02 Gi0/12` has VLAN 20 but sits in prefix 10.20.20.0/24 which is VLAN 30",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix interface VLAN to 30.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/netbox/api/sites`, `/prefixes`, `/vlans`, `/devices`, `/interfaces`).",
+  "lab_id": "neteng-1-1-netbox-source-of-truth",
+  "objective": "Read a network source-of-truth model and reconcile IPAM/VLAN/device data.",
+  "proof": "sw-access-02",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "sw-access-02",
+      "observation": "`sw-access-02 Gi0/12` has VLAN 20 but sits in prefix 10.20.20.0/24 which is VLAN 30",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix interface VLAN to 30.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock NetBox API holds sites, racks, devices, interfaces, prefixes, and VLANs for a small campus. One interface is assigned to a VLAN that does not match its prefix. Find the mismatch, correct it via the mock API, and verify.",
+  "tasks": "(1) Query sites/prefixes/VLANs; (2) Join interface VLAN and prefix allocation; (3) Find inconsistency; (4) Update mock record and verify.",
+  "title": "Network Source of Truth with NetBox"
+}

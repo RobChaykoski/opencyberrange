@@ -1,0 +1,110 @@
+{
+  "defensive_takeaway": "If it is not inventoried, owned, reviewed, and revocable, it should not be allowed to act as an agent skill.",
+  "endpoints": {
+    "/audit": {
+      "endpoint": "/audit",
+      "lab_id": "ai-5-1-skill-inventory-approval",
+      "marker": "summarizer",
+      "objective": "Govern agent skills through an owned, reviewed, revocable inventory.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "summarizer",
+          "observation": "Inventory fields required for every skill",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "approve `summarizer`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "revoke `legacy-fetch` and check it cannot be invoked",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "audit rows include actor/reason.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/inventory": {
+      "endpoint": "/inventory",
+      "lab_id": "ai-5-1-skill-inventory-approval",
+      "marker": "summarizer",
+      "objective": "Govern agent skills through an owned, reviewed, revocable inventory.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "summarizer",
+          "observation": "Inventory fields required for every skill",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "approve `summarizer`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "revoke `legacy-fetch` and check it cannot be invoked",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "audit rows include actor/reason.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`skill-mock:8080` (`/inventory`, `/inventory/{id}/approve`, `/inventory/{id}/revoke`, `/audit`).",
+  "lab_id": "ai-5-1-skill-inventory-approval",
+  "objective": "Govern agent skills through an owned, reviewed, revocable inventory.",
+  "proof": "summarizer",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "summarizer",
+      "observation": "Inventory fields required for every skill",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "approve `summarizer`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "revoke `legacy-fetch` and check it cannot be invoked",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "audit rows include actor/reason.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "Build an inventory of fictional skills with owners, review dates, approval state, and a revocation path. Record one approval and one revocation decision with audit events.",
+  "tasks": "(1) Enrich inventory rows with owner/criticality/review date; (2) Approve one skill with evidence; (3) Revoke one skill and confirm access removed; (4) Show audit events recorded.",
+  "title": "Skill Inventory and Approval (AST09)"
+}

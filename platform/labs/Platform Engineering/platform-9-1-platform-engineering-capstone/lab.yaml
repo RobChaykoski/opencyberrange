@@ -1,0 +1,137 @@
+title: Platform Engineering Capstone — Secure Delivery Pipeline
+category: assessment
+difficulty: advanced
+estimated_time: 150
+prerequisites:
+- platform-1-1-docker-container-security
+- platform-2-1-kubernetes-hardening
+- platform-3-1-cicd-pipeline-security
+- platform-4-1-terraform-iac-security
+- platform-5-1-ansible-configuration-management
+- platform-6-1-cilium-ebpf-hubble
+- platform-7-1-calico-network-policy
+- platform-8-1-istio-service-mesh
+# By completion learners will be able to:
+learning_outcomes:
+- Evaluate an end-to-end platform change for security and operability, and produce evidence-backed findings and remediation.
+- Analyse the synthetic evidence for Platform Engineering Capstone and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, remediation fix.'
+learning_concepts:
+- Platform Engineering Capstone
+- delivery path diagram
+- review template
+- 5-question concept check
+competency_tags:
+- app-012
+- app-015
+- app-020
+- prof-010
+- platform.9.1.platform.engineering.capstone
+defensive_skills:
+- platform_security_is_a_path_not_a_product_every_stage_must_verify_the_artifact_i
+- network_engineering_and_infrastructure_neteng
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- remediation_fix
+report_questions:
+- which boundary or configuration failed?
+- what evidence proves it?
+- how is the fix verified?
+mitre_attack:
+- tactic: Initial Access
+  technique: T1195.002
+  technique_name: Compromise Software Supply Chain
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Platform Engineering Capstone.
+- tactic: Execution
+  technique: T1610
+  technique_name: Deploy Container
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Platform Engineering Capstone.
+- tactic: Privilege Escalation
+  technique: T1611
+  technique_name: Escape to Host
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Platform Engineering Capstone.
+- tactic: Persistence
+  technique: T1525
+  technique_name: Implant Internal Image
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Platform Engineering Capstone.
+workbook: wiki/range/platform/CH_PLAT09_Platform_Capstone/01_Platform_Engineering_Capstone/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{secure_platform_delivery_end_to_end_evidence}
+description: 'Build and defend a mock delivery path: container image build → signed supply chain → Kubernetes deployment with restricted policy → Terraform-provisioned namespace → Ansible baseline → mesh policy. One component in the provided fixture is deliberately misconfigured; find it, fix it, and produce a review report.'
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: 'Build and defend a mock delivery path: container image build → signed supply chain → Kubernetes deployment with restricted policy → Terraform-provisioned namespace → Ansible baseline → mesh policy. One component in the provided fixture is deliberately misconfigured; find it, fix it, and produce a review report.'
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: 'Platform security is a path, not a product: every stage must verify the artifact it receives and restrict what it can do.
+
+
+  ## Network Engineering and Infrastructure (`neteng`)'
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Walk the artifact from source to running pod
+  unlock_after_minutes: 20
+- text: Signing or policy alone is not enough if admission allows privileged pods
+  unlock_after_minutes: 60
+- text: Report must cite component, evidence, fix, and residual risk.
+  unlock_after_minutes: 110
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='platform-9-1-platform-engineering-capstone' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/evidence',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'capstone' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'capstone'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=capstone',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

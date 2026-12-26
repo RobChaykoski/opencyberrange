@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Unknown APIs are unmanaged risk; reconcile traffic with inventory and deprecate legacy paths with notice and verification.",
+  "endpoints": {
+    "/api/v1/users": {
+      "endpoint": "/api/v1/users",
+      "lab_id": "web-12-9-api-inventory-and-deprecation",
+      "marker": "deprecation",
+      "objective": "Maintain API inventory and lifecycle, and safely retire shadow/deprecated endpoints.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "deprecation",
+          "observation": "Shadow `/api/v1/users` accepts default basic auth and returns synthetic user list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Plan: inventory, owner, block after notice, migrate clients to `/api/v2/users`, then remove.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/v2/users": {
+      "endpoint": "/api/v2/users",
+      "lab_id": "web-12-9-api-inventory-and-deprecation",
+      "marker": "deprecation",
+      "objective": "Maintain API inventory and lifecycle, and safely retire shadow/deprecated endpoints.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "deprecation",
+          "observation": "Shadow `/api/v1/users` accepts default basic auth and returns synthetic user list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Plan: inventory, owner, block after notice, migrate clients to `/api/v2/users`, then remove.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/openapi.json": {
+      "endpoint": "/openapi.json",
+      "lab_id": "web-12-9-api-inventory-and-deprecation",
+      "marker": "deprecation",
+      "objective": "Maintain API inventory and lifecycle, and safely retire shadow/deprecated endpoints.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "deprecation",
+          "observation": "Shadow `/api/v1/users` accepts default basic auth and returns synthetic user list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Plan: inventory, owner, block after notice, migrate clients to `/api/v2/users`, then remove.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/traffic.log": {
+      "endpoint": "/traffic.log",
+      "lab_id": "web-12-9-api-inventory-and-deprecation",
+      "marker": "deprecation",
+      "objective": "Maintain API inventory and lifecycle, and safely retire shadow/deprecated endpoints.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "deprecation",
+          "observation": "Shadow `/api/v1/users` accepts default basic auth and returns synthetic user list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Plan: inventory, owner, block after notice, migrate clients to `/api/v2/users`, then remove.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/openapi.json`, `/traffic.log`), legacy endpoint `/api/v1/users`.",
+  "lab_id": "web-12-9-api-inventory-and-deprecation",
+  "objective": "Maintain API inventory and lifecycle, and safely retire shadow/deprecated endpoints.",
+  "proof": "deprecation",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "deprecation",
+      "observation": "Shadow `/api/v1/users` accepts default basic auth and returns synthetic user list",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Plan: inventory, owner, block after notice, migrate clients to `/api/v2/users`, then remove.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "An OpenAPI inventory is missing a legacy v1 endpoint that still accepts basic auth and exposes user data. Discover the shadow endpoint from traffic logs, add it to the inventory with owner/version, and write a deprecation plan.",
+  "tasks": "(1) Diff traffic routes against OpenAPI; (2) Call shadow endpoint and inspect auth; (3) Add inventory entry with owner/data class/version; (4) Write deprecation plan with consumer notice and sunset.",
+  "title": "API9 \u2014 API Inventory and Deprecation"
+}

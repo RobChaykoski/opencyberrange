@@ -1,0 +1,123 @@
+title: Identity Integration with OpenIAM
+category: network
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- neteng-1-1-netbox-source-of-truth
+- neteng-5-1-packetfence-zero-trust
+# By completion learners will be able to:
+learning_outcomes:
+- Connect identity lifecycle to network access and enforce least privilege through role mapping.
+- Analyse the synthetic evidence for Identity Integration with OpenIAM and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, control rationale.'
+learning_concepts:
+- Identity Integration with OpenIAM
+- role mapping diagram
+- JML flow
+competency_tags:
+- win-002
+- net-034
+- cld-007
+- prof-003
+- neteng.6.1.openiam.identity.integration
+defensive_skills:
+- network_access_must_follow_identity_lifecycle
+- role_mappings_need_owners_expiry_and_re_verification
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- control_rationale
+report_questions:
+- what is the intended network path?
+- what evidence proves the gap?
+- what does the fix leave open?
+mitre_attack:
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Identity Integration with OpenIAM.
+- tactic: Persistence
+  technique: T1098
+  technique_name: Account Manipulation
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Identity Integration with OpenIAM.
+- tactic: Defense Evasion
+  technique: T1562
+  technique_name: Impair Defenses
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Identity Integration with OpenIAM.
+workbook: wiki/range/neteng/CH_NENG06_OpenIAM_Network_Integration/01_Identity_Integration_with_OpenIAM/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{netadmin_role_derived_from_stale_hr_group}
+description: A mock OpenIAM provisioning bridge grants network admin access from an HR group attribute. A stale group entry gives a vendor contractor network admin. Trace the mapping, fix the role rule, and verify provisioning.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock OpenIAM provisioning bridge grants network admin access from an HR group attribute. A stale group entry gives a vendor contractor network admin. Trace the mapping, fix the role rule, and verify provisioning.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Network access must follow identity lifecycle; role mappings need owners, expiry, and re-verification.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Follow user→group→role
+  unlock_after_minutes: 10
+- text: Contractors need time-bound access
+  unlock_after_minutes: 35
+- text: A role change must revoke sessions.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='neteng-6-1-openiam-identity-integration' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/openiam/users',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'vendor1' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'vendor1'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=vendor1',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

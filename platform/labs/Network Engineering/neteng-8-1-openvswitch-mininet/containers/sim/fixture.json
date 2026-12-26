@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Virtual networks have the same isolation risks as physical ones; inspect flows and test cross-VLAN paths.",
+  "endpoints": {
+    "/ovs/apply": {
+      "endpoint": "/ovs/apply",
+      "lab_id": "neteng-8-1-openvswitch-mininet",
+      "marker": "strip_vlan",
+      "objective": "Understand virtual switching, VLAN isolation, and OpenFlow flow inspection in a simulated topology.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "strip_vlan",
+          "observation": "Flow `priority=100, actions=strip_vlan,output:2` allows VLAN 10\u219220",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix with proper VLAN pop/push or port VLAN config",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ovs/flows": {
+      "endpoint": "/ovs/flows",
+      "lab_id": "neteng-8-1-openvswitch-mininet",
+      "marker": "strip_vlan",
+      "objective": "Understand virtual switching, VLAN isolation, and OpenFlow flow inspection in a simulated topology.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "strip_vlan",
+          "observation": "Flow `priority=100, actions=strip_vlan,output:2` allows VLAN 10\u219220",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix with proper VLAN pop/push or port VLAN config",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ovs/simulate": {
+      "endpoint": "/ovs/simulate",
+      "lab_id": "neteng-8-1-openvswitch-mininet",
+      "marker": "strip_vlan",
+      "objective": "Understand virtual switching, VLAN isolation, and OpenFlow flow inspection in a simulated topology.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "strip_vlan",
+          "observation": "Flow `priority=100, actions=strip_vlan,output:2` allows VLAN 10\u219220",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix with proper VLAN pop/push or port VLAN config",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ovs/switches": {
+      "endpoint": "/ovs/switches",
+      "lab_id": "neteng-8-1-openvswitch-mininet",
+      "marker": "strip_vlan",
+      "objective": "Understand virtual switching, VLAN isolation, and OpenFlow flow inspection in a simulated topology.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "strip_vlan",
+          "observation": "Flow `priority=100, actions=strip_vlan,output:2` allows VLAN 10\u219220",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix with proper VLAN pop/push or port VLAN config",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/ovs/switches`, `/ovs/flows`, `/ovs/simulate`, `/ovs/apply`).",
+  "lab_id": "neteng-8-1-openvswitch-mininet",
+  "objective": "Understand virtual switching, VLAN isolation, and OpenFlow flow inspection in a simulated topology.",
+  "proof": "strip_vlan",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "strip_vlan",
+      "observation": "Flow `priority=100, actions=strip_vlan,output:2` allows VLAN 10\u219220",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix with proper VLAN pop/push or port VLAN config",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock Open vSwitch/Mininet topology has three hosts across two VLANs and one OpenFlow rule that strips VLAN tags, allowing cross-VLAN communication. Inspect flows, reproduce the leak in the simulator, fix the flow, and verify isolation.",
+  "tasks": "(1) Read topology and flow table; (2) Simulate cross-VLAN ping; (3) Fix flow rule to preserve VLAN; (4) Verify isolated and intended paths.",
+  "title": "Open vSwitch and Mininet Virtual Networks"
+}

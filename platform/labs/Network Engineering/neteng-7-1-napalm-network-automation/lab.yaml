@@ -1,0 +1,123 @@
+title: Network Automation with NAPALM
+category: network
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- neteng-3-1-oxidized-config-backup
+- neteng-4-1-opnsense-segmentation
+# By completion learners will be able to:
+learning_outcomes:
+- 'Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.'
+- Analyse the synthetic evidence for Network Automation with NAPALM and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, control rationale.'
+learning_concepts:
+- Network Automation with NAPALM
+- automation loop
+- validation rules
+competency_tags:
+- net-015
+- net-026
+- net-034
+- app-012
+- neteng.7.1.napalm.network.automation
+defensive_skills:
+- network_automation_needs_validation_gates_and_post_change_verification
+- one_missing_line_can_break_time_sync_and_monitoring
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- control_rationale
+report_questions:
+- what is the intended network path?
+- what evidence proves the gap?
+- what does the fix leave open?
+mitre_attack:
+- tactic: Defense Evasion
+  technique: T1562
+  technique_name: Impair Defenses
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Automation with NAPALM.
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Automation with NAPALM.
+- tactic: Impact
+  technique: T1498
+  technique_name: Network Denial of Service
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Automation with NAPALM.
+workbook: wiki/range/neteng/CH_NENG07_NAPALM_Automation/01_Network_Automation_with_NAPALM/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{napalm_validate_catches_missing_ntp_before_commit}
+description: A mock NAPALM change workflow proposes an interface/VLAN change across two simulated switches. One template removes NTP configuration; the validation check should fail before commit. Fix the template, validate, and commit only the approved change.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock NAPALM change workflow proposes an interface/VLAN change across two simulated switches. One template removes NTP configuration; the validation check should fail before commit. Fix the template, validate, and commit only the approved change.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Network automation needs validation gates and post-change verification; one missing line can break time sync and monitoring.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compare intended vs running with diff
+  unlock_after_minutes: 10
+- text: Validation rules include NTP/DNS/management reachability
+  unlock_after_minutes: 30
+- text: A commit without verify is incomplete.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='neteng-7-1-napalm-network-automation' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/napalm/devices',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and '10.20.1.5' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'10.20.1.5'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=10.20.1.5',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

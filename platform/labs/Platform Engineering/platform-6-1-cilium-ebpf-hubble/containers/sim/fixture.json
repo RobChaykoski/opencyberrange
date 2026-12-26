@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "eBPF policy enforces identity-based flows; observability helps only when paired with explicit policy intent and a tested allowlist.",
+  "endpoints": {
+    "/cilium/hubble": {
+      "endpoint": "/cilium/hubble",
+      "lab_id": "platform-6-1-cilium-ebpf-hubble",
+      "marker": "DROPPED",
+      "objective": "Apply Cilium network policy, interpret Hubble flow verdicts, and explain eBPF observability limits.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "DROPPED",
+          "observation": "Policy matches `app=api` on ingress from `app=frontend`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "denies `app=db` namespace",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Hubble shows `DROPPED` with policy name.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/cilium/policies": {
+      "endpoint": "/cilium/policies",
+      "lab_id": "platform-6-1-cilium-ebpf-hubble",
+      "marker": "DROPPED",
+      "objective": "Apply Cilium network policy, interpret Hubble flow verdicts, and explain eBPF observability limits.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "DROPPED",
+          "observation": "Policy matches `app=api` on ingress from `app=frontend`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "denies `app=db` namespace",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Hubble shows `DROPPED` with policy name.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/cilium/simulate": {
+      "endpoint": "/cilium/simulate",
+      "lab_id": "platform-6-1-cilium-ebpf-hubble",
+      "marker": "DROPPED",
+      "objective": "Apply Cilium network policy, interpret Hubble flow verdicts, and explain eBPF observability limits.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "DROPPED",
+          "observation": "Policy matches `app=api` on ingress from `app=frontend`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "denies `app=db` namespace",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Hubble shows `DROPPED` with policy name.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/cilium/policies`, `/cilium/simulate`, `/cilium/hubble`).",
+  "lab_id": "platform-6-1-cilium-ebpf-hubble",
+  "objective": "Apply Cilium network policy, interpret Hubble flow verdicts, and explain eBPF observability limits.",
+  "proof": "DROPPED",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "DROPPED",
+      "observation": "Policy matches `app=api` on ingress from `app=frontend`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "denies `app=db` namespace",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Hubble shows `DROPPED` with policy name.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A mock Cilium policy simulator has two namespaces and one allowed frontend\u2192api flow. Write a L4/L7 network policy that blocks lateral movement from a compromised frontend pod to a database namespace, then verify the simulated Hubble flow verdict is `DROPPED`.",
+  "tasks": "(1) Map intended flows; (2) Write default-deny plus explicit allow DNS/api; (3) Simulate compromised flow and show drop; (4) Explain what Hubble sees and what it does not.",
+  "title": "Cilium eBPF Networking, Security, and Hubble"
+}

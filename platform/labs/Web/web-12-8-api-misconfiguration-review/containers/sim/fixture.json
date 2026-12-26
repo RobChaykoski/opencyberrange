@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Misconfiguration is the easy path to information disclosure; fail closed on origins, hide internals, and document safe headers.",
+  "endpoints": {
+    "/api/data": {
+      "endpoint": "/api/data",
+      "lab_id": "web-12-8-api-misconfiguration-review",
+      "marker": "review",
+      "objective": "Identify API misconfiguration, information leakage, and unsafe CORS.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Error leaks Python traceback",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`ACAO: *`, `ACAC: true`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fix generic error with correlation id, explicit origin allowlist, disable unused methods, security headers.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/error": {
+      "endpoint": "/api/error",
+      "lab_id": "web-12-8-api-misconfiguration-review",
+      "marker": "review",
+      "objective": "Identify API misconfiguration, information leakage, and unsafe CORS.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Error leaks Python traceback",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`ACAO: *`, `ACAC: true`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fix generic error with correlation id, explicit origin allowlist, disable unused methods, security headers.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/health": {
+      "endpoint": "/api/health",
+      "lab_id": "web-12-8-api-misconfiguration-review",
+      "marker": "review",
+      "objective": "Identify API misconfiguration, information leakage, and unsafe CORS.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Error leaks Python traceback",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`ACAO: *`, `ACAC: true`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fix generic error with correlation id, explicit origin allowlist, disable unused methods, security headers.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/health`, `/api/error`, `/api/data`).",
+  "lab_id": "web-12-8-api-misconfiguration-review",
+  "objective": "Identify API misconfiguration, information leakage, and unsafe CORS.",
+  "proof": "review",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "review",
+      "observation": "Error leaks Python traceback",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`ACAO: *`, `ACAC: true`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "fix generic error with correlation id, explicit origin allowlist, disable unused methods, security headers.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A mock API has suspicious response headers, verbose stack traces, and a permissive CORS policy with credentials. Review responses, locate the misconfigurations, and write the hardened configuration checklist.",
+  "tasks": "(1) Review headers and error responses; (2) Observe stack trace and wildcard origin; (3) Determine impact; (4) Write hardened checklist.",
+  "title": "API8 \u2014 API Misconfiguration Review"
+}

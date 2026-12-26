@@ -1,0 +1,169 @@
+{
+  "defensive_takeaway": "Every detection is a hypothesis with a test set. A rule without a benign negative test is an outage waiting to happen; a rule without a response recommendation is only noise.",
+  "endpoints": {
+    "/datasets/sysmon-benign.jsonl": {
+      "endpoint": "/datasets/sysmon-benign.jsonl",
+      "lab_id": "detection-2-1-sigma-rule-authoring",
+      "marker": "sysmon.jsonl",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sysmon.jsonl",
+          "observation": "A good rule matches the encoded Office child in `sysmon.jsonl`, does not silently exclude admin scripts without justification, and carries a ticket-ready description plus false-positive note.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/datasets/sysmon.jsonl": [
+      {
+        "marker": "sysmon.jsonl",
+        "note": "synthetic case marker"
+      },
+      {
+        "@timestamp": "2026-11-16T09:02:10Z",
+        "event": {
+          "action": "process_start",
+          "category": [
+            "process"
+          ],
+          "code": "1"
+        },
+        "file": {
+          "hash": {
+            "sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+          }
+        },
+        "process": {
+          "command_line": "powershell.exe -NoP -NonI -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA",
+          "name": "powershell.exe",
+          "parent": {
+            "command_line": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+            "name": "WINWORD.EXE"
+          }
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WS-01",
+          "event_id": 1
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:02:12Z",
+        "destination": {
+          "hostname": "updates.lab.example",
+          "ip": "10.20.0.53",
+          "port": 53
+        },
+        "event": {
+          "action": "network_connect",
+          "category": [
+            "network"
+          ],
+          "code": "3"
+        },
+        "process": {
+          "name": "powershell.exe"
+        },
+        "source": {
+          "ip": "10.20.0.15",
+          "port": 51022
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WS-01",
+          "event_id": 3
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:02:16Z",
+        "event": {
+          "action": "file_create",
+          "category": [
+            "file"
+          ],
+          "code": "11"
+        },
+        "file": {
+          "hash": {
+            "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+          },
+          "path": "C:\\Users\\analyst\\AppData\\Roaming\\svc_shadow.dll"
+        },
+        "process": {
+          "name": "powershell.exe"
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "WS-01",
+          "event_id": 11
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:03:05Z",
+        "event": {
+          "action": "process_access",
+          "category": [
+            "process"
+          ],
+          "code": "10"
+        },
+        "process": {
+          "command_line": "rundll32.exe C:\\Windows\\System32\\comsvcs.dll, MiniDump 624 C:\\Windows\\Temp\\lsass.dmp full",
+          "name": "rundll32.exe"
+        },
+        "target": {
+          "process": {
+            "id": 624,
+            "name": "lsass.exe"
+          }
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "svc_shadow"
+        },
+        "winlog": {
+          "channel": "Microsoft-Windows-Sysmon/Operational",
+          "computer": "DC-01",
+          "event_id": 10
+        }
+      }
+    ],
+    "/sigma/encoded_powershell.yml": {
+      "yaml": "title: Encoded PowerShell from an Office Parent\nid: 5f0c2b0e-4b1f-4a6e-9d1a-ocr-det-001\nstatus: test\ndescription: Detects PowerShell using an encoded command launched by an Office process.\nauthor: OpenCyberRange Detection Pathway\ndate: 2026-11-16\ntags:\n  - attack.execution\n  - attack.t1059.001\nlogsource:\n  product: windows\n  service: sysmon\n  category: process_creation\ndetection:\n  selection_parent:\n    ParentImage|endswith:\n      - '\\\\WINWORD.EXE'\n      - '\\\\EXCEL.EXE'\n      - '\\\\POWERPNT.EXE'\n  selection_powershell:\n    Image|endswith:\n      - '\\\\powershell.exe'\n      - '\\\\pwsh.exe'\n  selection_encoded:\n    CommandLine|contains:\n      - ' -enc'\n      - ' -encodedcommand'\n  condition: selection_parent and selection_powershell and selection_encoded\nfalsepositives:\n  - Approved Office macros that launch signed administrative scripts.\nlevel: high\n"
+    }
+  },
+  "environment": "`sensor:8080` serves `/sigma/encoded_powershell.yml`, `/datasets/sysmon.jsonl`, and `/datasets/sysmon-benign.jsonl`.",
+  "lab_id": "detection-2-1-sigma-rule-authoring",
+  "objective": "Translate a behaviour into a Sigma logsource, selection, and condition; test positive and benign events; document false positives and a response recommendation.",
+  "proof": "sysmon.jsonl",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "sysmon.jsonl",
+      "observation": "A good rule matches the encoded Office child in `sysmon.jsonl`, does not silently exclude admin scripts without justification, and carries a ticket-ready description plus false-positive note.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what does the rule miss?",
+    "what should happen on match?",
+    "how would you test a change before production?"
+  ],
+  "scenario": "The detection team needs a maintainable rule for encoded PowerShell launched from Office. Draft a Sigma rule, test it against the synthetic positive event and a benign administrative script, and document false positives.",
+  "tasks": "1. Write a rule with `logsource: category: process_creation, product: windows`, selection on `Image` and `CommandLine|contains: '-enc'`, and `condition: selection`.\n2. Run the local rule validator against both datasets; explain why each match is a true or false positive.\n3. Add a filter for signed admin scripts only if the benign event proves it; keep the rule reviewable.\n4. State one tuning change and its risk of false negatives.",
+  "title": "Sigma Rule Authoring and Review"
+}

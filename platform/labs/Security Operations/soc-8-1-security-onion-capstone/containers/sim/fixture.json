@@ -1,0 +1,53 @@
+{
+  "defensive_takeaway": "A SOC succeeds when alert, case, detection, and communication form one evidence-backed loop.\n\n## Platform Engineering (`platform`)",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "soc-8-1-security-onion-capstone",
+      "marker": "DET-07",
+      "objective": "Correlate multi-source evidence, document an incident case, improve a detection rule, and brief stakeholders.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "DET-07",
+          "observation": "Same synthetic intrusion chain as DET-07, with a misconfigured Wazuh rule as the detection gap",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "accepted report cites the rule change and containment order.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` combined endpoints; notes stored in session only.",
+  "lab_id": "soc-8-1-security-onion-capstone",
+  "objective": "Correlate multi-source evidence, document an incident case, improve a detection rule, and brief stakeholders.",
+  "proof": "DET-07",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "DET-07",
+      "observation": "Same synthetic intrusion chain as DET-07, with a misconfigured Wazuh rule as the detection gap",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "accepted report cites the rule change and containment order.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "One synthetic multi-source intrusion: endpoint, Zeek, Suricata, and Wazuh alerts from one host. Run the SOC loop from alert to case to detection update to lessons learned. Security Onion is modelled by a local simulator; the optional real profile is out of scope for small hosts.",
+  "tasks": "(1) Triage and correlate; (2) Build timeline with UIDs/event IDs; (3) Contain (revoke user, isolate host simulation); (4) Update one detection rule; (5) Write executive summary + lessons learned.",
+  "title": "Security Onion Capstone"
+}

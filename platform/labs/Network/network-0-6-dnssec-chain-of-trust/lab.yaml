@@ -1,0 +1,123 @@
+title: DNSSEC Chain of Trust
+category: network
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+- network-0-5-dkim-signature-verification
+# By completion learners will be able to:
+learning_outcomes:
+- Describe the trust chain from root anchor to zone, validate signed answers, and distinguish DNSSEC `SERVFAIL`/`bogus` from unreachable server.
+- Analyse the synthetic evidence for DNSSEC Chain of Trust and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, artifact.'
+learning_concepts:
+- DNSSEC Chain of Trust
+- trust-chain diagram
+- validation states table
+competency_tags:
+- net-021
+- net-033
+- net-034
+- prof-003
+- network.0.6.dnssec.chain.of.trust
+defensive_skills:
+- dnssec_is_a_chain_every_parent_must_publish_a_ds_that_matches_the_child_s_dnskey
+- monitor_signatures_for_expiry_and_treat_bogus_as_an_integrity_alarm_not_a_networ
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- artifact
+report_questions:
+- which records form the chain?
+- which record failed?
+- what is the resolver's correct behavior?
+- how would you monitor expiry?
+mitre_attack:
+- tactic: Credential Access
+  technique: T1557
+  technique_name: Adversary-in-the-Middle
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in DNSSEC Chain of Trust.
+- tactic: Resource Development
+  technique: T1584.002
+  technique_name: DNS Server
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in DNSSEC Chain of Trust.
+- tactic: Command And Control
+  technique: T1071.004
+  technique_name: DNS
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in DNSSEC Chain of Trust.
+workbook: wiki/range/netfor/CH_NET00D_DNSSEC_Chain_of_Trust/01_DNSSEC_Chain_of_Trust/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{broken_ds_link_causes_bogus_answer}
+description: Query the signed `range.local` zone with `dig +dnssec`, read `DNSKEY`, `DS`, and `RRSIG`, and validate a signed answer. A second synthetic zone has a broken DS link or expired signature, causing validation failure. Name the broken link and the evidence.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Query the signed `range.local` zone with `dig +dnssec`, read `DNSKEY`, `DS`, and `RRSIG`, and validate a signed answer. A second synthetic zone has a broken DS link or expired signature, causing validation failure. Name the broken link and the evidence.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: 'DNSSEC is a chain: every parent must publish a DS that matches the child''s DNSKEY. Monitor signatures for expiry and treat `bogus` as an integrity alarm, not a network outage.'
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Start with `dig +dnssec DNSKEY` and `DS`
+  unlock_after_minutes: 5
+- text: An expired RRSIG is a validation failure even when the answer arrives
+  unlock_after_minutes: 20
+- text: '`SERVFAIL` with RA bit and no answer is different from no response.'
+  unlock_after_minutes: 35
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='network-0-6-dnssec-chain-of-trust' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/evidence',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'broken.range.local' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'broken.range.local'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=broken.range.local',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

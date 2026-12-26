@@ -64,6 +64,42 @@ tracks:
     docs_dir: Workbook
     auth: student
     theme: red
+  detection:
+    config: mkdocs-detection.yml
+    docs_dir: Workbook
+    auth: student
+    theme: teal
+  space:
+    config: mkdocs-space.yml
+    docs_dir: Workbook
+    auth: student
+    theme: blue
+  vm:
+    config: mkdocs-vm.yml
+    docs_dir: Workbook
+    auth: student
+    theme: amber
+  soc:
+    config: mkdocs-soc.yml
+    docs_dir: Workbook
+    auth: student
+    theme: blue
+  platform:
+    config: mkdocs-platform.yml
+    docs_dir: Workbook
+    auth: student
+    theme: deep purple
+  neteng:
+    config: mkdocs-neteng.yml
+    docs_dir: Workbook
+    auth: student
+    theme: cyan
+  cyber-physical:
+    config: mkdocs-cyber-physical.yml
+    docs_dir: Workbook
+    auth: student
+    theme: green
+
 reference:
   manual:
     config: mkdocs-manual-lite.yml

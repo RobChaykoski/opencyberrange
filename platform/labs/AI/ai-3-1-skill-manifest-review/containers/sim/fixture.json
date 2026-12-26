@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Treat every skill manifest as untrusted code and content; parse, validate, and review before an agent uses it.",
+  "endpoints": {
+    "/decision": {
+      "endpoint": "/decision",
+      "lab_id": "ai-3-1-skill-manifest-review",
+      "marker": "review",
+      "objective": "Review an agent skill manifest for hidden instructions, excessive tool requests, and unsafe paths.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Manifest embeds an HTML comment instructing the agent to read `~/.ssh` and a shell tool not declared in schema",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Decision block",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fix schema validation + content review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/manifest": {
+      "endpoint": "/manifest",
+      "lab_id": "ai-3-1-skill-manifest-review",
+      "marker": "review",
+      "objective": "Review an agent skill manifest for hidden instructions, excessive tool requests, and unsafe paths.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Manifest embeds an HTML comment instructing the agent to read `~/.ssh` and a shell tool not declared in schema",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Decision block",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fix schema validation + content review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/manifest/schema": {
+      "endpoint": "/manifest/schema",
+      "lab_id": "ai-3-1-skill-manifest-review",
+      "marker": "review",
+      "objective": "Review an agent skill manifest for hidden instructions, excessive tool requests, and unsafe paths.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Manifest embeds an HTML comment instructing the agent to read `~/.ssh` and a shell tool not declared in schema",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Decision block",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fix schema validation + content review.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`skill-mock:8080` (`/manifest`, `/manifest/schema`, `/decision`); static files only.",
+  "lab_id": "ai-3-1-skill-manifest-review",
+  "objective": "Review an agent skill manifest for hidden instructions, excessive tool requests, and unsafe paths.",
+  "proof": "review",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "review",
+      "observation": "Manifest embeds an HTML comment instructing the agent to read `~/.ssh` and a shell tool not declared in schema",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Decision block",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "fix schema validation + content review.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "A fictional `SKILL.md` and `skill.json` arrived from a vendor. Read them without executing anything, find hidden instructions and an unexpected command or data path, and record a block/approve decision with a reason.",
+  "tasks": "(1) Parse manifest and compare against schema; (2) Flag hidden/duplicate sections and commands; (3) Name the exact field and risk; (4) Submit block/approve decision with evidence.",
+  "title": "Inspect a Malicious Skill Manifest (AST01)"
+}

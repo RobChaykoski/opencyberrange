@@ -1,0 +1,176 @@
+{
+  "defensive_takeaway": "A neighbour list is an allowlist only if entries are verified. Authenticate the peer before handing over a session, monitor handovers to unverified neighbours, and accept that strict verification can cost coverage during outages.",
+  "endpoints": {
+    "/handover/policy": {
+      "endpoint": "/handover/policy",
+      "lab_id": "ntn-3-1-ntn-access-handover",
+      "marker": "sat-5g-b",
+      "objective": "Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sat-5g-b",
+          "observation": "Neighbour `sat-5g-b` has no signed evidence",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/handover/request` with caller-supplied neighbour ID returns `accepted` and session log shows the session continues under `plmn 001-099`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: mutual authentication at handover plus signed neighbour records",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "fallback is deny handover to unknown neighbours with a coverage-degradation alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/handover/request": {
+      "endpoint": "/handover/request",
+      "lab_id": "ntn-3-1-ntn-access-handover",
+      "marker": "sat-5g-b",
+      "objective": "Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sat-5g-b",
+          "observation": "Neighbour `sat-5g-b` has no signed evidence",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/handover/request` with caller-supplied neighbour ID returns `accepted` and session log shows the session continues under `plmn 001-099`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: mutual authentication at handover plus signed neighbour records",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "fallback is deny handover to unknown neighbours with a coverage-degradation alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/neighbours": {
+      "endpoint": "/neighbours",
+      "lab_id": "ntn-3-1-ntn-access-handover",
+      "marker": "sat-5g-b",
+      "objective": "Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sat-5g-b",
+          "observation": "Neighbour `sat-5g-b` has no signed evidence",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/handover/request` with caller-supplied neighbour ID returns `accepted` and session log shows the session continues under `plmn 001-099`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: mutual authentication at handover plus signed neighbour records",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "fallback is deny handover to unknown neighbours with a coverage-degradation alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/session/log": {
+      "endpoint": "/session/log",
+      "lab_id": "ntn-3-1-ntn-access-handover",
+      "marker": "sat-5g-b",
+      "objective": "Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "sat-5g-b",
+          "observation": "Neighbour `sat-5g-b` has no signed evidence",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/handover/request` with caller-supplied neighbour ID returns `accepted` and session log shows the session continues under `plmn 001-099`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: mutual authentication at handover plus signed neighbour records",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "fallback is deny handover to unknown neighbours with a coverage-degradation alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`access:8080` serves `/neighbours`, `/handover/policy`, `/handover/request`, and `/session/log`. All identifiers synthetic (`sat-5g-a`, `sat-5g-b`, `plmn 001-099`).",
+  "lab_id": "ntn-3-1-ntn-access-handover",
+  "objective": "Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.",
+  "proof": "sat-5g-b",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "sat-5g-b",
+      "observation": "Neighbour `sat-5g-b` has no signed evidence",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`/handover/request` with caller-supplied neighbour ID returns `accepted` and session log shows the session continues under `plmn 001-099`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: mutual authentication at handover plus signed neighbour records",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "fallback is deny handover to unknown neighbours with a coverage-degradation alert.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what evidence should the neighbour present?",
+    "what is the availability cost of the control?",
+    "which log detects an unverified handover?"
+  ],
+  "scenario": "A simulated satellite-5G access node hands a session to a neighbour cell. The handover policy trusts a neighbour list entry without verifying its identity evidence. Model the trust decision, show the abuse, and state the control and its cost.",
+  "tasks": "1. Read the neighbour list and the handover policy; list the evidence the policy requires for a neighbour.\n2. Submit a handover request claiming the unverified neighbour identity; record the response.\n3. Show the session log accepts the handover and what the attacker gains (session continuity vs data).\n4. Propose mutual authentication, signed neighbour records, or an allowlist, and state the availability cost.",
+  "title": "NTN Access Handover \u2014 Trusting an Unverified Neighbour"
+}

@@ -273,6 +273,568 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  ai-3-1-skill-manifest-review:
+    track: AI
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/ai/CH_AI03_Inspect_a_Malicious_Skill_Manifest/01_Inspect_a_Malicious_Skill_Manifest/
+    skills_earned:
+    - id: AI-005
+      name: Prompt Injection
+      weight: 0.4
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.3
+    - id: AI-007
+      name: Data Leakage Risks
+      weight: 0.2
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+    competencies_proven:
+    - id: AI-005
+      name: Prompt Injection
+      weight: 0.4
+      category: AI Security
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.3
+      category: AI Security
+    - id: AI-007
+      name: Data Leakage Risks
+      weight: 0.2
+      category: AI Security
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-2-skill-provenance-registry:
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/ai/CH_AI04_Skill_Provenance_and_Registry_Trust/01_Skill_Provenance_and_Registry_Trust/
+    skills_earned:
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.4
+    - id: APP-021
+      name: SBOM and Artifact Signing
+      weight: 0.3
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.4
+      category: DevSecOps
+    - id: APP-021
+      name: SBOM and Artifact Signing
+      weight: 0.3
+      category: Software Supply Chain
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.2
+      category: AI Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-3-overprivileged-skill-reduction:
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/ai/CH_AI05_Reduce_an_Over_Privileged_Skill/01_Reduce_an_Over_Privileged_Skill/
+    skills_earned:
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.4
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.3
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.4
+      category: AI Security
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.3
+      category: AI Fundamentals
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.2
+      category: API Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-4-manifest-metadata-hidden-keys:
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/ai/CH_AI06_Insecure_Metadata_and_Hidden_Keys/01_Insecure_Metadata_and_Hidden_Keys/
+    skills_earned:
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.4
+    - id: AI-008
+      name: AI Governance
+      weight: 0.3
+    - id: APP-001
+      name: API Inventory and Documentation
+      weight: 0.2
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+    competencies_proven:
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.4
+      category: AI Fundamentals
+    - id: AI-008
+      name: AI Governance
+      weight: 0.3
+      category: AI Security
+    - id: APP-001
+      name: API Inventory and Documentation
+      weight: 0.2
+      category: API Security
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-5-pin-external-instructions:
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/ai/CH_AI07_Pin_Untrusted_External_Instructions/01_Pin_Untrusted_External_Instructions/
+    skills_earned:
+    - id: AI-005
+      name: Prompt Injection
+      weight: 0.4
+    - id: AI-007
+      name: Data Leakage Risks
+      weight: 0.3
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: AI-005
+      name: Prompt Injection
+      weight: 0.4
+      category: AI Security
+    - id: AI-007
+      name: Data Leakage Risks
+      weight: 0.3
+      category: AI Security
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.2
+      category: DevSecOps
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-4-1-isolate-agent-workflow:
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/ai/CH_AI08_Isolate_an_Agent_Workflow/01_Isolate_an_Agent_Workflow/
+    skills_earned:
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.4
+    - id: AI-009
+      name: Secure AI Development
+      weight: 0.3
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.2
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.1
+    competencies_proven:
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.4
+      category: AI Security
+    - id: AI-009
+      name: Secure AI Development
+      weight: 0.3
+      category: AI Security
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.2
+      category: Container Security
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.1
+      category: Kubernetes Security
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: APPSEC
+      label: Modern Application Security
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-4-2-detect-skill-update-drift:
+    track: AI
+    difficulty: beginner
+    expected_duration_minutes: 45
+    workbook: wiki/range/ai/CH_AI09_Detect_Update_Drift/01_Detect_Update_Drift/
+    skills_earned:
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.4
+    - id: AI-009
+      name: Secure AI Development
+      weight: 0.3
+    - id: APP-021
+      name: SBOM and Artifact Signing
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.4
+      category: DevSecOps
+    - id: AI-009
+      name: Secure AI Development
+      weight: 0.3
+      category: AI Security
+    - id: APP-021
+      name: SBOM and Artifact Signing
+      weight: 0.2
+      category: Software Supply Chain
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-4-3-scanner-bypass-behavioural-review:
+    track: AI
+    difficulty: advanced
+    expected_duration_minutes: 75
+    workbook: wiki/range/ai/CH_AI10_Scanner_Bypass_and_Behavioural_Review/01_Scanner_Bypass_and_Behavioural_Review/
+    skills_earned:
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.4
+    - id: AI-008
+      name: AI Governance
+      weight: 0.3
+    - id: TH-009
+      name: Behavioral Analytics
+      weight: 0.2
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+    competencies_proven:
+    - id: AI-006
+      name: Model Abuse
+      weight: 0.4
+      category: AI Security
+    - id: AI-008
+      name: AI Governance
+      weight: 0.3
+      category: AI Security
+    - id: TH-009
+      name: Behavioral Analytics
+      weight: 0.2
+      category: Detection
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: PROF
+      label: Professional Skills
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-5-1-skill-inventory-approval:
+    track: AI
+    difficulty: beginner
+    expected_duration_minutes: 45
+    workbook: wiki/range/ai/CH_AI11_Skill_Inventory_and_Approval/01_Skill_Inventory_and_Approval/
+    skills_earned:
+    - id: AI-008
+      name: AI Governance
+      weight: 0.4
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: AI-008
+      name: AI Governance
+      weight: 0.4
+      category: AI Security
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.3
+      category: AI Fundamentals
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-5-2-cross-platform-manifest-mapping:
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/ai/CH_AI12_Cross_Platform_Manifest_Mapping/01_Cross_Platform_Manifest_Mapping/
+    skills_earned:
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.4
+    - id: AI-008
+      name: AI Governance
+      weight: 0.3
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: AI-004
+      name: AI Risk Management
+      weight: 0.4
+      category: AI Fundamentals
+    - id: AI-008
+      name: AI Governance
+      weight: 0.3
+      category: AI Security
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: AI
+      label: AI Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - AI security
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   beginning-cybersecurity-1-1-rangebox-first-steps:
     track: Beginning Cybersecurity
     difficulty: beginner
@@ -1216,6 +1778,568 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-15'
+  cyber-physical-1-1-ghost-horizon:
+    track: Cyber-Physical
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/cyber-physical/CH_CP01_Ghost_Horizon/01_Ghost_Horizon/
+    skills_earned:
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.4
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.3
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.2
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.4
+      category: Spacecraft Operations
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.3
+      category: Ground-Segment Command Security
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.2
+      category: Ground-Segment Command Security
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: NTN
+      label: Space Systems Security
+    practice_axes:
+    - OT and ICS
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  cyber-physical-2-1-blackout-on-the-grid:
+    track: Cyber-Physical
+    difficulty: intermediate
+    expected_duration_minutes: 120
+    workbook: wiki/range/cyber-physical/CH_CP02_Blackout_on_the_Grid/01_Blackout_on_the_Grid/
+    skills_earned:
+    - id: OT-001
+      name: ICS Architecture
+      weight: 0.4
+    - id: OT-002
+      name: Purdue Model
+      weight: 0.3
+    - id: OT-003
+      name: PLC Fundamentals
+      weight: 0.2
+    - id: OT-006
+      name: Modbus
+      weight: 0.1
+    competencies_proven:
+    - id: OT-001
+      name: ICS Architecture
+      weight: 0.4
+      category: OT Fundamentals
+    - id: OT-002
+      name: Purdue Model
+      weight: 0.3
+      category: OT Fundamentals
+    - id: OT-003
+      name: PLC Fundamentals
+      weight: 0.2
+      category: OT Fundamentals
+    - id: OT-006
+      name: Modbus
+      weight: 0.1
+      category: OT Protocols
+    knowledge_domains:
+    - id: OT
+      label: ICS/OT Security
+    practice_axes:
+    - OT and ICS
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  cyber-physical-3-1-silent-orbit:
+    track: Cyber-Physical
+    difficulty: advanced
+    expected_duration_minutes: 120
+    workbook: wiki/range/cyber-physical/CH_CP03_Silent_Orbit/01_Silent_Orbit/
+    skills_earned:
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.4
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.3
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.2
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.4
+      category: Ground-Segment Command Security
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.3
+      category: Ground-Segment Command Security
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.2
+      category: Ground-Segment Command Security
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: NTN
+      label: Space Systems Security
+    practice_axes:
+    - OT and ICS
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-1-1-windows-event-triage:
+    track: Detection
+    difficulty: beginner
+    expected_duration_minutes: 90
+    workbook: wiki/range/detection/CH_DET01_Windows_Event_Log_Triage/01_Windows_Event_Log_Triage/
+    skills_earned:
+    - id: WIN-005
+      name: Event Viewer Analysis
+      weight: 0.4
+    - id: WIN-017
+      name: Security Logging
+      weight: 0.3
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.2
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-005
+      name: Event Viewer Analysis
+      weight: 0.4
+      category: Windows Administration
+    - id: WIN-017
+      name: Security Logging
+      weight: 0.3
+      category: Windows Security
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.2
+      category: Hunting
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: TH
+      label: Threat Hunting
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-1-2-sysmon-process-tree:
+    track: Detection
+    difficulty: beginner
+    expected_duration_minutes: 120
+    workbook: wiki/range/detection/CH_DET02_Sysmon_Process_and_Network_Telemetry/01_Sysmon_Process_and_Network_Telemetry/
+    skills_earned:
+    - id: WIN-017
+      name: Security Logging
+      weight: 0.4
+    - id: WIN-018
+      name: Endpoint Investigation
+      weight: 0.3
+    - id: TH-004
+      name: IOC Analysis
+      weight: 0.2
+    - id: TH-005
+      name: TTP Analysis
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-017
+      name: Security Logging
+      weight: 0.4
+      category: Windows Security
+    - id: WIN-018
+      name: Endpoint Investigation
+      weight: 0.3
+      category: Windows Security
+    - id: TH-004
+      name: IOC Analysis
+      weight: 0.2
+      category: Hunting
+    - id: TH-005
+      name: TTP Analysis
+      weight: 0.1
+      category: Hunting
+    knowledge_domains:
+    - id: TH
+      label: Threat Hunting
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-2-1-sigma-rule-authoring:
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 150
+    workbook: wiki/range/detection/CH_DET03_Sigma_Rule_Authoring_and_Review/01_Sigma_Rule_Authoring_and_Review/
+    skills_earned:
+    - id: TH-007
+      name: MITRE ATT&CK Mapping
+      weight: 0.4
+    - id: TH-008
+      name: Detection Rule Development
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: TH-007
+      name: MITRE ATT&CK Mapping
+      weight: 0.4
+      category: Detection
+    - id: TH-008
+      name: Detection Rule Development
+      weight: 0.3
+      category: Detection
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-2-2-zeek-dns-tunnel:
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 150
+    workbook: wiki/range/detection/CH_DET04_Zeek_Network_Evidence/01_Zeek_Network_Evidence/
+    skills_earned:
+    - id: NET-029
+      name: Wireshark Navigation
+      weight: 0.4
+    - id: NET-030
+      name: Packet Capture Analysis
+      weight: 0.3
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.2
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+    competencies_proven:
+    - id: NET-029
+      name: Wireshark Navigation
+      weight: 0.4
+      category: Network Analysis
+    - id: NET-030
+      name: Packet Capture Analysis
+      weight: 0.3
+      category: Network Analysis
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.2
+      category: Network Analysis
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+      category: Hunting
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-2-3-suricata-alert-triage:
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 120
+    workbook: wiki/range/detection/CH_DET05_Suricata_Alert_Triage/01_Suricata_Alert_Triage/
+    skills_earned:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+    - id: SOC-002
+      name: Case Management
+      weight: 0.3
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.2
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+    competencies_proven:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+      category: SOC Operations
+    - id: SOC-002
+      name: Case Management
+      weight: 0.3
+      category: SOC Operations
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.2
+      category: Network Analysis
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: NET
+      label: Networking
+    - id: SOC
+      label: SIEM and SOC Operations
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-3-1-kql-hunt:
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 180
+    workbook: wiki/range/detection/CH_DET06_KQL_Style_Hunting/01_KQL_Style_Hunting/
+    skills_earned:
+    - id: SIEM-001
+      name: Log Ingestion
+      weight: 0.4
+    - id: SIEM-002
+      name: KQL Fundamentals
+      weight: 0.3
+    - id: SIEM-003
+      name: Splunk Search Fundamentals
+      weight: 0.2
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+    competencies_proven:
+    - id: SIEM-001
+      name: Log Ingestion
+      weight: 0.4
+      category: SIEM
+    - id: SIEM-002
+      name: KQL Fundamentals
+      weight: 0.3
+      category: SIEM
+    - id: SIEM-003
+      name: Splunk Search Fundamentals
+      weight: 0.2
+      category: SIEM
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+      category: Hunting
+    knowledge_domains:
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-3-2-multi-stage-hunt:
+    track: Detection
+    difficulty: advanced
+    expected_duration_minutes: 240
+    workbook: wiki/range/detection/CH_DET07_Multi_Stage_Intrusion_Hunt/01_Multi_Stage_Intrusion_Hunt/
+    skills_earned:
+    - id: TH-001
+      name: Threat Hunting Methodology
+      weight: 0.4
+    - id: TH-005
+      name: TTP Analysis
+      weight: 0.3
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.2
+    - id: IR-003
+      name: Evidence Collection
+      weight: 0.1
+    competencies_proven:
+    - id: TH-001
+      name: Threat Hunting Methodology
+      weight: 0.4
+      category: Hunting
+    - id: TH-005
+      name: TTP Analysis
+      weight: 0.3
+      category: Hunting
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.2
+      category: Response Process
+    - id: IR-003
+      name: Evidence Collection
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   forensics-1-1-windows-memory-volatility:
     track: Forensics
     difficulty: intermediate
@@ -1820,6 +2944,450 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-24'
+  identity-3-1-active-directory-kerberos:
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/identity/CH_IAM02_Active_Directory_Kerberos/01_AD_and_Kerberos/
+    skills_earned:
+    - id: WIN-009
+      name: Active Directory Fundamentals
+      weight: 0.4
+    - id: WIN-013
+      name: Kerberos Fundamentals
+      weight: 0.3
+    - id: WIN-022
+      name: AD Enumeration and Attack-Path Mapping
+      weight: 0.2
+    - id: WIN-023
+      name: Kerberoasting and AS-REP Roasting
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-009
+      name: Active Directory Fundamentals
+      weight: 0.4
+      category: Active Directory
+    - id: WIN-013
+      name: Kerberos Fundamentals
+      weight: 0.3
+      category: Active Directory
+    - id: WIN-022
+      name: AD Enumeration and Attack-Path Mapping
+      weight: 0.2
+      category: Active Directory
+    - id: WIN-023
+      name: Kerberoasting and AS-REP Roasting
+      weight: 0.1
+      category: Active Directory
+    knowledge_domains:
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-3-2-entra-hybrid-identity:
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/identity/CH_IAM03_Entra_ID_Hybrid/01_Entra_ID_and_Hybrid_Identity/
+    skills_earned:
+    - id: CLD-001
+      name: Azure Fundamentals
+      weight: 0.4
+    - id: CLD-002
+      name: Microsoft Entra ID
+      weight: 0.3
+    - id: CLD-003
+      name: Conditional Access
+      weight: 0.2
+    - id: CLD-004
+      name: Azure Logging
+      weight: 0.1
+    competencies_proven:
+    - id: CLD-001
+      name: Azure Fundamentals
+      weight: 0.4
+      category: Azure
+    - id: CLD-002
+      name: Microsoft Entra ID
+      weight: 0.3
+      category: Azure
+    - id: CLD-003
+      name: Conditional Access
+      weight: 0.2
+      category: Azure
+    - id: CLD-004
+      name: Azure Logging
+      weight: 0.1
+      category: Azure
+    knowledge_domains:
+    - id: CLD
+      label: Cloud Security
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-4-1-keycloak-oidc:
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/identity/CH_IAM04_Keycloak_OIDC/01_Keycloak_and_OIDC/
+    skills_earned:
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.4
+    - id: APP-009
+      name: OAuth and OIDC Flows
+      weight: 0.3
+    - id: APP-010
+      name: Redirect URI and Consent Abuse
+      weight: 0.2
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+    competencies_proven:
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.4
+      category: Token and Identity Security
+    - id: APP-009
+      name: OAuth and OIDC Flows
+      weight: 0.3
+      category: Token and Identity Security
+    - id: APP-010
+      name: Redirect URI and Consent Abuse
+      weight: 0.2
+      category: Token and Identity Security
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+      category: Web Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-4-2-authentik-mfa:
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/identity/CH_IAM05_Authentik_MFA/01_Authentik_and_MFA/
+    skills_earned:
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.4
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+    - id: CLD-003
+      name: Conditional Access
+      weight: 0.2
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.4
+      category: Web Security
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+      category: Active Directory
+    - id: CLD-003
+      name: Conditional Access
+      weight: 0.2
+      category: Azure
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: CLD
+      label: Cloud Security
+    - id: IR
+      label: Incident Response
+    - id: WEB
+      label: Web Technologies
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-5-1-saml-oidc-federation:
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/identity/CH_IAM06_Federation_SAML_OIDC/01_Federation_SAML_and_OIDC/
+    skills_earned:
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.4
+    - id: APP-009
+      name: OAuth and OIDC Flows
+      weight: 0.3
+    - id: APP-010
+      name: Redirect URI and Consent Abuse
+      weight: 0.2
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+    competencies_proven:
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.4
+      category: Token and Identity Security
+    - id: APP-009
+      name: OAuth and OIDC Flows
+      weight: 0.3
+      category: Token and Identity Security
+    - id: APP-010
+      name: Redirect URI and Consent Abuse
+      weight: 0.2
+      category: Token and Identity Security
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.1
+      category: Web Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-5-2-access-review-jml:
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/identity/CH_IAM07_Access_Review_JML/01_Access_Review_and_JML/
+    skills_earned:
+    - id: WIN-002
+      name: Local Users and Groups
+      weight: 0.4
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-002
+      name: Local Users and Groups
+      weight: 0.4
+      category: Windows Administration
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.3
+      category: Active Directory
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-6-1-openiam-governance:
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 120
+    workbook: wiki/range/identity/CH_IAM08_OpenIAM_Governance/01_OpenIAM_Identity_Governance/
+    skills_earned:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.3
+    - id: WIN-002
+      name: Local Users and Groups
+      weight: 0.2
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.1
+    competencies_proven:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.3
+      category: Professional Practice
+    - id: WIN-002
+      name: Local Users and Groups
+      weight: 0.2
+      category: Windows Administration
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.1
+      category: Cloud Security
+    knowledge_domains:
+    - id: CLD
+      label: Cloud Security
+    - id: PROF
+      label: Professional Skills
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-7-1-iam-capstone:
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 150
+    workbook: wiki/range/identity/CH_IAM09_IAM_Capstone/01_IAM_Capstone/
+    skills_earned:
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.4
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.3
+    - id: APP-011
+      name: Token Revocation and Session Binding
+      weight: 0.2
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.4
+      category: Active Directory
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.3
+      category: Token and Identity Security
+    - id: APP-011
+      name: Token Revocation and Session Binding
+      weight: 0.2
+      category: Token and Identity Security
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: IR
+      label: Incident Response
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   linux-1-1-ssh-service-detection:
     track: Linux
     difficulty: beginner
@@ -4752,6 +6320,503 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-15'
+  neteng-1-1-netbox-source-of-truth:
+    track: Network Engineering
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/neteng/CH_NENG01_NetBox_Source_Of_Truth/01_Network_Source_of_Truth_with_NetBox/
+    skills_earned:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.3
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.2
+    - id: NET-014
+      name: Subnetting
+      weight: 0.1
+    competencies_proven:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+      category: Network Analysis
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.3
+      category: Core Networking
+    - id: NET-011
+      name: IPv4 Addressing
+      weight: 0.2
+      category: IP and Routing
+    - id: NET-014
+      name: Subnetting
+      weight: 0.1
+      category: IP and Routing
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-2-1-librenms-monitoring:
+    track: Network Engineering
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/neteng/CH_NENG02_LibreNMS_Monitoring/01_Monitoring_with_LibreNMS/
+    skills_earned:
+    - id: NET-025
+      name: SNMP
+      weight: 0.4
+    - id: NET-032
+      name: Traffic Baseline Analysis
+      weight: 0.3
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.2
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: NET-025
+      name: SNMP
+      weight: 0.4
+      category: Network Services
+    - id: NET-032
+      name: Traffic Baseline Analysis
+      weight: 0.3
+      category: Network Analysis
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.2
+      category: Network Analysis
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-3-1-oxidized-config-backup:
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/neteng/CH_NENG03_Oxidized_Config_Backup/01_Configuration_Backup_with_Oxidized/
+    skills_earned:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+    - id: IR-003
+      name: Evidence Collection
+      weight: 0.1
+    competencies_proven:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+      category: Network Analysis
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+      category: IP and Routing
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+      category: Professional Practice
+    - id: IR-003
+      name: Evidence Collection
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-4-1-opnsense-segmentation:
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/neteng/CH_NENG04_OPNsense_Segmentation/01_Firewall_and_Segmentation/
+    skills_earned:
+    - id: OT-012
+      name: Network Segmentation
+      weight: 0.4
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+    - id: NET-023
+      name: FTP/SFTP
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: OT-012
+      name: Network Segmentation
+      weight: 0.4
+      category: OT Security
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-023
+      name: FTP/SFTP
+      weight: 0.2
+      category: Network Services
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: OT
+      label: ICS/OT Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-5-1-packetfence-zero-trust:
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/neteng/CH_NENG05_PacketFence_NAC/01_NAC_and_Zero_Trust_with_PacketFence/
+    skills_earned:
+    - id: NET-005
+      name: Ethernet Fundamentals
+      weight: 0.4
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.3
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NET-005
+      name: Ethernet Fundamentals
+      weight: 0.4
+      category: Core Networking
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.3
+      category: Core Networking
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.2
+      category: Network Analysis
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-6-1-openiam-identity-integration:
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/neteng/CH_NENG06_OpenIAM_Network_Integration/01_Identity_Integration_with_OpenIAM/
+    skills_earned:
+    - id: WIN-002
+      name: Local Users and Groups
+      weight: 0.4
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.3
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: WIN-002
+      name: Local Users and Groups
+      weight: 0.4
+      category: Windows Administration
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.3
+      category: Network Analysis
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.2
+      category: Cloud Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: CLD
+      label: Cloud Security
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-7-1-napalm-network-automation:
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/neteng/CH_NENG07_NAPALM_Automation/01_Network_Automation_with_NAPALM/
+    skills_earned:
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.4
+    - id: NET-026
+      name: NTP
+      weight: 0.3
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.2
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.1
+    competencies_proven:
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.4
+      category: IP and Routing
+    - id: NET-026
+      name: NTP
+      weight: 0.3
+      category: Network Services
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.2
+      category: Network Analysis
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.1
+      category: DevSecOps
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-8-1-openvswitch-mininet:
+    track: Network Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/neteng/CH_NENG08_Open_vSwitch_Mininet/01_Open_vSwitch_and_Mininet/
+    skills_earned:
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.4
+    - id: NET-009
+      name: Trunking
+      weight: 0.3
+    - id: NET-004
+      name: Network Topologies
+      weight: 0.2
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.1
+    competencies_proven:
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.4
+      category: Core Networking
+    - id: NET-009
+      name: Trunking
+      weight: 0.3
+      category: Core Networking
+    - id: NET-004
+      name: Network Topologies
+      weight: 0.2
+      category: Core Networking
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.1
+      category: IP and Routing
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-9-1-network-engineering-capstone:
+    track: Network Engineering
+    difficulty: advanced
+    expected_duration_minutes: 150
+    workbook: wiki/range/neteng/CH_NENG09_Network_Engineering_Capstone/01_Network_Engineering_Capstone/
+    skills_earned:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.2
+    - id: OT-012
+      name: Network Segmentation
+      weight: 0.1
+    competencies_proven:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+      category: Network Analysis
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.2
+      category: Core Networking
+    - id: OT-012
+      name: Network Segmentation
+      weight: 0.1
+      category: OT Security
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: OT
+      label: ICS/OT Security
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   network-0-1-ping-basics:
     track: Network
     difficulty: beginner
@@ -4895,6 +6960,173 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  network-0-4-dmarc-policy-alignment:
+    track: Network
+    difficulty: beginner
+    expected_duration_minutes: 35
+    workbook: wiki/range/netfor/CH_NET00B_DMARC_and_Alignment/01_DMARC_and_Alignment/
+    skills_earned:
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.4
+    - id: NET-024
+      name: SMTP
+      weight: 0.3
+    - id: NET-035
+      name: Log Correlation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.4
+      category: Network Services
+    - id: NET-024
+      name: SMTP
+      weight: 0.3
+      category: Network Services
+    - id: NET-035
+      name: Log Correlation
+      weight: 0.2
+      category: Network Analysis
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  network-0-5-dkim-signature-verification:
+    track: Network
+    difficulty: beginner
+    expected_duration_minutes: 40
+    workbook: wiki/range/netfor/CH_NET00C_DKIM_Signature_Verification/01_DKIM_Signature_Verification/
+    skills_earned:
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.4
+    - id: NET-024
+      name: SMTP
+      weight: 0.3
+    - id: FOR-006
+      name: File Artifact Analysis
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.4
+      category: Network Services
+    - id: NET-024
+      name: SMTP
+      weight: 0.3
+      category: Network Services
+    - id: FOR-006
+      name: File Artifact Analysis
+      weight: 0.2
+      category: Disk Forensics
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: FOR
+      label: Digital Forensics
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  network-0-6-dnssec-chain-of-trust:
+    track: Network
+    difficulty: intermediate
+    expected_duration_minutes: 45
+    workbook: wiki/range/netfor/CH_NET00D_DNSSEC_Chain_of_Trust/01_DNSSEC_Chain_of_Trust/
+    skills_earned:
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.4
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.3
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.4
+      category: Network Services
+    - id: NET-033
+      name: Network Troubleshooting
+      weight: 0.3
+      category: Network Analysis
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.2
+      category: Network Analysis
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   network-1-1-packet-capture-analysis:
     track: Network
     difficulty: intermediate
@@ -6045,6 +8277,402 @@ labs:
         moderation are still required before independent validation.
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  ntn-1-2-housekeeping-integrity:
+    track: Space
+    difficulty: beginner
+    expected_duration_minutes: 45
+    workbook: wiki/range/space/CH_NTN02_Housekeeping_Integrity/01_Housekeeping_Integrity/
+    skills_earned:
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.4
+    - id: NTN-002
+      name: Spacecraft Subsystem Recognition
+      weight: 0.3
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.2
+    - id: FOR-001
+      name: Evidence Handling
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.4
+      category: Spacecraft Operations
+    - id: NTN-002
+      name: Spacecraft Subsystem Recognition
+      weight: 0.3
+      category: Spacecraft Operations
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.2
+      category: Ground-Segment Command Security
+    - id: FOR-001
+      name: Evidence Handling
+      weight: 0.1
+      category: Disk Forensics
+    knowledge_domains:
+    - id: FOR
+      label: Digital Forensics
+    - id: NTN
+      label: Space Systems Security
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-2-1-ttc-replay:
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/space/CH_NTN03_TT_C_Replay/01_TT_C_Replay/
+    skills_earned:
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.4
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.3
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.2
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.4
+      category: Ground-Segment Command Security
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.3
+      category: Ground-Segment Command Security
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.2
+      category: Ground-Segment Command Security
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: NTN
+      label: Space Systems Security
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-2-2-ground-segment-authorisation:
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/space/CH_NTN04_Ground_Segment_Authorisation/01_Ground_Segment_Authorisation/
+    skills_earned:
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.4
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.3
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.4
+      category: Ground-Segment Command Security
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.3
+      category: Ground-Segment Command Security
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.2
+      category: Active Directory
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NTN
+      label: Space Systems Security
+    - id: PROF
+      label: Professional Skills
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-3-1-ntn-access-handover:
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/space/CH_NTN05_NTN_Access_Handover/01_NTN_Access_Handover/
+    skills_earned:
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.4
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.4
+      category: Ground-Segment Command Security
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.3
+      category: IP and Routing
+    - id: NET-021
+      name: DNS Fundamentals
+      weight: 0.2
+      category: Network Services
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: NTN
+      label: Space Systems Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-3-2-payload-data-boundary:
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/space/CH_NTN06_Payload_Data_Boundary/01_Payload_Data_Boundary/
+    skills_earned:
+    - id: NTN-002
+      name: Spacecraft Subsystem Recognition
+      weight: 0.4
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.3
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-002
+      name: Spacecraft Subsystem Recognition
+      weight: 0.4
+      category: Spacecraft Operations
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.3
+      category: Ground-Segment Command Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NTN
+      label: Space Systems Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-4-1-mission-resilience-case:
+    track: Space
+    difficulty: advanced
+    expected_duration_minutes: 120
+    workbook: wiki/range/space/CH_NTN07_Mission_Resilience_Case/01_Mission_Resilience_Case/
+    skills_earned:
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.4
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.3
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.2
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-001
+      name: Telemetry Triage
+      weight: 0.4
+      category: Spacecraft Operations
+    - id: NTN-003
+      name: Ground Command Interface Security
+      weight: 0.3
+      category: Ground-Segment Command Security
+    - id: NTN-004
+      name: Command Authentication and Replay Protection
+      weight: 0.2
+      category: Ground-Segment Command Security
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: NTN
+      label: Space Systems Security
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-4-2-constellation-and-supply-chain:
+    track: Space
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/space/CH_NTN08_Constellation_and_Supply_Chain/01_Constellation_and_Supply_Chain/
+    skills_earned:
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.4
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.3
+    - id: APP-021
+      name: SBOM and Artifact Signing
+      weight: 0.2
+    - id: APP-022
+      name: Supply Chain Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: NTN-005
+      name: Ground-Segment Segmentation
+      weight: 0.4
+      category: Ground-Segment Command Security
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.3
+      category: DevSecOps
+    - id: APP-021
+      name: SBOM and Artifact Signing
+      weight: 0.2
+      category: Software Supply Chain
+    - id: APP-022
+      name: Supply Chain Risk Assessment
+      weight: 0.1
+      category: Software Supply Chain
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: NTN
+      label: Space Systems Security
+    practice_axes:
+    - Network systems
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   osint-1-1-public-footprint:
     track: OSINT
     difficulty: beginner
@@ -6842,6 +9470,967 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  platform-1-1-docker-container-security:
+    track: Platform Engineering
+    difficulty: beginner
+    expected_duration_minutes: 75
+    workbook: wiki/range/platform/CH_PLAT01_Docker_Containers/01_Docker_and_Container_Security/
+    skills_earned:
+    - id: APP-015
+      name: Container Hardening
+      weight: 0.4
+    - id: APP-016
+      name: Image Provenance and Pinning
+      weight: 0.3
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.2
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.1
+    competencies_proven:
+    - id: APP-015
+      name: Container Hardening
+      weight: 0.4
+      category: Container Security
+    - id: APP-016
+      name: Image Provenance and Pinning
+      weight: 0.3
+      category: Container Security
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.2
+      category: Container Security
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.1
+      category: Linux Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: LIN
+      label: Linux
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-2-1-kubernetes-hardening:
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/platform/CH_PLAT02_Kubernetes_Hardening/01_Kubernetes_Hardening/
+    skills_earned:
+    - id: APP-018
+      name: Kubernetes RBAC
+      weight: 0.4
+    - id: APP-019
+      name: Service Accounts and Secrets
+      weight: 0.3
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.2
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.1
+    competencies_proven:
+    - id: APP-018
+      name: Kubernetes RBAC
+      weight: 0.4
+      category: Kubernetes Security
+    - id: APP-019
+      name: Service Accounts and Secrets
+      weight: 0.3
+      category: Kubernetes Security
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.2
+      category: Kubernetes Security
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.1
+      category: Cloud Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: CLD
+      label: Cloud Security
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-3-1-cicd-pipeline-security:
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/platform/CH_PLAT03_GitHub_Actions_CI/01_CI_CD_Pipeline_Security/
+    skills_earned:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+    - id: APP-013
+      name: Secret and Dependency Scanning
+      weight: 0.3
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+      category: DevSecOps
+    - id: APP-013
+      name: Secret and Dependency Scanning
+      weight: 0.3
+      category: DevSecOps
+    - id: APP-014
+      name: Build Artifact Provenance
+      weight: 0.2
+      category: DevSecOps
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-4-1-terraform-iac-security:
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/platform/CH_PLAT04_Terraform_IaC/01_Terraform_and_IaC_Security/
+    skills_earned:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+    - id: APP-013
+      name: Secret and Dependency Scanning
+      weight: 0.3
+    - id: CLD-005
+      name: Azure Security Controls
+      weight: 0.2
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.1
+    competencies_proven:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+      category: DevSecOps
+    - id: APP-013
+      name: Secret and Dependency Scanning
+      weight: 0.3
+      category: DevSecOps
+    - id: CLD-005
+      name: Azure Security Controls
+      weight: 0.2
+      category: Azure
+    - id: CLD-007
+      name: IAM Fundamentals
+      weight: 0.1
+      category: Cloud Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: CLD
+      label: Cloud Security
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-5-1-ansible-configuration-management:
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/platform/CH_PLAT05_Ansible_Configuration/01_Ansible_and_Configuration_Management/
+    skills_earned:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+    - id: APP-013
+      name: Secret and Dependency Scanning
+      weight: 0.3
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.2
+    - id: APP-015
+      name: Container Hardening
+      weight: 0.1
+    competencies_proven:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+      category: DevSecOps
+    - id: APP-013
+      name: Secret and Dependency Scanning
+      weight: 0.3
+      category: DevSecOps
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.2
+      category: Linux Security
+    - id: APP-015
+      name: Container Hardening
+      weight: 0.1
+      category: Container Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: LIN
+      label: Linux
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-6-1-cilium-ebpf-hubble:
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/platform/CH_PLAT06_Cilium_eBPF/01_Cilium_eBPF_and_Hubble/
+    skills_earned:
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.4
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.3
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.2
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+    competencies_proven:
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.4
+      category: Kubernetes Security
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.3
+      category: Container Security
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.2
+      category: Core Networking
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-7-1-calico-network-policy:
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/platform/CH_PLAT07_Calico_Policy/01_Calico_Network_Policy/
+    skills_earned:
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.4
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.3
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.2
+    - id: NET-023
+      name: FTP/SFTP
+      weight: 0.1
+    competencies_proven:
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.4
+      category: Kubernetes Security
+    - id: APP-017
+      name: Container Runtime Isolation
+      weight: 0.3
+      category: Container Security
+    - id: NET-008
+      name: VLAN Concepts
+      weight: 0.2
+      category: Core Networking
+    - id: NET-023
+      name: FTP/SFTP
+      weight: 0.1
+      category: Network Services
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: NET
+      label: Networking
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-8-1-istio-service-mesh:
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/platform/CH_PLAT08_Istio_Service_Mesh/01_Istio_Service_Mesh/
+    skills_earned:
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.4
+    - id: APP-018
+      name: Kubernetes RBAC
+      weight: 0.3
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.2
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.1
+    competencies_proven:
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.4
+      category: Kubernetes Security
+    - id: APP-018
+      name: Kubernetes RBAC
+      weight: 0.3
+      category: Kubernetes Security
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.2
+      category: Web Security
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.1
+      category: IP and Routing
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: NET
+      label: Networking
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-9-1-platform-engineering-capstone:
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 150
+    workbook: wiki/range/platform/CH_PLAT09_Platform_Capstone/01_Platform_Engineering_Capstone/
+    skills_earned:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+    - id: APP-015
+      name: Container Hardening
+      weight: 0.3
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.2
+    - id: PROF-010
+      name: Report Writing
+      weight: 0.1
+    competencies_proven:
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.4
+      category: DevSecOps
+    - id: APP-015
+      name: Container Hardening
+      weight: 0.3
+      category: Container Security
+    - id: APP-020
+      name: Network Policy and Admission Control
+      weight: 0.2
+      category: Kubernetes Security
+    - id: PROF-010
+      name: Report Writing
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-1-1-telemetry-foundations:
+    track: Security Operations
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/soc/CH_SOC01_Telemetry_Foundations/01_Telemetry_Foundations/
+    skills_earned:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+    - id: NET-026
+      name: NTP
+      weight: 0.3
+    - id: SIEM-001
+      name: Log Ingestion
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+      category: SOC Operations
+    - id: NET-026
+      name: NTP
+      weight: 0.3
+      category: Network Services
+    - id: SIEM-001
+      name: Log Ingestion
+      weight: 0.2
+      category: SIEM
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    - id: SOC
+      label: SIEM and SOC Operations
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-2-1-network-detection-suricata:
+    track: Security Operations
+    difficulty: beginner
+    expected_duration_minutes: 75
+    workbook: wiki/range/soc/CH_SOC02_Suricata_Detection/01_Network_Detection_with_Suricata/
+    skills_earned:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.3
+    - id: TH-008
+      name: Detection Rule Development
+      weight: 0.2
+    - id: SIEM-006
+      name: Detection Engineering
+      weight: 0.1
+    competencies_proven:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+      category: SOC Operations
+    - id: NET-031
+      name: Protocol Identification
+      weight: 0.3
+      category: Network Analysis
+    - id: TH-008
+      name: Detection Rule Development
+      weight: 0.2
+      category: Detection
+    - id: SIEM-006
+      name: Detection Engineering
+      weight: 0.1
+      category: SIEM
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-3-1-network-metadata-zeek:
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/soc/CH_SOC03_Zeek_Hunting/01_Network_Metadata_and_Hunting/
+    skills_earned:
+    - id: NET-035
+      name: Log Correlation
+      weight: 0.4
+    - id: NET-029
+      name: Wireshark Navigation
+      weight: 0.3
+    - id: NET-030
+      name: Packet Capture Analysis
+      weight: 0.2
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+    competencies_proven:
+    - id: NET-035
+      name: Log Correlation
+      weight: 0.4
+      category: Network Analysis
+    - id: NET-029
+      name: Wireshark Navigation
+      weight: 0.3
+      category: Network Analysis
+    - id: NET-030
+      name: Packet Capture Analysis
+      weight: 0.2
+      category: Network Analysis
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+      category: Hunting
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-4-1-endpoint-detection-wazuh:
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/soc/CH_SOC04_Wazuh_Endpoint_Detection/01_Endpoint_Detection_with_Wazuh/
+    skills_earned:
+    - id: LIN-022
+      name: Audit Logging
+      weight: 0.4
+    - id: WIN-017
+      name: Security Logging
+      weight: 0.3
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.2
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+    competencies_proven:
+    - id: LIN-022
+      name: Audit Logging
+      weight: 0.4
+      category: Linux Security
+    - id: WIN-017
+      name: Security Logging
+      weight: 0.3
+      category: Windows Security
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.2
+      category: SOC Operations
+    - id: TH-003
+      name: Investigative Queries
+      weight: 0.1
+      category: Hunting
+    knowledge_domains:
+    - id: LIN
+      label: Linux
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: TH
+      label: Threat Hunting
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-5-1-alert-triage-case-management:
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/soc/CH_SOC05_Alert_Triage_Cases/01_Alert_Triage_and_Case_Management/
+    skills_earned:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+    - id: SOC-002
+      name: Case Management
+      weight: 0.3
+    - id: SOC-003
+      name: Escalation Procedures
+      weight: 0.2
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+    competencies_proven:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+      category: SOC Operations
+    - id: SOC-002
+      name: Case Management
+      weight: 0.3
+      category: SOC Operations
+    - id: SOC-003
+      name: Escalation Procedures
+      weight: 0.2
+      category: SOC Operations
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: SOC
+      label: SIEM and SOC Operations
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-6-1-detection-as-code:
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/soc/CH_SOC06_Detection_As_Code/01_Detection_as_Code/
+    skills_earned:
+    - id: SIEM-006
+      name: Detection Engineering
+      weight: 0.4
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.3
+    - id: TH-008
+      name: Detection Rule Development
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: SIEM-006
+      name: Detection Engineering
+      weight: 0.4
+      category: SIEM
+    - id: APP-012
+      name: Secure CI/CD Pipelines
+      weight: 0.3
+      category: DevSecOps
+    - id: TH-008
+      name: Detection Rule Development
+      weight: 0.2
+      category: Detection
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-7-1-host-defense-fail2ban:
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/soc/CH_SOC07_Fail2Ban_Host_Defense/01_Host_Defense_with_Fail2Ban/
+    skills_earned:
+    - id: LIN-021
+      name: SSH Security
+      weight: 0.4
+    - id: LIN-023
+      name: Firewall Administration
+      weight: 0.3
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: LIN-021
+      name: SSH Security
+      weight: 0.4
+      category: Linux Security
+    - id: LIN-023
+      name: Firewall Administration
+      weight: 0.3
+      category: Linux Security
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.2
+      category: SOC Operations
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: LIN
+      label: Linux
+    - id: PROF
+      label: Professional Skills
+    - id: SOC
+      label: SIEM and SOC Operations
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-8-1-security-onion-capstone:
+    track: Security Operations
+    difficulty: advanced
+    expected_duration_minutes: 150
+    workbook: wiki/range/soc/CH_SOC08_Security_Onion_Capstone/01_SOC_Capstone/
+    skills_earned:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+    - id: SOC-002
+      name: Case Management
+      weight: 0.3
+    - id: TH-005
+      name: TTP Analysis
+      weight: 0.2
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.1
+    competencies_proven:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+      category: SOC Operations
+    - id: SOC-002
+      name: Case Management
+      weight: 0.3
+      category: SOC Operations
+    - id: TH-005
+      name: TTP Analysis
+      weight: 0.2
+      category: Hunting
+    - id: IR-001
+      name: Incident Lifecycle
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: TH
+      label: Threat Hunting
+    practice_axes:
+    - Incident and forensics
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   software-security-1-1-hidden-export-route:
     track: Software Security
     difficulty: beginner
@@ -7170,6 +10759,448 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  vm-1-1-asset-inventory-and-exposure:
+    track: Vulnerability Management
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/vm/CH_VM01_Asset_Inventory_Exposure/01_Asset_Inventory_and_Exposure/
+    skills_earned:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: NET-032
+      name: Traffic Baseline Analysis
+      weight: 0.1
+    competencies_proven:
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.4
+      category: Network Analysis
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.3
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: NET-032
+      name: Traffic Baseline Analysis
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-2-1-openvas-authenticated-scanning:
+    track: Vulnerability Management
+    difficulty: beginner
+    expected_duration_minutes: 75
+    workbook: wiki/range/vm/CH_VM02_OpenVAS_Authenticated_Scanning/01_Authenticated_Scanning/
+    skills_earned:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.3
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+      category: Professional Practice
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.3
+      category: Network Analysis
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.2
+      category: Linux Security
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: LIN
+      label: Linux
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-3-1-nessus-concepts-web-scanning:
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/vm/CH_VM03_Nessus_Nikto_ZAP/01_Nessus_and_Web_Scanning/
+    skills_earned:
+    - id: WEB-017
+      name: Directory Traversal
+      weight: 0.4
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: NET-022
+      name: HTTP/HTTPS
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-017
+      name: Directory Traversal
+      weight: 0.4
+      category: Web Vulnerabilities
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.3
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: NET-022
+      name: HTTP/HTTPS
+      weight: 0.1
+      category: Network Services
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-4-1-risk-scoring-and-prioritisation:
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/vm/CH_VM04_Risk_Scoring_Prioritisation/01_Risk_Scoring_and_Prioritisation/
+    skills_earned:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: PROF-009
+      name: Executive Communication
+      weight: 0.1
+    competencies_proven:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.3
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-009
+      name: Executive Communication
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-5-1-patch-validation:
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/vm/CH_VM05_Patch_Validation/01_Patch_Validation/
+    skills_earned:
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.4
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: IR-006
+      name: Recovery Procedures
+      weight: 0.1
+    competencies_proven:
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.4
+      category: Linux Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.3
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: IR-006
+      name: Recovery Procedures
+      weight: 0.1
+      category: Response Process
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: LIN
+      label: Linux
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-6-1-exceptions-and-remediation-workflow:
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/vm/CH_VM06_Exceptions_Remediation/01_Exceptions_and_Remediation/
+    skills_earned:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+    - id: PROF-008
+      name: Ethical Decision Making
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: PROF-009
+      name: Executive Communication
+      weight: 0.1
+    competencies_proven:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-008
+      name: Ethical Decision Making
+      weight: 0.3
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-009
+      name: Executive Communication
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-7-1-host-hardening-with-lynis:
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/vm/CH_VM07_Lynis_Host_Hardening/01_Host_Hardening_with_Lynis/
+    skills_earned:
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.4
+    - id: LIN-021
+      name: SSH Security
+      weight: 0.3
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: LIN-019
+      name: Linux Hardening
+      weight: 0.4
+      category: Linux Security
+    - id: LIN-021
+      name: SSH Security
+      weight: 0.3
+      category: Linux Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: LIN
+      label: Linux
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-8-1-vulnerability-management-capstone:
+    track: Vulnerability Management
+    difficulty: advanced
+    expected_duration_minutes: 120
+    workbook: wiki/range/vm/CH_VM08_VM_Capstone/01_Vulnerability_Management_Capstone/
+    skills_earned:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+    - id: PROF-009
+      name: Executive Communication
+      weight: 0.3
+    - id: PROF-010
+      name: Report Writing
+      weight: 0.2
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-009
+      name: Executive Communication
+      weight: 0.3
+      category: Professional Practice
+    - id: PROF-010
+      name: Report Writing
+      weight: 0.2
+      category: Professional Practice
+    - id: NET-034
+      name: Network Documentation
+      weight: 0.1
+      category: Network Analysis
+    knowledge_domains:
+    - id: NET
+      label: Networking
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Network systems
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   web-1-1-basic-directory-enumeration:
     track: Web
     difficulty: beginner
@@ -8232,6 +12263,572 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-08'
+  web-12-1-basket-object-authorization:
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/webpt/CH_API01_API1_Basket_Object_Authorization/01_API1_Basket_Object_Authorization/
+    skills_earned:
+    - id: APP-002
+      name: Object-Level Authorization
+      weight: 0.4
+    - id: WEB-008
+      name: Authorization Concepts
+      weight: 0.3
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-002
+      name: Object-Level Authorization
+      weight: 0.4
+      category: API Security
+    - id: WEB-008
+      name: Authorization Concepts
+      weight: 0.3
+      category: Web Security
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.2
+      category: Web Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-10-unsafe-upstream-consumption:
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 75
+    workbook: wiki/range/webpt/CH_API10_API10_Unsafe_Upstream_Consumption/01_API10_Unsafe_Upstream_Consumption/
+    skills_earned:
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.4
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.3
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.2
+    - id: APP-022
+      name: Supply Chain Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.4
+      category: API Security
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.3
+      category: Web Security
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.2
+      category: Web Security
+    - id: APP-022
+      name: Supply Chain Risk Assessment
+      weight: 0.1
+      category: Software Supply Chain
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-2-token-claims-session-trust:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/webpt/CH_API02_API2_Token_Claims_and_Session_Trust/01_API2_Token_Claims_and_Session_Trust/
+    skills_earned:
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.4
+    - id: APP-011
+      name: Token Revocation and Session Binding
+      weight: 0.3
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.2
+    - id: WEB-010
+      name: Session Security
+      weight: 0.1
+    competencies_proven:
+    - id: APP-008
+      name: JWT Validation
+      weight: 0.4
+      category: Token and Identity Security
+    - id: APP-011
+      name: Token Revocation and Session Binding
+      weight: 0.3
+      category: Token and Identity Security
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.2
+      category: Web Security
+    - id: WEB-010
+      name: Session Security
+      weight: 0.1
+      category: Web Security
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-3-mass-assignment-property-exposure:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/webpt/CH_API03_API3_Mass_Assignment/01_API3_Mass_Assignment/
+    skills_earned:
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.4
+    - id: WEB-008
+      name: Authorization Concepts
+      weight: 0.3
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.4
+      category: API Security
+    - id: WEB-008
+      name: Authorization Concepts
+      weight: 0.3
+      category: Web Security
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+      category: Web Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-4-pagination-and-rate-limit-behaviour:
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 45
+    workbook: wiki/range/webpt/CH_API04_API4_Pagination_and_Rate_Limits/01_API4_Pagination_and_Rate_Limits/
+    skills_earned:
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.4
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.3
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+    competencies_proven:
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.4
+      category: API Security
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.3
+      category: Web Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-5-function-level-authorization-admin-route:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/webpt/CH_API05_API5_Function_Level_Authorization/01_API5_Function_Level_Authorization/
+    skills_earned:
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.4
+    - id: WEB-008
+      name: Authorization Concepts
+      weight: 0.3
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.4
+      category: API Security
+    - id: WEB-008
+      name: Authorization Concepts
+      weight: 0.3
+      category: Web Security
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.2
+      category: Web Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-6-sensitive-flow-abuse-review:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/webpt/CH_API06_API6_Sensitive_Flow_Abuse/01_API6_Sensitive_Flow_Abuse/
+    skills_earned:
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.4
+    - id: WEB-010
+      name: Session Security
+      weight: 0.3
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.2
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-007
+      name: Authentication Security
+      weight: 0.4
+      category: Web Security
+    - id: WEB-010
+      name: Session Security
+      weight: 0.3
+      category: Web Security
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.2
+      category: API Security
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.1
+      category: SOC Operations
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-7-ssrf-outbound-fetch-design:
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 90
+    workbook: wiki/range/webpt/CH_API07_API7_SSRF/01_API7_SSRF/
+    skills_earned:
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.4
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.3
+    - id: CLD-005
+      name: Azure Security Controls
+      weight: 0.2
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.4
+      category: Web Security
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.3
+      category: API Security
+    - id: CLD-005
+      name: Azure Security Controls
+      weight: 0.2
+      category: Azure
+    - id: NET-015
+      name: Routing Concepts
+      weight: 0.1
+      category: IP and Routing
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: CLD
+      label: Cloud Security
+    - id: NET
+      label: Networking
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-8-api-misconfiguration-review:
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 45
+    workbook: wiki/range/webpt/CH_API08_API8_API_Misconfiguration/01_API8_API_Misconfiguration/
+    skills_earned:
+    - id: APP-001
+      name: API Inventory and Documentation
+      weight: 0.4
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.3
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: APP-001
+      name: API Inventory and Documentation
+      weight: 0.4
+      category: API Security
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.3
+      category: Web Security
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.2
+      category: Web Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-9-api-inventory-and-deprecation:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    workbook: wiki/range/webpt/CH_API09_API9_API_Inventory_and_Deprecation/01_API9_API_Inventory_and_Deprecation/
+    skills_earned:
+    - id: APP-001
+      name: API Inventory and Documentation
+      weight: 0.4
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.3
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+    competencies_proven:
+    - id: APP-001
+      name: API Inventory and Documentation
+      weight: 0.4
+      category: API Security
+    - id: APP-003
+      name: Function-Level Authorization
+      weight: 0.3
+      category: API Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   web-2-1-basic-sql-injection-get:
     track: Web
     difficulty: beginner

@@ -1,0 +1,92 @@
+{
+  "defensive_takeaway": "Versioned, tested, reviewed detections keep a SOC consistent; untracked rule edits are supply-chain risk.",
+  "endpoints": {
+    "/pipeline/repo": {
+      "endpoint": "/pipeline/repo",
+      "lab_id": "soc-6-1-detection-as-code",
+      "marker": "falsepositives",
+      "objective": "Treat detections as reviewed code: test positive/negative cases, require review, and deploy only passing rules.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "falsepositives",
+          "observation": "Bad rule lacks `falsepositives` and negative test",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix adds both",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "deploy records sha256 of rule.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/pipeline/run": {
+      "endpoint": "/pipeline/run",
+      "lab_id": "soc-6-1-detection-as-code",
+      "marker": "falsepositives",
+      "objective": "Treat detections as reviewed code: test positive/negative cases, require review, and deploy only passing rules.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "falsepositives",
+          "observation": "Bad rule lacks `falsepositives` and negative test",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix adds both",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "deploy records sha256 of rule.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` (`/pipeline/run`, `/pipeline/repo`; local JSON fixture, no live GitHub org).",
+  "lab_id": "soc-6-1-detection-as-code",
+  "objective": "Treat detections as reviewed code: test positive/negative cases, require review, and deploy only passing rules.",
+  "proof": "falsepositives",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "falsepositives",
+      "observation": "Bad rule lacks `falsepositives` and negative test",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix adds both",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "deploy records sha256 of rule.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "A local CI fixture validates Sigma rules and deploys them to a mock SIEM only when the pull request passes tests and review. Break the pipeline's review gate in a branch fixture, show the rejection, and repair the rule plus test.",
+  "tasks": "(1) Inspect rule tests and review policy; (2) Submit a failing rule and record rejection reason; (3) Fix rule and add benign test; (4) Show passing deploy to mock SIEM with version/hash.",
+  "title": "Detection as Code"
+}

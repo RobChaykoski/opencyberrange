@@ -1,0 +1,250 @@
+{
+  "defensive_takeaway": "Alert on account creation followed by privileged logon from an unexpected host, restrict local administrator rights, and review new service accounts within one business day. Event IDs prove the sequence, not the actor's intent.",
+  "endpoints": {
+    "/datasets/windows-security.jsonl": [
+      {
+        "marker": "svc-backup2",
+        "note": "synthetic case marker"
+      },
+      {
+        "@timestamp": "2026-11-16T09:00:01Z",
+        "event": {
+          "action": "logon",
+          "category": [
+            "authentication"
+          ],
+          "code": "4624",
+          "outcome": "success"
+        },
+        "logon": {
+          "id": "0x3e7",
+          "type": 3
+        },
+        "source": {
+          "ip": "10.20.0.15"
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "WS-01",
+          "event_id": 4624
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:01:12Z",
+        "event": {
+          "action": "logon",
+          "category": [
+            "authentication"
+          ],
+          "code": "4625",
+          "outcome": "failure"
+        },
+        "logon": {
+          "status": "0xc000006d",
+          "type": 3
+        },
+        "source": {
+          "ip": "10.20.0.44"
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "svc_backup"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "WS-01",
+          "event_id": 4625
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:01:20Z",
+        "event": {
+          "action": "logon",
+          "category": [
+            "authentication"
+          ],
+          "code": "4625",
+          "outcome": "failure"
+        },
+        "logon": {
+          "status": "0xc000006d",
+          "type": 3
+        },
+        "source": {
+          "ip": "10.20.0.44"
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "svc_backup"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "WS-01",
+          "event_id": 4625
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:01:29Z",
+        "event": {
+          "action": "logon",
+          "category": [
+            "authentication"
+          ],
+          "code": "4625",
+          "outcome": "failure"
+        },
+        "logon": {
+          "status": "0xc000006d",
+          "type": 3
+        },
+        "source": {
+          "ip": "10.20.0.44"
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "svc_backup"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "WS-01",
+          "event_id": 4625
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:02:10Z",
+        "event": {
+          "action": "process_start",
+          "category": [
+            "process"
+          ],
+          "code": "4688",
+          "outcome": "success"
+        },
+        "process": {
+          "command_line": "powershell.exe -NoP -NonI -EncodedCommand SQBFAFgAIAAoAE4AZQB3AC0ATwBiAGoAZQBjAHQAIABOAGUAdAAuAFcAZQBiAEMAbABpAGUAbgB0ACkA",
+          "name": "powershell.exe",
+          "parent": {
+            "command_line": "C:\\Windows\\explorer.exe",
+            "name": "explorer.exe"
+          }
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "WS-01",
+          "event_id": 4688
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:02:14Z",
+        "event": {
+          "action": "user_created",
+          "category": [
+            "iam"
+          ],
+          "code": "4720",
+          "outcome": "success"
+        },
+        "target": {
+          "user": {
+            "domain": "LAB",
+            "name": "svc_shadow"
+          }
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "DC-01",
+          "event_id": 4720
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:03:02Z",
+        "event": {
+          "action": "special_privileges",
+          "category": [
+            "iam"
+          ],
+          "code": "4672",
+          "outcome": "success"
+        },
+        "privileges": [
+          "SeDebugPrivilege",
+          "SeImpersonatePrivilege"
+        ],
+        "user": {
+          "domain": "LAB",
+          "name": "svc_shadow"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "DC-01",
+          "event_id": 4672
+        }
+      },
+      {
+        "@timestamp": "2026-11-16T09:04:00Z",
+        "event": {
+          "action": "logoff",
+          "category": [
+            "authentication"
+          ],
+          "code": "4634",
+          "outcome": "success"
+        },
+        "user": {
+          "domain": "LAB",
+          "name": "analyst"
+        },
+        "winlog": {
+          "channel": "Security",
+          "computer": "WS-01",
+          "event_id": 4634
+        }
+      }
+    ]
+  },
+  "environment": "`sensor:8080` serves `/datasets/windows-security.jsonl` (fields: `EventID`, `TimeCreated`, `TargetUserName`, `SubjectUserName`, `IpAddress`, `LogonType`, `NewProcessName`, `Computer`). Tools: `python3`, `curl`, `jq`-style Python parsing.",
+  "lab_id": "detection-1-1-windows-event-triage",
+  "objective": "Explain 4624/4625/4688/4720/4672, pivot from the failed-logon cluster to the account and source host, and write a triage note with a decision and confidence.",
+  "proof": "svc-backup2",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "svc-backup2",
+      "observation": "4720 creates `svc-backup2` from `10.20.4.15`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "a 4624 type 3 follows, then 4672 and 4688 showing `C:\\Users\\Public\\upd.exe`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "A benign answer explains why a maintenance script would not use a type-3 logon from a workstation IP.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which event proves persistence?",
+    "what would a false positive look like?",
+    "which control would have blocked the chain?"
+  ],
+  "scenario": "Trailline's helpdesk reports a suspicious new account on a file server. You are given a 20-minute slice of synthetic Windows Security events from `win-file01.lab.example`. Decide whether the account creation is malicious, which host and source initiated it, and what happened next.",
+  "tasks": "1. Count events by Event ID and time bucket; find the first account-creation event (4720).\n2. Trace `SubjectUserName` and `IpAddress` for that creation and the following privileged logon (4672).\n3. Correlate process creation (4688) after the new logon and name the suspicious executable path.\n4. Write a triage note: decision (true positive / benign), confidence, and the two events that prove it.",
+  "title": "Windows Event Log Triage"
+}

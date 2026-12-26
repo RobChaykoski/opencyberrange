@@ -1,0 +1,95 @@
+{
+  "defensive_takeaway": "Identity incidents cross boundaries; containment must invalidate every token and secret, and remediation must fix the governance gap that let the stale entitlement exist.\n\n## Vulnerability Management (`vm`)",
+  "endpoints": {
+    "/audit/grants": {
+      "endpoint": "/audit/grants",
+      "lab_id": "identity-7-1-iam-capstone",
+      "marker": "svc-sync-ops",
+      "objective": "Correlate identity telemetry across the IAM stack, contain an active identity incident, and design governance remediation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Compromised `svc-sync-ops` \u2192 wildcard redirect token replay \u2192 stale `finance.reports:read` used for access",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Containment: revoke refresh tokens, disable account, rotate secrets, remove wildcard redirect, then review entitlements and SoD.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/auth/log": {
+      "endpoint": "/auth/log",
+      "lab_id": "identity-7-1-iam-capstone",
+      "marker": "svc-sync-ops",
+      "objective": "Correlate identity telemetry across the IAM stack, contain an active identity incident, and design governance remediation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Compromised `svc-sync-ops` \u2192 wildcard redirect token replay \u2192 stale `finance.reports:read` used for access",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Containment: revoke refresh tokens, disable account, rotate secrets, remove wildcard redirect, then review entitlements and SoD.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/directory/log": {
+      "endpoint": "/directory/log",
+      "lab_id": "identity-7-1-iam-capstone",
+      "marker": "svc-sync-ops",
+      "objective": "Correlate identity telemetry across the IAM stack, contain an active identity incident, and design governance remediation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Compromised `svc-sync-ops` \u2192 wildcard redirect token replay \u2192 stale `finance.reports:read` used for access",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Containment: revoke refresh tokens, disable account, rotate secrets, remove wildcard redirect, then review entitlements and SoD.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`iam-sim:8080` exposes logs from the previous labs (`/auth/log`, `/directory/log`, `/audit/grants`), read-only.",
+  "lab_id": "identity-7-1-iam-capstone",
+  "objective": "Correlate identity telemetry across the IAM stack, contain an active identity incident, and design governance remediation.",
+  "proof": "svc-sync-ops",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "svc-sync-ops",
+      "observation": "Compromised `svc-sync-ops` \u2192 wildcard redirect token replay \u2192 stale `finance.reports:read` used for access",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Containment: revoke refresh tokens, disable account, rotate secrets, remove wildcard redirect, then review entitlements and SoD.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "A synthetic federated identity incident spans directory, IdP, SaaS application, and access review: a service account is compromised, a token is replayed through a wildcard redirect, and a stale entitlement enables data access. Reconstruct the chain, contain it, and produce an access-review remediation plan.",
+  "tasks": "(1) Build a UTC timeline from sign-in, token, directory, and entitlement events; (2) Identify the initial access and the three controls that failed; (3) Write containment actions in order (revoke sessions, disable account, rotate secret, restrict client); (4) Produce a remediation plan with owners and a verification step.",
+  "title": "IAM Capstone \u2014 Federated Access Incident"
+}

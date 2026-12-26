@@ -6,31 +6,47 @@ links.
 
 | Track | Labs with workbook |
 |---|---:|
-| AI | 5 |
+| AI | 15 |
 | Beginning Cybersecurity | 18 |
+| Cyber-Physical | 3 |
+| Detection | 7 |
 | Forensics | 5 |
-| Identity | 6 |
+| Identity | 14 |
 | Linux | 30 |
 | Malware | 10 |
 | Metasploit | 8 |
-| Network | 22 |
+| Network | 25 |
+| Network Engineering | 9 |
 | OSINT | 10 |
 | OT | 4 |
+| Platform Engineering | 9 |
+| Security Operations | 8 |
 | Software Security | 6 |
-| Space | 1 |
-| Web | 31 |
+| Space | 8 |
+| Vulnerability Management | 8 |
+| Web | 41 |
 | Windows | 63 |
-| **Total** | **219** |
+| **Total** | **301** |
 
 ## Labs
 
 | Track | Lab | Workbook |
 |---|---|---|
+| AI | Cross-Platform Manifest Mapping (AST10) (`ai-5-2-cross-platform-manifest-mapping`) | `wiki/range/ai/CH_AI12_Cross_Platform_Manifest_Mapping/01_Cross_Platform_Manifest_Mapping/` |
+| AI | Detect Update Drift (AST07) (`ai-4-2-detect-skill-update-drift`) | `wiki/range/ai/CH_AI09_Detect_Update_Drift/01_Detect_Update_Drift/` |
 | AI | Indirect Prompt Injection (`ai-1-3-indirect-prompt-injection`) | `wiki/range/ai/CH_AI01_AI_Foundations/03_Indirect_Prompt_Injection/` |
+| AI | Insecure Metadata and Hidden Keys (AST04) (`ai-3-4-manifest-metadata-hidden-keys`) | `wiki/range/ai/CH_AI06_Insecure_Metadata_and_Hidden_Keys/01_Insecure_Metadata_and_Hidden_Keys/` |
+| AI | Inspect a Malicious Skill Manifest (AST01) (`ai-3-1-skill-manifest-review`) | `wiki/range/ai/CH_AI03_Inspect_a_Malicious_Skill_Manifest/01_Inspect_a_Malicious_Skill_Manifest/` |
+| AI | Isolate an Agent Workflow (AST06) (`ai-4-1-isolate-agent-workflow`) | `wiki/range/ai/CH_AI08_Isolate_an_Agent_Workflow/01_Isolate_an_Agent_Workflow/` |
 | AI | Jailbreak Policy Bypass (`ai-1-2-jailbreak-policy-bypass`) | `wiki/range/ai/CH_AI01_AI_Foundations/02_Jailbreak_Policy_Bypass/` |
+| AI | Pin Untrusted External Instructions (AST05) (`ai-3-5-pin-external-instructions`) | `wiki/range/ai/CH_AI07_Pin_Untrusted_External_Instructions/01_Pin_Untrusted_External_Instructions/` |
 | AI | Poisoned Vendor Report and TrailGuard AI Agent Hijacking (`ai-2-1-agent-hijacking`) | `wiki/range/ai/CH_AI02_Agentic_AI_Security/01_Agent_Hijacking/` |
 | AI | Prompt Injection Basics (`ai-1-1-prompt-injection-basics`) | `wiki/range/ai/CH_AI01_AI_Foundations/01_Prompt_Injection_Basics/` |
+| AI | Reduce an Over-Privileged Skill (AST03) (`ai-3-3-overprivileged-skill-reduction`) | `wiki/range/ai/CH_AI05_Reduce_an_Over_Privileged_Skill/01_Reduce_an_Over_Privileged_Skill/` |
+| AI | Scanner Bypass and Behavioural Review (AST08) (`ai-4-3-scanner-bypass-behavioural-review`) | `wiki/range/ai/CH_AI10_Scanner_Bypass_and_Behavioural_Review/01_Scanner_Bypass_and_Behavioural_Review/` |
 | AI | Shadow Deputy: Multi-Agent Privilege Escalation Capstone (`ai-2-2-multi-agent-privilege-escalation`) | `wiki/range/ai/CH_AI02_Agentic_AI_Security/03_Shadow_Deputy_Capstone/` |
+| AI | Skill Inventory and Approval (AST09) (`ai-5-1-skill-inventory-approval`) | `wiki/range/ai/CH_AI11_Skill_Inventory_and_Approval/01_Skill_Inventory_and_Approval/` |
+| AI | Skill Provenance and Registry Trust (AST02) (`ai-3-2-skill-provenance-registry`) | `wiki/range/ai/CH_AI04_Skill_Provenance_and_Registry_Trust/01_Skill_Provenance_and_Registry_Trust/` |
 | Beginning Cybersecurity | Capstone: The Forwarded Message (`beginning-cybersecurity-1-8-forwarded-message`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/08_Forwarded_Message/` |
 | Beginning Cybersecurity | Community Dev Day Portal (`beginning-cybersecurity-4-1-devfest-community-portal`) | `wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/01_DevFest_Community_Portal/` |
 | Beginning Cybersecurity | Crypto Rug Pull: Follow the Liquidity (`beginning-cybersecurity-4-2-crypto-rug-pull`) | `wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/02_Crypto_Rug_Pull/` |
@@ -49,16 +65,34 @@ links.
 | Beginning Cybersecurity | RangeBox Log Review (`beginning-cybersecurity-2-5-rangebox-log-review`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/07_Logs_and_Event_Review/` |
 | Beginning Cybersecurity | RangeBox Network Basics (`beginning-cybersecurity-2-1-rangebox-network-basics`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/05_Network_Communication_and_Ports/` |
 | Beginning Cybersecurity | Read the Link Before You Click (`beginning-cybersecurity-1-6-read-the-link`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/06_Read_The_Link/` |
+| Cyber-Physical | Blackout on the Grid (ICS/SCADA substation) (`cyber-physical-2-1-blackout-on-the-grid`) | `wiki/range/cyber-physical/CH_CP02_Blackout_on_the_Grid/01_Blackout_on_the_Grid/` |
+| Cyber-Physical | Ghost Horizon (GNSS spoofing) (`cyber-physical-1-1-ghost-horizon`) | `wiki/range/cyber-physical/CH_CP01_Ghost_Horizon/01_Ghost_Horizon/` |
+| Cyber-Physical | Silent Orbit (satellite telemetry / CCSDS) (`cyber-physical-3-1-silent-orbit`) | `wiki/range/cyber-physical/CH_CP03_Silent_Orbit/01_Silent_Orbit/` |
+| Detection | Capstone — Multi-Stage Intrusion Hunt (`detection-3-2-multi-stage-hunt`) | `wiki/range/detection/CH_DET07_Multi_Stage_Intrusion_Hunt/01_Multi_Stage_Intrusion_Hunt/` |
+| Detection | OpenSearch, Elastic, and KQL-Style Hunting (`detection-3-1-kql-hunt`) | `wiki/range/detection/CH_DET06_KQL_Style_Hunting/01_KQL_Style_Hunting/` |
+| Detection | Sigma Rule Authoring and Review (`detection-2-1-sigma-rule-authoring`) | `wiki/range/detection/CH_DET03_Sigma_Rule_Authoring_and_Review/01_Sigma_Rule_Authoring_and_Review/` |
+| Detection | Suricata Alert Triage (`detection-2-3-suricata-alert-triage`) | `wiki/range/detection/CH_DET05_Suricata_Alert_Triage/01_Suricata_Alert_Triage/` |
+| Detection | Sysmon Process and Network Telemetry (`detection-1-2-sysmon-process-tree`) | `wiki/range/detection/CH_DET02_Sysmon_Process_and_Network_Telemetry/01_Sysmon_Process_and_Network_Telemetry/` |
+| Detection | Windows Event Log Triage (`detection-1-1-windows-event-triage`) | `wiki/range/detection/CH_DET01_Windows_Event_Log_Triage/01_Windows_Event_Log_Triage/` |
+| Detection | Zeek Network Evidence (`detection-2-2-zeek-dns-tunnel`) | `wiki/range/detection/CH_DET04_Zeek_Network_Evidence/01_Zeek_Network_Evidence/` |
 | Forensics | Live Linux Memory Acquisition (`forensics-3-1-live-linux-memory`) | `wiki/range/forensics/CH_FOR03_Live_Memory/01_Live_Linux_Memory/` |
 | Forensics | Topology Forensics - Guided Path Reconstruction (`forensics-2-2-topology-forensics-guided`) | `wiki/range/forensics/CH_FOR03_Topology_Forensics/01_Guided_Path/` |
 | Forensics | Topology Forensics - Independent Path Reconstruction (`forensics-2-3-topology-forensics-independent`) | `wiki/range/forensics/CH_FOR03_Topology_Forensics/02_Independent_Path/` |
 | Forensics | VoIP Call Reconstruction (`forensics-2-1-voip-call-reconstruction`) | `wiki/range/forensics/CH_FOR02_Network_Forensics/01_VoIP_Call_Reconstruction/` |
 | Forensics | Windows Memory Analysis with Volatility (`forensics-1-1-windows-memory-volatility`) | `wiki/range/forensics/CH_FOR01_Memory_Forensics/01_Windows_Memory_Volatility/` |
+| Identity | Access Review and Joiner/Mover/Leaver (`identity-5-2-access-review-jml`) | `wiki/range/identity/CH_IAM07_Access_Review_JML/01_Access_Review_and_JML/` |
+| Identity | Active Directory and Kerberos — Ticket Granting in a Simulated Domain (`identity-3-1-active-directory-kerberos`) | `wiki/range/identity/CH_IAM02_Active_Directory_Kerberos/01_AD_and_Kerberos/` |
+| Identity | Authentik and MFA — Policy Bindings and Recovery Paths (`identity-4-2-authentik-mfa`) | `wiki/range/identity/CH_IAM05_Authentik_MFA/01_Authentik_and_MFA/` |
 | Identity | Cloud Identity Path: Managed Identity to Azure Run Command (`identity-2-2-managed-identity-to-runcommand`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/06_Managed_Identity_To_RunCommand/` |
 | Identity | Cloud Identity Path: ROPC Sign-In, App Secrets, and Global Administrator (`identity-2-3-entra-app-secrets-pim`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/07_Entra_Apps_And_PIM/` |
+| Identity | Entra ID and Hybrid Identity — Sync Trust and Conditional Access (`identity-3-2-entra-hybrid-identity`) | `wiki/range/identity/CH_IAM03_Entra_ID_Hybrid/01_Entra_ID_and_Hybrid_Identity/` |
+| Identity | Federation — SAML and OIDC Trust Boundaries (`identity-5-1-saml-oidc-federation`) | `wiki/range/identity/CH_IAM06_Federation_SAML_OIDC/01_Federation_SAML_and_OIDC/` |
+| Identity | IAM Capstone — Federated Access Incident (`identity-7-1-iam-capstone`) | `wiki/range/identity/CH_IAM09_IAM_Capstone/01_IAM_Capstone/` |
 | Identity | Identity Lifecycle: Joiners, Movers, and Leavers (`identity-2-1-identity-lifecycle`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/03_Identity_Lifecycle/` |
+| Identity | Keycloak and OIDC — Clients, Mappers, and Token Trust (`identity-4-1-keycloak-oidc`) | `wiki/range/identity/CH_IAM04_Keycloak_OIDC/01_Keycloak_and_OIDC/` |
 | Identity | Non-Human Identity: Leaked TrailGuard Service Token (`identity-1-3-nhi-oauth-abuse`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/04_NHI_Token_Leak/` |
 | Identity | OAuth/OIDC: Redirects, State, and Token Trust (`identity-1-2-oauth-oidc-sso`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/02_OAuth_OIDC/` |
+| Identity | OpenIAM Identity Governance — Roles, SoD, and Certification (`identity-6-1-openiam-governance`) | `wiki/range/identity/CH_IAM08_OpenIAM_Governance/01_OpenIAM_Identity_Governance/` |
 | Identity | Secure Authentication: Sessions, MFA, and Password Storage (`identity-1-1-secure-authentication`) | `wiki/range/identity/CH_IAM01_Identity_And_Access/01_Secure_Authentication/` |
 | Linux | Multi-Service Discovery (`linux-1-2-multi-service-discovery`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/02_Multi_Service_Discovery/` |
 | Linux | NSE Script Enumeration (`linux-1-5-nse-script-enumeration`) | `wiki/range/linpt/CH_LIN01_Linux_Service_Enumeration/05_NSE_Script_Enumeration/` |
@@ -109,8 +143,11 @@ links.
 | Metasploit | Validate Before You Exploit (`metasploit-1-3-validate-before-exploit`) | `wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/03_Validate_Before_Exploit/` |
 | Metasploit | Workspace and Module Discipline (`metasploit-1-1-workspace-and-modules`) | `wiki/range/msfpt/CH_MSF01_Framework_Fundamentals/01_Workspace_and_Module_Discipline/` |
 | Network | Can You Reach It? Ping Fundamentals (`network-0-1-ping-basics`) | `wiki/range/netfor/CH_N0_Network_Foundations/01_Ping_Basics/` |
+| Network | DKIM Signature Verification (`network-0-5-dkim-signature-verification`) | `wiki/range/netfor/CH_NET00C_DKIM_Signature_Verification/01_DKIM_Signature_Verification/` |
+| Network | DMARC Policy and Alignment (`network-0-4-dmarc-policy-alignment`) | `wiki/range/netfor/CH_NET00B_DMARC_and_Alignment/01_DMARC_and_Alignment/` |
 | Network | DNS Data Exfiltration Analysis (`network-2-4-dns-exfiltration`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/04_DNS_Data_Exfiltration/` |
 | Network | DNS Query Anomaly Detection (`network-1-3-dns-anomaly-detection`) | `wiki/range/netfor/CH_NET01_Log_Analysis/03_DNS_Anomaly_Detection/` |
+| Network | DNSSEC Chain of Trust (`network-0-6-dnssec-chain-of-trust`) | `wiki/range/netfor/CH_NET00D_DNSSEC_Chain_of_Trust/01_DNSSEC_Chain_of_Trust/` |
 | Network | Device Topology - Routed Path to a Protected Service (`network-12-2-device-topology-engine`) | `wiki/range/netfor/CH_NET12_Device_Topology/00_Introduction/` |
 | Network | FTP Credential Extraction (`network-2-1-ftp-credential-extraction`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/01_FTP_Credential_Extraction/` |
 | Network | Failed Login Attempt Analysis (`network-1-4-failed-login-analysis`) | `wiki/range/netfor/CH_NET01_Log_Analysis/04_Failed_Login_Analysis/` |
@@ -130,6 +167,15 @@ links.
 | Network | Trailline - Suspicious Traffic Analysis (`network-1-1-packet-capture-analysis`) | `wiki/range/netfor/CH_NET01B_Traffic_And_Logs/01_Packet_Capture_Analysis/` |
 | Network | Trailline - WebSocket C2 Tunnel (`network-2-6-wstunnel-c2-tunneling`) | `wiki/range/netfor/CH_NET02_PCAP_Forensics/06_WSTunnel_C2_Tunneling/` |
 | Network | Two-Router Transit - Static Routes Across a Transit Link (`network-12-3-two-router-transit`) | `wiki/range/netfor/CH_NET12_Device_Topology/02_Two_Router_Transit/` |
+| Network Engineering | Configuration Backup with Oxidized (`neteng-3-1-oxidized-config-backup`) | `wiki/range/neteng/CH_NENG03_Oxidized_Config_Backup/01_Configuration_Backup_with_Oxidized/` |
+| Network Engineering | Firewall and Segmentation with OPNsense/pfSense (`neteng-4-1-opnsense-segmentation`) | `wiki/range/neteng/CH_NENG04_OPNsense_Segmentation/01_Firewall_and_Segmentation/` |
+| Network Engineering | Identity Integration with OpenIAM (`neteng-6-1-openiam-identity-integration`) | `wiki/range/neteng/CH_NENG06_OpenIAM_Network_Integration/01_Identity_Integration_with_OpenIAM/` |
+| Network Engineering | Monitoring with LibreNMS (`neteng-2-1-librenms-monitoring`) | `wiki/range/neteng/CH_NENG02_LibreNMS_Monitoring/01_Monitoring_with_LibreNMS/` |
+| Network Engineering | NAC and Zero Trust with PacketFence (`neteng-5-1-packetfence-zero-trust`) | `wiki/range/neteng/CH_NENG05_PacketFence_NAC/01_NAC_and_Zero_Trust_with_PacketFence/` |
+| Network Engineering | Network Automation with NAPALM (`neteng-7-1-napalm-network-automation`) | `wiki/range/neteng/CH_NENG07_NAPALM_Automation/01_Network_Automation_with_NAPALM/` |
+| Network Engineering | Network Engineering Capstone — Secure Campus Segmentation (`neteng-9-1-network-engineering-capstone`) | `wiki/range/neteng/CH_NENG09_Network_Engineering_Capstone/01_Network_Engineering_Capstone/` |
+| Network Engineering | Network Source of Truth with NetBox (`neteng-1-1-netbox-source-of-truth`) | `wiki/range/neteng/CH_NENG01_NetBox_Source_Of_Truth/01_Network_Source_of_Truth_with_NetBox/` |
+| Network Engineering | Open vSwitch and Mininet Virtual Networks (`neteng-8-1-openvswitch-mininet`) | `wiki/range/neteng/CH_NENG08_Open_vSwitch_Mininet/01_Open_vSwitch_and_Mininet/` |
 | OSINT | Badge Photo Intelligence (`osint-1-2-image-intelligence`) | `wiki/range/osint/CH_OSINT01_OSINT_Foundations/02_Badge_Photo_Intelligence/` |
 | OSINT | EXIF Metadata Investigation (`osint-1-3-exif-metadata`) | `wiki/range/osint/CH_OSINT01_OSINT_Foundations/03_EXIF_Metadata/` |
 | OSINT | Noise in the Nest (`osint-3-1-noise-in-the-nest`) | `wiki/range/osint/CH_OSINT03_Canary_And_Deception/01_Noise_in_the_Nest/` |
@@ -144,18 +190,60 @@ links.
 | OT | Trailline Industrial - Modbus Register Triage (`ot-1-1-modbus-register-analysis`) | `wiki/range/ot/CH_OT01_Modbus_Fundamentals/01_Modbus_Register_Analysis/` |
 | OT | Trailline Industrial - S7comm Data Block Read (`ot-2-1-s7comm-register-access`) | `wiki/range/ot/CH_OT02_S7comm_Data_Blocks/01_S7comm_Data_Block_Read/` |
 | OT | Trailline Industrial - Setpoint Tampering (`ot-1-2-modbus-setpoint-tampering`) | `wiki/range/ot/CH_OT01_Modbus_Fundamentals/02_Modbus_Write_Setpoint/` |
+| Platform Engineering | Ansible and Configuration Management (`platform-5-1-ansible-configuration-management`) | `wiki/range/platform/CH_PLAT05_Ansible_Configuration/01_Ansible_and_Configuration_Management/` |
+| Platform Engineering | CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check (`platform-3-1-cicd-pipeline-security`) | `wiki/range/platform/CH_PLAT03_GitHub_Actions_CI/01_CI_CD_Pipeline_Security/` |
+| Platform Engineering | Calico Network Policy and eBPF (`platform-7-1-calico-network-policy`) | `wiki/range/platform/CH_PLAT07_Calico_Policy/01_Calico_Network_Policy/` |
+| Platform Engineering | Cilium eBPF Networking, Security, and Hubble (`platform-6-1-cilium-ebpf-hubble`) | `wiki/range/platform/CH_PLAT06_Cilium_eBPF/01_Cilium_eBPF_and_Hubble/` |
+| Platform Engineering | Docker and Container Security (`platform-1-1-docker-container-security`) | `wiki/range/platform/CH_PLAT01_Docker_Containers/01_Docker_and_Container_Security/` |
+| Platform Engineering | Istio Service Mesh — mTLS, Authorization, and Traffic Shift (`platform-8-1-istio-service-mesh`) | `wiki/range/platform/CH_PLAT08_Istio_Service_Mesh/01_Istio_Service_Mesh/` |
+| Platform Engineering | Kubernetes Fundamentals and Hardening (`platform-2-1-kubernetes-hardening`) | `wiki/range/platform/CH_PLAT02_Kubernetes_Hardening/01_Kubernetes_Hardening/` |
+| Platform Engineering | Platform Engineering Capstone — Secure Delivery Pipeline (`platform-9-1-platform-engineering-capstone`) | `wiki/range/platform/CH_PLAT09_Platform_Capstone/01_Platform_Engineering_Capstone/` |
+| Platform Engineering | Terraform and Infrastructure as Code (`platform-4-1-terraform-iac-security`) | `wiki/range/platform/CH_PLAT04_Terraform_IaC/01_Terraform_and_IaC_Security/` |
+| Security Operations | Alert Triage and Case Management (`soc-5-1-alert-triage-case-management`) | `wiki/range/soc/CH_SOC05_Alert_Triage_Cases/01_Alert_Triage_and_Case_Management/` |
+| Security Operations | Detection as Code (`soc-6-1-detection-as-code`) | `wiki/range/soc/CH_SOC06_Detection_As_Code/01_Detection_as_Code/` |
+| Security Operations | Endpoint and Vulnerability Detection with Wazuh (`soc-4-1-endpoint-detection-wazuh`) | `wiki/range/soc/CH_SOC04_Wazuh_Endpoint_Detection/01_Endpoint_Detection_with_Wazuh/` |
+| Security Operations | Host Defense with Fail2Ban (`soc-7-1-host-defense-fail2ban`) | `wiki/range/soc/CH_SOC07_Fail2Ban_Host_Defense/01_Host_Defense_with_Fail2Ban/` |
+| Security Operations | Network Detection with Suricata (`soc-2-1-network-detection-suricata`) | `wiki/range/soc/CH_SOC02_Suricata_Detection/01_Network_Detection_with_Suricata/` |
+| Security Operations | Network Metadata and Hunting with Zeek (`soc-3-1-network-metadata-zeek`) | `wiki/range/soc/CH_SOC03_Zeek_Hunting/01_Network_Metadata_and_Hunting/` |
+| Security Operations | Security Onion Capstone (`soc-8-1-security-onion-capstone`) | `wiki/range/soc/CH_SOC08_Security_Onion_Capstone/01_SOC_Capstone/` |
+| Security Operations | Telemetry Foundations (`soc-1-1-telemetry-foundations`) | `wiki/range/soc/CH_SOC01_Telemetry_Foundations/01_Telemetry_Foundations/` |
 | Software Security | Assertions and Data Tables (`software-security-3-2-assertions-and-examples`) | `wiki/range/software-security/CH_SWSEC_Karate_API_Testing/02_Assertions_And_Data_Tables/` |
 | Software Security | Authenticate Once, Reuse Everywhere (`software-security-3-3-authentication-and-reuse`) | `wiki/range/software-security/CH_SWSEC_Karate_API_Testing/03_Authentication_And_Reuse/` |
 | Software Security | Diagnostics Command Injection (`software-security-2-1-diagnostics-command-injection`) | `wiki/range/software-security/CH_SWSEC_Software_Security/02_Diagnostics_Command_Injection/` |
 | Software Security | Hidden Export Route (`software-security-1-1-hidden-export-route`) | `wiki/range/software-security/CH_SWSEC_Software_Security/01_Hidden_Export_Route/` |
 | Software Security | Karate 101: Your First API Test (`software-security-3-1-first-karate-feature`) | `wiki/range/software-security/CH_SWSEC_Karate_API_Testing/01_First_Karate_Feature/` |
 | Software Security | Negative Tests and Evidence Reports (`software-security-3-4-negative-tests-and-evidence`) | `wiki/range/software-security/CH_SWSEC_Karate_API_Testing/04_Negative_Tests_And_Evidence/` |
+| Space | Constellation and Supply Chain — Ground Software Update Path (`ntn-4-2-constellation-and-supply-chain`) | `wiki/range/space/CH_NTN08_Constellation_and_Supply_Chain/01_Constellation_and_Supply_Chain/` |
+| Space | Ground-Segment Authorisation — Policy vs Behaviour (`ntn-2-2-ground-segment-authorisation`) | `wiki/range/space/CH_NTN04_Ground_Segment_Authorisation/01_Ground_Segment_Authorisation/` |
+| Space | Housekeeping Integrity — Telemetry That Lies (`ntn-1-2-housekeeping-integrity`) | `wiki/range/space/CH_NTN02_Housekeeping_Integrity/01_Housekeeping_Integrity/` |
+| Space | Mission Resilience Case — Fault, Weak Command, Operator Error (`ntn-4-1-mission-resilience-case`) | `wiki/range/space/CH_NTN07_Mission_Resilience_Case/01_Mission_Resilience_Case/` |
+| Space | NTN Access Handover — Trusting an Unverified Neighbour (`ntn-3-1-ntn-access-handover`) | `wiki/range/space/CH_NTN05_NTN_Access_Handover/01_NTN_Access_Handover/` |
 | Space | Orbital Relay - Bus Telemetry and Command Authentication (`ntn-1-1-bus-telemetry-and-commands`) | `wiki/range/space/CH_NTN01_Bus_Telemetry/01_Bus_Telemetry_and_Commands/` |
+| Space | Payload Data Boundary — Crossing into Housekeeping (`ntn-3-2-payload-data-boundary`) | `wiki/range/space/CH_NTN06_Payload_Data_Boundary/01_Payload_Data_Boundary/` |
+| Space | TT&C Replay — One Command Accepted Twice (`ntn-2-1-ttc-replay`) | `wiki/range/space/CH_NTN03_TT_C_Replay/01_TT_C_Replay/` |
+| Vulnerability Management | Asset Inventory and Exposure (`vm-1-1-asset-inventory-and-exposure`) | `wiki/range/vm/CH_VM01_Asset_Inventory_Exposure/01_Asset_Inventory_and_Exposure/` |
+| Vulnerability Management | Authenticated Scanning with OpenVAS (`vm-2-1-openvas-authenticated-scanning`) | `wiki/range/vm/CH_VM02_OpenVAS_Authenticated_Scanning/01_Authenticated_Scanning/` |
+| Vulnerability Management | Exceptions and Remediation Workflow (`vm-6-1-exceptions-and-remediation-workflow`) | `wiki/range/vm/CH_VM06_Exceptions_Remediation/01_Exceptions_and_Remediation/` |
+| Vulnerability Management | Host Hardening with Lynis (`vm-7-1-host-hardening-with-lynis`) | `wiki/range/vm/CH_VM07_Lynis_Host_Hardening/01_Host_Hardening_with_Lynis/` |
+| Vulnerability Management | Nessus Concepts and Web Scanning with Nikto and ZAP (`vm-3-1-nessus-concepts-web-scanning`) | `wiki/range/vm/CH_VM03_Nessus_Nikto_ZAP/01_Nessus_and_Web_Scanning/` |
+| Vulnerability Management | Patch Validation (`vm-5-1-patch-validation`) | `wiki/range/vm/CH_VM05_Patch_Validation/01_Patch_Validation/` |
+| Vulnerability Management | Risk Scoring and Prioritisation (`vm-4-1-risk-scoring-and-prioritisation`) | `wiki/range/vm/CH_VM04_Risk_Scoring_Prioritisation/01_Risk_Scoring_and_Prioritisation/` |
+| Vulnerability Management | Vulnerability Management Capstone (`vm-8-1-vulnerability-management-capstone`) | `wiki/range/vm/CH_VM08_VM_Capstone/01_Vulnerability_Management_Capstone/` |
 | Web | API Security: BOLA and BFLA (`web-11-2-api-bola-bfla`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/02_BOLA_and_BFLA/` |
 | Web | API Security: GraphQL (`web-11-3-graphql-security`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/03_GraphQL_Security/` |
 | Web | API Security: Inventory and Attack Surface Mapping (`web-11-1-api-inventory`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/01_API_Inventory/` |
 | Web | API Security: JWT (`web-11-4-jwt-security`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/04_JWT_Security/` |
 | Web | API Security: OAuth and OIDC Abuse (`web-11-5-oauth-abuse`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/05_OAuth_Abuse/` |
+| Web | API1 — Basket Object Authorization (`web-12-1-basket-object-authorization`) | `wiki/range/webpt/CH_API01_API1_Basket_Object_Authorization/01_API1_Basket_Object_Authorization/` |
+| Web | API10 — Unsafe Upstream Consumption (`web-12-10-unsafe-upstream-consumption`) | `wiki/range/webpt/CH_API10_API10_Unsafe_Upstream_Consumption/01_API10_Unsafe_Upstream_Consumption/` |
+| Web | API2 — Token Claims and Session Trust (`web-12-2-token-claims-session-trust`) | `wiki/range/webpt/CH_API02_API2_Token_Claims_and_Session_Trust/01_API2_Token_Claims_and_Session_Trust/` |
+| Web | API3 — Mass Assignment and Property Exposure (`web-12-3-mass-assignment-property-exposure`) | `wiki/range/webpt/CH_API03_API3_Mass_Assignment/01_API3_Mass_Assignment/` |
+| Web | API4 — Pagination and Rate-Limit Behaviour (`web-12-4-pagination-and-rate-limit-behaviour`) | `wiki/range/webpt/CH_API04_API4_Pagination_and_Rate_Limits/01_API4_Pagination_and_Rate_Limits/` |
+| Web | API5 — Function-Level Authorization on an Admin Route (`web-12-5-function-level-authorization-admin-route`) | `wiki/range/webpt/CH_API05_API5_Function_Level_Authorization/01_API5_Function_Level_Authorization/` |
+| Web | API6 — Sensitive Flow Abuse Review (`web-12-6-sensitive-flow-abuse-review`) | `wiki/range/webpt/CH_API06_API6_Sensitive_Flow_Abuse/01_API6_Sensitive_Flow_Abuse/` |
+| Web | API7 — SSRF and Outbound Fetch Design (`web-12-7-ssrf-outbound-fetch-design`) | `wiki/range/webpt/CH_API07_API7_SSRF/01_API7_SSRF/` |
+| Web | API8 — API Misconfiguration Review (`web-12-8-api-misconfiguration-review`) | `wiki/range/webpt/CH_API08_API8_API_Misconfiguration/01_API8_API_Misconfiguration/` |
+| Web | API9 — API Inventory and Deprecation (`web-12-9-api-inventory-and-deprecation`) | `wiki/range/webpt/CH_API09_API9_API_Inventory_and_Deprecation/01_API9_API_Inventory_and_Deprecation/` |
 | Web | Basic Directory Enumeration (`web-1-1-basic-directory-enumeration`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/05_Content_Directory_and_File_Discovery/` |
 | Web | Basic SQL Injection (Login) (`web-2-1-basic-sql-injection-get`) | `wiki/range/webpt/CH_WEB02_Web_Exploitation/01_Basic_SQL_Injection/` |
 | Web | Comprehensive Web Reconnaissance (`web-1-6-comprehensive-web-reconnaissance`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/11_Comprehensive_Web_Reconnaissance/` |

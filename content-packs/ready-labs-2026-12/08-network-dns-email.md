@@ -10,7 +10,7 @@ real domain, mailbox, or credential.
 ## `network-0-4-dmarc-policy-alignment`
 
 **Title:** DMARC Policy and Alignment · **Track/Level:** network / 0 · **Difficulty:** beginner · **Minutes:** 35 · **Points:** 200 · **Prerequisites:** `network-0-2-dns-basics`, `network-0-3-name-or-network`
-**Flag:** `OCR{spf_pass_but_dmarc_alignment_fails}`
+**Flag:** `<flag_n>`
 **Scenario:** A synthetic message from `alerts@mail.range.local` claims to come from `range.local`. Retrieve `_dmarc.range.local` TXT, compare the visible From domain with authenticated SPF/DKIM domains, and decide which message fails alignment even though SPF passes.
 **Objective:** Explain DMARC policy (`p=`, `sp=`, `rua=`, `adkim`/`aspf`), distinguish authentication from alignment, and state a receiver decision with evidence.
 **Environment:** `dns-sim:5380` authoritative DNS for `range.local` (queries via `dig @dns-sim -p 5380`), `mail-sim:8080` (`/messages/m1.eml`, `/messages/m2.eml`), local tooling `dig`, `python3`.
@@ -34,7 +34,7 @@ real domain, mailbox, or credential.
 ## `network-0-5-dkim-signature-verification`
 
 **Title:** DKIM Signature Verification · **Track/Level:** network / 0 · **Difficulty:** beginner · **Minutes:** 40 · **Points:** 250 · **Prerequisites:** `network-0-4-dmarc-policy-alignment`
-**Flag:** `OCR{body_modified_after_dkim_signing}`
+**Flag:** `<flag_n>`
 **Scenario:** Retrieve the selector public key from DNS, verify a valid DKIM-signed message, then verify a second message whose body was changed after signing. Inspect `DKIM-Signature`, `b=`, `bh=`, canonicalization, and selector.
 **Objective:** Explain what DKIM signs and does not sign, verify signatures with a local tool, and explain why a valid DKIM signature is not proof of sender trustworthiness.
 **Environment:** `dns-sim:5380` serves `selector1._domainkey.mail.range.local` TXT; `mail-sim:8080` (`/messages/valid.eml`, `/messages/tampered.eml`); `python3` with `dkimpy` or lab verifier endpoint `/verify/dkim`.
@@ -58,7 +58,7 @@ real domain, mailbox, or credential.
 ## `network-0-6-dnssec-chain-of-trust`
 
 **Title:** DNSSEC Chain of Trust · **Track/Level:** network / 0 · **Difficulty:** intermediate · **Minutes:** 45 · **Points:** 300 · **Prerequisites:** `network-0-5-dkim-signature-verification`
-**Flag:** `OCR{broken_ds_link_causes_bogus_answer}`
+**Flag:** `<flag_n>`
 **Scenario:** Query the signed `range.local` zone with `dig +dnssec`, read `DNSKEY`, `DS`, and `RRSIG`, and validate a signed answer. A second synthetic zone has a broken DS link or expired signature, causing validation failure. Name the broken link and the evidence.
 **Objective:** Describe the trust chain from root anchor to zone, validate signed answers, and distinguish DNSSEC `SERVFAIL`/`bogus` from unreachable server.
 **Environment:** `dns-sim:5380` hosts `signed.range.local` and `broken.range.local`; local resolver/helper `validate-zone`; synthetic root/DS fixtures.

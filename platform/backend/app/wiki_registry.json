@@ -6,17 +6,29 @@
       "docs_dir": "Workbook",
       "theme": "pink"
     },
-    "forensics": {
-      "auth": "student",
-      "config": "mkdocs-forensics.yml",
-      "docs_dir": "Workbook",
-      "theme": "teal"
-    },
     "beginning-cybersecurity": {
       "auth": "student",
       "config": "mkdocs-beginning.yml",
       "docs_dir": "Workbook",
       "theme": "deep purple"
+    },
+    "cyber-physical": {
+      "auth": "student",
+      "config": "mkdocs-cyber-physical.yml",
+      "docs_dir": "Workbook",
+      "theme": "green"
+    },
+    "detection": {
+      "auth": "student",
+      "config": "mkdocs-detection.yml",
+      "docs_dir": "Workbook",
+      "theme": "teal"
+    },
+    "forensics": {
+      "auth": "student",
+      "config": "mkdocs-forensics.yml",
+      "docs_dir": "Workbook",
+      "theme": "teal"
     },
     "identity": {
       "auth": "student",
@@ -42,6 +54,12 @@
       "docs_dir": "Workbook",
       "theme": "red"
     },
+    "neteng": {
+      "auth": "student",
+      "config": "mkdocs-neteng.yml",
+      "docs_dir": "Workbook",
+      "theme": "cyan"
+    },
     "netfor": {
       "auth": "student",
       "config": "mkdocs-netfor.yml",
@@ -60,11 +78,35 @@
       "docs_dir": "Workbook",
       "theme": "green"
     },
+    "platform": {
+      "auth": "student",
+      "config": "mkdocs-platform.yml",
+      "docs_dir": "Workbook",
+      "theme": "deep purple"
+    },
+    "soc": {
+      "auth": "student",
+      "config": "mkdocs-soc.yml",
+      "docs_dir": "Workbook",
+      "theme": "blue"
+    },
     "software-security": {
       "auth": "student",
       "config": "mkdocs-swsec.yml",
       "docs_dir": "Workbook",
       "theme": "blue"
+    },
+    "space": {
+      "auth": "student",
+      "config": "mkdocs-space.yml",
+      "docs_dir": "Workbook",
+      "theme": "blue"
+    },
+    "vm": {
+      "auth": "student",
+      "config": "mkdocs-vm.yml",
+      "docs_dir": "Workbook",
+      "theme": "amber"
     },
     "webpt": {
       "auth": "student",

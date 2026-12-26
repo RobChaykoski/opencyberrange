@@ -1,5 +1,9 @@
 # Defensive detection-engineering pathway
 
+Status: **integrated into the catalogue** (December 2026 ready-lab pack). The
+seven simulator labs `detection-1-1` through `detection-3-2` and their workbook
+pages are live under `platform/labs/Detection/`.
+
 Audience: curriculum designers, instructors, and reviewers who need a
 defensible route from offensive fundamentals into detection, triage, and
 hunting.

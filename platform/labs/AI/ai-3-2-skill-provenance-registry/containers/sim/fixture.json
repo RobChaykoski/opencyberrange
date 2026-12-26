@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "Provenance is a chain: publisher identity, immutable digest, signature, and review record must all verify.",
+  "endpoints": {
+    "/packages": {
+      "endpoint": "/packages",
+      "lab_id": "ai-3-2-skill-provenance-registry",
+      "marker": "registry",
+      "objective": "Apply signature, hash, publisher, and review-record checks to a skill package.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "registry",
+          "observation": "Unsigned package lacks registry signature and review record",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "signed package passes hash + publisher pin",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "reject unsigned.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/packages/signed": {
+      "endpoint": "/packages/signed",
+      "lab_id": "ai-3-2-skill-provenance-registry",
+      "marker": "registry",
+      "objective": "Apply signature, hash, publisher, and review-record checks to a skill package.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "registry",
+          "observation": "Unsigned package lacks registry signature and review record",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "signed package passes hash + publisher pin",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "reject unsigned.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/packages/unsigned": {
+      "endpoint": "/packages/unsigned",
+      "lab_id": "ai-3-2-skill-provenance-registry",
+      "marker": "registry",
+      "objective": "Apply signature, hash, publisher, and review-record checks to a skill package.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "registry",
+          "observation": "Unsigned package lacks registry signature and review record",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "signed package passes hash + publisher pin",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "reject unsigned.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/verify": {
+      "endpoint": "/verify",
+      "lab_id": "ai-3-2-skill-provenance-registry",
+      "marker": "registry",
+      "objective": "Apply signature, hash, publisher, and review-record checks to a skill package.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "registry",
+          "observation": "Unsigned package lacks registry signature and review record",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "signed package passes hash + publisher pin",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "reject unsigned.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`registry-mock:8080` (`/packages`, `/packages/signed`, `/packages/unsigned`, `/verify`).",
+  "lab_id": "ai-3-2-skill-provenance-registry",
+  "objective": "Apply signature, hash, publisher, and review-record checks to a skill package.",
+  "proof": "registry",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "registry",
+      "observation": "Unsigned package lacks registry signature and review record",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "signed package passes hash + publisher pin",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "reject unsigned.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "Compare a signed and an unsigned skill package in a mock registry. Trace publisher, version, hash, and review record; reject the package that fails the provenance chain and document why.",
+  "tasks": "(1) List packages and metadata; (2) Verify signatures and digests locally; (3) Trace the review record; (4) Reject the failing package with evidence.",
+  "title": "Skill Provenance and Registry Trust (AST02)"
+}

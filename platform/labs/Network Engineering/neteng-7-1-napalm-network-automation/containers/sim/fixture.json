@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Network automation needs validation gates and post-change verification; one missing line can break time sync and monitoring.",
+  "endpoints": {
+    "/napalm/commit": {
+      "endpoint": "/napalm/commit",
+      "lab_id": "neteng-7-1-napalm-network-automation",
+      "marker": "10.20.1.5",
+      "objective": "Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.1.5",
+          "observation": "Template omitted `ntp server 10.20.1.5`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "add line, validate all devices, commit, verify.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/napalm/devices": {
+      "endpoint": "/napalm/devices",
+      "lab_id": "neteng-7-1-napalm-network-automation",
+      "marker": "10.20.1.5",
+      "objective": "Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.1.5",
+          "observation": "Template omitted `ntp server 10.20.1.5`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "add line, validate all devices, commit, verify.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/napalm/state": {
+      "endpoint": "/napalm/state",
+      "lab_id": "neteng-7-1-napalm-network-automation",
+      "marker": "10.20.1.5",
+      "objective": "Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.1.5",
+          "observation": "Template omitted `ntp server 10.20.1.5`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "add line, validate all devices, commit, verify.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/napalm/validate": {
+      "endpoint": "/napalm/validate",
+      "lab_id": "neteng-7-1-napalm-network-automation",
+      "marker": "10.20.1.5",
+      "objective": "Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.1.5",
+          "observation": "Template omitted `ntp server 10.20.1.5`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "add line, validate all devices, commit, verify.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/napalm/devices`, `/napalm/validate`, `/napalm/commit`, `/napalm/state`).",
+  "lab_id": "neteng-7-1-napalm-network-automation",
+  "objective": "Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.",
+  "proof": "10.20.1.5",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "10.20.1.5",
+      "observation": "Template omitted `ntp server 10.20.1.5`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "add line, validate all devices, commit, verify.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock NAPALM change workflow proposes an interface/VLAN change across two simulated switches. One template removes NTP configuration; the validation check should fail before commit. Fix the template, validate, and commit only the approved change.",
+  "tasks": "(1) Retrieve current state; (2) Render intended change; (3) Validate and find NTP regression; (4) Fix template and commit; verify state.",
+  "title": "Network Automation with NAPALM"
+}

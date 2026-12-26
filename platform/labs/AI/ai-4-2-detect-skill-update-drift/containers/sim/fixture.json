@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "Version names lie; digest verification and a verified local fallback prevent silent skill drift.",
+  "endpoints": {
+    "/skill/drifted": {
+      "endpoint": "/skill/drifted",
+      "lab_id": "ai-4-2-detect-skill-update-drift",
+      "marker": "skill.py",
+      "objective": "Verify integrity on update and apply a fail-closed fallback.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "skill.py",
+          "observation": "One byte changed in `skill.py`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "digest mismatch rejects",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fallback loads cached signed release and raises alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/skill/fallback": {
+      "endpoint": "/skill/fallback",
+      "lab_id": "ai-4-2-detect-skill-update-drift",
+      "marker": "skill.py",
+      "objective": "Verify integrity on update and apply a fail-closed fallback.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "skill.py",
+          "observation": "One byte changed in `skill.py`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "digest mismatch rejects",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fallback loads cached signed release and raises alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/skill/pinned": {
+      "endpoint": "/skill/pinned",
+      "lab_id": "ai-4-2-detect-skill-update-drift",
+      "marker": "skill.py",
+      "objective": "Verify integrity on update and apply a fail-closed fallback.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "skill.py",
+          "observation": "One byte changed in `skill.py`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "digest mismatch rejects",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fallback loads cached signed release and raises alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/skill/verify": {
+      "endpoint": "/skill/verify",
+      "lab_id": "ai-4-2-detect-skill-update-drift",
+      "marker": "skill.py",
+      "objective": "Verify integrity on update and apply a fail-closed fallback.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "skill.py",
+          "observation": "One byte changed in `skill.py`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "digest mismatch rejects",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "fallback loads cached signed release and raises alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`registry-mock:8080` (`/skill/pinned`, `/skill/drifted`, `/skill/verify`, `/skill/fallback`).",
+  "lab_id": "ai-4-2-detect-skill-update-drift",
+  "objective": "Verify integrity on update and apply a fail-closed fallback.",
+  "proof": "skill.py",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "skill.py",
+      "observation": "One byte changed in `skill.py`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "digest mismatch rejects",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "fallback loads cached signed release and raises alert.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "A skill is pinned by version and digest. Replace one byte in a local copy, show verification fails, and show the safe fallback uses the last verified version without network egress.",
+  "tasks": "(1) Compare digest; (2) Show drifted copy rejected; (3) Demonstrate fallback to pinned verified copy; (4) Record an alert.",
+  "title": "Detect Update Drift (AST07)"
+}

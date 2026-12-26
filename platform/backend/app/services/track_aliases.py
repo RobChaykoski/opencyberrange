@@ -20,6 +20,13 @@ TRACK_ALIASES = {
     "msfpt": "metasploit",
     "high school": "beginning-cybersecurity",
     "software security": "software-security",
+    "space": "ntn",
+    "vulnerability management": "vm",
+    "security operations": "soc",
+    "platform engineering": "platform",
+    "network engineering": "neteng",
+    "cyber-physical": "cyber-physical",
+    "detection": "detection",
 }
 
 

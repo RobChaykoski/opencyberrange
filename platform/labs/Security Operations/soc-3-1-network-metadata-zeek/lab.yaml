@@ -1,0 +1,123 @@
+title: Network Metadata and Hunting with Zeek
+category: network-analysis
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- soc-2-1-network-detection-suricata
+# By completion learners will be able to:
+learning_outcomes:
+- Hunt through metadata, build a session chain, and document evidence with Zeek UIDs.
+- Analyse the synthetic evidence for Network Metadata and Hunting with Zeek and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, detection or case update.'
+learning_concepts:
+- Network Metadata and Hunting with Zeek
+- Zeek UID map
+- evidence note
+competency_tags:
+- net-035
+- net-029
+- net-030
+- th-003
+- soc.3.1.network.metadata.zeek
+defensive_skills:
+- network_metadata_is_durable_evidence
+- join_uids_and_times_to_tell_the_story
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- detection_or_case_update
+report_questions:
+- what telemetry supports the decision?
+- what is the disposition?
+- how would you detect recurrence?
+mitre_attack:
+- tactic: Command And Control
+  technique: T1071.004
+  technique_name: DNS
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Metadata and Hunting with Zeek.
+- tactic: Exfiltration
+  technique: T1048.003
+  technique_name: Exfiltration Over Unencrypted Non-C2 Protocol
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Metadata and Hunting with Zeek.
+- tactic: Exfiltration
+  technique: T1041
+  technique_name: Exfiltration Over C2 Channel
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Network Metadata and Hunting with Zeek.
+workbook: wiki/range/soc/CH_SOC03_Zeek_Hunting/01_Network_Metadata_and_Hunting/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{zeek_uid_links_long_dns_tunnel_to_http_exfil}
+description: Using Zeek conn/DNS/HTTP logs, find the DNS tunnel, join it to the HTTP session by IP and timing, and name the host that originated it.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Using Zeek conn/DNS/HTTP logs, find the DNS tunnel, join it to the HTTP session by IP and timing, and name the host that originated it.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Network metadata is durable evidence; join UIDs and times to tell the story.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Query length distribution
+  unlock_after_minutes: 10
+- text: Join on IP, not on hostname
+  unlock_after_minutes: 35
+- text: Cite original UIDs so the result is reproducible.
+  unlock_after_minutes: 65
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='soc-3-1-network-metadata-zeek' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/hunt/check',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and '10.20.3.44' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'10.20.3.44'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=10.20.3.44',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

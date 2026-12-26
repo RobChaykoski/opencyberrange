@@ -1,0 +1,122 @@
+title: Calico Network Policy and eBPF
+category: general
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+- platform-6-1-cilium-ebpf-hubble
+# By completion learners will be able to:
+learning_outcomes:
+- Write Calico network policy, test egress controls, and explain CNI policy differences without running two CNIs at once.
+- Analyse the synthetic evidence for Calico Network Policy and eBPF and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, remediation fix.'
+learning_concepts:
+- Calico Network Policy and eBPF
+- policy ordering
+- egress controls
+competency_tags:
+- app-020
+- app-017
+- net-008
+- net-023
+- platform.7.1.calico.network.policy
+defensive_skills:
+- cloud_metadata_is_a_credential_endpoint
+- block_it_from_workloads_unless_required_and_policy_test_every_egress_exception
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- remediation_fix
+report_questions:
+- which boundary or configuration failed?
+- what evidence proves it?
+- how is the fix verified?
+mitre_attack:
+- tactic: Credential Access
+  technique: T1552.005
+  technique_name: Cloud Instance Metadata API
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Calico Network Policy and eBPF.
+- tactic: Discovery
+  technique: T1613
+  technique_name: Container and Resource Discovery
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Calico Network Policy and eBPF.
+- tactic: Discovery
+  technique: T1046
+  technique_name: Network Service Discovery
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Calico Network Policy and eBPF.
+workbook: wiki/range/platform/CH_PLAT07_Calico_Policy/01_Calico_Network_Policy/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{calico_global_policy_blocks_metadata_egress}
+description: A mock Calico policy simulator exposes a pod that can reach the cloud metadata IP. Write a GlobalNetworkPolicy that denies egress to the metadata address while allowing DNS and application egress, and compare Calico policy semantics with Cilium.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock Calico policy simulator exposes a pod that can reach the cloud metadata IP. Write a GlobalNetworkPolicy that denies egress to the metadata address while allowing DNS and application egress, and compare Calico policy semantics with Cilium.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Cloud metadata is a credential endpoint; block it from workloads unless required and policy-test every egress exception.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Metadata endpoint is link-local
+  unlock_after_minutes: 10
+- text: Calico policy is deny/allow ordered with explicit egress
+  unlock_after_minutes: 35
+- text: The scenario uses one CNI — do not mix.
+  unlock_after_minutes: 65
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='platform-7-1-calico-network-policy' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/calico/policies',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and '169.254.169.254' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'169.254.169.254'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=169.254.169.254',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

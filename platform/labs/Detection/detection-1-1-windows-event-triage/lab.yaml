@@ -1,0 +1,123 @@
+title: Windows Event Log Triage
+category: forensics
+difficulty: beginner
+estimated_time: 90
+prerequisites: []
+# By completion learners will be able to:
+learning_outcomes:
+- Explain 4624/4625/4688/4720/4672, pivot from the failed-logon cluster to the account and source host, and write a triage note with a decision and confidence.
+- Analyse the synthetic evidence for Windows Event Log Triage and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, artifact.'
+learning_concepts:
+- Windows Event Log Triage
+- 4624 vs 4625 vs 4672 table
+- triage confidence ladder
+competency_tags:
+- win-005
+- win-017
+- th-003
+- ir-002
+- detection.1.1.windows.event.triage
+defensive_skills:
+- alert_on_account_creation_followed_by_privileged_logon_from_an_unexpected_host_r
+- event_ids_prove_the_sequence_not_the_actor_s_intent
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- artifact
+report_questions:
+- which event proves persistence?
+- what would a false positive look like?
+- which control would have blocked the chain?
+mitre_attack:
+- tactic: Persistence
+  technique: T1136.001
+  technique_name: Local Account
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Windows Event Log Triage.
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Windows Event Log Triage.
+- tactic: Discovery
+  technique: T1069.002
+  technique_name: Domain Groups
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Windows Event Log Triage.
+workbook: wiki/range/detection/CH_DET01_Windows_Event_Log_Triage/01_Windows_Event_Log_Triage/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{correlate_account_4720_then_4672}
+description: Trailline's helpdesk reports a suspicious new account on a file server. You are given a 20-minute slice of synthetic Windows Security events from `win-file01.lab.example`. Decide whether the account creation is malicious, which host and source initiated it, and what happened next.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+- jq
+scenario: Trailline's helpdesk reports a suspicious new account on a file server. You are given a 20-minute slice of synthetic Windows Security events from `win-file01.lab.example`. Decide whether the account creation is malicious, which host and source initiated it, and what happened next.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Alert on account creation followed by privileged logon from an unexpected host, restrict local administrator rights, and review new service accounts within one business day. Event IDs prove the sequence, not the actor's intent.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: sensor
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Start with `awk`/Python counts by `EventID`
+  unlock_after_minutes: 5
+- text: 4720 is the pivot — follow the same account forward in time
+  unlock_after_minutes: 15
+- text: Compare the source IP and logon type across 4624 and 4672; a successful logon alone is not proof of privilege.
+  unlock_after_minutes: 30
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='detection-1-1-windows-event-triage' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/datasets/windows-security.jsonl',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'svc-backup2' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'svc-backup2'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=svc-backup2',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

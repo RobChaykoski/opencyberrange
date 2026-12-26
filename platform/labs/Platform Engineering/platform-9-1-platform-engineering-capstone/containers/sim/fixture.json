@@ -1,0 +1,53 @@
+{
+  "defensive_takeaway": "Platform security is a path, not a product: every stage must verify the artifact it receives and restrict what it can do.\n\n## Network Engineering and Infrastructure (`neteng`)",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "platform-9-1-platform-engineering-capstone",
+      "marker": "capstone",
+      "objective": "Evaluate an end-to-end platform change for security and operability, and produce evidence-backed findings and remediation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "capstone",
+          "observation": "Planted flaw is an unsigned image admitted by a mutable tag and missing admission restriction",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix pin digest + verify signature + restrict PSS, then rerun.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` combined fixtures; notes local only.",
+  "lab_id": "platform-9-1-platform-engineering-capstone",
+  "objective": "Evaluate an end-to-end platform change for security and operability, and produce evidence-backed findings and remediation.",
+  "proof": "capstone",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "capstone",
+      "observation": "Planted flaw is an unsigned image admitted by a mutable tag and missing admission restriction",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix pin digest + verify signature + restrict PSS, then rerun.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "Build and defend a mock delivery path: container image build \u2192 signed supply chain \u2192 Kubernetes deployment with restricted policy \u2192 Terraform-provisioned namespace \u2192 Ansible baseline \u2192 mesh policy. One component in the provided fixture is deliberately misconfigured; find it, fix it, and produce a review report.",
+  "tasks": "(1) Review all stages and list trust boundaries; (2) Identify the single planted flaw; (3) Apply fix across fixtures and validate; (4) Write a platform security review with one residual risk.",
+  "title": "Platform Engineering Capstone \u2014 Secure Delivery Pipeline"
+}

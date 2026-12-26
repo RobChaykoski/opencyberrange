@@ -81,5 +81,35 @@ nav:
     - "Exercise 2.1 -- Agent Hijacking in a RAG Intake Pipeline": CH_AI02_Agentic_AI_Security/01_Agent_Hijacking.md
     - "Exercise 2.2 -- Shadow Deputy Capstone": CH_AI02_Agentic_AI_Security/03_Shadow_Deputy_Capstone.md
     - Chapter Review: CH_AI02_Agentic_AI_Security/02_Chapter_Review.md
+  - "AI03: Inspect a Malicious Skill Manifest":
+    - Introduction: CH_AI03_Inspect_a_Malicious_Skill_Manifest/00_Introduction.md
+    - "Inspect a Malicious Skill Manifest (AST01)": CH_AI03_Inspect_a_Malicious_Skill_Manifest/01_Inspect_a_Malicious_Skill_Manifest.md
+  - "AI04: Skill Provenance and Registry Trust":
+    - Introduction: CH_AI04_Skill_Provenance_and_Registry_Trust/00_Introduction.md
+    - "Skill Provenance and Registry Trust (AST02)": CH_AI04_Skill_Provenance_and_Registry_Trust/01_Skill_Provenance_and_Registry_Trust.md
+  - "AI05: Reduce an Over-Privileged Skill":
+    - Introduction: CH_AI05_Reduce_an_Over_Privileged_Skill/00_Introduction.md
+    - "Reduce an Over-Privileged Skill (AST03)": CH_AI05_Reduce_an_Over_Privileged_Skill/01_Reduce_an_Over_Privileged_Skill.md
+  - "AI06: Insecure Metadata and Hidden Keys":
+    - Introduction: CH_AI06_Insecure_Metadata_and_Hidden_Keys/00_Introduction.md
+    - "Insecure Metadata and Hidden Keys (AST04)": CH_AI06_Insecure_Metadata_and_Hidden_Keys/01_Insecure_Metadata_and_Hidden_Keys.md
+  - "AI07: Pin Untrusted External Instructions":
+    - Introduction: CH_AI07_Pin_Untrusted_External_Instructions/00_Introduction.md
+    - "Pin Untrusted External Instructions (AST05)": CH_AI07_Pin_Untrusted_External_Instructions/01_Pin_Untrusted_External_Instructions.md
+  - "AI08: Isolate an Agent Workflow":
+    - Introduction: CH_AI08_Isolate_an_Agent_Workflow/00_Introduction.md
+    - "Isolate an Agent Workflow (AST06)": CH_AI08_Isolate_an_Agent_Workflow/01_Isolate_an_Agent_Workflow.md
+  - "AI09: Detect Update Drift":
+    - Introduction: CH_AI09_Detect_Update_Drift/00_Introduction.md
+    - "Detect Update Drift (AST07)": CH_AI09_Detect_Update_Drift/01_Detect_Update_Drift.md
+  - "AI10: Scanner Bypass and Behavioural Review":
+    - Introduction: CH_AI10_Scanner_Bypass_and_Behavioural_Review/00_Introduction.md
+    - "Scanner Bypass and Behavioural Review (AST08)": CH_AI10_Scanner_Bypass_and_Behavioural_Review/01_Scanner_Bypass_and_Behavioural_Review.md
+  - "AI11: Skill Inventory and Approval":
+    - Introduction: CH_AI11_Skill_Inventory_and_Approval/00_Introduction.md
+    - "Skill Inventory and Approval (AST09)": CH_AI11_Skill_Inventory_and_Approval/01_Skill_Inventory_and_Approval.md
+  - "AI12: Cross-Platform Manifest Mapping":
+    - Introduction: CH_AI12_Cross_Platform_Manifest_Mapping/00_Introduction.md
+    - "Cross-Platform Manifest Mapping (AST10)": CH_AI12_Cross_Platform_Manifest_Mapping/01_Cross_Platform_Manifest_Mapping.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

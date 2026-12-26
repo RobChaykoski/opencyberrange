@@ -1,0 +1,94 @@
+site_name: "SWOCTS Cyber Range - Vulnerability Management"
+site_description: "Exposure management, scanning, prioritisation, and hardening"
+site_url: ""
+docs_dir: Workbook
+site_dir: _site_vm
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted scripts.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: amber
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: amber
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "VM01: Asset Inventory and Exposure":
+    - Introduction: CH_VM01_Asset_Inventory_Exposure/00_Introduction.md
+    - "Asset Inventory and Exposure": CH_VM01_Asset_Inventory_Exposure/01_Asset_Inventory_and_Exposure.md
+  - "VM02: Authenticated Scanning with OpenVAS":
+    - Introduction: CH_VM02_OpenVAS_Authenticated_Scanning/00_Introduction.md
+    - "Authenticated Scanning with OpenVAS": CH_VM02_OpenVAS_Authenticated_Scanning/01_Authenticated_Scanning.md
+  - "VM03: Nessus Concepts and Web Scanning with Nikto and OWASP ZAP":
+    - Introduction: CH_VM03_Nessus_Nikto_ZAP/00_Introduction.md
+    - "Nessus Concepts and Web Scanning with Nikto and ZAP": CH_VM03_Nessus_Nikto_ZAP/01_Nessus_and_Web_Scanning.md
+  - "VM04: Risk Scoring and Prioritisation":
+    - Introduction: CH_VM04_Risk_Scoring_Prioritisation/00_Introduction.md
+    - "Risk Scoring and Prioritisation": CH_VM04_Risk_Scoring_Prioritisation/01_Risk_Scoring_and_Prioritisation.md
+  - "VM05: Patch Validation":
+    - Introduction: CH_VM05_Patch_Validation/00_Introduction.md
+    - "Patch Validation": CH_VM05_Patch_Validation/01_Patch_Validation.md
+  - "VM06: Exceptions and Remediation Workflow":
+    - Introduction: CH_VM06_Exceptions_Remediation/00_Introduction.md
+    - "Exceptions and Remediation Workflow": CH_VM06_Exceptions_Remediation/01_Exceptions_and_Remediation.md
+  - "VM07: Host Hardening with Lynis":
+    - Introduction: CH_VM07_Lynis_Host_Hardening/00_Introduction.md
+    - "Host Hardening with Lynis": CH_VM07_Lynis_Host_Hardening/01_Host_Hardening_with_Lynis.md
+  - "VM08: Vulnerability Management Capstone":
+    - Introduction: CH_VM08_VM_Capstone/00_Introduction.md
+    - "Vulnerability Management Capstone": CH_VM08_VM_Capstone/01_Vulnerability_Management_Capstone.md

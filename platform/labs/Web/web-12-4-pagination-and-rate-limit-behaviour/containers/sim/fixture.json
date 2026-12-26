@@ -1,0 +1,74 @@
+{
+  "defensive_takeaway": "Resource consumption is a security control: cap pages, limit rates, and tell clients when to retry.",
+  "endpoints": {
+    "/api/health": {
+      "endpoint": "/api/health",
+      "lab_id": "web-12-4-pagination-and-rate-limit-behaviour",
+      "marker": "limit",
+      "objective": "Apply pagination caps, resource limits, and correct rate-limit responses.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "limit",
+          "observation": "`/api/search` has no `limit` clamp and no limiter",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix max 100 per page, cursor pagination, global limiter with 429/Retry-After.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/search": {
+      "endpoint": "/api/search",
+      "lab_id": "web-12-4-pagination-and-rate-limit-behaviour",
+      "marker": "limit",
+      "objective": "Apply pagination caps, resource limits, and correct rate-limit responses.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "limit",
+          "observation": "`/api/search` has no `limit` clamp and no limiter",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix max 100 per page, cursor pagination, global limiter with 429/Retry-After.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/search?page_size=...`, `/api/health`); local synthetic dataset.",
+  "lab_id": "web-12-4-pagination-and-rate-limit-behaviour",
+  "objective": "Apply pagination caps, resource limits, and correct rate-limit responses.",
+  "proof": "limit",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "limit",
+      "observation": "`/api/search` has no `limit` clamp and no limiter",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix max 100 per page, cursor pagination, global limiter with 429/Retry-After.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A public search endpoint accepts an unlimited `page_size` and has no rate limit, letting a learner pull the synthetic user directory quickly. Measure the behaviour, find the missing cap, and write limits with 429 + Retry-After behavior.",
+  "tasks": "(1) Request page_size values and record row counts/latency; (2) Test burst requests; (3) Identify missing cap and response behavior; (4) Specify capped pagination + per-route rate limit.",
+  "title": "API4 \u2014 Pagination and Rate-Limit Behaviour"
+}

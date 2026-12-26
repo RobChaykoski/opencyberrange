@@ -1,0 +1,122 @@
+title: Keycloak and OIDC — Clients, Mappers, and Token Trust
+category: authentication
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- identity-1-2-oauth-oidc-sso
+# By completion learners will be able to:
+learning_outcomes:
+- Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.
+- Analyse the synthetic evidence for Keycloak and OIDC and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- identity_access
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, control rationale.'
+learning_concepts:
+- Keycloak and OIDC
+- authorization-code flow
+- client hardening checklist
+competency_tags:
+- app-008
+- app-009
+- app-010
+- web-007
+- identity.4.1.keycloak.oidc
+defensive_skills:
+- the_idp_is_authoritative_only_if_the_client_validates_redirects_audience_and_cla
+- never_derive_privileged_roles_from_user_controlled_attributes
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- control_rationale
+report_questions:
+- which identity or trust boundary failed?
+- which evidence supports the conclusion?
+- what does the proposed control leave open?
+mitre_attack:
+- tactic: Lateral Movement
+  technique: T1550
+  technique_name: Use Alternate Authentication Material
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Keycloak and OIDC.
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Keycloak and OIDC.
+- tactic: Privilege Escalation
+  technique: T1548
+  technique_name: Abuse Elevation Control Mechanism
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Keycloak and OIDC.
+workbook: wiki/range/identity/CH_IAM04_Keycloak_OIDC/01_Keycloak_and_OIDC/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{redirect_uri_wildcard_mapper_overclaims_role}
+description: A mock OIDC provider modelled on a Keycloak realm issues tokens to a ground application. The client configuration uses a wildcard redirect URI and a mapper copies an untrusted group claim into an admin role. Identify both, demonstrate the impact in the simulator, and write the hardened client profile.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock OIDC provider modelled on a Keycloak realm issues tokens to a ground application. The client configuration uses a wildcard redirect URI and a mapper copies an untrusted group claim into an admin role. Identify both, demonstrate the impact in the simulator, and write the hardened client profile.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: The IdP is authoritative only if the client validates redirects, audience, and claim mapping. Never derive privileged roles from user-controlled attributes.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: The discovery document names issuers and endpoints
+  unlock_after_minutes: 10
+- text: Check `/clients` for `*`
+  unlock_after_minutes: 30
+- text: Compare the claim source (`user attribute`) with the intended directory group claim.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='identity-4-1-keycloak-oidc' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/realms/trailline/.well-known/openid-configuration',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'ground-console' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'ground-console'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=ground-console',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

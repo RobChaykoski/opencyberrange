@@ -1,0 +1,123 @@
+title: Endpoint and Vulnerability Detection with Wazuh
+category: forensics
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- soc-1-1-telemetry-foundations
+# By completion learners will be able to:
+learning_outcomes:
+- Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.
+- Analyse the synthetic evidence for Endpoint and Vulnerability Detection with Wazuh and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, detection or case update.'
+learning_concepts:
+- Endpoint and Vulnerability Detection with Wazuh
+- FIM/decoder/rule model
+- triage ticket
+competency_tags:
+- lin-022
+- win-017
+- soc-001
+- th-003
+- soc.4.1.endpoint.detection.wazuh
+defensive_skills:
+- endpoint_detection_needs_file_path_user_process_and_time_context
+- tune_rules_against_known_operational_noise
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- detection_or_case_update
+report_questions:
+- what telemetry supports the decision?
+- what is the disposition?
+- how would you detect recurrence?
+mitre_attack:
+- tactic: Defense Evasion
+  technique: T1562.001
+  technique_name: Disable or Modify Tools
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Endpoint and Vulnerability Detection with Wazuh.
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Endpoint and Vulnerability Detection with Wazuh.
+- tactic: Privilege Escalation
+  technique: T1068
+  technique_name: Exploitation for Privilege Escalation
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Endpoint and Vulnerability Detection with Wazuh.
+workbook: wiki/range/soc/CH_SOC04_Wazuh_Endpoint_Detection/01_Endpoint_Detection_with_Wazuh/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{wazuh_rule_fires_on_fim_change_and_vuln_match}
+description: A simulated Wazuh manager receives File Integrity Monitoring and vulnerability-detector events for a synthetic Linux server. Tune a rule to fire on a critical config change without false alarms from a package update, and record a finding.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A simulated Wazuh manager receives File Integrity Monitoring and vulnerability-detector events for a synthetic Linux server. Tune a rule to fire on a critical config change without false alarms from a package update, and record a finding.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Endpoint detection needs file path, user, process, and time context; tune rules against known operational noise.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compare path and checksum fields
+  unlock_after_minutes: 10
+- text: Package updates touch `/usr` not `/etc/ssh`
+  unlock_after_minutes: 35
+- text: Vulnerability detector match needs CVSS + asset context.
+  unlock_after_minutes: 65
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='soc-4-1-endpoint-detection-wazuh' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/wazuh/alerts',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'CVE-2026-0002' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'CVE-2026-0002'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=CVE-2026-0002',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

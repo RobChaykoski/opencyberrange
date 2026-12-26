@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Sensitive flows are attack surfaces; throttle them, avoid enumeration, bind and expire tokens, and alert on abnormal patterns.",
+  "endpoints": {
+    "/api/auth/login": {
+      "endpoint": "/api/auth/login",
+      "lab_id": "web-12-6-sensitive-flow-abuse-review",
+      "marker": "single-use",
+      "objective": "Review business flows for abuse and add throttling, binding, and audit signals.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "single-use",
+          "observation": "`/api/password/request` returns different messages",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "reset token reusable and not bounded to email",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Controls: uniform response, 1/min per account/IP, token TTL 10 min single-use, alert on sprays.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/password/request": {
+      "endpoint": "/api/password/request",
+      "lab_id": "web-12-6-sensitive-flow-abuse-review",
+      "marker": "single-use",
+      "objective": "Review business flows for abuse and add throttling, binding, and audit signals.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "single-use",
+          "observation": "`/api/password/request` returns different messages",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "reset token reusable and not bounded to email",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Controls: uniform response, 1/min per account/IP, token TTL 10 min single-use, alert on sprays.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/password/reset": {
+      "endpoint": "/api/password/reset",
+      "lab_id": "web-12-6-sensitive-flow-abuse-review",
+      "marker": "single-use",
+      "objective": "Review business flows for abuse and add throttling, binding, and audit signals.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "single-use",
+          "observation": "`/api/password/request` returns different messages",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "reset token reusable and not bounded to email",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Controls: uniform response, 1/min per account/IP, token TTL 10 min single-use, alert on sprays.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/password/request`, `/api/password/reset`, `/api/auth/login`); synthetic accounts.",
+  "lab_id": "web-12-6-sensitive-flow-abuse-review",
+  "objective": "Review business flows for abuse and add throttling, binding, and audit signals.",
+  "proof": "single-use",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "single-use",
+      "observation": "`/api/password/request` returns different messages",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "reset token reusable and not bounded to email",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Controls: uniform response, 1/min per account/IP, token TTL 10 min single-use, alert on sprays.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A mock password-reset flow accepts unlimited attempts and does not bind the reset token to the requester. Enumerate the flow, show the abuse (synthetic accounts only), and write the flow-hardening requirements.",
+  "tasks": "(1) Map flow states; (2) Test request throttling and token binding; (3) Show abuse impact; (4) Write controls: rate limit, token one-time/short TTL, account alerting, no enumeration.",
+  "title": "API6 \u2014 Sensitive Flow Abuse Review"
+}

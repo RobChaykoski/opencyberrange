@@ -1,0 +1,95 @@
+{
+  "defensive_takeaway": "Config backup is a control only if diffs are monitored and restores are authorised, logged, and tested.",
+  "endpoints": {
+    "/oxidized/devices": {
+      "endpoint": "/oxidized/devices",
+      "lab_id": "neteng-3-1-oxidized-config-backup",
+      "marker": "fw-edge-01",
+      "objective": "Detect configuration drift, interpret diffs, and use backups for rolled-back change with audit evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "fw-edge-01",
+          "observation": "`fw-edge-01` ACL `permit any any` added at 02:14 with no change ticket",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "restore prior config and open incident.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/oxidized/diff": {
+      "endpoint": "/oxidized/diff",
+      "lab_id": "neteng-3-1-oxidized-config-backup",
+      "marker": "fw-edge-01",
+      "objective": "Detect configuration drift, interpret diffs, and use backups for rolled-back change with audit evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "fw-edge-01",
+          "observation": "`fw-edge-01` ACL `permit any any` added at 02:14 with no change ticket",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "restore prior config and open incident.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/oxidized/restore": {
+      "endpoint": "/oxidized/restore",
+      "lab_id": "neteng-3-1-oxidized-config-backup",
+      "marker": "fw-edge-01",
+      "objective": "Detect configuration drift, interpret diffs, and use backups for rolled-back change with audit evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "fw-edge-01",
+          "observation": "`fw-edge-01` ACL `permit any any` added at 02:14 with no change ticket",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "restore prior config and open incident.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/oxidized/devices`, `/oxidized/diff`, `/oxidized/restore`).",
+  "lab_id": "neteng-3-1-oxidized-config-backup",
+  "objective": "Detect configuration drift, interpret diffs, and use backups for rolled-back change with audit evidence.",
+  "proof": "fw-edge-01",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "fw-edge-01",
+      "observation": "`fw-edge-01` ACL `permit any any` added at 02:14 with no change ticket",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "restore prior config and open incident.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock Oxidized repository has device config history and diffs. A running config differs from the last approved backup (rogue ACL change). Identify the device, the diff line, and the rollback/approval action.",
+  "tasks": "(1) List devices and last backup; (2) Diff latest vs prior; (3) Identify unauthorized change; (4) Simulate restore and describe change control.",
+  "title": "Configuration Backup with Oxidized"
+}

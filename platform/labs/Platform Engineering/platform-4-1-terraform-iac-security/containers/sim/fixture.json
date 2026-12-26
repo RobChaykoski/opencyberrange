@@ -1,0 +1,95 @@
+{
+  "defensive_takeaway": "IaC mistakes become cloud-wide faster than manual ones. Review plans, default deny, and treat state as sensitive production data.",
+  "endpoints": {
+    "/iac/check": {
+      "endpoint": "/iac/check",
+      "lab_id": "platform-4-1-terraform-iac-security",
+      "marker": "db_password",
+      "objective": "Review IaC plans for exposure and secrets, apply secure defaults, and protect state.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "db_password",
+          "observation": "`aws_s3_bucket_acl = public-read`, output `db_password`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix private + block public access + remote encrypted state + secret manager data source without output.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/iac/fix": {
+      "endpoint": "/iac/fix",
+      "lab_id": "platform-4-1-terraform-iac-security",
+      "marker": "db_password",
+      "objective": "Review IaC plans for exposure and secrets, apply secure defaults, and protect state.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "db_password",
+          "observation": "`aws_s3_bucket_acl = public-read`, output `db_password`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix private + block public access + remote encrypted state + secret manager data source without output.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/iac/plan": {
+      "endpoint": "/iac/plan",
+      "lab_id": "platform-4-1-terraform-iac-security",
+      "marker": "db_password",
+      "objective": "Review IaC plans for exposure and secrets, apply secure defaults, and protect state.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "db_password",
+          "observation": "`aws_s3_bucket_acl = public-read`, output `db_password`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix private + block public access + remote encrypted state + secret manager data source without output.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/iac/plan`, `/iac/fix`, `/iac/check`).",
+  "lab_id": "platform-4-1-terraform-iac-security",
+  "objective": "Review IaC plans for exposure and secrets, apply secure defaults, and protect state.",
+  "proof": "db_password",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "db_password",
+      "observation": "`aws_s3_bucket_acl = public-read`, output `db_password`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix private + block public access + remote encrypted state + secret manager data source without output.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A Terraform plan fixture creates a publicly readable storage bucket and puts a secret in a plaintext output/state. Review plan JSON, fix both, and explain state security.",
+  "tasks": "(1) Read plan resources and outputs; (2) Find public ACL and sensitive output; (3) Apply fix: private bucket, encrypted remote state, no secrets in outputs; (4) Validate.",
+  "title": "Terraform and Infrastructure as Code"
+}

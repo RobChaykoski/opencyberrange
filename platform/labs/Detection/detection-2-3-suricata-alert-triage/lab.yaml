@@ -1,0 +1,123 @@
+title: Suricata Alert Triage
+category: forensics
+difficulty: intermediate
+estimated_time: 120
+prerequisites:
+- detection-2-2-zeek-dns-tunnel
+# By completion learners will be able to:
+learning_outcomes:
+- Separate a true positive from a noisy signature using context, map an alert to its underlying flow and host evidence, and record disposition, severity, and escalation decision.
+- Analyse the synthetic evidence for Suricata Alert Triage and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: triage note, query result, artifact.'
+learning_concepts:
+- Suricata Alert Triage
+- alert fields
+- disposition matrix
+competency_tags:
+- soc-001
+- soc-002
+- net-031
+- ir-002
+- detection.2.3.suricata.alert.triage
+defensive_skills:
+- a_signature_says_something_matched
+- a_triage_decision_needs_asset_criticality_actor_identity_and_endpoint_network_co
+- record_the_disposition_even_when_you_close_an_alert
+- apply_least_privilege
+analyst_finding_required: true
+evidence_required:
+- triage_note
+- query_result
+- artifact
+report_questions:
+- which alert is the strongest true positive?
+- what benign explanation could clear the scan alert?
+- what detection content would reduce noise?
+mitre_attack:
+- tactic: Command And Control
+  technique: T1071.001
+  technique_name: Web Protocols
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Suricata Alert Triage.
+- tactic: Discovery
+  technique: T1046
+  technique_name: Network Service Discovery
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Suricata Alert Triage.
+- tactic: Exfiltration
+  technique: T1048.003
+  technique_name: Exfiltration Over Unencrypted Non-C2 Protocol
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Suricata Alert Triage.
+workbook: wiki/range/detection/CH_DET05_Suricata_Alert_Triage/01_Suricata_Alert_Triage/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{true_positive_http_encoded_post_noisy_scan}
+description: 'The SOC queue has three Suricata alerts for the same window: an HTTP encoded POST, a broad port scan signature, and a policy notice. Triage each using flow context and endpoint evidence.'
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: 'The SOC queue has three Suricata alerts for the same window: an HTTP encoded POST, a broad port scan signature, and a policy notice. Triage each using flow context and endpoint evidence.'
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: A signature says "something matched"; a triage decision needs asset criticality, actor identity, and endpoint/network corroboration. Record the disposition even when you close an alert.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: sensor
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Suricata severity is a starting point, not a verdict
+  unlock_after_minutes: 10
+- text: Correlate `flow_id` or the five-tuple with Zeek `uid`
+  unlock_after_minutes: 25
+- text: A scan alert from an authorised vulnerability scanner still needs an owner and ticket.
+  unlock_after_minutes: 50
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='detection-2-3-suricata-alert-triage' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/evidence',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and '10.20.3.44' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'10.20.3.44'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=10.20.3.44',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

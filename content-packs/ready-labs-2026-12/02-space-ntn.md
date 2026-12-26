@@ -9,7 +9,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-1-2-housekeeping-integrity`
 
 **Title:** Housekeeping Integrity — Telemetry That Lies · **Track/Level:** ntn / 1 · **Difficulty:** beginner · **Minutes:** 45 · **Points:** 200 · **Prerequisites:** `ntn-1-1-bus-telemetry-and-commands`
-**Flag:** `OCR{archive_field_rewritten_between_bus_and_ground}`
+**Flag:** `<flag_n>`
 **Scenario:** Orbital Relay's ground archive holds yesterday's housekeeping snapshot, but the bus replayed the same window from seed. One field in the archive differs from the authentic bus copy. Find the discontinuity and prove which copy is authentic.
 **Objective:** Compare a signed/streamed bus telemetry copy with the ground archive, detecting and proving a single rewritten field.
 **Environment:** `bus:8080` serves `/telemetry?window=1440` (authentic stream) and `/telemetry/digest` (per-field SHA-256 manifest); `archive:8080` serves `/archive/housekeeping` (ground snapshot). No RF or live spacecraft.
@@ -33,7 +33,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-2-1-ttc-replay`
 
 **Title:** TT&C Replay — One Command Accepted Twice · **Track/Level:** ntn / 2 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 350 · **Prerequisites:** `ntn-1-1-bus-telemetry-and-commands`
-**Flag:** `OCR{replay_window_and_nonce_missing}`
+**Flag:** `<flag_n>`
 **Scenario:** A ground-station operator sent one legitimate mode change. Telemetry shows the bus applied the change twice. You have the command capture and the bus command log; prove the replay and design a nonce/window control, including its failure modes.
 **Objective:** Demonstrate an accepted replayed command, explain nonce and validity-window controls, and state what each control does not cover.
 **Environment:** `bus:8080` (`/telemetry`, `/commands/log`, `/command`), `ground:8080` (`/capture` with synthetic TT&C packets and ground station clock).
@@ -57,7 +57,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-2-2-ground-segment-authorisation`
 
 **Title:** Ground-Segment Authorisation — Policy vs Behaviour · **Track/Level:** ntn / 2 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 350 · **Prerequisites:** `ntn-1-1-bus-telemetry-and-commands`
-**Flag:** `OCR{operator_role_reached_engineering_command}`
+**Flag:** `<flag_n>`
 **Scenario:** Orbital Relay's ground policy says only the engineering role may issue `set_mode`, and only the flight director may issue `safe_mode`. A capture shows an operator account reaching a command its role should not hold. Prove the gap from the ground log and fix the authorisation rule.
 **Objective:** Compare stated role policy with actual command authorisation, identify the missing check, and propose enforcement with audit evidence.
 **Environment:** `ground:8080` serves `/roles/policy`, `/audit/command-log`, and `/commands` (synthetic only). `bus:8080` serves telemetry state.
@@ -81,7 +81,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-3-1-ntn-access-handover`
 
 **Title:** NTN Access Handover — Trusting an Unverified Neighbour · **Track/Level:** ntn / 3 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 400 · **Prerequisites:** `ntn-2-1-ttc-replay`, `ntn-2-2-ground-segment-authorisation`
-**Flag:** `OCR{unverified_neighbour_handover_accepted}`
+**Flag:** `<flag_n>`
 **Scenario:** A simulated satellite-5G access node hands a session to a neighbour cell. The handover policy trusts a neighbour list entry without verifying its identity evidence. Model the trust decision, show the abuse, and state the control and its cost.
 **Objective:** Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.
 **Environment:** `access:8080` serves `/neighbours`, `/handover/policy`, `/handover/request`, and `/session/log`. All identifiers synthetic (`sat-5g-a`, `sat-5g-b`, `plmn 001-099`).
@@ -105,7 +105,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-3-2-payload-data-boundary`
 
 **Title:** Payload Data Boundary — Crossing into Housekeeping · **Track/Level:** ntn / 3 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 400 · **Prerequisites:** `ntn-1-1-bus-telemetry-and-commands`
-**Flag:** `OCR{payload_customer_id_emitted_in_housekeeping}`
+**Flag:** `<flag_n>`
 **Scenario:** During a mission review, a customer identifier appears in the telemetry stream that should contain only housekeeping fields. The payload processor and bus share a serialisation helper. Find the leaked record, trace the path, and write a classification decision.
 **Objective:** Detect payload data crossing into housekeeping, trace the data boundary failure, and produce a written classification and remediation decision.
 **Environment:** `bus:8080` serves `/telemetry` (housekeeping), `/payload/log` (payload metadata), and `/schema/housekeeping`. Synthetic customer ids only (`cust-*`).
@@ -129,7 +129,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-4-1-mission-resilience-case`
 
 **Title:** Mission Resilience Case — Fault, Weak Command, Operator Error · **Track/Level:** ntn / 4 · **Difficulty:** advanced · **Minutes:** 120 · **Points:** 600 · **Prerequisites:** `ntn-1-2-housekeeping-integrity`, `ntn-2-1-ttc-replay`, `ntn-2-2-ground-segment-authorisation`, `ntn-3-1-ntn-access-handover`, `ntn-3-2-payload-data-boundary`
-**Flag:** `OCR{full_incident_timeline_and_fdir_gap}`
+**Flag:** `<flag_n>`
 **Scenario:** A full simulated incident: a stuck reaction wheel, an unauthenticated mode change, and an operator's mistaken recovery action occur in one 45-minute window. Reconstruct the timeline, identify where FDIR expectations failed, and write a recovery plan with residual risk.
 **Objective:** Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.
 **Environment:** `bus:8080` (`/telemetry`, `/commands/log`), `ground:8080` (`/operator/actions`, `/fd-i/plan`), `ils:8080` (`/incident/feed` synthetic alerts).
@@ -153,7 +153,7 @@ offline, and use synthetic range coordinates and identifiers only. Track slug
 ## `ntn-4-2-constellation-and-supply-chain`
 
 **Title:** Constellation and Supply Chain — Ground Software Update Path · **Track/Level:** ntn / 4 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 450 · **Prerequisites:** `ntn-3-2-payload-data-boundary`
-**Flag:** `OCR{unsigned_ground_update_reaches_constellation}`
+**Flag:** `<flag_n>`
 **Scenario:** Reading-and-case lab (no live code execution required). Orbital Relay's ground software vendor pushes an update to the constellation. Review the update path, key custody, and approval evidence, then write a supply-chain trust assessment and a safe update policy.
 **Objective:** Map the ground software update path and key custody across a simulated constellation, identify the trust failure, and write the control set (signing, pinning, staged rollout, revocation).
 **Environment:** `docs` (pack excerpt of synthetic update manifest, signing certificate, approval log, deployment ring) and `console:8080` (`/update/rings`, `/keys`, `/approvals`); synthetic identifiers only.

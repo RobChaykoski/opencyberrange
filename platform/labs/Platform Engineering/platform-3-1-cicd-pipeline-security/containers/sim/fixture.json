@@ -1,0 +1,95 @@
+{
+  "defensive_takeaway": "CI/CD is production infrastructure; treat triggers, tokens, third-party actions, and artifacts as attack surface.",
+  "endpoints": {
+    "/ci/run": {
+      "endpoint": "/ci/run",
+      "lab_id": "platform-3-1-cicd-pipeline-security",
+      "marker": "pull_request_target",
+      "objective": "Apply least-privilege CI permissions, pin actions by SHA, separate untrusted PR code, and scan dependencies.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "pull_request_target",
+          "observation": "`thirdparty/action@v1` in `pull_request_target` with `contents: write` and secrets env",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix pin SHA, least perms, no secrets to PR jobs, OIDC short-lived token.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ci/scan": {
+      "endpoint": "/ci/scan",
+      "lab_id": "platform-3-1-cicd-pipeline-security",
+      "marker": "pull_request_target",
+      "objective": "Apply least-privilege CI permissions, pin actions by SHA, separate untrusted PR code, and scan dependencies.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "pull_request_target",
+          "observation": "`thirdparty/action@v1` in `pull_request_target` with `contents: write` and secrets env",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix pin SHA, least perms, no secrets to PR jobs, OIDC short-lived token.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ci/workflows": {
+      "endpoint": "/ci/workflows",
+      "lab_id": "platform-3-1-cicd-pipeline-security",
+      "marker": "pull_request_target",
+      "objective": "Apply least-privilege CI permissions, pin actions by SHA, separate untrusted PR code, and scan dependencies.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "pull_request_target",
+          "observation": "`thirdparty/action@v1` in `pull_request_target` with `contents: write` and secrets env",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix pin SHA, least perms, no secrets to PR jobs, OIDC short-lived token.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/ci/workflows`, `/ci/run`, `/ci/scan`); mock runner only.",
+  "lab_id": "platform-3-1-cicd-pipeline-security",
+  "objective": "Apply least-privilege CI permissions, pin actions by SHA, separate untrusted PR code, and scan dependencies.",
+  "proof": "pull_request_target",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "pull_request_target",
+      "observation": "`thirdparty/action@v1` in `pull_request_target` with `contents: write` and secrets env",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix pin SHA, least perms, no secrets to PR jobs, OIDC short-lived token.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A local workflow fixture uses an unpinned third-party action in a pull_request_target workflow and echoes a secret. Identify the pipeline flaw, simulate the exploit, and write a hardened workflow plus secret hygiene.",
+  "tasks": "(1) Inspect permissions and event triggers; (2) Simulate token exfiltration; (3) Write hardened workflow with `permissions: contents: read` and pinned SHAs; (4) Add Dependency-Check/Sonar gate summary.",
+  "title": "CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check"
+}

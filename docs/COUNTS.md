@@ -5,26 +5,26 @@ when updating the README, release notes, or a deployment record.
 
 | Count | Value | Source |
 |---|---:|---|
-| Lab definitions | **230** | every `platform/labs/**/lab.yaml` |
-| Unique lab slugs | **230** | directory name of each `lab.yaml` |
-| Tester manifests | **230** | `platform/tester/manifests/*.yaml` |
-| Competency contracts | **230** | `platform/backend/app/data/competency-contracts.yaml` |
-| Labs with a workbook link | **219** | non-empty `workbook:` in `lab.yaml` |
+| Lab definitions | **312** | every `platform/labs/**/lab.yaml` |
+| Unique lab slugs | **312** | directory name of each `lab.yaml` |
+| Tester manifests | **312** | `platform/tester/manifests/*.yaml` |
+| Competency contracts | **312** | `platform/backend/app/data/competency-contracts.yaml` |
+| Labs with a workbook link | **301** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **11** | remaining `lab.yaml` files |
 | Registered labs (production) | **223** | `labs` table after discovery |
 | Registered labs (development) | **232** | `labs` table; development keeps extra test rows |
-| Public catalogue labs | **182** | `visibility = 'public'`; what a student sees before course enrolment |
+| Public catalogue labs | **264** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
-| Tracks | **14** | track folders under `platform/labs` |
+| Tracks | **20** | track folders under `platform/labs` |
 
-The badge and headline should use **230 lab definitions** and, when referring
-to workbook coverage, **219 workbook-mapped labs**. A deployment record should
-state the registered count for that host: production **223**, development
-**232** (development keeps extra test rows) until the next lab-discovery run
-registers the six December 2026 labs.
+The badge and headline should use **312 lab definitions** and, when referring
+to workbook coverage, **301 workbook-mapped labs**. A deployment record should
+state the registered count for that host; production was **223** and development
+**232** before the ready-lab pack was integrated. Discovery registers the new
+labs after deployment and the counts should be refreshed from the host.
 
-The student dashboard and exercise catalogue show **182 public exercises**,
-because 47 of the 230 are course-scoped. Do not treat the 182 total as a
+The student dashboard and exercise catalogue show **264 public exercises**,
+because 47 of the 312 are course-scoped. Do not treat the 264 total as a
 missing-content bug; confirm the public/course split before changing the count.
 
 The 5.17.2 wave added 19 pathway labs: 9 Active Directory exercises
@@ -39,12 +39,20 @@ ARTEX detection report (see `docs/ARTEX-DETECTION-COVERAGE.md`):
 `windows-11-10-host-evasion-detection`. The older Cloud IAM placeholder is
 superseded by the two identity-2-* labs.
 
+The ready-labs content pack from December 2026 added 82 labs across detection,
+non-terrestrial systems, identity, vulnerability management, security
+operations, platform engineering, network engineering, cyber-physical security,
+AI agentic skills, API security, and DNS/email integrity. All were wired into
+the catalogue, manifests, contracts, workbook, and quizzes or chapter concept
+checks.
+
 ## Curriculum-manifest state
 
 `curriculum-manifest.yaml` is the source for the generated README inventory and
 `Workbook/CURRICULUM.md`. The four Karate labs are declared under `SWSEC02`,
-which follows `SWSEC01` and recommends `MAL01` next. The manifest still names
-planned chapters; those are intentional and are not counted as lab definitions.
+which follows `SWSEC01` and recommends `MAL01` next. Every integrated
+ready-lab chapter is published with its workbook page; planned roadmap
+chapters, if any, are intentional and are not counted as lab definitions.
 `python scripts/generate-curriculum-docs.py --check` must pass before a release.
 The lab counts above come from `lab.yaml`, not the manifest.
 

@@ -1,0 +1,74 @@
+{
+  "defensive_takeaway": "Detection depends on telemetry you actually receive, on time, from the right assets.",
+  "endpoints": {
+    "/events/summary": {
+      "endpoint": "/events/summary",
+      "lab_id": "soc-1-1-telemetry-foundations",
+      "marker": "fs02",
+      "objective": "Inventory telemetry sources, identify coverage and clock gaps, and align collection with minimum-necessary data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "fs02",
+          "observation": "Missing Sysmon on `fs02`, `cloud-audit` +15 min skew",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: deploy agent, NTP check, collection policy.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/sources": {
+      "endpoint": "/sources",
+      "lab_id": "soc-1-1-telemetry-foundations",
+      "marker": "fs02",
+      "objective": "Inventory telemetry sources, identify coverage and clock gaps, and align collection with minimum-necessary data.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "fs02",
+          "observation": "Missing Sysmon on `fs02`, `cloud-audit` +15 min skew",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: deploy agent, NTP check, collection policy.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` (`/sources`, `/events/summary`, `/health`); synthetic docs only.",
+  "lab_id": "soc-1-1-telemetry-foundations",
+  "objective": "Inventory telemetry sources, identify coverage and clock gaps, and align collection with minimum-necessary data.",
+  "proof": "fs02",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "fs02",
+      "observation": "Missing Sysmon on `fs02`, `cloud-audit` +15 min skew",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Fix: deploy agent, NTP check, collection policy.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "A small SOC has telemetry from endpoint, network, and cloud sources with one host missing Sysmon and one source sending timestamps 15 minutes in the future. Build a telemetry inventory, find the gaps, and write the collection requirement.",
+  "tasks": "(1) List sources, coverage, and expected fields; (2) Detect missing source and clock skew; (3) Prioritise the gap to close; (4) Write a collection requirement with privacy note.",
+  "title": "Telemetry Foundations"
+}

@@ -12,7 +12,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-1-basket-object-authorization`
 
 **Title:** API1 — Basket Object Authorization · **Track/Level:** web / 12 · **Difficulty:** beginner · **Minutes:** 60 · **Points:** 200 · **Prerequisites:** `web-11-2-api-bola-bfla`
-**Flag:** `OCR{basket_id_owner_check_missing}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock shop API exposes baskets by numeric id. User A can read and modify user B's basket by changing the id. Find the missing object-level authorization check, demonstrate the read and write, and write the fix.
 **Objective:** Identify and fix broken object-level authorization on a state-changing API route.
 **Environment:** `api-sim:8080` (`/api/baskets/{id}`, `/api/login`, `/api/products`); two synthetic users.
@@ -28,7 +28,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-2-token-claims-session-trust`
 
 **Title:** API2 — Token Claims and Session Trust · **Track/Level:** web / 12 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 300 · **Prerequisites:** `web-11-4-jwt-security`
-**Flag:** `OCR{jwt_alg_none_or_weak_claim_trust}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock API accepts JWTs; one route trusts a role claim from the token without verifying signature algorithm and another never checks `exp`. Craft a tampered token from a valid one, access a privileged route, and write validation requirements.
 **Objective:** Identify broken authentication and token validation flaws and specify strict JWT validation.
 **Environment:** `api-sim:8080` (`/api/auth/token`, `/api/admin`, `/api/me`); synthetic signing keys.
@@ -44,7 +44,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-3-mass-assignment-property-exposure`
 
 **Title:** API3 — Mass Assignment and Property Exposure · **Track/Level:** web / 12 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 300 · **Prerequisites:** `web-11-1-api-inventory`
-**Flag:** `OCR{role_field_mass_assigned_in_profile_update}`
+**Flag:** `<flag_n>`
 **Scenario:** A profile update endpoint accepts a JSON body and binds it to the user model. Add a `role` or `isAdmin` property in the update request and escalate. Then fix with an explicit response/request schema allowlist.
 **Objective:** Identify mass assignment and excessive data exposure, and fix with schema allowlists.
 **Environment:** `api-sim:8080` (`/api/profile`, `/api/profile` PUT, `/api/me`); synthetic accounts.
@@ -60,7 +60,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-4-pagination-and-rate-limit-behaviour`
 
 **Title:** API4 — Pagination and Rate-Limit Behaviour · **Track/Level:** web / 12 · **Difficulty:** beginner · **Minutes:** 45 · **Points:** 200 · **Prerequisites:** `web-11-1-api-inventory`
-**Flag:** `OCR{unbounded_page_size_and_missing_rate_limit}`
+**Flag:** `<flag_n>`
 **Scenario:** A public search endpoint accepts an unlimited `page_size` and has no rate limit, letting a learner pull the synthetic user directory quickly. Measure the behaviour, find the missing cap, and write limits with 429 + Retry-After behavior.
 **Objective:** Apply pagination caps, resource limits, and correct rate-limit responses.
 **Environment:** `api-sim:8080` (`/api/search?page_size=...`, `/api/health`); local synthetic dataset.
@@ -76,7 +76,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-5-function-level-authorization-admin-route`
 
 **Title:** API5 — Function-Level Authorization on an Admin Route · **Track/Level:** web / 12 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 300 · **Prerequisites:** `web-11-2-api-bola-bfla`
-**Flag:** `OCR{admin_endpoint_missing_role_check}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock API has an admin route hidden from the UI but still routed; a normal user token can call it directly. Find the route in the API inventory, call it, show the impact, and implement role-based authorization with deny-by-default.
 **Objective:** Identify broken function-level authorization and enforce role checks on every route.
 **Environment:** `api-sim:8080` (`/api/admin/users`, `/api/admin/settings`, `/api/me`); normal and admin synthetic users.
@@ -92,7 +92,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-6-sensitive-flow-abuse-review`
 
 **Title:** API6 — Sensitive Flow Abuse Review · **Track/Level:** web / 12 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 300 · **Prerequisites:** `web-12-4-pagination-and-rate-limit-behaviour`
-**Flag:** `OCR{password_reset_flow_no_rate_limit_no_owner_binding}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock password-reset flow accepts unlimited attempts and does not bind the reset token to the requester. Enumerate the flow, show the abuse (synthetic accounts only), and write the flow-hardening requirements.
 **Objective:** Review business flows for abuse and add throttling, binding, and audit signals.
 **Environment:** `api-sim:8080` (`/api/password/request`, `/api/password/reset`, `/api/auth/login`); synthetic accounts.
@@ -108,7 +108,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-7-ssrf-outbound-fetch-design`
 
 **Title:** API7 — SSRF and Outbound Fetch Design · **Track/Level:** web / 12 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 400 · **Prerequisites:** `web-2-4-api-enumeration-gauntlet`
-**Flag:** `OCR{ssrf_fetch_reaches_local_metadata_endpoint}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock webhook tester fetches a user-supplied URL. Use it to reach a synthetic internal metadata endpoint on the mock host, read the synthetic flag, then fix with destination allowlist/resolution checks and egress restrictions.
 **Objective:** Demonstrate server-side request forgery and design safe outbound fetch.
 **Environment:** `api-sim:8080` (`/api/fetch?url=`), synthetic internal service `mock-metadata:8080`; no real metadata endpoint.
@@ -124,7 +124,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-8-api-misconfiguration-review`
 
 **Title:** API8 — API Misconfiguration Review · **Track/Level:** web / 12 · **Difficulty:** beginner · **Minutes:** 45 · **Points:** 200 · **Prerequisites:** `web-11-1-api-inventory`
-**Flag:** `OCR{verbose_error_and_cors_wildcard_with_credentials}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock API has suspicious response headers, verbose stack traces, and a permissive CORS policy with credentials. Review responses, locate the misconfigurations, and write the hardened configuration checklist.
 **Objective:** Identify API misconfiguration, information leakage, and unsafe CORS.
 **Environment:** `api-sim:8080` (`/api/health`, `/api/error`, `/api/data`).
@@ -140,7 +140,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-9-api-inventory-and-deprecation`
 
 **Title:** API9 — API Inventory and Deprecation · **Track/Level:** web / 12 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 250 · **Prerequisites:** `web-11-1-api-inventory`
-**Flag:** `OCR{shadow_v1_endpoint_still_accepts_weak_auth}`
+**Flag:** `<flag_n>`
 **Scenario:** An OpenAPI inventory is missing a legacy v1 endpoint that still accepts basic auth and exposes user data. Discover the shadow endpoint from traffic logs, add it to the inventory with owner/version, and write a deprecation plan.
 **Objective:** Maintain API inventory and lifecycle, and safely retire shadow/deprecated endpoints.
 **Environment:** `api-sim:8080` (`/openapi.json`, `/traffic.log`), legacy endpoint `/api/v1/users`.
@@ -156,7 +156,7 @@ request, response, impact, and defensive fix as evidence.
 ## `web-12-10-unsafe-upstream-consumption`
 
 **Title:** API10 — Unsafe Upstream Consumption · **Track/Level:** web / 12 · **Difficulty:** advanced · **Minutes:** 75 · **Points:** 400 · **Prerequisites:** `web-12-7-ssrf-outbound-fetch-design`
-**Flag:** `OCR{upstream_response_trusted_without_validation}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock service consumes JSON/XML from an upstream partner without size limits, schema validation, or trust checks. Send a crafted upstream response that injects unexpected fields/oversized body through the mock integration, show the impact, and design a safe consumer.
 **Objective:** Identify unsafe third-party API consumption and harden with schema validation, limits, timeout/circuit breaker, and trust boundaries.
 **Environment:** `api-sim:8080` (`/api/upstream/mock` POST to configure partner response, `/api/sync`); local mock only.

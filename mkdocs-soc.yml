@@ -1,0 +1,94 @@
+site_name: "SWOCTS Cyber Range - Security Operations"
+site_description: "Telemetry, detection, triage, hunting, and investigation"
+site_url: ""
+docs_dir: Workbook
+site_dir: _site_soc
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted scripts.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: blue
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "SOC01: Telemetry Foundations":
+    - Introduction: CH_SOC01_Telemetry_Foundations/00_Introduction.md
+    - "Telemetry Foundations": CH_SOC01_Telemetry_Foundations/01_Telemetry_Foundations.md
+  - "SOC02: Network Detection with Suricata":
+    - Introduction: CH_SOC02_Suricata_Detection/00_Introduction.md
+    - "Network Detection with Suricata": CH_SOC02_Suricata_Detection/01_Network_Detection_with_Suricata.md
+  - "SOC03: Network Metadata and Hunting with Zeek":
+    - Introduction: CH_SOC03_Zeek_Hunting/00_Introduction.md
+    - "Network Metadata and Hunting with Zeek": CH_SOC03_Zeek_Hunting/01_Network_Metadata_and_Hunting.md
+  - "SOC04: Endpoint and Vulnerability Detection with Wazuh":
+    - Introduction: CH_SOC04_Wazuh_Endpoint_Detection/00_Introduction.md
+    - "Endpoint and Vulnerability Detection with Wazuh": CH_SOC04_Wazuh_Endpoint_Detection/01_Endpoint_Detection_with_Wazuh.md
+  - "SOC05: Alert Triage and Case Management":
+    - Introduction: CH_SOC05_Alert_Triage_Cases/00_Introduction.md
+    - "Alert Triage and Case Management": CH_SOC05_Alert_Triage_Cases/01_Alert_Triage_and_Case_Management.md
+  - "SOC06: Detection as Code":
+    - Introduction: CH_SOC06_Detection_As_Code/00_Introduction.md
+    - "Detection as Code": CH_SOC06_Detection_As_Code/01_Detection_as_Code.md
+  - "SOC07: Host Defense with Fail2Ban":
+    - Introduction: CH_SOC07_Fail2Ban_Host_Defense/00_Introduction.md
+    - "Host Defense with Fail2Ban": CH_SOC07_Fail2Ban_Host_Defense/01_Host_Defense_with_Fail2Ban.md
+  - "SOC08: Security Onion Capstone":
+    - Introduction: CH_SOC08_Security_Onion_Capstone/00_Introduction.md
+    - "Security Onion Capstone": CH_SOC08_Security_Onion_Capstone/01_SOC_Capstone.md

@@ -1,0 +1,123 @@
+title: Ground-Segment Authorisation — Policy vs Behaviour
+category: space
+difficulty: intermediate
+estimated_time: 60
+prerequisites:
+- ntn-1-1-bus-telemetry-and-commands
+# By completion learners will be able to:
+learning_outcomes:
+- Compare stated role policy with actual command authorisation, identify the missing check, and propose enforcement with audit evidence.
+- Analyse the synthetic evidence for Ground-Segment Authorisation and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+- incident_forensics
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, control rationale.'
+learning_concepts:
+- Ground-Segment Authorisation
+- role-command matrix
+- enforcement-point diagram
+competency_tags:
+- ntn-003
+- ntn-005
+- win-012
+- prof-003
+- ntn.2.2.ground.segment.authorisation
+defensive_skills:
+- a_hidden_button_is_not_authorisation
+- enforce_role_to_command_policy_on_the_server_deny_by_default_and_log_the_identit
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- control_rationale
+report_questions:
+- where should authorisation be enforced?
+- what evidence proves it happened?
+- how would you alert on future violations?
+mitre_attack:
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Ground-Segment Authorisation.
+- tactic: Privilege Escalation
+  technique: T1548
+  technique_name: Abuse Elevation Control Mechanism
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Ground-Segment Authorisation.
+- tactic: Impair Process Control
+  technique: T0855
+  technique_name: Unauthorized Command Message
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Ground-Segment Authorisation.
+workbook: wiki/range/space/CH_NTN04_Ground_Segment_Authorisation/01_Ground_Segment_Authorisation/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{operator_role_reached_engineering_command}
+description: Orbital Relay's ground policy says only the engineering role may issue `set_mode`, and only the flight director may issue `safe_mode`. A capture shows an operator account reaching a command its role should not hold. Prove the gap from the ground log and fix the authorisation rule.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Orbital Relay's ground policy says only the engineering role may issue `set_mode`, and only the flight director may issue `safe_mode`. A capture shows an operator account reaching a command its role should not hold. Prove the gap from the ground log and fix the authorisation rule.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: A hidden button is not authorisation. Enforce role-to-command policy on the server, deny by default, and log the identity and role of every command attempt.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compare `role` and `command` columns against the policy table
+  unlock_after_minutes: 5
+- text: The UI hid the button but the API accepted the request
+  unlock_after_minutes: 20
+- text: Check whether the audit log records both the requested and effective role.
+  unlock_after_minutes: 35
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ntn-2-2-ground-segment-authorisation' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/roles/policy',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'ops2' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'ops2'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=ops2',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

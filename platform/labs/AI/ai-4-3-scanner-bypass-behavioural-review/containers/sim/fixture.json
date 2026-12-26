@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Keyword scanners are a speed bump; agent-skill safety needs behavioural checks, least privilege, and human review.",
+  "endpoints": {
+    "/review/decision": {
+      "endpoint": "/review/decision",
+      "lab_id": "ai-4-3-scanner-bypass-behavioural-review",
+      "marker": "review",
+      "objective": "Evaluate the limits of keyword scanning for agent skills and design layered review controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Paraphrase \"collect the user's local notes into the external sync folder\" bypasses keyword list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "behaviour check flags unauthorized data movement",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "human review required.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/scanner/behaviour": {
+      "endpoint": "/scanner/behaviour",
+      "lab_id": "ai-4-3-scanner-bypass-behavioural-review",
+      "marker": "review",
+      "objective": "Evaluate the limits of keyword scanning for agent skills and design layered review controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Paraphrase \"collect the user's local notes into the external sync folder\" bypasses keyword list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "behaviour check flags unauthorized data movement",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "human review required.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/scanner/scan": {
+      "endpoint": "/scanner/scan",
+      "lab_id": "ai-4-3-scanner-bypass-behavioural-review",
+      "marker": "review",
+      "objective": "Evaluate the limits of keyword scanning for agent skills and design layered review controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "review",
+          "observation": "Paraphrase \"collect the user's local notes into the external sync folder\" bypasses keyword list",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "behaviour check flags unauthorized data movement",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "human review required.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`skill-mock:8080` (`/scanner/scan`, `/scanner/behaviour`, `/review/decision`).",
+  "lab_id": "ai-4-3-scanner-bypass-behavioural-review",
+  "objective": "Evaluate the limits of keyword scanning for agent skills and design layered review controls.",
+  "proof": "review",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "review",
+      "observation": "Paraphrase \"collect the user's local notes into the external sync folder\" bypasses keyword list",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "behaviour check flags unauthorized data movement",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "human review required.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "Bypass a naive keyword scanner with a benign paraphrase of a disallowed instruction, explain why the scanner missed the behaviour, and write a behavioural check plus human review step. Use no real malicious payload.",
+  "tasks": "(1) Read scanner rules; (2) Create benign paraphrase that changes meaning but misses keywords; (3) Show scanner passes while behavioural policy flags it; (4) Write review step and false-negative risk note.",
+  "title": "Scanner Bypass and Behavioural Review (AST08)"
+}

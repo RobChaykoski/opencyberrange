@@ -77,5 +77,29 @@ nav:
     - "Managed Identity to Run Command": CH_IAM01_Identity_And_Access/06_Managed_Identity_To_RunCommand.md
     - "Entra Apps, Secrets, and PIM": CH_IAM01_Identity_And_Access/07_Entra_Apps_And_PIM.md
     - Chapter Review: CH_IAM01_Identity_And_Access/05_Chapter_Review.md
+  - "IAM02: Active Directory and Kerberos":
+    - Introduction: CH_IAM02_Active_Directory_Kerberos/00_Introduction.md
+    - "Active Directory and Kerberos \u2014 Ticket Granting in a Simulated Domain": CH_IAM02_Active_Directory_Kerberos/01_AD_and_Kerberos.md
+  - "IAM03: Entra ID and Hybrid Identity":
+    - Introduction: CH_IAM03_Entra_ID_Hybrid/00_Introduction.md
+    - "Entra ID and Hybrid Identity \u2014 Sync Trust and Conditional Access": CH_IAM03_Entra_ID_Hybrid/01_Entra_ID_and_Hybrid_Identity.md
+  - "IAM04: Keycloak and OIDC":
+    - Introduction: CH_IAM04_Keycloak_OIDC/00_Introduction.md
+    - "Keycloak and OIDC \u2014 Clients, Mappers, and Token Trust": CH_IAM04_Keycloak_OIDC/01_Keycloak_and_OIDC.md
+  - "IAM05: Authentik and MFA":
+    - Introduction: CH_IAM05_Authentik_MFA/00_Introduction.md
+    - "Authentik and MFA \u2014 Policy Bindings and Recovery Paths": CH_IAM05_Authentik_MFA/01_Authentik_and_MFA.md
+  - "IAM06: Federation: SAML and OIDC":
+    - Introduction: CH_IAM06_Federation_SAML_OIDC/00_Introduction.md
+    - "Federation \u2014 SAML and OIDC Trust Boundaries": CH_IAM06_Federation_SAML_OIDC/01_Federation_SAML_and_OIDC.md
+  - "IAM07: Access Review and Joiner/Mover/Leaver":
+    - Introduction: CH_IAM07_Access_Review_JML/00_Introduction.md
+    - "Access Review and Joiner/Mover/Leaver": CH_IAM07_Access_Review_JML/01_Access_Review_and_JML.md
+  - "IAM08: OpenIAM Identity Governance":
+    - Introduction: CH_IAM08_OpenIAM_Governance/00_Introduction.md
+    - "OpenIAM Identity Governance \u2014 Roles, SoD, and Certification": CH_IAM08_OpenIAM_Governance/01_OpenIAM_Identity_Governance.md
+  - "IAM09: IAM Capstone":
+    - Introduction: CH_IAM09_IAM_Capstone/00_Introduction.md
+    - "IAM Capstone \u2014 Federated Access Incident": CH_IAM09_IAM_Capstone/01_IAM_Capstone.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

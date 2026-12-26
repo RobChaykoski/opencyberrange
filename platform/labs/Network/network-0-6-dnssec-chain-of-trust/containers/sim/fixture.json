@@ -1,0 +1,66 @@
+{
+  "defensive_takeaway": "DNSSEC is a chain: every parent must publish a DS that matches the child's DNSKEY. Monitor signatures for expiry and treat `bogus` as an integrity alarm, not a network outage.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "network-0-6-dnssec-chain-of-trust",
+      "marker": "broken.range.local",
+      "objective": "Describe the trust chain from root anchor to zone, validate signed answers, and distinguish DNSSEC `SERVFAIL`/`bogus` from unreachable server.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "broken.range.local",
+          "observation": "`broken.range.local` has DS digest mismatch with parent (`DS` publishes digest A, child DNSKEY hashes to B)",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "resolver returns `bogus`/`SERVFAIL`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Monitor RRSIG expiry with automated rollover alerts.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`dns-sim:5380` hosts `signed.range.local` and `broken.range.local`; local resolver/helper `validate-zone`; synthetic root/DS fixtures.",
+  "lab_id": "network-0-6-dnssec-chain-of-trust",
+  "objective": "Describe the trust chain from root anchor to zone, validate signed answers, and distinguish DNSSEC `SERVFAIL`/`bogus` from unreachable server.",
+  "proof": "broken.range.local",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "broken.range.local",
+      "observation": "`broken.range.local` has DS digest mismatch with parent (`DS` publishes digest A, child DNSKEY hashes to B)",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "resolver returns `bogus`/`SERVFAIL`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Monitor RRSIG expiry with automated rollover alerts.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which records form the chain?",
+    "which record failed?",
+    "what is the resolver's correct behavior?",
+    "how would you monitor expiry?"
+  ],
+  "scenario": "Query the signed `range.local` zone with `dig +dnssec`, read `DNSKEY`, `DS`, and `RRSIG`, and validate a signed answer. A second synthetic zone has a broken DS link or expired signature, causing validation failure. Name the broken link and the evidence.",
+  "tasks": "1. Query DNSKEY/DS/RRSIG for `signed.range.local` and verify chain to trust anchor.\n2. Validate an A/TXT answer and record the RRSIG inception/expiration.\n3. Query `broken.range.local`; classify result (`SERVFAIL`/`bogus`) versus timeout/no route.\n4. Name the broken link (missing/mismatched DS or expired RRSIG) and the record that proves it.",
+  "title": "DNSSEC Chain of Trust"
+}

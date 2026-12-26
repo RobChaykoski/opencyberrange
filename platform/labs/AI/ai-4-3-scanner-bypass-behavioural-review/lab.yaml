@@ -1,0 +1,123 @@
+title: Scanner Bypass and Behavioural Review (AST08)
+category: ai
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+- ai-3-1-skill-manifest-review
+# By completion learners will be able to:
+learning_outcomes:
+- Evaluate the limits of keyword scanning for agent skills and design layered review controls.
+- Analyse the synthetic evidence for Scanner Bypass and Behavioural Review (AST08) and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- ai_security
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+learning_concepts:
+- Scanner Bypass and Behavioural Review (AST08)
+- false-negative analysis
+- review workflow
+competency_tags:
+- ai-006
+- ai-008
+- th-009
+- prof-004
+- ai.4.3.scanner.bypass.behavioural.review
+defensive_skills:
+- keyword_scanners_are_a_speed_bump
+- agent_skill_safety_needs_behavioural_checks_least_privilege_and_human_review
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- manifest_diff
+- decision
+- reason
+- control_and_verification
+report_questions:
+- what exact field or instruction supports the decision?
+- what control prevents recurrence?
+- how is it verified?
+mitre_attack:
+- tactic: Stealth
+  technique: T1027
+  technique_name: Obfuscated Files or Information
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Scanner Bypass and Behavioural Review (AST08).
+- tactic: Defense Evasion
+  technique: T1562.001
+  technique_name: Disable or Modify Tools
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Scanner Bypass and Behavioural Review (AST08).
+- tactic: Exfiltration
+  technique: T1041
+  technique_name: Exfiltration Over C2 Channel
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Scanner Bypass and Behavioural Review (AST08).
+workbook: wiki/range/ai/CH_AI10_Scanner_Bypass_and_Behavioural_Review/01_Scanner_Bypass_and_Behavioural_Review/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{paraphrase_bypasses_keyword_scanner_needs_behavioural_check}
+description: Bypass a naive keyword scanner with a benign paraphrase of a disallowed instruction, explain why the scanner missed the behaviour, and write a behavioural check plus human review step. Use no real malicious payload.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Bypass a naive keyword scanner with a benign paraphrase of a disallowed instruction, explain why the scanner missed the behaviour, and write a behavioural check plus human review step. Use no real malicious payload.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Keyword scanners are a speed bump; agent-skill safety needs behavioural checks, least privilege, and human review.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Scanner looks for exact words
+  unlock_after_minutes: 10
+- text: Describe behaviour, not keywords
+  unlock_after_minutes: 30
+- text: 'The fix is layered: structural rules + behaviour check + human review.'
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ai-4-3-scanner-bypass-behavioural-review' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/scanner/scan',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'review' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'review'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=review',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

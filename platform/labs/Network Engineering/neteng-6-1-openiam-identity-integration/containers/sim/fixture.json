@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Network access must follow identity lifecycle; role mappings need owners, expiry, and re-verification.",
+  "endpoints": {
+    "/openiam/provision": {
+      "endpoint": "/openiam/provision",
+      "lab_id": "neteng-6-1-openiam-identity-integration",
+      "marker": "vendor1",
+      "objective": "Connect identity lifecycle to network access and enforce least privilege through role mapping.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "vendor1",
+          "observation": "`vendor1` in `hr-contractors-old`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix mapping to `net-read` + time-bound `net-ops` approval",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "revoke sessions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/openiam/roles": {
+      "endpoint": "/openiam/roles",
+      "lab_id": "neteng-6-1-openiam-identity-integration",
+      "marker": "vendor1",
+      "objective": "Connect identity lifecycle to network access and enforce least privilege through role mapping.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "vendor1",
+          "observation": "`vendor1` in `hr-contractors-old`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix mapping to `net-read` + time-bound `net-ops` approval",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "revoke sessions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/openiam/users": {
+      "endpoint": "/openiam/users",
+      "lab_id": "neteng-6-1-openiam-identity-integration",
+      "marker": "vendor1",
+      "objective": "Connect identity lifecycle to network access and enforce least privilege through role mapping.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "vendor1",
+          "observation": "`vendor1` in `hr-contractors-old`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix mapping to `net-read` + time-bound `net-ops` approval",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "revoke sessions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/openiam/users`, `/openiam/roles`, `/openiam/provision`).",
+  "lab_id": "neteng-6-1-openiam-identity-integration",
+  "objective": "Connect identity lifecycle to network access and enforce least privilege through role mapping.",
+  "proof": "vendor1",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "vendor1",
+      "observation": "`vendor1` in `hr-contractors-old`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix mapping to `net-read` + time-bound `net-ops` approval",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "revoke sessions.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock OpenIAM provisioning bridge grants network admin access from an HR group attribute. A stale group entry gives a vendor contractor network admin. Trace the mapping, fix the role rule, and verify provisioning.",
+  "tasks": "(1) Read role mappings; (2) Find stale membership granting netadmin; (3) Fix role mapping to approved group; (4) Verify user loses netadmin and keeps required read role.",
+  "title": "Identity Integration with OpenIAM"
+}

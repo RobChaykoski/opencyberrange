@@ -1,0 +1,143 @@
+{
+  "defensive_takeaway": "Every route needs server-side function authorization; hiding endpoints in the UI is not access control.",
+  "endpoints": {
+    "/api/admin/settings": {
+      "endpoint": "/api/admin/settings",
+      "lab_id": "web-12-5-function-level-authorization-admin-route",
+      "marker": "require_admin",
+      "objective": "Identify broken function-level authorization and enforce role checks on every route.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "require_admin",
+          "observation": "`/api/admin/settings` has only authenticated dependency",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "normal user changes banner text",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: `require_admin` dependency on router",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "route-protection test asserts every non-public route has auth dependency.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/admin/users": {
+      "endpoint": "/api/admin/users",
+      "lab_id": "web-12-5-function-level-authorization-admin-route",
+      "marker": "require_admin",
+      "objective": "Identify broken function-level authorization and enforce role checks on every route.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "require_admin",
+          "observation": "`/api/admin/settings` has only authenticated dependency",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "normal user changes banner text",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: `require_admin` dependency on router",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "route-protection test asserts every non-public route has auth dependency.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/me": {
+      "endpoint": "/api/me",
+      "lab_id": "web-12-5-function-level-authorization-admin-route",
+      "marker": "require_admin",
+      "objective": "Identify broken function-level authorization and enforce role checks on every route.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "require_admin",
+          "observation": "`/api/admin/settings` has only authenticated dependency",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "normal user changes banner text",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: `require_admin` dependency on router",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "route-protection test asserts every non-public route has auth dependency.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/admin/users`, `/api/admin/settings`, `/api/me`); normal and admin synthetic users.",
+  "lab_id": "web-12-5-function-level-authorization-admin-route",
+  "objective": "Identify broken function-level authorization and enforce role checks on every route.",
+  "proof": "require_admin",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "require_admin",
+      "observation": "`/api/admin/settings` has only authenticated dependency",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "normal user changes banner text",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: `require_admin` dependency on router",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "route-protection test asserts every non-public route has auth dependency.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A mock API has an admin route hidden from the UI but still routed; a normal user token can call it directly. Find the route in the API inventory, call it, show the impact, and implement role-based authorization with deny-by-default.",
+  "tasks": "(1) Compare OpenAPI routes with UI links; (2) Call admin route with normal token; (3) Read/modify synthetic setting; (4) Add server-side role dependency and test matrix.",
+  "title": "API5 \u2014 Function-Level Authorization on an Admin Route"
+}

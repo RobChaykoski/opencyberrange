@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Governance turns identities into accountable decisions. Mine roles from real entitlements, define forbidden combinations, certify on a cadence, and keep the evidence.",
+  "endpoints": {
+    "/certifications": {
+      "endpoint": "/certifications",
+      "lab_id": "identity-6-1-openiam-governance",
+      "marker": "jdoe",
+      "objective": "Model roles and entitlements, enforce separation of duties, and run an evidence-backed certification campaign.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "jdoe",
+          "observation": "Synthetic user `jdoe` holds `vendor-requester` + `vendor-approver`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: split roles, add SoD rule, require dual approval, quarterly certification, compensating monitoring of vendor master changes.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/entitlements": {
+      "endpoint": "/entitlements",
+      "lab_id": "identity-6-1-openiam-governance",
+      "marker": "jdoe",
+      "objective": "Model roles and entitlements, enforce separation of duties, and run an evidence-backed certification campaign.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "jdoe",
+          "observation": "Synthetic user `jdoe` holds `vendor-requester` + `vendor-approver`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: split roles, add SoD rule, require dual approval, quarterly certification, compensating monitoring of vendor master changes.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/roles": {
+      "endpoint": "/roles",
+      "lab_id": "identity-6-1-openiam-governance",
+      "marker": "jdoe",
+      "objective": "Model roles and entitlements, enforce separation of duties, and run an evidence-backed certification campaign.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "jdoe",
+          "observation": "Synthetic user `jdoe` holds `vendor-requester` + `vendor-approver`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: split roles, add SoD rule, require dual approval, quarterly certification, compensating monitoring of vendor master changes.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/sod/policies": {
+      "endpoint": "/sod/policies",
+      "lab_id": "identity-6-1-openiam-governance",
+      "marker": "jdoe",
+      "objective": "Model roles and entitlements, enforce separation of duties, and run an evidence-backed certification campaign.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "jdoe",
+          "observation": "Synthetic user `jdoe` holds `vendor-requester` + `vendor-approver`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: split roles, add SoD rule, require dual approval, quarterly certification, compensating monitoring of vendor master changes.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`iga-sim:8080` (`/roles`, `/entitlements`, `/sod/policies`, `/certifications`); synthetic employees only.",
+  "lab_id": "identity-6-1-openiam-governance",
+  "objective": "Model roles and entitlements, enforce separation of duties, and run an evidence-backed certification campaign.",
+  "proof": "jdoe",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "jdoe",
+      "observation": "Synthetic user `jdoe` holds `vendor-requester` + `vendor-approver`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Fix: split roles, add SoD rule, require dual approval, quarterly certification, compensating monitoring of vendor master changes.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "A governance simulation models OpenIAM concepts: role definitions, entitlement mining, separation-of-duties policies, and access certification. Find the toxic role combination, run a certification campaign for a synthetic manager, and write the governance decision.",
+  "tasks": "(1) Map roles to entitlements; (2) Find the role combo violating `approve_vendor` + `create_vendor`; (3) Launch a certification campaign and record one approve/revoke decision; (4) Write the SoD policy and compensating control.",
+  "title": "OpenIAM Identity Governance \u2014 Roles, SoD, and Certification"
+}

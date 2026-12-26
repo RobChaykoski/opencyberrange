@@ -1,0 +1,92 @@
+{
+  "defensive_takeaway": "Third-party APIs are untrusted inputs; validate their payloads, cap size/time, fail closed, and isolate the integration.",
+  "endpoints": {
+    "/api/sync": {
+      "endpoint": "/api/sync",
+      "lab_id": "web-12-10-unsafe-upstream-consumption",
+      "marker": "role",
+      "objective": "Identify unsafe third-party API consumption and harden with schema validation, limits, timeout/circuit breaker, and trust boundaries.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "role",
+          "observation": "Upstream response with `role` extra field is merged into local object",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "oversized body consumes memory",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: JSON schema validation, field allowlist, body limit, timeout, circuit breaker, verify TLS/hostname.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/upstream/mock": {
+      "endpoint": "/api/upstream/mock",
+      "lab_id": "web-12-10-unsafe-upstream-consumption",
+      "marker": "role",
+      "objective": "Identify unsafe third-party API consumption and harden with schema validation, limits, timeout/circuit breaker, and trust boundaries.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "role",
+          "observation": "Upstream response with `role` extra field is merged into local object",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "oversized body consumes memory",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: JSON schema validation, field allowlist, body limit, timeout, circuit breaker, verify TLS/hostname.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/upstream/mock` POST to configure partner response, `/api/sync`); local mock only.",
+  "lab_id": "web-12-10-unsafe-upstream-consumption",
+  "objective": "Identify unsafe third-party API consumption and harden with schema validation, limits, timeout/circuit breaker, and trust boundaries.",
+  "proof": "role",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "role",
+      "observation": "Upstream response with `role` extra field is merged into local object",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "oversized body consumes memory",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: JSON schema validation, field allowlist, body limit, timeout, circuit breaker, verify TLS/hostname.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A mock service consumes JSON/XML from an upstream partner without size limits, schema validation, or trust checks. Send a crafted upstream response that injects unexpected fields/oversized body through the mock integration, show the impact, and design a safe consumer.",
+  "tasks": "(1) Inspect consumer behavior; (2) Craft oversized/malformed/extra-field upstream payload; (3) Show impact (e.g., stored extra field or error leak); (4) Write safe-consumption checklist.",
+  "title": "API10 \u2014 Unsafe Upstream Consumption"
+}

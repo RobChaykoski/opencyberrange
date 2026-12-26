@@ -1,0 +1,41 @@
+{
+  "defensive_takeaway": "A defensible network is a reconciled source of truth, explicit policy, tested segmentation, and automation with verification.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "neteng-9-1-network-engineering-capstone",
+      "marker": "capstone",
+      "objective": "Combine source of truth, monitoring, segmentation, NAC, identity, and automation into an evidence-backed design review.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "capstone",
+          "observation": "Accepted report reconciles all six layers, cites tests before/after, and names residual risk (flat management VLAN or unowned device).",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` combined fixtures from the track labs.",
+  "lab_id": "neteng-9-1-network-engineering-capstone",
+  "objective": "Combine source of truth, monitoring, segmentation, NAC, identity, and automation into an evidence-backed design review.",
+  "proof": "capstone",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "capstone",
+      "observation": "Accepted report reconciles all six layers, cites tests before/after, and names residual risk (flat management VLAN or unowned device).",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "Design and defend a small campus network: reconcile NetBox, fix firewall segmentation, enforce NAC quarantine, map identity to network roles, automate a change with NAPALM, and produce a network security report with residual risk.",
+  "tasks": "(1) Reconcile inventory and topology; (2) Fix policy and NAC issues; (3) Apply an automated change safely; (4) Produce report: diagram, findings, changes, residual risk; (5) Recommend one monitoring improvement.",
+  "title": "Network Engineering Capstone \u2014 Secure Campus Segmentation"
+}

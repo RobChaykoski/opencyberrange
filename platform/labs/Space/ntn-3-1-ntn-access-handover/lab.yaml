@@ -1,0 +1,124 @@
+title: NTN Access Handover — Trusting an Unverified Neighbour
+category: space
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+- ntn-2-1-ttc-replay
+- ntn-2-2-ground-segment-authorisation
+# By completion learners will be able to:
+learning_outcomes:
+- Model a handover trust decision, identify the missing neighbour verification, prove the accepted handover, and state a control with operational cost.
+- Analyse the synthetic evidence for NTN Access Handover and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+- incident_forensics
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: triage note, artifact, control rationale.'
+learning_concepts:
+- NTN Access Handover
+- trust decision table
+- cost/availability trade-off
+competency_tags:
+- ntn-005
+- net-015
+- net-021
+- prof-003
+- ntn.3.1.ntn.access.handover
+defensive_skills:
+- a_neighbour_list_is_an_allowlist_only_if_entries_are_verified
+- authenticate_the_peer_before_handing_over_a_session_monitor_handovers_to_unverif
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- triage_note
+- artifact
+- control_rationale
+report_questions:
+- what evidence should the neighbour present?
+- what is the availability cost of the control?
+- which log detects an unverified handover?
+mitre_attack:
+- tactic: Credential Access
+  technique: T1557
+  technique_name: Adversary-in-the-Middle
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in NTN Access Handover.
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in NTN Access Handover.
+- tactic: Lateral Movement
+  technique: T1021
+  technique_name: Remote Services
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in NTN Access Handover.
+workbook: wiki/range/space/CH_NTN05_NTN_Access_Handover/01_NTN_Access_Handover/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{unverified_neighbour_handover_accepted}
+description: A simulated satellite-5G access node hands a session to a neighbour cell. The handover policy trusts a neighbour list entry without verifying its identity evidence. Model the trust decision, show the abuse, and state the control and its cost.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A simulated satellite-5G access node hands a session to a neighbour cell. The handover policy trusts a neighbour list entry without verifying its identity evidence. Model the trust decision, show the abuse, and state the control and its cost.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: A neighbour list is an allowlist only if entries are verified. Authenticate the peer before handing over a session, monitor handovers to unverified neighbours, and accept that strict verification can cost coverage during outages.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compare policy fields with neighbour fields
+  unlock_after_minutes: 5
+- text: The request accepts a caller-supplied neighbour ID
+  unlock_after_minutes: 20
+- text: A control that blocks all handovers is not acceptable — explain the fallback cost.
+  unlock_after_minutes: 45
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ntn-3-1-ntn-access-handover' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/neighbours',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'sat-5g-b' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'sat-5g-b'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=sat-5g-b',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

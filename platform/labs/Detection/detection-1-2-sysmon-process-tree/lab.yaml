@@ -1,0 +1,123 @@
+title: Sysmon Process and Network Telemetry
+category: forensics
+difficulty: beginner
+estimated_time: 120
+prerequisites:
+- detection-1-1-windows-event-triage
+# By completion learners will be able to:
+learning_outcomes:
+- Reconstruct an Office-to-PowerShell process tree from Sysmon Event ID 1, correlate Event ID 3 with DNS/TLS flow names, and identify Event ID 10 LSASS access.
+- Analyse the synthetic evidence for Sysmon Process and Network Telemetry and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: process tree, query result, triage note.'
+learning_concepts:
+- Sysmon Process and Network Telemetry
+- Event ID 1/3/10 field cards
+- process-tree drawing exercise
+competency_tags:
+- win-017
+- win-018
+- th-004
+- th-005
+- detection.1.2.sysmon.process.tree
+defensive_skills:
+- block_office_child_processes_with_asr_enable_script_block_logging_and_monitor_ls
+- process_trees_can_be_spoofed_so_corroborate_with_network_and_image_load_evidence
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- process_tree
+- query_result
+- triage_note
+report_questions:
+- which parent-child edge is the strongest indicator?
+- what benign explanation exists for an Office child process?
+- which ASR rule would block it?
+mitre_attack:
+- tactic: Execution
+  technique: T1059.001
+  technique_name: PowerShell
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Sysmon Process and Network Telemetry.
+- tactic: Execution
+  technique: T1204.002
+  technique_name: Malicious File
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Sysmon Process and Network Telemetry.
+- tactic: Credential Access
+  technique: T1003.001
+  technique_name: LSASS Memory
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Sysmon Process and Network Telemetry.
+workbook: wiki/range/detection/CH_DET02_Sysmon_Process_and_Network_Telemetry/01_Sysmon_Process_and_Network_Telemetry/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{winword_spawns_powershell_lsass_access}
+description: An analyst suspects a malicious document opened on `fin-laptop07.lab.example`. Sysmon events are available for the same window. Reconstruct the process tree, find the outbound connection, and identify the credential-access attempt.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: An analyst suspects a malicious document opened on `fin-laptop07.lab.example`. Sysmon events are available for the same window. Reconstruct the process tree, find the outbound connection, and identify the credential-access attempt.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Block Office child processes with ASR, enable Script Block Logging, and monitor LSASS opens with non-system callers. Process trees can be spoofed, so corroborate with network and image-load evidence.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: sensor
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Group Event ID 1 by `ParentImage` before reading command lines
+  unlock_after_minutes: 5
+- text: Event ID 3 `DestinationIp` joins to `zeek-dns.jsonl` `answers`
+  unlock_after_minutes: 15
+- text: Event ID 10 `GrantedAccess` `0x1010` is a classic LSASS read mask, but cite the event fields.
+  unlock_after_minutes: 35
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='detection-1-2-sysmon-process-tree' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/datasets/sysmon.jsonl',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'WINWORD.EXE' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'WINWORD.EXE'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=WINWORD.EXE',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

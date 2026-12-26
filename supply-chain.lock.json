@@ -598,7 +598,7 @@
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
     },
     "platform/backend/app/data/badge-competencies.yaml": {
-      "sha256": "3186fe0f23d76a865855a6084656252c3ed867e7d0127ba6d959b69621a4634a"
+      "sha256": "dc0a9a0c87580295719bcfa8df0a3b26416c04e62a9d744e586a408f395c48dc"
     },
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
       "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
@@ -616,10 +616,10 @@
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "5c28a67b48aedcfd810adee7f0bbbe5e12978576e3a0152ba0a950717a60e785"
+      "sha256": "43efa45235b78f77a436c07f02f6b215b8d990047001e8c8307a3d6ddf1f7552"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
-      "sha256": "4aadffab7b6cf192dd33fb3e9eedef6063db5c621c58da1810621ff797f0e83a"
+      "sha256": "2464e23f711ebc9d667ef23600affdcc218bd9d0d2f571c13733912a8a6c5e0f"
     },
     "platform/backend/app/data/competency-taxonomy.yaml": {
       "sha256": "7c2d95d9d7394799c9802667d67affe7530d07baa1e793a17ca25782d71ebd69"
@@ -670,7 +670,7 @@
       "sha256": "f1ea46f9640c4110e010840ad949abdb3e4c75424ff70b59d016beb0c47be410"
     },
     "platform/backend/app/data/detection-pathway.yaml": {
-      "sha256": "c5668d0a83acba2ca2991b247f35b81344c4cdded141d5a547e418f2d938ce7d"
+      "sha256": "02646c37a1fe43364651c90dcdffaa72a9671c6cc4fce6bc26d26f0a8dcf2100"
     },
     "platform/backend/app/data/devfest-2027.yaml": {
       "sha256": "fb184dcad496ac122d6ac2a475b7f59301819efa1d5b27c9d2e59d3941f646ec"
@@ -745,7 +745,7 @@
       "sha256": "ce04dde4b6218e9a2635bc2885767d0ecce2f19c3b47803c50ac7cdd8ab4d081"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "c25c697e40ccf2ff33dde8b91e64165ad9a1d29b8f5fbbed584019195a0ebafc"
+      "sha256": "7211818215b1c532eebbb6fb94b3ded768addc3f3e4d86e455e88bfd638bf0f7"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
@@ -760,7 +760,7 @@
       "sha256": "a89c04cfad035e478fd05249a7e6bcd8cfd3b6d5ecb5eb20403982dd2ba81dd2"
     },
     "platform/backend/app/data/nice/lab-mappings.yaml": {
-      "sha256": "9fb7f30773a255caf17a630d18da7dbffbe580724e4435788b7fb9d5b93295a6"
+      "sha256": "a9df7eb88b62b4c2c088bb84af2f5c01122d07e0ad36a6b95ea7319f8ea86fe4"
     },
     "platform/backend/app/data/nice/nice-v2.2.0.json.gz": {
       "sha256": "462e45859d788197344f6321e9995a2c2e16508e7aa41f03ad26d262b388b41f"
@@ -769,7 +769,7 @@
       "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
     },
     "platform/backend/app/data/opengrc-training-map.json": {
-      "sha256": "6173ebabd4f00424a467c6c034af236e2acddcf6bf3e1d94c08de656186180ee"
+      "sha256": "91173546bee4dfbfa514c347c70da9808efa8a7ffe2d8bfa3cb6475c6178a310"
     },
     "platform/backend/app/data/owasp-security-baseline.yaml": {
       "sha256": "a67628fe072235c02aeecb19b468f5c71fd4e5d66163f6a3a2c4c3c19caa3fc4"
@@ -793,7 +793,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "86180fddb08e6648c3a3d1c37c9900a80331140ca31cf24b5d69a49748b45afb"
+      "sha256": "41b67f8b22217e19b22d78af1a196c7e4ae67a90813852f73d05298c9e35e21a"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1156,7 +1156,7 @@
       "sha256": "c44aa6f8bbb6d055aee806b5467536b6ac05c35a5041882f43899818c4a6dfeb"
     },
     "platform/backend/app/scripts/seed_curriculum.py": {
-      "sha256": "61c35f181ea81920035010892b12e392782628373070ec13fb639e22ef4c954b"
+      "sha256": "20b4d87a91cdf16026d091cc0db137cb0808dae7add7bfc4eba748bc5c20407f"
     },
     "platform/backend/app/scripts/seed_demo_class.py": {
       "sha256": "6915f64adf916a6715607a0bf3c4d7609ff91fe8ca7a3c5488a368ad2a68d781"
@@ -1378,7 +1378,7 @@
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
     },
     "platform/backend/app/services/docker_manager.py": {
-      "sha256": "36ca908b94b56b0c5bb2223e965b365c7c8900319ccf46ac1dcbb6f5a5778d55"
+      "sha256": "ba449b3ce4e366bc0267d551da6c4816d71de6a41f84235824d8736b6e4f2f63"
     },
     "platform/backend/app/services/erasure.py": {
       "sha256": "5d10aa6f27f0bf1b64446938f3c87834b037df3966d18647f8cc51ba88827af5"
@@ -1687,7 +1687,7 @@
       "sha256": "cdfcf6b838ea031951ab79e8002e955e6e39c7361c85a1750502fdbf4431627b"
     },
     "platform/backend/app/services/track_aliases.py": {
-      "sha256": "922dde4eb2a81142bd4c7e21f0e1863f2b4b99205b85962e31c86649ac355334"
+      "sha256": "2352482b11af82814de9e2feac61e7a2e552b1b170de859364785b4c3104f099"
     },
     "platform/backend/app/services/upload_safety.py": {
       "sha256": "b34148ba7534d1184c2a0f805e89826c1847b7dfb97f7d07d9d6c055c25fa431"
@@ -1726,7 +1726,7 @@
       "sha256": "35a06338ffec3dda48942b748223dad97c88aae9a2e5b6f6c6671a1f67a42402"
     },
     "platform/backend/app/wiki_registry.json": {
-      "sha256": "29334fc09cd58a151e1d1cfd7cae3f0d31ff632eeb191bbf02f533461dd0f065"
+      "sha256": "0dadb0feee12758d542ce75ba8bcbbe4bac32b10c97f1e2b4bd0a8a5bfb3d2e6"
     },
     "platform/backend/lab_metadata.schema.json": {
       "sha256": "2bc7b30eb77e9c66d0545544f2d08441d90ea4d7707bf94efc257664ed490750"
@@ -1759,10 +1759,10 @@
       "sha256": "5e773728234f776d387017e7fe46368a308fc80167c64ffdd6d2a46e86cf4b9e"
     },
     "platform/frontend/nginx-ssl.conf": {
-      "sha256": "dfb0490b43e81fa1d653de0d37fc156afee3d97ee041707f39c75c2e4121c456"
+      "sha256": "c5ca96e7e04917e3a098d4d50e2d86759b92e248005d7f7808e59baecb343526"
     },
     "platform/frontend/nginx.conf": {
-      "sha256": "5d64ea013d2fa704f5a4c5b955b97624d6c823049a5bb57374bd672283cbbe5e"
+      "sha256": "4f73473d7ef063e48c6e8fae9fb72c2bb38ae6571909634db1ba7eb844ee830f"
     },
     "platform/frontend/package-lock.json": {
       "sha256": "b9df291c97c049434349a81ed23c91884e078bfdcefb7490a7f115510a8696d4"
@@ -2983,7 +2983,7 @@
       "sha256": "dd683f41011e70eb206109cdec991afab687afcbb8a768f9b9b653ae23d6a383"
     },
     "scripts/validate-lab.py": {
-      "sha256": "e7033813f37f1d6d4ac75369631dbbb4543f7d6bfce1ece694d31004b9c4d9ef"
+      "sha256": "fe6c254ad32828252442a8d7a02d13b6040fd55e759f25499adb08441e817f77"
     },
     "scripts/validate_lab_metadata.py": {
       "sha256": "6d0cad12c5c6277a02a512b7ee6703def024aa1008a5621a38b2203cd2f3cd20"
@@ -3029,6 +3029,66 @@
       "services": [
         "intake",
         "vault"
+      ]
+    },
+    "ai-3-1-skill-manifest-review": {
+      "content_hash": "2c25fad63ad5428ff7eca279633dfe1afd05e0958698efbed67d04824dc27b0d",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-3-2-skill-provenance-registry": {
+      "content_hash": "58ea8e0cae49f747b2c757d4fe041bf0dc4855a06cbc23f5fe23d511af6b78c5",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-3-3-overprivileged-skill-reduction": {
+      "content_hash": "7d0b06cf08e6df1beaed77b7a5052e21ea4b2aec710e4ba06f11a810a50c8d26",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-3-4-manifest-metadata-hidden-keys": {
+      "content_hash": "300427f58bf754508467735f5ccc3aaf92e63da43b9c5cfed831b6736eb50ea1",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-3-5-pin-external-instructions": {
+      "content_hash": "813e2bf2e8b30531a408a440bdfa9759f72244724495b95fc4ed26bae88e474a",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-4-1-isolate-agent-workflow": {
+      "content_hash": "58978650fb4b5f1efb926140a9f82bef599d7288e5498bd43460b236d3083a83",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-4-2-detect-skill-update-drift": {
+      "content_hash": "22e23701ddd37da1bdad23575f911104beffaefa2d71ebdd109ff5dd0d60be57",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-4-3-scanner-bypass-behavioural-review": {
+      "content_hash": "e447813888a7652b5f9807b15022bc59faf657e7b5566c40011659a19a6b30dd",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-5-1-skill-inventory-approval": {
+      "content_hash": "495e874e1f33c2bac4c66b48320d4bbfdd09fa166a56de4e7d955e60acb55636",
+      "services": [
+        "sim"
+      ]
+    },
+    "ai-5-2-cross-platform-manifest-mapping": {
+      "content_hash": "419d4285bab007e4c3eee5b222e0bb02042522d928db97164794c97653b5d08e",
+      "services": [
+        "sim"
       ]
     },
     "beginning-cybersecurity-1-1-rangebox-first-steps": {
@@ -3139,6 +3199,66 @@
         "portal"
       ]
     },
+    "cyber-physical-1-1-ghost-horizon": {
+      "content_hash": "ac7acf854bfb660577c36c93b855ef4af2fc0d68825b9619a9e354535cb26229",
+      "services": [
+        "sim"
+      ]
+    },
+    "cyber-physical-2-1-blackout-on-the-grid": {
+      "content_hash": "7f754e0d0c57c45b97b0b2ca00eccb33162704369117a8bca828c9c1b272e6dd",
+      "services": [
+        "sim"
+      ]
+    },
+    "cyber-physical-3-1-silent-orbit": {
+      "content_hash": "c6892c1238a1edc3d25b32dcba831f3bd16e2302cdb5f7fddbc838d5b402f4a4",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-1-1-windows-event-triage": {
+      "content_hash": "463f5204da343d0c365444fde37a07768394880d9a827510b9b8069db66f7ca5",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-1-2-sysmon-process-tree": {
+      "content_hash": "bc5c56ebd3b52330c30d0754d586cfc50bcb129fba88b350b595af7fe98c1d37",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-2-1-sigma-rule-authoring": {
+      "content_hash": "7b49eae9180fcfdb655e724cda3801d20334dc3984ca925a31e825615ccfc25c",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-2-2-zeek-dns-tunnel": {
+      "content_hash": "36dcb88195081afe22850369b0d517df891a57c7a49a26a8e531c1cfd35f9c83",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-2-3-suricata-alert-triage": {
+      "content_hash": "d85022d573c6e970b50d26e9639c95623991d4e25144cc79d7f640d0ea1bc3f5",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-3-1-kql-hunt": {
+      "content_hash": "21f88df749dcf2bf23972de3e50a03fa178492234c09608033b48645c09a5a99",
+      "services": [
+        "sim"
+      ]
+    },
+    "detection-3-2-multi-stage-hunt": {
+      "content_hash": "1ee90750cd4db91a37d77b45f2954f85fbce556fe54479d2f860859061ce9ae6",
+      "services": [
+        "sim"
+      ]
+    },
     "forensics-1-1-windows-memory-volatility": {
       "content_hash": "2dbef5e47b378c1033cdc463e67e371ffb715684c4cf5701c53b2b752f469a00",
       "services": [
@@ -3197,6 +3317,54 @@
       "content_hash": "54ba634341018e5e1dd19beb03a5b4804920f91ae954493d2cf32bee4b6b4c5c",
       "services": [
         "entra"
+      ]
+    },
+    "identity-3-1-active-directory-kerberos": {
+      "content_hash": "2f36d938882c0d131abd551c1105b3e6f20b1799c15989637a3737c3062ccef5",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-3-2-entra-hybrid-identity": {
+      "content_hash": "1452a333914e1284ae358e51b7d417c3c55316eb9f7920165a0b9c94fb5db6fb",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-4-1-keycloak-oidc": {
+      "content_hash": "c13ab84120071374287dbfefb1f170b3864ce82b0c2be11b0a10bed8712e1c1a",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-4-2-authentik-mfa": {
+      "content_hash": "6605581667a866c0c0372ea30a7de320b49ad7fd4f415dfeb675930362dd1571",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-5-1-saml-oidc-federation": {
+      "content_hash": "1421da1870b70c98dd2ae79b5c35d5090a89713c6716acf6db2495aa54ad9779",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-5-2-access-review-jml": {
+      "content_hash": "d20a9d2b2e464473dfecaf2dc21d39769724cbf1ce1c7e040fdeef35ae39830c",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-6-1-openiam-governance": {
+      "content_hash": "5fb6b54d5ddff7c4a9db9be3dfc7097e2efae8fe992b0dd7af0344bd5e2c9482",
+      "services": [
+        "sim"
+      ]
+    },
+    "identity-7-1-iam-capstone": {
+      "content_hash": "964af9cf295a18adf4a2f8ab5b19b03918a6c9753667192a88af1ffedd71a142",
+      "services": [
+        "sim"
       ]
     },
     "linux-1-1-ssh-service-detection": {
@@ -3536,6 +3704,60 @@
       "content_hash": "959c554dbda2179cd2181dc46131b8977c0e9b75a6b7db26f65a5f402f918c73",
       "services": []
     },
+    "neteng-1-1-netbox-source-of-truth": {
+      "content_hash": "4751b7b579e5012a1e57a70d9099c1b1494e6f6fda685cdd536b8ae4618140b8",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-2-1-librenms-monitoring": {
+      "content_hash": "5e6f316bce90f2a8fba063c26edfd2d20f35f5d54076bbd02261ab1cdfe8fc5e",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-3-1-oxidized-config-backup": {
+      "content_hash": "778838094457871e504afdb48e606ea348e0fa1609d19e8435e5a0c56a26c631",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-4-1-opnsense-segmentation": {
+      "content_hash": "2ab7c5b22b2b7d9bc67dcf20bc9ee924df718d0832c5987612d52f7363a4cd57",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-5-1-packetfence-zero-trust": {
+      "content_hash": "f748bde3866f97b6b6ec75f8f8ecf8dc5f49ec28b1e2bdb779b06b70e2effb58",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-6-1-openiam-identity-integration": {
+      "content_hash": "894956150e48e6f8bdf613ff928f55a184ddadff6aa12bd4c6b407b30fea6e5c",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-7-1-napalm-network-automation": {
+      "content_hash": "189ac0303eb86c3e75fd54692a3dfa080d3f925719ddfbcf8668be4e220d38b6",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-8-1-openvswitch-mininet": {
+      "content_hash": "106cf7c7fc949c4f1a205c12e2aeac2289fa3b3fe0e72ddc7bff4f97e218700f",
+      "services": [
+        "sim"
+      ]
+    },
+    "neteng-9-1-network-engineering-capstone": {
+      "content_hash": "9abfee46fa9a3825158336c2dc9663803dc770e17dba3171efb0ca9c23b5724f",
+      "services": [
+        "sim"
+      ]
+    },
     "network-0-1-ping-basics": {
       "content_hash": "8a61df64b8ab844b6d61630b7458870457e0a7d6a419557262cbde84ac563692",
       "services": [
@@ -3553,6 +3775,24 @@
       "content_hash": "f1071f0c9aab039f6692013e6b235587cb3a1944464fcc8158dbae5f13033325",
       "services": [
         "target"
+      ]
+    },
+    "network-0-4-dmarc-policy-alignment": {
+      "content_hash": "ec0858abbf9c4763d4540addc18644cb0874064a302b8a0bfa6f3bef5dde083e",
+      "services": [
+        "sim"
+      ]
+    },
+    "network-0-5-dkim-signature-verification": {
+      "content_hash": "616c3cad9aee3224049a6c240d500629545798496713e6c0d0ee89f95d6d880f",
+      "services": [
+        "sim"
+      ]
+    },
+    "network-0-6-dnssec-chain-of-trust": {
+      "content_hash": "b7e30a90f0c0e7e86b1c763a06a607f104f97d8f86e451499d8d340ca1a94ae9",
+      "services": [
+        "sim"
       ]
     },
     "network-1-1-packet-capture-analysis": {
@@ -3678,6 +3918,48 @@
         "bus"
       ]
     },
+    "ntn-1-2-housekeeping-integrity": {
+      "content_hash": "d09dd1ffd8f51a4fc2898b1614a5082fc045d352613d92e34562002223bb4816",
+      "services": [
+        "sim"
+      ]
+    },
+    "ntn-2-1-ttc-replay": {
+      "content_hash": "8819b78dc4cfe74bf8a13a599ca84f353c1999282bf8d918cd465121474c89a5",
+      "services": [
+        "sim"
+      ]
+    },
+    "ntn-2-2-ground-segment-authorisation": {
+      "content_hash": "4692a6a990e936a9659e783a46e8bff6d4ca0e0663ac996300d03478312215de",
+      "services": [
+        "sim"
+      ]
+    },
+    "ntn-3-1-ntn-access-handover": {
+      "content_hash": "be09dcce44a5f34b5090dbe66ea7b06b4283e6d72d7df1589620eb268f7c3b60",
+      "services": [
+        "sim"
+      ]
+    },
+    "ntn-3-2-payload-data-boundary": {
+      "content_hash": "0b51074f3f41619d82aefc98adf4f613c6d2a656eec7f50fbe75a471fa7835c3",
+      "services": [
+        "sim"
+      ]
+    },
+    "ntn-4-1-mission-resilience-case": {
+      "content_hash": "5563511f9b31f6cfa2c95a1e3b4f33723e948e2261e863d0e3b9c12e2166ec15",
+      "services": [
+        "sim"
+      ]
+    },
+    "ntn-4-2-constellation-and-supply-chain": {
+      "content_hash": "66604223791cfa4beb2cae50e06b57a0254da1c575dcdaf992441023df68d3b5",
+      "services": [
+        "sim"
+      ]
+    },
     "osint-1-1-public-footprint": {
       "content_hash": "3f750217503020e8de82f3cf67d45a0dc62f2f96eecf355a2d6363127575fe29",
       "services": [
@@ -3771,6 +4053,108 @@
         "guide"
       ]
     },
+    "platform-1-1-docker-container-security": {
+      "content_hash": "3c1b038fc3e8a4819686cbbcc202d42ee4e770ad14f7ab7a1ef0211baff47984",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-2-1-kubernetes-hardening": {
+      "content_hash": "c9f5a9644f15ad0c3925daf9b9adbb7b779326715a4377fa55a35530d3fd25bd",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-3-1-cicd-pipeline-security": {
+      "content_hash": "eacd1097235085b71aef0852a622b922f16a00c8abe174b81f1c8ff2faf3cc4e",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-4-1-terraform-iac-security": {
+      "content_hash": "42a097e7e9d7d132fd355f0ccc337cd58e75c5413ff6a98c99c930875d833887",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-5-1-ansible-configuration-management": {
+      "content_hash": "130755c43f239af47b72fa713806a267b454368699dd967e49b963b9f62d3371",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-6-1-cilium-ebpf-hubble": {
+      "content_hash": "de93f494fbc1d0b6eb73b36be8a920616617d5614a3c10b9786827879c1ba1b4",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-7-1-calico-network-policy": {
+      "content_hash": "af1aff3f8abca30975083e90f1d19309ef7fd1f686d059d7873fc0c79e8f1c7b",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-8-1-istio-service-mesh": {
+      "content_hash": "b45da8c5a7d2e90dc973b13b6853697f37bd3c25fcafc2710081fc0cfdeaa37b",
+      "services": [
+        "sim"
+      ]
+    },
+    "platform-9-1-platform-engineering-capstone": {
+      "content_hash": "2b0656d5cb2e2852e98ef70370167527559456bcc88276f26344190a850cb5ae",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-1-1-telemetry-foundations": {
+      "content_hash": "1ceea5fb83ac391d1fb617c099b4705bf1db294f3a7119ed47f44258f61aa704",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-2-1-network-detection-suricata": {
+      "content_hash": "f941a8f6ce9197d774df6db1d901027e8f9c02932645cba46b89ccb4d200f2ab",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-3-1-network-metadata-zeek": {
+      "content_hash": "1cd8eaec6f9ca4406671d1a889e4c02b67d7f29345e1f60e03e422346cb70a50",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-4-1-endpoint-detection-wazuh": {
+      "content_hash": "37ceab50eaae1f8aceb75196fa24764045c751a5161ffe2dcf08ebb65a4611fe",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-5-1-alert-triage-case-management": {
+      "content_hash": "80c8e0e3eed0b42af3fc13d4814dc678954d2c1007a0161c9da3994181ae338a",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-6-1-detection-as-code": {
+      "content_hash": "8126cdea0b6123fe0be4193f4474d6806b67f2301c4afe6285584a7f4b1721eb",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-7-1-host-defense-fail2ban": {
+      "content_hash": "952fb3036f59cfd660c6bd6ac3120200360663dc5ca6a9ab8bcc4c724194be78",
+      "services": [
+        "sim"
+      ]
+    },
+    "soc-8-1-security-onion-capstone": {
+      "content_hash": "8b3b12957973cc374e0fe333d9b7a247501bf68cb16ea03c7cb82fad9e0ad44d",
+      "services": [
+        "sim"
+      ]
+    },
     "software-security-1-1-hidden-export-route": {
       "content_hash": "f9da6c44436f29afc554cb2acac0c1d26e02283871d231a1e85a12adfafd2eca",
       "services": [
@@ -3805,6 +4189,54 @@
       "content_hash": "7d3b57bd759abf9c56c436b8fdffdf0c0bacee5d3911cbda49e4531e92738e92",
       "services": [
         "api"
+      ]
+    },
+    "vm-1-1-asset-inventory-and-exposure": {
+      "content_hash": "8c6f05c3bfa81df48eff289b0161fed1500b6c82f0bb09a688cb4566a2825652",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-2-1-openvas-authenticated-scanning": {
+      "content_hash": "d5a6eb4fcd91c12243fb7124ae3b5c42d0415ee2602bea8fa82ebcf3fdf14a3e",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-3-1-nessus-concepts-web-scanning": {
+      "content_hash": "f2419d80c706788ceb70b3a28c4897ac73a52ed95dd3c5394d6212ecfbbe8ef6",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-4-1-risk-scoring-and-prioritisation": {
+      "content_hash": "6e679003161fed1f8d9a9a6d0b0a934ddace26d85ddd77b956d70c01fbfbdd5d",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-5-1-patch-validation": {
+      "content_hash": "6d171207990ce07072e471e239172b4917bd24d1e5615dd8d1e01d9c18fccecd",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-6-1-exceptions-and-remediation-workflow": {
+      "content_hash": "89a2651773ca1050c18159286da0b9207821d1b05e20ea757d93d4b32a8d4126",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-7-1-host-hardening-with-lynis": {
+      "content_hash": "5114b552323c8b43b166d807fbbc2fa2e86aaf56d46c4a6a441a09d1ea5f9efa",
+      "services": [
+        "sim"
+      ]
+    },
+    "vm-8-1-vulnerability-management-capstone": {
+      "content_hash": "b253937ccd0902e456fcd4cbaeae5915cd3e29e3e1d1e1afb0fe37c270cfd05a",
+      "services": [
+        "sim"
       ]
     },
     "web-1-1-basic-directory-enumeration": {
@@ -3927,6 +4359,66 @@
       "content_hash": "a54eb537244837b0612611ef63d6da470d8a56d0c35864e93f050cb1a0d49638",
       "services": [
         "webapp"
+      ]
+    },
+    "web-12-1-basket-object-authorization": {
+      "content_hash": "1a72f90adac13e8b1e38aa078a7b7380a3b108fe52d2850307623570cf6292b0",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-10-unsafe-upstream-consumption": {
+      "content_hash": "78d6cb1aceca589de633b0a536d5ef28f79dc756ff6ab7146507436742f9c0b3",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-2-token-claims-session-trust": {
+      "content_hash": "532f354a1b25437fa772a6bd6ec75b4a158ba2e50ba767ddc0a62348650a260b",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-3-mass-assignment-property-exposure": {
+      "content_hash": "312f68aa181a8eb05443c1725be76ec1a272c3e30178afaf53c5c64df2722783",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-4-pagination-and-rate-limit-behaviour": {
+      "content_hash": "867338036a89a9e6ed875e983c81dc95805d78be7e98150332ebc8beacd85128",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-5-function-level-authorization-admin-route": {
+      "content_hash": "397baca18833dbc9742e5684e362e2ffeb3717a251bdd43dae002352d722610d",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-6-sensitive-flow-abuse-review": {
+      "content_hash": "311d5d35763aa5f2d14411e7dcfd262e839803c8c15dfce3d6fd962134768de2",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-7-ssrf-outbound-fetch-design": {
+      "content_hash": "023f4a74ece166db4b7f92cb1695b49252804f35c044c877cfe4c1893485789c",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-8-api-misconfiguration-review": {
+      "content_hash": "c0dc5c34ab0ceb4901cd153642d75afa81eea33b52c4ab77151d11bffa95fb2b",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-12-9-api-inventory-and-deprecation": {
+      "content_hash": "bb3da4e93e9d50f5782686ee2552d027facafd4e5990568ceec37dde1f82b8ff",
+      "services": [
+        "sim"
       ]
     },
     "web-2-1-basic-sql-injection-get": {

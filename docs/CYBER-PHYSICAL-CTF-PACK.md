@@ -1,7 +1,9 @@
 # Cyber-physical CTF pack
 
-Status: **proposed challenge pack**, 100% virtual. No SDR, USB-CAN adapter,
-physical PLC, drone, satellite dish, or radio transmission is required.
+Status: **integrated challenge pack**, 100% virtual. The three labs ship under
+`platform/labs/Cyber-Physical/` as deterministic simulators with workbook pages.
+No SDR, USB-CAN adapter, physical PLC, drone, satellite dish, or radio
+transmission is required.
 
 The pack uses the platform's normal per-session network and service names. Do
 not hardcode a subnet such as `<session-subnet>`; the range allocates one `/24`

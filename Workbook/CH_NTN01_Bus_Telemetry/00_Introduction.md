@@ -1,4 +1,11 @@
-# NTS01: Spacecraft Telemetry and Ground Command Security
+# NTN01: Spacecraft Telemetry and Ground Command Security
+
+<!-- BEGIN GENERATED CHAPTER POSITION -->
+!!! note "Curriculum position"
+    **Chapter:** `NTN01` — Spacecraft Telemetry and Ground Command Security
+    **Prerequisites:** None
+    **Recommended next:** `NTN02` — Housekeeping Integrity
+<!-- END GENERATED CHAPTER POSITION -->
 
 **Track:** Non-Terrestrial Systems | **Level:** Introductory/intermediate | **Duration:** 3–4 hours (two exercises plus review)
 

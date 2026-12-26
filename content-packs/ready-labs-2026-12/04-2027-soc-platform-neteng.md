@@ -14,7 +14,7 @@ later without changing the content.
 ### `soc-1-1-telemetry-foundations`
 
 **Title:** Telemetry Foundations · **Track/Level:** soc / 1 · **Difficulty:** beginner · **Minutes:** 60 · **Points:** 200 · **Prerequisites:** none
-**Flag:** `OCR{baseline_sensor_gap_and_clock_skew}`
+**Flag:** `<flag_n>`
 **Scenario:** A small SOC has telemetry from endpoint, network, and cloud sources with one host missing Sysmon and one source sending timestamps 15 minutes in the future. Build a telemetry inventory, find the gaps, and write the collection requirement.
 **Objective:** Inventory telemetry sources, identify coverage and clock gaps, and align collection with minimum-necessary data.
 **Environment:** `soc-sim:8080` (`/sources`, `/events/summary`, `/health`); synthetic docs only.
@@ -30,7 +30,7 @@ later without changing the content.
 ### `soc-2-1-network-detection-suricata`
 
 **Title:** Network Detection with Suricata · **Track/Level:** soc / 2 · **Difficulty:** beginner · **Minutes:** 75 · **Points:** 250 · **Prerequisites:** `soc-1-1-telemetry-foundations`
-**Flag:** `OCR{suricata_rule_catches_c2_beacon_with_benign_noise}`
+**Flag:** `<flag_n>`
 **Scenario:** Use a synthetic Suricata rule and capture to distinguish a periodic C2 beacon from normal scheduled updates, write a rule, and record a disposition.
 **Objective:** Write a targeted Suricata rule with a benign near-match test and triage an alert.
 **Environment:** `soc-sim:8080` (`/suricata/rules`, `/suricata/eve`, `/datasets/zeek-http.jsonl`).
@@ -46,7 +46,7 @@ later without changing the content.
 ### `soc-3-1-network-metadata-zeek`
 
 **Title:** Network Metadata and Hunting with Zeek · **Track/Level:** soc / 3 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `soc-2-1-network-detection-suricata`
-**Flag:** `OCR{zeek_uid_links_long_dns_tunnel_to_http_exfil}`
+**Flag:** `<flag_n>`
 **Scenario:** Using Zeek conn/DNS/HTTP logs, find the DNS tunnel, join it to the HTTP session by IP and timing, and name the host that originated it.
 **Objective:** Hunt through metadata, build a session chain, and document evidence with Zeek UIDs.
 **Environment:** `soc-sim:8080` serves Zeek datasets and a join helper endpoint `/hunt/check`.
@@ -62,7 +62,7 @@ later without changing the content.
 ### `soc-4-1-endpoint-detection-wazuh`
 
 **Title:** Endpoint and Vulnerability Detection with Wazuh · **Track/Level:** soc / 4 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `soc-1-1-telemetry-foundations`
-**Flag:** `OCR{wazuh_rule_fires_on_fim_change_and_vuln_match}`
+**Flag:** `<flag_n>`
 **Scenario:** A simulated Wazuh manager receives File Integrity Monitoring and vulnerability-detector events for a synthetic Linux server. Tune a rule to fire on a critical config change without false alarms from a package update, and record a finding.
 **Objective:** Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.
 **Environment:** `soc-sim:8080` (`/wazuh/alerts`, `/wazuh/agent`, `/wazuh/rule/test`).
@@ -78,7 +78,7 @@ later without changing the content.
 ### `soc-5-1-alert-triage-case-management`
 
 **Title:** Alert Triage and Case Management · **Track/Level:** soc / 5 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `soc-2-1-network-detection-suricata`, `soc-4-1-endpoint-detection-wazuh`
-**Flag:** `OCR{case_escalated_with_evidence_owner_and_confidence}`
+**Flag:** `<flag_n>`
 **Scenario:** Three alerts arrive for one incident: a blocked malware download, a suspicious login, and a scanner finding. Triage each into a case with severity, owner, escalation, and evidence links.
 **Objective:** Run a consistent triage workflow and produce an auditable case record.
 **Environment:** `soc-sim:8080` (`/queue`, `/cases`, `/cases/{id}/update`).
@@ -94,7 +94,7 @@ later without changing the content.
 ### `soc-6-1-detection-as-code`
 
 **Title:** Detection as Code · **Track/Level:** soc / 6 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 400 · **Prerequisites:** `soc-2-1-network-detection-suricata`, `soc-4-1-endpoint-detection-wazuh`
-**Flag:** `OCR{pipeline_rejects_unreviewed_sigma_rule}`
+**Flag:** `<flag_n>`
 **Scenario:** A local CI fixture validates Sigma rules and deploys them to a mock SIEM only when the pull request passes tests and review. Break the pipeline's review gate in a branch fixture, show the rejection, and repair the rule plus test.
 **Objective:** Treat detections as reviewed code: test positive/negative cases, require review, and deploy only passing rules.
 **Environment:** `soc-sim:8080` (`/pipeline/run`, `/pipeline/repo`; local JSON fixture, no live GitHub org).
@@ -110,7 +110,7 @@ later without changing the content.
 ### `soc-7-1-host-defense-fail2ban`
 
 **Title:** Host Defense with Fail2Ban · **Track/Level:** soc / 7 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 300 · **Prerequisites:** `soc-1-1-telemetry-foundations`
-**Flag:** `OCR{fail2ban_jail_blocks_brute_force_without_self_lockout}`
+**Flag:** `<flag_n>`
 **Scenario:** A synthetic SSH auth log shows a password-spray burst from a synthetic attacker and a legitimate admin failing twice. Configure a Fail2Ban-style jail that blocks the burst, uses a safe bantime/findtime, and whitelists the admin management range.
 **Objective:** Write a host defense rule with safe thresholds, whitelist, and verification; explain lockout risk.
 **Environment:** `soc-sim:8080` (`/auth/ssh.log`, `/fail2ban/apply`, `/fail2ban/status`).
@@ -126,7 +126,7 @@ later without changing the content.
 ### `soc-8-1-security-onion-capstone`
 
 **Title:** Security Onion Capstone · **Track/Level:** soc / 8 · **Difficulty:** advanced · **Minutes:** 150 · **Points:** 600 · **Prerequisites:** `soc-1-1-telemetry-foundations`, `soc-2-1-network-detection-suricata`, `soc-3-1-network-metadata-zeek`, `soc-4-1-endpoint-detection-wazuh`, `soc-5-1-alert-triage-case-management`, `soc-6-1-detection-as-code`, `soc-7-1-host-defense-fail2ban`
-**Flag:** `OCR{full_soc_investigation_case_and_detection_update}`
+**Flag:** `<flag_n>`
 **Scenario:** One synthetic multi-source intrusion: endpoint, Zeek, Suricata, and Wazuh alerts from one host. Run the SOC loop from alert to case to detection update to lessons learned. Security Onion is modelled by a local simulator; the optional real profile is out of scope for small hosts.
 **Objective:** Correlate multi-source evidence, document an incident case, improve a detection rule, and brief stakeholders.
 **Environment:** `soc-sim:8080` combined endpoints; notes stored in session only.
@@ -144,7 +144,7 @@ later without changing the content.
 ### `platform-1-1-docker-container-security`
 
 **Title:** Docker and Container Security · **Track/Level:** platform / 1 · **Difficulty:** beginner · **Minutes:** 75 · **Points:** 250 · **Prerequisites:** none
-**Flag:** `OCR{privileged_container_exposes_host_mount}`
+**Flag:** `<flag_n>`
 **Scenario:** A synthetic Docker configuration review exposes a container running privileged with the host root mounted and a hardcoded secret in its environment. Identify the three issues and write a hardened compose fragment.
 **Objective:** Review container configuration, recognise privilege escalation and secret exposure, and apply least privilege.
 **Environment:** `platform-sim:8080` (`/compose/unsafe`, `/compose/harden`, `/validate`); static fixture only, no host Docker socket.
@@ -160,7 +160,7 @@ later without changing the content.
 ### `platform-2-1-kubernetes-hardening`
 
 **Title:** Kubernetes Fundamentals and Hardening · **Track/Level:** platform / 2 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `platform-1-1-docker-container-security`
-**Flag:** `OCR{privileged_pod_and_overbroad_service_account}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock cluster manifest set includes a privileged pod, a service account bound to cluster-admin, and no NetworkPolicy. Identify each, apply the simulated policy fix, and verify the manifest gate.
 **Objective:** Apply Kubernetes RBAC, Pod Security, and network policy; explain blast radius.
 **Environment:** `platform-sim:8080` (`/k8s/manifests`, `/k8s/apply`, `/k8s/check`); single-node mock validator.
@@ -176,7 +176,7 @@ later without changing the content.
 ### `platform-3-1-cicd-pipeline-security`
 
 **Title:** CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check · **Track/Level:** platform / 3 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `platform-1-1-docker-container-security`
-**Flag:** `OCR{unpinned_action_exfiltrates_token}`
+**Flag:** `<flag_n>`
 **Scenario:** A local workflow fixture uses an unpinned third-party action in a pull_request_target workflow and echoes a secret. Identify the pipeline flaw, simulate the exploit, and write a hardened workflow plus secret hygiene.
 **Objective:** Apply least-privilege CI permissions, pin actions by SHA, separate untrusted PR code, and scan dependencies.
 **Environment:** `platform-sim:8080` (`/ci/workflows`, `/ci/run`, `/ci/scan`); mock runner only.
@@ -192,7 +192,7 @@ later without changing the content.
 ### `platform-4-1-terraform-iac-security`
 
 **Title:** Terraform and Infrastructure as Code · **Track/Level:** platform / 4 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `platform-2-1-kubernetes-hardening`
-**Flag:** `OCR{terraform_state_contains_plaintext_secret_and_public_bucket}`
+**Flag:** `<flag_n>`
 **Scenario:** A Terraform plan fixture creates a publicly readable storage bucket and puts a secret in a plaintext output/state. Review plan JSON, fix both, and explain state security.
 **Objective:** Review IaC plans for exposure and secrets, apply secure defaults, and protect state.
 **Environment:** `platform-sim:8080` (`/iac/plan`, `/iac/fix`, `/iac/check`).
@@ -208,7 +208,7 @@ later without changing the content.
 ### `platform-5-1-ansible-configuration-management`
 
 **Title:** Ansible and Configuration Management · **Track/Level:** platform / 5 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `platform-1-1-docker-container-security`
-**Flag:** `OCR{ansible_playbook_runs_as_root_with_no_log_false}`
+**Flag:** `<flag_n>`
 **Scenario:** A playbook fixture sets `no_log: false` around a password task, uses `shell` with untrusted input, and leaves SSH password auth enabled. Find each issue, fix the playbook, and validate with a dry-run check.
 **Objective:** Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.
 **Environment:** `platform-sim:8080` (`/ansible/playbooks`, `/ansible/lint`, `/ansible/apply`).
@@ -224,7 +224,7 @@ later without changing the content.
 ### `platform-6-1-cilium-ebpf-hubble`
 
 **Title:** Cilium eBPF Networking, Security, and Hubble · **Track/Level:** platform / 6 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 450 · **Prerequisites:** `platform-2-1-kubernetes-hardening`
-**Flag:** `OCR{cilium_network_policy_denies_lateral_flow_hubble_observes_drop}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock Cilium policy simulator has two namespaces and one allowed frontend→api flow. Write a L4/L7 network policy that blocks lateral movement from a compromised frontend pod to a database namespace, then verify the simulated Hubble flow verdict is `DROPPED`.
 **Objective:** Apply Cilium network policy, interpret Hubble flow verdicts, and explain eBPF observability limits.
 **Environment:** `platform-sim:8080` (`/cilium/policies`, `/cilium/simulate`, `/cilium/hubble`).
@@ -240,7 +240,7 @@ later without changing the content.
 ### `platform-7-1-calico-network-policy`
 
 **Title:** Calico Network Policy and eBPF · **Track/Level:** platform / 7 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 450 · **Prerequisites:** `platform-6-1-cilium-ebpf-hubble`
-**Flag:** `OCR{calico_global_policy_blocks_metadata_egress}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock Calico policy simulator exposes a pod that can reach the cloud metadata IP. Write a GlobalNetworkPolicy that denies egress to the metadata address while allowing DNS and application egress, and compare Calico policy semantics with Cilium.
 **Objective:** Write Calico network policy, test egress controls, and explain CNI policy differences without running two CNIs at once.
 **Environment:** `platform-sim:8080` (`/calico/policies`, `/calico/simulate`).
@@ -256,7 +256,7 @@ later without changing the content.
 ### `platform-8-1-istio-service-mesh`
 
 **Title:** Istio Service Mesh — mTLS, Authorization, and Traffic Shift · **Track/Level:** platform / 8 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 450 · **Prerequisites:** `platform-6-1-cilium-ebpf-hubble`
-**Flag:** `OCR{istio_permissive_mtls_and_missing_authz_allow_spoof}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock Istio mesh runs in permissive mTLS mode and a workload trusts the `x-user` header from any caller. Enable strict mTLS, write an AuthorizationPolicy requiring authenticated principals, remove header trust, and simulate a spoofed request being denied.
 **Objective:** Apply mesh identity, mTLS strictness, and authorization policy; explain what the mesh does not cover.
 **Environment:** `platform-sim:8080` (`/istio/mesh`, `/istio/apply`, `/istio/simulate`).
@@ -272,7 +272,7 @@ later without changing the content.
 ### `platform-9-1-platform-engineering-capstone`
 
 **Title:** Platform Engineering Capstone — Secure Delivery Pipeline · **Track/Level:** platform / 9 · **Difficulty:** advanced · **Minutes:** 150 · **Points:** 600 · **Prerequisites:** `platform-1-1-docker-container-security`, `platform-2-1-kubernetes-hardening`, `platform-3-1-cicd-pipeline-security`, `platform-4-1-terraform-iac-security`, `platform-5-1-ansible-configuration-management`, `platform-6-1-cilium-ebpf-hubble`, `platform-7-1-calico-network-policy`, `platform-8-1-istio-service-mesh`
-**Flag:** `OCR{secure_platform_delivery_end_to_end_evidence}`
+**Flag:** `<flag_n>`
 **Scenario:** Build and defend a mock delivery path: container image build → signed supply chain → Kubernetes deployment with restricted policy → Terraform-provisioned namespace → Ansible baseline → mesh policy. One component in the provided fixture is deliberately misconfigured; find it, fix it, and produce a review report.
 **Objective:** Evaluate an end-to-end platform change for security and operability, and produce evidence-backed findings and remediation.
 **Environment:** `platform-sim:8080` combined fixtures; notes local only.
@@ -290,7 +290,7 @@ later without changing the content.
 ### `neteng-1-1-netbox-source-of-truth`
 
 **Title:** Network Source of Truth with NetBox · **Track/Level:** neteng / 1 · **Difficulty:** beginner · **Minutes:** 60 · **Points:** 200 · **Prerequisites:** none
-**Flag:** `OCR{netbox_site_prefix_vlan_mismatch_found}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock NetBox API holds sites, racks, devices, interfaces, prefixes, and VLANs for a small campus. One interface is assigned to a VLAN that does not match its prefix. Find the mismatch, correct it via the mock API, and verify.
 **Objective:** Read a network source-of-truth model and reconcile IPAM/VLAN/device data.
 **Environment:** `net-sim:8080` (`/netbox/api/sites`, `/prefixes`, `/vlans`, `/devices`, `/interfaces`).
@@ -306,7 +306,7 @@ later without changing the content.
 ### `neteng-2-1-librenms-monitoring`
 
 **Title:** Monitoring with LibreNMS · **Track/Level:** neteng / 2 · **Difficulty:** beginner · **Minutes:** 60 · **Points:** 200 · **Prerequisites:** `neteng-1-1-netbox-source-of-truth`
-**Flag:** `OCR{snmp_interface_flap_missed_alert_threshold}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock LibreNMS poller shows interface counters and alerts. One uplink is flapping below the configured alert threshold. Adjust the rule, verify the alert fires, and document the SNMP polling security note (SNMPv3, ACL).
 **Objective:** Interpret SNMP polling data, tune an alert, and secure the polling path.
 **Environment:** `net-sim:8080` (`/librenms/device/sw-core`, `/librenms/alerts`, `/librenms/rules`).
@@ -322,7 +322,7 @@ later without changing the content.
 ### `neteng-3-1-oxidized-config-backup`
 
 **Title:** Configuration Backup with Oxidized · **Track/Level:** neteng / 3 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 300 · **Prerequisites:** `neteng-1-1-netbox-source-of-truth`
-**Flag:** `OCR{config_drift_detected_between_backup_and_running}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock Oxidized repository has device config history and diffs. A running config differs from the last approved backup (rogue ACL change). Identify the device, the diff line, and the rollback/approval action.
 **Objective:** Detect configuration drift, interpret diffs, and use backups for rolled-back change with audit evidence.
 **Environment:** `net-sim:8080` (`/oxidized/devices`, `/oxidized/diff`, `/oxidized/restore`).
@@ -338,7 +338,7 @@ later without changing the content.
 ### `neteng-4-1-opnsense-segmentation`
 
 **Title:** Firewall and Segmentation with OPNsense/pfSense · **Track/Level:** neteng / 4 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `neteng-2-1-librenms-monitoring`
-**Flag:** `OCR{allow_any_rule_bypasses_segmentation_between_user_and_ot}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock firewall rule set for a small utility separates IT, management, and OT VLANs. An `allow any` rule above the OT policy lets users reach a PLC segment. Find the shadowed rule, reorder/fix, and test intended vs unintended flows.
 **Objective:** Read firewall rules with ordering, write least-privilege policy, and test flows.
 **Environment:** `net-sim:8080` (`/firewall/rules`, `/firewall/test`, `/zones`).
@@ -354,7 +354,7 @@ later without changing the content.
 ### `neteng-5-1-packetfence-zero-trust`
 
 **Title:** NAC and Zero Trust with PacketFence · **Track/Level:** neteng / 5 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `neteng-4-1-opnsense-segmentation`
-**Flag:** `OCR{unregistered_device_on_iot_vlan_no_quarantine}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock PacketFence policy engine has an unregistered device on the IoT VLAN. Registration, profiling, and quarantine rules are mis-scoped so the device gets full access. Identify the device, fix the policy, and verify quarantine.
 **Objective:** Apply NAC policy: identify device, assign network profile, quarantine unregistered, and log the decision.
 **Environment:** `net-sim:8080` (`/pf/devices`, `/pf/policies`, `/pf/apply`, `/pf/status`).
@@ -370,7 +370,7 @@ later without changing the content.
 ### `neteng-6-1-openiam-identity-integration`
 
 **Title:** Identity Integration with OpenIAM · **Track/Level:** neteng / 6 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 400 · **Prerequisites:** `neteng-1-1-netbox-source-of-truth`, `neteng-5-1-packetfence-zero-trust`
-**Flag:** `OCR{netadmin_role_derived_from_stale_hr_group}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock OpenIAM provisioning bridge grants network admin access from an HR group attribute. A stale group entry gives a vendor contractor network admin. Trace the mapping, fix the role rule, and verify provisioning.
 **Objective:** Connect identity lifecycle to network access and enforce least privilege through role mapping.
 **Environment:** `net-sim:8080` (`/openiam/users`, `/openiam/roles`, `/openiam/provision`).
@@ -386,7 +386,7 @@ later without changing the content.
 ### `neteng-7-1-napalm-network-automation`
 
 **Title:** Network Automation with NAPALM · **Track/Level:** neteng / 7 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 400 · **Prerequisites:** `neteng-3-1-oxidized-config-backup`, `neteng-4-1-opnsense-segmentation`
-**Flag:** `OCR{napalm_validate_catches_missing_ntp_before_commit}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock NAPALM change workflow proposes an interface/VLAN change across two simulated switches. One template removes NTP configuration; the validation check should fail before commit. Fix the template, validate, and commit only the approved change.
 **Objective:** Apply a safe automation loop: retrieve state, render intended config, validate, diff, commit, verify.
 **Environment:** `net-sim:8080` (`/napalm/devices`, `/napalm/validate`, `/napalm/commit`, `/napalm/state`).
@@ -402,7 +402,7 @@ later without changing the content.
 ### `neteng-8-1-openvswitch-mininet`
 
 **Title:** Open vSwitch and Mininet Virtual Networks · **Track/Level:** neteng / 8 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 450 · **Prerequisites:** `neteng-4-1-opnsense-segmentation`
-**Flag:** `OCR{flow_rule_missing_vlan_tag_breaks_isolation}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock Open vSwitch/Mininet topology has three hosts across two VLANs and one OpenFlow rule that strips VLAN tags, allowing cross-VLAN communication. Inspect flows, reproduce the leak in the simulator, fix the flow, and verify isolation.
 **Objective:** Understand virtual switching, VLAN isolation, and OpenFlow flow inspection in a simulated topology.
 **Environment:** `net-sim:8080` (`/ovs/switches`, `/ovs/flows`, `/ovs/simulate`, `/ovs/apply`).
@@ -418,7 +418,7 @@ later without changing the content.
 ### `neteng-9-1-network-engineering-capstone`
 
 **Title:** Network Engineering Capstone — Secure Campus Segmentation · **Track/Level:** neteng / 9 · **Difficulty:** advanced · **Minutes:** 150 · **Points:** 600 · **Prerequisites:** `neteng-1-1-netbox-source-of-truth`, `neteng-2-1-librenms-monitoring`, `neteng-3-1-oxidized-config-backup`, `neteng-4-1-opnsense-segmentation`, `neteng-5-1-packetfence-zero-trust`, `neteng-6-1-openiam-identity-integration`, `neteng-7-1-napalm-network-automation`, `neteng-8-1-openvswitch-mininet`
-**Flag:** `OCR{segmented_campus_design_with_drift_nac_and_identity_evidence}`
+**Flag:** `<flag_n>`
 **Scenario:** Design and defend a small campus network: reconcile NetBox, fix firewall segmentation, enforce NAC quarantine, map identity to network roles, automate a change with NAPALM, and produce a network security report with residual risk.
 **Objective:** Combine source of truth, monitoring, segmentation, NAC, identity, and automation into an evidence-backed design review.
 **Environment:** `net-sim:8080` combined fixtures from the track labs.

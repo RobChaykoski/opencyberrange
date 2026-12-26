@@ -1,0 +1,128 @@
+{
+  "defensive_takeaway": "Treat API input and output schemas as explicit contracts; bind only allowlisted fields and project only needed data.",
+  "endpoints": {
+    "/api/me": {
+      "endpoint": "/api/me",
+      "lab_id": "web-12-3-mass-assignment-property-exposure",
+      "marker": "password_hash",
+      "objective": "Identify mass assignment and excessive data exposure, and fix with schema allowlists.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "password_hash",
+          "observation": "PUT `/api/profile` binds blindly",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "adding `role: admin` succeeds",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "response also leaks `password_hash`/`internal_notes`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "Fix: request schema excludes role",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "response projection includes only safe fields.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/profile": {
+      "endpoint": "/api/profile",
+      "lab_id": "web-12-3-mass-assignment-property-exposure",
+      "marker": "password_hash",
+      "objective": "Identify mass assignment and excessive data exposure, and fix with schema allowlists.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "password_hash",
+          "observation": "PUT `/api/profile` binds blindly",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "adding `role: admin` succeeds",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "response also leaks `password_hash`/`internal_notes`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "Fix: request schema excludes role",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "response projection includes only safe fields.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/profile`, `/api/profile` PUT, `/api/me`); synthetic accounts.",
+  "lab_id": "web-12-3-mass-assignment-property-exposure",
+  "objective": "Identify mass assignment and excessive data exposure, and fix with schema allowlists.",
+  "proof": "password_hash",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "password_hash",
+      "observation": "PUT `/api/profile` binds blindly",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "adding `role: admin` succeeds",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "response also leaks `password_hash`/`internal_notes`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "Fix: request schema excludes role",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-05",
+      "observation": "response projection includes only safe fields.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A profile update endpoint accepts a JSON body and binds it to the user model. Add a `role` or `isAdmin` property in the update request and escalate. Then fix with an explicit response/request schema allowlist.",
+  "tasks": "(1) Read profile schema from response; (2) Send extra fields including `role`; (3) Show escalation or exposed sensitive fields; (4) Fix with allowlist/Pydantic schema and explicit serialization.",
+  "title": "API3 \u2014 Mass Assignment and Property Exposure"
+}

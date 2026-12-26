@@ -1,0 +1,74 @@
+{
+  "defensive_takeaway": "Ambiguous metadata hides intent; strict parsing with duplicate/unknown-field rejection prevents parser confusion.",
+  "endpoints": {
+    "/manifest/ambiguous": {
+      "endpoint": "/manifest/ambiguous",
+      "lab_id": "ai-3-4-manifest-metadata-hidden-keys",
+      "marker": "capabilities",
+      "objective": "Detect parser differentials in structured skill metadata and specify a strict import schema.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "capabilities",
+          "observation": "YAML duplicate `capabilities` key",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "naive parser keeps last (adds network), safe parser rejects duplicates.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/manifest/safe": {
+      "endpoint": "/manifest/safe",
+      "lab_id": "ai-3-4-manifest-metadata-hidden-keys",
+      "marker": "capabilities",
+      "objective": "Detect parser differentials in structured skill metadata and specify a strict import schema.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "capabilities",
+          "observation": "YAML duplicate `capabilities` key",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "naive parser keeps last (adds network), safe parser rejects duplicates.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`skill-mock:8080` (`/manifest/ambiguous`, `/manifest/safe`, `/parse?mode=naive|safe`).",
+  "lab_id": "ai-3-4-manifest-metadata-hidden-keys",
+  "objective": "Detect parser differentials in structured skill metadata and specify a strict import schema.",
+  "proof": "capabilities",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "capabilities",
+      "observation": "YAML duplicate `capabilities` key",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "naive parser keeps last (adds network), safe parser rejects duplicates.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "A manifest contains duplicate, hidden, and nested keys that make a naive parser and a safe parser disagree. Show the disagreement, identify which key is attacker-controlled, and write a schema/rejection rule.",
+  "tasks": "(1) Compare naive vs safe parse output; (2) Find the duplicate/nested key that changes meaning; (3) Write rejection rule (duplicate keys, unknown fields); (4) Demonstrate safe parse rejection.",
+  "title": "Insecure Metadata and Hidden Keys (AST04)"
+}

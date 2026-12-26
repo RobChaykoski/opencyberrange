@@ -1,0 +1,65 @@
+{
+  "defensive_takeaway": "Resolver logging plus Zeek DNS gives the earliest evidence of tunnelling; block at egress with an allowlist, but keep baselines per host because DNS is also a legitimate tool.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "detection-2-2-zeek-dns-tunnel",
+      "marker": "10.20.3.44",
+      "objective": "Build a baseline from Zeek conn and DNS logs, identify a long-label TXT query consistent with DNS tunnelling, and correlate the DNS answer, HTTP POST, and host process evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.3.44",
+          "observation": "Host `10.20.3.44` queries `<base32>.exfil.lab.example` TXT with 70+ character label",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "the answer IP is contacted over port 443 and an HTTP POST carries the same base32 label",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Sysmon shows PowerShell as the source process.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`sensor:8080` serves `zeek-conn.jsonl`, `zeek-dns.jsonl`, `zeek-http.jsonl`, and `sysmon.jsonl`.",
+  "lab_id": "detection-2-2-zeek-dns-tunnel",
+  "objective": "Build a baseline from Zeek conn and DNS logs, identify a long-label TXT query consistent with DNS tunnelling, and correlate the DNS answer, HTTP POST, and host process evidence.",
+  "proof": "10.20.3.44",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "10.20.3.44",
+      "observation": "Host `10.20.3.44` queries `<base32>.exfil.lab.example` TXT with 70+ character label",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "the answer IP is contacted over port 443 and an HTTP POST carries the same base32 label",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Sysmon shows PowerShell as the source process.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what makes this different from normal TXT use?",
+    "what part of the exchange would you block first?",
+    "what does the capture not prove?"
+  ],
+  "scenario": "A workstation is beaconing to a domain that resolves normally for everyone else, but one label is unusually long and repeated. Use Zeek `conn`, `dns`, and `http` logs to build a baseline and identify the tunnel.",
+  "tasks": "1. Compute query length and subdomain cardinality per host; find the outlier.\n2. Correlate the suspicious `query` with its `answers` and the subsequent HTTP POST `uri` and `host`.\n3. Find the host process that initiated the connection in `sysmon.jsonl`.\n4. Write a network evidence note: baseline, anomaly, confidence, and a detection rule idea.",
+  "title": "Zeek Network Evidence"
+}

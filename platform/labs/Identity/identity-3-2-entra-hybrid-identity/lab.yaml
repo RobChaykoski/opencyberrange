@@ -1,0 +1,122 @@
+title: Entra ID and Hybrid Identity — Sync Trust and Conditional Access
+category: authentication
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- identity-3-1-active-directory-kerberos
+# By completion learners will be able to:
+learning_outcomes:
+- Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.
+- Analyse the synthetic evidence for Entra ID and Hybrid Identity and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- identity_access
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, control rationale.'
+learning_concepts:
+- Entra ID and Hybrid Identity
+- sync scope diagram
+- CA policy matrix
+competency_tags:
+- cld-001
+- cld-002
+- cld-003
+- cld-004
+- identity.3.2.entra.hybrid.identity
+defensive_skills:
+- sync_is_a_trust_boundary
+- a_compromised_sync_account_can_become_cloud_admin
+- scope_it_tightly_require_mfa_for_privileged_roles_and_monitor_role_changes
+- apply_least_privilege
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- control_rationale
+report_questions:
+- which identity or trust boundary failed?
+- which evidence supports the conclusion?
+- what does the proposed control leave open?
+mitre_attack:
+- tactic: Stealth
+  technique: T1078.004
+  technique_name: Cloud Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Entra ID and Hybrid Identity.
+- tactic: Persistence
+  technique: T1098.003
+  technique_name: Additional Cloud Roles
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Entra ID and Hybrid Identity.
+- tactic: Defense Impairment
+  technique: T1556
+  technique_name: Modify Authentication Process
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Entra ID and Hybrid Identity.
+workbook: wiki/range/identity/CH_IAM03_Entra_ID_Hybrid/01_Entra_ID_and_Hybrid_Identity/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{hybrid_sync_account_has_cloud_admin}
+description: A simulated hybrid identity lab shows an on-premises directory synced to a mock cloud directory via the sync service account. Find the overly broad cloud role assignment, test a conditional-access gap, and recommend least-privilege role and sync scoping.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A simulated hybrid identity lab shows an on-premises directory synced to a mock cloud directory via the sync service account. Find the overly broad cloud role assignment, test a conditional-access gap, and recommend least-privilege role and sync scoping.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Sync is a trust boundary; a compromised sync account can become cloud admin. Scope it tightly, require MFA for privileged roles, and monitor role changes.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compare `/entra/roles` with `/entra/sync/config` scope
+  unlock_after_minutes: 10
+- text: Legacy authentication bypasses modern CA if not blocked
+  unlock_after_minutes: 30
+- text: Break-glass accounts need monitoring, not exclusion forever.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='identity-3-2-entra-hybrid-identity' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/entra/users',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'svc-sync-ops' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'svc-sync-ops'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=svc-sync-ops',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

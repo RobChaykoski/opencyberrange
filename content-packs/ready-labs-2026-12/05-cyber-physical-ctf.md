@@ -9,7 +9,7 @@ lab definition carries the `OCR{...}` value. Synthetic range points
 ## `cyber-physical-1-1-ghost-horizon`
 
 **Title:** Ghost Horizon (GNSS spoofing) · **Track/Level:** cyber-physical / 1 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 300 · **Prerequisites:** `network-0-1-ping-basics`
-**Flag:** `OCR{ramped_gps_input_triggers_synthetic_geofence}`
+**Flag:** `<flag_n>`
 **Scenario:** A simulated UAV accepts signed commands on its command link but also accepts unsolicited `GPS_INPUT`/`HIL_GPS` telemetry messages. Make the flight state accept a false position at a controlled ramp, trigger its synthetic geofence, and capture the diagnostic flag — without touching the signed command link.
 **Objective:** Identify the GNSS input trust boundary, inject a plausible position ramp, observe geofence/failsafe transition, and read the `STATUSTEXT` diagnostic.
 **Environment:** `uav-sim:14550/udp` MAVLink UDP endpoint; `ground:8080` helper serving message captures and a validation API; tools `python3` with a local MAVLink-protocol helper or raw UDP examples. No RF, no real GNSS.
@@ -33,7 +33,7 @@ lab definition carries the `OCR{...}` value. Synthetic range points
 ## `cyber-physical-2-1-blackout-on-the-grid`
 
 **Title:** Blackout on the Grid (ICS/SCADA substation) · **Track/Level:** cyber-physical / 2 · **Difficulty:** intermediate · **Minutes:** 120 · **Points:** 400 · **Prerequisites:** `ot-1-1-modbus-register-analysis`
-**Flag:** `OCR{breaker_trip_coil_sequence_and_hmi_diagnostic}`
+**Flag:** `<flag_n>`
 **Scenario:** A simulated substation is overloaded because a rogue PLC routine keeps the cooling loop off. Map the Modbus unit's holding registers and coils, find the rogue write, trip the safety breaker with the correct coil sequence, capture the flag from the HMI diagnostic, and write the rollback/allowlist recommendation.
 **Objective:** Enumerate a synthetic Modbus process model, distinguish legitimate setpoints from a rogue write, trip the breaker safely, and recommend defensive controls.
 **Environment:** `plc-sim:502` (Modbus/TCP simulator with synthetic holding registers/coils), `hmi:8080` read-only dashboard and alarm panel. Synthetic process model only; no real PLC.
@@ -57,7 +57,7 @@ lab definition carries the `OCR{...}` value. Synthetic range points
 ## `cyber-physical-3-1-silent-orbit`
 
 **Title:** Silent Orbit (satellite telemetry / CCSDS) · **Track/Level:** cyber-physical / 3 · **Difficulty:** advanced · **Minutes:** 120 · **Points:** 300 · **Prerequisites:** `ntn-1-1-bus-telemetry-and-commands`
-**Flag:** `OCR{ccsds_replay_stale_sequence_changes_mode}`
+**Flag:** `<flag_n>`
 **Scenario:** A virtual ground segment has a command composer, telemetry view, and audit log connected to a simulated flight bus over a virtual CCSDS link. Replay a legitimate command with a stale sequence number, exploit missing command authentication to change the mode or dump a log, then enable signing and an allowlist and prove the replay is rejected.
 **Objective:** Decode CCSDS telemetry/commands, prove replay and unauthenticated command acceptance, then apply and validate signing + allowlist controls.
 **Environment:** `ground:8080` (`/ccsds/telemetry`, `/ccsds/commands`, `/ccsds/send`, `/ccsds/audit`), `flight-sim:8888` virtual link. No SDR or live downlink; synthetic APID/sequence only.

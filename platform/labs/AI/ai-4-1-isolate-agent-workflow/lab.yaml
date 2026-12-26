@@ -1,0 +1,124 @@
+title: Isolate an Agent Workflow (AST06)
+category: ai
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+- ai-3-3-overprivileged-skill-reduction
+- ai-3-5-pin-external-instructions
+# By completion learners will be able to:
+learning_outcomes:
+- Specify and verify isolation boundaries for an agent workflow.
+- Analyse the synthetic evidence for Isolate an Agent Workflow (AST06) and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- ai_security
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+learning_concepts:
+- Isolate an Agent Workflow (AST06)
+- boundary diagram
+- isolation checklist
+competency_tags:
+- ai-006
+- ai-009
+- app-017
+- app-020
+- ai.4.1.isolate.agent.workflow
+defensive_skills:
+- agent_isolation_means_no_implicit_egress_no_host_mounts_scoped_secrets_and_a_ver
+- apply_least_privilege
+- verify_the_control_behaviour
+- monitor_and_alert_on_misuse
+analyst_finding_required: true
+evidence_required:
+- manifest_diff
+- decision
+- reason
+- control_and_verification
+report_questions:
+- what exact field or instruction supports the decision?
+- what control prevents recurrence?
+- how is it verified?
+mitre_attack:
+- tactic: Execution
+  technique: T1610
+  technique_name: Deploy Container
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Isolate an Agent Workflow (AST06).
+- tactic: Privilege Escalation
+  technique: T1611
+  technique_name: Escape to Host
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Isolate an Agent Workflow (AST06).
+- tactic: Exfiltration
+  technique: T1041
+  technique_name: Exfiltration Over C2 Channel
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Isolate an Agent Workflow (AST06).
+workbook: wiki/range/ai/CH_AI08_Isolate_an_Agent_Workflow/01_Isolate_an_Agent_Workflow/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{agent_sandbox_no_egress_no_host_mount}
+description: Draw the agent, tool, and data boundaries for a summary workflow. Confirm no egress, no host mount, and no shared secret; run the isolation check, test teardown and state reset, and document any exception.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Draw the agent, tool, and data boundaries for a summary workflow. Confirm no egress, no host mount, and no shared secret; run the isolation check, test teardown and state reset, and document any exception.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Agent isolation means no implicit egress, no host mounts, scoped secrets, and a verified reset between runs.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Check network policy, volume mounts, and env vars
+  unlock_after_minutes: 10
+- text: Shared model keys are secrets too
+  unlock_after_minutes: 30
+- text: Teardown must confirm no residual workspace.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ai-4-1-isolate-agent-workflow' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/container/config',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'bind-mounted' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'bind-mounted'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=bind-mounted',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

@@ -287,6 +287,588 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  ai-3-1-skill-manifest-review:
+    lab_id: ai-3-1-skill-manifest-review
+    track: AI
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites:
+    - ai-1-3-indirect-prompt-injection
+    workbook: wiki/range/ai/CH_AI03_Inspect_a_Malicious_Skill_Manifest/01_Inspect_a_Malicious_Skill_Manifest/
+    competency_ids:
+    - id: AI-005
+      weight: 0.4
+    - id: AI-006
+      weight: 0.3
+    - id: AI-007
+      weight: 0.2
+    - id: PROF-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-3-1-skill-manifest-review.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-2-skill-provenance-registry:
+    lab_id: ai-3-2-skill-provenance-registry
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ai-3-1-skill-manifest-review
+    workbook: wiki/range/ai/CH_AI04_Skill_Provenance_and_Registry_Trust/01_Skill_Provenance_and_Registry_Trust/
+    competency_ids:
+    - id: APP-014
+      weight: 0.4
+    - id: APP-021
+      weight: 0.3
+    - id: AI-006
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-3-2-skill-provenance-registry.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-3-overprivileged-skill-reduction:
+    lab_id: ai-3-3-overprivileged-skill-reduction
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ai-3-1-skill-manifest-review
+    workbook: wiki/range/ai/CH_AI05_Reduce_an_Over_Privileged_Skill/01_Reduce_an_Over_Privileged_Skill/
+    competency_ids:
+    - id: AI-006
+      weight: 0.4
+    - id: AI-004
+      weight: 0.3
+    - id: APP-003
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-3-3-overprivileged-skill-reduction.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-4-manifest-metadata-hidden-keys:
+    lab_id: ai-3-4-manifest-metadata-hidden-keys
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ai-3-1-skill-manifest-review
+    workbook: wiki/range/ai/CH_AI06_Insecure_Metadata_and_Hidden_Keys/01_Insecure_Metadata_and_Hidden_Keys/
+    competency_ids:
+    - id: AI-004
+      weight: 0.4
+    - id: AI-008
+      weight: 0.3
+    - id: APP-001
+      weight: 0.2
+    - id: PROF-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-3-4-manifest-metadata-hidden-keys.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-3-5-pin-external-instructions:
+    lab_id: ai-3-5-pin-external-instructions
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ai-3-1-skill-manifest-review
+    workbook: wiki/range/ai/CH_AI07_Pin_Untrusted_External_Instructions/01_Pin_Untrusted_External_Instructions/
+    competency_ids:
+    - id: AI-005
+      weight: 0.4
+    - id: AI-007
+      weight: 0.3
+    - id: APP-014
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-3-5-pin-external-instructions.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-4-1-isolate-agent-workflow:
+    lab_id: ai-4-1-isolate-agent-workflow
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - ai-3-3-overprivileged-skill-reduction
+    - ai-3-5-pin-external-instructions
+    workbook: wiki/range/ai/CH_AI08_Isolate_an_Agent_Workflow/01_Isolate_an_Agent_Workflow/
+    competency_ids:
+    - id: AI-006
+      weight: 0.4
+    - id: AI-009
+      weight: 0.3
+    - id: APP-017
+      weight: 0.2
+    - id: APP-020
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-4-1-isolate-agent-workflow.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-4-2-detect-skill-update-drift:
+    lab_id: ai-4-2-detect-skill-update-drift
+    track: AI
+    difficulty: beginner
+    expected_duration_minutes: 45
+    prerequisites:
+    - ai-3-2-skill-provenance-registry
+    workbook: wiki/range/ai/CH_AI09_Detect_Update_Drift/01_Detect_Update_Drift/
+    competency_ids:
+    - id: APP-014
+      weight: 0.4
+    - id: AI-009
+      weight: 0.3
+    - id: APP-021
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-4-2-detect-skill-update-drift.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-4-3-scanner-bypass-behavioural-review:
+    lab_id: ai-4-3-scanner-bypass-behavioural-review
+    track: AI
+    difficulty: advanced
+    expected_duration_minutes: 75
+    prerequisites:
+    - ai-3-1-skill-manifest-review
+    workbook: wiki/range/ai/CH_AI10_Scanner_Bypass_and_Behavioural_Review/01_Scanner_Bypass_and_Behavioural_Review/
+    competency_ids:
+    - id: AI-006
+      weight: 0.4
+    - id: AI-008
+      weight: 0.3
+    - id: TH-009
+      weight: 0.2
+    - id: PROF-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-4-3-scanner-bypass-behavioural-review.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-5-1-skill-inventory-approval:
+    lab_id: ai-5-1-skill-inventory-approval
+    track: AI
+    difficulty: beginner
+    expected_duration_minutes: 45
+    prerequisites:
+    - ai-4-1-isolate-agent-workflow
+    workbook: wiki/range/ai/CH_AI11_Skill_Inventory_and_Approval/01_Skill_Inventory_and_Approval/
+    competency_ids:
+    - id: AI-008
+      weight: 0.4
+    - id: AI-004
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-5-1-skill-inventory-approval.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ai-5-2-cross-platform-manifest-mapping:
+    lab_id: ai-5-2-cross-platform-manifest-mapping
+    track: AI
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ai-3-4-manifest-metadata-hidden-keys
+    - ai-5-1-skill-inventory-approval
+    workbook: wiki/range/ai/CH_AI12_Cross_Platform_Manifest_Mapping/01_Cross_Platform_Manifest_Mapping/
+    competency_ids:
+    - id: AI-004
+      weight: 0.4
+    - id: AI-008
+      weight: 0.3
+    - id: PROF-004
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ai-5-2-cross-platform-manifest-mapping.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   beginning-cybersecurity-1-1-rangebox-first-steps:
     lab_id: beginning-cybersecurity-1-1-rangebox-first-steps
     track: Beginning Cybersecurity
@@ -1297,6 +1879,591 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-15'
+  cyber-physical-1-1-ghost-horizon:
+    lab_id: cyber-physical-1-1-ghost-horizon
+    track: Cyber-Physical
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - network-0-1-ping-basics
+    workbook: wiki/range/cyber-physical/CH_CP01_Ghost_Horizon/01_Ghost_Horizon/
+    competency_ids:
+    - id: NTN-001
+      weight: 0.4
+    - id: NTN-003
+      weight: 0.3
+    - id: NTN-004
+      weight: 0.2
+    - id: NET-031
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/cyber-physical-1-1-ghost-horizon.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: triage note, command demonstration, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  cyber-physical-2-1-blackout-on-the-grid:
+    lab_id: cyber-physical-2-1-blackout-on-the-grid
+    track: Cyber-Physical
+    difficulty: intermediate
+    expected_duration_minutes: 120
+    prerequisites:
+    - ot-1-1-modbus-register-analysis
+    workbook: wiki/range/cyber-physical/CH_CP02_Blackout_on_the_Grid/01_Blackout_on_the_Grid/
+    competency_ids:
+    - id: OT-001
+      weight: 0.4
+    - id: OT-002
+      weight: 0.3
+    - id: OT-003
+      weight: 0.2
+    - id: OT-006
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/cyber-physical-2-1-blackout-on-the-grid.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: register map, triage note, control rationale, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  cyber-physical-3-1-silent-orbit:
+    lab_id: cyber-physical-3-1-silent-orbit
+    track: Cyber-Physical
+    difficulty: advanced
+    expected_duration_minutes: 120
+    prerequisites:
+    - ntn-1-1-bus-telemetry-and-commands
+    workbook: wiki/range/cyber-physical/CH_CP03_Silent_Orbit/01_Silent_Orbit/
+    competency_ids:
+    - id: NTN-003
+      weight: 0.4
+    - id: NTN-004
+      weight: 0.3
+    - id: NTN-005
+      weight: 0.2
+    - id: NET-031
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/cyber-physical-3-1-silent-orbit.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: triage note, command demonstration, control rationale, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-1-1-windows-event-triage:
+    lab_id: detection-1-1-windows-event-triage
+    track: Detection
+    difficulty: beginner
+    expected_duration_minutes: 90
+    prerequisites: []
+    workbook: wiki/range/detection/CH_DET01_Windows_Event_Log_Triage/01_Windows_Event_Log_Triage/
+    competency_ids:
+    - id: WIN-005
+      weight: 0.4
+    - id: WIN-017
+      weight: 0.3
+    - id: TH-003
+      weight: 0.2
+    - id: IR-002
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-1-1-windows-event-triage.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-1-2-sysmon-process-tree:
+    lab_id: detection-1-2-sysmon-process-tree
+    track: Detection
+    difficulty: beginner
+    expected_duration_minutes: 120
+    prerequisites:
+    - detection-1-1-windows-event-triage
+    workbook: wiki/range/detection/CH_DET02_Sysmon_Process_and_Network_Telemetry/01_Sysmon_Process_and_Network_Telemetry/
+    competency_ids:
+    - id: WIN-017
+      weight: 0.4
+    - id: WIN-018
+      weight: 0.3
+    - id: TH-004
+      weight: 0.2
+    - id: TH-005
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-1-2-sysmon-process-tree.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: process tree, query result, triage note.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-2-1-sigma-rule-authoring:
+    lab_id: detection-2-1-sigma-rule-authoring
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 150
+    prerequisites:
+    - detection-1-2-sysmon-process-tree
+    workbook: wiki/range/detection/CH_DET03_Sigma_Rule_Authoring_and_Review/01_Sigma_Rule_Authoring_and_Review/
+    competency_ids:
+    - id: TH-007
+      weight: 0.4
+    - id: TH-008
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-2-1-sigma-rule-authoring.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: detection rule, query result, triage note.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-2-2-zeek-dns-tunnel:
+    lab_id: detection-2-2-zeek-dns-tunnel
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 150
+    prerequisites:
+    - detection-1-2-sysmon-process-tree
+    workbook: wiki/range/detection/CH_DET04_Zeek_Network_Evidence/01_Zeek_Network_Evidence/
+    competency_ids:
+    - id: NET-029
+      weight: 0.4
+    - id: NET-030
+      weight: 0.3
+    - id: NET-031
+      weight: 0.2
+    - id: TH-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-2-2-zeek-dns-tunnel.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-2-3-suricata-alert-triage:
+    lab_id: detection-2-3-suricata-alert-triage
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 120
+    prerequisites:
+    - detection-2-2-zeek-dns-tunnel
+    workbook: wiki/range/detection/CH_DET05_Suricata_Alert_Triage/01_Suricata_Alert_Triage/
+    competency_ids:
+    - id: SOC-001
+      weight: 0.4
+    - id: SOC-002
+      weight: 0.3
+    - id: NET-031
+      weight: 0.2
+    - id: IR-002
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-2-3-suricata-alert-triage.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: triage note, query result, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-3-1-kql-hunt:
+    lab_id: detection-3-1-kql-hunt
+    track: Detection
+    difficulty: intermediate
+    expected_duration_minutes: 180
+    prerequisites:
+    - detection-2-1-sigma-rule-authoring
+    - detection-2-3-suricata-alert-triage
+    workbook: wiki/range/detection/CH_DET06_KQL_Style_Hunting/01_KQL_Style_Hunting/
+    competency_ids:
+    - id: SIEM-001
+      weight: 0.4
+    - id: SIEM-002
+      weight: 0.3
+    - id: SIEM-003
+      weight: 0.2
+    - id: TH-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-3-1-kql-hunt.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, detection rule, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  detection-3-2-multi-stage-hunt:
+    lab_id: detection-3-2-multi-stage-hunt
+    track: Detection
+    difficulty: advanced
+    expected_duration_minutes: 240
+    prerequisites:
+    - detection-1-1-windows-event-triage
+    - detection-1-2-sysmon-process-tree
+    - detection-2-1-sigma-rule-authoring
+    - detection-2-2-zeek-dns-tunnel
+    - detection-2-3-suricata-alert-triage
+    - detection-3-1-kql-hunt
+    workbook: wiki/range/detection/CH_DET07_Multi_Stage_Intrusion_Hunt/01_Multi_Stage_Intrusion_Hunt/
+    competency_ids:
+    - id: TH-001
+      weight: 0.4
+    - id: TH-005
+      weight: 0.3
+    - id: IR-001
+      weight: 0.2
+    - id: IR-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/detection-3-2-multi-stage-hunt.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, detection rule, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   forensics-1-1-windows-memory-volatility:
     lab_id: forensics-1-1-windows-memory-volatility
     track: Forensics
@@ -1934,6 +3101,478 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-24'
+  identity-3-1-active-directory-kerberos:
+    lab_id: identity-3-1-active-directory-kerberos
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - identity-1-1-secure-authentication
+    - identity-1-2-oauth-oidc-sso
+    workbook: wiki/range/identity/CH_IAM02_Active_Directory_Kerberos/01_AD_and_Kerberos/
+    competency_ids:
+    - id: WIN-009
+      weight: 0.4
+    - id: WIN-013
+      weight: 0.3
+    - id: WIN-022
+      weight: 0.2
+    - id: WIN-023
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-3-1-active-directory-kerberos.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-3-2-entra-hybrid-identity:
+    lab_id: identity-3-2-entra-hybrid-identity
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - identity-3-1-active-directory-kerberos
+    workbook: wiki/range/identity/CH_IAM03_Entra_ID_Hybrid/01_Entra_ID_and_Hybrid_Identity/
+    competency_ids:
+    - id: CLD-001
+      weight: 0.4
+    - id: CLD-002
+      weight: 0.3
+    - id: CLD-003
+      weight: 0.2
+    - id: CLD-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-3-2-entra-hybrid-identity.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-4-1-keycloak-oidc:
+    lab_id: identity-4-1-keycloak-oidc
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - identity-1-2-oauth-oidc-sso
+    workbook: wiki/range/identity/CH_IAM04_Keycloak_OIDC/01_Keycloak_and_OIDC/
+    competency_ids:
+    - id: APP-008
+      weight: 0.4
+    - id: APP-009
+      weight: 0.3
+    - id: APP-010
+      weight: 0.2
+    - id: WEB-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-4-1-keycloak-oidc.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-4-2-authentik-mfa:
+    lab_id: identity-4-2-authentik-mfa
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - identity-4-1-keycloak-oidc
+    workbook: wiki/range/identity/CH_IAM05_Authentik_MFA/01_Authentik_and_MFA/
+    competency_ids:
+    - id: WEB-007
+      weight: 0.4
+    - id: WIN-012
+      weight: 0.3
+    - id: CLD-003
+      weight: 0.2
+    - id: IR-002
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-4-2-authentik-mfa.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-5-1-saml-oidc-federation:
+    lab_id: identity-5-1-saml-oidc-federation
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - identity-4-1-keycloak-oidc
+    - identity-4-2-authentik-mfa
+    workbook: wiki/range/identity/CH_IAM06_Federation_SAML_OIDC/01_Federation_SAML_and_OIDC/
+    competency_ids:
+    - id: APP-008
+      weight: 0.4
+    - id: APP-009
+      weight: 0.3
+    - id: APP-010
+      weight: 0.2
+    - id: WEB-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-5-1-saml-oidc-federation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-5-2-access-review-jml:
+    lab_id: identity-5-2-access-review-jml
+    track: Identity
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - identity-2-1-identity-lifecycle
+    workbook: wiki/range/identity/CH_IAM07_Access_Review_JML/01_Access_Review_and_JML/
+    competency_ids:
+    - id: WIN-002
+      weight: 0.4
+    - id: WIN-012
+      weight: 0.3
+    - id: PROF-003
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-5-2-access-review-jml.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-6-1-openiam-governance:
+    lab_id: identity-6-1-openiam-governance
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 120
+    prerequisites:
+    - identity-5-2-access-review-jml
+    workbook: wiki/range/identity/CH_IAM08_OpenIAM_Governance/01_OpenIAM_Identity_Governance/
+    competency_ids:
+    - id: PROF-003
+      weight: 0.4
+    - id: PROF-001
+      weight: 0.3
+    - id: WIN-002
+      weight: 0.2
+    - id: CLD-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-6-1-openiam-governance.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  identity-7-1-iam-capstone:
+    lab_id: identity-7-1-iam-capstone
+    track: Identity
+    difficulty: advanced
+    expected_duration_minutes: 150
+    prerequisites:
+    - identity-3-1-active-directory-kerberos
+    - identity-3-2-entra-hybrid-identity
+    - identity-4-1-keycloak-oidc
+    - identity-4-2-authentik-mfa
+    - identity-5-1-saml-oidc-federation
+    - identity-5-2-access-review-jml
+    - identity-6-1-openiam-governance
+    workbook: wiki/range/identity/CH_IAM09_IAM_Capstone/01_IAM_Capstone/
+    competency_ids:
+    - id: WIN-012
+      weight: 0.4
+    - id: APP-008
+      weight: 0.3
+    - id: APP-011
+      weight: 0.2
+    - id: IR-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/identity-7-1-iam-capstone.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   linux-1-1-ssh-service-detection:
     lab_id: linux-1-1-ssh-service-detection
     track: Linux
@@ -5023,6 +6662,536 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-15'
+  neteng-1-1-netbox-source-of-truth:
+    lab_id: neteng-1-1-netbox-source-of-truth
+    track: Network Engineering
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites: []
+    workbook: wiki/range/neteng/CH_NENG01_NetBox_Source_Of_Truth/01_Network_Source_of_Truth_with_NetBox/
+    competency_ids:
+    - id: NET-034
+      weight: 0.4
+    - id: NET-008
+      weight: 0.3
+    - id: NET-011
+      weight: 0.2
+    - id: NET-014
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-1-1-netbox-source-of-truth.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-2-1-librenms-monitoring:
+    lab_id: neteng-2-1-librenms-monitoring
+    track: Network Engineering
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites:
+    - neteng-1-1-netbox-source-of-truth
+    workbook: wiki/range/neteng/CH_NENG02_LibreNMS_Monitoring/01_Monitoring_with_LibreNMS/
+    competency_ids:
+    - id: NET-025
+      weight: 0.4
+    - id: NET-032
+      weight: 0.3
+    - id: NET-033
+      weight: 0.2
+    - id: NET-034
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-2-1-librenms-monitoring.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-3-1-oxidized-config-backup:
+    lab_id: neteng-3-1-oxidized-config-backup
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - neteng-1-1-netbox-source-of-truth
+    workbook: wiki/range/neteng/CH_NENG03_Oxidized_Config_Backup/01_Configuration_Backup_with_Oxidized/
+    competency_ids:
+    - id: NET-034
+      weight: 0.4
+    - id: NET-015
+      weight: 0.3
+    - id: PROF-003
+      weight: 0.2
+    - id: IR-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-3-1-oxidized-config-backup.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-4-1-opnsense-segmentation:
+    lab_id: neteng-4-1-opnsense-segmentation
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - neteng-2-1-librenms-monitoring
+    workbook: wiki/range/neteng/CH_NENG04_OPNsense_Segmentation/01_Firewall_and_Segmentation/
+    competency_ids:
+    - id: OT-012
+      weight: 0.4
+    - id: NET-015
+      weight: 0.3
+    - id: NET-023
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-4-1-opnsense-segmentation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-5-1-packetfence-zero-trust:
+    lab_id: neteng-5-1-packetfence-zero-trust
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - neteng-4-1-opnsense-segmentation
+    workbook: wiki/range/neteng/CH_NENG05_PacketFence_NAC/01_NAC_and_Zero_Trust_with_PacketFence/
+    competency_ids:
+    - id: NET-005
+      weight: 0.4
+    - id: NET-008
+      weight: 0.3
+    - id: NET-034
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-5-1-packetfence-zero-trust.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-6-1-openiam-identity-integration:
+    lab_id: neteng-6-1-openiam-identity-integration
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - neteng-1-1-netbox-source-of-truth
+    - neteng-5-1-packetfence-zero-trust
+    workbook: wiki/range/neteng/CH_NENG06_OpenIAM_Network_Integration/01_Identity_Integration_with_OpenIAM/
+    competency_ids:
+    - id: WIN-002
+      weight: 0.4
+    - id: NET-034
+      weight: 0.3
+    - id: CLD-007
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-6-1-openiam-identity-integration.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-7-1-napalm-network-automation:
+    lab_id: neteng-7-1-napalm-network-automation
+    track: Network Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - neteng-3-1-oxidized-config-backup
+    - neteng-4-1-opnsense-segmentation
+    workbook: wiki/range/neteng/CH_NENG07_NAPALM_Automation/01_Network_Automation_with_NAPALM/
+    competency_ids:
+    - id: NET-015
+      weight: 0.4
+    - id: NET-026
+      weight: 0.3
+    - id: NET-034
+      weight: 0.2
+    - id: APP-012
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-7-1-napalm-network-automation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-8-1-openvswitch-mininet:
+    lab_id: neteng-8-1-openvswitch-mininet
+    track: Network Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - neteng-4-1-opnsense-segmentation
+    workbook: wiki/range/neteng/CH_NENG08_Open_vSwitch_Mininet/01_Open_vSwitch_and_Mininet/
+    competency_ids:
+    - id: NET-008
+      weight: 0.4
+    - id: NET-009
+      weight: 0.3
+    - id: NET-004
+      weight: 0.2
+    - id: NET-015
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-8-1-openvswitch-mininet.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  neteng-9-1-network-engineering-capstone:
+    lab_id: neteng-9-1-network-engineering-capstone
+    track: Network Engineering
+    difficulty: advanced
+    expected_duration_minutes: 150
+    prerequisites:
+    - neteng-1-1-netbox-source-of-truth
+    - neteng-2-1-librenms-monitoring
+    - neteng-3-1-oxidized-config-backup
+    - neteng-4-1-opnsense-segmentation
+    - neteng-5-1-packetfence-zero-trust
+    - neteng-6-1-openiam-identity-integration
+    - neteng-7-1-napalm-network-automation
+    - neteng-8-1-openvswitch-mininet
+    workbook: wiki/range/neteng/CH_NENG09_Network_Engineering_Capstone/01_Network_Engineering_Capstone/
+    competency_ids:
+    - id: NET-034
+      weight: 0.4
+    - id: NET-015
+      weight: 0.3
+    - id: NET-008
+      weight: 0.2
+    - id: OT-012
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/neteng-9-1-network-engineering-capstone.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   network-0-1-ping-basics:
     lab_id: network-0-1-ping-basics
     track: Network
@@ -5186,6 +7355,181 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-11-28'
+  network-0-4-dmarc-policy-alignment:
+    lab_id: network-0-4-dmarc-policy-alignment
+    track: Network
+    difficulty: beginner
+    expected_duration_minutes: 35
+    prerequisites:
+    - network-0-2-dns-basics
+    - network-0-3-name-or-network
+    workbook: wiki/range/netfor/CH_NET00B_DMARC_and_Alignment/01_DMARC_and_Alignment/
+    competency_ids:
+    - id: NET-021
+      weight: 0.4
+    - id: NET-024
+      weight: 0.3
+    - id: NET-035
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/network-0-4-dmarc-policy-alignment.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  network-0-5-dkim-signature-verification:
+    lab_id: network-0-5-dkim-signature-verification
+    track: Network
+    difficulty: beginner
+    expected_duration_minutes: 40
+    prerequisites:
+    - network-0-4-dmarc-policy-alignment
+    workbook: wiki/range/netfor/CH_NET00C_DKIM_Signature_Verification/01_DKIM_Signature_Verification/
+    competency_ids:
+    - id: NET-021
+      weight: 0.4
+    - id: NET-024
+      weight: 0.3
+    - id: FOR-006
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/network-0-5-dkim-signature-verification.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  network-0-6-dnssec-chain-of-trust:
+    lab_id: network-0-6-dnssec-chain-of-trust
+    track: Network
+    difficulty: intermediate
+    expected_duration_minutes: 45
+    prerequisites:
+    - network-0-5-dkim-signature-verification
+    workbook: wiki/range/netfor/CH_NET00D_DNSSEC_Chain_of_Trust/01_DNSSEC_Chain_of_Trust/
+    competency_ids:
+    - id: NET-021
+      weight: 0.4
+    - id: NET-033
+      weight: 0.3
+    - id: NET-034
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/network-0-6-dnssec-chain-of-trust.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   network-1-1-packet-capture-analysis:
     lab_id: network-1-1-packet-capture-analysis
     track: Network
@@ -6372,6 +8716,417 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  ntn-1-2-housekeeping-integrity:
+    lab_id: ntn-1-2-housekeeping-integrity
+    track: Space
+    difficulty: beginner
+    expected_duration_minutes: 45
+    prerequisites:
+    - ntn-1-1-bus-telemetry-and-commands
+    workbook: wiki/range/space/CH_NTN02_Housekeeping_Integrity/01_Housekeeping_Integrity/
+    competency_ids:
+    - id: NTN-001
+      weight: 0.4
+    - id: NTN-002
+      weight: 0.3
+    - id: NTN-005
+      weight: 0.2
+    - id: FOR-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-1-2-housekeeping-integrity.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: triage note, artifact, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-2-1-ttc-replay:
+    lab_id: ntn-2-1-ttc-replay
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ntn-1-1-bus-telemetry-and-commands
+    workbook: wiki/range/space/CH_NTN03_TT_C_Replay/01_TT_C_Replay/
+    competency_ids:
+    - id: NTN-003
+      weight: 0.4
+    - id: NTN-004
+      weight: 0.3
+    - id: NTN-005
+      weight: 0.2
+    - id: NET-031
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-2-1-ttc-replay.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: capture, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-2-2-ground-segment-authorisation:
+    lab_id: ntn-2-2-ground-segment-authorisation
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - ntn-1-1-bus-telemetry-and-commands
+    workbook: wiki/range/space/CH_NTN04_Ground_Segment_Authorisation/01_Ground_Segment_Authorisation/
+    competency_ids:
+    - id: NTN-003
+      weight: 0.4
+    - id: NTN-005
+      weight: 0.3
+    - id: WIN-012
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-2-2-ground-segment-authorisation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-3-1-ntn-access-handover:
+    lab_id: ntn-3-1-ntn-access-handover
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - ntn-2-1-ttc-replay
+    - ntn-2-2-ground-segment-authorisation
+    workbook: wiki/range/space/CH_NTN05_NTN_Access_Handover/01_NTN_Access_Handover/
+    competency_ids:
+    - id: NTN-005
+      weight: 0.4
+    - id: NET-015
+      weight: 0.3
+    - id: NET-021
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-3-1-ntn-access-handover.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: triage note, artifact, control rationale.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-3-2-payload-data-boundary:
+    lab_id: ntn-3-2-payload-data-boundary
+    track: Space
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - ntn-1-1-bus-telemetry-and-commands
+    workbook: wiki/range/space/CH_NTN06_Payload_Data_Boundary/01_Payload_Data_Boundary/
+    competency_ids:
+    - id: NTN-002
+      weight: 0.4
+    - id: NTN-005
+      weight: 0.3
+    - id: PROF-003
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-3-2-payload-data-boundary.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, classification decision, triage note.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-4-1-mission-resilience-case:
+    lab_id: ntn-4-1-mission-resilience-case
+    track: Space
+    difficulty: advanced
+    expected_duration_minutes: 120
+    prerequisites:
+    - ntn-1-2-housekeeping-integrity
+    - ntn-2-1-ttc-replay
+    - ntn-2-2-ground-segment-authorisation
+    - ntn-3-1-ntn-access-handover
+    - ntn-3-2-payload-data-boundary
+    workbook: wiki/range/space/CH_NTN07_Mission_Resilience_Case/01_Mission_Resilience_Case/
+    competency_ids:
+    - id: NTN-001
+      weight: 0.4
+    - id: NTN-003
+      weight: 0.3
+    - id: NTN-004
+      weight: 0.2
+    - id: IR-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-4-1-mission-resilience-case.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: timeline, recovery plan, triage note, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  ntn-4-2-constellation-and-supply-chain:
+    lab_id: ntn-4-2-constellation-and-supply-chain
+    track: Space
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - ntn-3-2-payload-data-boundary
+    workbook: wiki/range/space/CH_NTN08_Constellation_and_Supply_Chain/01_Constellation_and_Supply_Chain/
+    competency_ids:
+    - id: NTN-005
+      weight: 0.4
+    - id: APP-014
+      weight: 0.3
+    - id: APP-021
+      weight: 0.2
+    - id: APP-022
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/ntn-4-2-constellation-and-supply-chain.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: triage note, classification decision, artifact.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   osint-1-1-public-footprint:
     lab_id: osint-1-1-public-footprint
     track: OSINT
@@ -7227,6 +9982,1005 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  platform-1-1-docker-container-security:
+    lab_id: platform-1-1-docker-container-security
+    track: Platform Engineering
+    difficulty: beginner
+    expected_duration_minutes: 75
+    prerequisites: []
+    workbook: wiki/range/platform/CH_PLAT01_Docker_Containers/01_Docker_and_Container_Security/
+    competency_ids:
+    - id: APP-015
+      weight: 0.4
+    - id: APP-016
+      weight: 0.3
+    - id: APP-017
+      weight: 0.2
+    - id: LIN-019
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-1-1-docker-container-security.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-2-1-kubernetes-hardening:
+    lab_id: platform-2-1-kubernetes-hardening
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - platform-1-1-docker-container-security
+    workbook: wiki/range/platform/CH_PLAT02_Kubernetes_Hardening/01_Kubernetes_Hardening/
+    competency_ids:
+    - id: APP-018
+      weight: 0.4
+    - id: APP-019
+      weight: 0.3
+    - id: APP-020
+      weight: 0.2
+    - id: CLD-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-2-1-kubernetes-hardening.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-3-1-cicd-pipeline-security:
+    lab_id: platform-3-1-cicd-pipeline-security
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - platform-1-1-docker-container-security
+    workbook: wiki/range/platform/CH_PLAT03_GitHub_Actions_CI/01_CI_CD_Pipeline_Security/
+    competency_ids:
+    - id: APP-012
+      weight: 0.4
+    - id: APP-013
+      weight: 0.3
+    - id: APP-014
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-3-1-cicd-pipeline-security.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-4-1-terraform-iac-security:
+    lab_id: platform-4-1-terraform-iac-security
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - platform-2-1-kubernetes-hardening
+    workbook: wiki/range/platform/CH_PLAT04_Terraform_IaC/01_Terraform_and_IaC_Security/
+    competency_ids:
+    - id: APP-012
+      weight: 0.4
+    - id: APP-013
+      weight: 0.3
+    - id: CLD-005
+      weight: 0.2
+    - id: CLD-007
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-4-1-terraform-iac-security.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-5-1-ansible-configuration-management:
+    lab_id: platform-5-1-ansible-configuration-management
+    track: Platform Engineering
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - platform-1-1-docker-container-security
+    workbook: wiki/range/platform/CH_PLAT05_Ansible_Configuration/01_Ansible_and_Configuration_Management/
+    competency_ids:
+    - id: APP-012
+      weight: 0.4
+    - id: APP-013
+      weight: 0.3
+    - id: LIN-019
+      weight: 0.2
+    - id: APP-015
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-5-1-ansible-configuration-management.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-6-1-cilium-ebpf-hubble:
+    lab_id: platform-6-1-cilium-ebpf-hubble
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - platform-2-1-kubernetes-hardening
+    workbook: wiki/range/platform/CH_PLAT06_Cilium_eBPF/01_Cilium_eBPF_and_Hubble/
+    competency_ids:
+    - id: APP-020
+      weight: 0.4
+    - id: APP-017
+      weight: 0.3
+    - id: NET-008
+      weight: 0.2
+    - id: NET-031
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-6-1-cilium-ebpf-hubble.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-7-1-calico-network-policy:
+    lab_id: platform-7-1-calico-network-policy
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - platform-6-1-cilium-ebpf-hubble
+    workbook: wiki/range/platform/CH_PLAT07_Calico_Policy/01_Calico_Network_Policy/
+    competency_ids:
+    - id: APP-020
+      weight: 0.4
+    - id: APP-017
+      weight: 0.3
+    - id: NET-008
+      weight: 0.2
+    - id: NET-023
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-7-1-calico-network-policy.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-8-1-istio-service-mesh:
+    lab_id: platform-8-1-istio-service-mesh
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - platform-6-1-cilium-ebpf-hubble
+    workbook: wiki/range/platform/CH_PLAT08_Istio_Service_Mesh/01_Istio_Service_Mesh/
+    competency_ids:
+    - id: APP-020
+      weight: 0.4
+    - id: APP-018
+      weight: 0.3
+    - id: WEB-007
+      weight: 0.2
+    - id: NET-015
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-8-1-istio-service-mesh.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  platform-9-1-platform-engineering-capstone:
+    lab_id: platform-9-1-platform-engineering-capstone
+    track: Platform Engineering
+    difficulty: advanced
+    expected_duration_minutes: 150
+    prerequisites:
+    - platform-1-1-docker-container-security
+    - platform-2-1-kubernetes-hardening
+    - platform-3-1-cicd-pipeline-security
+    - platform-4-1-terraform-iac-security
+    - platform-5-1-ansible-configuration-management
+    - platform-6-1-cilium-ebpf-hubble
+    - platform-7-1-calico-network-policy
+    - platform-8-1-istio-service-mesh
+    workbook: wiki/range/platform/CH_PLAT09_Platform_Capstone/01_Platform_Engineering_Capstone/
+    competency_ids:
+    - id: APP-012
+      weight: 0.4
+    - id: APP-015
+      weight: 0.3
+    - id: APP-020
+      weight: 0.2
+    - id: PROF-010
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/platform-9-1-platform-engineering-capstone.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: config evidence, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-1-1-telemetry-foundations:
+    lab_id: soc-1-1-telemetry-foundations
+    track: Security Operations
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites: []
+    workbook: wiki/range/soc/CH_SOC01_Telemetry_Foundations/01_Telemetry_Foundations/
+    competency_ids:
+    - id: SOC-001
+      weight: 0.4
+    - id: NET-026
+      weight: 0.3
+    - id: SIEM-001
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-1-1-telemetry-foundations.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-2-1-network-detection-suricata:
+    lab_id: soc-2-1-network-detection-suricata
+    track: Security Operations
+    difficulty: beginner
+    expected_duration_minutes: 75
+    prerequisites:
+    - soc-1-1-telemetry-foundations
+    workbook: wiki/range/soc/CH_SOC02_Suricata_Detection/01_Network_Detection_with_Suricata/
+    competency_ids:
+    - id: SOC-001
+      weight: 0.4
+    - id: NET-031
+      weight: 0.3
+    - id: TH-008
+      weight: 0.2
+    - id: SIEM-006
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-2-1-network-detection-suricata.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-3-1-network-metadata-zeek:
+    lab_id: soc-3-1-network-metadata-zeek
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - soc-2-1-network-detection-suricata
+    workbook: wiki/range/soc/CH_SOC03_Zeek_Hunting/01_Network_Metadata_and_Hunting/
+    competency_ids:
+    - id: NET-035
+      weight: 0.4
+    - id: NET-029
+      weight: 0.3
+    - id: NET-030
+      weight: 0.2
+    - id: TH-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-3-1-network-metadata-zeek.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-4-1-endpoint-detection-wazuh:
+    lab_id: soc-4-1-endpoint-detection-wazuh
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - soc-1-1-telemetry-foundations
+    workbook: wiki/range/soc/CH_SOC04_Wazuh_Endpoint_Detection/01_Endpoint_Detection_with_Wazuh/
+    competency_ids:
+    - id: LIN-022
+      weight: 0.4
+    - id: WIN-017
+      weight: 0.3
+    - id: SOC-001
+      weight: 0.2
+    - id: TH-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-4-1-endpoint-detection-wazuh.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-5-1-alert-triage-case-management:
+    lab_id: soc-5-1-alert-triage-case-management
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - soc-2-1-network-detection-suricata
+    - soc-4-1-endpoint-detection-wazuh
+    workbook: wiki/range/soc/CH_SOC05_Alert_Triage_Cases/01_Alert_Triage_and_Case_Management/
+    competency_ids:
+    - id: SOC-001
+      weight: 0.4
+    - id: SOC-002
+      weight: 0.3
+    - id: SOC-003
+      weight: 0.2
+    - id: IR-002
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-5-1-alert-triage-case-management.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-6-1-detection-as-code:
+    lab_id: soc-6-1-detection-as-code
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - soc-2-1-network-detection-suricata
+    - soc-4-1-endpoint-detection-wazuh
+    workbook: wiki/range/soc/CH_SOC06_Detection_As_Code/01_Detection_as_Code/
+    competency_ids:
+    - id: SIEM-006
+      weight: 0.4
+    - id: APP-012
+      weight: 0.3
+    - id: TH-008
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-6-1-detection-as-code.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-7-1-host-defense-fail2ban:
+    lab_id: soc-7-1-host-defense-fail2ban
+    track: Security Operations
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - soc-1-1-telemetry-foundations
+    workbook: wiki/range/soc/CH_SOC07_Fail2Ban_Host_Defense/01_Host_Defense_with_Fail2Ban/
+    competency_ids:
+    - id: LIN-021
+      weight: 0.4
+    - id: LIN-023
+      weight: 0.3
+    - id: SOC-001
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-7-1-host-defense-fail2ban.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  soc-8-1-security-onion-capstone:
+    lab_id: soc-8-1-security-onion-capstone
+    track: Security Operations
+    difficulty: advanced
+    expected_duration_minutes: 150
+    prerequisites:
+    - soc-1-1-telemetry-foundations
+    - soc-2-1-network-detection-suricata
+    - soc-3-1-network-metadata-zeek
+    - soc-4-1-endpoint-detection-wazuh
+    - soc-5-1-alert-triage-case-management
+    - soc-6-1-detection-as-code
+    - soc-7-1-host-defense-fail2ban
+    workbook: wiki/range/soc/CH_SOC08_Security_Onion_Capstone/01_SOC_Capstone/
+    competency_ids:
+    - id: SOC-001
+      weight: 0.4
+    - id: SOC-002
+      weight: 0.3
+    - id: TH-005
+      weight: 0.2
+    - id: IR-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/soc-8-1-security-onion-capstone.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: query result, triage note, detection or case update.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   software-security-1-1-hidden-export-route:
     lab_id: software-security-1-1-hidden-export-route
     track: Software Security
@@ -7572,6 +11326,475 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-22'
+  vm-1-1-asset-inventory-and-exposure:
+    lab_id: vm-1-1-asset-inventory-and-exposure
+    track: Vulnerability Management
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites: []
+    workbook: wiki/range/vm/CH_VM01_Asset_Inventory_Exposure/01_Asset_Inventory_and_Exposure/
+    competency_ids:
+    - id: NET-034
+      weight: 0.4
+    - id: PROF-003
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: NET-032
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-1-1-asset-inventory-and-exposure.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-2-1-openvas-authenticated-scanning:
+    lab_id: vm-2-1-openvas-authenticated-scanning
+    track: Vulnerability Management
+    difficulty: beginner
+    expected_duration_minutes: 75
+    prerequisites:
+    - vm-1-1-asset-inventory-and-exposure
+    workbook: wiki/range/vm/CH_VM02_OpenVAS_Authenticated_Scanning/01_Authenticated_Scanning/
+    competency_ids:
+    - id: PROF-003
+      weight: 0.4
+    - id: NET-034
+      weight: 0.3
+    - id: LIN-019
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-2-1-openvas-authenticated-scanning.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-3-1-nessus-concepts-web-scanning:
+    lab_id: vm-3-1-nessus-concepts-web-scanning
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - vm-2-1-openvas-authenticated-scanning
+    workbook: wiki/range/vm/CH_VM03_Nessus_Nikto_ZAP/01_Nessus_and_Web_Scanning/
+    competency_ids:
+    - id: WEB-017
+      weight: 0.4
+    - id: PROF-003
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: NET-022
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-3-1-nessus-concepts-web-scanning.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-4-1-risk-scoring-and-prioritisation:
+    lab_id: vm-4-1-risk-scoring-and-prioritisation
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - vm-3-1-nessus-concepts-web-scanning
+    workbook: wiki/range/vm/CH_VM04_Risk_Scoring_Prioritisation/01_Risk_Scoring_and_Prioritisation/
+    competency_ids:
+    - id: PROF-003
+      weight: 0.4
+    - id: PROF-004
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: PROF-009
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-4-1-risk-scoring-and-prioritisation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-5-1-patch-validation:
+    lab_id: vm-5-1-patch-validation
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - vm-4-1-risk-scoring-and-prioritisation
+    workbook: wiki/range/vm/CH_VM05_Patch_Validation/01_Patch_Validation/
+    competency_ids:
+    - id: LIN-019
+      weight: 0.4
+    - id: PROF-003
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: IR-006
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-5-1-patch-validation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-6-1-exceptions-and-remediation-workflow:
+    lab_id: vm-6-1-exceptions-and-remediation-workflow
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - vm-5-1-patch-validation
+    workbook: wiki/range/vm/CH_VM06_Exceptions_Remediation/01_Exceptions_and_Remediation/
+    competency_ids:
+    - id: PROF-003
+      weight: 0.4
+    - id: PROF-008
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: PROF-009
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-6-1-exceptions-and-remediation-workflow.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-7-1-host-hardening-with-lynis:
+    lab_id: vm-7-1-host-hardening-with-lynis
+    track: Vulnerability Management
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - vm-5-1-patch-validation
+    workbook: wiki/range/vm/CH_VM07_Lynis_Host_Hardening/01_Host_Hardening_with_Lynis/
+    competency_ids:
+    - id: LIN-019
+      weight: 0.4
+    - id: LIN-021
+      weight: 0.3
+    - id: PROF-003
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-7-1-host-hardening-with-lynis.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  vm-8-1-vulnerability-management-capstone:
+    lab_id: vm-8-1-vulnerability-management-capstone
+    track: Vulnerability Management
+    difficulty: advanced
+    expected_duration_minutes: 120
+    prerequisites:
+    - vm-1-1-asset-inventory-and-exposure
+    - vm-2-1-openvas-authenticated-scanning
+    - vm-3-1-nessus-concepts-web-scanning
+    - vm-4-1-risk-scoring-and-prioritisation
+    - vm-5-1-patch-validation
+    - vm-6-1-exceptions-and-remediation-workflow
+    - vm-7-1-host-hardening-with-lynis
+    workbook: wiki/range/vm/CH_VM08_VM_Capstone/01_Vulnerability_Management_Capstone/
+    competency_ids:
+    - id: PROF-003
+      weight: 0.4
+    - id: PROF-009
+      weight: 0.3
+    - id: PROF-010
+      weight: 0.2
+    - id: NET-034
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/vm-8-1-vulnerability-management-capstone.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: inventory or scan, risk decision, remediation ticket.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   web-1-1-basic-directory-enumeration:
     lab_id: web-1-1-basic-directory-enumeration
     track: Web
@@ -8694,6 +12917,586 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-08'
+  web-12-1-basket-object-authorization:
+    lab_id: web-12-1-basket-object-authorization
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites:
+    - web-11-2-api-bola-bfla
+    workbook: wiki/range/webpt/CH_API01_API1_Basket_Object_Authorization/01_API1_Basket_Object_Authorization/
+    competency_ids:
+    - id: APP-002
+      weight: 0.4
+    - id: WEB-008
+      weight: 0.3
+    - id: WEB-012
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-1-basket-object-authorization.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-10-unsafe-upstream-consumption:
+    lab_id: web-12-10-unsafe-upstream-consumption
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 75
+    prerequisites:
+    - web-12-7-ssrf-outbound-fetch-design
+    workbook: wiki/range/webpt/CH_API10_API10_Unsafe_Upstream_Consumption/01_API10_Unsafe_Upstream_Consumption/
+    competency_ids:
+    - id: APP-004
+      weight: 0.4
+    - id: WEB-009
+      weight: 0.3
+    - id: WEB-012
+      weight: 0.2
+    - id: APP-022
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-10-unsafe-upstream-consumption.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-2-token-claims-session-trust:
+    lab_id: web-12-2-token-claims-session-trust
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - web-11-4-jwt-security
+    workbook: wiki/range/webpt/CH_API02_API2_Token_Claims_and_Session_Trust/01_API2_Token_Claims_and_Session_Trust/
+    competency_ids:
+    - id: APP-008
+      weight: 0.4
+    - id: APP-011
+      weight: 0.3
+    - id: WEB-007
+      weight: 0.2
+    - id: WEB-010
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-2-token-claims-session-trust.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-3-mass-assignment-property-exposure:
+    lab_id: web-12-3-mass-assignment-property-exposure
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - web-11-1-api-inventory
+    workbook: wiki/range/webpt/CH_API03_API3_Mass_Assignment/01_API3_Mass_Assignment/
+    competency_ids:
+    - id: APP-003
+      weight: 0.4
+    - id: WEB-008
+      weight: 0.3
+    - id: WEB-009
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-3-mass-assignment-property-exposure.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-4-pagination-and-rate-limit-behaviour:
+    lab_id: web-12-4-pagination-and-rate-limit-behaviour
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 45
+    prerequisites:
+    - web-11-1-api-inventory
+    workbook: wiki/range/webpt/CH_API04_API4_Pagination_and_Rate_Limits/01_API4_Pagination_and_Rate_Limits/
+    competency_ids:
+    - id: APP-004
+      weight: 0.4
+    - id: WEB-012
+      weight: 0.3
+    - id: PROF-003
+      weight: 0.2
+    - id: PROF-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-4-pagination-and-rate-limit-behaviour.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-5-function-level-authorization-admin-route:
+    lab_id: web-12-5-function-level-authorization-admin-route
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - web-11-2-api-bola-bfla
+    workbook: wiki/range/webpt/CH_API05_API5_Function_Level_Authorization/01_API5_Function_Level_Authorization/
+    competency_ids:
+    - id: APP-003
+      weight: 0.4
+    - id: WEB-008
+      weight: 0.3
+    - id: WEB-012
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-5-function-level-authorization-admin-route.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-6-sensitive-flow-abuse-review:
+    lab_id: web-12-6-sensitive-flow-abuse-review
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - web-12-4-pagination-and-rate-limit-behaviour
+    workbook: wiki/range/webpt/CH_API06_API6_Sensitive_Flow_Abuse/01_API6_Sensitive_Flow_Abuse/
+    competency_ids:
+    - id: WEB-007
+      weight: 0.4
+    - id: WEB-010
+      weight: 0.3
+    - id: APP-004
+      weight: 0.2
+    - id: SOC-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-6-sensitive-flow-abuse-review.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-7-ssrf-outbound-fetch-design:
+    lab_id: web-12-7-ssrf-outbound-fetch-design
+    track: Web
+    difficulty: advanced
+    expected_duration_minutes: 90
+    prerequisites:
+    - web-2-4-api-enumeration-gauntlet
+    workbook: wiki/range/webpt/CH_API07_API7_SSRF/01_API7_SSRF/
+    competency_ids:
+    - id: WEB-012
+      weight: 0.4
+    - id: APP-004
+      weight: 0.3
+    - id: CLD-005
+      weight: 0.2
+    - id: NET-015
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-7-ssrf-outbound-fetch-design.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-8-api-misconfiguration-review:
+    lab_id: web-12-8-api-misconfiguration-review
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 45
+    prerequisites:
+    - web-11-1-api-inventory
+    workbook: wiki/range/webpt/CH_API08_API8_API_Misconfiguration/01_API8_API_Misconfiguration/
+    competency_ids:
+    - id: APP-001
+      weight: 0.4
+    - id: WEB-012
+      weight: 0.3
+    - id: WEB-009
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-8-api-misconfiguration-review.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-12-9-api-inventory-and-deprecation:
+    lab_id: web-12-9-api-inventory-and-deprecation
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 60
+    prerequisites:
+    - web-11-1-api-inventory
+    workbook: wiki/range/webpt/CH_API09_API9_API_Inventory_and_Deprecation/01_API9_API_Inventory_and_Deprecation/
+    competency_ids:
+    - id: APP-001
+      weight: 0.4
+    - id: APP-003
+      weight: 0.3
+    - id: PROF-003
+      weight: 0.2
+    - id: PROF-001
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-12-9-api-inventory-and-deprecation.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+    - 'Submit the required evidence: request response, triage note, remediation fix.'
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   web-2-1-basic-sql-injection-get:
     lab_id: web-2-1-basic-sql-injection-get
     track: Web

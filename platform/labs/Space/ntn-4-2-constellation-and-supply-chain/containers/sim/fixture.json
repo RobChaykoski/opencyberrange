@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Signatures only matter when the verifier pins the right key and the digest is tied to an approved release. Treat ground software distribution as an untrusted supply chain with staged deployment and a tested rollback.",
+  "endpoints": {
+    "/approvals": {
+      "endpoint": "/approvals",
+      "lab_id": "ntn-4-2-constellation-and-supply-chain",
+      "marker": "upd-2291",
+      "objective": "Map the ground software update path and key custody across a simulated constellation, identify the trust failure, and write the control set (signing, pinning, staged rollout, revocation).",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "upd-2291",
+          "observation": "Update `upd-2291` signed by an untracked key fingerprint bypassed release approval and landed on ring 1",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Control failures: no digest match to signed release record, approval gate scoped by filename, ring 1 had no verification",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Policy: verify signature against pinned release key, require digest match to vendor release record, two-person approval, staged rings with rollback.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/keys": {
+      "endpoint": "/keys",
+      "lab_id": "ntn-4-2-constellation-and-supply-chain",
+      "marker": "upd-2291",
+      "objective": "Map the ground software update path and key custody across a simulated constellation, identify the trust failure, and write the control set (signing, pinning, staged rollout, revocation).",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "upd-2291",
+          "observation": "Update `upd-2291` signed by an untracked key fingerprint bypassed release approval and landed on ring 1",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Control failures: no digest match to signed release record, approval gate scoped by filename, ring 1 had no verification",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Policy: verify signature against pinned release key, require digest match to vendor release record, two-person approval, staged rings with rollback.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/update/rings": {
+      "endpoint": "/update/rings",
+      "lab_id": "ntn-4-2-constellation-and-supply-chain",
+      "marker": "upd-2291",
+      "objective": "Map the ground software update path and key custody across a simulated constellation, identify the trust failure, and write the control set (signing, pinning, staged rollout, revocation).",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "upd-2291",
+          "observation": "Update `upd-2291` signed by an untracked key fingerprint bypassed release approval and landed on ring 1",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Control failures: no digest match to signed release record, approval gate scoped by filename, ring 1 had no verification",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Policy: verify signature against pinned release key, require digest match to vendor release record, two-person approval, staged rings with rollback.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`docs` (pack excerpt of synthetic update manifest, signing certificate, approval log, deployment ring) and `console:8080` (`/update/rings`, `/keys`, `/approvals`); synthetic identifiers only.",
+  "lab_id": "ntn-4-2-constellation-and-supply-chain",
+  "objective": "Map the ground software update path and key custody across a simulated constellation, identify the trust failure, and write the control set (signing, pinning, staged rollout, revocation).",
+  "proof": "upd-2291",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "upd-2291",
+      "observation": "Update `upd-2291` signed by an untracked key fingerprint bypassed release approval and landed on ring 1",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Control failures: no digest match to signed release record, approval gate scoped by filename, ring 1 had no verification",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Policy: verify signature against pinned release key, require digest match to vendor release record, two-person approval, staged rings with rollback.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary should reject the update?",
+    "what does staged rollout limit?",
+    "what evidence proves the vendor chain?"
+  ],
+  "scenario": "Reading-and-case lab (no live code execution required). Orbital Relay's ground software vendor pushes an update to the constellation. Review the update path, key custody, and approval evidence, then write a supply-chain trust assessment and a safe update policy.",
+  "tasks": "1. Draw the update path: vendor build \u2192 signing \u2192 ground ingest \u2192 constellation ring deployment.\n2. Compare key custody records with the stated policy; find the unsigned/self-signed update that reached a ring.\n3. Identify which control failed at which boundary (build provenance, signature verification, approval gate).\n4. Write a safe-update policy: signing, digest pinning, staged rings, rollback, key rotation, incident notification.",
+  "title": "Constellation and Supply Chain \u2014 Ground Software Update Path"
+}

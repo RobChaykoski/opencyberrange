@@ -1,10 +1,11 @@
 # Ready-labs content pack — December 2026
 
-Status: **generated content for review, not yet wired into the catalogue.**
-This pack supplies the CTF-format content for the lab backlogs that already had
-enough design to build out. The platform catalogue is unchanged until a lab is
-copied into `platform/labs/<Track>/<slug>/`, added to `curriculum-manifest.yaml`,
-and its generated records are refreshed.
+Status: **integrated into the catalogue.** Every lab in this pack has a
+`platform/labs/<Track>/<slug>/` definition, deterministic simulator fixture,
+tester manifest, competency contract, workbook page, and catalogue metadata.
+The source markdown keeps the original review notes with flag values replaced
+by `<flag_n>` placeholders; the graded flags live only in the lab definitions
+and the signed runtime data.
 
 | Batch | File | Labs |
 |---|---|---:|

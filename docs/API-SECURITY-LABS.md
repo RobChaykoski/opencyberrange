@@ -1,10 +1,9 @@
 # API security labs
 
-> **Status: partly implemented.** The `web-11-*` pathway ships API inventory,
-> BOLA/BFLA, GraphQL, JWT, and OAuth exercises. The full OWASP API Security
-> Top 10 matrix below remains a plan. See
-> [Modern application-security pathway](MODERN-APP-SECURITY-PATHWAY.md) and
-> [Lab and content counts](COUNTS.md).
+> **Status: implemented as local simulator labs.** The ten OWASP API Security
+> Top 10 exercises are available under `platform/labs/Web/` as `web-12-*`
+> deterministic mock targets. The Juice Shop comparison notes below remain as
+> optional design guidance and do not require a public service.
 
 These labs follow the OWASP API Security Top 10 2023. The machine-readable
 plan is in `platform/backend/app/data/owasp-security-baseline.yaml`; the

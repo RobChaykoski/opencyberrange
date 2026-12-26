@@ -1,6 +1,8 @@
 # Future labs: DMARC, DKIM, and DNSSEC
 
-Status: **proposed for a future release.** Not in the current catalogue.
+Status: **integrated into the Network Security catalogue.** The three
+`network-0-4` to `network-0-6` labs ship as deterministic simulator labs with
+workbook pages. The shared design notes below remain the authoring contract.
 
 These three labs extend the Network Security track after
 `network-0-2-dns-basics` and `network-0-3-name-or-network`. They teach the

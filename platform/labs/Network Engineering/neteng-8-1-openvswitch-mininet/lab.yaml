@@ -1,0 +1,123 @@
+title: Open vSwitch and Mininet Virtual Networks
+category: network
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+- neteng-4-1-opnsense-segmentation
+# By completion learners will be able to:
+learning_outcomes:
+- Explain virtual switching and VLAN isolation.
+- OpenFlow flow inspection in a simulated topology.
+- Analyse the synthetic evidence for Open vSwitch and Mininet Virtual Networks and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, control rationale.'
+learning_concepts:
+- Open vSwitch and Mininet Virtual Networks
+- VLAN/flow table
+- isolation tests
+competency_tags:
+- net-008
+- net-009
+- net-004
+- net-015
+- neteng.8.1.openvswitch.mininet
+defensive_skills:
+- virtual_networks_have_the_same_isolation_risks_as_physical_ones
+- inspect_flows_and_test_cross_vlan_paths
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- control_rationale
+report_questions:
+- what is the intended network path?
+- what evidence proves the gap?
+- what does the fix leave open?
+mitre_attack:
+- tactic: Defense Impairment
+  technique: T1599
+  technique_name: Network Boundary Bridging
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Open vSwitch and Mininet Virtual Networks.
+- tactic: Credential Access
+  technique: T1557
+  technique_name: Adversary-in-the-Middle
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Open vSwitch and Mininet Virtual Networks.
+- tactic: Discovery
+  technique: T1046
+  technique_name: Network Service Discovery
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Open vSwitch and Mininet Virtual Networks.
+workbook: wiki/range/neteng/CH_NENG08_Open_vSwitch_Mininet/01_Open_vSwitch_and_Mininet/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{flow_rule_missing_vlan_tag_breaks_isolation}
+description: A mock Open vSwitch/Mininet topology has three hosts across two VLANs and one OpenFlow rule that strips VLAN tags, allowing cross-VLAN communication. Inspect flows, reproduce the leak in the simulator, fix the flow, and verify isolation.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock Open vSwitch/Mininet topology has three hosts across two VLANs and one OpenFlow rule that strips VLAN tags, allowing cross-VLAN communication. Inspect flows, reproduce the leak in the simulator, fix the flow, and verify isolation.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Virtual networks have the same isolation risks as physical ones; inspect flows and test cross-VLAN paths.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Look for `actions=strip_vlan`
+  unlock_after_minutes: 10
+- text: Hosts in different VLANs should not ARP
+  unlock_after_minutes: 35
+- text: Flow priority and match fields matter.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='neteng-8-1-openvswitch-mininet' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/ovs/switches',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'strip_vlan' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'strip_vlan'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=strip_vlan',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

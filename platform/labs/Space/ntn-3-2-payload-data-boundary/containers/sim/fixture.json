@@ -1,0 +1,120 @@
+{
+  "defensive_takeaway": "Housekeeping and payload are separate data classes with separate owners. Enforce schema allowlists at the boundary, test the contract, and treat leaked payload fields as a privacy/reporting incident, not a cosmetic bug.",
+  "endpoints": {
+    "/payload/log": {
+      "endpoint": "/payload/log",
+      "lab_id": "ntn-3-2-payload-data-boundary",
+      "marker": "extra.payload_customer_ref",
+      "objective": "Detect payload data crossing into housekeeping, trace the data boundary failure, and produce a written classification and remediation decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "extra.payload_customer_ref",
+          "observation": "`extra.payload_customer_ref` appears on 12 telemetry records with value from payload log",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "added because shared serialiser merged payload metadata",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Remediation: schema allowlist at the housekeeping serialiser, separate namespaces, contract test rejecting extra fields, ownership assigned to payload team.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/schema/housekeeping": {
+      "endpoint": "/schema/housekeeping",
+      "lab_id": "ntn-3-2-payload-data-boundary",
+      "marker": "extra.payload_customer_ref",
+      "objective": "Detect payload data crossing into housekeeping, trace the data boundary failure, and produce a written classification and remediation decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "extra.payload_customer_ref",
+          "observation": "`extra.payload_customer_ref` appears on 12 telemetry records with value from payload log",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "added because shared serialiser merged payload metadata",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Remediation: schema allowlist at the housekeeping serialiser, separate namespaces, contract test rejecting extra fields, ownership assigned to payload team.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/telemetry": {
+      "endpoint": "/telemetry",
+      "lab_id": "ntn-3-2-payload-data-boundary",
+      "marker": "extra.payload_customer_ref",
+      "objective": "Detect payload data crossing into housekeeping, trace the data boundary failure, and produce a written classification and remediation decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "extra.payload_customer_ref",
+          "observation": "`extra.payload_customer_ref` appears on 12 telemetry records with value from payload log",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "added because shared serialiser merged payload metadata",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Remediation: schema allowlist at the housekeeping serialiser, separate namespaces, contract test rejecting extra fields, ownership assigned to payload team.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`bus:8080` serves `/telemetry` (housekeeping), `/payload/log` (payload metadata), and `/schema/housekeeping`. Synthetic customer ids only (`cust-*`).",
+  "lab_id": "ntn-3-2-payload-data-boundary",
+  "objective": "Detect payload data crossing into housekeeping, trace the data boundary failure, and produce a written classification and remediation decision.",
+  "proof": "extra.payload_customer_ref",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "extra.payload_customer_ref",
+      "observation": "`extra.payload_customer_ref` appears on 12 telemetry records with value from payload log",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "added because shared serialiser merged payload metadata",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Remediation: schema allowlist at the housekeeping serialiser, separate namespaces, contract test rejecting extra fields, ownership assigned to payload team.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what classification applies?",
+    "who owns the field?",
+    "what is the retention risk?",
+    "which validation should reject it?"
+  ],
+  "scenario": "During a mission review, a customer identifier appears in the telemetry stream that should contain only housekeeping fields. The payload processor and bus share a serialisation helper. Find the leaked record, trace the path, and write a classification decision.",
+  "tasks": "1. Compare telemetry field names against the housekeeping schema; find undocumented fields.\n2. Identify the record containing a payload-scoped identifier and count occurrences.\n3. Trace which component emitted it and where validation failed.\n4. Write a classification decision: data class, owner, retention, remediation, and residual risk.",
+  "title": "Payload Data Boundary \u2014 Crossing into Housekeeping"
+}

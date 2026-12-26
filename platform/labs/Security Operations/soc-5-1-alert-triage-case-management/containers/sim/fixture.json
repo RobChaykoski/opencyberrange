@@ -1,0 +1,74 @@
+{
+  "defensive_takeaway": "Triage is a repeatable decision process; every closure or escalation needs a reason and an owner.",
+  "endpoints": {
+    "/cases": {
+      "endpoint": "/cases",
+      "lab_id": "soc-5-1-alert-triage-case-management",
+      "marker": "management",
+      "objective": "Run a consistent triage workflow and produce an auditable case record.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "management",
+          "observation": "Malware download + login on same host = high severity escalate",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "scan finding = lower priority ticket.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/queue": {
+      "endpoint": "/queue",
+      "lab_id": "soc-5-1-alert-triage-case-management",
+      "marker": "management",
+      "objective": "Run a consistent triage workflow and produce an auditable case record.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "management",
+          "observation": "Malware download + login on same host = high severity escalate",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "scan finding = lower priority ticket.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` (`/queue`, `/cases`, `/cases/{id}/update`).",
+  "lab_id": "soc-5-1-alert-triage-case-management",
+  "objective": "Run a consistent triage workflow and produce an auditable case record.",
+  "proof": "management",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "management",
+      "observation": "Malware download + login on same host = high severity escalate",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "scan finding = lower priority ticket.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "Three alerts arrive for one incident: a blocked malware download, a suspicious login, and a scanner finding. Triage each into a case with severity, owner, escalation, and evidence links.",
+  "tasks": "(1) Read alerts; (2) Assign severity and owner; (3) Escalate the correlated cluster, close noise with reason; (4) Attach evidence and confidence to the case.",
+  "title": "Alert Triage and Case Management"
+}

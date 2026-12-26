@@ -1,0 +1,65 @@
+{
+  "defensive_takeaway": "Protecting the command link does not protect navigation. Treat GNSS as an untrusted input, cross-check with independent sensors, and alert on position jumps or source changes.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "cyber-physical-1-1-ghost-horizon",
+      "marker": "GPS_INPUT",
+      "objective": "Identify the GNSS input trust boundary, inject a plausible position ramp, observe geofence/failsafe transition, and read the `STATUSTEXT` diagnostic.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "GPS_INPUT",
+          "observation": "Unsigned `GPS_INPUT` source is accepted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "a gradual ramp crosses the geofence boundary within the EKF gates and emits `STATUSTEXT` with the flag",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Control: reject GPS inputs without an authenticated aiding source or cross-check with inertial/geofence plausibility.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`uav-sim:14550/udp` MAVLink UDP endpoint; `ground:8080` helper serving message captures and a validation API; tools `python3` with a local MAVLink-protocol helper or raw UDP examples. No RF, no real GNSS.",
+  "lab_id": "cyber-physical-1-1-ghost-horizon",
+  "objective": "Identify the GNSS input trust boundary, inject a plausible position ramp, observe geofence/failsafe transition, and read the `STATUSTEXT` diagnostic.",
+  "proof": "GPS_INPUT",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "GPS_INPUT",
+      "observation": "Unsigned `GPS_INPUT` source is accepted",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "a gradual ramp crosses the geofence boundary within the EKF gates and emits `STATUSTEXT` with the flag",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Control: reject GPS inputs without an authenticated aiding source or cross-check with inertial/geofence plausibility.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which input is trusted unexpectedly?",
+    "why did the ramp matter?",
+    "what does signed command-link protection not cover?"
+  ],
+  "scenario": "A simulated UAV accepts signed commands on its command link but also accepts unsolicited `GPS_INPUT`/`HIL_GPS` telemetry messages. Make the flight state accept a false position at a controlled ramp, trigger its synthetic geofence, and capture the diagnostic flag \u2014 without touching the signed command link.",
+  "tasks": "1. Receive `HEARTBEAT`, `GLOBAL_POSITION_INT`, and `GPS_RAW_INT`; record device ID, EKF state, and current synthetic position.\n2. Send a ramp of `GPS_INPUT`/`HIL_GPS` samples from the synthetic staging point toward the geofence boundary (at most 5 m/s change per message).\n3. Confirm the EKF accepts the source and the geofence/failsafe transition appears.\n4. Capture the diagnostic from `STATUSTEXT` and write the control: reject unauthenticated GPS sources or require signed aiding data.",
+  "title": "Ghost Horizon (GNSS spoofing)"
+}

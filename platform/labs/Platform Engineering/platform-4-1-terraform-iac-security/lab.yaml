@@ -1,0 +1,122 @@
+title: Terraform and Infrastructure as Code
+category: general
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+- platform-2-1-kubernetes-hardening
+# By completion learners will be able to:
+learning_outcomes:
+- Review IaC plans for exposure and secrets, apply secure defaults, and protect state.
+- Analyse the synthetic evidence for Terraform and Infrastructure as Code and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, remediation fix.'
+learning_concepts:
+- Terraform and Infrastructure as Code
+- plan review checklist
+- state protection
+competency_tags:
+- app-012
+- app-013
+- cld-005
+- cld-007
+- platform.4.1.terraform.iac.security
+defensive_skills:
+- iac_mistakes_become_cloud_wide_faster_than_manual_ones
+- review_plans_default_deny_and_treat_state_as_sensitive_production_data
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- remediation_fix
+report_questions:
+- which boundary or configuration failed?
+- what evidence proves it?
+- how is the fix verified?
+mitre_attack:
+- tactic: Collection
+  technique: T1530
+  technique_name: Data from Cloud Storage
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Terraform and Infrastructure as Code.
+- tactic: Credential Access
+  technique: T1552.001
+  technique_name: Credentials In Files
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Terraform and Infrastructure as Code.
+- tactic: Stealth
+  technique: T1078.004
+  technique_name: Cloud Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Terraform and Infrastructure as Code.
+workbook: wiki/range/platform/CH_PLAT04_Terraform_IaC/01_Terraform_and_IaC_Security/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{terraform_state_contains_plaintext_secret_and_public_bucket}
+description: A Terraform plan fixture creates a publicly readable storage bucket and puts a secret in a plaintext output/state. Review plan JSON, fix both, and explain state security.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A Terraform plan fixture creates a publicly readable storage bucket and puts a secret in a plaintext output/state. Review plan JSON, fix both, and explain state security.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: IaC mistakes become cloud-wide faster than manual ones. Review plans, default deny, and treat state as sensitive production data.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Look at ACL/PublicAccessBlock and output values
+  unlock_after_minutes: 10
+- text: State holds everything Terraform knows
+  unlock_after_minutes: 35
+- text: A sensitive flag only hides display, not storage.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='platform-4-1-terraform-iac-security' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/iac/plan',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'db_password' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'db_password'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=db_password',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

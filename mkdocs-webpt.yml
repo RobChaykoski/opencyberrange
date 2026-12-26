@@ -118,5 +118,35 @@ nav:
     - "Exercise W11.11 -- ZAP Baseline Triage": CH_WEB11_AppSec_Pathway/11_ZAP_Baseline_Triage.md
     - "Exercise W11.12 -- Anonymous Kubelet API and Secret Exposure": CH_WEB11_AppSec_Pathway/12_Kubelet_Anonymous_API.md
     - "Exercise W11.10 -- Modern Application Security Capstone": CH_WEB11_AppSec_Pathway/10_AppSec_Capstone.md
+  - "API01: API1 Basket Object Authorization":
+    - Introduction: CH_API01_API1_Basket_Object_Authorization/00_Introduction.md
+    - "API1 \u2014 Basket Object Authorization": CH_API01_API1_Basket_Object_Authorization/01_API1_Basket_Object_Authorization.md
+  - "API02: API2 Token Claims and Session Trust":
+    - Introduction: CH_API02_API2_Token_Claims_and_Session_Trust/00_Introduction.md
+    - "API2 \u2014 Token Claims and Session Trust": CH_API02_API2_Token_Claims_and_Session_Trust/01_API2_Token_Claims_and_Session_Trust.md
+  - "API03: API3 Mass Assignment":
+    - Introduction: CH_API03_API3_Mass_Assignment/00_Introduction.md
+    - "API3 \u2014 Mass Assignment and Property Exposure": CH_API03_API3_Mass_Assignment/01_API3_Mass_Assignment.md
+  - "API04: API4 Pagination and Rate Limits":
+    - Introduction: CH_API04_API4_Pagination_and_Rate_Limits/00_Introduction.md
+    - "API4 \u2014 Pagination and Rate-Limit Behaviour": CH_API04_API4_Pagination_and_Rate_Limits/01_API4_Pagination_and_Rate_Limits.md
+  - "API05: API5 Function-Level Authorization":
+    - Introduction: CH_API05_API5_Function_Level_Authorization/00_Introduction.md
+    - "API5 \u2014 Function-Level Authorization on an Admin Route": CH_API05_API5_Function_Level_Authorization/01_API5_Function_Level_Authorization.md
+  - "API06: API6 Sensitive Flow Abuse":
+    - Introduction: CH_API06_API6_Sensitive_Flow_Abuse/00_Introduction.md
+    - "API6 \u2014 Sensitive Flow Abuse Review": CH_API06_API6_Sensitive_Flow_Abuse/01_API6_Sensitive_Flow_Abuse.md
+  - "API07: API7 SSRF":
+    - Introduction: CH_API07_API7_SSRF/00_Introduction.md
+    - "API7 \u2014 SSRF and Outbound Fetch Design": CH_API07_API7_SSRF/01_API7_SSRF.md
+  - "API08: API8 API Misconfiguration":
+    - Introduction: CH_API08_API8_API_Misconfiguration/00_Introduction.md
+    - "API8 \u2014 API Misconfiguration Review": CH_API08_API8_API_Misconfiguration/01_API8_API_Misconfiguration.md
+  - "API09: API9 API Inventory and Deprecation":
+    - Introduction: CH_API09_API9_API_Inventory_and_Deprecation/00_Introduction.md
+    - "API9 \u2014 API Inventory and Deprecation": CH_API09_API9_API_Inventory_and_Deprecation/01_API9_API_Inventory_and_Deprecation.md
+  - "API10: API10 Unsafe Upstream Consumption":
+    - Introduction: CH_API10_API10_Unsafe_Upstream_Consumption/00_Introduction.md
+    - "API10 \u2014 Unsafe Upstream Consumption": CH_API10_API10_Unsafe_Upstream_Consumption/01_API10_Unsafe_Upstream_Consumption.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

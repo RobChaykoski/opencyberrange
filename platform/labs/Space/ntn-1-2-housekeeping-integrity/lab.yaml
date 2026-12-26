@@ -1,0 +1,119 @@
+title: Housekeeping Integrity — Telemetry That Lies
+category: space
+difficulty: beginner
+estimated_time: 45
+prerequisites:
+- ntn-1-1-bus-telemetry-and-commands
+# By completion learners will be able to:
+learning_outcomes:
+- Compare a signed/streamed bus telemetry copy with the ground archive, detecting and proving a single rewritten field.
+- Analyse the synthetic evidence for Housekeeping Integrity and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+- incident_forensics
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: triage note, artifact, control rationale.'
+learning_concepts:
+- Housekeeping Integrity
+- provenance chain diagram
+- observation vs interpretation table
+competency_tags:
+- ntn-001
+- ntn-002
+- ntn-005
+- for-001
+- ntn.1.2.housekeeping.integrity
+defensive_skills:
+- store_housekeeping_with_a_signed_or_hash_chained_digest_at_the_point_of_collecti
+- a_mutable_archive_is_evidence_you_cannot_defend
+- a_hash_proves_consistency_not_that_the_original_sensor_was_honest
+- apply_least_privilege
+analyst_finding_required: true
+evidence_required:
+- triage_note
+- artifact
+- control_rationale
+report_questions:
+- which copy is authentic and why?
+- what does a matching hash not prove?
+- what ground-segment control prevents archive rewriting?
+mitre_attack:
+- tactic: Impact
+  technique: T1565.001
+  technique_name: Stored Data Manipulation
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Housekeeping Integrity.
+- tactic: Impair Process Control
+  technique: T0836
+  technique_name: Modify Parameter
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Housekeeping Integrity.
+workbook: wiki/range/space/CH_NTN02_Housekeeping_Integrity/01_Housekeeping_Integrity/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{archive_field_rewritten_between_bus_and_ground}
+description: Orbital Relay's ground archive holds yesterday's housekeeping snapshot, but the bus replayed the same window from seed. One field in the archive differs from the authentic bus copy. Find the discontinuity and prove which copy is authentic.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Orbital Relay's ground archive holds yesterday's housekeeping snapshot, but the bus replayed the same window from seed. One field in the archive differs from the authentic bus copy. Find the discontinuity and prove which copy is authentic.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Store housekeeping with a signed or hash-chained digest at the point of collection. A mutable archive is evidence you cannot defend; a hash proves consistency, not that the original sensor was honest.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Diff field names and sample values before reading policy notes
+  unlock_after_minutes: 5
+- text: A hash manifest over each field's series gives a provenance anchor
+  unlock_after_minutes: 15
+- text: The archive's value is plausible but discontinuous at the boundary sample.
+  unlock_after_minutes: 25
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ntn-1-2-housekeeping-integrity' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/telemetry/digest',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'battery_voltage' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'battery_voltage'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=battery_voltage',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Automated blocking must protect users too: narrow thresholds, time-boxed bans, logged whitelists, and monitoring for lockout anomalies.",
+  "endpoints": {
+    "/auth/ssh.log": {
+      "endpoint": "/auth/ssh.log",
+      "lab_id": "soc-7-1-host-defense-fail2ban",
+      "marker": "10.20.9.99",
+      "objective": "Write a host defense rule with safe thresholds, allowlist, and verification; explain lockout risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.9.99",
+          "observation": "Burst source `10.20.9.99` banned",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "admin `10.20.1.10` whitelisted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "jail threshold 5/10m, ban 1h.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/fail2ban/apply": {
+      "endpoint": "/fail2ban/apply",
+      "lab_id": "soc-7-1-host-defense-fail2ban",
+      "marker": "10.20.9.99",
+      "objective": "Write a host defense rule with safe thresholds, allowlist, and verification; explain lockout risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.9.99",
+          "observation": "Burst source `10.20.9.99` banned",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "admin `10.20.1.10` whitelisted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "jail threshold 5/10m, ban 1h.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/fail2ban/status": {
+      "endpoint": "/fail2ban/status",
+      "lab_id": "soc-7-1-host-defense-fail2ban",
+      "marker": "10.20.9.99",
+      "objective": "Write a host defense rule with safe thresholds, allowlist, and verification; explain lockout risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.9.99",
+          "observation": "Burst source `10.20.9.99` banned",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "admin `10.20.1.10` whitelisted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "jail threshold 5/10m, ban 1h.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` (`/auth/ssh.log`, `/fail2ban/apply`, `/fail2ban/status`).",
+  "lab_id": "soc-7-1-host-defense-fail2ban",
+  "objective": "Write a host defense rule with safe thresholds, allowlist, and verification; explain lockout risk.",
+  "proof": "10.20.9.99",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "10.20.9.99",
+      "observation": "Burst source `10.20.9.99` banned",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "admin `10.20.1.10` whitelisted",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "jail threshold 5/10m, ban 1h.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "A synthetic SSH auth log shows a password-spray burst from a synthetic attacker and a legitimate admin failing twice. Configure a Fail2Ban-style jail that blocks the burst, uses a safe bantime/findtime, and whitelists the admin management range.",
+  "tasks": "(1) Parse failed logins and identify burst source; (2) Configure jail threshold/findtime/bantime; (3) Allowlist management host; (4) Verify block and that admin path is not blocked.",
+  "title": "Host Defense with Fail2Ban"
+}

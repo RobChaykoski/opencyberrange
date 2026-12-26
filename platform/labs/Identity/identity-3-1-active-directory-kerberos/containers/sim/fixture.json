@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Service accounts are identities; give them managed credentials, least privilege, and tier boundaries.",
+  "endpoints": {
+    "/directory/log": {
+      "endpoint": "/directory/log",
+      "lab_id": "identity-3-1-active-directory-kerberos",
+      "marker": "svc-report",
+      "objective": "Explain Kerberos TGS-REP, find an exposed service principal, and propose tiered administration, gMSA, and strong key controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-report",
+          "observation": "`svc-report` (non-gMSA, `PasswordNeverExpires`, member of `Reporting-Admins`) is the Kerberoastable path",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: convert to gMSA or 32+ char rotation, remove tier-1 membership, monitor 4769 anomalies.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/directory/spns": {
+      "endpoint": "/directory/spns",
+      "lab_id": "identity-3-1-active-directory-kerberos",
+      "marker": "svc-report",
+      "objective": "Explain Kerberos TGS-REP, find an exposed service principal, and propose tiered administration, gMSA, and strong key controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-report",
+          "observation": "`svc-report` (non-gMSA, `PasswordNeverExpires`, member of `Reporting-Admins`) is the Kerberoastable path",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: convert to gMSA or 32+ char rotation, remove tier-1 membership, monitor 4769 anomalies.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/directory/users": {
+      "endpoint": "/directory/users",
+      "lab_id": "identity-3-1-active-directory-kerberos",
+      "marker": "svc-report",
+      "objective": "Explain Kerberos TGS-REP, find an exposed service principal, and propose tiered administration, gMSA, and strong key controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-report",
+          "observation": "`svc-report` (non-gMSA, `PasswordNeverExpires`, member of `Reporting-Admins`) is the Kerberoastable path",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: convert to gMSA or 32+ char rotation, remove tier-1 membership, monitor 4769 anomalies.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/tickets/request": {
+      "endpoint": "/tickets/request",
+      "lab_id": "identity-3-1-active-directory-kerberos",
+      "marker": "svc-report",
+      "objective": "Explain Kerberos TGS-REP, find an exposed service principal, and propose tiered administration, gMSA, and strong key controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-report",
+          "observation": "`svc-report` (non-gMSA, `PasswordNeverExpires`, member of `Reporting-Admins`) is the Kerberoastable path",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: convert to gMSA or 32+ char rotation, remove tier-1 membership, monitor 4769 anomalies.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`ad-sim:8080` (`/directory/users`, `/directory/spns`, `/tickets/request`, `/directory/log`); synthetic `trailline.lab.example` users only.",
+  "lab_id": "identity-3-1-active-directory-kerberos",
+  "objective": "Explain Kerberos TGS-REP, find an exposed service principal, and propose tiered administration, gMSA, and strong key controls.",
+  "proof": "svc-report",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "svc-report",
+      "observation": "`svc-report` (non-gMSA, `PasswordNeverExpires`, member of `Reporting-Admins`) is the Kerberoastable path",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Fix: convert to gMSA or 32+ char rotation, remove tier-1 membership, monitor 4769 anomalies.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "`trailline.lab.example` is a fully simulated directory fixture (JSON/LDAP-like endpoint, no live domain). An over-privileged application service account has a weak password and is exposed through an SPN. Enumerate the directory, identify the Kerberoastable service principal, and state the tiering fix.",
+  "tasks": "(1) Enumerate users/SPNs and find the account whose SPN is not a gMSA; (2) Explain what a service ticket reveals and what it does not; (3) Identify the privilege path from the account to a tier-1 asset; (4) Recommend gMSA/AES/strong password plus tier separation.",
+  "title": "Active Directory and Kerberos \u2014 Ticket Granting in a Simulated Domain"
+}

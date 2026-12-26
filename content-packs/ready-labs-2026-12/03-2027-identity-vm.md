@@ -14,7 +14,7 @@ scanner is used.
 ### `identity-3-1-active-directory-kerberos`
 
 **Title:** Active Directory and Kerberos — Ticket Granting in a Simulated Domain · **Track/Level:** identity / 3 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `identity-1-1-secure-authentication`, `identity-1-2-oauth-oidc-sso`
-**Flag:** `OCR{kerberoastable_service_account_principal}`
+**Flag:** `<flag_n>`
 **Scenario:** `trailline.lab.example` is a fully simulated directory fixture (JSON/LDAP-like endpoint, no live domain). An over-privileged application service account has a weak password and is exposed through an SPN. Enumerate the directory, identify the Kerberoastable service principal, and state the tiering fix.
 **Objective:** Explain Kerberos TGS-REP, find an exposed service principal, and propose tiered administration, gMSA, and strong key controls.
 **Environment:** `ad-sim:8080` (`/directory/users`, `/directory/spns`, `/tickets/request`, `/directory/log`); synthetic `trailline.lab.example` users only.
@@ -30,7 +30,7 @@ scanner is used.
 ### `identity-3-2-entra-hybrid-identity`
 
 **Title:** Entra ID and Hybrid Identity — Sync Trust and Conditional Access · **Track/Level:** identity / 3 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `identity-3-1-active-directory-kerberos`
-**Flag:** `OCR{hybrid_sync_account_has_cloud_admin}`
+**Flag:** `<flag_n>`
 **Scenario:** A simulated hybrid identity lab shows an on-premises directory synced to a mock cloud directory via the sync service account. Find the overly broad cloud role assignment, test a conditional-access gap, and recommend least-privilege role and sync scoping.
 **Objective:** Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.
 **Environment:** `cloud-sim:8080` (`/entra/users`, `/entra/roles`, `/entra/sync/config`, `/entra/signin`); synthetic tenant `trailline-lab`.
@@ -46,7 +46,7 @@ scanner is used.
 ### `identity-4-1-keycloak-oidc`
 
 **Title:** Keycloak and OIDC — Clients, Mappers, and Token Trust · **Track/Level:** identity / 4 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 400 · **Prerequisites:** `identity-1-2-oauth-oidc-sso`
-**Flag:** `OCR{redirect_uri_wildcard_mapper_overclaims_role}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock OIDC provider modelled on a Keycloak realm issues tokens to a ground application. The client configuration uses a wildcard redirect URI and a mapper copies an untrusted group claim into an admin role. Identify both, demonstrate the impact in the simulator, and write the hardened client profile.
 **Objective:** Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.
 **Environment:** `idp-sim:8080` (`/realms/trailline/.well-known/openid-configuration`, `/clients`, `/token?client_id=...&redirect_uri=...`, `/roles`); no live Keycloak required.
@@ -62,7 +62,7 @@ scanner is used.
 ### `identity-4-2-authentik-mfa`
 
 **Title:** Authentik and MFA — Policy Bindings and Recovery Paths · **Track/Level:** identity / 4 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `identity-4-1-keycloak-oidc`
-**Flag:** `OCR{application_unbound_mfa_bypass_via_recovery}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock Authentik-style policy engine protects an internal application. The application lacks a policy binding, and a recovery flow can reset MFA without re-verification. Find both gaps and write the hardened flow.
 **Objective:** Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.
 **Environment:** `auth-sim:8080` (`/applications`, `/policies`, `/flows/recovery`, `/auth/login`); synthetic users.
@@ -78,7 +78,7 @@ scanner is used.
 ### `identity-5-1-saml-oidc-federation`
 
 **Title:** Federation — SAML and OIDC Trust Boundaries · **Track/Level:** identity / 5 · **Difficulty:** advanced · **Minutes:** 90 · **Points:** 450 · **Prerequisites:** `identity-4-1-keycloak-oidc`, `identity-4-2-authentik-mfa`
-**Flag:** `OCR{saml_assertion_not_signed_nameid_confusion}`
+**Flag:** `<flag_n>`
 **Scenario:** A federated mock service trusts a SAML IdP; the SP accepts an unsigned assertion and matches the wrong NameID attribute. Demonstrate the trust flaw in the simulator, explain the OIDC equivalent, and write a federation hardening checklist.
 **Objective:** Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.
 **Environment:** `sp-sim:8080` (`/saml/config`, `/saml/acs`, `/metadata`), `idp-sim:8080` (`/sso`, `/cert`); synthetic identities.
@@ -94,7 +94,7 @@ scanner is used.
 ### `identity-5-2-access-review-jml`
 
 **Title:** Access Review and Joiner/Mover/Leaver · **Track/Level:** identity / 5 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `identity-2-1-identity-lifecycle`
-**Flag:** `OCR{mover_keeps_stale_finance_privilege}`
+**Flag:** `<flag_n>`
 **Scenario:** An employee moved from finance to engineering last quarter. The mock HR feed and access grants show a missing mover revocation. Run an access review, identify the stale entitlement, and write a JML checklist that prevents recurrence.
 **Objective:** Perform an access review against a role model, detect mover/leaver drift, and design evidence-backed JML controls.
 **Environment:** `iam-sim:8080` (`/hr/events`, `/entitlements`, `/reviews`, `/approvals`); synthetic employees.
@@ -110,7 +110,7 @@ scanner is used.
 ### `identity-6-1-openiam-governance`
 
 **Title:** OpenIAM Identity Governance — Roles, SoD, and Certification · **Track/Level:** identity / 6 · **Difficulty:** advanced · **Minutes:** 120 · **Points:** 500 · **Prerequisites:** `identity-5-2-access-review-jml`
-**Flag:** `OCR{role_mining_finds_sod_finance_approve_vendor}`
+**Flag:** `<flag_n>`
 **Scenario:** A governance simulation models OpenIAM concepts: role definitions, entitlement mining, separation-of-duties policies, and access certification. Find the toxic role combination, run a certification campaign for a synthetic manager, and write the governance decision.
 **Objective:** Model roles and entitlements, enforce separation of duties, and run an evidence-backed certification campaign.
 **Environment:** `iga-sim:8080` (`/roles`, `/entitlements`, `/sod/policies`, `/certifications`); synthetic employees only.
@@ -126,7 +126,7 @@ scanner is used.
 ### `identity-7-1-iam-capstone`
 
 **Title:** IAM Capstone — Federated Access Incident · **Track/Level:** identity / 7 · **Difficulty:** advanced · **Minutes:** 150 · **Points:** 600 · **Prerequisites:** `identity-3-1-active-directory-kerberos`, `identity-3-2-entra-hybrid-identity`, `identity-4-1-keycloak-oidc`, `identity-4-2-authentik-mfa`, `identity-5-1-saml-oidc-federation`, `identity-5-2-access-review-jml`, `identity-6-1-openiam-governance`
-**Flag:** `OCR{federated_incident_chain_with_containment_and_review}`
+**Flag:** `<flag_n>`
 **Scenario:** A synthetic federated identity incident spans directory, IdP, SaaS application, and access review: a service account is compromised, a token is replayed through a wildcard redirect, and a stale entitlement enables data access. Reconstruct the chain, contain it, and produce an access-review remediation plan.
 **Objective:** Correlate identity telemetry across the IAM stack, contain an active identity incident, and design governance remediation.
 **Environment:** `iam-sim:8080` exposes logs from the previous labs (`/auth/log`, `/directory/log`, `/audit/grants`), read-only.
@@ -144,7 +144,7 @@ scanner is used.
 ### `vm-1-1-asset-inventory-and-exposure`
 
 **Title:** Asset Inventory and Exposure · **Track/Level:** vm / 1 · **Difficulty:** beginner · **Minutes:** 60 · **Points:** 200 · **Prerequisites:** none
-**Flag:** `OCR{shadow_asset_exposes_admin_interface}`
+**Flag:** `<flag_n>`
 **Scenario:** A small organisation has a partial CMDB and a live /24 synthetic scan snapshot. Find the shadow asset missing from the inventory, record it with owner and criticality, and prioritise the exposed admin interface.
 **Objective:** Build an authoritative asset inventory from discovery evidence and identify unmanaged exposure.
 **Environment:** `vm-sim:8080` (`/inventory/cmdb`, `/scan/hosts`, `/scan/services`); documentation range 10.20.0.0/24 only.
@@ -160,7 +160,7 @@ scanner is used.
 ### `vm-2-1-openvas-authenticated-scanning`
 
 **Title:** Authenticated Scanning with OpenVAS · **Track/Level:** vm / 2 · **Difficulty:** beginner · **Minutes:** 75 · **Points:** 250 · **Prerequisites:** `vm-1-1-asset-inventory-and-exposure`
-**Flag:** `OCR{authenticated_scan_finds_missing_patch}`
+**Flag:** `<flag_n>`
 **Scenario:** A synthetic scan console models an OpenVAS/Greenbone authenticated vs unauthenticated scan against a mock host. Compare findings, identify what credentials reveal, and write a scan scope + authorisation note.
 **Objective:** Explain authenticated scanning value, interpret results, and document scope and credentials handling safely.
 **Environment:** `vm-sim:8080` (`/scan/openvas/unauth`, `/scan/openvas/auth`, `/targets`); simulated only.
@@ -176,7 +176,7 @@ scanner is used.
 ### `vm-3-1-nessus-concepts-web-scanning`
 
 **Title:** Nessus Concepts and Web Scanning with Nikto and ZAP · **Track/Level:** vm / 3 · **Difficulty:** intermediate · **Minutes:** 90 · **Points:** 350 · **Prerequisites:** `vm-2-1-openvas-authenticated-scanning`
-**Flag:** `OCR{nikto_finding_confirmed_by_zap_baseline}`
+**Flag:** `<flag_n>`
 **Scenario:** A mock web application serves synthetic headers and an exposed directory listing. Compare a Nikto-style result, a ZAP baseline, and a manual request; decide which is a true finding and write a remediation ticket.
 **Objective:** Compare scanner evidence, confirm findings manually, and write a defensible remediation ticket with retest criteria.
 **Environment:** `vm-sim:8080` (`/web/nikto`, `/web/zap`, `/web/target`); `webapp:8080` mock site; synthetic only.
@@ -192,7 +192,7 @@ scanner is used.
 ### `vm-4-1-risk-scoring-and-prioritisation`
 
 **Title:** Risk Scoring and Prioritisation · **Track/Level:** vm / 4 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 300 · **Prerequisites:** `vm-3-1-nessus-concepts-web-scanning`
-**Flag:** `OCR{cvss_77_kev_public_facing_prioritised_over_internal_medium}`
+**Flag:** `<flag_n>`
 **Scenario:** A finding queue has four synthetic findings with CVSS, EPSS-style likelihood, CISA KEV flag, exposure, and asset criticality. Build a prioritised decision with owner and business context — not a bare score sort.
 **Objective:** Combine CVSS with exploit likelihood, KEV, exposure, and business context to prioritise remediation with a stated rationale.
 **Environment:** `vm-sim:8080` (`/findings`, `/assets`).
@@ -208,7 +208,7 @@ scanner is used.
 ### `vm-5-1-patch-validation`
 
 **Title:** Patch Validation · **Track/Level:** vm / 5 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `vm-4-1-risk-scoring-and-prioritisation`
-**Flag:** `OCR{patch_closed_service_and_regression_passed}`
+**Flag:** `<flag_n>`
 **Scenario:** A simulated host exposes a vulnerable mock service version. Apply the provided synthetic patch configuration, verify the version and service state, and run the regression check to prove the fix did not break the service.
 **Objective:** Verify remediation with before/after evidence and a regression test, and document rollback.
 **Environment:** `vm-sim:8080` (`/patch/host`, `/patch/apply`, `/patch/verify`, `/patch/regression`).
@@ -224,7 +224,7 @@ scanner is used.
 ### `vm-6-1-exceptions-and-remediation-workflow`
 
 **Title:** Exceptions and Remediation Workflow · **Track/Level:** vm / 6 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 300 · **Prerequisites:** `vm-5-1-patch-validation`
-**Flag:** `OCR{exception_has_owner_expiry_and_compensating_control}`
+**Flag:** `<flag_n>`
 **Scenario:** A legacy lab instrument cannot be patched this quarter. File a time-boxed exception with owner, business justification, compensating control, and expiry; reject a second request that lacks one of those fields.
 **Objective:** Apply an exception policy, distinguish acceptable risk from deferred work, and track expiry.
 **Environment:** `vm-sim:8080` (`/exceptions`, `/exceptions/{id}/decide`, `/legacy/instruments`).
@@ -240,7 +240,7 @@ scanner is used.
 ### `vm-7-1-host-hardening-with-lynis`
 
 **Title:** Host Hardening with Lynis · **Track/Level:** vm / 7 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `vm-5-1-patch-validation`
-**Flag:** `OCR{lynis_hardening_index_improved_after_ssh_fix}`
+**Flag:** `<flag_n>`
 **Scenario:** A Linux hardening audit snapshot (synthetic Lynis-style output) shows a low hardening index driven by SSH root login, empty password auth, and world-writable web directories. Apply the config changes in the lab target, rerun the audit, and show the index improvement.
 **Objective:** Interpret hardening audit findings, apply safe fixes, and prove improvement with a second audit.
 **Environment:** `vm-sim:8080` (`/lynis/before`, `/lynis/apply`, `/lynis/after`); `host-sim` config model only, no real host SSH.
@@ -256,7 +256,7 @@ scanner is used.
 ### `vm-8-1-vulnerability-management-capstone`
 
 **Title:** Vulnerability Management Capstone · **Track/Level:** vm / 8 · **Difficulty:** advanced · **Minutes:** 120 · **Points:** 550 · **Prerequisites:** `vm-1-1-asset-inventory-and-exposure`, `vm-2-1-openvas-authenticated-scanning`, `vm-3-1-nessus-concepts-web-scanning`, `vm-4-1-risk-scoring-and-prioritisation`, `vm-5-1-patch-validation`, `vm-6-1-exceptions-and-remediation-workflow`, `vm-7-1-host-hardening-with-lynis`
-**Flag:** `OCR{end_to_end_vm_cycle_with_risk_exception_and_validation}`
+**Flag:** `<flag_n>`
 **Scenario:** One synthetic environment, one scan cycle: reconcile assets, triage findings, prioritise with business context, apply a patch and an exception, and deliver a vulnerability management report for a small-business owner.
 **Objective:** Run the full vulnerability management loop with evidence, owners, exceptions, validation, and executive summary.
 **Environment:** `vm-sim:8080` serves combined endpoints from the track labs.

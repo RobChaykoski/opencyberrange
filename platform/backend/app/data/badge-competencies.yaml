@@ -27,6 +27,57 @@ badges:
     - AI-005
     - AI-006
     - AI-008
+  ai:3:
+    track_slug: ai
+    level_number: 3
+    labs:
+    - ai-3-1-skill-manifest-review
+    - ai-3-2-skill-provenance-registry
+    - ai-3-3-overprivileged-skill-reduction
+    - ai-3-4-manifest-metadata-hidden-keys
+    - ai-3-5-pin-external-instructions
+    competencies:
+    - AI-004
+    - AI-005
+    - AI-006
+    - AI-007
+    - AI-008
+    - APP-001
+    - APP-003
+    - APP-014
+    - APP-021
+    - PROF-003
+    - PROF-004
+  ai:4:
+    track_slug: ai
+    level_number: 4
+    labs:
+    - ai-4-1-isolate-agent-workflow
+    - ai-4-2-detect-skill-update-drift
+    - ai-4-3-scanner-bypass-behavioural-review
+    competencies:
+    - AI-006
+    - AI-008
+    - AI-009
+    - APP-014
+    - APP-017
+    - APP-020
+    - APP-021
+    - PROF-003
+    - PROF-004
+    - TH-009
+  ai:5:
+    track_slug: ai
+    level_number: 5
+    labs:
+    - ai-5-1-skill-inventory-approval
+    - ai-5-2-cross-platform-manifest-mapping
+    competencies:
+    - AI-004
+    - AI-008
+    - PROF-001
+    - PROF-003
+    - PROF-004
   beginning-cybersecurity:1:
     track_slug: beginning-cybersecurity
     level_number: 1
@@ -99,6 +150,84 @@ badges:
     - PROF-001
     - PROF-004
     - PROF-007
+  cyber-physical:1:
+    track_slug: cyber-physical
+    level_number: 1
+    labs:
+    - cyber-physical-1-1-ghost-horizon
+    competencies:
+    - NET-031
+    - NTN-001
+    - NTN-003
+    - NTN-004
+  cyber-physical:2:
+    track_slug: cyber-physical
+    level_number: 2
+    labs:
+    - cyber-physical-2-1-blackout-on-the-grid
+    competencies:
+    - OT-001
+    - OT-002
+    - OT-003
+    - OT-006
+  cyber-physical:3:
+    track_slug: cyber-physical
+    level_number: 3
+    labs:
+    - cyber-physical-3-1-silent-orbit
+    competencies:
+    - NET-031
+    - NTN-003
+    - NTN-004
+    - NTN-005
+  detection:1:
+    track_slug: detection
+    level_number: 1
+    labs:
+    - detection-1-1-windows-event-triage
+    - detection-1-2-sysmon-process-tree
+    competencies:
+    - IR-002
+    - TH-003
+    - TH-004
+    - TH-005
+    - WIN-005
+    - WIN-017
+    - WIN-018
+  detection:2:
+    track_slug: detection
+    level_number: 2
+    labs:
+    - detection-2-1-sigma-rule-authoring
+    - detection-2-2-zeek-dns-tunnel
+    - detection-2-3-suricata-alert-triage
+    competencies:
+    - IR-002
+    - NET-029
+    - NET-030
+    - NET-031
+    - PROF-001
+    - PROF-003
+    - SOC-001
+    - SOC-002
+    - TH-003
+    - TH-007
+    - TH-008
+  detection:3:
+    track_slug: detection
+    level_number: 3
+    labs:
+    - detection-3-1-kql-hunt
+    - detection-3-2-multi-stage-hunt
+    competencies:
+    - IR-001
+    - IR-003
+    - SIEM-001
+    - SIEM-002
+    - SIEM-003
+    - TH-001
+    - TH-003
+    - TH-005
   forensics:1:
     track_slug: forensics
     level_number: 1
@@ -157,6 +286,70 @@ badges:
     - WIN-009
     - WIN-012
     - WIN-013
+  identity:3:
+    track_slug: identity
+    level_number: 3
+    labs:
+    - identity-3-1-active-directory-kerberos
+    - identity-3-2-entra-hybrid-identity
+    competencies:
+    - CLD-001
+    - CLD-002
+    - CLD-003
+    - CLD-004
+    - WIN-009
+    - WIN-013
+    - WIN-022
+    - WIN-023
+  identity:4:
+    track_slug: identity
+    level_number: 4
+    labs:
+    - identity-4-1-keycloak-oidc
+    - identity-4-2-authentik-mfa
+    competencies:
+    - APP-008
+    - APP-009
+    - APP-010
+    - CLD-003
+    - IR-002
+    - WEB-007
+    - WIN-012
+  identity:5:
+    track_slug: identity
+    level_number: 5
+    labs:
+    - identity-5-1-saml-oidc-federation
+    - identity-5-2-access-review-jml
+    competencies:
+    - APP-008
+    - APP-009
+    - APP-010
+    - PROF-001
+    - PROF-003
+    - WEB-007
+    - WIN-002
+    - WIN-012
+  identity:6:
+    track_slug: identity
+    level_number: 6
+    labs:
+    - identity-6-1-openiam-governance
+    competencies:
+    - CLD-007
+    - PROF-001
+    - PROF-003
+    - WIN-002
+  identity:7:
+    track_slug: identity
+    level_number: 7
+    labs:
+    - identity-7-1-iam-capstone
+    competencies:
+    - APP-008
+    - APP-011
+    - IR-001
+    - WIN-012
   linux:1:
     track_slug: linux
     level_number: 1
@@ -331,6 +524,96 @@ badges:
     - IR-004
     - IR-009
     - PROF-010
+  neteng:1:
+    track_slug: neteng
+    level_number: 1
+    labs:
+    - neteng-1-1-netbox-source-of-truth
+    competencies:
+    - NET-008
+    - NET-011
+    - NET-014
+    - NET-034
+  neteng:2:
+    track_slug: neteng
+    level_number: 2
+    labs:
+    - neteng-2-1-librenms-monitoring
+    competencies:
+    - NET-025
+    - NET-032
+    - NET-033
+    - NET-034
+  neteng:3:
+    track_slug: neteng
+    level_number: 3
+    labs:
+    - neteng-3-1-oxidized-config-backup
+    competencies:
+    - IR-003
+    - NET-015
+    - NET-034
+    - PROF-003
+  neteng:4:
+    track_slug: neteng
+    level_number: 4
+    labs:
+    - neteng-4-1-opnsense-segmentation
+    competencies:
+    - NET-015
+    - NET-023
+    - OT-012
+    - PROF-003
+  neteng:5:
+    track_slug: neteng
+    level_number: 5
+    labs:
+    - neteng-5-1-packetfence-zero-trust
+    competencies:
+    - NET-005
+    - NET-008
+    - NET-034
+    - PROF-003
+  neteng:6:
+    track_slug: neteng
+    level_number: 6
+    labs:
+    - neteng-6-1-openiam-identity-integration
+    competencies:
+    - CLD-007
+    - NET-034
+    - PROF-003
+    - WIN-002
+  neteng:7:
+    track_slug: neteng
+    level_number: 7
+    labs:
+    - neteng-7-1-napalm-network-automation
+    competencies:
+    - APP-012
+    - NET-015
+    - NET-026
+    - NET-034
+  neteng:8:
+    track_slug: neteng
+    level_number: 8
+    labs:
+    - neteng-8-1-openvswitch-mininet
+    competencies:
+    - NET-004
+    - NET-008
+    - NET-009
+    - NET-015
+  neteng:9:
+    track_slug: neteng
+    level_number: 9
+    labs:
+    - neteng-9-1-network-engineering-capstone
+    competencies:
+    - NET-008
+    - NET-015
+    - NET-034
+    - OT-012
   network:0:
     track_slug: network
     level_number: 0
@@ -338,11 +621,19 @@ badges:
     - network-0-1-ping-basics
     - network-0-2-dns-basics
     - network-0-3-name-or-network
+    - network-0-4-dmarc-policy-alignment
+    - network-0-5-dkim-signature-verification
+    - network-0-6-dnssec-chain-of-trust
     competencies:
+    - FOR-006
     - NET-001
     - NET-011
     - NET-021
+    - NET-024
     - NET-033
+    - NET-034
+    - NET-035
+    - PROF-003
   network:1:
     track_slug: network
     level_number: 1
@@ -399,11 +690,55 @@ badges:
     level_number: 1
     labs:
     - ntn-1-1-bus-telemetry-and-commands
+    - ntn-1-2-housekeeping-integrity
     competencies:
+    - FOR-001
     - NTN-001
     - NTN-002
     - NTN-003
     - NTN-004
+    - NTN-005
+  ntn:2:
+    track_slug: ntn
+    level_number: 2
+    labs:
+    - ntn-2-1-ttc-replay
+    - ntn-2-2-ground-segment-authorisation
+    competencies:
+    - NET-031
+    - NTN-003
+    - NTN-004
+    - NTN-005
+    - PROF-003
+    - WIN-012
+  ntn:3:
+    track_slug: ntn
+    level_number: 3
+    labs:
+    - ntn-3-1-ntn-access-handover
+    - ntn-3-2-payload-data-boundary
+    competencies:
+    - NET-015
+    - NET-021
+    - NTN-002
+    - NTN-005
+    - PROF-001
+    - PROF-003
+  ntn:4:
+    track_slug: ntn
+    level_number: 4
+    labs:
+    - ntn-4-1-mission-resilience-case
+    - ntn-4-2-constellation-and-supply-chain
+    competencies:
+    - APP-014
+    - APP-021
+    - APP-022
+    - IR-001
+    - NTN-001
+    - NTN-003
+    - NTN-004
+    - NTN-005
   osint:1:
     track_slug: osint
     level_number: 1
@@ -476,6 +811,176 @@ badges:
     - OT-002
     - OT-006
     - OT-010
+  platform:1:
+    track_slug: platform
+    level_number: 1
+    labs:
+    - platform-1-1-docker-container-security
+    competencies:
+    - APP-015
+    - APP-016
+    - APP-017
+    - LIN-019
+  platform:2:
+    track_slug: platform
+    level_number: 2
+    labs:
+    - platform-2-1-kubernetes-hardening
+    competencies:
+    - APP-018
+    - APP-019
+    - APP-020
+    - CLD-007
+  platform:3:
+    track_slug: platform
+    level_number: 3
+    labs:
+    - platform-3-1-cicd-pipeline-security
+    competencies:
+    - APP-012
+    - APP-013
+    - APP-014
+    - PROF-003
+  platform:4:
+    track_slug: platform
+    level_number: 4
+    labs:
+    - platform-4-1-terraform-iac-security
+    competencies:
+    - APP-012
+    - APP-013
+    - CLD-005
+    - CLD-007
+  platform:5:
+    track_slug: platform
+    level_number: 5
+    labs:
+    - platform-5-1-ansible-configuration-management
+    competencies:
+    - APP-012
+    - APP-013
+    - APP-015
+    - LIN-019
+  platform:6:
+    track_slug: platform
+    level_number: 6
+    labs:
+    - platform-6-1-cilium-ebpf-hubble
+    competencies:
+    - APP-017
+    - APP-020
+    - NET-008
+    - NET-031
+  platform:7:
+    track_slug: platform
+    level_number: 7
+    labs:
+    - platform-7-1-calico-network-policy
+    competencies:
+    - APP-017
+    - APP-020
+    - NET-008
+    - NET-023
+  platform:8:
+    track_slug: platform
+    level_number: 8
+    labs:
+    - platform-8-1-istio-service-mesh
+    competencies:
+    - APP-018
+    - APP-020
+    - NET-015
+    - WEB-007
+  platform:9:
+    track_slug: platform
+    level_number: 9
+    labs:
+    - platform-9-1-platform-engineering-capstone
+    competencies:
+    - APP-012
+    - APP-015
+    - APP-020
+    - PROF-010
+  soc:1:
+    track_slug: soc
+    level_number: 1
+    labs:
+    - soc-1-1-telemetry-foundations
+    competencies:
+    - NET-026
+    - PROF-001
+    - SIEM-001
+    - SOC-001
+  soc:2:
+    track_slug: soc
+    level_number: 2
+    labs:
+    - soc-2-1-network-detection-suricata
+    competencies:
+    - NET-031
+    - SIEM-006
+    - SOC-001
+    - TH-008
+  soc:3:
+    track_slug: soc
+    level_number: 3
+    labs:
+    - soc-3-1-network-metadata-zeek
+    competencies:
+    - NET-029
+    - NET-030
+    - NET-035
+    - TH-003
+  soc:4:
+    track_slug: soc
+    level_number: 4
+    labs:
+    - soc-4-1-endpoint-detection-wazuh
+    competencies:
+    - LIN-022
+    - SOC-001
+    - TH-003
+    - WIN-017
+  soc:5:
+    track_slug: soc
+    level_number: 5
+    labs:
+    - soc-5-1-alert-triage-case-management
+    competencies:
+    - IR-002
+    - SOC-001
+    - SOC-002
+    - SOC-003
+  soc:6:
+    track_slug: soc
+    level_number: 6
+    labs:
+    - soc-6-1-detection-as-code
+    competencies:
+    - APP-012
+    - PROF-001
+    - SIEM-006
+    - TH-008
+  soc:7:
+    track_slug: soc
+    level_number: 7
+    labs:
+    - soc-7-1-host-defense-fail2ban
+    competencies:
+    - LIN-021
+    - LIN-023
+    - PROF-003
+    - SOC-001
+  soc:8:
+    track_slug: soc
+    level_number: 8
+    labs:
+    - soc-8-1-security-onion-capstone
+    competencies:
+    - IR-001
+    - SOC-001
+    - SOC-002
+    - TH-005
   software-security:1:
     track_slug: software-security
     level_number: 1
@@ -513,6 +1018,86 @@ badges:
     - WEB-010
     - WEB-019
     - WIN-012
+  vm:1:
+    track_slug: vm
+    level_number: 1
+    labs:
+    - vm-1-1-asset-inventory-and-exposure
+    competencies:
+    - NET-032
+    - NET-034
+    - PROF-001
+    - PROF-003
+  vm:2:
+    track_slug: vm
+    level_number: 2
+    labs:
+    - vm-2-1-openvas-authenticated-scanning
+    competencies:
+    - LIN-019
+    - NET-034
+    - PROF-001
+    - PROF-003
+  vm:3:
+    track_slug: vm
+    level_number: 3
+    labs:
+    - vm-3-1-nessus-concepts-web-scanning
+    competencies:
+    - NET-022
+    - PROF-001
+    - PROF-003
+    - WEB-017
+  vm:4:
+    track_slug: vm
+    level_number: 4
+    labs:
+    - vm-4-1-risk-scoring-and-prioritisation
+    competencies:
+    - PROF-001
+    - PROF-003
+    - PROF-004
+    - PROF-009
+  vm:5:
+    track_slug: vm
+    level_number: 5
+    labs:
+    - vm-5-1-patch-validation
+    competencies:
+    - IR-006
+    - LIN-019
+    - PROF-001
+    - PROF-003
+  vm:6:
+    track_slug: vm
+    level_number: 6
+    labs:
+    - vm-6-1-exceptions-and-remediation-workflow
+    competencies:
+    - PROF-001
+    - PROF-003
+    - PROF-008
+    - PROF-009
+  vm:7:
+    track_slug: vm
+    level_number: 7
+    labs:
+    - vm-7-1-host-hardening-with-lynis
+    competencies:
+    - LIN-019
+    - LIN-021
+    - PROF-001
+    - PROF-003
+  vm:8:
+    track_slug: vm
+    level_number: 8
+    labs:
+    - vm-8-1-vulnerability-management-capstone
+    competencies:
+    - NET-034
+    - PROF-003
+    - PROF-009
+    - PROF-010
   web:1:
     track_slug: web
     level_number: 1
@@ -594,6 +1179,39 @@ badges:
     - WEB-005
     - WEB-009
     - WEB-019
+  web:12:
+    track_slug: web
+    level_number: 12
+    labs:
+    - web-12-1-basket-object-authorization
+    - web-12-10-unsafe-upstream-consumption
+    - web-12-2-token-claims-session-trust
+    - web-12-3-mass-assignment-property-exposure
+    - web-12-4-pagination-and-rate-limit-behaviour
+    - web-12-5-function-level-authorization-admin-route
+    - web-12-6-sensitive-flow-abuse-review
+    - web-12-7-ssrf-outbound-fetch-design
+    - web-12-8-api-misconfiguration-review
+    - web-12-9-api-inventory-and-deprecation
+    competencies:
+    - APP-001
+    - APP-002
+    - APP-003
+    - APP-004
+    - APP-008
+    - APP-011
+    - APP-022
+    - CLD-005
+    - NET-015
+    - PROF-001
+    - PROF-003
+    - PROF-004
+    - SOC-001
+    - WEB-007
+    - WEB-008
+    - WEB-009
+    - WEB-010
+    - WEB-012
   windows:1:
     track_slug: windows
     level_number: 1

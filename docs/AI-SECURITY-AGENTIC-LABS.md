@@ -1,9 +1,9 @@
 # AI security and agentic skill labs
 
-> **Status: plan.** This matrix describes target coverage. The shipped AI labs
-> are counted in [Lab and content counts](COUNTS.md); agentic and agent-abuse
-> modules are not all implemented. Do not present a matrix row as a runnable lab
-> until its slug exists under `platform/labs`.
+> **Status: integrated as synthetic simulator labs.** The ten AI agentic-skill
+> labs are available under `platform/labs/AI/` with deterministic local
+> fixtures. The plan below remains the design record; check [Lab and content
+> counts](COUNTS.md) and the signed catalogue for the source of truth.
 
 These labs follow the OWASP Agentic Skills Top 10 (AST10). The
 machine-readable plan is in

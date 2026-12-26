@@ -1,0 +1,47 @@
+{
+  "defensive_takeaway": "Authentication alone is not enough; DMARC requires alignment with the visible From domain. Publish a strict policy after monitoring and enforce DKIM at the sending boundary.",
+  "endpoints": {
+    "/messages/m1.eml": "From: notices@range.local\nTo: analyst@range.local\nSubject: Synthetic case network-0-4-dmarc-policy-alignment\nX-Lab-Case-Marker: bounce.other.range.local\n\nA synthetic message from `alerts@mail.range.local` claims to come from `range.local`. Retrieve `_dmarc.range.local` TXT, compare the visible From domain with authenticated SPF/DKIM domains, and decide which message fails alignment even though SPF passes.\n",
+    "/messages/m2.eml": "From: notices@range.local\nTo: analyst@range.local\nSubject: Synthetic case network-0-4-dmarc-policy-alignment\nX-Lab-Case-Marker: bounce.other.range.local\n\nA synthetic message from `alerts@mail.range.local` claims to come from `range.local`. Retrieve `_dmarc.range.local` TXT, compare the visible From domain with authenticated SPF/DKIM domains, and decide which message fails alignment even though SPF passes.\n"
+  },
+  "environment": "`dns-sim:5380` authoritative DNS for `range.local` (queries via `dig @dns-sim -p 5380`), `mail-sim:8080` (`/messages/m1.eml`, `/messages/m2.eml`), local tooling `dig`, `python3`.",
+  "lab_id": "network-0-4-dmarc-policy-alignment",
+  "objective": "Explain DMARC policy (`p=`, `sp=`, `rua=`, `adkim`/`aspf`), distinguish authentication from alignment, and state a receiver decision with evidence.",
+  "proof": "bounce.other.range.local",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "bounce.other.range.local",
+      "observation": "`m1` has SPF pass for `bounce.other.range.local` but From `range.local`, so DMARC fails alignment under `aspf=r`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`m2` has aligned SPF/DKIM and passes",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Receiver action for `m1`: quarantine per policy",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "tighten by enforcing DKIM signing and rejecting unaligned senders.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what passes?",
+    "what fails?",
+    "what should the receiver do?",
+    "which policy change would reduce the weakness?"
+  ],
+  "scenario": "A synthetic message from `alerts@mail.range.local` claims to come from `range.local`. Retrieve `_dmarc.range.local` TXT, compare the visible From domain with authenticated SPF/DKIM domains, and decide which message fails alignment even though SPF passes.",
+  "tasks": "1. Query `_dmarc.range.local` TXT and `mail.range.local` SPF TXT; record policy and alignment modes.\n2. Read both synthetic message headers; extract `Authentication-Results` (SPF pass/fail, DKIM domain, From domain).\n3. Decide receiver action for each message using policy (`quarantine`/`reject`) and alignment.\n4. Write a one-paragraph receiver decision and one control that would tighten the gap.",
+  "title": "DMARC Policy and Alignment"
+}

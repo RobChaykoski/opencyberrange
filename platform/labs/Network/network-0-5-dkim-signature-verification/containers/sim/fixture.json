@@ -1,0 +1,91 @@
+{
+  "defensive_takeaway": "DKIM protects signed content in transit, not sender honesty; pair it with DMARC alignment, transport security, and user education.",
+  "endpoints": {
+    "/messages/tampered.eml": "From: notices@range.local\nTo: analyst@range.local\nSubject: Synthetic case network-0-5-dkim-signature-verification\nX-Lab-Case-Marker: DKIM1\n\nRetrieve the selector public key from DNS, verify a valid DKIM-signed message, then verify a second message whose body was changed after signing. Inspect `DKIM-Signature`, `b=`, `bh=`, canonicalization, and selector.\n",
+    "/messages/valid.eml": "From: notices@range.local\nTo: analyst@range.local\nSubject: Synthetic case network-0-5-dkim-signature-verification\nX-Lab-Case-Marker: DKIM1\n\nRetrieve the selector public key from DNS, verify a valid DKIM-signed message, then verify a second message whose body was changed after signing. Inspect `DKIM-Signature`, `b=`, `bh=`, canonicalization, and selector.\n",
+    "/verify/dkim": {
+      "endpoint": "/verify/dkim",
+      "lab_id": "network-0-5-dkim-signature-verification",
+      "marker": "DKIM1",
+      "objective": "Explain what DKIM signs and does not sign, verify signatures with a local tool, and explain why a valid DKIM signature is not proof of sender trustworthiness.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "DKIM1",
+          "observation": "Key `v=DKIM1",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "p=...` for selector1",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "valid message passes relaxed/relaxed",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "tampered message body line changed, `bh` mismatch",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "DKIM proves integrity of signed content by a domain key, not trustworthy intent.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`dns-sim:5380` serves `selector1._domainkey.mail.range.local` TXT; `mail-sim:8080` (`/messages/valid.eml`, `/messages/tampered.eml`); `python3` with `dkimpy` or lab verifier endpoint `/verify/dkim`.",
+  "lab_id": "network-0-5-dkim-signature-verification",
+  "objective": "Explain what DKIM signs and does not sign, verify signatures with a local tool, and explain why a valid DKIM signature is not proof of sender trustworthiness.",
+  "proof": "DKIM1",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "DKIM1",
+      "observation": "Key `v=DKIM1",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "p=...` for selector1",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "valid message passes relaxed/relaxed",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "tampered message body line changed, `bh` mismatch",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-05",
+      "observation": "DKIM proves integrity of signed content by a domain key, not trustworthy intent.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which canonicalization applies?",
+    "which header/body changed?",
+    "what DKIM does not prove?"
+  ],
+  "scenario": "Retrieve the selector public key from DNS, verify a valid DKIM-signed message, then verify a second message whose body was changed after signing. Inspect `DKIM-Signature`, `b=`, `bh=`, canonicalization, and selector.",
+  "tasks": "1. Retrieve selector key TXT and record selector/algorithm.\n2. Verify `valid.eml` and record `pass`.\n3. Verify `tampered.eml`, compare `bh=` with body hash, and identify changed line/body region.\n4. Explain what DKIM does not cover (From display name, header From, replay/forwarding, sender intention).",
+  "title": "DKIM Signature Verification"
+}

@@ -1,12 +1,12 @@
 # Track: Non-Terrestrial Systems Security
 
-Status: **proposed track, agreed 13 December 2026.** Separate from the aerospace
-framing in the automotive strand: this track owns the space, air, and
-non-terrestrial network (NTN) attack surface — bus, ground segment, TT&C, and
-satellite access — rather than vehicle systems.
+Status: **integrated track, published December 2026.** The eight labs from
+`ntn-1-1-bus-telemetry-and-commands` through `ntn-4-2-constellation-and-supply-chain`
+now ship as deterministic simulators and workbook chapters. The track owns the
+space, air, and non-terrestrial network (NTN) attack surface — bus, ground
+segment, TT&C, and satellite access — rather than vehicle systems.
 
-Proposed slug: `ntn`. Working title for learners: **Non-Terrestrial Systems
-Security**.
+Track slug: `ntn`. Learner-facing title: **Non-Terrestrial Systems Security**.
 
 Lab slugs follow the **catalogue convention** — `{track}-{level}-{n}-{name}`, as
 `osint-1-1-public-footprint` and `linux-2-1` do — so this track uses

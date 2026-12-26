@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "Joiners get access, movers change it, leavers lose it \u2014 automatically and with evidence. A stale entitlement is a standing breach waiting for an account compromise.",
+  "endpoints": {
+    "/approvals": {
+      "endpoint": "/approvals",
+      "lab_id": "identity-5-2-access-review-jml",
+      "marker": "priya",
+      "objective": "Perform an access review against a role model, detect mover/leaver drift, and design evidence-backed JML controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "priya",
+          "observation": "`priya` moved finance\u2192engineering",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`finance.reports:read` remains",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: event-driven deprovisioning from HR feed, quarterly owner review, audit trail of revoke decisions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/entitlements": {
+      "endpoint": "/entitlements",
+      "lab_id": "identity-5-2-access-review-jml",
+      "marker": "priya",
+      "objective": "Perform an access review against a role model, detect mover/leaver drift, and design evidence-backed JML controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "priya",
+          "observation": "`priya` moved finance\u2192engineering",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`finance.reports:read` remains",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: event-driven deprovisioning from HR feed, quarterly owner review, audit trail of revoke decisions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/hr/events": {
+      "endpoint": "/hr/events",
+      "lab_id": "identity-5-2-access-review-jml",
+      "marker": "priya",
+      "objective": "Perform an access review against a role model, detect mover/leaver drift, and design evidence-backed JML controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "priya",
+          "observation": "`priya` moved finance\u2192engineering",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`finance.reports:read` remains",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: event-driven deprovisioning from HR feed, quarterly owner review, audit trail of revoke decisions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/reviews": {
+      "endpoint": "/reviews",
+      "lab_id": "identity-5-2-access-review-jml",
+      "marker": "priya",
+      "objective": "Perform an access review against a role model, detect mover/leaver drift, and design evidence-backed JML controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "priya",
+          "observation": "`priya` moved finance\u2192engineering",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`finance.reports:read` remains",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: event-driven deprovisioning from HR feed, quarterly owner review, audit trail of revoke decisions.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`iam-sim:8080` (`/hr/events`, `/entitlements`, `/reviews`, `/approvals`); synthetic employees.",
+  "lab_id": "identity-5-2-access-review-jml",
+  "objective": "Perform an access review against a role model, detect mover/leaver drift, and design evidence-backed JML controls.",
+  "proof": "priya",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "priya",
+      "observation": "`priya` moved finance\u2192engineering",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`finance.reports:read` remains",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: event-driven deprovisioning from HR feed, quarterly owner review, audit trail of revoke decisions.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "An employee moved from finance to engineering last quarter. The mock HR feed and access grants show a missing mover revocation. Run an access review, identify the stale entitlement, and write a JML checklist that prevents recurrence.",
+  "tasks": "(1) Join HR events to current entitlements; (2) List entitlements that no longer match role; (3) Produce a review decision for each flagged row (revoke/retain with reason); (4) Write a JML control checklist with review cadence.",
+  "title": "Access Review and Joiner/Mover/Leaver"
+}

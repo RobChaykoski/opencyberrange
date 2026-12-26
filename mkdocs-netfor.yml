@@ -105,5 +105,14 @@ nav:
     - Introduction: CH_NET01B_Traffic_And_Logs/00_Introduction.md
     - "Exercise 1.1 -- Packet Capture Analysis": CH_NET01B_Traffic_And_Logs/01_Packet_Capture_Analysis.md
     - "Exercise 1.2 -- Log Correlation": CH_NET01B_Traffic_And_Logs/02_Log_Correlation.md
+  - "NET00B: DMARC and Alignment":
+    - Introduction: CH_NET00B_DMARC_and_Alignment/00_Introduction.md
+    - "DMARC Policy and Alignment": CH_NET00B_DMARC_and_Alignment/01_DMARC_and_Alignment.md
+  - "NET00C: DKIM Signature Verification":
+    - Introduction: CH_NET00C_DKIM_Signature_Verification/00_Introduction.md
+    - "DKIM Signature Verification": CH_NET00C_DKIM_Signature_Verification/01_DKIM_Signature_Verification.md
+  - "NET00D: DNSSEC Chain of Trust":
+    - Introduction: CH_NET00D_DNSSEC_Chain_of_Trust/00_Introduction.md
+    - "DNSSEC Chain of Trust": CH_NET00D_DNSSEC_Chain_of_Trust/01_DNSSEC_Chain_of_Trust.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

@@ -227,6 +227,49 @@ chapter_defaults:
   NENG08: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
   NENG09: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
 
+  # Integrated ready-lab chapters (December 2026 pack).
+  NTN01: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  DET01: {primary_competency: incident_forensics, framework_refs: [NICE, MITRE_ATTACK]}
+  DET02: {primary_competency: incident_forensics, framework_refs: [NICE, MITRE_ATTACK]}
+  DET03: {primary_competency: incident_forensics, framework_refs: [NICE, MITRE_ATTACK]}
+  DET04: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  DET05: {primary_competency: incident_forensics, framework_refs: [NICE, MITRE_ATTACK]}
+  DET06: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  DET07: {primary_competency: incident_forensics, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN02: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN03: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN04: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN05: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN06: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN07: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  NTN08: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  CP01: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  CP02: {primary_competency: ot_ics, framework_refs: [NIST_800_82, IEC_62443]}
+  CP03: {primary_competency: network_systems, framework_refs: [NICE, MITRE_ATTACK]}
+  AI03: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI04: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI05: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI06: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI07: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI08: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI09: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI10: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI11: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  AI12: {primary_competency: ai_security, framework_refs: [OWASP_LLM, MITRE_ATLAS]}
+  API01: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API02: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API03: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API04: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API05: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API06: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API07: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API08: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API09: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  API10: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  NET00B: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
+  NET00C: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
+  NET00D: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
+
 lab_overrides:
   # Selective additions where the governing framework is more specific than the
   # chapter default. Keep this list short and justified.

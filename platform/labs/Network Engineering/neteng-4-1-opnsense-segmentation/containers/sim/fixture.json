@@ -1,0 +1,95 @@
+{
+  "defensive_takeaway": "Firewall security is rule ordering plus explicit deny; a permissive shadow rule defeats every good rule below it.",
+  "endpoints": {
+    "/firewall/rules": {
+      "endpoint": "/firewall/rules",
+      "lab_id": "neteng-4-1-opnsense-segmentation",
+      "marker": "any-any",
+      "objective": "Read firewall rules with ordering, write least-privilege policy, and test flows.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "any-any",
+          "observation": "Rule #3 allow any-any shadows #7 deny IT\u2192OT",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move/delete, allow only management jump host to PLC port 502",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/firewall/test": {
+      "endpoint": "/firewall/test",
+      "lab_id": "neteng-4-1-opnsense-segmentation",
+      "marker": "any-any",
+      "objective": "Read firewall rules with ordering, write least-privilege policy, and test flows.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "any-any",
+          "observation": "Rule #3 allow any-any shadows #7 deny IT\u2192OT",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move/delete, allow only management jump host to PLC port 502",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/zones": {
+      "endpoint": "/zones",
+      "lab_id": "neteng-4-1-opnsense-segmentation",
+      "marker": "any-any",
+      "objective": "Read firewall rules with ordering, write least-privilege policy, and test flows.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "any-any",
+          "observation": "Rule #3 allow any-any shadows #7 deny IT\u2192OT",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move/delete, allow only management jump host to PLC port 502",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/firewall/rules`, `/firewall/test`, `/zones`).",
+  "lab_id": "neteng-4-1-opnsense-segmentation",
+  "objective": "Read firewall rules with ordering, write least-privilege policy, and test flows.",
+  "proof": "any-any",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "any-any",
+      "observation": "Rule #3 allow any-any shadows #7 deny IT\u2192OT",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "move/delete, allow only management jump host to PLC port 502",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock firewall rule set for a small utility separates IT, management, and OT VLANs. An `allow any` rule above the OT policy lets users reach a PLC segment. Find the shadowed rule, reorder/fix, and test intended vs unintended flows.",
+  "tasks": "(1) Read zones/rules; (2) Find shadowed rule; (3) Apply fixed rule set with default deny; (4) Test allowed flow and blocked OT flow.",
+  "title": "Firewall and Segmentation with OPNsense/pfSense"
+}

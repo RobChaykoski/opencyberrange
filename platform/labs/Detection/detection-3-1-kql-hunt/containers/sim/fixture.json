@@ -1,0 +1,65 @@
+{
+  "defensive_takeaway": "A query is only as good as its data contract. Record index, timestamp, and field mappings with every hunt so another analyst can reproduce the result.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "detection-3-1-kql-hunt",
+      "marker": "detection-2-2",
+      "objective": "Write KQL-style queries for process, authentication, DNS, and alert data, translate a Sigma rule into an OpenSearch/Elastic query, and explain index, field, and timestamp assumptions.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "detection-2-2",
+          "observation": "Process query returns the `WINWORD.EXE -> powershell.exe` chain",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "DNS query finds the long label host from `detection-2-2`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "translation keeps `Image` and `CommandLine` equivalents and documents that field names are lowercase ECS projections.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`sensor:8080` serves `opensearch-events.jsonl`, `sigma/encoded_powershell.yml`, and `kql-queries.yaml`.",
+  "lab_id": "detection-3-1-kql-hunt",
+  "objective": "Write KQL-style queries for process, authentication, DNS, and alert data, translate a Sigma rule into an OpenSearch/Elastic query, and explain index, field, and timestamp assumptions.",
+  "proof": "detection-2-2",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "detection-2-2",
+      "observation": "Process query returns the `WINWORD.EXE -> powershell.exe` chain",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "DNS query finds the long label host from `detection-2-2`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "translation keeps `Image` and `CommandLine` equivalents and documents that field names are lowercase ECS projections.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which query yielded the strongest evidence?",
+    "what assumption could make the query miss the event?",
+    "how would you schedule the hunt?"
+  ],
+  "scenario": "A hypothesis says an attacker used encoded PowerShell and tunnelled data over DNS. You have ECS-style documents in `opensearch-events.jsonl` and a Sigma rule. Write KQL-style queries to test the hypothesis and translate one Sigma rule.",
+  "tasks": "1. Write a query for process events where `process.parent.name: winword.exe` within the last 24 hours; record result count.\n2. Write a DNS query for long `dns.question.name` labels and sort by count.\n3. Translate the Sigma rule `encoded_powershell.yml` into an OpenSearch query string/DLS form.\n4. State index name, timestamp field, and timezone assumptions in the hunt note.",
+  "title": "OpenSearch, Elastic, and KQL-Style Hunting"
+}

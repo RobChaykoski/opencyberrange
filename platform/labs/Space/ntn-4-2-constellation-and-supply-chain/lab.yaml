@@ -1,0 +1,123 @@
+title: Constellation and Supply Chain — Ground Software Update Path
+category: space
+difficulty: advanced
+estimated_time: 90
+prerequisites:
+- ntn-3-2-payload-data-boundary
+# By completion learners will be able to:
+learning_outcomes:
+- Map the ground software update path and key custody across a simulated constellation, identify the trust failure, and write the control set (signing, pinning, staged rollout, revocation).
+- Analyse the synthetic evidence for Constellation and Supply Chain and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+- incident_forensics
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: triage note, classification decision, artifact.'
+learning_concepts:
+- Constellation and Supply Chain
+- update flow diagram
+- key custody table
+competency_tags:
+- ntn-005
+- app-014
+- app-021
+- app-022
+- ntn.4.2.constellation.and.supply.chain
+defensive_skills:
+- signatures_only_matter_when_the_verifier_pins_the_right_key_and_the_digest_is_ti
+- treat_ground_software_distribution_as_an_untrusted_supply_chain_with_staged_depl
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- triage_note
+- classification_decision
+- artifact
+report_questions:
+- which boundary should reject the update?
+- what does staged rollout limit?
+- what evidence proves the vendor chain?
+mitre_attack:
+- tactic: Initial Access
+  technique: T1195.002
+  technique_name: Compromise Software Supply Chain
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Constellation and Supply Chain.
+- tactic: Defense Impairment
+  technique: T1553.002
+  technique_name: Code Signing
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Constellation and Supply Chain.
+- tactic: Persistence
+  technique: T1543
+  technique_name: Create or Modify System Process
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Constellation and Supply Chain.
+workbook: wiki/range/space/CH_NTN08_Constellation_and_Supply_Chain/01_Constellation_and_Supply_Chain/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{unsigned_ground_update_reaches_constellation}
+description: Reading-and-case lab (no live code execution required). Orbital Relay's ground software vendor pushes an update to the constellation. Review the update path, key custody, and approval evidence, then write a supply-chain trust assessment and a safe update policy.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Reading-and-case lab (no live code execution required). Orbital Relay's ground software vendor pushes an update to the constellation. Review the update path, key custody, and approval evidence, then write a supply-chain trust assessment and a safe update policy.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Signatures only matter when the verifier pins the right key and the digest is tied to an approved release. Treat ground software distribution as an untrusted supply chain with staged deployment and a tested rollback.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Start from the approval log timestamp order
+  unlock_after_minutes: 10
+- text: A valid certificate is not the same as a trusted signer — check the key fingerprint against custody records
+  unlock_after_minutes: 30
+- text: The first ring accepted a manifest digest that appears in no signed release record.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ntn-4-2-constellation-and-supply-chain' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/update/rings',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'upd-2291' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'upd-2291'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=upd-2291',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

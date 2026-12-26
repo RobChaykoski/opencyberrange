@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "Sync is a trust boundary; a compromised sync account can become cloud admin. Scope it tightly, require MFA for privileged roles, and monitor role changes.",
+  "endpoints": {
+    "/entra/roles": {
+      "endpoint": "/entra/roles",
+      "lab_id": "identity-3-2-entra-hybrid-identity",
+      "marker": "svc-sync-ops",
+      "objective": "Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Synced `svc-sync-ops` holds `Privileged Role Administrator`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`legacy_auth_allowed=true` lets a password-only sign-in succeed",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: least-privilege sync account, PIM-eligible roles, block legacy auth, monitor break-glass.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/entra/signin": {
+      "endpoint": "/entra/signin",
+      "lab_id": "identity-3-2-entra-hybrid-identity",
+      "marker": "svc-sync-ops",
+      "objective": "Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Synced `svc-sync-ops` holds `Privileged Role Administrator`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`legacy_auth_allowed=true` lets a password-only sign-in succeed",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: least-privilege sync account, PIM-eligible roles, block legacy auth, monitor break-glass.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/entra/sync/config": {
+      "endpoint": "/entra/sync/config",
+      "lab_id": "identity-3-2-entra-hybrid-identity",
+      "marker": "svc-sync-ops",
+      "objective": "Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Synced `svc-sync-ops` holds `Privileged Role Administrator`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`legacy_auth_allowed=true` lets a password-only sign-in succeed",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: least-privilege sync account, PIM-eligible roles, block legacy auth, monitor break-glass.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/entra/users": {
+      "endpoint": "/entra/users",
+      "lab_id": "identity-3-2-entra-hybrid-identity",
+      "marker": "svc-sync-ops",
+      "objective": "Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "svc-sync-ops",
+          "observation": "Synced `svc-sync-ops` holds `Privileged Role Administrator`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`legacy_auth_allowed=true` lets a password-only sign-in succeed",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: least-privilege sync account, PIM-eligible roles, block legacy auth, monitor break-glass.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`cloud-sim:8080` (`/entra/users`, `/entra/roles`, `/entra/sync/config`, `/entra/signin`); synthetic tenant `trailline-lab`.",
+  "lab_id": "identity-3-2-entra-hybrid-identity",
+  "objective": "Explain hybrid identity trust, evaluate privileged role assignments, and design Conditional Access with break-glass exceptions.",
+  "proof": "svc-sync-ops",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "svc-sync-ops",
+      "observation": "Synced `svc-sync-ops` holds `Privileged Role Administrator`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`legacy_auth_allowed=true` lets a password-only sign-in succeed",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: least-privilege sync account, PIM-eligible roles, block legacy auth, monitor break-glass.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "A simulated hybrid identity lab shows an on-premises directory synced to a mock cloud directory via the sync service account. Find the overly broad cloud role assignment, test a conditional-access gap, and recommend least-privilege role and sync scoping.",
+  "tasks": "(1) Map synced accounts and their cloud roles; (2) Find the account with a privileged cloud role and its source; (3) Attempt a sign-in without MFA under a legacy policy; (4) Write a role/CA policy recommendation with a break-glass exception.",
+  "title": "Entra ID and Hybrid Identity \u2014 Sync Trust and Conditional Access"
+}

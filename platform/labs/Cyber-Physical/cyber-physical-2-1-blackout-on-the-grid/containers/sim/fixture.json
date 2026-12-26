@@ -1,0 +1,77 @@
+{
+  "defensive_takeaway": "OT safety intercedes before availability. Least-privilege write allowlists, protocol-aware monitoring, and tested manual procedures contain a rogue routine.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "cyber-physical-2-1-blackout-on-the-grid",
+      "marker": "40011",
+      "objective": "Enumerate a synthetic Modbus process model, distinguish legitimate setpoints from a rogue write, trip the breaker safely, and recommend defensive controls.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "40011",
+          "observation": "Rogue write clears coil 2 (cooling pump) at register 40011 while load rises",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "trip coil 5, confirm breaker register 40020=0, reset alarm coil 6",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "HMI diagnostic returns flag",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "Allowlist should restrict function codes and coil ranges to SCADA host.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`plc-sim:502` (Modbus/TCP simulator with synthetic holding registers/coils), `hmi:8080` read-only dashboard and alarm panel. Synthetic process model only; no real PLC.",
+  "lab_id": "cyber-physical-2-1-blackout-on-the-grid",
+  "objective": "Enumerate a synthetic Modbus process model, distinguish legitimate setpoints from a rogue write, trip the breaker safely, and recommend defensive controls.",
+  "proof": "40011",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "40011",
+      "observation": "Rogue write clears coil 2 (cooling pump) at register 40011 while load rises",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "trip coil 5, confirm breaker register 40020=0, reset alarm coil 6",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "HMI diagnostic returns flag",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "Allowlist should restrict function codes and coil ranges to SCADA host.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which write caused the overload?",
+    "why is the trip sequence safer than editing load?",
+    "which allowlist would have blocked the rogue write?"
+  ],
+  "scenario": "A simulated substation is overloaded because a rogue PLC routine keeps the cooling loop off. Map the Modbus unit's holding registers and coils, find the rogue write, trip the safety breaker with the correct coil sequence, capture the flag from the HMI diagnostic, and write the rollback/allowlist recommendation.",
+  "tasks": "1. Enumerate the Modbus unit: map holding registers (temperature, load, breaker state) and coils (cooling pump, alarm reset, safety trip).\n2. Write a register/coil map and identify the value held by the rogue cooling write.\n3. Trip the safety breaker with the correct coil sequence (trip \u2192 confirm state \u2192 reset alarm) without violating interlock.\n4. Read the HMI diagnostic flag and write the rollback plus write-allowlist recommendation.",
+  "title": "Blackout on the Grid (ICS/SCADA substation)"
+}

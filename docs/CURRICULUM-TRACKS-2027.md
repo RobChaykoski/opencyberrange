@@ -1,9 +1,9 @@
 # 2027 curriculum tracks: IAM, vulnerability management, SOC, platform engineering
 
-Status: **scaffolded** (19 November 2026). The track and chapter structure is
-in `curriculum-manifest.yaml`; the lab directories and runnable targets are the
-next build phase. The tracks are marked `planned` so they do not appear as
-completed curriculum.
+Status: **integrated as flagship simulator labs** (December 2026 ready-lab
+pack). The track and chapter structure is in `curriculum-manifest.yaml` and each
+chapter now ships a runnable deterministic simulator lab and workbook page. The
+heavier-production-target sections remain design guidance for later expansion.
 
 This page is the build contract for the next four tracks. It also defines the
 content lifecycle so the catalogue does not decay after launch.

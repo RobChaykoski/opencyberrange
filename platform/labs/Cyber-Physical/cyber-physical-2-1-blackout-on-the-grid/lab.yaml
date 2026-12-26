@@ -1,0 +1,124 @@
+title: Blackout on the Grid (ICS/SCADA substation)
+category: ot
+difficulty: intermediate
+estimated_time: 120
+prerequisites:
+- ot-1-1-modbus-register-analysis
+# By completion learners will be able to:
+learning_outcomes:
+- Enumerate a synthetic Modbus process model, distinguish legitimate setpoints from a rogue write, trip the breaker safely, and recommend defensive controls.
+- Analyse the synthetic evidence for Blackout on the Grid (ICS/SCADA substation) and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- ot_ics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: register map, triage note, control rationale, artifact.'
+learning_concepts:
+- Blackout on the Grid (ICS/SCADA substation)
+- Modbus map
+- safe write procedure
+competency_tags:
+- ot-001
+- ot-002
+- ot-003
+- ot-006
+- cyber.physical.2.1.blackout.on.the.grid
+defensive_skills:
+- ot_safety_intercedes_before_availability
+- least_privilege_write_allowlists_protocol_aware_monitoring_and_tested_manual_pro
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- register_map
+- triage_note
+- control_rationale
+- artifact
+report_questions:
+- which write caused the overload?
+- why is the trip sequence safer than editing load?
+- which allowlist would have blocked the rogue write?
+mitre_attack:
+- tactic: Impair Process Control
+  technique: T0836
+  technique_name: Modify Parameter
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Blackout on the Grid (ICS/SCADA substation).
+- tactic: Impair Process Control
+  technique: T0855
+  technique_name: Unauthorized Command Message
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Blackout on the Grid (ICS/SCADA substation).
+- tactic: Persistence
+  technique: T0843
+  technique_name: Program Download
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Blackout on the Grid (ICS/SCADA substation).
+workbook: wiki/range/cyber-physical/CH_CP02_Blackout_on_the_Grid/01_Blackout_on_the_Grid/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{breaker_trip_coil_sequence_and_hmi_diagnostic}
+description: A simulated substation is overloaded because a rogue PLC routine keeps the cooling loop off. Map the Modbus unit's holding registers and coils, find the rogue write, trip the safety breaker with the correct coil sequence, capture the flag from the HMI diagnostic, and write the rollback/allowlist recommendation.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A simulated substation is overloaded because a rogue PLC routine keeps the cooling loop off. Map the Modbus unit's holding registers and coils, find the rogue write, trip the safety breaker with the correct coil sequence, capture the flag from the HMI diagnostic, and write the rollback/allowlist recommendation.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: OT safety intercedes before availability. Least-privilege write allowlists, protocol-aware monitoring, and tested manual procedures contain a rogue routine.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Read holding registers before writing anything
+  unlock_after_minutes: 15
+- text: The alarm panel names the interlock order
+  unlock_after_minutes: 45
+- text: A direct write to the load register is the wrong control — the breaker trip is safe only after confirmation.
+  unlock_after_minutes: 90
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='cyber-physical-2-1-blackout-on-the-grid' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/evidence',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and '40011' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'40011'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=40011',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

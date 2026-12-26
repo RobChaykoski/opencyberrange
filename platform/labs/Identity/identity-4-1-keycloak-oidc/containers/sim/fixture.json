@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "The IdP is authoritative only if the client validates redirects, audience, and claim mapping. Never derive privileged roles from user-controlled attributes.",
+  "endpoints": {
+    "/clients": {
+      "endpoint": "/clients",
+      "lab_id": "identity-4-1-keycloak-oidc",
+      "marker": "ground-console",
+      "objective": "Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ground-console",
+          "observation": "Client `ground-console` has `redirect_uri: https://*.lab.example/callback` and mapper `role` from `user.attribute.team` defaulting to `admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: exact redirect URIs, mapper from IdP-managed group with allowlist, audience validation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/custom": {
+      "endpoint": "/custom",
+      "lab_id": "identity-4-1-keycloak-oidc",
+      "marker": "ground-console",
+      "objective": "Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ground-console",
+          "observation": "Client `ground-console` has `redirect_uri: https://*.lab.example/callback` and mapper `role` from `user.attribute.team` defaulting to `admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: exact redirect URIs, mapper from IdP-managed group with allowlist, audience validation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/realms/trailline/.well-known/openid-configuration": {
+      "endpoint": "/realms/trailline/.well-known/openid-configuration",
+      "lab_id": "identity-4-1-keycloak-oidc",
+      "marker": "ground-console",
+      "objective": "Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ground-console",
+          "observation": "Client `ground-console` has `redirect_uri: https://*.lab.example/callback` and mapper `role` from `user.attribute.team` defaulting to `admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: exact redirect URIs, mapper from IdP-managed group with allowlist, audience validation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/roles": {
+      "endpoint": "/roles",
+      "lab_id": "identity-4-1-keycloak-oidc",
+      "marker": "ground-console",
+      "objective": "Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ground-console",
+          "observation": "Client `ground-console` has `redirect_uri: https://*.lab.example/callback` and mapper `role` from `user.attribute.team` defaulting to `admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: exact redirect URIs, mapper from IdP-managed group with allowlist, audience validation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`idp-sim:8080` (`/realms/trailline/.well-known/openid-configuration`, `/clients`, `/token?client_id=...&redirect_uri=...`, `/roles`); no live Keycloak required.",
+  "lab_id": "identity-4-1-keycloak-oidc",
+  "objective": "Validate OIDC redirect URIs and claim mappings, identify over-claiming, and design least-privilege mappers.",
+  "proof": "ground-console",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "ground-console",
+      "observation": "Client `ground-console` has `redirect_uri: https://*.lab.example/callback` and mapper `role` from `user.attribute.team` defaulting to `admin`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Fix: exact redirect URIs, mapper from IdP-managed group with allowlist, audience validation.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "A mock OIDC provider modelled on a Keycloak realm issues tokens to a ground application. The client configuration uses a wildcard redirect URI and a mapper copies an untrusted group claim into an admin role. Identify both, demonstrate the impact in the simulator, and write the hardened client profile.",
+  "tasks": "(1) Read client settings and flag wildcard redirect URIs; (2) Request a token through the mock endpoint and decode `realm_access`/custom claims; (3) Show the mapper turns a user-controlled group into admin; (4) Fix redirect URI, mapper source, and audience checks.",
+  "title": "Keycloak and OIDC \u2014 Clients, Mappers, and Token Trust"
+}

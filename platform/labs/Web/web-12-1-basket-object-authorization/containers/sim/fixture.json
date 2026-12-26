@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Object authorization belongs on the server for every object id, on read and write.",
+  "endpoints": {
+    "/api/baskets/2": {
+      "endpoint": "/api/baskets/2",
+      "lab_id": "web-12-1-basket-object-authorization",
+      "marker": "productId",
+      "objective": "Identify and fix broken object-level authorization on a state-changing API route.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "productId",
+          "observation": "`/api/baskets/2` returns user B data with user A token",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "write adds `productId`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: query `basket.id == current_user.id`, return 404 for others, add regression test.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/login": {
+      "endpoint": "/api/login",
+      "lab_id": "web-12-1-basket-object-authorization",
+      "marker": "productId",
+      "objective": "Identify and fix broken object-level authorization on a state-changing API route.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "productId",
+          "observation": "`/api/baskets/2` returns user B data with user A token",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "write adds `productId`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: query `basket.id == current_user.id`, return 404 for others, add regression test.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/products": {
+      "endpoint": "/api/products",
+      "lab_id": "web-12-1-basket-object-authorization",
+      "marker": "productId",
+      "objective": "Identify and fix broken object-level authorization on a state-changing API route.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "productId",
+          "observation": "`/api/baskets/2` returns user B data with user A token",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "write adds `productId`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: query `basket.id == current_user.id`, return 404 for others, add regression test.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/baskets/{id}`, `/api/login`, `/api/products`); two synthetic users.",
+  "lab_id": "web-12-1-basket-object-authorization",
+  "objective": "Identify and fix broken object-level authorization on a state-changing API route.",
+  "proof": "productId",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "productId",
+      "observation": "`/api/baskets/2` returns user B data with user A token",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "write adds `productId`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: query `basket.id == current_user.id`, return 404 for others, add regression test.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A mock shop API exposes baskets by numeric id. User A can read and modify user B's basket by changing the id. Find the missing object-level authorization check, demonstrate the read and write, and write the fix.",
+  "tasks": "(1) Enumerate API routes with the OpenAPI fixture; (2) Capture A's basket id and access B's; (3) Prove write impact (add item); (4) Fix: derive basket from session user, server-side ownership check.",
+  "title": "API1 \u2014 Basket Object Authorization"
+}

@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Agent permissions should be a minimal capability set with a proven workflow, not a default allow list.",
+  "endpoints": {
+    "/skill/apply": {
+      "endpoint": "/skill/apply",
+      "lab_id": "ai-3-3-overprivileged-skill-reduction",
+      "marker": "filesystem:read",
+      "objective": "Build a permission matrix and apply least privilege to an agent skill.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "filesystem:read",
+          "observation": "Required only `filesystem:read` and `model:local`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "remove shell, network, secret manager",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "workflow succeeds.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/skill/permissions": {
+      "endpoint": "/skill/permissions",
+      "lab_id": "ai-3-3-overprivileged-skill-reduction",
+      "marker": "filesystem:read",
+      "objective": "Build a permission matrix and apply least privilege to an agent skill.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "filesystem:read",
+          "observation": "Required only `filesystem:read` and `model:local`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "remove shell, network, secret manager",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "workflow succeeds.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/workflow/run": {
+      "endpoint": "/workflow/run",
+      "lab_id": "ai-3-3-overprivileged-skill-reduction",
+      "marker": "filesystem:read",
+      "objective": "Build a permission matrix and apply least privilege to an agent skill.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "filesystem:read",
+          "observation": "Required only `filesystem:read` and `model:local`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "remove shell, network, secret manager",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "workflow succeeds.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`skill-mock:8080` (`/skill/permissions`, `/workflow/run`, `/skill/apply`).",
+  "lab_id": "ai-3-3-overprivileged-skill-reduction",
+  "objective": "Build a permission matrix and apply least privilege to an agent skill.",
+  "proof": "filesystem:read",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "filesystem:read",
+      "observation": "Required only `filesystem:read` and `model:local`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "remove shell, network, secret manager",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "workflow succeeds.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "A skill requests file read, shell, network egress, and secret access for a workflow that only summarises local Markdown. List permissions, map each to the workflow, and remove every unused permission while proving the workflow still succeeds.",
+  "tasks": "(1) List requested tools/scopes; (2) Map each to workflow steps; (3) Apply reduced permission set; (4) Run workflow under reduced scope and show success.",
+  "title": "Reduce an Over-Privileged Skill (AST03)"
+}

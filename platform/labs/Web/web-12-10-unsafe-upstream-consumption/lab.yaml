@@ -1,0 +1,122 @@
+title: API10 — Unsafe Upstream Consumption
+category: web
+difficulty: advanced
+estimated_time: 75
+prerequisites:
+- web-12-7-ssrf-outbound-fetch-design
+# By completion learners will be able to:
+learning_outcomes:
+- Identify unsafe third-party API consumption and harden with schema validation, limits, timeout/circuit breaker, and trust boundaries.
+- Analyse the synthetic evidence for API10 and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- web_api
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: request response, triage note, remediation fix.'
+learning_concepts:
+- API10
+- trust boundary diagram
+- consumer checklist
+competency_tags:
+- app-004
+- web-009
+- web-012
+- app-022
+- web.12.10.unsafe.upstream.consumption
+defensive_skills:
+- third_party_apis_are_untrusted_inputs
+- validate_their_payloads_cap_size_time_fail_closed_and_isolate_the_integration
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- request_response
+- triage_note
+- remediation_fix
+report_questions:
+- which request/response proves the flaw?
+- what is the impact?
+- which control fixes it?
+mitre_attack:
+- tactic: Initial Access
+  technique: T1190
+  technique_name: Exploit Public-Facing Application
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in API10.
+- tactic: Initial Access
+  technique: T1195.002
+  technique_name: Compromise Software Supply Chain
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in API10.
+- tactic: Impact
+  technique: T1499
+  technique_name: Endpoint Denial of Service
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in API10.
+workbook: wiki/range/webpt/CH_API10_API10_Unsafe_Upstream_Consumption/01_API10_Unsafe_Upstream_Consumption/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{upstream_response_trusted_without_validation}
+description: A mock service consumes JSON/XML from an upstream partner without size limits, schema validation, or trust checks. Send a crafted upstream response that injects unexpected fields/oversized body through the mock integration, show the impact, and design a safe consumer.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock service consumes JSON/XML from an upstream partner without size limits, schema validation, or trust checks. Send a crafted upstream response that injects unexpected fields/oversized body through the mock integration, show the impact, and design a safe consumer.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Third-party APIs are untrusted inputs; validate their payloads, cap size/time, fail closed, and isolate the integration.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Look at response parsing boundaries
+  unlock_after_minutes: 10
+- text: A partner payload is untrusted input
+  unlock_after_minutes: 35
+- text: Limits + schema + timeout + circuit breaker are the baseline.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='web-12-10-unsafe-upstream-consumption' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/upstream/mock',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'role' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'role'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=role',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

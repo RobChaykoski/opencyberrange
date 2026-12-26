@@ -1,0 +1,173 @@
+{
+  "defensive_takeaway": "Endpoint detection needs file path, user, process, and time context; tune rules against known operational noise.",
+  "endpoints": {
+    "/etc/ssh/sshd_config": {
+      "endpoint": "/etc/ssh/sshd_config",
+      "lab_id": "soc-4-1-endpoint-detection-wazuh",
+      "marker": "CVE-2026-0002",
+      "objective": "Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "CVE-2026-0002",
+          "observation": "`/etc/ssh/sshd_config` changed outside change window",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule excludes `/var/lib/dpkg`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "vulnerability `CVE-2026-0002` on `fs02`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/var/lib/dpkg": {
+      "endpoint": "/var/lib/dpkg",
+      "lab_id": "soc-4-1-endpoint-detection-wazuh",
+      "marker": "CVE-2026-0002",
+      "objective": "Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "CVE-2026-0002",
+          "observation": "`/etc/ssh/sshd_config` changed outside change window",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule excludes `/var/lib/dpkg`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "vulnerability `CVE-2026-0002` on `fs02`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/wazuh/agent": {
+      "endpoint": "/wazuh/agent",
+      "lab_id": "soc-4-1-endpoint-detection-wazuh",
+      "marker": "CVE-2026-0002",
+      "objective": "Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "CVE-2026-0002",
+          "observation": "`/etc/ssh/sshd_config` changed outside change window",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule excludes `/var/lib/dpkg`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "vulnerability `CVE-2026-0002` on `fs02`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/wazuh/alerts": {
+      "endpoint": "/wazuh/alerts",
+      "lab_id": "soc-4-1-endpoint-detection-wazuh",
+      "marker": "CVE-2026-0002",
+      "objective": "Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "CVE-2026-0002",
+          "observation": "`/etc/ssh/sshd_config` changed outside change window",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule excludes `/var/lib/dpkg`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "vulnerability `CVE-2026-0002` on `fs02`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/wazuh/rule/test": {
+      "endpoint": "/wazuh/rule/test",
+      "lab_id": "soc-4-1-endpoint-detection-wazuh",
+      "marker": "CVE-2026-0002",
+      "objective": "Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "CVE-2026-0002",
+          "observation": "`/etc/ssh/sshd_config` changed outside change window",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule excludes `/var/lib/dpkg`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "vulnerability `CVE-2026-0002` on `fs02`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` (`/wazuh/alerts`, `/wazuh/agent`, `/wazuh/rule/test`).",
+  "lab_id": "soc-4-1-endpoint-detection-wazuh",
+  "objective": "Interpret Wazuh FIM/vulnerability events, write a rule, and triage a finding.",
+  "proof": "CVE-2026-0002",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "CVE-2026-0002",
+      "observation": "`/etc/ssh/sshd_config` changed outside change window",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "rule excludes `/var/lib/dpkg`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "vulnerability `CVE-2026-0002` on `fs02`.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "A simulated Wazuh manager receives File Integrity Monitoring and vulnerability-detector events for a synthetic Linux server. Tune a rule to fire on a critical config change without false alarms from a package update, and record a finding.",
+  "tasks": "(1) Identify critical FIM change; (2) Write a rule excluding package-update noise; (3) Match a vulnerability finding to asset criticality; (4) Write disposition.",
+  "title": "Endpoint and Vulnerability Detection with Wazuh"
+}

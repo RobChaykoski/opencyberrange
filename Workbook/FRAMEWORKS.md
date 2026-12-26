@@ -79,12 +79,25 @@ Frameworks registered but not mapped yet are shown as **Not yet**. They remain i
 | `NET02` | PCAP Forensics | Network Security | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `NET03` | Firewalls and Network Policy | Network Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `NET04` | Device Topology and Routed Paths | Network Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `NET00B` | DMARC and Alignment | Network Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `NET00C` | DKIM Signature Verification | Network Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `NET00D` | DNSSEC Chain of Trust | Network Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `WEB01` | Web Reconnaissance | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `WEB01B` | Advanced Recon and Traversal | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `WEB02` | SQL Injection and Web Exploitation | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `CWE` (Common Weakness Enumeration) |
 | `WEB02B` | API and Injection | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `WEB03` | Advanced Web Exploitation | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `WEB11` | Modern Application Security | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API01` | API1 Basket Object Authorization | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API02` | API2 Token Claims and Session Trust | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API03` | API3 Mass Assignment | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API04` | API4 Pagination and Rate Limits | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API05` | API5 Function-Level Authorization | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API06` | API6 Sensitive Flow Abuse | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API07` | API7 SSRF | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API08` | API8 API Misconfiguration | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API09` | API9 API Inventory and Deprecation | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `API10` | API10 Unsafe Upstream Consumption | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `MAL01` | Malware Fundamentals | Malware Analysis | `malware` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `MAL02` | Executable Analysis | Malware Analysis | `malware` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `MAL03` | Detection and Triage | Malware Analysis | `malware` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
@@ -92,6 +105,16 @@ Frameworks registered but not mapped yet are shown as **Not yet**. They remain i
 | `OT02` | S7comm and PLC Data Blocks | OT/ICS Security | `ot_ics` | `NIST_800_82` (NIST SP 800-82 Rev. 3), `IEC_62443` (IEC 62443) |
 | `AI01` | AI Security Foundations | AI Hacking | `ai_security` | `NIST_AI_RMF` (NIST AI Risk Management Framework), `OWASP_LLM` (OWASP Top 10 for LLM Applications) |
 | `AI02` | Agentic AI Security | AI Hacking | `ai_security` | `NIST_AI_RMF` (NIST AI Risk Management Framework), `OWASP_LLM` (OWASP Top 10 for LLM Applications) |
+| `AI03` | Inspect a Malicious Skill Manifest | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI04` | Skill Provenance and Registry Trust | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI05` | Reduce an Over-Privileged Skill | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI06` | Insecure Metadata and Hidden Keys | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI07` | Pin Untrusted External Instructions | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI08` | Isolate an Agent Workflow | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI09` | Detect Update Drift | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI10` | Scanner Bypass and Behavioural Review | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI11` | Skill Inventory and Approval | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
+| `AI12` | Cross-Platform Manifest Mapping | AI Hacking | `ai_security` | `OWASP_LLM` (OWASP Top 10 for LLM Applications), `MITRE_ATLAS` (MITRE ATLAS) |
 | `OSINT01` | OSINT Foundations | OSINT | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `OSINT02` | Mobile OSINT | OSINT | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `OSINT03` | Canary Tokens and Deception | OSINT | `osint` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
@@ -148,6 +171,24 @@ Frameworks registered but not mapped yet are shown as **Not yet**. They remain i
 | `NENG07` | Network Automation with NAPALM | Network Engineering and Infrastructure | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `NENG08` | Open vSwitch and Mininet Virtual Networks | Network Engineering and Infrastructure | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
 | `NENG09` | Network Engineering Capstone | Network Engineering and Infrastructure | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `NIST_CSF` (NIST Cybersecurity Framework 2.0) |
+| `NTN01` | Spacecraft Telemetry and Ground Command Security | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN02` | Housekeeping Integrity | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN03` | TT&C Replay | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN04` | Ground-Segment Authorisation | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN05` | NTN Access Handover | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN06` | Payload Data Boundary | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN07` | Mission Resilience Case | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `NTN08` | Constellation and Supply Chain | Non-Terrestrial Systems Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET01` | Windows Event Log Triage | Defensive Detection Engineering | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET02` | Sysmon Process and Network Telemetry | Defensive Detection Engineering | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET03` | Sigma Rule Authoring and Review | Defensive Detection Engineering | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET04` | Zeek Network Evidence | Defensive Detection Engineering | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET05` | Suricata Alert Triage | Defensive Detection Engineering | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET06` | KQL-Style Hunting | Defensive Detection Engineering | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `DET07` | Multi-Stage Intrusion Hunt | Defensive Detection Engineering | `incident_forensics` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `CP01` | Ghost Horizon | Cyber-Physical Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
+| `CP02` | Blackout on the Grid | Cyber-Physical Security | `ot_ics` | `NIST_800_82` (NIST SP 800-82 Rev. 3), `IEC_62443` (IEC 62443) |
+| `CP03` | Silent Orbit | Cyber-Physical Security | `network_systems` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 
 ## Lab-level overrides
 

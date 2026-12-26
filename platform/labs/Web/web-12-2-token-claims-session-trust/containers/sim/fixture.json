@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Never trust token claims you have not verified; pin the algorithm, validate claims, and keep tokens short-lived and revocable.",
+  "endpoints": {
+    "/api/admin": {
+      "endpoint": "/api/admin",
+      "lab_id": "web-12-2-token-claims-session-trust",
+      "marker": "exp",
+      "objective": "Identify broken authentication and token validation flaws and specify strict JWT validation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "exp",
+          "observation": "Server accepts `alg: none` and ignores `exp`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "forge `role: admin`, access `/api/admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: `algorithms=[\"RS256\"]` with pinned key, verify `iss/aud/exp`, role from DB/user lookup, short TTL + revocation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/auth/token": {
+      "endpoint": "/api/auth/token",
+      "lab_id": "web-12-2-token-claims-session-trust",
+      "marker": "exp",
+      "objective": "Identify broken authentication and token validation flaws and specify strict JWT validation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "exp",
+          "observation": "Server accepts `alg: none` and ignores `exp`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "forge `role: admin`, access `/api/admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: `algorithms=[\"RS256\"]` with pinned key, verify `iss/aud/exp`, role from DB/user lookup, short TTL + revocation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/api/me": {
+      "endpoint": "/api/me",
+      "lab_id": "web-12-2-token-claims-session-trust",
+      "marker": "exp",
+      "objective": "Identify broken authentication and token validation flaws and specify strict JWT validation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "exp",
+          "observation": "Server accepts `alg: none` and ignores `exp`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "forge `role: admin`, access `/api/admin`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: `algorithms=[\"RS256\"]` with pinned key, verify `iss/aud/exp`, role from DB/user lookup, short TTL + revocation.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`api-sim:8080` (`/api/auth/token`, `/api/admin`, `/api/me`); synthetic signing keys.",
+  "lab_id": "web-12-2-token-claims-session-trust",
+  "objective": "Identify broken authentication and token validation flaws and specify strict JWT validation.",
+  "proof": "exp",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "exp",
+      "observation": "Server accepts `alg: none` and ignores `exp`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "forge `role: admin`, access `/api/admin`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: `algorithms=[\"RS256\"]` with pinned key, verify `iss/aud/exp`, role from DB/user lookup, short TTL + revocation.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which request/response proves the flaw?",
+    "what is the impact?",
+    "which control fixes it?"
+  ],
+  "scenario": "A mock API accepts JWTs; one route trusts a role claim from the token without verifying signature algorithm and another never checks `exp`. Craft a tampered token from a valid one, access a privileged route, and write validation requirements.",
+  "tasks": "(1) Decode valid token header/claims; (2) Test algorithm confusion/`alg:none` and expired token; (3) Access admin route with forged role claim; (4) Write validation checklist (alg allowlist, signature, iss/aud/exp, revocation).",
+  "title": "API2 \u2014 Token Claims and Session Trust"
+}

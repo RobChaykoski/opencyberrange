@@ -1,0 +1,91 @@
+site_name: "SWOCTS Cyber Range - Defensive Detection Engineering"
+site_description: "Detection triage, rule authoring, hunting, and case notes"
+site_url: ""
+docs_dir: Workbook
+site_dir: _site_detection
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted scripts.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "DET01: Windows Event Log Triage":
+    - Introduction: CH_DET01_Windows_Event_Log_Triage/00_Introduction.md
+    - "Windows Event Log Triage": CH_DET01_Windows_Event_Log_Triage/01_Windows_Event_Log_Triage.md
+  - "DET02: Sysmon Process and Network Telemetry":
+    - Introduction: CH_DET02_Sysmon_Process_and_Network_Telemetry/00_Introduction.md
+    - "Sysmon Process and Network Telemetry": CH_DET02_Sysmon_Process_and_Network_Telemetry/01_Sysmon_Process_and_Network_Telemetry.md
+  - "DET03: Sigma Rule Authoring and Review":
+    - Introduction: CH_DET03_Sigma_Rule_Authoring_and_Review/00_Introduction.md
+    - "Sigma Rule Authoring and Review": CH_DET03_Sigma_Rule_Authoring_and_Review/01_Sigma_Rule_Authoring_and_Review.md
+  - "DET04: Zeek Network Evidence":
+    - Introduction: CH_DET04_Zeek_Network_Evidence/00_Introduction.md
+    - "Zeek Network Evidence": CH_DET04_Zeek_Network_Evidence/01_Zeek_Network_Evidence.md
+  - "DET05: Suricata Alert Triage":
+    - Introduction: CH_DET05_Suricata_Alert_Triage/00_Introduction.md
+    - "Suricata Alert Triage": CH_DET05_Suricata_Alert_Triage/01_Suricata_Alert_Triage.md
+  - "DET06: KQL-Style Hunting":
+    - Introduction: CH_DET06_KQL_Style_Hunting/00_Introduction.md
+    - "OpenSearch, Elastic, and KQL-Style Hunting": CH_DET06_KQL_Style_Hunting/01_KQL_Style_Hunting.md
+  - "DET07: Multi-Stage Intrusion Hunt":
+    - Introduction: CH_DET07_Multi_Stage_Intrusion_Hunt/00_Introduction.md
+    - "Capstone \u2014 Multi-Stage Intrusion Hunt": CH_DET07_Multi_Stage_Intrusion_Hunt/01_Multi_Stage_Intrusion_Hunt.md

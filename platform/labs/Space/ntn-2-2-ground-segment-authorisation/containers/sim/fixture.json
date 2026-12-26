@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "A hidden button is not authorisation. Enforce role-to-command policy on the server, deny by default, and log the identity and role of every command attempt.",
+  "endpoints": {
+    "/audit/command-log": {
+      "endpoint": "/audit/command-log",
+      "lab_id": "ntn-2-2-ground-segment-authorisation",
+      "marker": "ops2",
+      "objective": "Compare stated role policy with actual command authorisation, identify the missing check, and propose enforcement with audit evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ops2",
+          "observation": "Audit row 17: operator `ops2` issued `safe_mode` via API",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "UI-only gating hid the button",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: server-side role-to-command allowlist, deny-by-default, log both requested and effective role, alert on violations.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/commands": {
+      "endpoint": "/commands",
+      "lab_id": "ntn-2-2-ground-segment-authorisation",
+      "marker": "ops2",
+      "objective": "Compare stated role policy with actual command authorisation, identify the missing check, and propose enforcement with audit evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ops2",
+          "observation": "Audit row 17: operator `ops2` issued `safe_mode` via API",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "UI-only gating hid the button",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: server-side role-to-command allowlist, deny-by-default, log both requested and effective role, alert on violations.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/roles/policy": {
+      "endpoint": "/roles/policy",
+      "lab_id": "ntn-2-2-ground-segment-authorisation",
+      "marker": "ops2",
+      "objective": "Compare stated role policy with actual command authorisation, identify the missing check, and propose enforcement with audit evidence.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ops2",
+          "observation": "Audit row 17: operator `ops2` issued `safe_mode` via API",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "UI-only gating hid the button",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: server-side role-to-command allowlist, deny-by-default, log both requested and effective role, alert on violations.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`ground:8080` serves `/roles/policy`, `/audit/command-log`, and `/commands` (synthetic only). `bus:8080` serves telemetry state.",
+  "lab_id": "ntn-2-2-ground-segment-authorisation",
+  "objective": "Compare stated role policy with actual command authorisation, identify the missing check, and propose enforcement with audit evidence.",
+  "proof": "ops2",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "ops2",
+      "observation": "Audit row 17: operator `ops2` issued `safe_mode` via API",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "UI-only gating hid the button",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: server-side role-to-command allowlist, deny-by-default, log both requested and effective role, alert on violations.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "where should authorisation be enforced?",
+    "what evidence proves it happened?",
+    "how would you alert on future violations?"
+  ],
+  "scenario": "Orbital Relay's ground policy says only the engineering role may issue `set_mode`, and only the flight director may issue `safe_mode`. A capture shows an operator account reaching a command its role should not hold. Prove the gap from the ground log and fix the authorisation rule.",
+  "tasks": "1. Read the policy matrix and map each role to allowed commands.\n2. Find audit rows where the acting role was not allowed the command; correlate with accepted count.\n3. Identify the enforcement point where the check was skipped (UI-only vs server-side).\n4. Write a least-privilege authorisation fix and one audit alert.",
+  "title": "Ground-Segment Authorisation \u2014 Policy vs Behaviour"
+}

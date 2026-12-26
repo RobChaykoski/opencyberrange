@@ -1,0 +1,122 @@
+title: Ansible and Configuration Management
+category: general
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+- platform-1-1-docker-container-security
+# By completion learners will be able to:
+learning_outcomes:
+- 'Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.'
+- Analyse the synthetic evidence for Ansible and Configuration Management and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: config evidence, triage note, remediation fix.'
+learning_concepts:
+- Ansible and Configuration Management
+- task checklist
+- secret handling
+competency_tags:
+- app-012
+- app-013
+- lin-019
+- app-015
+- platform.5.1.ansible.configuration.management
+defensive_skills:
+- configuration_management_is_privileged_automation
+- lint_it_vault_its_secrets_and_keep_it_idempotent_and_reviewable
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- config_evidence
+- triage_note
+- remediation_fix
+report_questions:
+- which boundary or configuration failed?
+- what evidence proves it?
+- how is the fix verified?
+mitre_attack:
+- tactic: Defense Evasion
+  technique: T1562
+  technique_name: Impair Defenses
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Ansible and Configuration Management.
+- tactic: Credential Access
+  technique: T1552.001
+  technique_name: Credentials In Files
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Ansible and Configuration Management.
+- tactic: Execution
+  technique: T1059
+  technique_name: Command and Scripting Interpreter
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Ansible and Configuration Management.
+workbook: wiki/range/platform/CH_PLAT05_Ansible_Configuration/01_Ansible_and_Configuration_Management/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{ansible_playbook_runs_as_root_with_no_log_false}
+description: 'A playbook fixture sets `no_log: false` around a password task, uses `shell` with untrusted input, and leaves SSH password auth enabled. Find each issue, fix the playbook, and validate with a dry-run check.'
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: 'A playbook fixture sets `no_log: false` around a password task, uses `shell` with untrusted input, and leaves SSH password auth enabled. Find each issue, fix the playbook, and validate with a dry-run check.'
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Configuration management is privileged automation; lint it, vault its secrets, and keep it idempotent and reviewable.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: '`shell` with templated variables is a code smell'
+  unlock_after_minutes: 10
+- text: '`no_log` belongs on tasks that touch secrets'
+  unlock_after_minutes: 30
+- text: Dry-run first, then limited host scope.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='platform-5-1-ansible-configuration-management' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/ansible/playbooks',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'ansible.builtin.user' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'ansible.builtin.user'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=ansible.builtin.user',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

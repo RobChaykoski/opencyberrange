@@ -1,0 +1,97 @@
+site_name: "SWOCTS Cyber Range - Network Engineering and Infrastructure"
+site_description: "Source of truth, monitoring, backup, segmentation, and automation"
+site_url: ""
+docs_dir: Workbook
+site_dir: _site_neteng
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted scripts.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: cyan
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: cyan
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "NENG01: Network Source of Truth with NetBox":
+    - Introduction: CH_NENG01_NetBox_Source_Of_Truth/00_Introduction.md
+    - "Network Source of Truth with NetBox": CH_NENG01_NetBox_Source_Of_Truth/01_Network_Source_of_Truth_with_NetBox.md
+  - "NENG02: Monitoring with LibreNMS":
+    - Introduction: CH_NENG02_LibreNMS_Monitoring/00_Introduction.md
+    - "Monitoring with LibreNMS": CH_NENG02_LibreNMS_Monitoring/01_Monitoring_with_LibreNMS.md
+  - "NENG03: Configuration Backup with Oxidized":
+    - Introduction: CH_NENG03_Oxidized_Config_Backup/00_Introduction.md
+    - "Configuration Backup with Oxidized": CH_NENG03_Oxidized_Config_Backup/01_Configuration_Backup_with_Oxidized.md
+  - "NENG04: Firewall and Segmentation with OPNsense/pfSense":
+    - Introduction: CH_NENG04_OPNsense_Segmentation/00_Introduction.md
+    - "Firewall and Segmentation with OPNsense/pfSense": CH_NENG04_OPNsense_Segmentation/01_Firewall_and_Segmentation.md
+  - "NENG05: NAC and Zero Trust with PacketFence":
+    - Introduction: CH_NENG05_PacketFence_NAC/00_Introduction.md
+    - "NAC and Zero Trust with PacketFence": CH_NENG05_PacketFence_NAC/01_NAC_and_Zero_Trust_with_PacketFence.md
+  - "NENG06: Identity Integration with OpenIAM":
+    - Introduction: CH_NENG06_OpenIAM_Network_Integration/00_Introduction.md
+    - "Identity Integration with OpenIAM": CH_NENG06_OpenIAM_Network_Integration/01_Identity_Integration_with_OpenIAM.md
+  - "NENG07: Network Automation with NAPALM":
+    - Introduction: CH_NENG07_NAPALM_Automation/00_Introduction.md
+    - "Network Automation with NAPALM": CH_NENG07_NAPALM_Automation/01_Network_Automation_with_NAPALM.md
+  - "NENG08: Open vSwitch and Mininet Virtual Networks":
+    - Introduction: CH_NENG08_Open_vSwitch_Mininet/00_Introduction.md
+    - "Open vSwitch and Mininet Virtual Networks": CH_NENG08_Open_vSwitch_Mininet/01_Open_vSwitch_and_Mininet.md
+  - "NENG09: Network Engineering Capstone":
+    - Introduction: CH_NENG09_Network_Engineering_Capstone/00_Introduction.md
+    - "Network Engineering Capstone \u2014 Secure Campus Segmentation": CH_NENG09_Network_Engineering_Capstone/01_Network_Engineering_Capstone.md

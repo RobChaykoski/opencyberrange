@@ -1,0 +1,79 @@
+site_name: "SWOCTS Cyber Range - Cyber-Physical Security"
+site_description: "Navigation, ICS safety, and space-link command integrity"
+site_url: ""
+docs_dir: Workbook
+site_dir: _site_cyber-physical
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted scripts.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: green
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: green
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "CP01: Ghost Horizon":
+    - Introduction: CH_CP01_Ghost_Horizon/00_Introduction.md
+    - "Ghost Horizon (GNSS spoofing)": CH_CP01_Ghost_Horizon/01_Ghost_Horizon.md
+  - "CP02: Blackout on the Grid":
+    - Introduction: CH_CP02_Blackout_on_the_Grid/00_Introduction.md
+    - "Blackout on the Grid (ICS/SCADA substation)": CH_CP02_Blackout_on_the_Grid/01_Blackout_on_the_Grid.md
+  - "CP03: Silent Orbit":
+    - Introduction: CH_CP03_Silent_Orbit/00_Introduction.md
+    - "Silent Orbit (satellite telemetry / CCSDS)": CH_CP03_Silent_Orbit/01_Silent_Orbit.md

@@ -14,16 +14,28 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 
 | Measure | Value |
 |---|---:|
-| Contracts | **230** |
+| Contracts | **312** |
 | Reviewed | **230** |
-| Awaiting review | **0** |
-| Review coverage | **100.0%** |
+| Awaiting review | **82** |
+| Review coverage | **73.7%** |
 
 | Track | Awaiting review |
 |---|---:|
+| AI | 10 |
+| Cyber-Physical | 3 |
+| Detection | 7 |
+| Identity | 8 |
+| Network | 3 |
+| Network Engineering | 9 |
+| Platform Engineering | 9 |
+| Security Operations | 8 |
+| Space | 7 |
+| Vulnerability Management | 8 |
+| Web | 10 |
 
 | Contract status | Count |
 |---|---:|
+| `baseline_derived` | 82 |
 
 ## Review campaign
 
@@ -61,6 +73,88 @@ Per-track worksheets: [`docs/reviews/competency/`](reviews/competency/README.md)
 
 | Lab | Track | Difficulty | Visibility | Minutes | Competencies | Evidence | Status |
 |---|---|---|---|---:|---|---|---|
+| `ai-3-1-skill-manifest-review` Inspect a Malicious Skill Manifest (AST01) | AI | beginner | public | 60 | AI-005, AI-006, AI-007, PROF-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-3-2-skill-provenance-registry` Skill Provenance and Registry Trust (AST02) | AI | intermediate | public | 60 | APP-014, APP-021, AI-006, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-3-3-overprivileged-skill-reduction` Reduce an Over-Privileged Skill (AST03) | AI | intermediate | public | 60 | AI-006, AI-004, APP-003, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-3-4-manifest-metadata-hidden-keys` Insecure Metadata and Hidden Keys (AST04) | AI | intermediate | public | 60 | AI-004, AI-008, APP-001, PROF-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-3-5-pin-external-instructions` Pin Untrusted External Instructions (AST05) | AI | intermediate | public | 60 | AI-005, AI-007, APP-014, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-4-1-isolate-agent-workflow` Isolate an Agent Workflow (AST06) | AI | intermediate | public | 75 | AI-006, AI-009, APP-017, APP-020 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-4-2-detect-skill-update-drift` Detect Update Drift (AST07) | AI | beginner | public | 45 | APP-014, AI-009, APP-021, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-4-3-scanner-bypass-behavioural-review` Scanner Bypass and Behavioural Review (AST08) | AI | advanced | public | 75 | AI-006, AI-008, TH-009, PROF-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-5-1-skill-inventory-approval` Skill Inventory and Approval (AST09) | AI | beginner | public | 45 | AI-008, AI-004, PROF-001, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ai-5-2-cross-platform-manifest-mapping` Cross-Platform Manifest Mapping (AST10) | AI | intermediate | public | 60 | AI-004, AI-008, PROF-004, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `cyber-physical-1-1-ghost-horizon` Ghost Horizon (GNSS spoofing) | Cyber-Physical | intermediate | public | 90 | NTN-001, NTN-003, NTN-004, NET-031 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `cyber-physical-2-1-blackout-on-the-grid` Blackout on the Grid (ICS/SCADA substation) | Cyber-Physical | intermediate | public | 120 | OT-001, OT-002, OT-003, OT-006 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `cyber-physical-3-1-silent-orbit` Silent Orbit (satellite telemetry / CCSDS) | Cyber-Physical | advanced | public | 120 | NTN-003, NTN-004, NTN-005, NET-031 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-1-1-windows-event-triage` Windows Event Log Triage | Detection | beginner | public | 90 | WIN-005, WIN-017, TH-003, IR-002 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-1-2-sysmon-process-tree` Sysmon Process and Network Telemetry | Detection | beginner | public | 120 | WIN-017, WIN-018, TH-004, TH-005 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-2-1-sigma-rule-authoring` Sigma Rule Authoring and Review | Detection | intermediate | public | 150 | TH-007, TH-008, PROF-001, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-2-2-zeek-dns-tunnel` Zeek Network Evidence | Detection | intermediate | public | 150 | NET-029, NET-030, NET-031, TH-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-2-3-suricata-alert-triage` Suricata Alert Triage | Detection | intermediate | public | 120 | SOC-001, SOC-002, NET-031, IR-002 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-3-1-kql-hunt` OpenSearch, Elastic, and KQL-Style Hunting | Detection | intermediate | public | 180 | SIEM-001, SIEM-002, SIEM-003, TH-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `detection-3-2-multi-stage-hunt` Capstone — Multi-Stage Intrusion Hunt | Detection | advanced | public | 240 | TH-001, TH-005, IR-001, IR-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-3-1-active-directory-kerberos` Active Directory and Kerberos — Ticket Granting in a Simulated Domain | Identity | intermediate | public | 90 | WIN-009, WIN-013, WIN-022, WIN-023 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-3-2-entra-hybrid-identity` Entra ID and Hybrid Identity — Sync Trust and Conditional Access | Identity | intermediate | public | 90 | CLD-001, CLD-002, CLD-003, CLD-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-4-1-keycloak-oidc` Keycloak and OIDC — Clients, Mappers, and Token Trust | Identity | intermediate | public | 90 | APP-008, APP-009, APP-010, WEB-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-4-2-authentik-mfa` Authentik and MFA — Policy Bindings and Recovery Paths | Identity | intermediate | public | 75 | WEB-007, WIN-012, CLD-003, IR-002 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-5-1-saml-oidc-federation` Federation — SAML and OIDC Trust Boundaries | Identity | advanced | public | 90 | APP-008, APP-009, APP-010, WEB-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-5-2-access-review-jml` Access Review and Joiner/Mover/Leaver | Identity | intermediate | public | 75 | WIN-002, WIN-012, PROF-003, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-6-1-openiam-governance` OpenIAM Identity Governance — Roles, SoD, and Certification | Identity | advanced | public | 120 | PROF-003, PROF-001, WIN-002, CLD-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `identity-7-1-iam-capstone` IAM Capstone — Federated Access Incident | Identity | advanced | public | 150 | WIN-012, APP-008, APP-011, IR-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `network-0-4-dmarc-policy-alignment` DMARC Policy and Alignment | Network | beginner | public | 35 | NET-021, NET-024, NET-035, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `network-0-5-dkim-signature-verification` DKIM Signature Verification | Network | beginner | public | 40 | NET-021, NET-024, FOR-006, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `network-0-6-dnssec-chain-of-trust` DNSSEC Chain of Trust | Network | intermediate | public | 45 | NET-021, NET-033, NET-034, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-1-1-netbox-source-of-truth` Network Source of Truth with NetBox | Network Engineering | beginner | public | 60 | NET-034, NET-008, NET-011, NET-014 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-2-1-librenms-monitoring` Monitoring with LibreNMS | Network Engineering | beginner | public | 60 | NET-025, NET-032, NET-033, NET-034 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-3-1-oxidized-config-backup` Configuration Backup with Oxidized | Network Engineering | intermediate | public | 60 | NET-034, NET-015, PROF-003, IR-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-4-1-opnsense-segmentation` Firewall and Segmentation with OPNsense/pfSense | Network Engineering | intermediate | public | 90 | OT-012, NET-015, NET-023, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-5-1-packetfence-zero-trust` NAC and Zero Trust with PacketFence | Network Engineering | intermediate | public | 75 | NET-005, NET-008, NET-034, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-6-1-openiam-identity-integration` Identity Integration with OpenIAM | Network Engineering | intermediate | public | 90 | WIN-002, NET-034, CLD-007, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-7-1-napalm-network-automation` Network Automation with NAPALM | Network Engineering | intermediate | public | 90 | NET-015, NET-026, NET-034, APP-012 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-8-1-openvswitch-mininet` Open vSwitch and Mininet Virtual Networks | Network Engineering | advanced | public | 90 | NET-008, NET-009, NET-004, NET-015 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `neteng-9-1-network-engineering-capstone` Network Engineering Capstone — Secure Campus Segmentation | Network Engineering | advanced | public | 150 | NET-034, NET-015, NET-008, OT-012 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-1-1-docker-container-security` Docker and Container Security | Platform Engineering | beginner | public | 75 | APP-015, APP-016, APP-017, LIN-019 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-2-1-kubernetes-hardening` Kubernetes Fundamentals and Hardening | Platform Engineering | intermediate | public | 90 | APP-018, APP-019, APP-020, CLD-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-3-1-cicd-pipeline-security` CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check | Platform Engineering | intermediate | public | 90 | APP-012, APP-013, APP-014, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-4-1-terraform-iac-security` Terraform and Infrastructure as Code | Platform Engineering | intermediate | public | 90 | APP-012, APP-013, CLD-005, CLD-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-5-1-ansible-configuration-management` Ansible and Configuration Management | Platform Engineering | intermediate | public | 75 | APP-012, APP-013, LIN-019, APP-015 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-6-1-cilium-ebpf-hubble` Cilium eBPF Networking, Security, and Hubble | Platform Engineering | advanced | public | 90 | APP-020, APP-017, NET-008, NET-031 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-7-1-calico-network-policy` Calico Network Policy and eBPF | Platform Engineering | advanced | public | 90 | APP-020, APP-017, NET-008, NET-023 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-8-1-istio-service-mesh` Istio Service Mesh — mTLS, Authorization, and Traffic Shift | Platform Engineering | advanced | public | 90 | APP-020, APP-018, WEB-007, NET-015 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `platform-9-1-platform-engineering-capstone` Platform Engineering Capstone — Secure Delivery Pipeline | Platform Engineering | advanced | public | 150 | APP-012, APP-015, APP-020, PROF-010 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-1-1-telemetry-foundations` Telemetry Foundations | Security Operations | beginner | public | 60 | SOC-001, NET-026, SIEM-001, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-2-1-network-detection-suricata` Network Detection with Suricata | Security Operations | beginner | public | 75 | SOC-001, NET-031, TH-008, SIEM-006 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-3-1-network-metadata-zeek` Network Metadata and Hunting with Zeek | Security Operations | intermediate | public | 90 | NET-035, NET-029, NET-030, TH-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-4-1-endpoint-detection-wazuh` Endpoint and Vulnerability Detection with Wazuh | Security Operations | intermediate | public | 90 | LIN-022, WIN-017, SOC-001, TH-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-5-1-alert-triage-case-management` Alert Triage and Case Management | Security Operations | intermediate | public | 75 | SOC-001, SOC-002, SOC-003, IR-002 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-6-1-detection-as-code` Detection as Code | Security Operations | intermediate | public | 90 | SIEM-006, APP-012, TH-008, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-7-1-host-defense-fail2ban` Host Defense with Fail2Ban | Security Operations | intermediate | public | 60 | LIN-021, LIN-023, SOC-001, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `soc-8-1-security-onion-capstone` Security Onion Capstone | Security Operations | advanced | public | 150 | SOC-001, SOC-002, TH-005, IR-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-1-2-housekeeping-integrity` Housekeeping Integrity — Telemetry That Lies | Space | beginner | public | 45 | NTN-001, NTN-002, NTN-005, FOR-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-2-1-ttc-replay` TT&C Replay — One Command Accepted Twice | Space | intermediate | public | 60 | NTN-003, NTN-004, NTN-005, NET-031 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-2-2-ground-segment-authorisation` Ground-Segment Authorisation — Policy vs Behaviour | Space | intermediate | public | 60 | NTN-003, NTN-005, WIN-012, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-3-1-ntn-access-handover` NTN Access Handover — Trusting an Unverified Neighbour | Space | intermediate | public | 75 | NTN-005, NET-015, NET-021, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-3-2-payload-data-boundary` Payload Data Boundary — Crossing into Housekeeping | Space | intermediate | public | 75 | NTN-002, NTN-005, PROF-003, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-4-1-mission-resilience-case` Mission Resilience Case — Fault, Weak Command, Operator Error | Space | advanced | public | 120 | NTN-001, NTN-003, NTN-004, IR-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `ntn-4-2-constellation-and-supply-chain` Constellation and Supply Chain — Ground Software Update Path | Space | advanced | public | 90 | NTN-005, APP-014, APP-021, APP-022 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-1-1-asset-inventory-and-exposure` Asset Inventory and Exposure | Vulnerability Management | beginner | public | 60 | NET-034, PROF-003, PROF-001, NET-032 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-2-1-openvas-authenticated-scanning` Authenticated Scanning with OpenVAS | Vulnerability Management | beginner | public | 75 | PROF-003, NET-034, LIN-019, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-3-1-nessus-concepts-web-scanning` Nessus Concepts and Web Scanning with Nikto and ZAP | Vulnerability Management | intermediate | public | 90 | WEB-017, PROF-003, PROF-001, NET-022 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-4-1-risk-scoring-and-prioritisation` Risk Scoring and Prioritisation | Vulnerability Management | intermediate | public | 60 | PROF-003, PROF-004, PROF-001, PROF-009 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-5-1-patch-validation` Patch Validation | Vulnerability Management | intermediate | public | 75 | LIN-019, PROF-003, PROF-001, IR-006 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-6-1-exceptions-and-remediation-workflow` Exceptions and Remediation Workflow | Vulnerability Management | intermediate | public | 60 | PROF-003, PROF-008, PROF-001, PROF-009 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-7-1-host-hardening-with-lynis` Host Hardening with Lynis | Vulnerability Management | intermediate | public | 75 | LIN-019, LIN-021, PROF-003, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `vm-8-1-vulnerability-management-capstone` Vulnerability Management Capstone | Vulnerability Management | advanced | public | 120 | PROF-003, PROF-009, PROF-010, NET-034 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-1-basket-object-authorization` API1 — Basket Object Authorization | Web | beginner | public | 60 | APP-002, WEB-008, WEB-012, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-10-unsafe-upstream-consumption` API10 — Unsafe Upstream Consumption | Web | advanced | public | 75 | APP-004, WEB-009, WEB-012, APP-022 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-2-token-claims-session-trust` API2 — Token Claims and Session Trust | Web | intermediate | public | 75 | APP-008, APP-011, WEB-007, WEB-010 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-3-mass-assignment-property-exposure` API3 — Mass Assignment and Property Exposure | Web | intermediate | public | 75 | APP-003, WEB-008, WEB-009, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-4-pagination-and-rate-limit-behaviour` API4 — Pagination and Rate-Limit Behaviour | Web | beginner | public | 45 | APP-004, WEB-012, PROF-003, PROF-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-5-function-level-authorization-admin-route` API5 — Function-Level Authorization on an Admin Route | Web | intermediate | public | 60 | APP-003, WEB-008, WEB-012, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-6-sensitive-flow-abuse-review` API6 — Sensitive Flow Abuse Review | Web | intermediate | public | 75 | WEB-007, WEB-010, APP-004, SOC-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-7-ssrf-outbound-fetch-design` API7 — SSRF and Outbound Fetch Design | Web | advanced | public | 90 | WEB-012, APP-004, CLD-005, NET-015 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-8-api-misconfiguration-review` API8 — API Misconfiguration Review | Web | beginner | public | 45 | APP-001, WEB-012, WEB-009, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-12-9-api-inventory-and-deprecation` API9 — API Inventory and Deprecation | Web | intermediate | public | 60 | APP-001, APP-003, PROF-003, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 
 ## Review rule
 

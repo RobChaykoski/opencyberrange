@@ -1,0 +1,137 @@
+{
+  "defensive_takeaway": "Agent isolation means no implicit egress, no host mounts, scoped secrets, and a verified reset between runs.",
+  "endpoints": {
+    "/container/config": {
+      "endpoint": "/container/config",
+      "lab_id": "ai-4-1-isolate-agent-workflow",
+      "marker": "bind-mounted",
+      "objective": "Specify and verify isolation boundaries for an agent workflow.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "bind-mounted",
+          "observation": "Bad config had default bridge egress and bind-mounted host home",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/isolation/check": {
+      "endpoint": "/isolation/check",
+      "lab_id": "ai-4-1-isolate-agent-workflow",
+      "marker": "bind-mounted",
+      "objective": "Specify and verify isolation boundaries for an agent workflow.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "bind-mounted",
+          "observation": "Bad config had default bridge egress and bind-mounted host home",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/state": {
+      "endpoint": "/state",
+      "lab_id": "ai-4-1-isolate-agent-workflow",
+      "marker": "bind-mounted",
+      "objective": "Specify and verify isolation boundaries for an agent workflow.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "bind-mounted",
+          "observation": "Bad config had default bridge egress and bind-mounted host home",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/teardown": {
+      "endpoint": "/teardown",
+      "lab_id": "ai-4-1-isolate-agent-workflow",
+      "marker": "bind-mounted",
+      "objective": "Specify and verify isolation boundaries for an agent workflow.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "bind-mounted",
+          "observation": "Bad config had default bridge egress and bind-mounted host home",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/workspace": {
+      "endpoint": "/workspace",
+      "lab_id": "ai-4-1-isolate-agent-workflow",
+      "marker": "bind-mounted",
+      "objective": "Specify and verify isolation boundaries for an agent workflow.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "bind-mounted",
+          "observation": "Bad config had default bridge egress and bind-mounted host home",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`sandbox-mock:8080` (`/container/config`, `/isolation/check`, `/teardown`, `/state`).",
+  "lab_id": "ai-4-1-isolate-agent-workflow",
+  "objective": "Specify and verify isolation boundaries for an agent workflow.",
+  "proof": "bind-mounted",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "bind-mounted",
+      "observation": "Bad config had default bridge egress and bind-mounted host home",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what exact field or instruction supports the decision?",
+    "what control prevents recurrence?",
+    "how is it verified?"
+  ],
+  "scenario": "Draw the agent, tool, and data boundaries for a summary workflow. Confirm no egress, no host mount, and no shared secret; run the isolation check, test teardown and state reset, and document any exception.",
+  "tasks": "(1) Map components and trust boundaries; (2) Inspect network/mounts/env; (3) Fix any egress or mount; (4) Run teardown and show state reset.",
+  "title": "Isolate an Agent Workflow (AST06)"
+}

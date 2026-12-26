@@ -1,0 +1,123 @@
+title: Detect Update Drift (AST07)
+category: ai
+difficulty: beginner
+estimated_time: 45
+prerequisites:
+- ai-3-2-skill-provenance-registry
+# By completion learners will be able to:
+learning_outcomes:
+- Verify integrity on update and apply a fail-closed fallback.
+- Analyse the synthetic evidence for Detect Update Drift (AST07) and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- ai_security
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: manifest diff, decision, reason, control and verification.'
+learning_concepts:
+- Detect Update Drift (AST07)
+- pinning/verification flow
+- alert fields
+competency_tags:
+- app-014
+- ai-009
+- app-021
+- prof-003
+- ai.4.2.detect.skill.update.drift
+defensive_skills:
+- version_names_lie
+- digest_verification_and_a_verified_local_fallback_prevent_silent_skill_drift
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- manifest_diff
+- decision
+- reason
+- control_and_verification
+report_questions:
+- what exact field or instruction supports the decision?
+- what control prevents recurrence?
+- how is it verified?
+mitre_attack:
+- tactic: Impact
+  technique: T1565.001
+  technique_name: Stored Data Manipulation
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Detect Update Drift (AST07).
+- tactic: Initial Access
+  technique: T1195.002
+  technique_name: Compromise Software Supply Chain
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Detect Update Drift (AST07).
+- tactic: Persistence
+  technique: T1525
+  technique_name: Implant Internal Image
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Detect Update Drift (AST07).
+workbook: wiki/range/ai/CH_AI09_Detect_Update_Drift/01_Detect_Update_Drift/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{one_byte_digest_drift_rejected_with_safe_fallback}
+description: A skill is pinned by version and digest. Replace one byte in a local copy, show verification fails, and show the safe fallback uses the last verified version without network egress.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A skill is pinned by version and digest. Replace one byte in a local copy, show verification fails, and show the safe fallback uses the last verified version without network egress.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Version names lie; digest verification and a verified local fallback prevent silent skill drift.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compute SHA-256, do not compare version strings
+  unlock_after_minutes: 5
+- text: Fallback must not fetch unpinned content
+  unlock_after_minutes: 15
+- text: Log the drift as security event.
+  unlock_after_minutes: 30
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='ai-4-2-detect-skill-update-drift' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/skill/pinned',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'skill.py' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'skill.py'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=skill.py',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

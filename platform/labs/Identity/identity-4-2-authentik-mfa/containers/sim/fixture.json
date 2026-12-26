@@ -1,0 +1,146 @@
+{
+  "defensive_takeaway": "MFA is only enforced where policy is bound. Recovery is an authentication path and must meet the same assurance bar.",
+  "endpoints": {
+    "/applications": {
+      "endpoint": "/applications",
+      "lab_id": "identity-4-2-authentik-mfa",
+      "marker": "hr-portal",
+      "objective": "Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "hr-portal",
+          "observation": "`hr-portal` has no policy binding",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/flows/recovery` asks only for username",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: bind `swocts-staff` policy group, require TOTP or passkey, recovery code flow with re-auth and email alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/auth/login": {
+      "endpoint": "/auth/login",
+      "lab_id": "identity-4-2-authentik-mfa",
+      "marker": "hr-portal",
+      "objective": "Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "hr-portal",
+          "observation": "`hr-portal` has no policy binding",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/flows/recovery` asks only for username",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: bind `swocts-staff` policy group, require TOTP or passkey, recovery code flow with re-auth and email alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/flows/recovery": {
+      "endpoint": "/flows/recovery",
+      "lab_id": "identity-4-2-authentik-mfa",
+      "marker": "hr-portal",
+      "objective": "Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "hr-portal",
+          "observation": "`hr-portal` has no policy binding",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/flows/recovery` asks only for username",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: bind `swocts-staff` policy group, require TOTP or passkey, recovery code flow with re-auth and email alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/policies": {
+      "endpoint": "/policies",
+      "lab_id": "identity-4-2-authentik-mfa",
+      "marker": "hr-portal",
+      "objective": "Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "hr-portal",
+          "observation": "`hr-portal` has no policy binding",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/flows/recovery` asks only for username",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "Fix: bind `swocts-staff` policy group, require TOTP or passkey, recovery code flow with re-auth and email alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`auth-sim:8080` (`/applications`, `/policies`, `/flows/recovery`, `/auth/login`); synthetic users.",
+  "lab_id": "identity-4-2-authentik-mfa",
+  "objective": "Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.",
+  "proof": "hr-portal",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "hr-portal",
+      "observation": "`hr-portal` has no policy binding",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`/flows/recovery` asks only for username",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "Fix: bind `swocts-staff` policy group, require TOTP or passkey, recovery code flow with re-auth and email alert.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "A mock Authentik-style policy engine protects an internal application. The application lacks a policy binding, and a recovery flow can reset MFA without re-verification. Find both gaps and write the hardened flow.",
+  "tasks": "(1) List applications and bound policies; find the unbound app; (2) Attempt login with password only and show it succeeds; (3) Walk the recovery flow and find the missing identity proof; (4) Recommend per-app binding, WebAuthn/TOTP fallback, recovery codes with re-auth.",
+  "title": "Authentik and MFA \u2014 Policy Bindings and Recovery Paths"
+}

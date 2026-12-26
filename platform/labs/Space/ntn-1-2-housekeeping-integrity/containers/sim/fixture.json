@@ -1,0 +1,92 @@
+{
+  "defensive_takeaway": "Store housekeeping with a signed or hash-chained digest at the point of collection. A mutable archive is evidence you cannot defend; a hash proves consistency, not that the original sensor was honest.",
+  "endpoints": {
+    "/archive/housekeeping": {
+      "endpoint": "/archive/housekeeping",
+      "lab_id": "ntn-1-2-housekeeping-integrity",
+      "marker": "battery_voltage",
+      "objective": "Compare a signed/streamed bus telemetry copy with the ground archive, detecting and proving a single rewritten field.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "battery_voltage",
+          "observation": "Field `battery_voltage` in the archive changes at sample 721 with a step that violates the bus digest",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "recomputing `sha256(field + \":\" + json.dumps(values))` matches the bus stream",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "The archive lacks a signed provenance envelope.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/telemetry/digest": {
+      "endpoint": "/telemetry/digest",
+      "lab_id": "ntn-1-2-housekeeping-integrity",
+      "marker": "battery_voltage",
+      "objective": "Compare a signed/streamed bus telemetry copy with the ground archive, detecting and proving a single rewritten field.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "battery_voltage",
+          "observation": "Field `battery_voltage` in the archive changes at sample 721 with a step that violates the bus digest",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "recomputing `sha256(field + \":\" + json.dumps(values))` matches the bus stream",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "The archive lacks a signed provenance envelope.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`bus:8080` serves `/telemetry?window=1440` (authentic stream) and `/telemetry/digest` (per-field SHA-256 manifest); `archive:8080` serves `/archive/housekeeping` (ground snapshot). No RF or live spacecraft.",
+  "lab_id": "ntn-1-2-housekeeping-integrity",
+  "objective": "Compare a signed/streamed bus telemetry copy with the ground archive, detecting and proving a single rewritten field.",
+  "proof": "battery_voltage",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "battery_voltage",
+      "observation": "Field `battery_voltage` in the archive changes at sample 721 with a step that violates the bus digest",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "recomputing `sha256(field + \":\" + json.dumps(values))` matches the bus stream",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "The archive lacks a signed provenance envelope.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which copy is authentic and why?",
+    "what does a matching hash not prove?",
+    "what ground-segment control prevents archive rewriting?"
+  ],
+  "scenario": "Orbital Relay's ground archive holds yesterday's housekeeping snapshot, but the bus replayed the same window from seed. One field in the archive differs from the authentic bus copy. Find the discontinuity and prove which copy is authentic.",
+  "tasks": "1. Fetch both telemetry windows and identify differing fields and timestamps.\n2. Verify the bus digest against the replayed stream; determine whether the bus copy is internally consistent.\n3. Name the rewritten field, the earliest anomalous sample, and the algorithm that proves the archive copy is not authentic.\n4. State one ground-segment control that would have prevented silent archive rewriting.",
+  "title": "Housekeeping Integrity \u2014 Telemetry That Lies"
+}

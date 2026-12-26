@@ -1,0 +1,122 @@
+title: Authentik and MFA — Policy Bindings and Recovery Paths
+category: authentication
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+- identity-4-1-keycloak-oidc
+# By completion learners will be able to:
+learning_outcomes:
+- Apply policy bindings per application, evaluate MFA enforcement, and design a recovery flow that does not bypass assurance.
+- Analyse the synthetic evidence for Authentik and MFA and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- identity_access
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, triage note, control rationale.'
+learning_concepts:
+- Authentik and MFA
+- policy binding model
+- recovery hierarchy table
+competency_tags:
+- web-007
+- win-012
+- cld-003
+- ir-002
+- identity.4.2.authentik.mfa
+defensive_skills:
+- mfa_is_only_enforced_where_policy_is_bound
+- recovery_is_an_authentication_path_and_must_meet_the_same_assurance_bar
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- triage_note
+- control_rationale
+report_questions:
+- which identity or trust boundary failed?
+- which evidence supports the conclusion?
+- what does the proposed control leave open?
+mitre_attack:
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Authentik and MFA.
+- tactic: Defense Impairment
+  technique: T1556
+  technique_name: Modify Authentication Process
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Authentik and MFA.
+- tactic: Credential Access
+  technique: T1110
+  technique_name: Brute Force
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Authentik and MFA.
+workbook: wiki/range/identity/CH_IAM05_Authentik_MFA/01_Authentik_and_MFA/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{application_unbound_mfa_bypass_via_recovery}
+description: A mock Authentik-style policy engine protects an internal application. The application lacks a policy binding, and a recovery flow can reset MFA without re-verification. Find both gaps and write the hardened flow.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A mock Authentik-style policy engine protects an internal application. The application lacks a policy binding, and a recovery flow can reset MFA without re-verification. Find both gaps and write the hardened flow.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: MFA is only enforced where policy is bound. Recovery is an authentication path and must meet the same assurance bar.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: An unbound application inherits no policy
+  unlock_after_minutes: 10
+- text: Recovery should require the same assurance as login
+  unlock_after_minutes: 25
+- text: Recovery codes are single-use and must alert on use.
+  unlock_after_minutes: 45
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='identity-4-2-authentik-mfa' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/applications',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'hr-portal' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'hr-portal'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=hr-portal',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

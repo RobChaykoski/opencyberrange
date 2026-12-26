@@ -1,0 +1,71 @@
+{
+  "defensive_takeaway": "Containers share the kernel; least privilege, read-only filesystems, and external secrets are baseline.",
+  "endpoints": {
+    "/compose/harden": {
+      "endpoint": "/compose/harden",
+      "lab_id": "platform-1-1-docker-container-security",
+      "marker": "read-only",
+      "objective": "Review container configuration, recognise privilege escalation and secret exposure, and apply least privilege.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "read-only",
+          "observation": "Fixes: drop capabilities, read-only rootfs, non-root user, no host bind, secret via mounted secret file.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/compose/unsafe": {
+      "endpoint": "/compose/unsafe",
+      "lab_id": "platform-1-1-docker-container-security",
+      "marker": "read-only",
+      "objective": "Review container configuration, recognise privilege escalation and secret exposure, and apply least privilege.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "read-only",
+          "observation": "Fixes: drop capabilities, read-only rootfs, non-root user, no host bind, secret via mounted secret file.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/validate": {
+      "endpoint": "/validate",
+      "lab_id": "platform-1-1-docker-container-security",
+      "marker": "read-only",
+      "objective": "Review container configuration, recognise privilege escalation and secret exposure, and apply least privilege.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "read-only",
+          "observation": "Fixes: drop capabilities, read-only rootfs, non-root user, no host bind, secret via mounted secret file.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/compose/unsafe`, `/compose/harden`, `/validate`); static fixture only, no host Docker socket.",
+  "lab_id": "platform-1-1-docker-container-security",
+  "objective": "Review container configuration, recognise privilege escalation and secret exposure, and apply least privilege.",
+  "proof": "read-only",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "read-only",
+      "observation": "Fixes: drop capabilities, read-only rootfs, non-root user, no host bind, secret via mounted secret file.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A synthetic Docker configuration review exposes a container running privileged with the host root mounted and a hardcoded secret in its environment. Identify the three issues and write a hardened compose fragment.",
+  "tasks": "(1) Inspect compose fixture; (2) Identify `privileged`, host bind, and env secret; (3) Write safe alternatives; (4) Validate summary.",
+  "title": "Docker and Container Security"
+}

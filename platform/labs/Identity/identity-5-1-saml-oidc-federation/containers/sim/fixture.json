@@ -1,0 +1,137 @@
+{
+  "defensive_takeaway": "Federation is a contract over signed assertions. Verify signatures, audience, conditions, and immutable identity; never trust an unsigned assertion or mutable email as identity.",
+  "endpoints": {
+    "/cert": {
+      "endpoint": "/cert",
+      "lab_id": "identity-5-1-saml-oidc-federation",
+      "marker": "mail",
+      "objective": "Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "mail",
+          "observation": "`want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/metadata": {
+      "endpoint": "/metadata",
+      "lab_id": "identity-5-1-saml-oidc-federation",
+      "marker": "mail",
+      "objective": "Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "mail",
+          "observation": "`want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/saml/acs": {
+      "endpoint": "/saml/acs",
+      "lab_id": "identity-5-1-saml-oidc-federation",
+      "marker": "mail",
+      "objective": "Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "mail",
+          "observation": "`want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/saml/config": {
+      "endpoint": "/saml/config",
+      "lab_id": "identity-5-1-saml-oidc-federation",
+      "marker": "mail",
+      "objective": "Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "mail",
+          "observation": "`want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/sso": {
+      "endpoint": "/sso",
+      "lab_id": "identity-5-1-saml-oidc-federation",
+      "marker": "mail",
+      "objective": "Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "mail",
+          "observation": "`want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`sp-sim:8080` (`/saml/config`, `/saml/acs`, `/metadata`), `idp-sim:8080` (`/sso`, `/cert`); synthetic identities.",
+  "lab_id": "identity-5-1-saml-oidc-federation",
+  "objective": "Validate SAML signature and attribute mapping, compare OIDC validation, and apply least-privilege federation.",
+  "proof": "mail",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "mail",
+      "observation": "`want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which identity or trust boundary failed?",
+    "which evidence supports the conclusion?",
+    "what does the proposed control leave open?"
+  ],
+  "scenario": "A federated mock service trusts a SAML IdP; the SP accepts an unsigned assertion and matches the wrong NameID attribute. Demonstrate the trust flaw in the simulator, explain the OIDC equivalent, and write a federation hardening checklist.",
+  "tasks": "(1) Inspect SP metadata and config for signature requirement; (2) Submit a synthetic unsigned assertion and observe acceptance; (3) Identify the NameID conflict and its authorization impact; (4) Write a checklist for SAML/OIDC trust.",
+  "title": "Federation \u2014 SAML and OIDC Trust Boundaries"
+}

@@ -1,0 +1,122 @@
+title: API3 — Mass Assignment and Property Exposure
+category: web
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+- web-11-1-api-inventory
+# By completion learners will be able to:
+learning_outcomes:
+- Identify mass assignment and excessive data exposure, and fix with schema allowlists.
+- Analyse the synthetic evidence for API3 and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- web_api
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: request response, triage note, remediation fix.'
+learning_concepts:
+- API3
+- binding vs allowlist
+- response projection
+competency_tags:
+- app-003
+- web-008
+- web-009
+- prof-003
+- web.12.3.mass.assignment.property.exposure
+defensive_skills:
+- treat_api_input_and_output_schemas_as_explicit_contracts
+- bind_only_allowlisted_fields_and_project_only_needed_data
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- request_response
+- triage_note
+- remediation_fix
+report_questions:
+- which request/response proves the flaw?
+- what is the impact?
+- which control fixes it?
+mitre_attack:
+- tactic: Initial Access
+  technique: T1190
+  technique_name: Exploit Public-Facing Application
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in API3.
+- tactic: Persistence
+  technique: T1098
+  technique_name: Account Manipulation
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in API3.
+- tactic: Stealth
+  technique: T1078
+  technique_name: Valid Accounts
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in API3.
+workbook: wiki/range/webpt/CH_API03_API3_Mass_Assignment/01_API3_Mass_Assignment/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{role_field_mass_assigned_in_profile_update}
+description: A profile update endpoint accepts a JSON body and binds it to the user model. Add a `role` or `isAdmin` property in the update request and escalate. Then fix with an explicit response/request schema allowlist.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: A profile update endpoint accepts a JSON body and binds it to the user model. Add a `role` or `isAdmin` property in the update request and escalate. Then fix with an explicit response/request schema allowlist.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Treat API input and output schemas as explicit contracts; bind only allowlisted fields and project only needed data.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: server
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Compare response fields with editable fields
+  unlock_after_minutes: 5
+- text: Try fields the UI does not show
+  unlock_after_minutes: 25
+- text: A field being readable does not mean it is writable.
+  unlock_after_minutes: 50
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='web-12-3-mass-assignment-property-exposure' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/profile',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'password_hash' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'password_hash'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=password_hash',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

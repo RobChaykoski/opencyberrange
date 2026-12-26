@@ -1,0 +1,25 @@
+services:
+  sim:
+    build:
+      context: ../../_shared/simulator
+      dockerfile: Dockerfile
+    hostname: sim
+    mem_limit: 192m
+    cpus: 0.25
+    pids_limit: 128
+    labels:
+      ip_offset: '60'
+    environment:
+      LAB_ID: ai-3-4-manifest-metadata-hidden-keys
+      FLAG: OCR{duplicate_nested_key_parser_confusion}
+      LAB_FIXTURE: /app/fixture.json
+    volumes:
+    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    read_only: true
+    tmpfs:
+    - /tmp:size=16m
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    restart: unless-stopped

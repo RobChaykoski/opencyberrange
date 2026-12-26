@@ -1,0 +1,245 @@
+{
+  "defensive_takeaway": "Resilience is a system property: telemetry truth, command authentication, and human factors interact. Recover from the fault, but fix the control and detection gaps that let one fault become an incident.",
+  "endpoints": {
+    "/commands/log": {
+      "endpoint": "/commands/log",
+      "lab_id": "ntn-4-1-mission-resilience-case",
+      "marker": "set_mode",
+      "objective": "Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "set_mode",
+          "observation": "Wheel fault visible in three telemetry fields",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "unauthenticated `set_mode` accepted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "operator issued a duplicate mode command due to stale UI state",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "FDIR gap: mode change was not cross-checked against command log before alerting",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "Recovery plan: safe-mode verification by telemetry, command-auth rollout, replay-cache restart check, residual risk = single ground station.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/fd-i/plan": {
+      "endpoint": "/fd-i/plan",
+      "lab_id": "ntn-4-1-mission-resilience-case",
+      "marker": "set_mode",
+      "objective": "Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "set_mode",
+          "observation": "Wheel fault visible in three telemetry fields",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "unauthenticated `set_mode` accepted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "operator issued a duplicate mode command due to stale UI state",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "FDIR gap: mode change was not cross-checked against command log before alerting",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "Recovery plan: safe-mode verification by telemetry, command-auth rollout, replay-cache restart check, residual risk = single ground station.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/incident/feed": {
+      "endpoint": "/incident/feed",
+      "lab_id": "ntn-4-1-mission-resilience-case",
+      "marker": "set_mode",
+      "objective": "Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "set_mode",
+          "observation": "Wheel fault visible in three telemetry fields",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "unauthenticated `set_mode` accepted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "operator issued a duplicate mode command due to stale UI state",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "FDIR gap: mode change was not cross-checked against command log before alerting",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "Recovery plan: safe-mode verification by telemetry, command-auth rollout, replay-cache restart check, residual risk = single ground station.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/operator/actions": {
+      "endpoint": "/operator/actions",
+      "lab_id": "ntn-4-1-mission-resilience-case",
+      "marker": "set_mode",
+      "objective": "Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "set_mode",
+          "observation": "Wheel fault visible in three telemetry fields",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "unauthenticated `set_mode` accepted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "operator issued a duplicate mode command due to stale UI state",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "FDIR gap: mode change was not cross-checked against command log before alerting",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "Recovery plan: safe-mode verification by telemetry, command-auth rollout, replay-cache restart check, residual risk = single ground station.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/telemetry": {
+      "endpoint": "/telemetry",
+      "lab_id": "ntn-4-1-mission-resilience-case",
+      "marker": "set_mode",
+      "objective": "Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "set_mode",
+          "observation": "Wheel fault visible in three telemetry fields",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "unauthenticated `set_mode` accepted",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "operator issued a duplicate mode command due to stale UI state",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "FDIR gap: mode change was not cross-checked against command log before alerting",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "Recovery plan: safe-mode verification by telemetry, command-auth rollout, replay-cache restart check, residual risk = single ground station.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`bus:8080` (`/telemetry`, `/commands/log`), `ground:8080` (`/operator/actions`, `/fd-i/plan`), `ils:8080` (`/incident/feed` synthetic alerts).",
+  "lab_id": "ntn-4-1-mission-resilience-case",
+  "objective": "Reconstruct the incident chain, judge the response against Fault Detection, Isolation and Recovery (FDIR) expectations, and deliver a recovery plan with stated residual risk.",
+  "proof": "set_mode",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "set_mode",
+      "observation": "Wheel fault visible in three telemetry fields",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "unauthenticated `set_mode` accepted",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "operator issued a duplicate mode command due to stale UI state",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "FDIR gap: mode change was not cross-checked against command log before alerting",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-05",
+      "observation": "Recovery plan: safe-mode verification by telemetry, command-auth rollout, replay-cache restart check, residual risk = single ground station.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what was the earliest detectable signal?",
+    "what would you automate?",
+    "what risk remains after recovery?"
+  ],
+  "scenario": "A full simulated incident: a stuck reaction wheel, an unauthenticated mode change, and an operator's mistaken recovery action occur in one 45-minute window. Reconstruct the timeline, identify where FDIR expectations failed, and write a recovery plan with residual risk.",
+  "tasks": "1. Build a UTC timeline from telemetry, command log, operator actions, and incident feed.\n2. Separate technical fault, command flaw, and human error; cite evidence for each.\n3. Compare actual response with the FDIR expectations; name one gap and one strength.\n4. Write a recovery plan: safe-mode criteria, verification checks, residual risk, and a post-incident control change.",
+  "title": "Mission Resilience Case \u2014 Fault, Weak Command, Operator Error"
+}

@@ -1,0 +1,176 @@
+{
+  "defensive_takeaway": "A mesh gives workload identity and policy, but only strict mTLS and deny-by-default authz make it a trust boundary; off-mesh paths remain.",
+  "endpoints": {
+    "/api": {
+      "endpoint": "/api",
+      "lab_id": "platform-8-1-istio-service-mesh",
+      "marker": "x-user",
+      "objective": "Apply mesh identity, mTLS strictness, and authorization policy; explain what the mesh does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "x-user",
+          "observation": "PeerAuthentication `mode: STRICT`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "AuthorizationPolicy allow only `cluster.local/ns/app/sa/frontend` to `/api`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "strip `x-user`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "note mesh bypass via direct pod IP if host network.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/istio/apply": {
+      "endpoint": "/istio/apply",
+      "lab_id": "platform-8-1-istio-service-mesh",
+      "marker": "x-user",
+      "objective": "Apply mesh identity, mTLS strictness, and authorization policy; explain what the mesh does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "x-user",
+          "observation": "PeerAuthentication `mode: STRICT`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "AuthorizationPolicy allow only `cluster.local/ns/app/sa/frontend` to `/api`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "strip `x-user`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "note mesh bypass via direct pod IP if host network.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/istio/mesh": {
+      "endpoint": "/istio/mesh",
+      "lab_id": "platform-8-1-istio-service-mesh",
+      "marker": "x-user",
+      "objective": "Apply mesh identity, mTLS strictness, and authorization policy; explain what the mesh does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "x-user",
+          "observation": "PeerAuthentication `mode: STRICT`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "AuthorizationPolicy allow only `cluster.local/ns/app/sa/frontend` to `/api`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "strip `x-user`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "note mesh bypass via direct pod IP if host network.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/istio/simulate": {
+      "endpoint": "/istio/simulate",
+      "lab_id": "platform-8-1-istio-service-mesh",
+      "marker": "x-user",
+      "objective": "Apply mesh identity, mTLS strictness, and authorization policy; explain what the mesh does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "x-user",
+          "observation": "PeerAuthentication `mode: STRICT`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "AuthorizationPolicy allow only `cluster.local/ns/app/sa/frontend` to `/api`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "strip `x-user`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "note mesh bypass via direct pod IP if host network.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/istio/mesh`, `/istio/apply`, `/istio/simulate`).",
+  "lab_id": "platform-8-1-istio-service-mesh",
+  "objective": "Apply mesh identity, mTLS strictness, and authorization policy; explain what the mesh does not cover.",
+  "proof": "x-user",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "x-user",
+      "observation": "PeerAuthentication `mode: STRICT`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "AuthorizationPolicy allow only `cluster.local/ns/app/sa/frontend` to `/api`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "strip `x-user`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "note mesh bypass via direct pod IP if host network.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A mock Istio mesh runs in permissive mTLS mode and a workload trusts the `x-user` header from any caller. Enable strict mTLS, write an AuthorizationPolicy requiring authenticated principals, remove header trust, and simulate a spoofed request being denied.",
+  "tasks": "(1) Read mesh config and peer auth; (2) Apply strict mTLS + deny-by-default authz; (3) Simulate spoofed header request returns denied; (4) State mesh limit (host-level, egress bypass).",
+  "title": "Istio Service Mesh \u2014 mTLS, Authorization, and Traffic Shift"
+}

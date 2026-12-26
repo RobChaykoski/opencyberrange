@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Zero trust starts with knowing your devices and denying unknown ones by default, with an owned exception path.",
+  "endpoints": {
+    "/pf/apply": {
+      "endpoint": "/pf/apply",
+      "lab_id": "neteng-5-1-packetfence-zero-trust",
+      "marker": "camera-17",
+      "objective": "Apply NAC policy: identify device, assign network profile, quarantine unregistered, and log the decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "camera-17",
+          "observation": "Device `camera-17` unregistered on VLAN 40 with allow-all policy",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move to quarantine VLAN 999 and require sponsor approval.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/pf/devices": {
+      "endpoint": "/pf/devices",
+      "lab_id": "neteng-5-1-packetfence-zero-trust",
+      "marker": "camera-17",
+      "objective": "Apply NAC policy: identify device, assign network profile, quarantine unregistered, and log the decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "camera-17",
+          "observation": "Device `camera-17` unregistered on VLAN 40 with allow-all policy",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move to quarantine VLAN 999 and require sponsor approval.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/pf/policies": {
+      "endpoint": "/pf/policies",
+      "lab_id": "neteng-5-1-packetfence-zero-trust",
+      "marker": "camera-17",
+      "objective": "Apply NAC policy: identify device, assign network profile, quarantine unregistered, and log the decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "camera-17",
+          "observation": "Device `camera-17` unregistered on VLAN 40 with allow-all policy",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move to quarantine VLAN 999 and require sponsor approval.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/pf/status": {
+      "endpoint": "/pf/status",
+      "lab_id": "neteng-5-1-packetfence-zero-trust",
+      "marker": "camera-17",
+      "objective": "Apply NAC policy: identify device, assign network profile, quarantine unregistered, and log the decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "camera-17",
+          "observation": "Device `camera-17` unregistered on VLAN 40 with allow-all policy",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "move to quarantine VLAN 999 and require sponsor approval.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/pf/devices`, `/pf/policies`, `/pf/apply`, `/pf/status`).",
+  "lab_id": "neteng-5-1-packetfence-zero-trust",
+  "objective": "Apply NAC policy: identify device, assign network profile, quarantine unregistered, and log the decision.",
+  "proof": "camera-17",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "camera-17",
+      "observation": "Device `camera-17` unregistered on VLAN 40 with allow-all policy",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "move to quarantine VLAN 999 and require sponsor approval.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock PacketFence policy engine has an unregistered device on the IoT VLAN. Registration, profiling, and quarantine rules are mis-scoped so the device gets full access. Identify the device, fix the policy, and verify quarantine.",
+  "tasks": "(1) List devices and registration state; (2) Find unregistered device with open access; (3) Apply quarantine VLAN/policy; (4) Write logging/alert evidence.",
+  "title": "NAC and Zero Trust with PacketFence"
+}

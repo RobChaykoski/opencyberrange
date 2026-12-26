@@ -278,7 +278,7 @@ tracks:
       - id: NET00
         directory: CH_N0_Network_Foundations
         display_name: "Network Foundations"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: []
         exercises: 3
         estimated_minutes: 75
@@ -288,7 +288,7 @@ tracks:
       - id: NET01
         directory: CH_NET01_Log_Analysis
         display_name: "Log Analysis"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [NET00]
         exercises: 4
         estimated_minutes: 180
@@ -298,7 +298,7 @@ tracks:
       - id: NET01B
         directory: CH_NET01B_Traffic_And_Logs
         display_name: "Traffic and Log Correlation"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [NET01]
         exercises: 2
         estimated_minutes: 120
@@ -308,7 +308,7 @@ tracks:
       - id: NET02
         directory: CH_NET02_PCAP_Forensics
         display_name: "PCAP Forensics"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NET01B]
         exercises: 6
         estimated_minutes: 390
@@ -318,7 +318,7 @@ tracks:
       - id: NET03
         directory: CH_NETSY12_Firewalls
         display_name: "Firewalls and Network Policy"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NET02]
         exercises: 2
         estimated_minutes: 135
@@ -328,14 +328,42 @@ tracks:
       - id: NET04
         directory: CH_NET12_Device_Topology
         display_name: "Device Topology and Routed Paths"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NET03]
         exercises: 5
         estimated_minutes: 285
         recommended_next: WEB01
         status: published
         intro: CH_NET12_Device_Topology/00_Introduction.md
-
+      - id: NET00B
+        directory: CH_NET00B_DMARC_and_Alignment
+        display_name: "DMARC and Alignment"
+        difficulty: beginner
+        prerequisites: [NET04]
+        exercises: 1
+        estimated_minutes: 35
+        recommended_next: NET00C
+        status: published
+        intro: CH_NET00B_DMARC_and_Alignment/00_Introduction.md
+      - id: NET00C
+        directory: CH_NET00C_DKIM_Signature_Verification
+        display_name: "DKIM Signature Verification"
+        difficulty: beginner
+        prerequisites: [NET00B]
+        exercises: 1
+        estimated_minutes: 40
+        recommended_next: NET00D
+        status: published
+        intro: CH_NET00C_DKIM_Signature_Verification/00_Introduction.md
+      - id: NET00D
+        directory: CH_NET00D_DNSSEC_Chain_of_Trust
+        display_name: "DNSSEC Chain of Trust"
+        difficulty: intermediate
+        prerequisites: [NET00C]
+        exercises: 1
+        estimated_minutes: 45
+        status: published
+        intro: CH_NET00D_DNSSEC_Chain_of_Trust/00_Introduction.md
   - id: webpt
     pathway_order: 3
     display_name: "Web Application Security"
@@ -350,21 +378,17 @@ tracks:
       - id: WEB01
         directory: CH_WEB01_Web_Reconnaissance
         display_name: "Web Reconnaissance"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [NET00]
         exercises: 7
         estimated_minutes: 720
         recommended_next: WEB01B
         status: published
         intro: CH_WEB01_Web_Reconnaissance/00_Introduction.md
-        # 7, not 6: web-2-1-http-status-trust maps its workbook link to the
-        # W1.2 orientation page inside this directory. The extra lab is counted
-        # here because the generator counts lab.yaml workbook links by chapter
-        # directory.
       - id: WEB01B
         directory: CH_WEB01B_Advanced_Recon
         display_name: "Advanced Recon and Traversal"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [WEB01]
         exercises: 2
         estimated_minutes: 75
@@ -374,7 +398,7 @@ tracks:
       - id: WEB02
         directory: CH_WEB02_Web_Exploitation
         display_name: "SQL Injection and Web Exploitation"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [WEB01B]
         exercises: 1
         estimated_minutes: 120
@@ -384,7 +408,7 @@ tracks:
       - id: WEB02B
         directory: CH_WEB02B_API_And_Injection
         display_name: "API and Injection"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [WEB02]
         exercises: 4
         estimated_minutes: 170
@@ -394,7 +418,7 @@ tracks:
       - id: WEB03
         directory: CH_WEB03_Advanced_Exploitation
         display_name: "Advanced Web Exploitation"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [WEB02B]
         exercises: 5
         estimated_minutes: 345
@@ -404,14 +428,112 @@ tracks:
       - id: WEB11
         directory: CH_WEB11_AppSec_Pathway
         display_name: "Modern Application Security"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [WEB02]
         exercises: 12
         estimated_minutes: 1110
         recommended_next: SWSEC01
         status: published
         intro: CH_WEB11_AppSec_Pathway/00_Introduction.md
-
+      - id: API01
+        directory: CH_API01_API1_Basket_Object_Authorization
+        display_name: "API1 Basket Object Authorization"
+        difficulty: beginner
+        prerequisites: [WEB11]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: API02
+        status: published
+        intro: CH_API01_API1_Basket_Object_Authorization/00_Introduction.md
+      - id: API02
+        directory: CH_API02_API2_Token_Claims_and_Session_Trust
+        display_name: "API2 Token Claims and Session Trust"
+        difficulty: intermediate
+        prerequisites: [API01]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: API03
+        status: published
+        intro: CH_API02_API2_Token_Claims_and_Session_Trust/00_Introduction.md
+      - id: API03
+        directory: CH_API03_API3_Mass_Assignment
+        display_name: "API3 Mass Assignment"
+        difficulty: intermediate
+        prerequisites: [API02]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: API04
+        status: published
+        intro: CH_API03_API3_Mass_Assignment/00_Introduction.md
+      - id: API04
+        directory: CH_API04_API4_Pagination_and_Rate_Limits
+        display_name: "API4 Pagination and Rate Limits"
+        difficulty: beginner
+        prerequisites: [API03]
+        exercises: 1
+        estimated_minutes: 45
+        recommended_next: API05
+        status: published
+        intro: CH_API04_API4_Pagination_and_Rate_Limits/00_Introduction.md
+      - id: API05
+        directory: CH_API05_API5_Function_Level_Authorization
+        display_name: "API5 Function-Level Authorization"
+        difficulty: intermediate
+        prerequisites: [API04]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: API06
+        status: published
+        intro: CH_API05_API5_Function_Level_Authorization/00_Introduction.md
+      - id: API06
+        directory: CH_API06_API6_Sensitive_Flow_Abuse
+        display_name: "API6 Sensitive Flow Abuse"
+        difficulty: intermediate
+        prerequisites: [API05]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: API07
+        status: published
+        intro: CH_API06_API6_Sensitive_Flow_Abuse/00_Introduction.md
+      - id: API07
+        directory: CH_API07_API7_SSRF
+        display_name: "API7 SSRF"
+        difficulty: advanced
+        prerequisites: [API06]
+        exercises: 1
+        estimated_minutes: 90
+        recommended_next: API08
+        status: published
+        intro: CH_API07_API7_SSRF/00_Introduction.md
+      - id: API08
+        directory: CH_API08_API8_API_Misconfiguration
+        display_name: "API8 API Misconfiguration"
+        difficulty: beginner
+        prerequisites: [API07]
+        exercises: 1
+        estimated_minutes: 45
+        recommended_next: API09
+        status: published
+        intro: CH_API08_API8_API_Misconfiguration/00_Introduction.md
+      - id: API09
+        directory: CH_API09_API9_API_Inventory_and_Deprecation
+        display_name: "API9 API Inventory and Deprecation"
+        difficulty: intermediate
+        prerequisites: [API08]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: API10
+        status: published
+        intro: CH_API09_API9_API_Inventory_and_Deprecation/00_Introduction.md
+      - id: API10
+        directory: CH_API10_API10_Unsafe_Upstream_Consumption
+        display_name: "API10 Unsafe Upstream Consumption"
+        difficulty: advanced
+        prerequisites: [API09]
+        exercises: 1
+        estimated_minutes: 75
+        status: published
+        intro: CH_API10_API10_Unsafe_Upstream_Consumption/00_Introduction.md
   - id: malware
     pathway_order: 5
     display_name: "Malware Analysis"
@@ -500,7 +622,7 @@ tracks:
       - id: AI01
         directory: CH_AI01_AI_Foundations
         display_name: "AI Security Foundations"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [WEB02]
         exercises: 3
         estimated_minutes: 110
@@ -510,14 +632,112 @@ tracks:
       - id: AI02
         directory: CH_AI02_Agentic_AI_Security
         display_name: "Agentic AI Security"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [AI01, WEB02]
         exercises: 2
         estimated_minutes: 145
         recommended_next: WIN01
         status: published
         intro: CH_AI02_Agentic_AI_Security/00_Introduction.md
-
+      - id: AI03
+        directory: CH_AI03_Inspect_a_Malicious_Skill_Manifest
+        display_name: "Inspect a Malicious Skill Manifest"
+        difficulty: beginner
+        prerequisites: [AI02]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: AI04
+        status: published
+        intro: CH_AI03_Inspect_a_Malicious_Skill_Manifest/00_Introduction.md
+      - id: AI04
+        directory: CH_AI04_Skill_Provenance_and_Registry_Trust
+        display_name: "Skill Provenance and Registry Trust"
+        difficulty: intermediate
+        prerequisites: [AI03]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: AI05
+        status: published
+        intro: CH_AI04_Skill_Provenance_and_Registry_Trust/00_Introduction.md
+      - id: AI05
+        directory: CH_AI05_Reduce_an_Over_Privileged_Skill
+        display_name: "Reduce an Over-Privileged Skill"
+        difficulty: intermediate
+        prerequisites: [AI04]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: AI06
+        status: published
+        intro: CH_AI05_Reduce_an_Over_Privileged_Skill/00_Introduction.md
+      - id: AI06
+        directory: CH_AI06_Insecure_Metadata_and_Hidden_Keys
+        display_name: "Insecure Metadata and Hidden Keys"
+        difficulty: intermediate
+        prerequisites: [AI05]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: AI07
+        status: published
+        intro: CH_AI06_Insecure_Metadata_and_Hidden_Keys/00_Introduction.md
+      - id: AI07
+        directory: CH_AI07_Pin_Untrusted_External_Instructions
+        display_name: "Pin Untrusted External Instructions"
+        difficulty: intermediate
+        prerequisites: [AI06]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: AI08
+        status: published
+        intro: CH_AI07_Pin_Untrusted_External_Instructions/00_Introduction.md
+      - id: AI08
+        directory: CH_AI08_Isolate_an_Agent_Workflow
+        display_name: "Isolate an Agent Workflow"
+        difficulty: intermediate
+        prerequisites: [AI07]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: AI09
+        status: published
+        intro: CH_AI08_Isolate_an_Agent_Workflow/00_Introduction.md
+      - id: AI09
+        directory: CH_AI09_Detect_Update_Drift
+        display_name: "Detect Update Drift"
+        difficulty: beginner
+        prerequisites: [AI08]
+        exercises: 1
+        estimated_minutes: 45
+        recommended_next: AI10
+        status: published
+        intro: CH_AI09_Detect_Update_Drift/00_Introduction.md
+      - id: AI10
+        directory: CH_AI10_Scanner_Bypass_and_Behavioural_Review
+        display_name: "Scanner Bypass and Behavioural Review"
+        difficulty: advanced
+        prerequisites: [AI09]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: AI11
+        status: published
+        intro: CH_AI10_Scanner_Bypass_and_Behavioural_Review/00_Introduction.md
+      - id: AI11
+        directory: CH_AI11_Skill_Inventory_and_Approval
+        display_name: "Skill Inventory and Approval"
+        difficulty: beginner
+        prerequisites: [AI10]
+        exercises: 1
+        estimated_minutes: 45
+        recommended_next: AI12
+        status: published
+        intro: CH_AI11_Skill_Inventory_and_Approval/00_Introduction.md
+      - id: AI12
+        directory: CH_AI12_Cross_Platform_Manifest_Mapping
+        display_name: "Cross-Platform Manifest Mapping"
+        difficulty: intermediate
+        prerequisites: [AI11]
+        exercises: 1
+        estimated_minutes: 60
+        status: published
+        intro: CH_AI12_Cross_Platform_Manifest_Mapping/00_Introduction.md
   - id: osint
     pathway_order: 7
     display_name: "OSINT"
@@ -660,7 +880,7 @@ tracks:
       - id: IAM01
         directory: CH_IAM01_Identity_And_Access
         display_name: "Identity and Access Foundations"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NET00]
         exercises: 6
         estimated_minutes: 345
@@ -670,76 +890,83 @@ tracks:
       - id: IAM02
         directory: CH_IAM02_Active_Directory_Kerberos
         display_name: "Active Directory and Kerberos"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [IAM01]
-        exercises: 6
-        estimated_minutes: 720
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: IAM03
-        status: planned
+        status: published
+        intro: CH_IAM02_Active_Directory_Kerberos/00_Introduction.md
       - id: IAM03
         directory: CH_IAM03_Entra_ID_Hybrid
         display_name: "Entra ID and Hybrid Identity"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [IAM02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: IAM04
-        status: planned
+        status: published
+        intro: CH_IAM03_Entra_ID_Hybrid/00_Introduction.md
       - id: IAM04
         directory: CH_IAM04_Keycloak_OIDC
         display_name: "Keycloak and OIDC"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [IAM02]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: IAM05
-        status: planned
+        status: published
+        intro: CH_IAM04_Keycloak_OIDC/00_Introduction.md
       - id: IAM05
         directory: CH_IAM05_Authentik_MFA
         display_name: "Authentik and MFA"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [IAM04]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: IAM06
-        status: planned
+        status: published
+        intro: CH_IAM05_Authentik_MFA/00_Introduction.md
       - id: IAM06
         directory: CH_IAM06_Federation_SAML_OIDC
         display_name: "Federation: SAML and OIDC"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [IAM04, IAM05]
-        exercises: 6
-        estimated_minutes: 720
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: IAM07
-        status: planned
+        status: published
+        intro: CH_IAM06_Federation_SAML_OIDC/00_Introduction.md
       - id: IAM07
         directory: CH_IAM07_Access_Review_JML
         display_name: "Access Review and Joiner/Mover/Leaver"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [IAM02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: IAM08
-        status: planned
+        status: published
+        intro: CH_IAM07_Access_Review_JML/00_Introduction.md
       - id: IAM08
         directory: CH_IAM08_OpenIAM_Governance
         display_name: "OpenIAM Identity Governance"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [IAM07]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 120
         recommended_next: IAM09
-        status: planned
+        status: published
+        intro: CH_IAM08_OpenIAM_Governance/00_Introduction.md
       - id: IAM09
         directory: CH_IAM09_IAM_Capstone
         display_name: "IAM Capstone"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [IAM03, IAM06, IAM08]
-        exercises: 2
-        estimated_minutes: 360
+        exercises: 1
+        estimated_minutes: 150
         recommended_next: FOR01
-        status: planned
-
+        status: published
+        intro: CH_IAM09_IAM_Capstone/00_Introduction.md
   - id: forensics
     pathway_order: 6
     display_name: "Digital Forensics"
@@ -803,81 +1030,88 @@ tracks:
     role_alignment: ["Vulnerability Management Analyst", "Security Analyst", "Risk Analyst", "Patch Manager"]
     framework_alignment:
       nice_work_roles: ["PD-WRL-007", "PD-WRL-004", "IO-WRL-006", "PD-WRL-001"]
-    status: "planned"
+    status: "published"
     chapters:
       - id: VM01
         directory: CH_VM01_Asset_Inventory_Exposure
         display_name: "Asset Inventory and Exposure"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [NET00]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: VM02
-        status: planned
+        status: published
+        intro: CH_VM01_Asset_Inventory_Exposure/00_Introduction.md
       - id: VM02
         directory: CH_VM02_OpenVAS_Authenticated_Scanning
         display_name: "Authenticated Scanning with OpenVAS"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [VM01]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: VM03
-        status: planned
+        status: published
+        intro: CH_VM02_OpenVAS_Authenticated_Scanning/00_Introduction.md
       - id: VM03
         directory: CH_VM03_Nessus_Nikto_ZAP
         display_name: "Nessus Concepts and Web Scanning with Nikto and OWASP ZAP"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [VM02]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: VM04
-        status: planned
+        status: published
+        intro: CH_VM03_Nessus_Nikto_ZAP/00_Introduction.md
       - id: VM04
         directory: CH_VM04_Risk_Scoring_Prioritisation
         display_name: "Risk Scoring and Prioritisation"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [VM01]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: VM05
-        status: planned
+        status: published
+        intro: CH_VM04_Risk_Scoring_Prioritisation/00_Introduction.md
       - id: VM05
         directory: CH_VM05_Patch_Validation
         display_name: "Patch Validation"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [VM02, VM04]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: VM06
-        status: planned
+        status: published
+        intro: CH_VM05_Patch_Validation/00_Introduction.md
       - id: VM06
         directory: CH_VM06_Exceptions_Remediation
         display_name: "Exceptions and Remediation Workflow"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [VM04]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: VM07
-        status: planned
+        status: published
+        intro: CH_VM06_Exceptions_Remediation/00_Introduction.md
       - id: VM07
         directory: CH_VM07_Lynis_Host_Hardening
         display_name: "Host Hardening with Lynis"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [VM01, VM05]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: VM08
-        status: planned
+        status: published
+        intro: CH_VM07_Lynis_Host_Hardening/00_Introduction.md
       - id: VM08
         directory: CH_VM08_VM_Capstone
         display_name: "Vulnerability Management Capstone"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [VM05, VM06, VM07]
-        exercises: 2
-        estimated_minutes: 360
+        exercises: 1
+        estimated_minutes: 120
         recommended_next: SOC01
-        status: planned
-
+        status: published
+        intro: CH_VM08_VM_Capstone/00_Introduction.md
   - id: soc
     pathway_order: 13
     display_name: "Security Operations"
@@ -889,81 +1123,88 @@ tracks:
     role_alignment: ["SOC Analyst", "Detection Engineer", "Incident Responder", "Threat Hunter"]
     framework_alignment:
       nice_work_roles: ["PD-WRL-001", "PD-WRL-003", "PD-WRL-006", "PD-WRL-002"]
-    status: "planned"
+    status: "published"
     chapters:
       - id: SOC01
         directory: CH_SOC01_Telemetry_Foundations
         display_name: "Telemetry Foundations"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [NET02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: SOC02
-        status: planned
+        status: published
+        intro: CH_SOC01_Telemetry_Foundations/00_Introduction.md
       - id: SOC02
         directory: CH_SOC02_Suricata_Detection
         display_name: "Network Detection with Suricata"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [SOC01]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: SOC03
-        status: planned
+        status: published
+        intro: CH_SOC02_Suricata_Detection/00_Introduction.md
       - id: SOC03
         directory: CH_SOC03_Zeek_Hunting
         display_name: "Network Metadata and Hunting with Zeek"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [SOC02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: SOC04
-        status: planned
+        status: published
+        intro: CH_SOC03_Zeek_Hunting/00_Introduction.md
       - id: SOC04
         directory: CH_SOC04_Wazuh_Endpoint_Detection
         display_name: "Endpoint and Vulnerability Detection with Wazuh"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [SOC01]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: SOC05
-        status: planned
+        status: published
+        intro: CH_SOC04_Wazuh_Endpoint_Detection/00_Introduction.md
       - id: SOC05
         directory: CH_SOC05_Alert_Triage_Cases
         display_name: "Alert Triage and Case Management"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [SOC02, SOC04]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: SOC06
-        status: planned
+        status: published
+        intro: CH_SOC05_Alert_Triage_Cases/00_Introduction.md
       - id: SOC06
         directory: CH_SOC06_Detection_As_Code
         display_name: "Detection as Code"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [SOC02, SOC04]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: SOC07
-        status: planned
+        status: published
+        intro: CH_SOC06_Detection_As_Code/00_Introduction.md
       - id: SOC07
         directory: CH_SOC07_Fail2Ban_Host_Defense
         display_name: "Host Defense with Fail2Ban"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [SOC01]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: SOC08
-        status: planned
+        status: published
+        intro: CH_SOC07_Fail2Ban_Host_Defense/00_Introduction.md
       - id: SOC08
         directory: CH_SOC08_Security_Onion_Capstone
         display_name: "Security Onion Capstone"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [SOC03, SOC05, SOC06, SOC07]
-        exercises: 3
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 150
         recommended_next: FOR01
-        status: planned
-
+        status: published
+        intro: CH_SOC08_Security_Onion_Capstone/00_Introduction.md
   - id: platform
     pathway_order: 14
     display_name: "Platform Engineering"
@@ -975,90 +1216,98 @@ tracks:
     role_alignment: ["Platform Engineer", "DevSecOps Engineer", "Cloud Security Engineer", "Site Reliability Engineer"]
     framework_alignment:
       nice_work_roles: ["DD-WRL-003", "DD-WRL-004", "DD-WRL-005", "IO-WRL-005", "DD-WRL-001"]
-    status: "planned"
+    status: "published"
     chapters:
       - id: PLAT01
         directory: CH_PLAT01_Docker_Containers
         display_name: "Docker and Container Security"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [LIN01]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: PLAT02
-        status: planned
+        status: published
+        intro: CH_PLAT01_Docker_Containers/00_Introduction.md
       - id: PLAT02
         directory: CH_PLAT02_Kubernetes_Hardening
         display_name: "Kubernetes Fundamentals and Hardening"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [PLAT01]
-        exercises: 6
-        estimated_minutes: 720
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: PLAT03
-        status: planned
+        status: published
+        intro: CH_PLAT02_Kubernetes_Hardening/00_Introduction.md
       - id: PLAT03
         directory: CH_PLAT03_GitHub_Actions_CI
         display_name: "CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [PLAT01]
-        exercises: 6
-        estimated_minutes: 720
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: PLAT04
-        status: planned
+        status: published
+        intro: CH_PLAT03_GitHub_Actions_CI/00_Introduction.md
       - id: PLAT04
         directory: CH_PLAT04_Terraform_IaC
         display_name: "Terraform and Infrastructure as Code"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [PLAT02]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: PLAT05
-        status: planned
+        status: published
+        intro: CH_PLAT04_Terraform_IaC/00_Introduction.md
       - id: PLAT05
         directory: CH_PLAT05_Ansible_Configuration
         display_name: "Ansible and Configuration Management"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [PLAT01]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: PLAT06
-        status: planned
+        status: published
+        intro: CH_PLAT05_Ansible_Configuration/00_Introduction.md
       - id: PLAT06
         directory: CH_PLAT06_Cilium_eBPF
         display_name: "Cilium eBPF Networking, Security, and Hubble"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [PLAT02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: PLAT07
-        status: planned
+        status: published
+        intro: CH_PLAT06_Cilium_eBPF/00_Introduction.md
       - id: PLAT07
         directory: CH_PLAT07_Calico_Policy
         display_name: "Calico Network Policy and eBPF"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [PLAT02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: PLAT08
-        status: planned
+        status: published
+        intro: CH_PLAT07_Calico_Policy/00_Introduction.md
       - id: PLAT08
         directory: CH_PLAT08_Istio_Service_Mesh
         display_name: "Istio Service Mesh"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [PLAT02]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: PLAT09
-        status: planned
+        status: published
+        intro: CH_PLAT08_Istio_Service_Mesh/00_Introduction.md
       - id: PLAT09
         directory: CH_PLAT09_Platform_Capstone
         display_name: "Platform Engineering Capstone"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [PLAT03, PLAT04, PLAT05, PLAT06, PLAT07, PLAT08]
-        exercises: 2
-        estimated_minutes: 360
+        exercises: 1
+        estimated_minutes: 150
         recommended_next: SOC01
-        status: planned
-
+        status: published
+        intro: CH_PLAT09_Platform_Capstone/00_Introduction.md
   - id: neteng
     pathway_order: 15
     display_name: "Network Engineering and Infrastructure"
@@ -1070,86 +1319,308 @@ tracks:
     role_alignment: ["Network Engineer", "Network Operations Specialist", "Infrastructure Engineer", "NOC Analyst"]
     framework_alignment:
       nice_work_roles: ["IO-WRL-004", "IO-WRL-005", "PD-WRL-004", "PD-WRL-001", "DD-WRL-001"]
-    status: "planned"
+    status: "published"
     chapters:
       - id: NENG01
         directory: CH_NENG01_NetBox_Source_Of_Truth
         display_name: "Network Source of Truth with NetBox"
-        difficulty: "beginner"
+        difficulty: beginner
         prerequisites: [NET00]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: NENG02
-        status: planned
+        status: published
+        intro: CH_NENG01_NetBox_Source_Of_Truth/00_Introduction.md
       - id: NENG02
         directory: CH_NENG02_LibreNMS_Monitoring
         display_name: "Monitoring with LibreNMS"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NENG01]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: NENG03
-        status: planned
+        status: published
+        intro: CH_NENG02_LibreNMS_Monitoring/00_Introduction.md
       - id: NENG03
         directory: CH_NENG03_Oxidized_Config_Backup
         display_name: "Configuration Backup with Oxidized"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NENG01]
-        exercises: 3
-        estimated_minutes: 360
+        exercises: 1
+        estimated_minutes: 60
         recommended_next: NENG04
-        status: planned
+        status: published
+        intro: CH_NENG03_Oxidized_Config_Backup/00_Introduction.md
       - id: NENG04
         directory: CH_NENG04_OPNsense_Segmentation
         display_name: "Firewall and Segmentation with OPNsense/pfSense"
-        difficulty: "intermediate"
+        difficulty: intermediate
         prerequisites: [NET00]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: NENG05
-        status: planned
+        status: published
+        intro: CH_NENG04_OPNsense_Segmentation/00_Introduction.md
       - id: NENG05
         directory: CH_NENG05_PacketFence_NAC
         display_name: "NAC and Zero Trust with PacketFence"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [NENG04]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 75
         recommended_next: NENG06
-        status: planned
+        status: published
+        intro: CH_NENG05_PacketFence_NAC/00_Introduction.md
       - id: NENG06
         directory: CH_NENG06_OpenIAM_Network_Integration
         display_name: "Identity Integration with OpenIAM"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [NENG05, IAM08]
-        exercises: 3
-        estimated_minutes: 360
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: NENG07
-        status: planned
+        status: published
+        intro: CH_NENG06_OpenIAM_Network_Integration/00_Introduction.md
       - id: NENG07
         directory: CH_NENG07_NAPALM_Automation
         display_name: "Network Automation with NAPALM"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [NENG01, NENG03]
-        exercises: 4
-        estimated_minutes: 480
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: NENG08
-        status: planned
+        status: published
+        intro: CH_NENG07_NAPALM_Automation/00_Introduction.md
       - id: NENG08
         directory: CH_NENG08_Open_vSwitch_Mininet
         display_name: "Open vSwitch and Mininet Virtual Networks"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [NENG04]
-        exercises: 5
-        estimated_minutes: 600
+        exercises: 1
+        estimated_minutes: 90
         recommended_next: NENG09
-        status: planned
+        status: published
+        intro: CH_NENG08_Open_vSwitch_Mininet/00_Introduction.md
       - id: NENG09
         directory: CH_NENG09_Network_Engineering_Capstone
         display_name: "Network Engineering Capstone"
-        difficulty: "advanced"
+        difficulty: advanced
         prerequisites: [NENG02, NENG03, NENG06, NENG07, NENG08]
-        exercises: 2
-        estimated_minutes: 360
+        exercises: 1
+        estimated_minutes: 150
         recommended_next: SOC01
-        status: planned
+        status: published
+        intro: CH_NENG09_Network_Engineering_Capstone/00_Introduction.md
+
+  - id: ntn
+    pathway_order: 18
+    display_name: "Non-Terrestrial Systems Security"
+    audience: "Learners investigating spacecraft telemetry, ground-segment command trust, satellite access handover, and mission resilience using simulated systems only."
+    difficulty: intermediate
+    prerequisites: [NET00]
+    required_environment: "RangeBox with terminal, browser, and simulated spacecraft/ground-segment targets"
+    recommended_next: detection
+    role_alignment: ["Space Systems Analyst", "SATCOM Engineer", "Incident Responder"]
+    status: published
+    chapters:
+      - id: NTN01
+        directory: CH_NTN01_Bus_Telemetry
+        display_name: "Spacecraft Telemetry and Ground Command Security"
+        difficulty: beginner
+        prerequisites: []
+        exercises: 1
+        estimated_minutes: 90
+        recommended_next: NTN02
+        status: published
+        intro: CH_NTN01_Bus_Telemetry/00_Introduction.md
+      - id: NTN02
+        directory: CH_NTN02_Housekeeping_Integrity
+        display_name: "Housekeeping Integrity"
+        difficulty: beginner
+        prerequisites: [NTN01]
+        exercises: 1
+        estimated_minutes: 45
+        recommended_next: NTN03
+        status: published
+        intro: CH_NTN02_Housekeeping_Integrity/00_Introduction.md
+      - id: NTN03
+        directory: CH_NTN03_TT_C_Replay
+        display_name: "TT&C Replay"
+        difficulty: intermediate
+        prerequisites: [NTN02]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: NTN04
+        status: published
+        intro: CH_NTN03_TT_C_Replay/00_Introduction.md
+      - id: NTN04
+        directory: CH_NTN04_Ground_Segment_Authorisation
+        display_name: "Ground-Segment Authorisation"
+        difficulty: intermediate
+        prerequisites: [NTN03]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: NTN05
+        status: published
+        intro: CH_NTN04_Ground_Segment_Authorisation/00_Introduction.md
+      - id: NTN05
+        directory: CH_NTN05_NTN_Access_Handover
+        display_name: "NTN Access Handover"
+        difficulty: intermediate
+        prerequisites: [NTN04]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: NTN06
+        status: published
+        intro: CH_NTN05_NTN_Access_Handover/00_Introduction.md
+      - id: NTN06
+        directory: CH_NTN06_Payload_Data_Boundary
+        display_name: "Payload Data Boundary"
+        difficulty: intermediate
+        prerequisites: [NTN05]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: NTN07
+        status: published
+        intro: CH_NTN06_Payload_Data_Boundary/00_Introduction.md
+      - id: NTN07
+        directory: CH_NTN07_Mission_Resilience_Case
+        display_name: "Mission Resilience Case"
+        difficulty: advanced
+        prerequisites: [NTN06]
+        exercises: 1
+        estimated_minutes: 120
+        recommended_next: NTN08
+        status: published
+        intro: CH_NTN07_Mission_Resilience_Case/00_Introduction.md
+      - id: NTN08
+        directory: CH_NTN08_Constellation_and_Supply_Chain
+        display_name: "Constellation and Supply Chain"
+        difficulty: advanced
+        prerequisites: [NTN07]
+        exercises: 1
+        estimated_minutes: 90
+        status: published
+        intro: CH_NTN08_Constellation_and_Supply_Chain/00_Introduction.md
+
+  - id: detection
+    pathway_order: 16
+    display_name: "Defensive Detection Engineering"
+    audience: "Learners building detection, triage, hunting, and evidence notes from synthetic Windows, Sysmon, Zeek, Suricata, and OpenSearch telemetry."
+    difficulty: intermediate
+    prerequisites: [BEG04, NET00]
+    required_environment: "RangeBox with terminal, browser, and the detection datasource simulator"
+    recommended_next: soc
+    role_alignment: ["Detection Engineer", "SOC Analyst", "Threat Hunter"]
+    status: published
+    chapters:
+      - id: DET01
+        directory: CH_DET01_Windows_Event_Log_Triage
+        display_name: "Windows Event Log Triage"
+        difficulty: beginner
+        prerequisites: []
+        exercises: 1
+        estimated_minutes: 90
+        recommended_next: DET02
+        status: published
+        intro: CH_DET01_Windows_Event_Log_Triage/00_Introduction.md
+      - id: DET02
+        directory: CH_DET02_Sysmon_Process_and_Network_Telemetry
+        display_name: "Sysmon Process and Network Telemetry"
+        difficulty: beginner
+        prerequisites: [DET01]
+        exercises: 1
+        estimated_minutes: 120
+        recommended_next: DET03
+        status: published
+        intro: CH_DET02_Sysmon_Process_and_Network_Telemetry/00_Introduction.md
+      - id: DET03
+        directory: CH_DET03_Sigma_Rule_Authoring_and_Review
+        display_name: "Sigma Rule Authoring and Review"
+        difficulty: intermediate
+        prerequisites: [DET02]
+        exercises: 1
+        estimated_minutes: 150
+        recommended_next: DET04
+        status: published
+        intro: CH_DET03_Sigma_Rule_Authoring_and_Review/00_Introduction.md
+      - id: DET04
+        directory: CH_DET04_Zeek_Network_Evidence
+        display_name: "Zeek Network Evidence"
+        difficulty: intermediate
+        prerequisites: [DET03]
+        exercises: 1
+        estimated_minutes: 150
+        recommended_next: DET05
+        status: published
+        intro: CH_DET04_Zeek_Network_Evidence/00_Introduction.md
+      - id: DET05
+        directory: CH_DET05_Suricata_Alert_Triage
+        display_name: "Suricata Alert Triage"
+        difficulty: intermediate
+        prerequisites: [DET04]
+        exercises: 1
+        estimated_minutes: 120
+        recommended_next: DET06
+        status: published
+        intro: CH_DET05_Suricata_Alert_Triage/00_Introduction.md
+      - id: DET06
+        directory: CH_DET06_KQL_Style_Hunting
+        display_name: "KQL-Style Hunting"
+        difficulty: intermediate
+        prerequisites: [DET05]
+        exercises: 1
+        estimated_minutes: 180
+        recommended_next: DET07
+        status: published
+        intro: CH_DET06_KQL_Style_Hunting/00_Introduction.md
+      - id: DET07
+        directory: CH_DET07_Multi_Stage_Intrusion_Hunt
+        display_name: "Multi-Stage Intrusion Hunt"
+        difficulty: advanced
+        prerequisites: [DET06]
+        exercises: 1
+        estimated_minutes: 240
+        status: published
+        intro: CH_DET07_Multi_Stage_Intrusion_Hunt/00_Introduction.md
+
+  - id: cyber-physical
+    pathway_order: 17
+    display_name: "Cyber-Physical Security"
+    audience: "Learners assessing trust in navigation, industrial safety, and space-link command systems through virtual simulators."
+    difficulty: advanced
+    prerequisites: [NET00, OT01]
+    required_environment: "RangeBox with terminal and deterministic cyber-physical simulators; no physical hardware or radio"
+    recommended_next: ntn
+    role_alignment: ["Cyber-Physical Security Analyst", "OT Security Analyst", "Embedded Security Engineer"]
+    status: published
+    chapters:
+      - id: CP01
+        directory: CH_CP01_Ghost_Horizon
+        display_name: "Ghost Horizon"
+        difficulty: intermediate
+        prerequisites: []
+        exercises: 1
+        estimated_minutes: 90
+        recommended_next: CP02
+        status: published
+        intro: CH_CP01_Ghost_Horizon/00_Introduction.md
+      - id: CP02
+        directory: CH_CP02_Blackout_on_the_Grid
+        display_name: "Blackout on the Grid"
+        difficulty: intermediate
+        prerequisites: [CP01]
+        exercises: 1
+        estimated_minutes: 120
+        recommended_next: CP03
+        status: published
+        intro: CH_CP02_Blackout_on_the_Grid/00_Introduction.md
+      - id: CP03
+        directory: CH_CP03_Silent_Orbit
+        display_name: "Silent Orbit"
+        difficulty: advanced
+        prerequisites: [CP02]
+        exercises: 1
+        estimated_minutes: 120
+        status: published
+        intro: CH_CP03_Silent_Orbit/00_Introduction.md

@@ -36,7 +36,7 @@ VALID_CATEGORIES = {
 SLUG_PATTERN = re.compile(r"^[a-z]+(?:-[a-z]+)*-(?:\d+-\d+|midterm-\d+|final-\d+)-[a-z0-9-]+$")
 FLAG_PATTERN = re.compile(r"^OCR\{.+\}$")
 REQUIRED_YAML_FIELDS = ["title", "description", "difficulty", "flag"]
-KNOWN_TRACK_SLUGS = {"windows", "linux", "web", "network", "malware", "ot", "ai", "osint", "beginning-cybersecurity", "software-security", "identity", "capitalflow", "forensics", "refinery", "windows-server", "metasploit"}
+KNOWN_TRACK_SLUGS = {"windows", "linux", "web", "network", "malware", "ot", "ai", "osint", "beginning-cybersecurity", "software-security", "identity", "capitalflow", "forensics", "refinery", "windows-server", "metasploit", "detection", "ntn", "cyber-physical", "vm", "soc", "platform", "neteng"}
 DANGEROUS_PASSWORD_CHARS = set('!`$\\"')
 DANGEROUS_PASSWORD_CHARS_DISPLAY = "! ` $ \\ \""
 
@@ -576,6 +576,14 @@ def check_track_placement(lab_dir):
         "capitalflow": "Capital Flow",
         "forensics": "Forensics",
         "refinery": "Refinery",
+        "detection": "Detection",
+        "ntn": "Space",
+        "cyber-physical": "Cyber-Physical",
+        "vm": "Vulnerability Management",
+        "soc": "Security Operations",
+        "platform": "Platform Engineering",
+        "neteng": "Network Engineering",
+        "metasploit": "Metasploit",
     }
 
     expected_dir = expected_dirs.get(track_from_slug, "")

@@ -1,0 +1,34 @@
+# Generated from platform/labs/Detection/detection-1-1-windows-event-triage/lab.yaml by scripts/generate-lab-manifests.py.
+# Do not edit by hand; change the lab definition or the generator.
+lab_id: detection-1-1-windows-event-triage
+track: Detection
+difficulty: beginner
+source: platform/labs/Detection/detection-1-1-windows-event-triage/lab.yaml
+expected_services:
+- port: 8080
+  protocol: tcp
+health_timeout_seconds: 60
+solver:
+  image: ocr-tester:latest
+  command: /tests/detection-1-1-windows-event-triage.sh
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='detection-1-1-windows-event-triage' else 'bad')"
+    expect: ok
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/datasets/windows-security.jsonl',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'svc-backup2' in d else 'missing')"
+    expect: evidence_ok
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'svc-backup2'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=svc-backup2',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+expected_flag_count: 1
+expected_flag: '{flag}'
+forbidden_networks:
+- control-plane
+- database
+- other-learners
+max_memory_mb: 448
+max_cpu: 0.5

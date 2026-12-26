@@ -1,0 +1,123 @@
+title: Sigma Rule Authoring and Review
+category: forensics
+difficulty: intermediate
+estimated_time: 150
+prerequisites:
+- detection-1-2-sysmon-process-tree
+# By completion learners will be able to:
+learning_outcomes:
+- Translate a behaviour into a Sigma logsource, selection, and condition; test positive and benign events; document false positives and a response recommendation.
+- Analyse the synthetic evidence for Sigma Rule Authoring and Review and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: detection rule, query result, triage note.'
+learning_concepts:
+- Sigma Rule Authoring and Review
+- logsource/selection/condition anatomy
+- false-positive register
+competency_tags:
+- th-007
+- th-008
+- prof-001
+- prof-003
+- detection.2.1.sigma.rule.authoring
+defensive_skills:
+- every_detection_is_a_hypothesis_with_a_test_set
+- a_rule_without_a_benign_negative_test_is_an_outage_waiting_to_happen
+- a_rule_without_a_response_recommendation_is_only_noise
+- apply_least_privilege
+analyst_finding_required: true
+evidence_required:
+- detection_rule
+- query_result
+- triage_note
+report_questions:
+- what does the rule miss?
+- what should happen on match?
+- how would you test a change before production?
+mitre_attack:
+- tactic: Execution
+  technique: T1059.001
+  technique_name: PowerShell
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Sigma Rule Authoring and Review.
+- tactic: Stealth
+  technique: T1027
+  technique_name: Obfuscated Files or Information
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Sigma Rule Authoring and Review.
+- tactic: Defense Evasion
+  technique: T1562.001
+  technique_name: Disable or Modify Tools
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Sigma Rule Authoring and Review.
+workbook: wiki/range/detection/CH_DET03_Sigma_Rule_Authoring_and_Review/01_Sigma_Rule_Authoring_and_Review/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{sigma_rule_matches_negative_test_clean}
+description: The detection team needs a maintainable rule for encoded PowerShell launched from Office. Draft a Sigma rule, test it against the synthetic positive event and a benign administrative script, and document false positives.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: The detection team needs a maintainable rule for encoded PowerShell launched from Office. Draft a Sigma rule, test it against the synthetic positive event and a benign administrative script, and document false positives.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: Every detection is a hypothesis with a test set. A rule without a benign negative test is an outage waiting to happen; a rule without a response recommendation is only noise.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: sensor
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Start from the existing `sigma/encoded_powershell.yml` and diff your rule
+  unlock_after_minutes: 10
+- text: A rule that matches everything is not a detection; check the benign event
+  unlock_after_minutes: 30
+- text: False positives belong in the rule description, not in silence.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='detection-2-1-sigma-rule-authoring' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/sigma/encoded_powershell.yml',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'sysmon.jsonl' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'sysmon.jsonl'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=sysmon.jsonl',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

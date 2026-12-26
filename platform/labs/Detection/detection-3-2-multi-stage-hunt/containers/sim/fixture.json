@@ -1,0 +1,109 @@
+{
+  "defensive_takeaway": "A hunt is judged by the decision it supports and the evidence it can defend, not by how many alerts it reads. Containment without scope and recovery criteria is guesswork.",
+  "endpoints": {
+    "/datasets/": {
+      "endpoint": "/datasets/",
+      "lab_id": "detection-3-2-multi-stage-hunt",
+      "marker": "detection-1-2",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "detection-1-2",
+          "observation": "The chain is the same synthetic intrusion from `detection-1-2` and `detection-2-2` extended with a discovery step and a blocked exfiltration",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "the accepted minimum timeline has six events (initial document open, PowerShell, discovery command, DNS tunnel query, HTTP POST, containment action)",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "The strongest rule targets Office child process plus encoded command",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "a broader PowerShell rule is acceptable with documented tuning.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/hunt/notes": {
+      "endpoint": "/hunt/notes",
+      "lab_id": "detection-3-2-multi-stage-hunt",
+      "marker": "detection-1-2",
+      "objective": "Correlate Windows, Sysmon, Zeek, Suricata, and SIEM evidence into one timeline; write a detection rule and an incident note with containment and recovery recommendations.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "detection-1-2",
+          "observation": "The chain is the same synthetic intrusion from `detection-1-2` and `detection-2-2` extended with a discovery step and a blocked exfiltration",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "the accepted minimum timeline has six events (initial document open, PowerShell, discovery command, DNS tunnel query, HTTP POST, containment action)",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "The strongest rule targets Office child process plus encoded command",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "a broader PowerShell rule is acceptable with documented tuning.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`sensor:8080` serves all datasets under `/datasets/` and a read-only hunt workspace API `/hunt/notes` (the learner's note is stored only in the session).",
+  "lab_id": "detection-3-2-multi-stage-hunt",
+  "objective": "Correlate Windows, Sysmon, Zeek, Suricata, and SIEM evidence into one timeline; write a detection rule and an incident note with containment and recovery recommendations.",
+  "proof": "detection-1-2",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "detection-1-2",
+      "observation": "The chain is the same synthetic intrusion from `detection-1-2` and `detection-2-2` extended with a discovery step and a blocked exfiltration",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "the accepted minimum timeline has six events (initial document open, PowerShell, discovery command, DNS tunnel query, HTTP POST, containment action)",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "The strongest rule targets Office child process plus encoded command",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "a broader PowerShell rule is acceptable with documented tuning.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what evidence would change your conclusion?",
+    "what did you choose not to collect and why?",
+    "which containment could disrupt the business?"
+  ],
+  "scenario": "Trailline's SOC has one week of synthetic telemetry across Windows Security, Sysmon, Zeek, Suricata, and OpenSearch after a suspected intrusion. Build a hypothesis, select the minimum telemetry, and produce one timeline, a detection rule, and an incident note for the response lead.",
+  "tasks": "1. State a hypothesis and the telemetry you will not collect (privacy minimisation).\n2. Build a single timeline: initial access, execution, discovery, credential access, exfiltration attempt, response.\n3. Cite one event from each data source; explain any gap in the chain.\n4. Write a Sigma or KQL rule for the earliest reliable behaviour with false-positive notes.\n5. Write an incident note: severity, scope, containment first action, recovery check, and residual risk.",
+  "title": "Capstone \u2014 Multi-Stage Intrusion Hunt"
+}

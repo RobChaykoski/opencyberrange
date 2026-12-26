@@ -1,0 +1,25 @@
+services:
+  sim:
+    build:
+      context: ../../_shared/simulator
+      dockerfile: Dockerfile
+    hostname: sim
+    mem_limit: 192m
+    cpus: 0.25
+    pids_limit: 128
+    labels:
+      ip_offset: '60'
+    environment:
+      LAB_ID: platform-5-1-ansible-configuration-management
+      FLAG: OCR{ansible_playbook_runs_as_root_with_no_log_false}
+      LAB_FIXTURE: /app/fixture.json
+    volumes:
+    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    read_only: true
+    tmpfs:
+    - /tmp:size=16m
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    restart: unless-stopped

@@ -1,0 +1,209 @@
+{
+  "defensive_takeaway": "Network detections need behavioural thresholds and benign tests; an analyst must still confirm with context.",
+  "endpoints": {
+    "/datasets/zeek-http.jsonl": [
+      {
+        "marker": "flow:established",
+        "note": "synthetic case marker"
+      },
+      {
+        "host": "updates.lab.example",
+        "id.orig_h": "10.20.0.15",
+        "id.orig_p": 51023,
+        "id.resp_h": "10.20.0.80",
+        "id.resp_p": 443,
+        "method": "POST",
+        "referrer": "-",
+        "request_body_len": 512,
+        "response_body_len": 128,
+        "status_code": 200,
+        "status_msg": "OK",
+        "tags": [],
+        "ts": "2026-11-16T09:02:14.000000Z",
+        "uid": "H1",
+        "uri": "/gate.php",
+        "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"
+      },
+      {
+        "host": "updates.lab.example",
+        "id.orig_h": "10.20.0.44",
+        "id.orig_p": 51030,
+        "id.resp_h": "10.20.0.80",
+        "id.resp_p": 443,
+        "method": "GET",
+        "referrer": "-",
+        "request_body_len": 0,
+        "response_body_len": 2,
+        "status_code": 200,
+        "status_msg": "OK",
+        "tags": [],
+        "ts": "2026-11-16T09:03:10.000000Z",
+        "uid": "H2",
+        "uri": "/health",
+        "user_agent": "curl/8.5.0"
+      }
+    ],
+    "/suricata/eve": {
+      "endpoint": "/suricata/eve",
+      "lab_id": "soc-2-1-network-detection-suricata",
+      "marker": "flow:established",
+      "objective": "Write a targeted Suricata rule with a benign near-match test and triage an alert.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "flow:established",
+          "observation": "Beacon has fixed 60s interval and static URI",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule `flow:established,to_server",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "content:\"/sync/v2\"",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "...` with threshold",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "benign update has different UA.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/suricata/rules": {
+      "endpoint": "/suricata/rules",
+      "lab_id": "soc-2-1-network-detection-suricata",
+      "marker": "flow:established",
+      "objective": "Write a targeted Suricata rule with a benign near-match test and triage an alert.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "flow:established",
+          "observation": "Beacon has fixed 60s interval and static URI",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule `flow:established,to_server",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "content:\"/sync/v2\"",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "...` with threshold",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "benign update has different UA.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/sync/v2": {
+      "endpoint": "/sync/v2",
+      "lab_id": "soc-2-1-network-detection-suricata",
+      "marker": "flow:established",
+      "objective": "Write a targeted Suricata rule with a benign near-match test and triage an alert.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "flow:established",
+          "observation": "Beacon has fixed 60s interval and static URI",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "rule `flow:established,to_server",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "content:\"/sync/v2\"",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "...` with threshold",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-05",
+          "observation": "benign update has different UA.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`soc-sim:8080` (`/suricata/rules`, `/suricata/eve`, `/datasets/zeek-http.jsonl`).",
+  "lab_id": "soc-2-1-network-detection-suricata",
+  "objective": "Write a targeted Suricata rule with a benign near-match test and triage an alert.",
+  "proof": "flow:established",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "flow:established",
+      "observation": "Beacon has fixed 60s interval and static URI",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "rule `flow:established,to_server",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "content:\"/sync/v2\"",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "...` with threshold",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-05",
+      "observation": "benign update has different UA.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what telemetry supports the decision?",
+    "what is the disposition?",
+    "how would you detect recurrence?"
+  ],
+  "scenario": "Use a synthetic Suricata rule and capture to distinguish a periodic C2 beacon from normal scheduled updates, write a rule, and record a disposition.",
+  "tasks": "(1) Baseline beacon interval and user agent; (2) Write a rule matching the beacon and not the benign update; (3) Explain false positives; (4) Record disposition and severity.",
+  "title": "Network Detection with Suricata"
+}

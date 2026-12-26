@@ -1,0 +1,116 @@
+{
+  "defensive_takeaway": "Configuration management is privileged automation; lint it, vault its secrets, and keep it idempotent and reviewable.",
+  "endpoints": {
+    "/ansible/apply": {
+      "endpoint": "/ansible/apply",
+      "lab_id": "platform-5-1-ansible-configuration-management",
+      "marker": "ansible.builtin.user",
+      "objective": "Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ansible.builtin.user",
+          "observation": "`user: password={{ db_pass }}` with `no_log: false` and `shell: echo {{ input }}`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix `no_log: true`, use `ansible.builtin.user` with vault variable, replace shell with `command`/argument list.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ansible/lint": {
+      "endpoint": "/ansible/lint",
+      "lab_id": "platform-5-1-ansible-configuration-management",
+      "marker": "ansible.builtin.user",
+      "objective": "Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ansible.builtin.user",
+          "observation": "`user: password={{ db_pass }}` with `no_log: false` and `shell: echo {{ input }}`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix `no_log: true`, use `ansible.builtin.user` with vault variable, replace shell with `command`/argument list.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/ansible/playbooks": {
+      "endpoint": "/ansible/playbooks",
+      "lab_id": "platform-5-1-ansible-configuration-management",
+      "marker": "ansible.builtin.user",
+      "objective": "Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ansible.builtin.user",
+          "observation": "`user: password={{ db_pass }}` with `no_log: false` and `shell: echo {{ input }}`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix `no_log: true`, use `ansible.builtin.user` with vault variable, replace shell with `command`/argument list.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/argument": {
+      "endpoint": "/argument",
+      "lab_id": "platform-5-1-ansible-configuration-management",
+      "marker": "ansible.builtin.user",
+      "objective": "Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "ansible.builtin.user",
+          "observation": "`user: password={{ db_pass }}` with `no_log: false` and `shell: echo {{ input }}`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "fix `no_log: true`, use `ansible.builtin.user` with vault variable, replace shell with `command`/argument list.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/ansible/playbooks`, `/ansible/lint`, `/ansible/apply`).",
+  "lab_id": "platform-5-1-ansible-configuration-management",
+  "objective": "Apply secure configuration management: least privilege, no logged secrets, validated changes, and vault/secret handling.",
+  "proof": "ansible.builtin.user",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "ansible.builtin.user",
+      "observation": "`user: password={{ db_pass }}` with `no_log: false` and `shell: echo {{ input }}`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "fix `no_log: true`, use `ansible.builtin.user` with vault variable, replace shell with `command`/argument list.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A playbook fixture sets `no_log: false` around a password task, uses `shell` with untrusted input, and leaves SSH password auth enabled. Find each issue, fix the playbook, and validate with a dry-run check.",
+  "tasks": "(1) Lint and read playbook; (2) Identify secret logging and injection risk; (3) Fix with `no_log: true`, argument-safe modules, vault reference; (4) Validate dry run.",
+  "title": "Ansible and Configuration Management"
+}

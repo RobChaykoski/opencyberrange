@@ -1,0 +1,74 @@
+{
+  "defensive_takeaway": "Cloud metadata is a credential endpoint; block it from workloads unless required and policy-test every egress exception.",
+  "endpoints": {
+    "/calico/policies": {
+      "endpoint": "/calico/policies",
+      "lab_id": "platform-7-1-calico-network-policy",
+      "marker": "169.254.169.254",
+      "objective": "Write Calico network policy, test egress controls, and explain CNI policy differences without running two CNIs at once.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "169.254.169.254",
+          "observation": "GlobalNetworkPolicy with order low, selector all pods, egress deny `169.254.169.254/32`, allow DNS 53 and app CIDR",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "note Calico and Cilium are alternatives, not a stack.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/calico/simulate": {
+      "endpoint": "/calico/simulate",
+      "lab_id": "platform-7-1-calico-network-policy",
+      "marker": "169.254.169.254",
+      "objective": "Write Calico network policy, test egress controls, and explain CNI policy differences without running two CNIs at once.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "169.254.169.254",
+          "observation": "GlobalNetworkPolicy with order low, selector all pods, egress deny `169.254.169.254/32`, allow DNS 53 and app CIDR",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "note Calico and Cilium are alternatives, not a stack.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`platform-sim:8080` (`/calico/policies`, `/calico/simulate`).",
+  "lab_id": "platform-7-1-calico-network-policy",
+  "objective": "Write Calico network policy, test egress controls, and explain CNI policy differences without running two CNIs at once.",
+  "proof": "169.254.169.254",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "169.254.169.254",
+      "observation": "GlobalNetworkPolicy with order low, selector all pods, egress deny `169.254.169.254/32`, allow DNS 53 and app CIDR",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "note Calico and Cilium are alternatives, not a stack.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which boundary or configuration failed?",
+    "what evidence proves it?",
+    "how is the fix verified?"
+  ],
+  "scenario": "A mock Calico policy simulator exposes a pod that can reach the cloud metadata IP. Write a GlobalNetworkPolicy that denies egress to the metadata address while allowing DNS and application egress, and compare Calico policy semantics with Cilium.",
+  "tasks": "(1) Simulate current allowed flows; (2) Write deny-metadata + allow-DNS/app policy with proper selector; (3) Simulate attack flow returns denied; (4) Compare Calico vs Cilium model in one paragraph.",
+  "title": "Calico Network Policy and eBPF"
+}

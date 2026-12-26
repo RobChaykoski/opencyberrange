@@ -57,15 +57,31 @@ def fmt_duration(minutes: int) -> str:
     return f"{minutes}m"
 
 
+_LAB_COUNTS: dict[str, int] | None = None
+
+
+def _lab_counts() -> dict[str, int]:
+    """Count workbook-mapped labs by chapter directory in one tree scan."""
+    global _LAB_COUNTS
+    if _LAB_COUNTS is not None:
+        return _LAB_COUNTS
+    counts: dict[str, int] = {}
+    for lab_yaml in (ROOT / "platform" / "labs").rglob("lab.yaml"):
+        try:
+            data = yaml.safe_load(lab_yaml.read_text(encoding="utf-8")) or {}
+        except (OSError, yaml.YAMLError):
+            continue
+        workbook = str(data.get("workbook") or "")
+        for part in workbook.replace("\\", "/").split("/"):
+            if part:
+                counts[part] = counts.get(part, 0) + 1
+    _LAB_COUNTS = counts
+    return counts
+
+
 def chapter_lab_count(directory: str) -> int:
     """Count labs whose workbook path names this chapter directory."""
-    count = 0
-    for lab_yaml in (ROOT / "platform" / "labs").rglob("lab.yaml"):
-        data = yaml.safe_load(lab_yaml.read_text(encoding="utf-8")) or {}
-        workbook = str(data.get("workbook") or "")
-        if f"/{directory}/" in workbook:
-            count += 1
-    return count
+    return _lab_counts().get(directory, 0)
 
 
 def track_totals(track: dict) -> tuple[int, int]:

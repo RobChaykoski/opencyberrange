@@ -503,7 +503,17 @@ def get_track_directory_name(track_slug: str) -> str:
         "network": "Network",
         "malware": "Malware",
         "osint": "OSINT",
-        "beginning-cybersecurity": "Beginning Cybersecurity"
+        "ot": "OT",
+        "forensics": "Forensics",
+        "identity": "Identity",
+        "detection": "Detection",
+        "ntn": "Space",
+        "cyber-physical": "Cyber-Physical",
+        "vm": "Vulnerability Management",
+        "soc": "Security Operations",
+        "platform": "Platform Engineering",
+        "neteng": "Network Engineering",
+        "beginning-cybersecurity": "Beginning Cybersecurity",
     }
     return track_name_map.get(track_slug, track_slug.capitalize())
 

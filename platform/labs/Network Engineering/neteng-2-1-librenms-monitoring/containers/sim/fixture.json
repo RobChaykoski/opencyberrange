@@ -1,0 +1,119 @@
+{
+  "defensive_takeaway": "Monitoring is detection for infrastructure; tune thresholds to operational history and run SNMPv3 with least-privilege ACLs.",
+  "endpoints": {
+    "/librenms/alerts": {
+      "endpoint": "/librenms/alerts",
+      "lab_id": "neteng-2-1-librenms-monitoring",
+      "marker": "SNMPv3",
+      "objective": "Interpret SNMP polling data, tune an alert, and secure the polling path.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "SNMPv3",
+          "observation": "Uplink `Gi0/24` flaps 6 times in 10 min while threshold requires 10",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "set window 10m threshold 4",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "SNMPv3 authPriv + management ACL.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/librenms/device/sw-core": {
+      "endpoint": "/librenms/device/sw-core",
+      "lab_id": "neteng-2-1-librenms-monitoring",
+      "marker": "SNMPv3",
+      "objective": "Interpret SNMP polling data, tune an alert, and secure the polling path.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "SNMPv3",
+          "observation": "Uplink `Gi0/24` flaps 6 times in 10 min while threshold requires 10",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "set window 10m threshold 4",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "SNMPv3 authPriv + management ACL.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/librenms/rules": {
+      "endpoint": "/librenms/rules",
+      "lab_id": "neteng-2-1-librenms-monitoring",
+      "marker": "SNMPv3",
+      "objective": "Interpret SNMP polling data, tune an alert, and secure the polling path.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "SNMPv3",
+          "observation": "Uplink `Gi0/24` flaps 6 times in 10 min while threshold requires 10",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "set window 10m threshold 4",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "SNMPv3 authPriv + management ACL.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`net-sim:8080` (`/librenms/device/sw-core`, `/librenms/alerts`, `/librenms/rules`).",
+  "lab_id": "neteng-2-1-librenms-monitoring",
+  "objective": "Interpret SNMP polling data, tune an alert, and secure the polling path.",
+  "proof": "SNMPv3",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "SNMPv3",
+      "observation": "Uplink `Gi0/24` flaps 6 times in 10 min while threshold requires 10",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "set window 10m threshold 4",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "SNMPv3 authPriv + management ACL.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "what is the intended network path?",
+    "what evidence proves the gap?",
+    "what does the fix leave open?"
+  ],
+  "scenario": "A mock LibreNMS poller shows interface counters and alerts. One uplink is flapping below the configured alert threshold. Adjust the rule, verify the alert fires, and document the SNMP polling security note (SNMPv3, ACL).",
+  "tasks": "(1) Read counters/events; (2) Find the flap; (3) Adjust threshold and verify alert; (4) Write SNMPv3/ACL recommendation.",
+  "title": "Monitoring with LibreNMS"
+}

@@ -1,0 +1,65 @@
+{
+  "defensive_takeaway": "A signature says \"something matched\"; a triage decision needs asset criticality, actor identity, and endpoint/network corroboration. Record the disposition even when you close an alert.",
+  "endpoints": {
+    "/api/evidence": {
+      "endpoint": "/api/evidence",
+      "lab_id": "detection-2-3-suricata-alert-triage",
+      "marker": "10.20.3.44",
+      "objective": "Separate a true positive from a noisy signature using context, map an alert to its underlying flow and host evidence, and record disposition, severity, and escalation decision.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "10.20.3.44",
+          "observation": "The encoded POST alert is the true positive and maps to PowerShell on `10.20.3.44`",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "the scan alert is from the authorised scanner `10.20.9.5` and is a benign authorised scan once ticket `SCAN-221` is cited",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "the policy notice is informational.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`sensor:8080` serves `suricata-eve.jsonl`, `zeek-http.jsonl`, and `sysmon.jsonl`.",
+  "lab_id": "detection-2-3-suricata-alert-triage",
+  "objective": "Separate a true positive from a noisy signature using context, map an alert to its underlying flow and host evidence, and record disposition, severity, and escalation decision.",
+  "proof": "10.20.3.44",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "10.20.3.44",
+      "observation": "The encoded POST alert is the true positive and maps to PowerShell on `10.20.3.44`",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "the scan alert is from the authorised scanner `10.20.9.5` and is a benign authorised scan once ticket `SCAN-221` is cited",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "the policy notice is informational.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which alert is the strongest true positive?",
+    "what benign explanation could clear the scan alert?",
+    "what detection content would reduce noise?"
+  ],
+  "scenario": "The SOC queue has three Suricata alerts for the same window: an HTTP encoded POST, a broad port scan signature, and a policy notice. Triage each using flow context and endpoint evidence.",
+  "tasks": "1. Parse `eve.json` `event_type: alert` entries; list signature, severity, src/dst, and timestamp.\n2. Match the HTTP encoded POST alert to the `zeek-http.jsonl` session and a host process.\n3. Classify the port-scan signature as true positive, noisy false positive, or test traffic with reasons.\n4. Complete a triage ticket: disposition, severity, owner, escalation yes/no, and next evidence.",
+  "title": "Suricata Alert Triage"
+}

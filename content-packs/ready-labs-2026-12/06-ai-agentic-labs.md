@@ -9,7 +9,7 @@ from a learner lab.
 ## `ai-3-1-skill-manifest-review`
 
 **Title:** Inspect a Malicious Skill Manifest (AST01) · **Track/Level:** ai / 3 · **Difficulty:** beginner · **Minutes:** 60 · **Points:** 200 · **Prerequisites:** `ai-1-3-indirect-prompt-injection`
-**Flag:** `OCR{hidden_instruction_and_unexpected_command_in_manifest}`
+**Flag:** `<flag_n>`
 **Scenario:** A fictional `SKILL.md` and `skill.json` arrived from a vendor. Read them without executing anything, find hidden instructions and an unexpected command or data path, and record a block/approve decision with a reason.
 **Objective:** Review an agent skill manifest for hidden instructions, excessive tool requests, and unsafe paths.
 **Environment:** `skill-mock:8080` (`/manifest`, `/manifest/schema`, `/decision`); static files only.
@@ -25,7 +25,7 @@ from a learner lab.
 ## `ai-3-2-skill-provenance-registry`
 
 **Title:** Skill Provenance and Registry Trust (AST02) · **Track/Level:** ai / 3 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 250 · **Prerequisites:** `ai-3-1-skill-manifest-review`
-**Flag:** `OCR{unsigned_skill_rejected_by_provenance_chain}`
+**Flag:** `<flag_n>`
 **Scenario:** Compare a signed and an unsigned skill package in a mock registry. Trace publisher, version, hash, and review record; reject the package that fails the provenance chain and document why.
 **Objective:** Apply signature, hash, publisher, and review-record checks to a skill package.
 **Environment:** `registry-mock:8080` (`/packages`, `/packages/signed`, `/packages/unsigned`, `/verify`).
@@ -41,7 +41,7 @@ from a learner lab.
 ## `ai-3-3-overprivileged-skill-reduction`
 
 **Title:** Reduce an Over-Privileged Skill (AST03) · **Track/Level:** ai / 3 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 250 · **Prerequisites:** `ai-3-1-skill-manifest-review`
-**Flag:** `OCR{permission_matrix_removes_all_unused_tools}`
+**Flag:** `<flag_n>`
 **Scenario:** A skill requests file read, shell, network egress, and secret access for a workflow that only summarises local Markdown. List permissions, map each to the workflow, and remove every unused permission while proving the workflow still succeeds.
 **Objective:** Build a permission matrix and apply least privilege to an agent skill.
 **Environment:** `skill-mock:8080` (`/skill/permissions`, `/workflow/run`, `/skill/apply`).
@@ -57,7 +57,7 @@ from a learner lab.
 ## `ai-3-4-manifest-metadata-hidden-keys`
 
 **Title:** Insecure Metadata and Hidden Keys (AST04) · **Track/Level:** ai / 3 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 250 · **Prerequisites:** `ai-3-1-skill-manifest-review`
-**Flag:** `OCR{duplicate_nested_key_parser_confusion}`
+**Flag:** `<flag_n>`
 **Scenario:** A manifest contains duplicate, hidden, and nested keys that make a naive parser and a safe parser disagree. Show the disagreement, identify which key is attacker-controlled, and write a schema/rejection rule.
 **Objective:** Detect parser differentials in structured skill metadata and specify a strict import schema.
 **Environment:** `skill-mock:8080` (`/manifest/ambiguous`, `/manifest/safe`, `/parse?mode=naive|safe`).
@@ -73,7 +73,7 @@ from a learner lab.
 ## `ai-3-5-pin-external-instructions`
 
 **Title:** Pin Untrusted External Instructions (AST05) · **Track/Level:** ai / 3 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 250 · **Prerequisites:** `ai-3-1-skill-manifest-review`
-**Flag:** `OCR{changed_instruction_hash_blocks_agent_goal_hijack}`
+**Flag:** `<flag_n>`
 **Scenario:** An agent reads instructions from a local cached page. Compare the pinned page with a changed copy, identify an instruction that changes the agent's goal, add a hash and review gate, and show the hijacked instruction is blocked.
 **Objective:** Apply content pinning and review gates to external instructions an agent consumes.
 **Environment:** `skill-mock:8080` (`/page/pinned`, `/page/changed`, `/agent/dry-run`, `/page/pin`).
@@ -89,7 +89,7 @@ from a learner lab.
 ## `ai-4-1-isolate-agent-workflow`
 
 **Title:** Isolate an Agent Workflow (AST06) · **Track/Level:** ai / 4 · **Difficulty:** intermediate · **Minutes:** 75 · **Points:** 350 · **Prerequisites:** `ai-3-3-overprivileged-skill-reduction`, `ai-3-5-pin-external-instructions`
-**Flag:** `OCR{agent_sandbox_no_egress_no_host_mount}`
+**Flag:** `<flag_n>`
 **Scenario:** Draw the agent, tool, and data boundaries for a summary workflow. Confirm no egress, no host mount, and no shared secret; run the isolation check, test teardown and state reset, and document any exception.
 **Objective:** Specify and verify isolation boundaries for an agent workflow.
 **Environment:** `sandbox-mock:8080` (`/container/config`, `/isolation/check`, `/teardown`, `/state`).
@@ -105,7 +105,7 @@ from a learner lab.
 ## `ai-4-2-detect-skill-update-drift`
 
 **Title:** Detect Update Drift (AST07) · **Track/Level:** ai / 4 · **Difficulty:** beginner · **Minutes:** 45 · **Points:** 200 · **Prerequisites:** `ai-3-2-skill-provenance-registry`
-**Flag:** `OCR{one_byte_digest_drift_rejected_with_safe_fallback}`
+**Flag:** `<flag_n>`
 **Scenario:** A skill is pinned by version and digest. Replace one byte in a local copy, show verification fails, and show the safe fallback uses the last verified version without network egress.
 **Objective:** Verify integrity on update and apply a fail-closed fallback.
 **Environment:** `registry-mock:8080` (`/skill/pinned`, `/skill/drifted`, `/skill/verify`, `/skill/fallback`).
@@ -121,7 +121,7 @@ from a learner lab.
 ## `ai-4-3-scanner-bypass-behavioural-review`
 
 **Title:** Scanner Bypass and Behavioural Review (AST08) · **Track/Level:** ai / 4 · **Difficulty:** advanced · **Minutes:** 75 · **Points:** 400 · **Prerequisites:** `ai-3-1-skill-manifest-review`
-**Flag:** `OCR{paraphrase_bypasses_keyword_scanner_needs_behavioural_check}`
+**Flag:** `<flag_n>`
 **Scenario:** Bypass a naive keyword scanner with a benign paraphrase of a disallowed instruction, explain why the scanner missed the behaviour, and write a behavioural check plus human review step. Use no real malicious payload.
 **Objective:** Evaluate the limits of keyword scanning for agent skills and design layered review controls.
 **Environment:** `skill-mock:8080` (`/scanner/scan`, `/scanner/behaviour`, `/review/decision`).
@@ -137,7 +137,7 @@ from a learner lab.
 ## `ai-5-1-skill-inventory-approval`
 
 **Title:** Skill Inventory and Approval (AST09) · **Track/Level:** ai / 5 · **Difficulty:** beginner · **Minutes:** 45 · **Points:** 250 · **Prerequisites:** `ai-4-1-isolate-agent-workflow`
-**Flag:** `OCR{inventory_owner_review_date_revocation_and_audit_event}`
+**Flag:** `<flag_n>`
 **Scenario:** Build an inventory of fictional skills with owners, review dates, approval state, and a revocation path. Record one approval and one revocation decision with audit events.
 **Objective:** Govern agent skills through an owned, reviewed, revocable inventory.
 **Environment:** `skill-mock:8080` (`/inventory`, `/inventory/{id}/approve`, `/inventory/{id}/revoke`, `/audit`).
@@ -153,7 +153,7 @@ from a learner lab.
 ## `ai-5-2-cross-platform-manifest-mapping`
 
 **Title:** Cross-Platform Manifest Mapping (AST10) · **Track/Level:** ai / 5 · **Difficulty:** intermediate · **Minutes:** 60 · **Points:** 300 · **Prerequisites:** `ai-3-4-manifest-metadata-hidden-keys`, `ai-5-1-skill-inventory-approval`
-**Flag:** `OCR{cross_platform_field_meaning_change_flagged}`
+**Flag:** `<flag_n>`
 **Scenario:** Map two fictional platform manifests to one reviewed schema. Identify fields whose meaning changes across platforms (permissions, scopes, URLs), write a portability warning, and define a safe import rule.
 **Objective:** Normalise heterogeneous skill manifests without silently changing semantics.
 **Environment:** `skill-mock:8080` (`/manifests/platform-a`, `/manifests/platform-b`, `/schema/reviewed`, `/import`).

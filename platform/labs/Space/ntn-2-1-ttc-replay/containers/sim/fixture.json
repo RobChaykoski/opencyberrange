@@ -1,0 +1,176 @@
+{
+  "defensive_takeaway": "Authentication alone does not prevent replay. Bind commands to a unique nonce and a short validity window, keep a replay cache at the receiver, and monitor duplicate command IDs as an alert, not just a rejection.",
+  "endpoints": {
+    "/capture": {
+      "endpoint": "/capture",
+      "lab_id": "ntn-2-1-ttc-replay",
+      "marker": "0042",
+      "objective": "Demonstrate an accepted replayed command, explain nonce and validity-window controls, and state what each control does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0042",
+          "observation": "Both packets carry sequence `0042` with no nonce and an identical HMAC-free header",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/commands/log` shows two `accepted` entries 38 seconds apart",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "A nonce cache keyed by command id with a bounded timestamp window blocks the second",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "expiry/clock skew requires a grace window and audit alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/command": {
+      "endpoint": "/command",
+      "lab_id": "ntn-2-1-ttc-replay",
+      "marker": "0042",
+      "objective": "Demonstrate an accepted replayed command, explain nonce and validity-window controls, and state what each control does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0042",
+          "observation": "Both packets carry sequence `0042` with no nonce and an identical HMAC-free header",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/commands/log` shows two `accepted` entries 38 seconds apart",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "A nonce cache keyed by command id with a bounded timestamp window blocks the second",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "expiry/clock skew requires a grace window and audit alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/commands/log": {
+      "endpoint": "/commands/log",
+      "lab_id": "ntn-2-1-ttc-replay",
+      "marker": "0042",
+      "objective": "Demonstrate an accepted replayed command, explain nonce and validity-window controls, and state what each control does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0042",
+          "observation": "Both packets carry sequence `0042` with no nonce and an identical HMAC-free header",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/commands/log` shows two `accepted` entries 38 seconds apart",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "A nonce cache keyed by command id with a bounded timestamp window blocks the second",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "expiry/clock skew requires a grace window and audit alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    },
+    "/telemetry": {
+      "endpoint": "/telemetry",
+      "lab_id": "ntn-2-1-ttc-replay",
+      "marker": "0042",
+      "objective": "Demonstrate an accepted replayed command, explain nonce and validity-window controls, and state what each control does not cover.",
+      "records": [
+        {
+          "confidence": "provisional",
+          "id": "ev-01",
+          "marker": "0042",
+          "observation": "Both packets carry sequence `0042` with no nonce and an identical HMAC-free header",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-02",
+          "observation": "`/commands/log` shows two `accepted` entries 38 seconds apart",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-03",
+          "observation": "A nonce cache keyed by command id with a bounded timestamp window blocks the second",
+          "source": "synthetic-case-fixture"
+        },
+        {
+          "confidence": "provisional",
+          "id": "ev-04",
+          "observation": "expiry/clock skew requires a grace window and audit alert.",
+          "source": "synthetic-case-fixture"
+        }
+      ]
+    }
+  },
+  "environment": "`bus:8080` (`/telemetry`, `/commands/log`, `/command`), `ground:8080` (`/capture` with synthetic TT&C packets and ground station clock).",
+  "lab_id": "ntn-2-1-ttc-replay",
+  "objective": "Demonstrate an accepted replayed command, explain nonce and validity-window controls, and state what each control does not cover.",
+  "proof": "0042",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "0042",
+      "observation": "Both packets carry sequence `0042` with no nonce and an identical HMAC-free header",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "observation": "`/commands/log` shows two `accepted` entries 38 seconds apart",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "observation": "A nonce cache keyed by command id with a bounded timestamp window blocks the second",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-04",
+      "observation": "expiry/clock skew requires a grace window and audit alert.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "which field would have stopped the replay?",
+    "what happens if the ground clock jumps?",
+    "which log proves the second acceptance?"
+  ],
+  "scenario": "A ground-station operator sent one legitimate mode change. Telemetry shows the bus applied the change twice. You have the command capture and the bus command log; prove the replay and design a nonce/window control, including its failure modes.",
+  "tasks": "1. Decode the two identical command packets and identify the missing sequence/nonce field.\n2. Show that both commands were accepted and correlate the second with a telemetry state change.\n3. Propose a nonce + timestamp window scheme; state clock-drift and replay-cache limits.\n4. Submit the replay interval and control design.",
+  "title": "TT&C Replay \u2014 One Command Accepted Twice"
+}

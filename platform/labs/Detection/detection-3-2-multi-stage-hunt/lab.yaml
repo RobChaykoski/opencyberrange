@@ -1,0 +1,135 @@
+title: Capstone — Multi-Stage Intrusion Hunt
+category: forensics
+difficulty: advanced
+estimated_time: 240
+prerequisites:
+- detection-1-1-windows-event-triage
+- detection-1-2-sysmon-process-tree
+- detection-2-1-sigma-rule-authoring
+- detection-2-2-zeek-dns-tunnel
+- detection-2-3-suricata-alert-triage
+- detection-3-1-kql-hunt
+# By completion learners will be able to:
+learning_outcomes:
+- Correlate Windows, Sysmon, Zeek, Suricata.
+- SIEM evidence into one timeline; write a detection rule and an incident note with containment and recovery recommendations.
+- Analyse the synthetic evidence for Capstone and record what supports each conclusion.
+- Document one observation, one interpretation, and a confidence level from the investigation.
+- Recommend the defensive control that addresses the weakness and state what it leaves open.
+mapped_skills:
+- incident_forensics
+- network_systems
+assessment_criteria:
+- Submit the correct flag.
+- Pass every automated test step in the lab manifest.
+- Write an analyst finding that answers the report questions and supports each conclusion with evidence.
+- 'Submit the required evidence: query result, detection rule, triage note, artifact.'
+learning_concepts:
+- Capstone
+- incident note template
+- timeline table
+- 5-question capstone concept check (not a multiple-choice grade)
+competency_tags:
+- th-001
+- th-005
+- ir-001
+- ir-003
+- detection.3.2.multi.stage.hunt
+defensive_skills:
+- a_hunt_is_judged_by_the_decision_it_supports_and_the_evidence_it_can_defend_not_
+- containment_without_scope_and_recovery_criteria_is_guesswork
+- apply_least_privilege
+- verify_the_control_behaviour
+analyst_finding_required: true
+evidence_required:
+- query_result
+- detection_rule
+- triage_note
+- artifact
+report_questions:
+- what evidence would change your conclusion?
+- what did you choose not to collect and why?
+- which containment could disrupt the business?
+mitre_attack:
+- tactic: Execution
+  technique: T1059.001
+  technique_name: PowerShell
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Capstone.
+- tactic: Command And Control
+  technique: T1071.004
+  technique_name: DNS
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Capstone.
+- tactic: Credential Access
+  technique: T1003.001
+  technique_name: LSASS Memory
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Capstone.
+- tactic: Exfiltration
+  technique: T1048.003
+  technique_name: Exfiltration Over Unencrypted Non-C2 Protocol
+  detection: Monitor for this behaviour and validate the control using the synthetic evidence in Capstone.
+workbook: wiki/range/detection/CH_DET07_Multi_Stage_Intrusion_Hunt/01_Multi_Stage_Intrusion_Hunt/
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2026-12-26'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{full_kill_chain_timeline_and_containment_note}
+description: Trailline's SOC has one week of synthetic telemetry across Windows Security, Sysmon, Zeek, Suricata, and OpenSearch after a suspected intrusion. Build a hypothesis, select the minimum telemetry, and produce one timeline, a detection rule, and an incident note for the response lead.
+visibility: public
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+- curl
+- python3
+scenario: Trailline's SOC has one week of synthetic telemetry across Windows Security, Sysmon, Zeek, Suricata, and OpenSearch after a suspected intrusion. Build a hypothesis, select the minimum telemetry, and produce one timeline, a detection rule, and an incident note for the response lead.
+troubleshooting: If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape.
+defensive_takeaways: A hunt is judged by the decision it supports and the evidence it can defend, not by how many alerts it reads. Containment without scope and recovery criteria is guesswork.
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2026-12-26'
+hostnames:
+- ip_offset: '60'
+  hostname: sim
+  description: Synthetic offline lab simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: Lab simulator
+    type: sensor
+    ip_offset: '60'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Start at the earliest DNS or authentication anomaly, not the loudest alert
+  unlock_after_minutes: 20
+- text: The timeline must show timestamps in UTC and cite `source:event_id`
+  unlock_after_minutes: 60
+- text: Do not include every event — justify why the chosen minimum telemetry answers the question.
+  unlock_after_minutes: 120
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='detection-3-2-multi-stage-hunt' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Primary evidence endpoint returns synthetic records
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/datasets/',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'detection-1-2' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'detection-1-2'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=detection-1-2',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20

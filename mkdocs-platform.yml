@@ -1,0 +1,97 @@
+site_name: "SWOCTS Cyber Range - Platform Engineering"
+site_description: "Containers, Kubernetes, CI/CD, IaC, and service networking"
+site_url: ""
+docs_dir: Workbook
+site_dir: _site_platform
+copyright: 'SWOCTS Cyber Range | Powered by <a class="ocr-powered" href="https://github.com/RobChaykoski/opencyberrange">OpenCyberRange</a>'
+
+theme:
+  name: material
+  # No Google Fonts request: the wiki CSP only allows self-hosted scripts.
+  font: false
+  logo: assets/swocts-cyber-range-mark.png
+  favicon: assets/favicon.png
+  palette:
+    - scheme: slate
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+    - scheme: default
+      primary: deep purple
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list
+  - md_in_html
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+extra_css:
+  - stylesheets/extra.css?v=5
+
+extra_javascript:
+  - javascripts/mermaid.min.js?v=1
+  - javascripts/embed-mode.js?v=1
+  - javascripts/mermaid-fix.js?v=4
+  - javascripts/pdf-export.js?v=3
+
+nav:
+  - Home: index.md
+  - "Curriculum map": CURRICULUM.md
+  - Terminology: TERMINOLOGY.md
+  - Frameworks: FRAMEWORKS.md
+  - "PLAT01: Docker and Container Security":
+    - Introduction: CH_PLAT01_Docker_Containers/00_Introduction.md
+    - "Docker and Container Security": CH_PLAT01_Docker_Containers/01_Docker_and_Container_Security.md
+  - "PLAT02: Kubernetes Fundamentals and Hardening":
+    - Introduction: CH_PLAT02_Kubernetes_Hardening/00_Introduction.md
+    - "Kubernetes Fundamentals and Hardening": CH_PLAT02_Kubernetes_Hardening/01_Kubernetes_Hardening.md
+  - "PLAT03: CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check":
+    - Introduction: CH_PLAT03_GitHub_Actions_CI/00_Introduction.md
+    - "CI/CD with GitHub Actions, GitLab, SonarQube, and Dependency-Check": CH_PLAT03_GitHub_Actions_CI/01_CI_CD_Pipeline_Security.md
+  - "PLAT04: Terraform and Infrastructure as Code":
+    - Introduction: CH_PLAT04_Terraform_IaC/00_Introduction.md
+    - "Terraform and Infrastructure as Code": CH_PLAT04_Terraform_IaC/01_Terraform_and_IaC_Security.md
+  - "PLAT05: Ansible and Configuration Management":
+    - Introduction: CH_PLAT05_Ansible_Configuration/00_Introduction.md
+    - "Ansible and Configuration Management": CH_PLAT05_Ansible_Configuration/01_Ansible_and_Configuration_Management.md
+  - "PLAT06: Cilium eBPF Networking, Security, and Hubble":
+    - Introduction: CH_PLAT06_Cilium_eBPF/00_Introduction.md
+    - "Cilium eBPF Networking, Security, and Hubble": CH_PLAT06_Cilium_eBPF/01_Cilium_eBPF_and_Hubble.md
+  - "PLAT07: Calico Network Policy and eBPF":
+    - Introduction: CH_PLAT07_Calico_Policy/00_Introduction.md
+    - "Calico Network Policy and eBPF": CH_PLAT07_Calico_Policy/01_Calico_Network_Policy.md
+  - "PLAT08: Istio Service Mesh":
+    - Introduction: CH_PLAT08_Istio_Service_Mesh/00_Introduction.md
+    - "Istio Service Mesh \u2014 mTLS, Authorization, and Traffic Shift": CH_PLAT08_Istio_Service_Mesh/01_Istio_Service_Mesh.md
+  - "PLAT09: Platform Engineering Capstone":
+    - Introduction: CH_PLAT09_Platform_Capstone/00_Introduction.md
+    - "Platform Engineering Capstone \u2014 Secure Delivery Pipeline": CH_PLAT09_Platform_Capstone/01_Platform_Engineering_Capstone.md
