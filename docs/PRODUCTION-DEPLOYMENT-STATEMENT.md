@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 25 December 2026
+**Statement date:** 26 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,27 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.92 deployment verification
+
+Production and development. Release 5.65.92 restarts already-active host timers
+after unit installation and makes the database-integrity state and evidence
+readable to the deploy-user host check, clearing the remaining failing
+post-install check on both hosts.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.92` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.92` on `66882af1` |
+| Rollback | `pre-v5.65.92` backend and frontend images on production |
+| Tests | CI 4/4 jobs, Quality checks, CodeQL, Trivy, Image scan, Scorecard, Security delta review, Publish release, and Publish documentation all passed on `66882af1`; release preflight passed with all 7 triggered gates green; targeted host-unit tests 21 passed and full local backend suite 1,023 passed / 679 skipped (DB-backed); docs links (1,484 files) and OpenAPI export checks passed; Release 6 coverage READY |
+| Supply chain | 997 files / 230 lab hashes; `5.65.92` signed lock and stable integrity manifest |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.92`; development: `DEPLOY_TAG=v5.65.92 bash scripts/deploy-updates.sh --platform`; both rebuilt 14 wiki sites and report `5.65.92` healthy. Production frontend was recreated with the rebuilt `ocr-frontend:latest` image (HTTPS 200, HTTP 301 to HTTPS) |
+| Host units | Updated platform and database-integrity units installed on both hosts; watchdog and database-integrity timers are active with next runs scheduled; deploy-user `check-db-integrity-host.sh` passes on both hosts. Development integrity evidence passes after replacing two synthetic demo accounts' plaintext password values with Argon2id hashes |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.92> |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 29 passed / 0 failed / 2 warnings. Runtime checks passed on both hosts |
 
 ## 5.65.91 deployment verification
 
