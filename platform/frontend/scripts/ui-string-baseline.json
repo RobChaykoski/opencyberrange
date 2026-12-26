@@ -1,5 +1,5 @@
 {
-  "total": 6014,
+  "total": 6015,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -64,7 +64,7 @@
     "src/components/NiceMappingPicker.vue": 6,
     "src/components/OpenBadgesPanel.vue": 16,
     "src/components/PeriodFilter.vue": 5,
-    "src/components/PortfolioPanel.vue": 38,
+    "src/components/PortfolioPanel.vue": 39,
     "src/components/PrebuildBanner.vue": 4,
     "src/components/PrivacyAcknowledgement.vue": 14,
     "src/components/PrivacyDataPanel.vue": 29,

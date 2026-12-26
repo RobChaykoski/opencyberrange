@@ -167,6 +167,9 @@ onMounted(async () => {
 }
 
 .target-role__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 600;

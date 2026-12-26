@@ -322,6 +322,9 @@ async function skip() {
   line-height: 1.45;
 }
 .discover__skip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   margin-top: 1.25rem;
   background: none;
   border: 0;

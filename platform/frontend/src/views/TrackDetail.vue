@@ -3670,6 +3670,9 @@ watch(timeRemaining, (val) => {
 }
 
 .knowledge-check-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   border: 0;
   background: transparent;
   color: var(--accent);

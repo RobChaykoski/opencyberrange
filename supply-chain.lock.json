@@ -1774,7 +1774,7 @@
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "8a5b23e9987e751f7f036a520edc43396839eb8924414cfbd0ad9d173a75a127"
+      "sha256": "76171d29be483a247185322f83eeef70925f9dd0586c56422ebfc7461a39d084"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -1966,7 +1966,7 @@
       "sha256": "699662ffebcad74a07afe57dfd92521ddec386316f49e4e1eae9bceccf55a2ef"
     },
     "platform/frontend/src/components/LearningAnalytics.vue": {
-      "sha256": "e9e600799a6febd20a06a596aeefed2f324163a1492495e7d9c07d02f4e79fdc"
+      "sha256": "402a42751ba407b267de53f8b90a486eae3b6d7e6fa6a774c66608570586312c"
     },
     "platform/frontend/src/components/LtiPlatformsPanel.vue": {
       "sha256": "f8d8f1811919d7d9af90f7fddf976fda3b4b94fb62dc8e84872b5a136b9c3dda"
@@ -1990,7 +1990,7 @@
       "sha256": "0289b7a14b8dfc3a4218c063bcdd73170677df1ece2c03b1410bab3fcf6e27c7"
     },
     "platform/frontend/src/components/PortfolioPanel.vue": {
-      "sha256": "f27b2fd7860eb9caab3d7296bbdb3e900635d0dc13e287759a6ce4741761a221"
+      "sha256": "290ba0b7d600f7ba7a251463bbb0608e66923d5b3f054b56ecf101bcfcfa61b7"
     },
     "platform/frontend/src/components/PrebuildBanner.vue": {
       "sha256": "254a0f58cb3e162c3f62372db90661b0e46663cca7d545f9e123d525973ef11d"
@@ -2059,7 +2059,7 @@
       "sha256": "695ed176beda2a6722697c384745b25f87b5739841ed2c0234b27beae6faebca"
     },
     "platform/frontend/src/components/TargetRoleSwitcher.vue": {
-      "sha256": "6a11731753aed098dbeae17793ea68b877ae3ac2b2ba7ccf7979f4879bf53d4f"
+      "sha256": "21ea37e3355df2ee91d0890d635da491f8783ada9959e175b95d6c389a918ce2"
     },
     "platform/frontend/src/components/ThreatMap.vue": {
       "sha256": "fcb5b3087dda0c51143410acccfd28e5ed16cebb8e1d7ef301300b0ffe22fb86"
@@ -2617,7 +2617,7 @@
       "sha256": "2bfb6ce6e147c2d9d10974a75a956d636abf050cad2b3325e6a6224ba0750496"
     },
     "platform/frontend/src/views/Discover.vue": {
-      "sha256": "aad5846949b17e6e599ec954e2f99dca28a657ea91ba567bbe571ec2ccb0d415"
+      "sha256": "01b3a94e6769b3abc23146f83afdb0d1edbefd30feba24c5c761df8814407018"
     },
     "platform/frontend/src/views/EvidenceReview.vue": {
       "sha256": "a8d4fcd3846c9238ff32677cb1b529b15e26263ed3f5b4a3bdb7c2fa03609c82"
@@ -2650,7 +2650,7 @@
       "sha256": "6803ea92b9f34092d302bcee3a22fab2dc1a2ffd2d7cb18175a37e0a456b657e"
     },
     "platform/frontend/src/views/Login.vue": {
-      "sha256": "6b1f7022e752630cc54fd6b958b6a5b040c6353feaa8db6ba547508cdbb8a0de"
+      "sha256": "795274906f12351d966cdf696b639b66e3665fd2c522f6c2252ee27514d584eb"
     },
     "platform/frontend/src/views/MyEvidence.vue": {
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"
@@ -2662,7 +2662,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "5592a00c1b3698bae91e3070fec9d3590973950a47fe6d6802ca097bf83008d0"
+      "sha256": "7536e927d141f5c416f289fa9d5c68dc0017ed10a04d433035847c06acfb946f"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
@@ -2704,7 +2704,7 @@
       "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "5d521350d16a9c4adaf2d8f1d5656a3ba7633c49fa00a3eb4e8e9325258ffc8b"
+      "sha256": "32d2f7fae13b6e15b0d27b4fe97267b05c323ff7040936942223fd69b274a17b"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "5711e5fbc4761c2e1dc0bef5809fa5c26817e556cb62f99e69c36254dd3eda66"

@@ -47,7 +47,16 @@
     </header>
 
     <p v-if="loading" class="portfolio-state">Loading your portfolio...</p>
-    <p v-else-if="error" class="portfolio-state portfolio-state--error" role="alert">{{ error }}</p>
+    <div v-else-if="error" class="portfolio-state portfolio-state--error">
+      <p role="alert">{{ error }}</p>
+      <router-link
+        v-if="consentBlocked"
+        :to="{ path: '/profile', query: { tab: 'security' } }"
+        class="btn btn--secondary btn--sm"
+      >
+        Open Privacy &amp; consent
+      </router-link>
+    </div>
 
     <template v-else-if="data">
       <p v-if="downloadMessage" :class="downloadError ? 'error-message' : 'success-message'">
@@ -444,15 +453,20 @@ function copyId() {
   if (data.value?.portfolio_id) copyText(data.value.portfolio_id)
 }
 
+const consentBlocked = ref(false)
+
 async function load() {
   loading.value = true
   error.value = ''
+  consentBlocked.value = false
   try {
     const { data: payload } = await axios.get('/profile/portfolio')
     data.value = payload
   } catch (e) {
+    const detail = e.response?.data?.detail || ''
+    consentBlocked.value = e.response?.status === 403 || /consent/i.test(detail)
     error.value =
-      e.response?.data?.detail ||
+      detail ||
       'Could not load the professional portfolio. The preview may not be enabled on this deployment.'
   } finally {
     loading.value = false
@@ -1123,5 +1137,9 @@ onMounted(load)
   .portfolio-skill__bar span {
     transition: none;
   }
+}
+
+.portfolio-state--error p {
+  margin: 0 0 0.5rem;
 }
 </style>

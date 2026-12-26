@@ -4490,7 +4490,10 @@ onUnmounted(() => {
 }
 
 .profile-hero__name-prompt {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
+  min-height: 24px;
   margin-top: 0.45rem;
   padding: 0;
   border: 0;
@@ -4700,6 +4703,9 @@ onUnmounted(() => {
 }
 
 .gps-card__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   border: 0;
   background: transparent;
   color: var(--accent-text);

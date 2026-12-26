@@ -587,6 +587,10 @@ onMounted(load)
 }
 
 .ai-prompt-card__copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
   flex-shrink: 0;
   padding: 0.1rem 0.4rem;
   border: 1px solid var(--border-color);

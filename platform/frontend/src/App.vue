@@ -732,6 +732,11 @@ if (typeof window !== 'undefined') {
   box-sizing: border-box;
 }
 
+/* WCAG 2.2 target size: native summary controls stay easy to tap. */
+summary {
+  min-height: 24px;
+}
+
 /* Screen-reader-only text: keep labels available to assistive technology
    without showing them in the visual layout. */
 .sr-only,

@@ -1003,7 +1003,9 @@ const handleLogin = async () => {
 }
 
 .forgot-password-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   margin-top: 0.35rem;
   color: var(--accent-text);
   font-size: 0.78rem;
@@ -1186,7 +1188,10 @@ const handleLogin = async () => {
 }
 
 .forgot-username-link {
+  display: inline-flex;
+  align-items: center;
   align-self: flex-start;
+  min-height: 24px;
   padding: 0;
   border: 0;
   background: transparent;
