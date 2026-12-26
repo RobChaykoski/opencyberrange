@@ -168,3 +168,72 @@ def test_reattach_leaves_an_already_attached_network_alone():
 
     assert DockerManager.ensure_proxy_attachments(manager) == []
     assert proxy_net.connected == []
+
+class _FakeImageStore:
+    def get(self, name):
+        return object()
+
+
+class _FakeRunContainer:
+    id = "standalone-container-id"
+    short_id = "standalone"
+
+    def remove(self, force=False):
+        return None
+
+
+class _FakeRunContainers:
+    def __init__(self):
+        self.run_kwargs = None
+        self.container = _FakeRunContainer()
+
+    def get(self, name):
+        raise docker.errors.NotFound(name)
+
+    def run(self, **kwargs):
+        self.run_kwargs = kwargs
+        return self.container
+
+
+class _FakeStandaloneNetwork:
+    def __init__(self, name="ocr-rangebox-standalone-13"):
+        self.name = name
+        self.attrs = {"IPAM": {"Config": [{"Subnet": "10.50.23.0/24"}]}}
+        self.connected = []
+
+    def connect(self, container, ipv4_address=None):
+        self.connected.append(ipv4_address)
+
+    def disconnect(self, container, force=False):
+        return None
+
+
+def test_spawn_standalone_passes_the_standalone_subnet_to_firewall(monkeypatch):
+    manager = object.__new__(DockerManager)
+    containers = _FakeRunContainers()
+    network = _FakeStandaloneNetwork()
+    manager.client = SimpleNamespace(
+        images=_FakeImageStore(),
+        containers=containers,
+        networks=SimpleNamespace(
+            get=lambda name: network,
+            list=lambda: [],
+        ),
+    )
+    monkeypatch.setattr(manager, "_check_rangebox_capacity", lambda: None)
+    monkeypatch.setattr(manager, "_ensure_spawn_isolation", lambda: None)
+    monkeypatch.setattr(
+        manager,
+        "ensure_standalone_rangebox_network",
+        lambda user_id: manager._standalone_network_name(user_id),
+    )
+    monkeypatch.setattr(
+        manager, "bridge_standalone_rangebox_to_lab", lambda *args, **kwargs: None
+    )
+
+    container_id = manager.spawn_standalone_rangebox(13, image="kali", username="alex")
+
+    assert container_id == "standalone-container-id"
+    assert containers.run_kwargs["environment"]["OCR_PROXY_CIDR"] == "10.50.23.0/24"
+    assert network.connected == ["10.50.23.10"]
+

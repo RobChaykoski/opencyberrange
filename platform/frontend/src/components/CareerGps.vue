@@ -27,9 +27,17 @@
       </div>
     </header>
 
-    <p v-if="loading" class="gps-state">Reading your evidence map…</p>
-    <p v-else-if="error" class="gps-state gps-state--error" role="alert">{{ error }}</p>
-
+    <p v-if="loading" class="gps-state">Reading your evidence map...</p>
+    <div v-else-if="error" class="gps-state gps-state--error">
+      <p role="alert">{{ error }}</p>
+      <router-link
+        v-if="consentBlocked"
+        :to="{ path: '/profile', query: { tab: 'security' } }"
+        class="btn btn--secondary btn--sm"
+      >
+        Open Privacy &amp; consent
+      </router-link>
+    </div>
     <template v-else-if="data">
       <section class="gps-panel" aria-labelledby="gps-where-title">
         <div class="gps-panel__head">
@@ -282,6 +290,7 @@ import { useGpsAnswers } from '../composables/useGpsAnswers'
 const loading = ref(true)
 const submitting = ref(false)
 const error = ref('')
+const consentBlocked = ref(false)
 const data = ref(null)
 const { answers } = useGpsAnswers()
 
@@ -317,12 +326,15 @@ const fadingDomains = computed(() =>
 async function load(payload = {}) {
   loading.value = true
   error.value = ''
+  consentBlocked.value = false
   try {
     const response = await axios.post('/profile/gps', { answers: payload })
     data.value = response.data
   } catch (e) {
+    const detail = e.response?.data?.detail || ''
+    consentBlocked.value = e.response?.status === 403 || /consent/i.test(detail)
     error.value =
-      e.response?.data?.detail ||
+      detail ||
       'Could not load the GPS. The preview may not be enabled on this deployment.'
   } finally {
     loading.value = false
@@ -474,6 +486,15 @@ onMounted(() => load())
 .gps-state--error {
   border-color: var(--danger);
   color: var(--danger);
+}
+
+.gps-state--error p {
+  margin: 0;
+}
+
+.gps-state--error .btn {
+  margin-top: 0.6rem;
+  align-self: flex-start;
 }
 
 .gps-panel {

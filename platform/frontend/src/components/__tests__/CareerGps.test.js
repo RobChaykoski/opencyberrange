@@ -65,6 +65,9 @@ const GPS = {
   disclaimer: 'The GPS is a direction aid.',
 }
 
+const stubs = { 'router-link': { template: '<a><slot /></a>' } }
+const mountGps = () => mount(CareerGps, { global: { stubs } })
+
 describe('CareerGps', () => {
   beforeEach(() => {
     post.mockReset()
@@ -72,7 +75,7 @@ describe('CareerGps', () => {
   })
 
   it('shows strengths and growth areas before the optional questions', async () => {
-    const wrapper = mount(CareerGps)
+    const wrapper = mountGps()
     await flushPromises()
 
     expect(post).toHaveBeenCalledWith('/profile/gps', { answers: {} })
@@ -93,6 +96,19 @@ describe('CareerGps', () => {
     expect(wrapper.find('.gps-domains-details').exists()).toBe(true)
   })
 
+  it('offers a direct consent action when the GPS is blocked by consent', async () => {
+    post.mockRejectedValue({
+      response: {
+        status: 403,
+        data: { detail: 'Cyber Gps consent is not granted. Re-enable it from Privacy and consent.' },
+      },
+    })
+    const wrapper = mountGps()
+    await flushPromises()
+    expect(wrapper.text()).toContain('Open Privacy & consent')
+    expect(wrapper.find('.gps-state--error a').exists()).toBe(true)
+  })
+
   it('falls back to a growth prompt when the API has no growth list yet', async () => {
     post.mockResolvedValue({
       data: {
@@ -100,7 +116,7 @@ describe('CareerGps', () => {
         where_you_are: { ...GPS.where_you_are, growth_competencies: undefined },
       },
     })
-    const wrapper = mount(CareerGps)
+    const wrapper = mountGps()
     await flushPromises()
     expect(wrapper.text()).toContain('Practice across another competency')
   })

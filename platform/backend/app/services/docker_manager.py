@@ -4370,6 +4370,11 @@ fi
                 environment={
                     "RESOLUTION": "1280x800",
                     "OCR_USERNAME": username or "",
+                    # The entrypoint allows NOVNC_PORT only from OCR_PROXY_CIDR.
+                    # Standalone networks live in 10.50.0.0/16, outside the
+                    # default 10.200.0.0/16 proxy range, so pass this user's
+                    # network explicitly or the backend cannot reach port 6080.
+                    "OCR_PROXY_CIDR": self._standalone_subnet(user_id),
                     # Standalone RangeBox is not lab-scoped, so no OCR_SCOPE_TOKEN
                     # injection here. Per-token scoping only applies to spawn_rangebox().
                 },

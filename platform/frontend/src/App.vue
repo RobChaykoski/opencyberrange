@@ -669,10 +669,10 @@ if (typeof window !== 'undefined') {
   --badge-purple: #6b21a8;
   --badge-cyan: #0e7490;
   --badge-pink: #9d174d;
-  --success: #15803d;
-  --warning: #d97706;
-  --warning-text: #b45309;
-  --danger: #dc2626;
+  --success: #166534;
+  --warning: #92400e;
+  --warning-text: #92400e;
+  --danger: #b91c1c;
   --nav-label: #475569;
   --hover-bg: rgba(0, 0, 0, 0.05);
   --hover-text: #0f172a;

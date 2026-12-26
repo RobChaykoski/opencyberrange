@@ -1378,7 +1378,7 @@
       "sha256": "a5b8cbe96393d3bc089da3ba8ff502480b539c4b9b00d3e83da1e4edf167ce9a"
     },
     "platform/backend/app/services/docker_manager.py": {
-      "sha256": "ba449b3ce4e366bc0267d551da6c4816d71de6a41f84235824d8736b6e4f2f63"
+      "sha256": "f69b09841e65be03aae2ce6110ff1fed402f8b77cb43eefa7597b1933b734b78"
     },
     "platform/backend/app/services/erasure.py": {
       "sha256": "5d10aa6f27f0bf1b64446938f3c87834b037df3966d18647f8cc51ba88827af5"
@@ -1774,7 +1774,7 @@
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "c18806c9c33215dd5592afb688076c1e4c63b764abf940c9f295da0128e32c74"
+      "sha256": "8a5b23e9987e751f7f036a520edc43396839eb8924414cfbd0ad9d173a75a127"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -1846,7 +1846,7 @@
       "sha256": "689671d5d188473ff6b98c3d3bf72bc5405111e8e638ab64d9df12dcf3bdf765"
     },
     "platform/frontend/src/components/CareerGps.vue": {
-      "sha256": "3db29728c32c3c599bea96e907993c0451cfc9944bd4bb7ca0906d6ed8920119"
+      "sha256": "788832c9a730f9537b3454242b7008ea55c372cda9634aafcb1c508da6ca1ca9"
     },
     "platform/frontend/src/components/CareerGpsCharts.vue": {
       "sha256": "077d2a5691832c1be3a3ea120f87bb4410c0c1ffe5224826a2541752508e3e2d"
@@ -2128,7 +2128,7 @@
       "sha256": "ef212034317974f0652d03ad2b9cd24be1e72f4226b602c4874f5073145a8284"
     },
     "platform/frontend/src/components/__tests__/CareerGps.test.js": {
-      "sha256": "e9dd350ddc9594f7488563e8088ea38d44ce86000490981d3b2de84d9791f9a7"
+      "sha256": "56548e2e86369975eed5dfd06ad6ecf64806f6159f1ace0e819034f4ff492bc2"
     },
     "platform/frontend/src/components/__tests__/CareerGpsCharts.test.js": {
       "sha256": "194a2ebb331334144f2d4220364c016abae8afee5ea6838961faabe265d1d131"
@@ -2704,7 +2704,7 @@
       "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "fbeb1afa614ae6e701a66af3321b6ea10a70ca839de4e31f622e0db3f09544ae"
+      "sha256": "5d521350d16a9c4adaf2d8f1d5656a3ba7633c49fa00a3eb4e8e9325258ffc8b"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "5711e5fbc4761c2e1dc0bef5809fa5c26817e556cb62f99e69c36254dd3eda66"
@@ -2713,7 +2713,7 @@
       "sha256": "a2785fde80b59fe19a90d00cae95dab4260fbcd9472acd4f420640e8a2a69145"
     },
     "platform/frontend/src/views/WorkbooksLanding.vue": {
-      "sha256": "9f30d39e421d3e3183c6e6673cac7cf9059f393464f5ac283b1117f6530ac29f"
+      "sha256": "8ab808dd9de23cb5198712250dcd7ac1b8aebe43031174815a5471d5ffcc1134"
     },
     "platform/frontend/src/views/YouthPrivacy.vue": {
       "sha256": "4dd0dd38ed22c25fe46a0835d39942ecabee1d9d99480795ee6d5eeb43492d43"

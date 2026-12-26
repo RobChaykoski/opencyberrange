@@ -131,22 +131,20 @@
         class="level-section"
         :class="{ 'level-section--expanded': expandedLevels.includes(level.id) }"
       >
-        <div
-          class="level-header"
-          role="button"
-          tabindex="0"
-          :aria-expanded="expandedLevels.includes(level.id)"
-          @click="toggleLevel(level.id)"
-          @keydown.enter.prevent.self="toggleLevel(level.id)"
-          @keydown.space.prevent.self="toggleLevel(level.id)"
-        >
-          <div class="level-header__left">
+        <div class="level-header">
+          <button
+            type="button"
+            class="level-header__main"
+            :aria-expanded="expandedLevels.includes(level.id)"
+            :aria-controls="`level-labs-${level.id}`"
+            @click="toggleLevel(level.id)"
+          >
             <span class="level-number">{{ level.level_number }}</span>
-            <div class="level-info">
-              <h3 class="level-title">{{ level.name }}</h3>
-              <p class="level-description">{{ level.description }}</p>
-            </div>
-          </div>
+            <span class="level-info">
+              <span class="level-title">{{ level.name }}</span>
+              <span class="level-description">{{ level.description }}</span>
+            </span>
+          </button>
           <div class="level-header__right">
             <button
               v-if="level.is_complete && level.has_quiz"
@@ -201,7 +199,7 @@
 
         <!-- Labs List -->
         <transition name="slide">
-          <div v-if="expandedLevels.includes(level.id)" class="labs-list">
+          <div v-if="expandedLevels.includes(level.id)" :id="`level-labs-${level.id}`" class="labs-list">
             <div
               v-for="lab in level.labs"
               :key="lab.id"
@@ -3413,6 +3411,37 @@ watch(timeRemaining, (val) => {
   background: var(--bg-tertiary);
 }
 
+.level-header__main {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.level-header__main:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.level-info {
+  display: block;
+  min-width: 0;
+}
+
+.level-title,
+.level-description {
+  display: block;
+}
+
 .level-header__left {
   display: flex;
   align-items: center;
@@ -3589,7 +3618,7 @@ watch(timeRemaining, (val) => {
 }
 
 .lab-row--locked {
-  opacity: 0.5;
+  background: color-mix(in srgb, var(--bg-secondary) 55%, transparent);
 }
 
 .lab-row__status {
@@ -3784,7 +3813,7 @@ watch(timeRemaining, (val) => {
 
 .lab-chapter {
   font-size: 0.75rem;
-  color: var(--muted, #94a3b8);
+  color: var(--text-muted);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -5620,7 +5649,7 @@ watch(timeRemaining, (val) => {
 }
 
 /* Keyboard focus for the clickable rows and chips */
-.level-header:focus-visible,
+.level-header__main:focus-visible,
 .lab-row:focus-visible,
 .level-vm-chip--clickable:focus-visible {
   outline: 2px solid var(--accent);

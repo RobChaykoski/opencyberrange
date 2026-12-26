@@ -19,7 +19,6 @@
         :data-id="wb.id"
         role="button"
         tabindex="0"
-        :aria-label="`Open workbook ${wb.name}`"
         @click="open(wb)"
         @keydown.enter.prevent="open(wb)"
         @keydown.space.prevent="open(wb)"
