@@ -75,7 +75,10 @@ log "  evidence: $EVIDENCE_DIR"
 run install -d -m 0755 "$DEST_DIR"
 run install -m 0755 "$PLATFORM_DIR/scripts/db-integrity-check.sh" "$DEST_SCRIPT"
 
-run install -d -m 0700 "$ENV_DIR"
+run install -d -m 0755 "$ENV_DIR"
+# The env file with the signing key stays 0600; the directory is traversable
+# so the state file (0644) is readable by the deploy user's monitor check.
+run chmod 0755 "$ENV_DIR"
 run touch "$ENV_FILE"
 run chmod 0600 "$ENV_FILE"
 
@@ -132,6 +135,8 @@ fi
 
 run systemctl daemon-reload
 run systemctl enable --now ocr-db-integrity.timer
+# Apply a changed timer definition to an already-active timer.
+run systemctl restart ocr-db-integrity.timer
 
 # Run once so verification has a trigger and evidence immediately.
 if [ "$DRY_RUN" -eq 0 ]; then
@@ -175,5 +180,5 @@ if [ "$DRY_RUN" -eq 0 ]; then
     systemctl list-timers ocr-db-integrity.timer --all || true
     log ""
     log "Run one check now with: systemctl start ocr-db-integrity.service"
-    log "Evidence is written to $EVIDENCE_DIR (root, mode 700)."
+    log "Evidence is written to $EVIDENCE_DIR (root-owned, mode 755)."
 fi

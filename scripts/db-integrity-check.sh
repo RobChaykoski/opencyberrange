@@ -52,7 +52,9 @@ command -v docker >/dev/null 2>&1 || fail "docker is required"
 command -v flock >/dev/null 2>&1 || fail "flock is required"
 
 mkdir -p "$EVIDENCE_DIR"
-chmod 700 "$EVIDENCE_DIR"
+# Readable directory so the deploy-user check can read the evidence; the
+# files stay owned by root.
+chmod 755 "$EVIDENCE_DIR"
 
 exec 9>"$LOCK_FILE" 2>/dev/null || exec 9>"/tmp/ocr-db-integrity.lock"
 if ! flock -n 9; then

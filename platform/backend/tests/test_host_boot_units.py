@@ -71,3 +71,26 @@ def test_peer_manager_waits_for_docker_bridge():
     )
     assert "docker.service" in after
     assert "docker.service" in wants
+
+
+INSTALL_PLATFORM_UNITS = SYSTEMD / "install-platform-units.sh"
+INSTALL_DB_INTEGRITY = SYSTEMD / "install-db-integrity.sh"
+DB_INTEGRITY_CHECK = REPO / "scripts" / "db-integrity-check.sh"
+
+
+def test_installers_restart_already_active_timers():
+    # enable --now leaves an already-active timer on its old schedule.
+    platform = INSTALL_PLATFORM_UNITS.read_text(encoding="utf-8")
+    db = INSTALL_DB_INTEGRITY.read_text(encoding="utf-8")
+    assert "systemctl restart ocr-platform-watchdog.timer" in platform
+    assert "systemctl restart ocr-db-integrity.timer" in db
+
+
+def test_integrity_state_and_evidence_are_readable_by_deploy_check():
+    # The deploy-user post-install and monitor checks read integrity.state and
+    # the evidence directory; the env file with the key stays 0600.
+    db = INSTALL_DB_INTEGRITY.read_text(encoding="utf-8")
+    wrapper = DB_INTEGRITY_CHECK.read_text(encoding="utf-8")
+    assert 'install -d -m 0755 "$ENV_DIR"' in db
+    assert 'chmod 0755 "$ENV_DIR"' in db
+    assert 'chmod 755 "$EVIDENCE_DIR"' in wrapper

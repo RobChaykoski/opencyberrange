@@ -74,6 +74,9 @@ if [ "$DRY_RUN" -eq 0 ]; then
   fi
   systemctl daemon-reload
   systemctl enable --now ocr-platform-watchdog.timer
+  # enable --now leaves an already-active timer on its old schedule. Restart it
+  # so a changed OnCalendar replaces an elapsed OnBootSec/OnUnitActiveSec timer.
+  systemctl restart ocr-platform-watchdog.timer
   systemctl start ocr-platform.service
   echo
   systemctl --no-pager status ocr-platform.service ocr-platform-watchdog.timer | sed -n '1,40p'

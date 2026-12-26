@@ -2,6 +2,21 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.92] - 2026-12-26
+
+### Fixed
+
+- **Host timer refresh:** `deploy/systemd/install-platform-units.sh` and
+  `deploy/systemd/install-db-integrity.sh` now restart an already-active
+  timer instead of leaving `systemctl enable --now` on the previous schedule,
+  so a changed `OnCalendar` replaces an elapsed `OnBootSec` timer immediately.
+- **Database-integrity check readability:** the installer sets
+  `/etc/opencyberrange` to `0755` (the env file with the signing key stays
+  `0600`, the state file is `0644`) and `scripts/db-integrity-check.sh` leaves
+  `/var/lib/ocr-integrity` at `0755`, so the deploy-user
+  `check-db-integrity-host.sh` and `post-install-check.sh` can verify the
+  daily timer state and evidence instead of reporting them missing.
+
 ## [5.65.91] - 2026-12-25
 
 ### Changed
