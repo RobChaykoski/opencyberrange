@@ -64,7 +64,7 @@ lab contract, every exercise quiz, and reports capstones and badges honestly.
 - Every pathway declares the career roles it supports.
 - The shared bank currently carries **188 items across 11 pathways**; source and
   licence notes are in [QUESTION-BANK-SOURCES.md](QUESTION-BANK-SOURCES.md).
-  The 35 lab and track quiz banks add 203 more questions, including lab-specific
+  The 41 lab and track quiz banks add 227 more questions, including lab-specific
   checks for the Space/NTN and December 2026 labs and fallback banks for every
   track.
 - Every item has a public `https://` reference that is not the platform itself,
