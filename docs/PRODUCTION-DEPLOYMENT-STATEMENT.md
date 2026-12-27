@@ -31,6 +31,7 @@ cohort-readiness OpenCode specialist skills and six track quiz fallbacks.
 | Supply chain | 1006 files / 312 lab hashes; `5.65.95` signed lock and stable integrity manifest |
 | Registered labs | Production: `discover_labs.py` created 82 labs and updated 230; validation 312 ok / 0 warnings / 0 errors. Changed lab image prebuild succeeded 82/82 with 230 already up to date |
 | Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.95` rebuilt and force-recreated backend/frontend, verified HTTPS, rebuilt the wiki (21 sites), and synced lab tool metadata; development: `DEPLOY_TAG=v5.65.95 bash scripts/deploy-updates.sh --platform` rebuilt 21 wiki sites; both report `5.65.95` healthy |
+| Database pool | Production `.env` tuned 2026-12-27 to `DB_POOL_SIZE=10` / `DB_MAX_OVERFLOW=10` with 4 uvicorn workers (80-connection ceiling) against PostgreSQL `max_connections=100`; backend recreated healthy on `5.65.95` (11 connections observed after restart) |
 | Tenant isolation | Cross-tenant probe `PASSED` on production and development (49 tenant tables, 0 leaked) |
 | GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.95> |
 | Post-install | Production 32 passed / 0 failed / 0 warnings; development 29 passed / 0 failed / 2 warnings. Runtime checks passed on both hosts |

@@ -58,7 +58,8 @@ The lab container boundary and its negative tests are in
 
 `platform/backend/app/services/tenant_rls.py`, applied by migrations
 `0041_tenant_rls_legacy`, `0042_readiness_workflow`,
-`0043_readiness_tenant_fix`, and `0044_readiness_case_owner`, and at startup:
+`0043_readiness_tenant_fix`, `0044_readiness_case_owner`, `0067_course_content_rls`,
+`0078_journey_tickets`, and `0082_external_credentials`, and at startup:
 
 **Original set (0035)**
 
@@ -117,7 +118,21 @@ choose a tenant on a child row.
 - `capstone_plans`
 - `competency_contract_reviews`
 
-That is **41 tables**. The tenant is derived from the owning user, course, or
+**Course content (0067)**
+
+- `course_cohorts`
+- `course_lab_assignments`
+- `course_requirements`
+- `survey_attachments`
+- `exercise_sets`
+- `report_exports`
+
+**Support and external credentials (0078, 0082)**
+
+- `journey_tickets`
+- `external_credentials`
+
+That is **49 tables**. The tenant is derived from the owning user, course, or
 parent evidence record by a trigger; a client cannot choose
 `institution_id`. Background jobs run as the
 system principal, an unauthenticated request sees only the default institution,
