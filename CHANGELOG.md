@@ -2,6 +2,48 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.95] - 2026-12-27
+
+### Added
+
+- **Ready-labs December 2026 pack:** integrated 82 CTF labs across Detection,
+  Space/NTN, Identity, Vulnerability Management, Security Operations, Platform
+  Engineering, Network Engineering, Cyber-Physical, AI agentic skills, API
+  security, and DNS/email integrity. The catalogue now has 312 lab definitions,
+  20 tracks, 301 workbook-mapped labs, and 264 public catalogue labs, with
+  deterministic offline simulator fixtures, manifests, competency contracts,
+  outcomes, workbook pages, and fallback track quizzes for every new track.
+- **Guided onboarding highlights:** a dismissible Start here card on the first
+  student dashboard and a first-completion evidence card. Both persist dismissal
+  server-side and can be re-enabled from Profile.
+- **Central notification and highlight preferences:** Profile -> Security &
+  privacy now brings email updates, new sign-in alerts, and dashboard
+  highlights together with plain-language descriptions, On/Off state, and a
+  restore action for hidden tips.
+- **Cohort readiness skills:** added OpenCode specialist skills for cohort
+  orchestration, lab lifecycle, RangeBox experience, instructor/admin workflows,
+  deployment readiness, end-to-end testing, and feedback analysis.
+- **Track quiz fallbacks** for the six tracks added by the ready-lab pack
+  (41 quiz banks / 227 questions) and refreshed competency review worksheets.
+
+### Fixed
+
+- **RangeBox standalone launch:** standalone RangeBox containers now receive
+  OCR_PROXY_CIDR for their 10.50.x.0/24 network, so the backend can reach
+  KasmVNC/websockify and launch reaches ready instead of staying at Starting.
+- **Accessibility and contrast:** workbook header contrast, track/exercise/
+  workbook/profile contrast across light, dark, and high-contrast themes,
+  nested-interactive removal on track level headers, and workbook card
+  accessible names.
+- **Mobile affordances:** compact action buttons and summaries now meet the
+  24 px minimum target size on first-login and profile screens.
+- **Profile and Career GPS:** direct links keep Career GPS and Portfolio tabs,
+  Career GPS shows strengths and growth areas first and splits charts, atlas,
+  and credentials into sub-tabs, and consent-gated errors link directly to
+  Privacy & consent.
+- **Documentation and review records:** refreshed generated wiki registry,
+  documentation map, review worksheets, and quiz bank counts.
+
 ## [5.65.94] - 2026-12-26
 
 ### Added

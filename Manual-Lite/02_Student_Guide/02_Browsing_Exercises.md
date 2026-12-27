@@ -48,8 +48,8 @@ Web Application Security (with the modern application-security pathway: API,
 GraphQL, JWT, OAuth, DevSecOps, containers, Kubernetes, and supply chain),
 Network Security, Malware Analysis, OT/ICS Security, OSINT, Digital Forensics,
 Identity and Access, AI Security, Space Systems (NTN), Software Security, and
-Metasploit operations. Release 5.65.94 ships **230 lab definitions**; **219**
-have workbook links, **182** are in the public catalogue, and **47** are scoped
+Metasploit operations. Release 5.65.95 ships **312 lab definitions**; **301**
+have workbook links, **264** are in the public catalogue, and **47** are scoped
 to an assigned course. The available set also depends on the edition and
 content enabled on your server.
 
