@@ -2049,6 +2049,9 @@
     "platform/frontend/src/components/SponsorShowcase.vue": {
       "sha256": "88880a1bf482020edbea548a7a9f4c896b3469e678e105ed304e899f788c8df5"
     },
+    "platform/frontend/src/components/StartHereCard.vue": {
+      "sha256": "7bfe02e14da1980e98bd3c83e8d549e853ae947c1e38acd807ae1c47005d82b2"
+    },
     "platform/frontend/src/components/StuckHelp.vue": {
       "sha256": "cfd7b50ab835123e0fa375c717b8972e5d702033e44e65bfcaea0e5217e24478"
     },
@@ -2210,6 +2213,9 @@
     },
     "platform/frontend/src/components/__tests__/SecuritySignalsCard.test.js": {
       "sha256": "3ec5238e1cf34687b293be1a217361e5d41945674091f9634961d0d8fef0287f"
+    },
+    "platform/frontend/src/components/__tests__/StartHereCard.test.js": {
+      "sha256": "15e488dbb601c9465e2332cb57f32492160f4b36093cce975df31369f31b7445"
     },
     "platform/frontend/src/components/__tests__/StuckHelp.test.js": {
       "sha256": "890a8f64b1891557fb5fbcd74249b47e3d2436a4ced8be92d1862c900ea066b6"
@@ -2689,7 +2695,7 @@
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
     },
     "platform/frontend/src/views/StudentDashboard.vue": {
-      "sha256": "ad5d6e19df37b54038a984e4f1086fb13384bf49e2367b38922bb7ea4c8cda1f"
+      "sha256": "7d18627431c3d14608fae00bcbf7cd46b51b05f5e3c7319275c01810c6a527d4"
     },
     "platform/frontend/src/views/SubmissionQueue.vue": {
       "sha256": "a31a1a17e3a3c2ea96ae8939c33462329f6cc8cc2ff91844aa9d378d7d9481c6"

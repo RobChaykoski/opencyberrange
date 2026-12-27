@@ -97,6 +97,13 @@
       </div>
     </header>
 
+    <StartHereCard
+      :visible="showStartHere"
+      :tour-available="Boolean(startTour)"
+      @dismiss="dismissStartHere"
+      @tour="startTour && startTour()"
+    />
+
     <CyberDnaBand v-if="profile" :profile="profile" :settings="settings" />
     <TargetRoleSwitcher variant="band" />
 
@@ -357,12 +364,13 @@
 </template>
 
 <script setup>
-import { computed, markRaw, onMounted, ref } from 'vue'
+import { computed, inject, markRaw, onMounted, ref } from 'vue'
 import axios from '../api/axios'
 import { getTrackIcon } from '../components/icons/trackIcons.js'
 import AchievementMedallion from '../components/AchievementMedallion.vue'
 import EmptyState from '../components/ui/EmptyState.vue'
 import CyberDnaBand from '../components/CyberDnaBand.vue'
+import StartHereCard from '../components/StartHereCard.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
 import LearningAnalytics from '../components/LearningAnalytics.vue'
 import AvailableSurveys from '../components/AvailableSurveys.vue'
@@ -400,6 +408,8 @@ const error = ref('')
 const celebrating = ref(false)
 const newAchievements = ref([])
 const confetti = ref([])
+const startTour = inject('startTour', null)
+const startHereHidden = ref(false)
 
 const username = computed(() => {
   try {
@@ -446,6 +456,30 @@ const tracks = computed(() => (profile.value?.tracks || []).filter((track) => tr
 const completedLabs = computed(
   () => data.value.completed_labs ?? totals.value.labs_completed ?? 0
 )
+
+const showStartHere = computed(() =>
+  !loading.value &&
+  !profileLoading.value &&
+  Boolean(profile.value) &&
+  completedLabs.value === 0 &&
+  !startHereHidden.value &&
+  !settings.value?.notification_prefs?.start_here_dismissed_v1
+)
+
+async function dismissStartHere() {
+  startHereHidden.value = true
+  const prefs = {
+    ...(settings.value?.notification_prefs || {}),
+    start_here_dismissed_v1: true,
+  }
+  try {
+    await axios.put('/auth/settings', { notification_prefs: prefs })
+    if (settings.value) settings.value.notification_prefs = prefs
+    else settings.value = { notification_prefs: prefs }
+  } catch {
+    // The panel stays hidden for this session if the preference save fails.
+  }
+}
 
 const totalLabs = computed(
   () => data.value.total_labs ?? totals.value.labs_total ?? 0
