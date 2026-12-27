@@ -6,7 +6,7 @@ vi.mock('../../api/axios', () => ({ default: { get, put } }))
 
 import NotificationPreferencesPanel from '../NotificationPreferencesPanel.vue'
 
-const SETTINGS = {
+const BASE_SETTINGS = {
   email_notifications: false,
   login_notifications: true,
   email_consent_version: '2026-12',
@@ -17,16 +17,41 @@ const SETTINGS = {
   },
 }
 
-function mockLoad(overrides = {}) {
-  get.mockResolvedValue({ data: { ...SETTINGS, ...overrides } })
+let serverState
+
+function mockServer(initial = {}) {
+  serverState = {
+    ...BASE_SETTINGS,
+    ...initial,
+    notification_prefs: {
+      ...BASE_SETTINGS.notification_prefs,
+      ...(initial.notification_prefs || {}),
+    },
+  }
+  get.mockImplementation(() => Promise.resolve({ data: { ...serverState } }))
+  put.mockImplementation((url, body) => {
+    if (body.email_notifications !== undefined) {
+      serverState = {
+        ...serverState,
+        email_notifications: body.email_notifications,
+        email_consent_updated_at: '2026-12-26T11:00:00Z',
+      }
+    }
+    if (body.login_notifications !== undefined) {
+      serverState = { ...serverState, login_notifications: body.login_notifications }
+    }
+    if (body.notification_prefs !== undefined) {
+      serverState = { ...serverState, notification_prefs: body.notification_prefs }
+    }
+    return Promise.resolve({ data: { message: 'Settings updated' } })
+  })
 }
 
 describe('NotificationPreferencesPanel', () => {
   beforeEach(() => {
     get.mockReset()
     put.mockReset()
-    mockLoad()
-    put.mockResolvedValue({ data: { message: 'Settings updated' } })
+    mockServer()
   })
 
   it('shows descriptions and can turn email notifications on and off', async () => {
@@ -45,8 +70,7 @@ describe('NotificationPreferencesPanel', () => {
     expect(wrapper.text()).toContain('Email updates are on.')
 
     put.mockClear()
-    mockLoad({ email_notifications: true })
-    await boxes[0].setValue(false)
+    await wrapper.findAll('input[type="checkbox"]')[0].setValue(false)
     await flushPromises()
     expect(put).toHaveBeenCalledWith('/auth/settings', { email_notifications: false })
     expect(wrapper.text()).toContain('Email updates are off.')
@@ -62,7 +86,7 @@ describe('NotificationPreferencesPanel', () => {
     expect(put).toHaveBeenCalledWith('/auth/settings', { login_notifications: false })
     expect(wrapper.text()).toContain('New sign-in alerts are off.')
 
-    await boxes[1].setValue(true)
+    await wrapper.findAll('input[type="checkbox"]')[1].setValue(true)
     await flushPromises()
     expect(put).toHaveBeenCalledWith('/auth/settings', { login_notifications: true })
     expect(wrapper.text()).toContain('New sign-in alerts are on.')
@@ -98,7 +122,7 @@ describe('NotificationPreferencesPanel', () => {
     })
     expect(wrapper.text()).toContain('Dashboard highlights are off.')
 
-    await boxes[2].setValue(true)
+    await wrapper.findAll('input[type="checkbox"]')[2].setValue(true)
     await flushPromises()
     expect(put).toHaveBeenLastCalledWith('/auth/settings', {
       notification_prefs: { flag_celebration: 'off', dashboard_highlights: true },
@@ -112,7 +136,7 @@ describe('NotificationPreferencesPanel', () => {
     const boxes = wrapper.findAll('input[type="checkbox"]')
     await boxes[0].setValue(true)
     await flushPromises()
-    expect(boxes[0].element.checked).toBe(false)
+    expect(wrapper.findAll('input[type="checkbox"]')[0].element.checked).toBe(false)
     expect(wrapper.text()).toContain('Could not save your email preference.')
   })
 })
