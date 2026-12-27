@@ -466,6 +466,7 @@ const showStartHere = computed(() =>
   !profileLoading.value &&
   Boolean(profile.value) &&
   completedLabs.value === 0 &&
+  settings.value?.notification_prefs?.dashboard_highlights !== false &&
   !startHereHidden.value &&
   !settings.value?.notification_prefs?.start_here_dismissed_v1
 )
@@ -475,6 +476,7 @@ const showFirstWin = computed(() =>
   !profileLoading.value &&
   Boolean(profile.value) &&
   completedLabs.value === 1 &&
+  settings.value?.notification_prefs?.dashboard_highlights !== false &&
   !firstWinHidden.value &&
   !settings.value?.notification_prefs?.first_completion_seen_v1
 )

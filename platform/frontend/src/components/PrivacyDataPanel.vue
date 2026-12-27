@@ -53,45 +53,6 @@
       </p>
     </section>
 
-    <section class="privacy-panel__email" aria-labelledby="email-pref-title">
-      <div class="privacy-panel__email-head">
-        <div>
-          <h3 id="email-pref-title">Email preferences</h3>
-          <p class="privacy-panel__email-help">
-            We collect your email address to create and secure your account,
-            confirm registration, and send essential service notices. Optional
-            account email is off by default. We do not sell your email or use it
-            for marketing.
-          </p>
-        </div>
-      </div>
-
-      <label class="privacy-panel__email-toggle">
-        <input
-          v-model="emailNotifications"
-          type="checkbox"
-          :disabled="emailSaving"
-          @change="saveEmailPreference"
-        />
-        <span>Email me about my account</span>
-      </label>
-
-      <p class="privacy-panel__email-help">
-        Under PIPEDA, you can withdraw consent to optional account email at any
-        time. Turning this off does not close your account. Essential security
-        and service messages may still be sent where required to operate your
-        account. You can access, correct, export, or delete your information
-        from this panel, and contact the privacy contact for questions.
-      </p>
-      <p v-if="emailConsentUpdatedAt" class="privacy-panel__email-meta">
-        Consent preference updated {{ formatExportDate(emailConsentUpdatedAt) }}
-        <template v-if="emailConsentVersion"> · version {{ emailConsentVersion }}</template>
-      </p>
-      <p v-if="emailMessage" :class="emailError ? 'error-message' : 'success-message'" role="status">
-        {{ emailMessage }}
-      </p>
-    </section>
-
     <div class="privacy-panel__actions">
       <button
         type="button"
@@ -237,12 +198,6 @@ const exportError = ref('')
 const exportSuccess = ref('')
 const lastExportedAt = ref(null)
 const exportStatusLoading = ref(true)
-const emailNotifications = ref(true)
-const emailConsentVersion = ref('')
-const emailConsentUpdatedAt = ref('')
-const emailSaving = ref(false)
-const emailMessage = ref('')
-const emailError = ref(false)
 const certificatesPublic = ref(true)
 const certificateSaving = ref(false)
 const certificateMessage = ref('')
@@ -267,9 +222,6 @@ const fetchExportStatus = async () => {
   try {
     const { data } = await axios.get('/auth/settings')
     lastExportedAt.value = data.data_exported_at || null
-    emailNotifications.value = data.email_notifications === true
-    emailConsentVersion.value = data.email_consent_version || ''
-    emailConsentUpdatedAt.value = data.email_consent_updated_at || ''
     certificatesPublic.value = data.certificates_public === true
     isMinor.value = data.is_minor === true
   } catch {
@@ -280,28 +232,6 @@ const fetchExportStatus = async () => {
 }
 
 onMounted(fetchExportStatus)
-
-const saveEmailPreference = async () => {
-  emailSaving.value = true
-  emailMessage.value = ''
-  emailError.value = false
-  const previous = !emailNotifications.value
-  try {
-    await axios.put('/auth/settings', {
-      email_notifications: emailNotifications.value,
-    })
-    await fetchExportStatus()
-    emailMessage.value = emailNotifications.value
-      ? 'Email preference saved. We will email you about your account.'
-      : 'Email preference saved. Optional account email is now off.'
-  } catch {
-    emailNotifications.value = previous
-    emailError.value = true
-    emailMessage.value = 'Could not save your email preference. Please try again.'
-  } finally {
-    emailSaving.value = false
-  }
-}
 
 const saveCertificatePreference = async () => {
   certificateSaving.value = true

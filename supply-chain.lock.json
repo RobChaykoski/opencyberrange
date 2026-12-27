@@ -1986,6 +1986,9 @@
     "platform/frontend/src/components/NiceMappingPicker.vue": {
       "sha256": "9885d47526abc3d0f08189569bfa1f83c7919c2dd4d9d5594ce85192e2f5fb71"
     },
+    "platform/frontend/src/components/NotificationPreferencesPanel.vue": {
+      "sha256": "f85d17e6612ad25e4c069b045ffa5c4a7d82b3c564ed79592db3321b6defea3c"
+    },
     "platform/frontend/src/components/OpenBadgesPanel.vue": {
       "sha256": "930c5d62a622bdd0540faa7d448e2b08fef3a4278f4042b509e3ec8f3bbb1350"
     },
@@ -2002,7 +2005,7 @@
       "sha256": "dcba3d94995695204c496cf4ea91513cf1300d474ea15aec9ab2cb44fd58c3c2"
     },
     "platform/frontend/src/components/PrivacyDataPanel.vue": {
-      "sha256": "6a112a815e9dfa1a7f2c786ee521ef8f909345a72fe1802db5822be1c4d3d855"
+      "sha256": "94184694fd69b1e82287f9158a864fdeca486731e2ee22b9e80beb2cb121e010"
     },
     "platform/frontend/src/components/PrivacyText.vue": {
       "sha256": "9d5661005c8d9ce9cf3e075ce3e8a01568464f77f12e9fee55ba3208bfd1035a"
@@ -2192,6 +2195,9 @@
     },
     "platform/frontend/src/components/__tests__/InstructorReadinessPanel.test.js": {
       "sha256": "b569efbe58b27f2de5dc3d8347aff13f512766cd20cabe6d39419ee40f2dffb4"
+    },
+    "platform/frontend/src/components/__tests__/NotificationPreferencesPanel.test.js": {
+      "sha256": "d87082c8b2e44bd24f8efca02e7d13d2f8e801639c821edfdd6d449fa200b6b3"
     },
     "platform/frontend/src/components/__tests__/PulseSurveyModal.test.js": {
       "sha256": "60d159d719d3d26b2688ef3cfc787f5c97d7dd5519c6ca703dcc0d7ffbcffc23"
@@ -2674,7 +2680,7 @@
       "sha256": "b78416c118cdd867a6a863116c166283570cc381b41d3a76e80a578dc314f2d0"
     },
     "platform/frontend/src/views/Profile.vue": {
-      "sha256": "168b27c8e50f3108c9f12b462d9adbdea4d6a373a825b35d93f4b678f9cbe6a9"
+      "sha256": "dde59336165696253e46bebe18fd6794b68d45027ff7e0efcbe0a07d535e8e6d"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
       "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
@@ -2701,7 +2707,7 @@
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
     },
     "platform/frontend/src/views/StudentDashboard.vue": {
-      "sha256": "85b45f54b6a8e33cb875f144bc046eebc8db16a70a09aa88a0c0d6871d71889c"
+      "sha256": "d6cbdc3a63e5557a943263daf242439bd21eee0a2c07b6e8b6303960b3016236"
     },
     "platform/frontend/src/views/SubmissionQueue.vue": {
       "sha256": "a31a1a17e3a3c2ea96ae8939c33462329f6cc8cc2ff91844aa9d378d7d9481c6"

@@ -1,5 +1,5 @@
 {
-  "total": 563,
+  "total": 562,
   "files": {
     "src/components/AchievementStudio.vue": 14,
     "src/components/AdminSystemBackupsPanel.vue": 2,
@@ -28,7 +28,7 @@
     "src/components/NiceMappingPicker.vue": 1,
     "src/components/OpenBadgesPanel.vue": 2,
     "src/components/PeriodFilter.vue": 2,
-    "src/components/PrivacyDataPanel.vue": 6,
+    "src/components/PrivacyDataPanel.vue": 5,
     "src/components/PulseSurveyModal.vue": 5,
     "src/components/QuestionBankAdmin.vue": 4,
     "src/components/RangeBox.vue": 3,

@@ -1456,6 +1456,7 @@
           </form>
         </div>
 
+        <NotificationPreferencesPanel />
         <ConsentPanel />
         <SurveyConsentPanel />
         <PrivacyDataPanel :mfa-enabled="!!user.mfa_enabled" />
@@ -1475,6 +1476,7 @@ import { useVpnStatus } from '../composables/useVpnStatus'
 import { usePoll } from '../composables/usePoll'
 import { useModules } from '../composables/useModules'
 import { useGpsAnswers } from '../composables/useGpsAnswers'
+import NotificationPreferencesPanel from '../components/NotificationPreferencesPanel.vue'
 import ConsentPanel from '../components/ConsentPanel.vue'
 import PrivacyDataPanel from '../components/PrivacyDataPanel.vue'
 import { downloadBlob } from '../utils/download'

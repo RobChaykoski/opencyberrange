@@ -1,5 +1,5 @@
 {
-  "total": 6035,
+  "total": 6047,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -63,12 +63,13 @@
     "src/components/MobileTabBar.vue": 1,
     "src/components/MomentumPanel.vue": 28,
     "src/components/NiceMappingPicker.vue": 6,
+    "src/components/NotificationPreferencesPanel.vue": 18,
     "src/components/OpenBadgesPanel.vue": 16,
     "src/components/PeriodFilter.vue": 5,
     "src/components/PortfolioPanel.vue": 39,
     "src/components/PrebuildBanner.vue": 4,
     "src/components/PrivacyAcknowledgement.vue": 14,
-    "src/components/PrivacyDataPanel.vue": 29,
+    "src/components/PrivacyDataPanel.vue": 23,
     "src/components/PrivacyText.vue": 1,
     "src/components/ProgrammeOverview.vue": 49,
     "src/components/PulseSurveyModal.vue": 11,
