@@ -1,5 +1,5 @@
 {
-  "total": 6029,
+  "total": 6035,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -45,6 +45,7 @@
     "src/components/ExerciseHeatmap.vue": 20,
     "src/components/ExternalCredentialsPanel.vue": 29,
     "src/components/FailoverBanner.vue": 5,
+    "src/components/FirstCompletionCard.vue": 6,
     "src/components/FlagCelebration.vue": 4,
     "src/components/GradingReport.vue": 29,
     "src/components/GuestLabAllowlist.vue": 8,

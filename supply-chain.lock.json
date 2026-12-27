@@ -1932,6 +1932,9 @@
     "platform/frontend/src/components/FailoverBanner.vue": {
       "sha256": "1d0f204b4465bbf64db7a0151797b4071b86a96cbe953c73f6c3c0ede1b4c58a"
     },
+    "platform/frontend/src/components/FirstCompletionCard.vue": {
+      "sha256": "a30beff300cc71960d71514e4265537a08a39ca9198aafc23f5b505fad8d2e35"
+    },
     "platform/frontend/src/components/FlagCelebration.vue": {
       "sha256": "5faa7b3c2567b326c07b1a9fb7f3782268f457738b33481aec9484067a5d2b5f"
     },
@@ -2171,6 +2174,9 @@
     },
     "platform/frontend/src/components/__tests__/ExternalCredentialsPanel.test.js": {
       "sha256": "4f5d2783235b233fd2a0ee631a2ed54d804a6e1cd7ff0a19c5f119b2a9527c9b"
+    },
+    "platform/frontend/src/components/__tests__/FirstCompletionCard.test.js": {
+      "sha256": "96bdce3900c6d7869f88c59fca9ab1b7db335b612b9bb2cc7a74039ff10171be"
     },
     "platform/frontend/src/components/__tests__/GuestLabAllowlist.test.js": {
       "sha256": "83836bd58db3d76ef6335c39e1898f4250361734de13c2bad3baa0abbe84732c"
@@ -2695,7 +2701,7 @@
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
     },
     "platform/frontend/src/views/StudentDashboard.vue": {
-      "sha256": "7d18627431c3d14608fae00bcbf7cd46b51b05f5e3c7319275c01810c6a527d4"
+      "sha256": "85b45f54b6a8e33cb875f144bc046eebc8db16a70a09aa88a0c0d6871d71889c"
     },
     "platform/frontend/src/views/SubmissionQueue.vue": {
       "sha256": "a31a1a17e3a3c2ea96ae8939c33462329f6cc8cc2ff91844aa9d378d7d9481c6"

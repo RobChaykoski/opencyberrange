@@ -104,6 +104,8 @@
       @tour="startTour && startTour()"
     />
 
+    <FirstCompletionCard :visible="showFirstWin" @dismiss="dismissFirstWin" />
+
     <CyberDnaBand v-if="profile" :profile="profile" :settings="settings" />
     <TargetRoleSwitcher variant="band" />
 
@@ -371,6 +373,7 @@ import AchievementMedallion from '../components/AchievementMedallion.vue'
 import EmptyState from '../components/ui/EmptyState.vue'
 import CyberDnaBand from '../components/CyberDnaBand.vue'
 import StartHereCard from '../components/StartHereCard.vue'
+import FirstCompletionCard from '../components/FirstCompletionCard.vue'
 import TargetRoleSwitcher from '../components/TargetRoleSwitcher.vue'
 import LearningAnalytics from '../components/LearningAnalytics.vue'
 import AvailableSurveys from '../components/AvailableSurveys.vue'
@@ -410,6 +413,7 @@ const newAchievements = ref([])
 const confetti = ref([])
 const startTour = inject('startTour', null)
 const startHereHidden = ref(false)
+const firstWinHidden = ref(false)
 
 const username = computed(() => {
   try {
@@ -466,19 +470,37 @@ const showStartHere = computed(() =>
   !settings.value?.notification_prefs?.start_here_dismissed_v1
 )
 
-async function dismissStartHere() {
-  startHereHidden.value = true
+const showFirstWin = computed(() =>
+  !loading.value &&
+  !profileLoading.value &&
+  Boolean(profile.value) &&
+  completedLabs.value === 1 &&
+  !firstWinHidden.value &&
+  !settings.value?.notification_prefs?.first_completion_seen_v1
+)
+
+async function persistDashboardPref(key) {
   const prefs = {
     ...(settings.value?.notification_prefs || {}),
-    start_here_dismissed_v1: true,
+    [key]: true,
   }
   try {
     await axios.put('/auth/settings', { notification_prefs: prefs })
     if (settings.value) settings.value.notification_prefs = prefs
     else settings.value = { notification_prefs: prefs }
   } catch {
-    // The panel stays hidden for this session if the preference save fails.
+    // The card stays hidden for this session if the preference save fails.
   }
+}
+
+async function dismissStartHere() {
+  startHereHidden.value = true
+  await persistDashboardPref('start_here_dismissed_v1')
+}
+
+async function dismissFirstWin() {
+  firstWinHidden.value = true
+  await persistDashboardPref('first_completion_seen_v1')
 }
 
 const totalLabs = computed(
