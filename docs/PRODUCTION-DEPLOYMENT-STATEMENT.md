@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 26 December 2026
+**Statement date:** 27 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,32 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.95 deployment verification
+
+Production and development. Release 5.65.95 integrates the December 2026
+ready-lab pack (82 CTF labs; 312 lab definitions, 20 tracks, 301
+workbook-mapped labs), fixes standalone RangeBox launch by passing
+`OCR_PROXY_CIDR` for the 10.50.x.0/24 network, resolves workbook and theme
+contrast plus mobile target affordances, declutters Career GPS and restores
+direct Profile tab links, and adds dismissible onboarding highlights with
+central notification and highlight preferences. It also adds eight
+cohort-readiness OpenCode specialist skills and six track quiz fallbacks.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.95` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.95` on `a2a4cf43` |
+| Rollback | `pre-v5.65.95` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 7 triggered gates (CI, Quality checks, CodeQL, Trivy, Security delta review, OpenSSF Scorecard, Image vulnerability scan) plus Publish release and Publish documentation passed on `a2a4cf43`; release preflight passed; content verification: static workbook/simulator 1886/1886, live Docker lab harness 82/82, axe 82 pages 0 violations, API/DB submission e2e 82/82; local frontend suite 331 passed, lint 0 errors, a11y baseline 562 passed, i18n budget 6047 passed, build passed; theme axe 0 serious/critical on 7 key pages locally and 0 failures live on development; affordance audit 117/117 |
+| Supply chain | 1006 files / 312 lab hashes; `5.65.95` signed lock and stable integrity manifest |
+| Registered labs | Production: `discover_labs.py` created 82 labs and updated 230; validation 312 ok / 0 warnings / 0 errors. Changed lab image prebuild succeeded 82/82 with 230 already up to date |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.95` rebuilt and force-recreated backend/frontend, verified HTTPS, rebuilt the wiki (21 sites), and synced lab tool metadata; development: `DEPLOY_TAG=v5.65.95 bash scripts/deploy-updates.sh --platform` rebuilt 21 wiki sites; both report `5.65.95` healthy |
+| Tenant isolation | Cross-tenant probe `PASSED` on production and development (49 tenant tables, 0 leaked) |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.95> |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 29 passed / 0 failed / 2 warnings. Runtime checks passed on both hosts |
 
 ## 5.65.94 deployment verification
 
