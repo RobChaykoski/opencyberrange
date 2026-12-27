@@ -1,10 +1,11 @@
 # Release 6 scope: competency, evidence, scale, and federation
 
 Status: **Release 6.0 in progress**. The evidence ledger foundation is
-implemented; capstones, instructor analytics, HA, federation, AI, and
-localization remain. This page is the scope contract for the release; the signed
-tag and [`versions.yaml`](../versions.yaml) remain the source of truth for the
-current release.
+implemented; the remaining 6.0 blocker is subject-matter review of the 82
+December 2026 ready-lab contracts. Capstone completion, the six instructor
+dashboards, HA, federation, AI, and localization remain. This page is the scope
+contract for the release; the signed tag and [`versions.yaml`](../versions.yaml)
+remain the source of truth for the current release.
 
 ## Release 6 goal
 
@@ -20,18 +21,18 @@ the curriculum matches the labs it runs on.
 | 4 | Pilot measured | Of learners who earn the flag on the pilot labs, at least 60% submit the evidence notebook; median time to first working lab 15 minutes or less |
 | 5 | No regressions | All gates green at tag, signed supply-chain lock, rollback tags on production |
 
-State on 24 December 2026: 230 labs and **230 of 230 contracts reviewed**,
-including the six December 2026 labs (`web-3-4`, `web-3-5`, `web-11-12`,
-`identity-2-2`, `identity-2-3`, `windows-11-10`) signed off after the 5.65.88
-production deploy; `audit-release6-coverage.py` reports
-`Foundation (6.0): READY`. See
-[ARTEX detection coverage](ARTEX-DETECTION-COVERAGE.md). **Outcome 1 is
+State on 27 December 2026: 312 labs and **230 of 312 contracts reviewed**.
+The 82 ready-lab contracts added by the December 2026 pack are explicitly
+mapped and baseline-derived pending SME attestation; the earlier 230 contracts
+remain reviewed. `audit-release6-coverage.py` reports `Foundation (6.0): NOT
+READY` solely because those 82 reviews are pending; there are no structural
+mapping gaps. See
+[ARTEX detection coverage](ARTEX-DETECTION-COVERAGE.md). **Outcome 1 remains
 complete:** every lab is classified in
-[EVIDENCE-NOTEBOOK-COVERAGE.md](EVIDENCE-NOTEBOOK-COVERAGE.md) — **58 opt-in**
-labs set `analyst_finding_required: true` and require the evidence notebook,
-and **172 reviewed opt-out** labs are listed with a reason in
-`platform/backend/app/data/evidence-notebook-opt-outs.yaml`. Eight labs whose
-existing assessment criteria already required a non-flag answer (Beginning
+[EVIDENCE-NOTEBOOK-COVERAGE.md](EVIDENCE-NOTEBOOK-COVERAGE.md) — **140 opt-in**
+labs set `analyst_finding_required: true` and require the evidence notebook
+(including all 82 ready-lab labs), and **172 reviewed opt-out** labs are listed
+with a reason in `platform/backend/app/data/evidence-notebook-opt-outs.yaml`. Earlier in the campaign, eight labs whose existing assessment criteria already required a non-flag answer (Beginning
 Cybersecurity CyberChef Base64, MFA and Lost Phone, DevFest portal; Identity
 OAuth/OIDC, Non-Human Identity, Identity Lifecycle; OSINT Public Profile and
 Noise in the Nest) were moved into the opt-in set in this review. The Career
@@ -52,9 +53,9 @@ build on it. Design and definition of done:
 [Release 6.5 evidence retention](RELEASE-6.5-EVIDENCE-RETENTION.md) and the
 per-course [course data contract and consent](COURSE-DATA-CONTRACT.md).
 
-Release 5 proved the teaching loop: 230 labs, a competency contract for every
-lab, deterministic flag scoring, Cyber DNA v3, and a single-host deployment that
-two campuses can run. Release 6 makes that loop **institution-grade**. It turns
+Release 5 proved the teaching loop; the current catalogue has 312 labs, a
+competency contract for every lab, deterministic flag scoring, Cyber DNA v3,
+and a single-host deployment that two campuses can run. Release 6 makes that loop **institution-grade**. It turns
 the competency model into the authoritative vocabulary, makes evidence a
 first-class object instead of a by-product of completion, generates capstones
 from competencies, gives instructors cohort-level decisions, and adds the
@@ -116,7 +117,7 @@ Release 6 builds on shipped pieces; it is not a blank page.
 | Foundation | Current state |
 |---|---|
 | Competency taxonomy | 246 competencies in 16 domains (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 230 labs mapped; **230 reviewed**, 0 baseline derived (subject-matter sign-off complete) |
+| Lab contracts | 312 labs mapped; **230 reviewed**, **82 baseline derived awaiting SME review** |
 | Scoring model | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Rubric registry | Three versioned rubrics: blue-team timeline, vulnerability report, capstone brief (`app/data/rubrics/`) |
 | Pathways | 13 curriculum roles, including SOC Analyst, Incident Responder, and Detection Engineer |
@@ -146,22 +147,22 @@ reauthentication on high-impact actions. Release 6 adds:
 - **No SMS or email OTP.** They lower assurance and reintroduce phishing; TOTP
   remains the floor, passkeys the target.
 
-## Status at 8 December 2026
+## Current status
 
-The review campaign is closed. The remaining work to 6.0 is the learner-visible
-rule, an explicit coverage decision for capstones and badges, the cohort-scale
-proof, authentication hardening, and the release rehearsal.
+Earlier 6.0 items (learner-visible rule, coverage shape, cohort-scale proof, and
+authentication hardening) are closed; the remaining work is the 82 ready-lab
+contract reviews and the 6.0 release rehearsal.
 
 | Area | State | What remains |
 |---|---|---|
 | Evidence Engine (6.0) | **Shipped** | Records, competency links, rubrics, reviews, appeals, flag/quiz adapters, workbook answers, replay-safe provenance |
 | Rubric registry | **Shipped** | Five versioned rubrics, including the capstone brief |
 | Evidence analytics (6.0) | **Shipped** | Status totals, backlog age, strongest/weakest competencies, documentation coverage, confidence trend, programme effectiveness, small-cohort suppression |
-| Competency contracts | **Complete** | 230 of 230 reviewed, 0 pending (`audit-release6-coverage.py`). Keep attestations current when a lab changes |
-| Coverage gate for every object | **Complete** | Labs, all 9 quiz pathways, and all 13 role-profile capstones map cleanly; every level badge carries an explicit competency list in `badge-competencies.yaml` (50 level badges), generated from the reviewed lab contracts and gated in CI. Audit result: `READY for Release 6 object coverage` |
+| Competency contracts | **In progress** | 312 labs mapped: 230 reviewed, **82 baseline-derived awaiting SME review** (`audit-release6-coverage.py` reports Foundation 6.0 NOT READY on those 82 pending reviews). Keep attestations current when a lab changes |
+| Coverage gate for every object | **Structurally complete** | 312 labs, 11 quiz pathways, 13 role-profile capstones, and 102 level badges map cleanly; audit reports 0 structural gaps (missing contracts, missing/unknown competencies, bad weights, unmapped quiz pathways all 0). Full readiness waits on the 82 contract reviews; badges are derived from the lab contracts and gated in CI |
 | Learner-visible score gate | **Complete** | DNA, portfolio, readiness, competency views, analytics PDFs, and the portfolio export show unmeasured rather than zero. The transcript PDF now renders a Competency Evidence section where missing scores read **Not measured** and provisional scores are labelled; competency evidence is included only when advanced DNA insights are enabled and `cyber_dna` consent is on |
 | Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
-| Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, and instructor API exist; editor UI, publication, and exports do not |
+| Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, instructor API, `/capstone-builder` editor UI, and Markdown/PDF exports exist; publication to a course and LMS packaging remain |
 | Career GPS navigation contract (6.1) | **Shipped, post-5.65.15** | `GET /api/navigation/position` and `/route/{role_id}`: position, ranked destinations, territory, ordered gaps with one lab each, and a four-factor pivot. Consent-gated on `cyber_gps`. See [Navigation contract](NAVIGATION-CONTRACT.md) |
 | Career GPS charts (6.1) | **Shipped** | Position map, route chart, and transfer chart render on the navigation contract v1.2; the opt-in, lazily loaded 3D constellation ships with keyboard controls, reduced-motion handling, and an accessible list view; evidence tiers and freshness bands are exposed on position and route |
 | Six instructor dashboards (6.1) | **Not started** | Definitions exist; the evidence operations summary is not the class-competency dashboard |
@@ -173,17 +174,21 @@ proof, authentication hardening, and the release rehearsal.
 
 ### Critical path to 6.0
 
-1. **Keep the contracts current.** All 230 are reviewed; the campaign is closed.
-   When a lab changes, re-attest rather than re-run the campaign. Workflow:
-   [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
-2. **Coverage shape (resolved).** `python scripts/audit-release6-coverage.py
-   --fail-on-gaps` reports `READY for Release 6 object coverage` and
-   `Foundation (6.0): READY`. The 13 role-profile capstones map to their
-   critical competencies through the reviewed role file and Capstone Builder;
-   all 50 level badges have explicit competency lists in
-   `platform/backend/app/data/badge-competencies.yaml`, derived from the
-   reviewed lab contracts and checked by `scripts/generate-badge-competencies.py
-   --check`.
+1. **Review the 82 ready-lab contracts.** The earlier 230 contracts are
+   reviewed and the campaign for them is closed; the 82 December 2026
+   ready-lab contracts need subject-matter review in track-sized batches.
+   Workflow: [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md);
+   queue: [review queue](COMPETENCY-REVIEW-QUEUE.md). When a reviewed lab
+   changes, re-attest it rather than re-running the campaign.
+2. **Coverage shape (structurally resolved).** `python
+   scripts/audit-release6-coverage.py --fail-on-gaps` reports 0 structural
+   gaps; the 13 role-profile capstones map to their critical competencies
+   through the reviewed role file and Capstone Builder, and all 102 level
+   badges have explicit competency lists in
+   `platform/backend/app/data/badge-competencies.yaml`, derived from the lab
+   contracts and checked by `scripts/generate-badge-competencies.py --check`.
+   `--require-reviewed` and `Foundation (6.0)` remain red until the 82 reviews
+   are recorded.
 3. **Learner-visible rule (closed).** The portfolio export says *Not measured*,
    analytics PDFs print a dash for a zero denominator with a legend, and the
    transcript PDF now renders competency evidence with **Not measured** for
@@ -302,7 +307,7 @@ Release 6 is designed for the questions an academic review actually asks.
 
 | Measure | Target |
 |---|---|
-| Labs with a reviewed competency contract | 230 of 230 |
+| Labs with a reviewed competency contract | 312 of 312 (currently 230 of 312) |
 | Objects with a competency mapping | 100% of labs, quizzes, assessments, capstones, badges |
 | Evidence records with a rubric version and provenance | 100% |
 | Capstone generation coverage of a role profile | At least 90% of critical competencies |

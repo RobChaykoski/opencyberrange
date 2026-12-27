@@ -136,9 +136,10 @@ they were computed with.
 
 ## Review queue
 
-The 197 baseline contracts already carry competency IDs, weights, evidence
-weights, prerequisites, duration, and reliability. Release 6 completes the
-subject-matter review:
+The 82 baseline contracts from the December 2026 ready-lab pack already carry
+competency IDs, weights, evidence weights, prerequisites, duration, and
+reliability; the earlier 230 contracts are reviewed. Release 6 completes the
+subject-matter review of the remaining 82:
 
 1. Prioritize by recorded completions and pathway exposure.
 2. Review the contract against the lab, workbook, and harness.
@@ -162,8 +163,8 @@ subject-matter review:
 
 ## Acceptance criteria
 
-- 230 of 230 labs have a reviewed contract, or a documented exception with an
-  owner and a date.
+- 312 of 312 labs have a reviewed contract (currently 230 of 312), or a
+  documented exception with an owner and a date.
 - 100% of workbooks, quizzes, assessments, capstones, and badges have a mapping.
 - A read API exposes the taxonomy and mappings with a version and a change log.
 - Crosswalks exist for NICE work roles, CS2023 knowledge areas, CAE-CD

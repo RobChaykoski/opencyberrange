@@ -1,14 +1,17 @@
 # Next steps
 
-Status: **Release `5.65.90` is deployed to development and production.** This
+Status: **Release `5.65.95` is deployed to development and production.** This
 page tracks what is left; the deployed state is
 [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](PRODUCTION-DEPLOYMENT-STATEMENT.md).
 
 ## Now
 
-1. **Keep competency contracts current.** All 230 lab contracts are reviewed
-   and the review campaign is closed; re-attest a contract when its lab
-   changes using the [review guide](COMPETENCY-REVIEW-GUIDE.md).
+1. **Review the 82 ready-lab contracts and keep contracts current.** 230 of
+   312 lab contracts are reviewed; the 82 December 2026 ready-lab contracts
+   await SME review using the [review guide](COMPETENCY-REVIEW-GUIDE.md) and
+   [review queue](COMPETENCY-REVIEW-QUEUE.md). Re-attest a contract when its lab
+   changes. Clear `python scripts/audit-release6-coverage.py --require-reviewed`
+   before the Release 6.0 clean-install and restore-drill rehearsal.
 2. **Capstone Builder (6.1).** The planner, saved plans, approval gate, API,
    `/capstone-builder` editor, and Markdown/PDF exports exist; publication to a
    course and LMS packaging remain.
