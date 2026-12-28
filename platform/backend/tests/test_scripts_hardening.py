@@ -55,6 +55,44 @@ def test_lab_isolation_audit_has_no_unsudoed_rangebox_privilege_finding():
         check=False,
     )
     assert "entrypoint-privilege" not in result.stdout
+    # The Calico policy simulator mentions the metadata address only as
+    # synthetic evidence text; it must not be flagged as a student target.
+    assert "lab-target-management-endpoint" not in result.stdout
+
+
+def test_lab_isolation_audit_flags_management_endpoint_in_declared_targets(tmp_path):
+    import json
+
+    lab = tmp_path / "labs" / "Test" / "test-1-1-metadata-target"
+    lab.mkdir(parents=True)
+    (lab / "docker-compose.yml").write_text(
+        "services:\n  target:\n    image: alpine:3.19\n    security_opt:\n"
+        "      - no-new-privileges:true\n",
+        encoding="utf-8",
+    )
+    (lab / "lab.yaml").write_text(
+        "hostnames:\n  - hostname: 169.254.169.254\n    description: metadata\n",
+        encoding="utf-8",
+    )
+    result = subprocess.run(
+        [
+            sys.executable,
+            str(SCRIPTS / "audit-lab-isolation.py"),
+            "--json",
+            "--labs",
+            str(tmp_path / "labs"),
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 1, result.stderr
+    payload = json.loads(result.stdout)
+    assert any(
+        item["check"] == "lab-target-management-endpoint"
+        for item in payload["critical"]
+    )
 
 
 def test_post_install_check_uses_python_for_backend_health():

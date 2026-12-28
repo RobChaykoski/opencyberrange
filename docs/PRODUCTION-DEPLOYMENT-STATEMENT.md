@@ -44,6 +44,12 @@ development reports **7**. These await an administrator's review in
 **Admin -> System -> Integrity**; the health warning is expected until that
 evidence is reviewed.
 
+A follow-up commit after the tag narrowed `scripts/audit-lab-isolation.py` to
+check declared lab target fields (`hostnames` and `topology`) rather than raw
+`lab.yaml` prose, so the offline Calico simulator's synthetic metadata-evidence
+string is no longer reported as a critical target; regression tests cover both
+the real catalogue and a synthetic management-endpoint target.
+
 ## 5.65.97 deployment verification
 
 Production and development. Release 5.65.97 adds a cryptography bill of

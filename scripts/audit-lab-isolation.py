@@ -68,6 +68,13 @@ def _is_host_path(source: str) -> bool:
     return source.startswith(("/", "~")) or bool(re.match(r"^[A-Za-z]:[\\/]", source))
 
 
+def _display_path(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
 def audit_lab(lab_dir: Path) -> list[dict]:
     findings: list[dict] = []
     compose_path = lab_dir / "docker-compose.yml"
@@ -80,7 +87,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
             "service": "-",
             "check": "compose-parse",
             "detail": compose["__parse_error__"],
-            "file": str(compose_path.relative_to(ROOT)),
+            "file": _display_path(compose_path),
         })
         return findings
 
@@ -94,7 +101,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                 "service": service_name,
                 "check": "privileged",
                 "detail": "privileged: true grants the container host-level capabilities.",
-                "file": str(compose_path.relative_to(ROOT)),
+                "file": _display_path(compose_path),
             })
 
         for key in HOST_NETWORK_KEYS:
@@ -104,7 +111,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": f"{key}-host",
                     "detail": f"{key}: host shares the host namespace.",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
 
         for volume in _as_list(service.get("volumes")):
@@ -116,7 +123,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": "docker-socket",
                     "detail": f"Mounts the Docker control socket: {source}:{target}",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
             elif _is_host_path(source):
                 findings.append({
@@ -127,7 +134,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                         f"{'Read-only' if read_only else 'Writable'} host path "
                         f"{source} mounted at {target}."
                     ),
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
             elif any(word in lowered for word in SENSITIVE_VOLUME_WORDS):
                 findings.append({
@@ -135,7 +142,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": "sensitive-volume-name",
                     "detail": f"Volume name suggests flags or credentials: {source}:{target}",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
 
         for cap in _as_list(service.get("cap_add")):
@@ -146,7 +153,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": f"cap-{cap.lower()}",
                     "detail": f"cap_add: {cap} can reach host resources.",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
             elif cap in HIGH_CAPS:
                 findings.append({
@@ -154,7 +161,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": f"cap-{cap.lower()}",
                     "detail": f"cap_add: {cap} is powerful; confirm the lab needs it.",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
 
         if service.get("devices"):
@@ -163,7 +170,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                 "service": service_name,
                 "check": "devices",
                 "detail": "Passes host devices into the container.",
-                "file": str(compose_path.relative_to(ROOT)),
+                "file": _display_path(compose_path),
             })
 
         for opt in _as_list(service.get("security_opt")):
@@ -173,7 +180,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": "security-opt-unconfined",
                     "detail": f"security_opt: {opt}",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
 
         user = str(service.get("user", "") or "").strip()
@@ -183,7 +190,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                 "service": service_name,
                 "check": "root-user",
                 "detail": "No user: set; the service runs as root unless the image drops privileges.",
-                "file": str(compose_path.relative_to(ROOT)),
+                "file": _display_path(compose_path),
             })
         elif user in {"0", "root", "0:0"}:
             findings.append({
@@ -191,7 +198,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                 "service": service_name,
                 "check": "root-user",
                 "detail": f"user: {user} runs as root.",
-                "file": str(compose_path.relative_to(ROOT)),
+                "file": _display_path(compose_path),
             })
 
         for host in _as_list(service.get("extra_hosts")):
@@ -201,7 +208,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": "extra-host",
                     "detail": f"extra_hosts points at a management or metadata endpoint: {host}",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
 
         for env in _as_list(service.get("environment")):
@@ -212,7 +219,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                     "service": service_name,
                     "check": "environment-management-endpoint",
                     "detail": f"Environment value references a management endpoint: {text}",
-                    "file": str(compose_path.relative_to(ROOT)),
+                    "file": _display_path(compose_path),
                 })
 
     # Dockerfiles: a privileged flag or socket reference is just as dangerous.
@@ -228,7 +235,7 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                 "service": "-",
                 "check": "dockerfile-control-plane",
                 "detail": "Dockerfile references the Docker socket or privileged mode.",
-                "file": str(dockerfile.relative_to(ROOT)),
+                "file": _display_path(dockerfile),
             })
         if re.search(r"(?im)^\s*user\s+root\s*$", text):
             findings.append({
@@ -236,21 +243,45 @@ def audit_lab(lab_dir: Path) -> list[dict]:
                 "service": "-",
                 "check": "dockerfile-root-user",
                 "detail": "Dockerfile explicitly sets USER root.",
-                "file": str(dockerfile.relative_to(ROOT)),
+                "file": _display_path(dockerfile),
             })
 
     # lab.yaml should never point a student target at the management plane.
+    # Check the declared target fields only: a simulation lab may legitimately
+    # mention the metadata address as narrative/evidence (for example a mock
+    # Calico policy that teaches blocking it) without targeting it.
     lab_yaml = lab_dir / "lab.yaml"
     if lab_yaml.is_file():
-        text = lab_yaml.read_text(encoding="utf-8-sig", errors="replace")
+        lab_data = _load_yaml(lab_yaml)
+        if "__parse_error__" in lab_data:
+            target_text = lab_yaml.read_text(encoding="utf-8-sig", errors="replace")
+        else:
+            targets: list[str] = []
+            for entry in _as_list(lab_data.get("hostnames")):
+                if isinstance(entry, dict):
+                    targets.append(str(entry.get("hostname") or ""))
+                    targets.append(str(entry.get("description") or ""))
+                else:
+                    targets.append(str(entry))
+            topology = lab_data.get("topology") or {}
+            if isinstance(topology, dict):
+                for node in _as_list(topology.get("nodes")):
+                    if isinstance(node, dict):
+                        targets.extend(
+                            str(node.get(key) or "")
+                            for key in ("id", "label", "hostname", "description", "ip", "address")
+                        )
+                    else:
+                        targets.append(str(node))
+            target_text = "\n".join(targets)
         for hint in MANAGEMENT_HINTS:
-            if hint in text:
+            if hint in target_text:
                 findings.append({
                     "severity": "critical" if "169.254.169.254" in hint or "docker.sock" in hint else "high",
                     "service": "-",
                     "check": "lab-target-management-endpoint",
-                    "detail": f"lab.yaml references {hint}.",
-                    "file": str(lab_yaml.relative_to(ROOT)),
+                    "detail": f"lab.yaml target references {hint}.",
+                    "file": _display_path(lab_yaml),
                 })
     return findings
 
@@ -299,7 +330,7 @@ def audit_rangebox_entrypoint() -> list[dict]:
                 f"entrypoint.sh:{number} runs a privileged command as "
                 f"USER {final_user} without sudo: {stripped[:120]}"
             ),
-            "file": str(entrypoint.relative_to(ROOT)),
+            "file": _display_path(entrypoint),
         })
     return findings
 
