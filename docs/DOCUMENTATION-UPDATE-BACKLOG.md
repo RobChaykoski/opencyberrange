@@ -15,9 +15,9 @@ and `docs/COUNTS.md` before editing.
 - Corrected stale active-catalogue counts in `docs/NAVIGATION-CONTRACT.md`
   (312 competency contracts), `docs/RELEASE-TEST-PLAN.md` (230 reviewed / 82
   pending SME attestation), and `docs/TRACK-NON-TERRESTRIAL-SECURITY.md` (NTN
-  contracts now baseline-derived). `docs/LAB-TOOL-AUDIT.md` is a dated snapshot
-  covered by the signed supply-chain lock; its 223-lab inventory was left
-  unchanged pending the next release lock refresh.
+  contracts now baseline-derived). `docs/LAB-TOOL-AUDIT.md` remains a dated
+  2026-11-30 snapshot and now carries an explicit note to rerun
+  `scripts/audit-lab-tools.py`.
 - Recorded the 28 December verification pass in
   `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`: live health, container memory,
   database connections, backups, timers, 1,026 backend tests passed / 679
@@ -29,14 +29,16 @@ and `docs/COUNTS.md` before editing.
   package-lock-aligned frontend versions, and current release/signed-tag
   metadata. The "latest available" column remains the 26 November 2026
   snapshot, as noted in the file.
-- **Follow-up for the next release:** `versions.yaml` backend/frontend locked
-  snapshots have drifted from `requirements.txt` and
-  `platform/frontend/package-lock.json` (for example PyYAML 6.0.3 vs 6.0.4,
-  PyOTP 2.10.0 vs 2.12.3, and 11 frontend locked entries behind the lock;
-  `python-dateutil`, `webauthn`, `websocket-client`, and
-  `@simplewebauthn/browser` are not listed). `versions.yaml` is part of the
-  signed supply-chain lock, so align it in the next release-change commit with
-  `supply_chain.py --update` and re-signing rather than editing it alone.
+- Aligned `versions.yaml` with `requirements.txt` and
+  `platform/frontend/package-lock.json`: backend additions/updates
+  (PyYAML 6.0.4, PyOTP 2.12.3, `python-dateutil`, `websocket-client`,
+  `webauthn`), declared frontend ranges, and 11 locked frontend versions plus
+  the previously missing dependency entries. Regenerated
+  `supply-chain.lock.json` and re-signed its detached signature with the
+  release key.
+- Removed the tracked duplicate `.onboarding-docs.zip` archive (the
+  `.onboarding-docs/` folder remains the source of truth), as recommended in
+  [Repository polish and cleanup](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md).
 
 ## Completed in the 22 December pass
 

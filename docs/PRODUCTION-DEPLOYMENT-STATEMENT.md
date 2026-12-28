@@ -39,13 +39,12 @@ regenerated for 312 labs, stale active-count wording in
 `NAVIGATION-CONTRACT.md`, `RELEASE-TEST-PLAN.md`, and
 `TRACK-NON-TERRESTRIAL-SECURITY.md` corrected, and the
 `docs/_project_overview/` pack refreshed to `5.65.95` (API 556 paths / 624
-operations, PostgreSQL 17, package-lock-aligned frontend versions). Ignored
-local build and log artifacts were removed; no tracked release asset changed.
-Follow-up noted in `DOCUMENTATION-UPDATE-BACKLOG.md`: `versions.yaml` backend
-and frontend locked snapshots are behind `requirements.txt` / `package-lock.json`
-and should be aligned in the next release commit with a re-signed supply-chain
-lock; the dated, lock-covered `LAB-TOOL-AUDIT.md` snapshot awaits the same
-refresh.
+operations, PostgreSQL 17, package-lock-aligned frontend versions). Also aligned
+`versions.yaml` with `requirements.txt` and `package-lock.json`, added the
+dated-snapshot note to `LAB-TOOL-AUDIT.md`, re-signed the regenerated
+`supply-chain.lock.json`, and removed the tracked duplicate
+`.onboarding-docs.zip`. Ignored local build and log artifacts were removed; no
+runtime release asset or deploy path changed.
 
 ## 5.65.95 deployment verification
 

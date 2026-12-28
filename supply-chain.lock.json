@@ -100,7 +100,7 @@
       "sha256": "05c902b2b3eb641955bc7a760b5f8c975b9187ae94bcf6b94dd3fb4a34b5bc9f"
     },
     "docs/LAB-TOOL-AUDIT.md": {
-      "sha256": "9f97b92ab7ffe4cbb5fae4ded9338f77bc09ff446b280ec5591b2cec688b667f"
+      "sha256": "692324ae973e4c08e552fcf02d1e1e86559606fbbf16e58264c8826bf53a0aa4"
     },
     "docs/LANGUAGE-FOR-LEARNING.md": {
       "sha256": "4bafd3133d338dec643e92315ae6ac0e300a9c4b665494af660d5977b1e51dc7"
@@ -3016,7 +3016,7 @@
       "sha256": "e6167bfe4c081dbe5a7495e9cb46ee794e234978e3e460d4e62b9e26217f19a6"
     },
     "versions.yaml": {
-      "sha256": "6a82729157e124d3f46da942b33b3e64c31105c1be1624ef524d0cf66f991af5"
+      "sha256": "f10ef06de6eb34414090688407782824dbe7dc4b33c39bccfa83efc34c4c488d"
     }
   },
   "generator": "scripts/supply_chain.py",

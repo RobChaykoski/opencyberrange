@@ -10,6 +10,9 @@ two and records what was fixed.
 
 ## Inventory (2026-11-30)
 
+> Dated snapshot: the catalogue has since grown to 312 labs. Rerun
+> `python scripts/audit-lab-tools.py` for current tool-metadata coverage.
+
 | Measure | Value |
 |---|---|
 | Labs | 223 |
