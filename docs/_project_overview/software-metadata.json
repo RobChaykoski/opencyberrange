@@ -3,9 +3,9 @@
   "product": {
     "name": "SWOCTS Cyber Range",
     "powered_by": "OpenCyberRange",
-    "version": "5.65.95",
-    "signed_tag": "v5.65.95",
-    "release_date": "2026-12-27",
+    "version": "5.65.96",
+    "signed_tag": "v5.65.96",
+    "release_date": "2026-12-28",
     "edition": "Community / Academic",
     "licence": "PolyForm Noncommercial License 1.0.0",
     "repository": "RobChaykoski/opencyberrange"

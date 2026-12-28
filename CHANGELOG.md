@@ -2,6 +2,47 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.96] - 2026-12-28
+
+### Added
+
+- **Recovery-code used notifications:** consuming a single-use MFA recovery
+  code now emails the account holder a best-effort security notice with the
+  remaining code count and a link to Profile -> Security & privacy to generate
+  a new set. The notice is queued for recovery-code login, step-up
+  verification, reauthentication, and administrator MFA-reset reauthentication,
+  controlled by `notify_recovery_code_used` and
+  `mail_template_recovery_code_used_*`, and never includes a code.
+
+### Changed
+
+- **Dependency refresh within supported majors:** FastAPI 0.170.1, Uvicorn
+  0.58.0, SQLAlchemy 2.1.10, psycopg 3.3.11, pwdlib 0.4.2, bcrypt 5.1.0,
+  python-multipart 0.0.37, pydantic-settings 2.16.4, email-validator 2.4.0,
+  PyYAML 6.0.5, APScheduler 3.11.4, PyOTP 2.12.5, webauthn 3.1.0, redis 8.2.1,
+  qrcode 8.3.1; dev mkdocs-material 9.8.3 and ruff 0.17.8; docs toolchain pins
+  aligned in the wiki-builder image and Quality/docs-publish workflows;
+  frontend lockfile refreshed within existing ranges (Vue 3.5.48, vue-router
+  5.7.7, axios 1.23.0, DOMPurify 3.5.2, marked 18.4.4, Vite 8.4.6, ESLint
+  10.17.0, and plugins). cryptography remains 50.0.2 pending its major wave.
+- **Release 6.0 authentication hardening:** recovery-code-used notifications
+  complete the authentication-hardening scope; the contract-review dashboard
+  documentation now reflects the implemented `/contract-review` workspace.
+- **About inventory and documentation:** regenerated `about.json`,
+  `build.json`, licence copies, and backend/frontend CycloneDX SBOMs; refreshed
+  overview metadata/SBOM counts, lab counts/freshness docs, and the signed
+  supply-chain lock; removed the duplicate `.onboarding-docs.zip` archive.
+
+### Fixed
+
+- **FastAPI 0.170 route auditing:** `app/security/route_audit.py` now resolves
+  lazy included-router contexts (`effective_route_contexts()`) so route
+  protection and object-route manifest checks cover every effective route.
+- **Wiki CSP hashes:** regenerated `tools/wiki-gen/csp-script-hashes.txt` for
+  mkdocs-material 9.8.3 (14 hashes across 637 pages; 0 inline event handlers).
+- **OpenAPI export:** refreshed for the new upload `format: binary` schema
+  fields (556 paths / 624 operations).
+
 ## [5.65.95] - 2026-12-27
 
 ### Added

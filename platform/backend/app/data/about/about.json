@@ -1,9 +1,9 @@
 {
-  "generated_for_release": "5.65.95",
-  "release_date": "2026-12-27",
+  "generated_for_release": "5.65.96",
+  "release_date": "2026-12-28",
   "platform": {
     "name": "SWOCTS Cyber Range",
-    "version": "5.65.95",
+    "version": "5.65.96",
     "status": "release",
     "edition": "Community / Academic",
     "python": "3.13",

@@ -1,8 +1,8 @@
 {
-  "version": "5.65.95",
-  "git_sha": "34c72ae1",
-  "built_at": "2026-12-28T19:30:40+00:00",
-  "release_date": "2026-12-27",
+  "version": "5.65.96",
+  "git_sha": "21f40fe2",
+  "built_at": "2026-12-28T19:55:28+00:00",
+  "release_date": "2026-12-28",
   "status": "release",
   "python": "3.13",
   "node": "22",

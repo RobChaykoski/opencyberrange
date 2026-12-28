@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.96
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.96` | SWOCTS Cyber Range Release 5.65.96 | Recovery-code-used security notifications, dependency refresh (FastAPI 0.170, Uvicorn 0.58, SQLAlchemy 2.1.10, psycopg 3.3.11, and frontend lockfile updates), FastAPI 0.170 route-audit compatibility, regenerated About/SBOMs, docs toolchain alignment, and refreshed wiki CSP hashes |
+
 ## Release 5.65.95
 
 | Tag | Release | Status |
