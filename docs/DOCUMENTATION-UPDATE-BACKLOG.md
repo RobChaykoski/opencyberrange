@@ -1,9 +1,42 @@
 # Documentation update backlog
 
-Last reviewed: **22 December 2026** (Release `5.65.87`). This is the persistent
+Last reviewed: **28 December 2026** (Release `5.65.95`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 28 December verification pass
+
+- Refreshed `docs/COUNTS.md` registered-lab counts to production **312** and
+  development **321** (verified against both live databases after the
+  `5.65.95` discovery run) and noted the pre-discovery 223/232 baseline.
+- Regenerated `docs/LAB-FRESHNESS.md` for the 312-lab catalogue (0 stale, 306
+  provisional difficulty-evidence rows, 0 promotion candidates).
+- Corrected stale active-catalogue counts in `docs/NAVIGATION-CONTRACT.md`
+  (312 competency contracts), `docs/RELEASE-TEST-PLAN.md` (230 reviewed / 82
+  pending SME attestation), and `docs/TRACK-NON-TERRESTRIAL-SECURITY.md` (NTN
+  contracts now baseline-derived). `docs/LAB-TOOL-AUDIT.md` is a dated snapshot
+  covered by the signed supply-chain lock; its 223-lab inventory was left
+  unchanged pending the next release lock refresh.
+- Recorded the 28 December verification pass in
+  `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`: live health, container memory,
+  database connections, backups, timers, 1,026 backend tests passed / 679
+  DB-skipped, 331 frontend tests passed, lint/i18n/a11y/bundle budgets, npm
+  and OSV dependency scans clean, docs map/links/publication audits clean.
+- Refreshed `docs/_project_overview/` (`README.md`, `INFRASTRUCTURE.md`,
+  `NETWORK-MAP.md`, `SOFTWARE-METADATA.md`, `software-metadata.json`) to
+  release `5.65.95`: API contract 556 paths / 624 operations, PostgreSQL 17,
+  package-lock-aligned frontend versions, and current release/signed-tag
+  metadata. The "latest available" column remains the 26 November 2026
+  snapshot, as noted in the file.
+- **Follow-up for the next release:** `versions.yaml` backend/frontend locked
+  snapshots have drifted from `requirements.txt` and
+  `platform/frontend/package-lock.json` (for example PyYAML 6.0.3 vs 6.0.4,
+  PyOTP 2.10.0 vs 2.12.3, and 11 frontend locked entries behind the lock;
+  `python-dateutil`, `webauthn`, `websocket-client`, and
+  `@simplewebauthn/browser` are not listed). `versions.yaml` is part of the
+  signed supply-chain lock, so align it in the next release-change commit with
+  `supply_chain.py --update` and re-signing rather than editing it alone.
 
 ## Completed in the 22 December pass
 

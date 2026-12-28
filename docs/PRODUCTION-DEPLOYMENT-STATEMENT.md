@@ -9,6 +9,44 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 28 December 2026 verification pass (no release)
+
+A routine post-deployment audit re-checked `v5.65.95` with no code or release
+change. Production and development both reported `5.65.95` healthy with the
+database up; core OCR containers were healthy; zero failed systemd units;
+backend logs for the preceding 24 hours contained no traceback, error, or
+exception lines. Production held 312 registered labs and development 321
+(development keeps extra test rows); PostgreSQL connections were 37 of 100 on
+production and 10 of 100 on development. Container memory stayed inside limits
+(production backend 1.03 GiB of 2 GiB, database 222 MiB of 8 GiB, Valkey
+25 MiB of 512 MiB, frontend 18 MiB of 256 MiB), disk use was 13% on production
+and 23% on development, and production backups ran through 28 December
+03:15 UTC with earlier snapshots retained. Timers were active on both hosts
+(production `ocr-monitor`, `ocr-platform-watchdog`, `ocr-db-integrity`;
+development `ocr-platform-watchdog`, `ocr-db-integrity`).
+
+Local checks: backend `ruff check app` clean; backend pytest 1,026 passed /
+679 DB-skipped / 0 failed; frontend Vitest 331 passed; frontend lint 0 errors
+(warnings only); i18n budget 6047 passed; a11y baseline 562 passed; bundle
+budget passed (largest chunk 535 KB, Admin 304 KB); `npm audit` 0
+vulnerabilities; OSV query of the 28 pinned backend packages returned 0
+advisories; documentation map 527 documents passed; links 1,655 files clean;
+publication audit 0 findings over 312 indexed lab flags. Bandit medium findings
+were reviewed and are expected (parameterized SQL fragments, intentional
+service directory modes, fixed HTTPS release URLs). Documentation refreshed:
+`COUNTS.md` live registered-lab counts (312/321), `LAB-FRESHNESS.md`
+regenerated for 312 labs, stale active-count wording in
+`NAVIGATION-CONTRACT.md`, `RELEASE-TEST-PLAN.md`, and
+`TRACK-NON-TERRESTRIAL-SECURITY.md` corrected, and the
+`docs/_project_overview/` pack refreshed to `5.65.95` (API 556 paths / 624
+operations, PostgreSQL 17, package-lock-aligned frontend versions). Ignored
+local build and log artifacts were removed; no tracked release asset changed.
+Follow-up noted in `DOCUMENTATION-UPDATE-BACKLOG.md`: `versions.yaml` backend
+and frontend locked snapshots are behind `requirements.txt` / `package-lock.json`
+and should be aligned in the next release commit with a re-signed supply-chain
+lock; the dated, lock-covered `LAB-TOOL-AUDIT.md` snapshot awaits the same
+refresh.
+
 ## 5.65.95 deployment verification
 
 Production and development. Release 5.65.95 integrates the December 2026

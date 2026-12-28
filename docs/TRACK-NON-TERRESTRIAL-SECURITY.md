@@ -54,8 +54,9 @@ list because it needs hardware.
 - Evidence is the analyst note plus the captured demonstration, submitted through
   `lab_submissions`; the capstone adds a recovery plan with a stated residual
   risk.
-- Contracts are **not** written yet; each lab gets one at build time, in the same
-  batch style as the existing 223.
+- The NTN labs are now built and carry baseline-derived contracts pending SME
+  attestation, in the same batch style as the original 223; the catalogue now
+  has 312 contracts.
 
 ## Why a separate track
 

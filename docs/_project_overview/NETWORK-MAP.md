@@ -1,6 +1,6 @@
 # Internal network map
 
-Status: **current for release 5.56.1** (26 November 2026).
+Status: **current for release 5.65.95** (28 December 2026).
 
 This map describes the production Compose stack and the lab/VPN networks it
 creates. Real public addresses and the management IP are replaced with
@@ -106,7 +106,7 @@ interfaces.
 |---|---|---|---|---|
 | `ocr-frontend` | `ocr-frontend:latest` (nginx base) | `opencyberrange_default` | `80`, `443`, `8443` | TLS, SPA, `/api` proxy, wiki, VNC WebSocket edge |
 | `ocr-backend` | built from `platform/backend` | `opencyberrange_default`, `opencyberrange_docker_control` | `127.0.0.1:8000` | FastAPI, scheduler, orchestrator, consent gate |
-| `ocr-db` | `postgres:15-alpine` | `opencyberrange_default` | none | Durable relational state |
+| `ocr-db` | `postgres:17-alpine` | `opencyberrange_default` | none | Durable relational state |
 | `ocr-valkey` | `valkey/valkey:9.1.3-alpine` | `opencyberrange_default` | none | Shared rate-limit counters |
 | `ocr-docker-proxy` | `tecnativa/docker-socket-proxy:0.3.0` | `opencyberrange_docker_control` | none | Allowlisted Docker API on `2375` |
 | `ocr-wiki-builder` | `ocr-wiki-builder:latest` | `tools` profile; repo + `wiki_data` volumes | none | One-shot MkDocs build |

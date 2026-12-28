@@ -11,17 +11,19 @@ when updating the README, release notes, or a deployment record.
 | Competency contracts | **312** | `platform/backend/app/data/competency-contracts.yaml` |
 | Labs with a workbook link | **301** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **11** | remaining `lab.yaml` files |
-| Registered labs (production) | **223** | `labs` table after discovery |
-| Registered labs (development) | **232** | `labs` table; development keeps extra test rows |
+| Registered labs (production) | **312** | `labs` table after discovery (verified 28 December 2026) |
+| Registered labs (development) | **321** | `labs` table; development keeps extra test rows (verified 28 December 2026) |
 | Public catalogue labs | **264** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Tracks | **20** | track folders under `platform/labs` |
 
 The badge and headline should use **312 lab definitions** and, when referring
 to workbook coverage, **301 workbook-mapped labs**. A deployment record should
-state the registered count for that host; production was **223** and development
-**232** before the ready-lab pack was integrated. Discovery registers the new
-labs after deployment and the counts should be refreshed from the host.
+state the registered count for that host; production is **312** and development
+**321** as of 28 December 2026 (the ready-lab pack before discovery was 223 and
+232). Post-`5.65.95` discovery created 82 labs and updated 230 on production
+(validation 312 ok / 0 warnings / 0 errors); refresh the counts from the host
+after each discovery run.
 
 The student dashboard and exercise catalogue show **264 public exercises**,
 because 47 of the 312 are course-scoped. Do not treat the 264 total as a

@@ -145,7 +145,7 @@ a false claim about a person who has not started.
 ```
 
 Steps are ordered by domain then competency id, and each names one lab drawn
-from the 223 competency contracts, shortest first, so the first step is
+from the 312 competency contracts, shortest first, so the first step is
 reachable today. The duration is `sum(first lab minutes) / weekly hours` and is
 labelled a curriculum estimate — a planning aid, not a promise.
 

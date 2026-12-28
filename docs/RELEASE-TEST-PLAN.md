@@ -278,9 +278,11 @@ Attach to the release record:
   penetration test of the host.
 - Backup restore is a manual drill with a disposable host.
 - Accessibility needs human testers with NVDA, JAWS, and Narrator.
-- All 223 competency contracts carry a signed subject-matter review. Seventeen
-  labs changed after sign-off (hint and timing corrections), so their lab hash
-  no longer matches; re-attest those in the review UI before Release 6.
+- The catalogue has 312 competency contracts: 230 are subject-matter reviewed
+  and the 82 December 2026 ready-lab contracts are baseline-derived pending SME
+  attestation. Earlier signed-review drift (labs changed after sign-off) still
+  needs re-attestation in the review UI before Release 6; see
+  [`RELEASE-6-SCOPE.md`](RELEASE-6-SCOPE.md).
 
 ## Related
 

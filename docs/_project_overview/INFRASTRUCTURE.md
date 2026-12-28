@@ -1,6 +1,6 @@
 # Infrastructure and component communications
 
-Status: **current for release 5.56.1** (26 November 2026).
+Status: **current for release 5.65.95** (28 December 2026).
 
 This page shows the runtime components and every communication path that matters
 for operation, security review, and troubleshooting. It uses placeholders for
@@ -33,7 +33,7 @@ flowchart TB
     end
 
     subgraph Data["Persistent data"]
-        PG[("PostgreSQL 15<br/>users, labs, courses,<br/>completions, audit")]
+        PG[("PostgreSQL 17<br/>users, labs, courses,<br/>completions, audit")]
         VK[("Valkey 9<br/>rate-limit counters")]
         WB[("workbook_data<br/>Exercise Studio")]
         BK[("backups_data<br/>database dumps")]
