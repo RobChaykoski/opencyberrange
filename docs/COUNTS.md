@@ -15,6 +15,7 @@ when updating the README, release notes, or a deployment record.
 | Registered labs (development) | **321** | `labs` table; development keeps extra test rows (verified 28 December 2026) |
 | Public catalogue labs | **264** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
+| Draft labs | **1** | `visibility = 'draft'`; not visible to learners |
 | Tracks | **20** | track folders under `platform/labs` |
 
 The badge and headline should use **312 lab definitions** and, when referring
@@ -26,8 +27,12 @@ state the registered count for that host; production is **312** and development
 after each discovery run.
 
 The student dashboard and exercise catalogue show **264 public exercises**,
-because 47 of the 312 are course-scoped. Do not treat the 264 total as a
-missing-content bug; confirm the public/course split before changing the count.
+because 47 of the 312 are course-scoped and 1 is draft. Do not treat the 264
+total as a missing-content bug; confirm the public/course split before changing
+the count. On 28 December 2026 the production and development `labs` rows were
+reconciled with `lab.yaml` so the five `osint-2-*` safety-scoped labs are
+`course` on both hosts (production now 264 public / 47 course / 1 draft; the
+development database has 321 rows including 9 extra draft test rows).
 
 The 5.17.2 wave added 19 pathway labs: 9 Active Directory exercises
 (`windows-11-*`) and 10 modern application-security exercises (`web-11-*`).
@@ -44,9 +49,16 @@ superseded by the two identity-2-* labs.
 The ready-labs content pack from December 2026 added 82 labs across detection,
 non-terrestrial systems, identity, vulnerability management, security
 operations, platform engineering, network engineering, cyber-physical security,
-AI agentic skills, API security, and DNS/email integrity. All were wired into
+AI agentic skills, API security, and DNS/email integrity. All 82 are wired into
 the catalogue, manifests, contracts, workbook, and quizzes or chapter concept
-checks.
+checks. Every one has a workbook page, learning outcomes, assessment criteria,
+evidence requirements, ATT&CK mappings, and tools metadata; 77 declare
+prerequisite lab slugs (the five first-level labs of new tracks intentionally
+have none). Verified 28 December 2026: `lint_labs`, `validate-lab.py --all`
+(312 labs, 0 errors / 0 warnings), `lab_harness.py --validate-all` (312
+manifests), `lab_qa.py --static` (`PASS with warnings`, 15 known non-blocking
+warnings), `check-quiz-banks.py --check` (41 valid banks), and
+`generate-workbook-coverage.py --check` all pass.
 
 ## Curriculum-manifest state
 

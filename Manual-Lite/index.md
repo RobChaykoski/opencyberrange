@@ -75,10 +75,12 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
   supporting signals in the Career Atlas and Career GPS; they never count as
   verified platform evidence. See
   [External learning and credentials](02_Student_Guide/35_External_Credentials.md).
-- **224 lab definitions, 213 with workbooks.** Of those, 176 are in the public
-  catalogue and 47 are scoped to an assigned course. The catalogue now includes
-  the Space Systems (NTN) track. The current edition and the content enabled on
-  your server decide what you see.
+- **312 lab definitions, 301 with workbooks.** Of those, 264 are in the public
+  catalogue, 47 are scoped to an assigned course, and 1 is draft. The catalogue
+  includes 20 tracks, including the Space Systems (NTN), Detection, Platform
+  Engineering, Network Engineering, Security Operations, and Vulnerability
+  Management tracks. The current edition and the content enabled on your server
+  decide what you see.
 - **Knowledge checks on every track.** The Space/NTN track now has a fallback
   benchmark bank, and the shared certification bank carries 188 items across
   eleven pathways. See

@@ -13,8 +13,9 @@ techniques; no report text, real person, or real credential is copied into a
 lab.
 
 Status on 23 December 2026, after adding six labs (`web-3-4`, `web-3-5`,
-`web-11-12`, `identity-2-2`, `identity-2-3`, `windows-11-10`): 230 labs total.
-Counts are owned by `docs/COUNTS.md` and `scripts/check-lab-counts.py`.
+`web-11-12`, `identity-2-2`, `identity-2-3`, `windows-11-10`): 230 labs at that
+point; the catalogue now has **312 labs** after the ready-lab pack. Counts are
+owned by `docs/COUNTS.md` and `scripts/check-lab-counts.py`.
 
 ## Legend
 

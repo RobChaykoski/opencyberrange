@@ -21,7 +21,7 @@ Before publishing a source archive, container image, or hosted deployment:
    backend and frontend.
 6. Generate an SBOM for each release and store it with the build artifacts.
 
-Possible SBOM commands:
+Possible SBOM and CBOM commands:
 
 ```bash
 cd platform/backend
@@ -30,6 +30,10 @@ pip-audit -r requirements.txt
 
 cd ../frontend
 npm sbom --sbom-format=cyclonedx > ../../sbom-frontend.cdx.json
+
+# Repository-maintained About/CBOM artefacts
+python scripts/generate-cbom.py --check
+python scripts/generate-lab-simulator-sbom.py --check
 ```
 
 ## Project licence
@@ -87,6 +91,29 @@ The `network-2-7-arkime-session-triage` lab adds two Apache-2.0 components:
   `python3-scapy` package for the lab's synthetic capture generator. The
   generator carries the GPL-2.0 SPDX header; the licence text is
   `THIRD_PARTY_LICENSES/GPL-2.0.txt`.
+
+## Ready-labs simulator and common lab tools (December 2026)
+
+The 82 ready-lab exercises added in December 2026 share one simulator image,
+built from `platform/labs/_shared/simulator/Dockerfile`:
+
+- **Base image:** `python:3.11-slim@sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c`
+  (Python Software Foundation Licence 2.0 plus Debian package licences).
+  The simulator installs no third-party Python packages and uses only the
+  Python standard library. Its CycloneDX SBOM is
+  `platform/backend/app/data/about/sbom/ready-labs-simulator.cdx.json`.
+- **Lab tools:** the new labs declare `curl` and `python3` in every lab, with
+  `jq` and `dig` (BIND 9) on selected exercises. These tools run in the
+  learner desktop image; their licence families are:
+  - **curl** — curl licence, `THIRD_PARTY_LICENSES/curl.txt`
+  - **Python 3** — PSF Licence 2.0, `THIRD_PARTY_LICENSES/PSF-2.0.txt`
+  - **jq** — MIT, `THIRD_PARTY_LICENSES/jq-MIT.txt`
+  - **BIND 9 `dig`** — MPL-2.0, `THIRD_PARTY_LICENSES/BIND-MPL-2.0.txt`
+- **Cryptography inventory:** the cryptographic algorithms, protocols, keys,
+  and libraries used by the platform are recorded in
+  `docs/CBOM.md` and `platform/backend/app/data/about/sbom/cbom.json`.
+- All ready-lab fixtures are synthetic and offline; each lab has a workbook
+  page, tester manifest, competency contract, prerequisites, and tool list.
 
 ## Threat map geography
 
@@ -333,6 +360,8 @@ Apache-2.0, ISC, PSF, and MPL-2.0 components; an SBOM is the reliable inventory.
 | pydantic | MIT | Include copyright notice |
 | pydantic-settings | MIT | Include copyright notice |
 | email-validator | Unlicense / CC0-1.0 | Public-domain dedication |
+| python-dateutil | BSD-3-Clause | Include copyright notice |
+| webauthn | BSD-3-Clause | Passkey/WebAuthn verification |
 | PyYAML | MIT | Include copyright notice |
 | docker (Python SDK) | Apache-2.0 | Include licence and any NOTICE |
 | APScheduler | MIT | Include copyright notice |
@@ -355,10 +384,9 @@ Apache-2.0, ISC, PSF, and MPL-2.0 components; an SBOM is the reliable inventory.
 | xmlsec (python-xmlsec) | MIT | Include copyright notice |
 
 Notable transitive components include `certifi` (MPL-2.0), `pathspec`
-(MPL-2.0), `python-dateutil` (dual BSD/Apache-2.0), `pywin32` (PSF), `numpy`
-(BSD), `starlette` (BSD), `uvloop` (MIT), `httptools` (MIT), `watchfiles`
-(MIT), `websockets` (BSD), `python-dotenv` (BSD), and `mergedeep` (MIT,
-metadata may report the licence as unknown).
+(MPL-2.0), `pywin32` (PSF), `numpy` (BSD), `starlette` (BSD), `uvloop` (MIT),
+`httptools` (MIT), `watchfiles` (MIT), `websockets` (BSD), `python-dotenv`
+(BSD), and `mergedeep` (MIT, metadata may report the licence as unknown).
 
 **Do not add PyMuPDF (`fitz`/`pymupdf`) to the runtime.** It is dual-licensed
 AGPL-3.0 or Artifex Commercial and is not part of the shipped requirements.
@@ -373,8 +401,8 @@ the frontend image.
 | vue | MIT | Include copyright notice |
 | vue-router | MIT | Include copyright notice |
 | axios | MIT | Include copyright notice |
-| chart.js | MIT | Include copyright notice |
-| vue-chartjs | MIT | Include copyright notice |
+| echarts | Apache-2.0 | Instructor and Career GPS charts |
+| @simplewebauthn/browser | MIT | Passkey/WebAuthn browser client |
 | marked | MIT | Include copyright notice |
 | dompurify | MPL-2.0 OR Apache-2.0 | This build uses the Apache-2.0 option |
 | sortablejs | MIT | Include copyright notice |
@@ -431,12 +459,14 @@ image set is:
 
 | Image | Licence family | Notes |
 |-------|----------------|-------|
-| `python:3.11-slim` | PSF plus Debian packages | Backend runtime |
+| `python:3.13-slim` | PSF plus Debian packages | Backend runtime |
+| `python:3.11-slim` | PSF plus Debian packages | Ready-labs simulator and legacy lab targets |
 | `python:3.12-slim` | PSF plus Debian packages | Wiki builder |
 | `node:22-alpine` | Node.js MIT plus Alpine packages | Frontend build stage |
 | `nginx:alpine` | BSD-2-Clause plus Alpine packages | Frontend runtime |
 | `nginxinc/nginx-unprivileged:alpine` | BSD-2-Clause plus Alpine packages | VoIP evidence lab |
-| `postgres:15-alpine` | PostgreSQL Licence plus Alpine packages | Platform database |
+| `postgres:17-alpine` | PostgreSQL Licence plus Alpine packages | Platform database |
+| `postgres:15-alpine` | PostgreSQL Licence plus Alpine packages | Legacy development database container |
 | `valkey/valkey:9.1.3-alpine` | BSD-3-Clause plus Alpine packages | Rate-limit counters |
 | `mysql:8.0` | GPL-2.0 | Web-lab database server |
 | `php:8.1-apache` | PHP Licence 3.01 plus Apache-2.0 | Web-lab web server |
@@ -627,6 +657,10 @@ THIRD_PARTY_LICENSES/
   LGPL-3.0.txt
   lucide-ISC.txt
   feather-MIT.txt
+  curl.txt
+  jq-MIT.txt
+  PSF-2.0.txt
+  BIND-MPL-2.0.txt
 ```
 
 Add the full licence text for any additional component you distribute. A

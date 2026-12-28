@@ -2513,7 +2513,10 @@ const extendSession = async () => {
   if (extendingSession.value) return
   extendingSession.value = true
   try {
-    const { data } = await axios.post('/labs/extend')
+    const sessionId = activeLab.value?.session?.id
+    const { data } = await axios.post('/labs/extend', null, {
+      params: sessionId ? { session_id: sessionId } : {},
+    })
     if (activeLab.value?.session) {
       activeLab.value.session.expires_at = data.expires_at
     }

@@ -11,8 +11,10 @@ The signed tag and [`versions.yaml`](../versions.yaml) win over any page.
 | [Production deployment statement](PRODUCTION-DEPLOYMENT-STATEMENT.md) | The deployed release, cutover state, and evidence |
 | [Deployment runbook](DEPLOYMENT-RUNBOOK.md) | Operating the development and production hosts |
 | [Validation report](VALIDATION-REPORT.md) | Historical 5.17.7 validation snapshot; current evidence is CI and the deployment statement |
-| [Lab and content counts](COUNTS.md) | The canonical 230-lab definitions and counts |
+| [Lab and content counts](COUNTS.md) | The canonical 312-lab definitions and counts |
+| [Cryptography bill of materials](CBOM.md) | Algorithms, protocols, key material, libraries, and post-quantum posture |
 | [Deployment topology and sizing](DEPLOYMENT-TOPOLOGY-AND-SIZING.md) | Supported shape, ports, and database budget |
+| [Release 6.0 rehearsal plan](RELEASE-6.0-REHEARSAL.md) | Entry gates, clean-install, migration, restore drill, and close-out for Release 6.0 |
 
 ## Browse by intent
 

@@ -8401,7 +8401,7 @@
   "info": {
     "description": "Cybersecurity training platform, powered by OpenCyberRange.",
     "title": "SWOCTS Cyber Range",
-    "version": "5.65.96"
+    "version": "5.65.97"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -30671,8 +30671,28 @@
     },
     "/api/labs/extend": {
       "post": {
-        "description": "Extend the user's active lab session by 1 hour",
+        "description": "Extend the user's active lab session by 1 hour.\n\nWhen ``session_id`` is supplied, only that session (owned by the caller) is\nextended, so a learner with more than one running lab cannot extend the\nwrong one.",
         "operationId": "extend_lab_session_api_labs_extend_post",
+        "parameters": [
+          {
+            "description": "Target lab session id (defaults to the first running session).",
+            "in": "query",
+            "name": "session_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Target lab session id (defaults to the first running session).",
+              "title": "Session Id"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "content": {
@@ -30681,6 +30701,16 @@
               }
             },
             "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
           }
         },
         "security": [

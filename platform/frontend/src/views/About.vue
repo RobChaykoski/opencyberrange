@@ -41,7 +41,7 @@
         <article class="about-summary__item">
           <span class="about-summary__label">Inventory</span>
           <strong class="about-summary__value">{{ componentCount }} components</strong>
-          <span class="about-summary__detail">{{ about.sbom.length }} SBOM files</span>
+          <span class="about-summary__detail">{{ about.sbom.length }} SBOM/CBOM files</span>
         </article>
       </section>
 
@@ -278,7 +278,7 @@
         <h2 class="panel-title">Components</h2>
         <p class="about-text">
           Direct runtime components, container images, and lab toolchains. The
-          full transitive inventory is in the CycloneDX SBOM downloads below.
+          full transitive inventory is in the CycloneDX SBOM/CBOM downloads below.
         </p>
 
         <details v-for="group in groups" :key="group.key" class="about-group">
@@ -310,9 +310,9 @@
       </section>
 
       <section class="panel about-panel">
-        <h2 class="panel-title">Software bill of materials</h2>
+        <h2 class="panel-title">Software and cryptography bills of materials</h2>
         <p class="about-text">
-          CycloneDX SBOMs generated for this release. Each download includes a
+          CycloneDX SBOMs and the CBOM generated for this release. Each download includes a
           SHA-256 checksum so you can verify the file you received.
         </p>
         <ul v-if="about.sbom.length" class="about-sbom-list">
@@ -335,7 +335,7 @@
             </button>
           </li>
         </ul>
-        <p v-else class="about-empty">No SBOM files are available for this build.</p>
+        <p v-else class="about-empty">No SBOM/CBOM files are available for this build.</p>
       </section>
 
       <div

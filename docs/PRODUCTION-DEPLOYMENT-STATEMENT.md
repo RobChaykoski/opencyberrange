@@ -9,6 +9,41 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.96 deployment verification
+
+Production and development. Release 5.65.96 adds recovery-code-used security
+notifications (a best-effort email with remaining-code count and a prompt to
+generate a new set), refreshes backend/frontend dependencies within the
+supported-major policy (FastAPI 0.170.1, Uvicorn 0.58.0, SQLAlchemy 2.1.10,
+psycopg 3.3.11, pwdlib 0.4.2, bcrypt 5.1.0, python-multipart 0.0.37,
+pydantic-settings 2.16.4, email-validator 2.4.0, PyYAML 6.0.5, APScheduler
+3.11.4, PyOTP 2.12.5, webauthn 3.1.0, redis 8.2.1, qrcode 8.3.1; frontend
+lockfile refresh; dev tools mkdocs-material 9.8.3, ruff 0.17.8), adapts route
+auditing to FastAPI 0.170 lazy router contexts, and refreshes About/SBOM/docs.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.96` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.96` on `119add09` |
+| Rollback | `pre-v5.65.96` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 7 triggered gates green on `119add09`; local backend 1,027 passed / 681 DB-skipped / 0 failed, frontend 331 passed, lint 0 errors, i18n 6047, a11y 562, bundle and build passed; npm audit 0; OSV 28 pinned packages 0 advisories; OpenAPI/API-manual checks passed; docs map 527, links 1,655, publication audit 0 |
+| Supply chain | 1,006 files / 312 labs; signed lock verified against release key |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.96` rebuilt/force-recreated backend/frontend, verified HTTPS, rebuilt 21 wiki sites, synced lab tool metadata; development: `DEPLOY_TAG=v5.65.96 bash scripts/deploy-updates.sh --platform`; both report `5.65.96` healthy |
+| Post-install | Production 29 passed / 0 failed / 3 warnings; development 28 passed / 0 failed / 3 warnings; tenant isolation `PASSED` on development (49 tenant tables, 0 leaked) |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.96> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `119add09` |
+| `Publish documentation` workflow | Success on `119add09` |
+
+The production and development `labs` visibility rows were also reconciled with
+`lab.yaml` on 28 December 2026: the five `osint-2-*` lab rows are `course`
+(production 264 public / 47 course / 1 draft; development keeps extra draft test
+rows) so the catalogue matches the minor-safety contract.
+
 ## 28 December 2026 verification pass (no release)
 
 A routine post-deployment audit re-checked `v5.65.95` with no code or release

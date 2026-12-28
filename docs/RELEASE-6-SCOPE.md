@@ -21,7 +21,8 @@ the curriculum matches the labs it runs on.
 | 4 | Pilot measured | Of learners who earn the flag on the pilot labs, at least 60% submit the evidence notebook; median time to first working lab 15 minutes or less |
 | 5 | No regressions | All gates green at tag, signed supply-chain lock, rollback tags on production |
 
-State on 27 December 2026: 312 labs and **230 of 312 contracts reviewed**.
+State on 28 December 2026: 312 labs and **230 of 312 contracts reviewed**.
+Recovery-code-used notifications are implemented (5.65.96).
 The 82 ready-lab contracts added by the December 2026 pack are explicitly
 mapped and baseline-derived pending SME attestation; the earlier 230 contracts
 remain reviewed. `audit-release6-coverage.py` reports `Foundation (6.0): NOT
@@ -206,7 +207,8 @@ contract reviews and the 6.0 release rehearsal.
    accumulate. Numbers and the caveat are in
    [Instructor analytics](INSTRUCTOR-ANALYTICS.md#scale-proof-10-december-2026).
 5. **Rehearse the 6.0 migration and release.** Signed tag, supply-chain lock,
-   restore drill, manual, and a clean-install check.
+   restore drill, manual, and a clean-install check. The step-by-step runbook
+   is [`RELEASE-6.0-REHEARSAL.md`](RELEASE-6.0-REHEARSAL.md).
 
 The remaining pillars are sequential: capstone and dashboards (6.1), then HA
 (6.2), federation (6.3), the AI Mentor (6.4), and localization (6.5). Do not

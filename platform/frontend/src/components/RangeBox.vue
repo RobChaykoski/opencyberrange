@@ -923,7 +923,9 @@ const extendSession = async () => {
   extending.value = true
   connectionMessage.value = ''
   try {
-    await axios.post('/labs/extend')
+    await axios.post('/labs/extend', null, {
+      params: props.sessionId ? { session_id: props.sessionId } : {},
+    })
     await fetchTimeRemaining()
     announcedThresholds.clear()
     if (timeRemaining.value !== null) startTimer()

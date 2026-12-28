@@ -2,7 +2,7 @@
 Lab management routes - spawn, stop, and manage lab sessions
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import PlainTextResponse, Response
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
@@ -897,16 +897,23 @@ async def stop_lab(
 
 @router.post("/extend")
 def extend_lab_session(
+    session_id: int | None = Query(default=None, description="Target lab session id (defaults to the first running session)."),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user)
 ):
-    """Extend the user's active lab session by 1 hour"""
-    
-    # Find active session
-    session = db.query(LabSession).filter(
+    """Extend the user's active lab session by 1 hour.
+
+    When ``session_id`` is supplied, only that session (owned by the caller) is
+    extended, so a learner with more than one running lab cannot extend the
+    wrong one.
+    """
+    query = db.query(LabSession).filter(
         LabSession.user_id == current_user.id,
-        LabSession.status == "running"
-    ).first()
+        LabSession.status == "running",
+    )
+    if session_id is not None:
+        query = query.filter(LabSession.id == session_id)
+    session = query.first()
     
     if not session:
         raise HTTPException(

@@ -15,19 +15,24 @@ Do not edit these files by hand. Regenerate them with:
 python scripts/generate-about.py
 ```
 
-The SBOM JSON files are generated separately:
+The SBOM and CBOM JSON files are generated separately:
 
 ```bash
 # Frontend (run from platform/frontend)
-npm sbom --sbom-format cyclonedx --omit dev \
+npm sbom --sbom-format cyclonedx --omit dev --package-lock-only \
   > ../backend/app/data/about/sbom/frontend.cdx.json
 
-# Backend (inside the backend image, or a clean venv built from
-# platform/backend/requirements.txt)
+# Backend (use a clean environment built from platform/backend/requirements.txt)
 pip install cyclonedx-bom
-cyclonedx-py environment -o backend.cdx.json
+cyclonedx-py requirements platform/backend/requirements.txt \
+  -o platform/backend/app/data/about/sbom/backend.cdx.json
+
+# Ready-labs shared simulator image and cryptography inventory
+python scripts/generate-lab-simulator-sbom.py
+python scripts/generate-cbom.py
 ```
 
 Then run `python scripts/generate-about.py` again to refresh `about.json` and
 `sbom/manifest.json`. See [`docs/ABOUT-AREA.md`](../../../../../docs/ABOUT-AREA.md)
-for the page design and access rules.
+and [`docs/CBOM.md`](../../../../../docs/CBOM.md) for the page design, access
+rules, and cryptographic inventory.

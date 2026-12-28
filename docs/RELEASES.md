@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.97
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.97` | SWOCTS Cyber Range Release 5.65.97 | Target-hinted lab session extension (caller-owned sessions only), deduplicated role checks, cryptography bill of materials (CBOM) with crypto inventory and simulator SBOM, refreshed third-party licences/notices, and documentation count alignment |
+
 ## Release 5.65.96
 
 | Tag | Release | Status |

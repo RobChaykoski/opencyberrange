@@ -32,7 +32,9 @@ release, and access requires a signed-in account.
 - **Licence documents** — `LICENSE`, `NOTICE`, `LICENSING.md`, `BRANDING.md`,
   `BUILD_NOTICE.md`, `THIRD_PARTY_NOTICES.md`, and every text in
   `THIRD_PARTY_LICENSES/`.
-- **SBOMs** — CycloneDX files with size and SHA-256 checksums.
+- **SBOMs and CBOM** — CycloneDX software bills of materials (backend,
+  frontend, topology node, ready-labs simulator) and the CycloneDX cryptography
+  bill of materials, with size and SHA-256 checksums.
 - **Copy diagnostics** — a redacted JSON summary for support. It contains no
   secrets, usernames, hostnames, database DSNs, container IDs, or paths.
 
@@ -66,9 +68,11 @@ with the release, git revision, build timestamp, and pinned runtime versions.
 `OCR_BUILD_REVISION` overrides the recorded git revision at container runtime.
 
 The generator copies the licence documents into `app/data/about/licenses/` and
-writes `sbom/manifest.json` with the SBOM sizes and hashes. It does not create
-the SBOM JSON files; those are generated with the commands in
-`platform/backend/app/data/about/README.md`.
+writes `sbom/manifest.json` with the SBOM/CBOM sizes and hashes. It does not
+create the SBOM or CBOM JSON files; those are generated with the commands in
+`platform/backend/app/data/about/README.md`, `scripts/generate-cbom.py`, and
+`scripts/generate-lab-simulator-sbom.py`. The cryptography inventory and its
+post-quantum posture are documented in [`CBOM.md`](CBOM.md).
 
 ## Access and safety
 
@@ -86,6 +90,7 @@ the SBOM JSON files; those are generated with the commands in
 1. Change the dependency, image, or licence inventory.
 2. Regenerate the frontend SBOM if frontend dependencies changed.
 3. Regenerate the backend SBOM if backend dependencies changed.
-4. Run `python scripts/generate-about.py`.
-5. Run `python scripts/check-licences.py`.
-6. Build the frontend and review `/about` in both themes and at ~390 px.
+4. Regenerate the ready-labs simulator SBOM and CBOM if labs or cryptography changed.
+5. Run `python scripts/generate-about.py`.
+6. Run `python scripts/check-licences.py` and `python scripts/generate-cbom.py --check`.
+7. Build the frontend and review `/about` in both themes and at ~390 px.

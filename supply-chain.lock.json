@@ -19,7 +19,7 @@
       "sha256": "8d522de85e90558736466641b7db443b495b391360ba0a3a25524bef02be205c"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "e4b48125facd2fe32c7138f888874f4260c5d760613b3c2128e803e67552481d"
+      "sha256": "c97c0326fb54cb31cac7b47afd2b80d889122194e70b60c4d928d5335bdc9439"
     },
     ".github/workflows/release.yml": {
       "sha256": "81ccd1e8492f546c70354b24f7687c8b9601b6e515bd5e1fd8b2e30dcafe3bc9"
@@ -78,6 +78,9 @@
     "docs/BEGINNER-HELP-COVERAGE.md": {
       "sha256": "865370351bd1fde85a62f5c6607b48763592c437ef898ce3a9427398f28d0772"
     },
+    "docs/CBOM.md": {
+      "sha256": "62b3be0e9712a9dd644c636c620a9ed39ad2e0fa356b3733f14967e140cc9fe3"
+    },
     "docs/CLEAN-ROOM.md": {
       "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
     },
@@ -88,7 +91,7 @@
       "sha256": "aa98d4fe87be8579d59be6228f5aded381c73c6a8774b7509fa069c18abe3cc6"
     },
     "docs/GRADUATION-AND-CONTRIBUTION.md": {
-      "sha256": "bb4ec015c644ceafe0773094b8db5ac2bcdda99590a2101f7a36c24646ead9df"
+      "sha256": "03606de8b3e4053a506b93b46fa182a135f06b0ef210c58fd3c52e12e3399375"
     },
     "docs/INCLUSIVITY-SAFETY-AUDIT.md": {
       "sha256": "cd613cdb36d890d4ce96786a37422062554a68bd5c6c2a12753fdd5a8e6fa5ee"
@@ -457,19 +460,22 @@
       "sha256": "7b2701c357542e2a24dd028a1f44a784902666d83e43e57b9fcb5c11b35c5731"
     },
     "platform/backend/app/data/about/README.md": {
-      "sha256": "5b95da3b7bab88b3643d4e327c304b4594d614aaa5a4ed11fed0c526987438a3"
+      "sha256": "521affc6e91201ac59a289f297fc79a0ebce3b722cacd5ca3586ce5ffa13b5dc"
     },
     "platform/backend/app/data/about/about.json": {
-      "sha256": "706c988707ad7334135ab908faa7bf5115ec63abed8710096bc7d6fe80c1189e"
+      "sha256": "bc41232ff6769e540c52c21d14bbfefde27c21bd92a15376926d2ac76beccae7"
     },
     "platform/backend/app/data/about/build.json": {
-      "sha256": "09df29b234aa1cb401231dd124252c6e84de2cbf0cc133fb0681f7dda4f3830f"
+      "sha256": "b42272de379f413ebde5a81bb01dcf2e724d931a464c2909ebcb776bd4db224e"
     },
     "platform/backend/app/data/about/licenses/Aman-Hardikar-NOTICE.txt": {
       "sha256": "08a32880c958ace7f026a66549997cfe13f3b4de4ade22a1bf9ba17dc09e9e55"
     },
     "platform/backend/app/data/about/licenses/Apache-2.0.txt": {
       "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    "platform/backend/app/data/about/licenses/BIND-MPL-2.0.txt": {
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
     },
     "platform/backend/app/data/about/licenses/BRANDING.md": {
       "sha256": "afd134e3e29ac35f22c71b1d89ffdc62e07a0441eaee85d58976a076d38d328c"
@@ -499,7 +505,7 @@
       "sha256": "c5fbc9d2cbe71073d8a0905e63fad486c9554c00eb18152d908afc460cbc7258"
     },
     "platform/backend/app/data/about/licenses/LICENSING.md": {
-      "sha256": "a7dbff5a0069f364002efae1538f420882ba74caef92d1a96d8bc7ad59714f09"
+      "sha256": "25a2c4a7c05d86cf58d5c548033135a1b6c65349183b10361e5bbe5c7b089abb"
     },
     "platform/backend/app/data/about/licenses/MIT.txt": {
       "sha256": "103cbbea10dd2fee9a43009631d8dc9ede92b3613e069ad1584d7bb5ecdca7ed"
@@ -528,11 +534,14 @@
     "platform/backend/app/data/about/licenses/PCAP-ATTACK-NOTICE.txt": {
       "sha256": "87ac9d19b9e127614c52510faacd358d0cc037ced7c2c70d18a949ce1d54d9ef"
     },
+    "platform/backend/app/data/about/licenses/PSF-2.0.txt": {
+      "sha256": "a4771d2216653fca4e3472566a762ba8ce5358f6f6599455fe7cfaceb60d14b3"
+    },
     "platform/backend/app/data/about/licenses/Security-Datasets-MIT.txt": {
       "sha256": "2ec82e89efcca0e8b61dc2da639cb34635eac9e711da9c4ef624880d59485e1f"
     },
     "platform/backend/app/data/about/licenses/THIRD_PARTY_NOTICES.md": {
-      "sha256": "1398ffa1f07ef8b719512e3f13bc2e5d58a6b4d13fa4541bd11495b65b5e6c92"
+      "sha256": "1fb828436d40cd48199ab1149461224099fb5f42c608e0ddc8652c501c17d2c9"
     },
     "platform/backend/app/data/about/licenses/Threat-Modeling-Manifesto-CC-BY-4.0-NOTICE.txt": {
       "sha256": "6413bb063eb615036f855babb4d52c57dcc625e272927f9d9b3acb21b3a40285"
@@ -543,6 +552,9 @@
     "platform/backend/app/data/about/licenses/certifi-MPL-2.0.txt": {
       "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
     },
+    "platform/backend/app/data/about/licenses/curl.txt": {
+      "sha256": "82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681"
+    },
     "platform/backend/app/data/about/licenses/dompurify-MPL-2.0-OR-Apache-2.0.txt": {
       "sha256": "1b02e03c3fb4f87d476c128f0eb9def1f5a1709d28b180465228bd41574623b7"
     },
@@ -551,6 +563,9 @@
     },
     "platform/backend/app/data/about/licenses/fpdf2-LGPL-3.0.txt": {
       "sha256": "f97bc4bb9b7ae8a653941073678b5c7775e8de44a01c3bcc21e7cdc148b90e61"
+    },
+    "platform/backend/app/data/about/licenses/jq-MIT.txt": {
+      "sha256": "ad2b4a266b2268939c1446979759706077421cf906a203aa188c6f396e8cfd74"
     },
     "platform/backend/app/data/about/licenses/lucide-ISC.txt": {
       "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
@@ -579,11 +594,17 @@
     "platform/backend/app/data/about/sbom/backend.cdx.json": {
       "sha256": "c95c24397264be2234483d20f93ab5c9630d21da0b3f2c8bf79e230e106c5052"
     },
+    "platform/backend/app/data/about/sbom/cbom.json": {
+      "sha256": "e5a112a56cff08c8b2d18a252868d00d2ec5c69196503972289df34634c87818"
+    },
     "platform/backend/app/data/about/sbom/frontend.cdx.json": {
       "sha256": "124c16e37cdcfd6249e0d0d0f1cfd961d3373d63cfeace810bb87d7c8b8ec5f4"
     },
     "platform/backend/app/data/about/sbom/manifest.json": {
-      "sha256": "c1aeda2582e6c414a7dc13f1ca9d7f6f511f1cd2d88a8bd973f8198b49c75077"
+      "sha256": "77c5834212eb848eadce88c6206ceceee2f11f6043e28407e92fb0cce196608a"
+    },
+    "platform/backend/app/data/about/sbom/ready-labs-simulator.cdx.json": {
+      "sha256": "915c777bf13d56393b2ea41533a6966978b10c0da30cdc94beddee64068ac940"
     },
     "platform/backend/app/data/about/sbom/topology-node.cdx.json": {
       "sha256": "6f986540382f9b198f02e1ac6e193075ceaaa96318b6019a5fe198b734908ffb"
@@ -793,7 +814,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "0ffd23d9f8c15f74e0fc0fc83a66460fe215105671c455b6ca3b38fd9850349c"
+      "sha256": "a43ad068dc5be93fd83ba387b5a7efa889b5a393195f40337956ed87d2c86e6a"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1006,7 +1027,7 @@
       "sha256": "fdad21e30bb3b684328d9c23d0e5adaff22a0f84d7e6eaca23e127461f4144d8"
     },
     "platform/backend/app/routers/labs.py": {
-      "sha256": "a5d5c0b72edcf3e84b9aaa994b45047c5a16194cd01082b7c4119f2e0c3ff378"
+      "sha256": "8eb5d8e40b99e911af6ab03a742886982ce1af779580d0c524dcde2784862a10"
     },
     "platform/backend/app/routers/learning_opportunities.py": {
       "sha256": "e68aa2a9890a9fc2e53785f1a8853892ad206c91abe453ef005a9ac515cb02bc"
@@ -1723,7 +1744,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "927be9b3ef9cbd71ea333d21d079f9d92fc49ad11218e3a59fcf391a42717ad8"
+      "sha256": "0c3a23668b4ee47c86ae6f08b88fc09d719e541c0a4de5742cf25e1c4c35c32b"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "12588211086973f2326ee29d1a2545a951a913b1ca69e25d586d7974d0e75b2e"
@@ -1765,10 +1786,10 @@
       "sha256": "4f73473d7ef063e48c6e8fae9fb72c2bb38ae6571909634db1ba7eb844ee830f"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "b741d8cdc3bac5c8b05d7038d3f4ef63aac958e7ba8321788764cbc5291bcac9"
+      "sha256": "62da371125cc6061ff12e70bc8f8d3e50af1c870559d8a3a66058f7af7543826"
     },
     "platform/frontend/package.json": {
-      "sha256": "306ee3bbb4a6117cd26fd341af079c038ab286f974d78ffa22cf6a5caa7d0ca7"
+      "sha256": "c18221cbd38fe25cf9ad53192a797289a5bf0e30297a08742eb733f3066fec89"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -2029,7 +2050,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "5dcf6ea79300a28cf4e482c012ba51fe17b3f6fa610ca2ee391dad863ef4782a"
+      "sha256": "5b1a5a06b32aafb08c3f2388b871230014f77b25fbb3caf6d5d2dd4c27927835"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "3273e2fe9060ab4a0c6d79453b49022b6ef039f2a357e4186c557e301d67c4d5"
@@ -2479,7 +2500,7 @@
       "sha256": "33fa5f3f28f681a231e4a046296e96f2ce42aedce07f1c2121680b4e14e7705d"
     },
     "platform/frontend/src/router/index.js": {
-      "sha256": "b6886e61b1c96706a3747de04b38d1e7d3c914f487b4fd67a58417e46b7dc4f2"
+      "sha256": "bfc35e0c8950f61b2b9c5bcb60b23fdda153397dadc03121fc1ad27e13b89d50"
     },
     "platform/frontend/src/shield_check.svg": {
       "sha256": "3a9997b6fdd9dfe303e94911dfb1fb2e5e7e30881b12cbbf0c55212c1ad0c51a"
@@ -2557,7 +2578,7 @@
       "sha256": "92774f4a101f7a22c17d06716ee0f34639340fba4f549f7d9d3cdcd369a2b812"
     },
     "platform/frontend/src/utils/roles.js": {
-      "sha256": "8ac155c6ad369952b9853f9ba2458bc74fc462e44b491dfd4ac95d1c4ffe0290"
+      "sha256": "404f7f4daed201d24df1e426fb63561538854cdd93d84e77a965df75ae9114e1"
     },
     "platform/frontend/src/utils/routePrefetch.js": {
       "sha256": "3b18f5662a631180982ec97d4bf5b74fcb9d98607c5bf2963b15f75a4a7f3d37"
@@ -2584,7 +2605,7 @@
       "sha256": "a82bb114a5ae4e0462f6737e680856ddea9e164849c618cf3450fff85f33a9b1"
     },
     "platform/frontend/src/views/About.vue": {
-      "sha256": "90d71154bcd57ef16e0e741613d7db353d66b0e59d26dea2e4e3826b551ead15"
+      "sha256": "62cea9ef96572b97448735bb94dadaeb2c964ed8b2bd5dfff8a354268758cc1f"
     },
     "platform/frontend/src/views/Admin.vue": {
       "sha256": "4c853c4887120e7aa09ffb89d08e64b4475a358367dadff8525a63ffa9d3c03b"
@@ -2722,7 +2743,7 @@
       "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "3c5880130a626e8ede33166add8b997291ba729515d60579447ab5143ca084e0"
+      "sha256": "047e50a5cd8f1a29ac7059f3d26114224ec58481dabeed8026e253b08067bc00"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "5711e5fbc4761c2e1dc0bef5809fa5c26817e556cb62f99e69c36254dd3eda66"
@@ -2929,10 +2950,13 @@
       "sha256": "f2bc4a4f9e2040c6e317a3c051b3f3d41e0a0d7ad7178609f3e2644d35b7e7eb"
     },
     "scripts/generate-about.py": {
-      "sha256": "031fdb42a00580dbd2047d014628f43ea180d2ef6205ad3d3051d73cd8356117"
+      "sha256": "985a87850e9224f3f38aba67bc7c6563bccfe9bf1aa097eb7d1894f3a6fb1d24"
     },
     "scripts/generate-api-manual.py": {
       "sha256": "932569d5fecddfc6c62e665afb5abec732b734ccc635354084fea2f2c4e73066"
+    },
+    "scripts/generate-cbom.py": {
+      "sha256": "016fe20a55f284fa77a19377181e406ae6c271943988e42f26bc5d646a7637c4"
     },
     "scripts/generate-competency-contracts.py": {
       "sha256": "a2b53ea3978c22b980c8708bdc89cf20838124ea8c2dfd28c0b8edab66a6a6b1"
@@ -2942,6 +2966,9 @@
     },
     "scripts/generate-lab-outcomes.py": {
       "sha256": "0bca0fcae5a1f033b82e69cabdebe2f237590d3f47c09fb4be9f02156b326cd8"
+    },
+    "scripts/generate-lab-simulator-sbom.py": {
+      "sha256": "911a99978f2ffe6ef4be4a483f5b7a671cecd4944d38568a0d04abab152077ad"
     },
     "scripts/generate-rbac-matrix.py": {
       "sha256": "e6c423a7bd77efce87b02511565d5db376ebc5427d9b9a1b071e44b139251521"
@@ -2986,7 +3013,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "3684e95eeaac0c61caa07e1af81d52851103e149b6a4bc104f5c3475d9620aff"
+      "sha256": "23448fdcc1a6d7cad75dff27d3cc84302a7101d58ece63dad0f0ffba89b12f2b"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -3016,7 +3043,7 @@
       "sha256": "e6167bfe4c081dbe5a7495e9cb46ee794e234978e3e460d4e62b9e26217f19a6"
     },
     "versions.yaml": {
-      "sha256": "c5db1c97801b23302648cf913ec4279e2efbc284537cbfd17e93057f111f2b69"
+      "sha256": "8e0a85b9ee9a73519045a24fe5865d2823ed52ea54331619b950500c5f5da7d2"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -4913,6 +4940,6 @@
       ]
     }
   },
-  "release": "5.65.96",
+  "release": "5.65.97",
   "schema": 1
 }

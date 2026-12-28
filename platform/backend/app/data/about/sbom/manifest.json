@@ -7,10 +7,22 @@
       "sha256": "d4cb544d6d47fa871f7c2f8059d93c08a0a4f0bbe1ef57b2479f8fc485a7e846"
     },
     {
+      "name": "cbom.json",
+      "label": "Cryptography Bill of Materials (CycloneDX CBOM)",
+      "bytes": 40321,
+      "sha256": "fb9cac92e59cf62b3a3fd4438189a230927f41df8ce61576e1bd575c4c42fb8c"
+    },
+    {
       "name": "frontend.cdx.json",
       "label": "Frontend CycloneDX SBOM",
       "bytes": 184013,
       "sha256": "124c16e37cdcfd6249e0d0d0f1cfd961d3373d63cfeace810bb87d7c8b8ec5f4"
+    },
+    {
+      "name": "ready-labs-simulator.cdx.json",
+      "label": "Ready-labs simulator image CycloneDX SBOM",
+      "bytes": 1834,
+      "sha256": "4fa19f90964461c189a2b538be4c58a552b5ed81c0ac27fde17c0dbf38af79e2"
     },
     {
       "name": "topology-node.cdx.json",

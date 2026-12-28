@@ -1,0 +1,64 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9230d980-ca54-5e29-a97b-a4ae8f6b3b3b",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-28T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "SWOCTS",
+        "name": "generate-lab-simulator-sbom.py",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "ready-labs-simulator",
+      "name": "SWOCTS Cyber Range ready-labs simulator",
+      "version": "5.65.97",
+      "description": "Deterministic offline HTTP simulator used by the 82 December 2026 ready-labs exercises.",
+      "properties": [
+        {
+          "name": "swec:source",
+          "value": "platform/labs/_shared/simulator"
+        },
+        {
+          "name": "swec:appSha256",
+          "value": "0e186de11929c04e4372b816c35ded5fa90513a972384c08282dcd17a875a5b3"
+        },
+        {
+          "name": "swec:dockerfileSha256",
+          "value": "073efee41a421d36a5a5275cfdf9146afe5fbed03d1888acbe39d8f132f61f29"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "container",
+      "bom-ref": "container-python:3.11-slim",
+      "name": "python:3.11-slim",
+      "version": "3.11-slim",
+      "description": "Base image for the ready-labs simulator; Python standard library only.",
+      "properties": [
+        {
+          "name": "swec:baseImageDigest",
+          "value": "sha256:61e01f72680f86a5279ad510818ab7b2ee9f049822589d4e34e33e044360356c"
+        },
+        {
+          "name": "swec:licence",
+          "value": "PSF-2.0 plus Debian package licences"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "ready-labs-simulator",
+      "dependsOn": [
+        "container-python:3.11-slim"
+      ]
+    }
+  ]
+}

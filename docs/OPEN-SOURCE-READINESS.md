@@ -2,7 +2,8 @@
 
 A fresh-contributor review for the Community / Academic edition.
 
-Status: **reviewed against release `5.58.0` on 27 November 2026**.
+Status: **historical snapshot — reviewed against release `5.58.0` on 27 November
+2026**. Current counts are in [`COUNTS.md`](COUNTS.md).
 
 ## Fresh-clone path
 

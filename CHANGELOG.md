@@ -2,6 +2,42 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.97] - 2026-12-28
+
+### Added
+
+- **Cryptography Bill of Materials (CBOM):** a deterministic CycloneDX 1.6
+  CBOM (`platform/backend/app/data/about/sbom/cbom.json`) and generated
+  human-readable summary (`docs/CBOM.md`) list algorithms, protocols, key
+  material, cryptographic libraries, and post-quantum posture. The About page
+  serves it beside the SBOMs, and Quality checks verify both stay current.
+- **Ready-labs simulator SBOM:** a CycloneDX 1.6 SBOM for the shared offline
+  simulator image (`ready-labs-simulator.cdx.json`), including its Python base
+  image digest and source hashes.
+- **Release 6.0 rehearsal runbook:** `docs/RELEASE-6.0-REHEARSAL.md` captures the
+  entry gates, clean-install, migration, restore-drill, and close-out steps.
+
+### Changed
+
+- **Third-party licence inventory:** updated `THIRD_PARTY_NOTICES.md` and
+  `platform/backend/app/data/about/licenses/` for the ready-labs simulator and
+  tooling (curl, jq, Python 3, BIND/dig, base images), with new licence texts
+  and About inventory entries (41 licence files).
+- **Documentation counts refreshed:** active docs now match the 312-lab,
+  20-track, 301-workbook, 264-public/47-course/1-draft catalogue and the
+  238-rotating/74-static flag split; the documentation map registers
+  `docs/CBOM.md` and `docs/RELEASE-6.0-REHEARSAL.md`.
+- **Role helpers:** the frontend router now uses the shared `roles.js` helpers
+  instead of duplicating the role hierarchy and governance-role list.
+
+### Fixed
+
+- **Targeted lab session extension:** `POST /api/labs/extend` accepts an
+  optional `session_id` query parameter and only extends that caller-owned
+  running session, avoiding extensions on the wrong session when a learner has
+  more than one running. The RangeBox and track views pass the active session
+  ID.
+
 ## [5.65.96] - 2026-12-28
 
 ### Added

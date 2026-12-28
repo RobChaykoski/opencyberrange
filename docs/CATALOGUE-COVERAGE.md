@@ -1,10 +1,10 @@
 # Catalogue coverage against critical infrastructure
 
-What the 230 labs cover, expressed in the language a critical-infrastructure
+What the 312 labs cover, expressed in the language a critical-infrastructure
 training buyer already uses: the ten sectors and the NIST Cybersecurity
-Framework functions. Counts come from the lab manifests in `platform/labs/`;
-the sector mapping is editorial, based on each track's briefs, not a
-certification.
+Framework functions. Counts come from the lab manifests in `platform/labs/`
+(verified 28 December 2026; `docs/COUNTS.md` is the count index); the sector
+mapping is editorial, based on each track's briefs, not a certification.
 
 Related: [Why RangeBox exists](WHY-RANGEBOX.md),
 [Pilot 2 instructor pack](PILOT-2-INSTRUCTOR-PACK.md),
@@ -16,18 +16,24 @@ Related: [Why RangeBox exists](WHY-RANGEBOX.md),
 |---|---:|---|---|---|
 | Windows | 65 | Active Directory, endpoint, identity abuse and defence | All, especially government, finance, health | Protect, Detect, Respond |
 | Linux | 37 | Server hardening, services, privilege, host forensics | ICT, energy, water, manufacturing | Protect, Detect |
-| Web | 31 | Public-facing application exploitation and fixes | Finance, health, government, ICT | Identify, Protect |
-| Network | 23 | Segmentation, traffic analysis, DNS, protocol abuse | ICT and every sector with an IT/OT boundary | Detect, Respond |
+| Web | 41 | Public-facing application exploitation, API security, and fixes | Finance, health, government, ICT | Identify, Protect |
+| Network | 26 | Segmentation, traffic analysis, DNS/email integrity, protocol abuse | ICT and every sector with an IT/OT boundary | Detect, Respond |
 | Beginning Cybersecurity | 18 | Onboarding, safe failure, first evidence | All | Govern, Identify |
 | Malware | 10 | Analysis, containment, indicators | All | Detect, Respond |
 | OSINT | 10 | Exposure, attribution, open-source collection | Government, finance, research | Identify |
 | Metasploit | 8 | Adversary emulation and control validation | All | Identify, Protect |
 | Software Security | 6 | Secure design, supply chain, CI/CD | Manufacturing, ICT | Identify, Protect |
-| AI | 5 | LLM and AI-system security | ICT and any sector adopting AI | Identify, Govern |
+| AI | 15 | LLM, agentic-skill, and AI-system security | ICT and any sector adopting AI | Identify, Govern |
 | Forensics | 5 | Incident reconstruction and evidence | All | Respond, Recover |
 | OT | 5 | ICS/SCADA concepts and defence | Energy, water, manufacturing, transport | Protect, Detect |
-| Identity | 6 | Session, MFA, and access-control design | Finance, government, health | Protect |
-| Space | 1 | Satellite bus telemetry and command authentication | Telecom, government, research | Identify, Protect, Detect |
+| Identity | 14 | Session, MFA, federation, and access-control design | Finance, government, health | Protect |
+| Vulnerability Management | 8 | Asset inventory, authenticated scanning, risk scoring, remediation | All | Identify, Protect |
+| Security Operations | 8 | Telemetry, SIEM, detection-as-code, triage, and case management | All | Detect, Respond |
+| Platform Engineering | 9 | Containers, Kubernetes, CI/CD, infrastructure as code, service mesh | ICT, manufacturing | Identify, Protect |
+| Network Engineering | 9 | Source of truth, monitoring, configuration backup, segmentation, NAC | ICT, energy, government | Identify, Protect |
+| Detection Engineering | 7 | Sigma/KQL hunting, Windows/Sysmon/Zeek/Suricata evidence | All | Detect, Respond |
+| Cyber-Physical | 3 | Navigation, industrial safety, and space-link command trust | Transport, energy, telecom | Identify, Protect, Detect |
+| Space / Non-Terrestrial | 8 | Satellite bus telemetry, TT&C replay, NTN access, mission resilience | Telecom, government, research | Identify, Protect, Detect |
 
 ## By sector
 

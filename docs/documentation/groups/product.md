@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-70 document(s) in this group.
+72 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -19,6 +19,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Authentication hardening for Release 6.0](../../AUTH-HARDENING-6.0.md) | `reference` | internal | unreviewed |  | unset |
 | [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Catalogue coverage against critical infrastructure](../../CATALOGUE-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
+| [Cryptography Bill of Materials (CBOM)](../../CBOM.md) | `reference` | internal | unreviewed |  | unset |
 | [Clean room (Release 6.6)](../../CLEAN-ROOM.md) | `reference` | internal | unreviewed |  | unset |
 | [Code review — Pilot 2 (5.63.2–5.63.9)](../../CODE-REVIEW-2026-11-30.md) | `reference` | internal | unreviewed |  | unset |
 | [Conceptual data model](../../CONCEPTUAL-DATA-MODEL.md) | `reference` | internal | unreviewed |  | unset |
@@ -58,6 +59,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Release 5 production readiness](../../RELEASE-5-PRODUCTION-READINESS.md) | `release` | internal | unreviewed |  | unset |
 | [Release 5 scope: enterprise procurement and compliance](../../RELEASE-5-SCOPE.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6 scope: competency, evidence, scale, and federation](../../RELEASE-6-SCOPE.md) | `release` | internal | unreviewed |  | unset |
+| [Release 6.0 rehearsal plan](../../RELEASE-6.0-REHEARSAL.md) | `release` | internal | unreviewed |  | unset |
 | [Release 6.5 - long-term evidence retention](../../RELEASE-6.5-EVIDENCE-RETENTION.md) | `release` | internal | unreviewed |  | unset |
 | [Release test plan](../../RELEASE-TEST-PLAN.md) | `release` | internal | unreviewed |  | unset |
 | [Release tags](../../RELEASES.md) | `reference` | internal | unreviewed |  | unset |

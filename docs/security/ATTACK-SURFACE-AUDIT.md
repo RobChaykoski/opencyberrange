@@ -280,7 +280,7 @@ unshared DNA breakdown through a profile or DNA endpoint.
 
 ## 12. Per-session flags
 
-**Implemented for 156 of 230 labs.** Environment-driven labs rotate through their
+**Implemented for 238 of 312 labs.** Environment-driven labs rotate through their
 compose `FLAG`/`*_FLAG` values. Dockerfile-baked labs use a
 `flag_path`/`flag_service`/`flag_command` contract: the launcher overrides the
 service entrypoint with a small `/bin/sh` wrapper that writes `$LAB_FLAG` to the

@@ -1,0 +1,1288 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:73774696-c078-5947-b1c6-8c523877247e",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-28T00:00:00Z",
+    "tools": [
+      {
+        "vendor": "SWOCTS",
+        "name": "generate-cbom.py",
+        "version": "1.0.0"
+      }
+    ],
+    "component": {
+      "type": "application",
+      "bom-ref": "platform",
+      "name": "SWOCTS Cyber Range",
+      "version": "5.65.97"
+    },
+    "properties": [
+      {
+        "name": "swec:cbomSchema",
+        "value": "CycloneDX 1.6 cryptographic-asset profile"
+      },
+      {
+        "name": "swec:inventoryScope",
+        "value": "platform runtime, federation, edge, release, and backup cryptography"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-aes128-cbc-fernet",
+      "name": "AES-128-CBC",
+      "description": "Fernet symmetric encryption for stored secrets (v1 envelope, MultiFernet rotation).",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "128",
+          "mode": "CBC",
+          "padding": "PKCS7",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Encrypt TOTP secrets, WireGuard private keys, SSO/LTI secrets, backup/run secrets"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/crypto.py; WG_ENCRYPTION_KEY"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok/limited-margin"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Symmetric keys resist Shor; 128-bit margin is below 256-bit target; plan v2 AES-256-GCM envelope."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-hmac-sha256",
+      "name": "HMAC-SHA-256",
+      "description": "Fernet authentication tag, audit ancestor hashing, and token/flag comparisons.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Fernet integrity, consent suppression hashes, constant-time comparisons"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/crypto.py; app/consent/suppression.py; app/auth.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-argon2id",
+      "name": "Argon2id",
+      "description": "Password and recovery-code hashing (memory-hard); legacy bcrypt verifies and upgrades on login.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-derive",
+          "parameterSetIdentifier": "memory=64 MiB, iterations=3, parallelism=4, hash=32, salt=16",
+          "cryptoFunctions": [
+            "key-derive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "User password and MFA recovery-code hashes"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/auth.py (ARGON2_*); app/services/mfa.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-bcrypt-legacy",
+      "name": "bcrypt",
+      "description": "Legacy password hash verification; successful logins upgrade to Argon2id.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-derive",
+          "parameterSetIdentifier": "bcrypt cost per pwdlib default",
+          "cryptoFunctions": [
+            "key-derive"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Legacy password verification only"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/auth.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok/legacy"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-jwt-hs256",
+      "name": "HMAC-SHA-256 JWT (HS256)",
+      "description": "Signed access, refresh-family, impersonation, LTI session, and password-reset tokens.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Session/access tokens, password reset tokens, LTI session tokens"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/auth.py; app/services/password_reset.py; app/services/lti.py; JWT_SECRET / JWT_ALGORITHM"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Algorithm is pinned to JWT_ALGORITHM and checked on decode."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-totp-hmac-sha1",
+      "name": "HMAC-SHA-1 (TOTP)",
+      "description": "Time-based one-time passwords (RFC 6238), 30-second step, six digits, one-step drift.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "SHA-1 / 30s / 6 digits",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Second factor for local accounts"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/totp.py; app/services/mfa.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "SHA-1 is used only inside TOTP as specified by RFC 6238; accepted steps are replay-guarded."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-webauthn-es256",
+      "name": "ECDSA P-256 (ES256)",
+      "description": "Passkey/WebAuthn assertion and device signature algorithm.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "P-256",
+          "curve": "P-256",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Passkey second factor / sign-in"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/webauthn_service.py; webauthn credentials"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Shor breaks ECC; track FIDO/W3C post-quantum authenticator availability."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-webauthn-rs256",
+      "name": "RSASSA-PKCS1-v1_5 SHA-256 (RS256)",
+      "description": "Passkey/WebAuthn device signature algorithm when the authenticator uses RSA.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "RSA >= 2048",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Passkey second factor / sign-in"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/webauthn_service.py; webauthn credentials"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Shor breaks RSA; authenticator-side migration."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-webauthn-eddsa",
+      "name": "EdDSA Ed25519",
+      "description": "Passkey/WebAuthn device signature algorithm when the authenticator uses EdDSA.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Passkey second factor / sign-in"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/webauthn_service.py; webauthn credentials"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Shor breaks Ed25519; authenticator-side migration."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-wireguard-x25519",
+      "name": "X25519 key agreement",
+      "description": "WireGuard peer key exchange and WireGuard keypair generation.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "Curve25519",
+          "curve": "Curve25519",
+          "cryptoFunctions": [
+            "key-agree"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Lab VPN tunnels (UDP 51820) and peer key generation"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/wireguard_manager.py; host WireGuard"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/harvest-now"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Add a preshared key per peer or evaluate Rosenpass/hybrid KEM; no PSK is configured today."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-wireguard-chacha20poly1305",
+      "name": "ChaCha20-Poly1305",
+      "description": "WireGuard transport encryption and authentication.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "ae",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "WireGuard transport"
+        },
+        {
+          "name": "swec:location",
+          "value": "WireGuard peer protocol (host)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-open-badges-ed25519",
+      "name": "Ed25519 (Open Badges signing)",
+      "description": "JWT-VC signing for issued Open Badges 3.0 credentials and key thumbprints.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Long-lived Open Badges credential signatures"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/open_badges.py; open_badge_signing_key"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/long-lived"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Plan dual PQ signatures and append-only issuance hashes once credential standards settle."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-lti-rsa-rs256",
+      "name": "RSA-SHA256 (RS256/RS384)",
+      "description": "LTI 1.3 client assertions, LTI platform keys, and LTI OIDC token verification.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "RSA (platform/partner keys)",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "LMS LTI 1.3 launch and grade passback"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/lti.py; lti_platforms private keys (Fernet-encrypted)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/partner-controlled"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "RS256/RS384/ES256/ES384 accepted for partners; migrate with LMS/PQ roadmap."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-saml-xml-dsig",
+      "name": "XML Digital Signature (RSA-SHA256)",
+      "description": "SAML 2.0 assertion signatures verified through python3-saml/xmlsec.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Partner IdP certificate (RSA/ECDSA)",
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Enterprise SAML SSO"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/saml_auth.py; python3-saml/xmlsec"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/partner-controlled"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-oidc-idtoken",
+      "name": "OIDC ID-token verification (RS256/ES256)",
+      "description": "OIDC authorization-code flow token verification against the provider JWKS.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Provider JWKS (RSA/ECDSA)",
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Enterprise OIDC SSO"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/oidc.py; provider JWKS"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/partner-controlled"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-sha256-integrity",
+      "name": "SHA-256",
+      "description": "Flag hashes, audit/evidence hash chains, cert/transcript/report digests, supply-chain lock and integrity manifest hashes.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Integrity digests, lab flag hashes, evidence/snapshot hashes, release lock"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/* (hashlib/sha256); scripts/supply_chain.py; scripts/generate-integrity-manifest.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-legacy-recovery-sha256",
+      "name": "Unsalted SHA-256 (legacy recovery codes)",
+      "description": "Legacy recovery-code hashes still accepted and replaced with Argon2id on next use.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "256",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Legacy MFA recovery-code verification"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/mfa.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok/legacy"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Migrate remaining legacy rows by regeneration/use; no new unsalted hashes are written."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-release-signing-ed25519",
+      "name": "Ed25519 (release signing)",
+      "description": "GnuPG Ed25519 detached signatures over release tags and supply-chain locks.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "parameterSetIdentifier": "Ed25519",
+          "curve": "Ed25519",
+          "cryptoFunctions": [
+            "sign",
+            "verify"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Release authenticity and supply-chain lock integrity"
+        },
+        {
+          "name": "swec:location",
+          "value": "Release key 68A817762C831475F00DB54E775050A4C4921814 (offline private key)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/long-lived"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Plan dual PQ signatures for releases as tooling supports."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-alg-backup-openpgp-rsa3072",
+      "name": "OpenPGP RSA-3072 (offsite backups)",
+      "description": "GnuPG encryption of off-host backup dumps.",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "RSA-3072",
+          "cryptoFunctions": [
+            "encrypt",
+            "decrypt"
+          ],
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Offsite encrypted backups"
+        },
+        {
+          "name": "swec:location",
+          "value": "OCR Offsite Backup key 84F6ACCD1A0E0CB0 (host/operator keyring)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/harvest-now"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Move backup wrapping to hybrid KEM/keywrap when tooling supports."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-proto-tls-edge",
+      "name": "TLS 1.2/1.3 (nginx edge)",
+      "description": "HTTPS edge terminates TLS in nginx for the SPA, API, wiki, and LTI pages.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2/1.3",
+          "cipherSuites": [
+            "HIGH:!aNULL:!MD5"
+          ],
+          "cryptoRefArray": [
+            "crypto-alg-aes128-cbc-fernet",
+            "crypto-alg-sha256-integrity"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Public HTTPS (443/TCP)"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/frontend/nginx-ssl.conf"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/harvest-now"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Classical ECDHE today; verify nginx OpenSSL 3.5+ and enable hybrid X25519MLKEM768 (RFC 10024)."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-proto-wireguard",
+      "name": "WireGuard VPN",
+      "description": "Per-user lab VPN tunnel using X25519 and ChaCha20-Poly1305; no preshared key configured.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "wireguard",
+          "version": "1",
+          "cryptoRefArray": [
+            "crypto-alg-wireguard-x25519",
+            "crypto-alg-wireguard-chacha20poly1305"
+          ]
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Lab VPN (51820/UDP)"
+        },
+        {
+          "name": "swec:location",
+          "value": "WireGuard peer manager; platform/labs networks"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/harvest-now"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Add per-peer preshared keys or evaluate Rosenpass/hybrid KEM."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-proto-ssh-admin",
+      "name": "OpenSSH (host administration)",
+      "description": "Administrator SSH access to platform hosts with Ed25519/RSA host and user keys.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "ssh",
+          "version": "OpenSSH 2"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Host administration and deploy transport"
+        },
+        {
+          "name": "swec:location",
+          "value": "Host sshd (outside repository)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/transitioning"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "OpenSSH defaults on modern hosts negotiate hybrid mlkem768x25519-sha256; verify host versions."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-proto-smtp-tls",
+      "name": "SMTP with STARTTLS/SSL",
+      "description": "Outbound account email over STARTTLS (587), implicit TLS (465), or plain SMTP (25, explicit dev opt-in).",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "smtp",
+          "version": "TLS via Python ssl"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Account notification email"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/mail.py; mail_security setting"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/relay-controlled"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-proto-oidc-saml-lti",
+      "name": "OIDC / SAML / LTI HTTPS federation",
+      "description": "Partner identity and LMS federation over HTTPS with signed assertions/tokens.",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2/1.3 (partner)"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Institutional SSO and LMS integration"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform/backend/app/services/{oidc,saml_auth,lti}.py"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "partner-controlled"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-wg-encryption-key",
+      "name": "WG_ENCRYPTION_KEY (Fernet key)",
+      "description": "32-byte urlsafe-base64 Fernet key protecting secret columns; previous keys supported for rotation.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-aes128-cbc-fernet",
+          "size": 256
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Envelope encryption of TOTP secrets, WireGuard private keys, SSO/LTI secrets, backup/run secrets"
+        },
+        {
+          "name": "swec:location",
+          "value": "Environment .env (WG_ENCRYPTION_KEY, WG_ENCRYPTION_KEY_PREVIOUS)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok/limited-margin"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Rotate with app.scripts.reencrypt_secrets; plan AES-256-GCM v2."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-jwt-secret",
+      "name": "JWT_SECRET",
+      "description": "HMAC secret for HS256 session, reset, and impersonation tokens.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-jwt-hs256"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Access/refresh/impersonation/reset token signing"
+        },
+        {
+          "name": "swec:location",
+          "value": "Environment .env (JWT_SECRET)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-user-totp-secrets",
+      "name": "Per-user TOTP secrets",
+      "description": "Base32 TOTP secrets encrypted at rest with Fernet; legacy plaintext rows re-encrypted at startup.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-totp-hmac-sha1"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "MFA enrollment"
+        },
+        {
+          "name": "swec:location",
+          "value": "users.totp_secret (Fernet-encrypted)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-password-hashes",
+      "name": "Password hashes",
+      "description": "Per-user Argon2id hashes; legacy bcrypt rows verified and upgraded on login.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "password",
+          "state": "active",
+          "algorithmRef": "crypto-alg-argon2id"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Local account authentication"
+        },
+        {
+          "name": "swec:location",
+          "value": "users.hashed_password"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-recovery-code-hashes",
+      "name": "MFA recovery-code hashes",
+      "description": "Single-use recovery codes stored as Argon2id hashes in JSON; legacy unsalted SHA-256 accepted until replaced.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "secret-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-argon2id"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "MFA recovery codes"
+        },
+        {
+          "name": "swec:location",
+          "value": "users.mfa_recovery_codes; mfa_recovery_generated_at"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "symmetric-ok"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-wireguard-private-keys",
+      "name": "WireGuard private keys",
+      "description": "Per-user X25519 private keys encrypted with Fernet before storage.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-wireguard-x25519"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Lab VPN peers"
+        },
+        {
+          "name": "swec:location",
+          "value": "vpn_peers.private_key (Fernet-encrypted)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable"
+        },
+        {
+          "name": "swec:migrationNote",
+          "value": "Add PSK for quantum-resistant tunnel confidentiality."
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-open-badge-signing-key",
+      "name": "Open Badges issuer private key",
+      "description": "Per-deployment Ed25519 private key in platform settings; public JWK exposed for verification.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-open-badges-ed25519"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Open Badges 3.0 JWT-VC signing"
+        },
+        {
+          "name": "swec:location",
+          "value": "platform_settings.open_badge_signing_key; retired list"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/long-lived"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-lti-platform-keys",
+      "name": "LTI platform private keys",
+      "description": "Per-platform RSA private keys for LTI client assertions, encrypted at rest with Fernet.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-lti-rsa-rs256"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "LTI 1.3 sign-in and grade passback"
+        },
+        {
+          "name": "swec:location",
+          "value": "lti_platforms.* (Fernet-encrypted)"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/partner-controlled"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-release-signing-key",
+      "name": "Release signing key (GnuPG)",
+      "description": "Offline Ed25519 release key signs tags and supply-chain locks; public key committed at docs/release-signing-key.asc.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "private-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-release-signing-ed25519"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Release tags and supply-chain lock signatures"
+        },
+        {
+          "name": "swec:location",
+          "value": "Operator offline key 68A817762C831475F00DB54E775050A4C4921814"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/long-lived"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto-mat-backup-encryption-key",
+      "name": "Offsite backup OpenPGP key",
+      "description": "RSA-3072 OpenPGP key used by the backup pipeline to encrypt off-host database dumps.",
+      "cryptoProperties": {
+        "assetType": "related-crypto-material",
+        "relatedCryptoMaterialProperties": {
+          "type": "public-key",
+          "state": "active",
+          "algorithmRef": "crypto-alg-backup-openpgp-rsa3072"
+        }
+      },
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Offsite backup confidentiality"
+        },
+        {
+          "name": "swec:location",
+          "value": "Host/operator keyring 84F6ACCD1A0E0CB0; scripts/backup.sh"
+        },
+        {
+          "name": "swec:quantumRisk",
+          "value": "quantum-vulnerable/harvest-now"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-cryptography",
+      "name": "cryptography",
+      "version": "50.0.2",
+      "description": "Fernet, Ed25519, X25519, RSA/ECDSA primitives, X.509",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Fernet, Ed25519, X25519, RSA/ECDSA primitives, X.509"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-pyjwt",
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "description": "HS256 JWT signing/verification and LTI/OIDC token checks",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "HS256 JWT signing/verification and LTI/OIDC token checks"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-pwdlib",
+      "name": "pwdlib",
+      "version": "0.4.2",
+      "description": "Argon2id password/recovery-code hashing and legacy bcrypt adapter",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Argon2id password/recovery-code hashing and legacy bcrypt adapter"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-bcrypt",
+      "name": "bcrypt",
+      "version": "5.1.0",
+      "description": "Legacy password verification adapter",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "Legacy password verification adapter"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-pyotp",
+      "name": "pyotp",
+      "version": "2.12.5",
+      "description": "TOTP generation and verification (HMAC-SHA-1)",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "TOTP generation and verification (HMAC-SHA-1)"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-webauthn",
+      "name": "webauthn",
+      "version": "3.1.0",
+      "description": "WebAuthn/passkey challenge and assertion verification",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "WebAuthn/passkey challenge and assertion verification"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "crypto-lib-python3-saml",
+      "name": "python3-saml",
+      "version": "1.16.0",
+      "description": "SAML 2.0 assertion signature verification (xmlsec/lxml)",
+      "properties": [
+        {
+          "name": "swec:use",
+          "value": "SAML 2.0 assertion signature verification (xmlsec/lxml)"
+        },
+        {
+          "name": "swec:source",
+          "value": "platform/backend/requirements.txt"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "platform",
+      "dependsOn": [
+        "crypto-alg-aes128-cbc-fernet",
+        "crypto-alg-hmac-sha256",
+        "crypto-alg-argon2id",
+        "crypto-alg-bcrypt-legacy",
+        "crypto-alg-jwt-hs256",
+        "crypto-alg-totp-hmac-sha1"
+      ]
+    }
+  ]
+}

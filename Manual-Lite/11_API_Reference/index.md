@@ -9127,13 +9127,20 @@ Get the user's active lab session
 
 **Extend Lab Session**
 
-Extend the user's active lab session by 1 hour
+Extend the user's active lab session by 1 hour.  When ``session_id`` is supplied, only that session (owned by the caller) is extended, so a learner with more than one running lab cannot extend the wrong one.
 
 **Authentication:** OAuth2PasswordBearer
+
+**Parameters**
+
+| Parameter | In | Type | Required | Description |
+|---|---|---|---|---|
+| `session_id` | query | integer or null | no | Target lab session id (defaults to the first running session). |
 
 **Responses**
 
 - `200`: Successful Response
+- `422`: Validation Error — `HTTPValidationError`
 
 ### `POST /api/labs/pause`
 

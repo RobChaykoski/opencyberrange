@@ -1,26 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-
-const ROLE_HIERARCHY = { student: 0, institution_admin: 1, instructor: 1, admin: 2 }
-
-function userHasRole(required) {
-  try {
-    const user = JSON.parse(localStorage.getItem('user') || '{}')
-    const userLevel = ROLE_HIERARCHY[user.role] ?? 0
-    const requiredLevel = ROLE_HIERARCHY[required] ?? 0
-    return userLevel >= requiredLevel
-  } catch {
-    return false
-  }
-}
-
-function userHasGovernanceRole() {
-  try {
-    const user = JSON.parse(localStorage.getItem('user') || '{}')
-    return ['admin', 'institution_admin', 'privacy_officer', 'auditor'].includes(user.role)
-  } catch {
-    return false
-  }
-}
+import { hasRole, hasGovernanceRole } from '../utils/roles.js'
 
 const routes = [
   {
@@ -415,16 +394,16 @@ router.beforeEach(async (to, from, next) => {
     to.path === '/dashboard'
     && token
     && !impersonating
-    && userHasRole('admin')
+    && hasRole('admin')
   ) {
     // Administrators work from the Admin sections; the learner/instructor
     // dashboard is not part of their interface.
     next('/admin')
-  } else if (to.meta.requiresAdmin && !userHasRole('admin')) {
+  } else if (to.meta.requiresAdmin && !hasRole('admin')) {
     next('/dashboard')
-  } else if (to.meta.requiresGovernance && !userHasGovernanceRole()) {
+  } else if (to.meta.requiresGovernance && !hasGovernanceRole()) {
     next('/dashboard')
-  } else if (to.meta.requiresInstructor && !userHasRole('instructor')) {
+  } else if (to.meta.requiresInstructor && !hasRole('instructor')) {
     next('/dashboard')
   } else {
     // Check if user must change password (except when already on change-password page)

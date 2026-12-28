@@ -29,3 +29,7 @@ export function isAdmin() {
 export function isInstructor() {
   return hasRole('instructor')
 }
+
+export function hasGovernanceRole() {
+  return ['admin', 'institution_admin', 'privacy_officer', 'auditor'].includes(getUserRole())
+}

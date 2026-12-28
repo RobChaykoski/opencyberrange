@@ -64,7 +64,9 @@ BACKEND_LICENCES = {
 }
 
 IMAGE_LICENCES = [
-    ("python:3.11-slim", "PSF plus Debian packages"),
+    ("python:3.13-slim", "PSF plus Debian packages"),
+    ("python:3.11-slim", "PSF plus Debian packages (ready-lab simulator)"),
+    ("python:3.12-slim", "PSF plus Debian packages (wiki builder)"),
     ("node:22-alpine", "Node.js MIT plus Alpine packages"),
     ("nginx:alpine", "BSD-2-Clause plus Alpine packages"),
     ("postgres:17-alpine", "PostgreSQL Licence plus Alpine packages"),
@@ -113,6 +115,10 @@ LAB_LICENCES = [
     ("paramiko", "LGPL-2.1"),
     ("PyCryptodome", "Public domain / BSD-2-Clause"),
     ("CyberChef", "Apache-2.0; pinned static build bundled in the frontend image"),
+    ("curl", "curl licence"),
+    ("Python 3", "PSF Licence 2.0"),
+    ("jq", "MIT"),
+    ("BIND 9 dig", "MPL-2.0"),
 ]
 
 
@@ -198,6 +204,8 @@ def sbom_manifest() -> list[dict[str, object]]:
             "backend.cdx.json": "Backend CycloneDX SBOM",
             "frontend.cdx.json": "Frontend CycloneDX SBOM",
             "topology-node.cdx.json": "Topology node image CycloneDX SBOM",
+            "ready-labs-simulator.cdx.json": "Ready-labs simulator image CycloneDX SBOM",
+            "cbom.json": "Cryptography Bill of Materials (CycloneDX CBOM)",
         }.get(path.name, path.stem)
         rows.append(
             {

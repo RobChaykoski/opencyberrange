@@ -1,9 +1,11 @@
 # Content gap analysis — November 2026
 
-Status: **planning** (12 November 2026). This is a curriculum roadmap, not a
-release commitment.
+Status: **historical planning snapshot** (12 November 2026). This is a
+curriculum roadmap, not a release commitment; the current catalogue has **312
+labs across 20 tracks** (`docs/COUNTS.md` is the current count index).
 
-The catalogue covers 13 track folders and 222 lab definitions. Classic pentest
+At the time of this analysis the catalogue covered 13 track folders and 222 lab
+definitions. Classic pentest
 enumeration is deep (Windows services, Linux privilege escalation, web
 reconnaissance to injection, network analysis). The gaps below are ranked by
 learner value and by how much of the existing RangeBox/tester toolchain they
