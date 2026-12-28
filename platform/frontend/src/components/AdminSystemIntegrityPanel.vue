@@ -108,7 +108,12 @@
           <tr v-for="row in dataIntegrity.unattributed" :key="`${row.table}-${row.operation}`">
             <td class="integrity-table__mono">{{ row.table }}</td>
             <td>{{ row.operation }}</td>
-            <td>{{ row.count }}</td>
+            <td>
+              {{ row.count }}
+              <span v-if="row.review && row.unreviewed_count > 0" class="integrity-new-count">
+                ({{ row.unreviewed_count }} new)
+              </span>
+            </td>
             <td class="integrity-review-cell">
               <template v-if="row.review">
                 <span
@@ -122,8 +127,12 @@
                   on {{ formatDate(row.review.reviewed_at) }}
                 </div>
                 <p class="integrity-review-note">{{ row.review.note }}</p>
+                <p v-if="row.unreviewed_count > 0" class="integrity-new-note">
+                  {{ row.unreviewed_count }} unattributed write{{ row.unreviewed_count === 1 ? '' : 's' }}
+                  after this review need{{ row.unreviewed_count === 1 ? 's' : '' }} a fresh review.
+                </p>
               </template>
-              <form v-else-if="reviewForm(row)" class="integrity-review-form" @submit.prevent="submitIntegrityReview(row)">
+              <form v-if="(!row.review || row.unreviewed_count > 0) && reviewForm(row)" class="integrity-review-form" @submit.prevent="submitIntegrityReview(row)">
                 <label :for="`integrity-decision-${row.table}-${row.operation}`">
                   Decision
                 </label>
@@ -232,7 +241,7 @@ const reviewForm = (row) => reviewForms[reviewKey(row)]
 const syncReviewForms = () => {
   const next = {}
   for (const row of dataIntegrity.value?.unattributed || []) {
-    if (row.review) continue
+    if (row.review && !(row.unreviewed_count > 0)) continue
     const key = reviewKey(row)
     next[key] = reviewForms[key] || {
       decision: 'expected',
@@ -434,6 +443,18 @@ onMounted(fetchDataIntegrity)
 
 .integrity-table tbody tr:last-child td {
   border-bottom: none;
+}
+
+.integrity-new-count {
+  color: var(--warning);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.integrity-new-note {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 0.78rem;
+  color: var(--warning);
 }
 
 .integrity-table__mono {

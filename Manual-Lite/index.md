@@ -51,6 +51,12 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.98
+
+- **Watchdog recovery fix.** The platform watchdog now holds its single-run lock in the current shell and distinguishes lock contention from a lock error, so scheduled health recovery actually runs.
+- **Data-integrity review accuracy.** An administrator review now covers only the writes recorded up to that review. New unattributed writes after it appear as new and require a fresh review, so the health warning reflects current evidence.
+- **Role-check hardening.** Unknown role names no longer match a default role level.
+
 ## What's new in Release 5.65.97
 
 - **Cryptography and software bills of materials.** The About page now serves a CycloneDX 1.6 Cryptography Bill of Materials (CBOM) beside the backend, frontend, topology-node, and ready-labs simulator SBOMs. The CBOM lists algorithms, protocols, key material, cryptographic libraries, and post-quantum posture, with a readable summary in `docs/CBOM.md`.

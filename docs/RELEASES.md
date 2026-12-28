@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.98
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.98` | SWOCTS Cyber Range Release 5.65.98 | Reliability and security hardening: fixes the platform-watchdog lock descriptor bug so health recovery runs, scopes data-integrity reviews to their recorded write window so new unattributed writes reopen the review and health warning, hardens unknown-role checks, and records dependency/security-audit notes |
+
 ## Release 5.65.97
 
 | Tag | Release | Status |

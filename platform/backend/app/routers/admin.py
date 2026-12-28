@@ -4823,6 +4823,7 @@ def review_data_integrity_write(
             for row in summary.get("unattributed", [])
             if row.get("table") == payload.table
             and row.get("operation") == operation
+            and int(row.get("unreviewed_count") or 0) > 0
         ),
         None,
     )
@@ -4830,7 +4831,7 @@ def review_data_integrity_write(
         raise HTTPException(
             status_code=409,
             detail=(
-                "No current unattributed write matches that table and operation. "
+                "No unreviewed write matches that table and operation. "
                 "Refresh the integrity status and try again."
             ),
         )
@@ -4839,7 +4840,7 @@ def review_data_integrity_write(
         db,
         table_name=payload.table,
         operation=operation,
-        write_count=int(match.get("count") or 0),
+        write_count=int(match.get("unreviewed_count") or 0),
         decision=payload.decision,
         note=note,
         reviewed_by_id=admin.id,

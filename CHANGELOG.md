@@ -2,6 +2,41 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.98] - 2026-12-28
+
+### Fixed
+
+- **Platform watchdog lock handling:** `scripts/ensure-platform.sh` opened the
+  single-run lock descriptor only inside a probe subshell, so the parent's
+  `flock -n 9` failed with `Bad file descriptor` and the script logged
+  "another run holds the lock; nothing to do" on every timer run. The lock is
+  now opened in the current shell, uses a per-UID fallback path, and
+  distinguishes lock contention (`flock` exit 1) from real lock errors.
+- **Data-integrity review scope:** a recorded review now covers only writes up
+  to its recorded window end. New unattributed writes after a review reopen
+  the integrity warning and review form, and the review API records the count
+  of currently unreviewed writes. The Admin -> System -> Integrity table shows
+  how many new writes need a fresh review.
+- **Role helper fallback:** `hasRole()` now returns `false` for unknown role
+  names instead of treating an unknown required role as student level.
+
+### Security review
+
+- Re-ran the security delta scan, safe-link/URL checks, nginx security-header
+  check, CSP hash check, privacy exclusion audit, SQL-safety lint, Bandit
+  medium findings review, minor-safe/malware/Windows artifact audits, npm
+  audit (0 vulnerabilities), and pip-audit.
+- `pip-audit` reports Pillow 13.0.0 `CVE-2026-137940` (ImageMath
+  `INT32_MIN / -1` crash) with no fixed release available. OpenCyberRange never
+  calls `PIL.ImageMath`; upload validation accepts only PNG/JPEG/WebP and
+  re-encodes accepted images to PNG, so the affected mode-I/TIFF path is not
+  reachable. Recorded as accepted dependency exception `DEP-01` in
+  `docs/TRACKED-EXCEPTIONS.md`.
+- `audit-lab-isolation.py`'s single critical hit is the offline simulator lab
+  `platform-7-1-calico-network-policy`, where `169.254.169.254` appears only
+  as a synthetic policy/evidence marker in `lab.yaml`; its read-only simulator
+  container drops all capabilities and does not call the address.
+
 ## [5.65.97] - 2026-12-28
 
 ### Added

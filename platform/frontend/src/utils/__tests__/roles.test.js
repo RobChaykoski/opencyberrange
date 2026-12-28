@@ -17,6 +17,8 @@ describe('role helpers', () => {
     expect(hasRole('student')).toBe(true)
     expect(hasRole('instructor')).toBe(true)
     expect(hasRole('admin')).toBe(false)
+    expect(hasRole('unknown-role')).toBe(false)
+    expect(hasRole('toString')).toBe(false)
     expect(isInstructor()).toBe(true)
     expect(isAdmin()).toBe(false)
   })

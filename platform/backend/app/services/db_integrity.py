@@ -201,23 +201,49 @@ def ledger_summary(engine: Engine) -> dict:
             ).mappings().one()
             last = row["last_entry_at"]
 
-            unattributed = conn.execute(
-                text(
-                    "SELECT table_name, operation, COUNT(*) AS write_count "
-                    "FROM data_integrity_ledger "
-                    "WHERE actor_type = 'unattributed' "
-                    "AND occurred_at >= now() - interval '7 days' "
-                    "GROUP BY table_name, operation "
-                    "ORDER BY write_count DESC, table_name, operation "
-                    "LIMIT 8"
-                )
-            ).mappings().all()
-
             reviews_installed = conn.execute(
                 text(
                     "SELECT to_regclass('public.data_integrity_reviews') IS NOT NULL"
                 )
             ).scalar()
+            if reviews_installed:
+                # A review covers the writes inside its recorded window only.
+                # Anything written after that window is new and needs a fresh
+                # review, even while the old review is still under seven days.
+                unattributed = conn.execute(
+                    text(
+                        "SELECT l.table_name, l.operation, "
+                        "COUNT(*) AS write_count, "
+                        "SUM(CASE WHEN r.window_end IS NULL "
+                        "OR l.occurred_at > r.window_end THEN 1 ELSE 0 END) "
+                        "AS unreviewed_count "
+                        "FROM data_integrity_ledger l "
+                        "LEFT JOIN ("
+                        "  SELECT table_name, operation, MAX(window_end) AS window_end "
+                        "  FROM data_integrity_reviews "
+                        "  GROUP BY table_name, operation"
+                        ") r ON r.table_name = l.table_name "
+                        "AND r.operation = l.operation "
+                        "WHERE l.actor_type = 'unattributed' "
+                        "AND l.occurred_at >= now() - interval '7 days' "
+                        "GROUP BY l.table_name, l.operation "
+                        "ORDER BY write_count DESC, l.table_name, l.operation "
+                        "LIMIT 8"
+                    )
+                ).mappings().all()
+            else:
+                unattributed = conn.execute(
+                    text(
+                        "SELECT table_name, operation, COUNT(*) AS write_count, "
+                        "COUNT(*) AS unreviewed_count "
+                        "FROM data_integrity_ledger "
+                        "WHERE actor_type = 'unattributed' "
+                        "AND occurred_at >= now() - interval '7 days' "
+                        "GROUP BY table_name, operation "
+                        "ORDER BY write_count DESC, table_name, operation "
+                        "LIMIT 8"
+                    )
+                ).mappings().all()
             review_rows = []
             if reviews_installed:
                 review_rows = conn.execute(
@@ -261,14 +287,22 @@ def ledger_summary(engine: Engine) -> dict:
             for item in unattributed:
                 count = int(item["write_count"])
                 review = review_map.get((item["table_name"], item["operation"]))
+                if reviews_installed:
+                    unreviewed_count = int(item.get("unreviewed_count") or 0)
+                else:
+                    unreviewed_count = count
                 if review is None:
-                    unreviewed += count
+                    unreviewed_count = count
+                unreviewed += unreviewed_count
                 unattributed_rows.append(
                     {
                         "table": item["table_name"],
                         "operation": item["operation"],
                         "count": count,
-                        "review": review,
+                        "unreviewed_count": unreviewed_count,
+                        # Keep the previous review visible only when it still
+                        # covers some of the current writes.
+                        "review": review if unreviewed_count < count else None,
                     }
                 )
 

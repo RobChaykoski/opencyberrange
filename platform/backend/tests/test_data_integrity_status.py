@@ -130,6 +130,30 @@ def test_admin_can_resolve_unattributed_write(client, db_session):
         )
         assert reviewed["review"]["decision"] == "expected"
         assert reviewed["review"]["reviewed_by"] == admin.username
+
+        # A new unattributed write after the review must be open again: the
+        # review covers its recorded window, not future writes.
+        with manual_engine.begin() as conn:
+            conn.execute(
+                text(
+                    "INSERT INTO platform_settings (key, value, category) "
+                    "VALUES (:key, '1', 'general')"
+                ),
+                {"key": f"{key}-after-review"},
+            )
+        after = client.get(
+            "/api/admin/system/data-integrity", headers=headers
+        )
+        assert after.status_code == 200, after.text
+        after_body = after.json()
+        assert after_body["unreviewed_7d"] >= 1
+        after_row = next(
+            item
+            for item in after_body["unattributed"]
+            if item["table"] == "platform_settings"
+            and item["operation"] == "INSERT"
+        )
+        assert after_row["unreviewed_count"] >= 1
     finally:
         manual_engine.dispose()
         db_session.query(User).filter(User.id == admin.id).delete()

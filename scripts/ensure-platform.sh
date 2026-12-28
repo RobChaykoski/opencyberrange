@@ -32,13 +32,23 @@ if ! command -v docker >/dev/null 2>&1; then
 fi
 
 # A timer and a manual start must not run the stack up at the same time.
-if ! ( exec 9>"$LOCK_FILE" ) 2>/dev/null; then
-  LOCK_FILE="${TMPDIR:-/tmp}/ocr-ensure-platform.lock"
+# Probe in a subshell, then open the chosen file in THIS shell: a descriptor
+# opened only inside the subshell closes on exit and leaves flock with a bad
+# file descriptor, which looks like lock contention forever.
+if ( exec 9>"$LOCK_FILE" ) 2>/dev/null; then
+  exec 9>"$LOCK_FILE" || { log "cannot open lock file"; exit 1; }
+else
+  LOCK_FILE="${TMPDIR:-/tmp}/ocr-ensure-platform.$(id -u).lock"
   exec 9>"$LOCK_FILE" || { log "cannot open lock file"; exit 1; }
 fi
-if ! flock -n 9; then
+flock -n 9
+lock_rc=$?
+if [ "$lock_rc" -eq 1 ]; then
   log "another run holds the lock; nothing to do"
   exit 0
+elif [ "$lock_rc" -ne 0 ]; then
+  log "could not lock ${LOCK_FILE} (flock exit ${lock_rc})"
+  exit 1
 fi
 
 # Containerd can take longer than systemd's default start timeout on a cold

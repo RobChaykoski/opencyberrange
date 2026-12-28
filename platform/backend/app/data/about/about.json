@@ -1,9 +1,9 @@
 {
-  "generated_for_release": "5.65.97",
+  "generated_for_release": "5.65.98",
   "release_date": "2026-12-28",
   "platform": {
     "name": "SWOCTS Cyber Range",
-    "version": "5.65.97",
+    "version": "5.65.98",
     "status": "release",
     "edition": "Community / Academic",
     "python": "3.13",
@@ -717,7 +717,7 @@
       "name": "cbom.json",
       "label": "Cryptography Bill of Materials (CycloneDX CBOM)",
       "bytes": 40321,
-      "sha256": "fb9cac92e59cf62b3a3fd4438189a230927f41df8ce61576e1bd575c4c42fb8c"
+      "sha256": "4938c174e641988ccffcec14cc7e352820100e039a2b52857fc56e61bb71adf9"
     },
     {
       "name": "frontend.cdx.json",
@@ -729,7 +729,7 @@
       "name": "ready-labs-simulator.cdx.json",
       "label": "Ready-labs simulator image CycloneDX SBOM",
       "bytes": 1834,
-      "sha256": "4fa19f90964461c189a2b538be4c58a552b5ed81c0ac27fde17c0dbf38af79e2"
+      "sha256": "7c841fed7669a9f6c5a1aa50c860ff737be2f84e837386b9fc8aad9d8de8557d"
     },
     {
       "name": "topology-node.cdx.json",

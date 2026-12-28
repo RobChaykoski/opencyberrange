@@ -44,6 +44,21 @@ def test_platform_watchdog_waits_for_docker_in_the_script_not_the_unit():
     )
 
 
+def test_platform_watchdog_opens_its_lock_in_the_main_shell():
+    # Opening the lock only in a subshell closes fd 9 when the subshell exits,
+    # making flock report "Bad file descriptor" and the watchdog exit as if
+    # another run held the lock. The probe must be followed by a real open in
+    # the current shell.
+    script = (REPO / "scripts" / "ensure-platform.sh").read_text(encoding="utf-8")
+    assert "if ! ( exec 9>" not in script
+    assert 'if ( exec 9>"$LOCK_FILE" ) 2>/dev/null; then' in script
+    assert script.count('exec 9>"$LOCK_FILE" || { log "cannot open lock file"; exit 1; }') == 2
+    assert "flock -n 9" in script
+    assert 'if [ "$lock_rc" -eq 1 ]; then' in script
+    assert 'elif [ "$lock_rc" -ne 0 ]; then' in script
+    assert "bad\n# file descriptor" in script
+
+
 def test_deployment_monitor_timer_is_calendar_driven():
     timer = _unit("ocr-monitor.timer")
     assert _directive_values(timer, "Timer", "OnCalendar") == ["*:0/5"]

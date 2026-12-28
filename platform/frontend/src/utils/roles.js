@@ -19,7 +19,12 @@ export function getUserRole() {
  * hasRole('instructor') returns true for instructors and admins.
  */
 export function hasRole(required) {
-  return (ROLE_HIERARCHY[getUserRole()] || 0) >= (ROLE_HIERARCHY[required] || 0)
+  if (!Object.prototype.hasOwnProperty.call(ROLE_HIERARCHY, required)) return false
+  const role = getUserRole()
+  const level = Object.prototype.hasOwnProperty.call(ROLE_HIERARCHY, role)
+    ? ROLE_HIERARCHY[role]
+    : 0
+  return level >= ROLE_HIERARCHY[required]
 }
 
 export function isAdmin() {

@@ -1,5 +1,5 @@
 {
-  "total": 6047,
+  "total": 6051,
   "files": {
     "src/App.vue": 13,
     "src/components/AchievementStudio.vue": 54,
@@ -7,7 +7,7 @@
     "src/components/AdminPendingTab.vue": 5,
     "src/components/AdminSystemBackupsPanel.vue": 31,
     "src/components/AdminSystemHealthPanel.vue": 16,
-    "src/components/AdminSystemIntegrityPanel.vue": 46,
+    "src/components/AdminSystemIntegrityPanel.vue": 50,
     "src/components/AdminSystemMetricsPanel.vue": 8,
     "src/components/AdminSystemSoftwarePanel.vue": 13,
     "src/components/AdminSystemStressPanel.vue": 47,

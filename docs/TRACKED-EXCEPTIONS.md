@@ -64,6 +64,12 @@ replace the detailed pages it references.
 | RB-08 | Backups unencrypted at rest | High | Partial | Off-host GPG path verified end-to-end (encrypt → decrypt → `pg_restore -l`, 2,037 objects) and now fail-closed: a recipient without encryption capability is rejected before the dump, and encryption/empty-ciphertext failures abort. Local snapshots stay plaintext by design; host-volume encryption and a full restore drill remain operator controls. |
 | RB-09 | No external monitoring or dead-man switch | Medium | Partial | `scripts/ocr-heartbeat.sh` pings an operator-supplied monitor only while `/api/version` is healthy, so a dead platform stops the heartbeat. `docs/MONITORING.md` lists the daily checks and a systemd timer. The monitor account/alert routing and an external vantage point remain institution-owned. |
 
+## Dependency advisories
+
+| ID | Item | Severity | Status | Evidence / next action |
+|---|---|---|---|---|
+| DEP-01 | Pillow 13.0.0 CVE-2026-137940 | Low | **Accepted — no fixed release** | `pip-audit` flags the `ImageMath` `INT32_MIN / -1` overflow crash (GHSA-rr9w-vmjp-9cg9); Pillow 13.0.0 is still the latest release with no fix. OpenCyberRange never calls `PIL.ImageMath`; image uploads must match PNG/JPEG/WebP signatures, TIFF/mode-I is rejected, and accepted images are re-encoded to PNG before storage. Re-check and upgrade as soon as upstream publishes a fix. |
+
 ## Accepted recommendations
 
 | ID | Item | Status | Next action |
