@@ -330,7 +330,9 @@ no individual address, hostname, or attack path is stored or shown.
   with the action authors.
 - Release signing uses GnuPG; it is not redistributed with the platform.
 - The active release key fingerprint is
-  `8E81 B5F3 FDC5 F5A6 2B0C 2587 91FD 6FBC 4ADA FDA2`.
+  `68A8 1776 2C83 1475 F00D B54E 7750 50A4 C492 1814`. The previous key
+  (`8E81 B5F3 FDC5 F5A6 2B0C 2587 91FD 6FBC 4ADA FDA2`) is retained only for
+  verifying older tags up to `v5.13.1`.
 
 ## Brand assets
 

@@ -722,8 +722,8 @@
     {
       "name": "frontend.cdx.json",
       "label": "Frontend CycloneDX SBOM",
-      "bytes": 184013,
-      "sha256": "124c16e37cdcfd6249e0d0d0f1cfd961d3373d63cfeace810bb87d7c8b8ec5f4"
+      "bytes": 267873,
+      "sha256": "b903acbf0d1e4bcf3499a51009191a547f582d73ff8ce7247ef5cf19a8ed1a1c"
     },
     {
       "name": "ready-labs-simulator.cdx.json",

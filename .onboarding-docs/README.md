@@ -26,8 +26,8 @@ Start here, then open the subsystem that matches your task.
 | Plan the next lab-workspace iteration | [Student Lab Workspace MVP](../docs/STUDENT-LAB-WORKSPACE-MVP.md) |
 | Track outstanding documentation updates | [Documentation update backlog](../docs/DOCUMENTATION-UPDATE-BACKLOG.md) |
 
-Current release line: **5.65.87** (see [`versions.yaml`](../versions.yaml) for the
-live version). This onboarding set was refreshed on **22 December 2026**.
+Current release line: **5.65.97** (see [`versions.yaml`](../versions.yaml) for the
+live version). This onboarding set was refreshed on **28 December 2026**.
 
 ## Source of truth
 

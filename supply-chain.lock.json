@@ -460,13 +460,13 @@
       "sha256": "7b2701c357542e2a24dd028a1f44a784902666d83e43e57b9fcb5c11b35c5731"
     },
     "platform/backend/app/data/about/README.md": {
-      "sha256": "521affc6e91201ac59a289f297fc79a0ebce3b722cacd5ca3586ce5ffa13b5dc"
+      "sha256": "ebce9cfb2ac7054b84855f0917e795f3bcb2de5b4da8a226bf0ab5a1990a911e"
     },
     "platform/backend/app/data/about/about.json": {
-      "sha256": "bc41232ff6769e540c52c21d14bbfefde27c21bd92a15376926d2ac76beccae7"
+      "sha256": "b354e56aec313e89080c6773e508422a075a749917897309a0cc129017c211ae"
     },
     "platform/backend/app/data/about/build.json": {
-      "sha256": "b42272de379f413ebde5a81bb01dcf2e724d931a464c2909ebcb776bd4db224e"
+      "sha256": "754dcac1e8d871f2d889b8ec99e658b1d01f0c76c3e0a0a70cb84f5d2e28630c"
     },
     "platform/backend/app/data/about/licenses/Aman-Hardikar-NOTICE.txt": {
       "sha256": "08a32880c958ace7f026a66549997cfe13f3b4de4ade22a1bf9ba17dc09e9e55"
@@ -541,7 +541,7 @@
       "sha256": "2ec82e89efcca0e8b61dc2da639cb34635eac9e711da9c4ef624880d59485e1f"
     },
     "platform/backend/app/data/about/licenses/THIRD_PARTY_NOTICES.md": {
-      "sha256": "1fb828436d40cd48199ab1149461224099fb5f42c608e0ddc8652c501c17d2c9"
+      "sha256": "f7c59c67c41ead85f46d23063e3bf7d6c39f45b1435f0032f89a26fefaf0771e"
     },
     "platform/backend/app/data/about/licenses/Threat-Modeling-Manifesto-CC-BY-4.0-NOTICE.txt": {
       "sha256": "6413bb063eb615036f855babb4d52c57dcc625e272927f9d9b3acb21b3a40285"
@@ -598,10 +598,10 @@
       "sha256": "e5a112a56cff08c8b2d18a252868d00d2ec5c69196503972289df34634c87818"
     },
     "platform/backend/app/data/about/sbom/frontend.cdx.json": {
-      "sha256": "124c16e37cdcfd6249e0d0d0f1cfd961d3373d63cfeace810bb87d7c8b8ec5f4"
+      "sha256": "b903acbf0d1e4bcf3499a51009191a547f582d73ff8ce7247ef5cf19a8ed1a1c"
     },
     "platform/backend/app/data/about/sbom/manifest.json": {
-      "sha256": "77c5834212eb848eadce88c6206ceceee2f11f6043e28407e92fb0cce196608a"
+      "sha256": "39c254a1019594d2f712f7a9109f1d9d1ed42a239d96945fd8ac0d633a5c64f9"
     },
     "platform/backend/app/data/about/sbom/ready-labs-simulator.cdx.json": {
       "sha256": "915c777bf13d56393b2ea41533a6966978b10c0da30cdc94beddee64068ac940"

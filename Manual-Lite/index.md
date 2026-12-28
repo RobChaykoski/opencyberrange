@@ -51,6 +51,14 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.97
+
+- **Cryptography and software bills of materials.** The About page now serves a CycloneDX 1.6 Cryptography Bill of Materials (CBOM) beside the backend, frontend, topology-node, and ready-labs simulator SBOMs. The CBOM lists algorithms, protocols, key material, cryptographic libraries, and post-quantum posture, with a readable summary in `docs/CBOM.md`.
+- **Third-party licence inventory.** The notices and licence copies cover the ready-labs simulator and tooling (curl, jq, Python 3, BIND/dig, and base images), and the signing-key section now names the active release key.
+- **Targeted session extension.** **Extend session** now sends the active lab session ID, so a learner with more than one running lab extends the intended one.
+- **Recovery-code-used notices.** Consuming a single-use MFA recovery code sends a best-effort security email with the remaining code count and a prompt to generate a new set.
+- **Ready-lab pack.** The catalogue includes 312 lab definitions across 20 tracks, with 301 workbook-mapped labs (264 public, 47 course-scoped, and 1 draft).
+
 ## What's new in Release 5.65.87
 
 - **Manual screenshots and consistency.** The two Career GPS figures and the Edit Exercise, Compose, Create Exercise, and Disk Management dialogs were recaptured from the development host. Admin instructions now use the current **Exercise library**, **Platform settings**, and **System health** labels and routes, and Platform settings category and save-button wording matches the UI.

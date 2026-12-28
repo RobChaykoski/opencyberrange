@@ -18,8 +18,8 @@ python scripts/generate-about.py
 The SBOM and CBOM JSON files are generated separately:
 
 ```bash
-# Frontend (run from platform/frontend)
-npm sbom --sbom-format cyclonedx --omit dev --package-lock-only \
+# Frontend (run from platform/frontend; the full lockfile includes build/test tooling)
+npm sbom --sbom-format cyclonedx --package-lock-only \
   > ../backend/app/data/about/sbom/frontend.cdx.json
 
 # Backend (use a clean environment built from platform/backend/requirements.txt)
