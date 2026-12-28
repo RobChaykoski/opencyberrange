@@ -3,14 +3,16 @@
 Status: **product identity and API contract current for release 5.65.95**
 (28 December 2026); current/pinned values are aligned with
 `requirements.txt` and `platform/frontend/package-lock.json` as of
-28 December 2026. The dependency "latest available" snapshot is from
-26 November 2026 and was not refreshed by this pass.
+28 December 2026.
 
-Latest-version checks were made on 26 November 2026 from PyPI, the npm
-registry, GitHub releases, and endoflife.date. "Latest available" is the
-newest upstream release observed at that time, not an instruction to upgrade.
-The platform policy prefers the latest supported patch/minor within a tested
-major line; major upgrades need their own wave.
+Backend and frontend latest-version checks were refreshed on 28 December 2026
+from PyPI and the npm registry. Runtime-component latest values (Ubuntu,
+Python, Node.js, PostgreSQL, Valkey, nginx, Docker, MkDocs) remain the
+26 November 2026 snapshot from endoflife.date and GitHub releases. "Latest
+available" is the newest upstream release observed, not an instruction to
+upgrade. The platform policy prefers the latest supported patch/minor within a
+tested major line; major upgrades (for example cryptography 51) need their own
+wave.
 
 ## Product identity
 
@@ -47,28 +49,31 @@ major line; major upgrades need their own wave.
 
 | Package | Pinned | Latest available | Notes |
 |---|---:|---:|---|
-| FastAPI | 0.165.0 | 0.165.0 | API framework |
-| Uvicorn | 0.54.0 | 0.54.0 | ASGI server |
-| SQLAlchemy | 2.1.9 | 2.1.9 | ORM / SQL |
+| FastAPI | 0.170.1 | 0.170.1 | API framework |
+| Uvicorn | 0.58.0 | 0.58.0 | ASGI server |
+| SQLAlchemy | 2.1.10 | 2.1.10 | ORM / SQL |
 | Alembic | 1.20.1 | 1.20.1 | Migrations |
 | Pydantic | 2.14.4 | 2.14.4 | Validation |
-| pydantic-settings | 2.16.3 | 2.16.3 | Settings |
-| psycopg | 3.3.9 | 3.3.9 | PostgreSQL driver |
+| pydantic-settings | 2.16.4 | 2.16.4 | Settings |
+| psycopg | 3.3.11 | 3.3.11 | PostgreSQL driver |
 | PyJWT | 2.15.1 | 2.15.1 | JWT |
-| cryptography | 50.0.2 | 50.0.2 | Crypto primitives |
+| pwdlib | 0.4.2 | 0.4.2 | Password hashing |
+| bcrypt | 5.1.0 | 5.1.0 | Password hashing backend |
+| cryptography | 50.0.2 | 51.0.1 | Crypto primitives; 51 major pending its own wave |
 | docker (SDK) | 7.2.0 | 7.2.0 | Docker API client |
-| APScheduler | 3.11.3 | 3.11.3 | Scheduler |
+| APScheduler | 3.11.4 | 3.11.4 | Scheduler |
 | slowapi | 0.1.10 | 0.1.10 | Rate limiting |
-| redis | 8.2.0 | 8.2.0 | Valkey-compatible client |
+| redis | 8.2.1 | 8.2.1 | Valkey-compatible client |
 | fpdf2 | 2.9.0 | 2.9.0 | PDF reports |
 | matplotlib | 3.11.2 | 3.11.2 | Report plots |
 | aiohttp | 3.14.5 | 3.14.5 | WebSocket proxy |
 | requests | 2.34.2 | 2.34.2 | Outbound HTTP |
-| python-multipart | 0.0.33 | 0.0.34 | Uploads |
-| email-validator | 2.3.0 | 2.4.0 | Email validation |
-| PyYAML | 6.0.4 | 6.0.4 | YAML |
+| python-multipart | 0.0.37 | 0.0.37 | Uploads |
+| email-validator | 2.4.0 | 2.4.0 | Email validation |
+| PyYAML | 6.0.5 | 6.0.5 | YAML |
 | python-dateutil | 4.0.0 | 4.0.0 | Date parsing |
-| qrcode | 8.2 | 8.2 | QR generation |
+| qrcode | 8.3.1 | 8.3.1 | QR generation |
+| webauthn | 3.1.0 | 3.1.0 | Passkeys |
 | ldap3 | 2.9.1 | 2.9.1 | Optional LDAP |
 | python3-saml | 1.16.0 | 1.16.0 | Optional SAML |
 
@@ -76,27 +81,27 @@ major line; major upgrades need their own wave.
 
 | Package | Installed | Latest available | Notes |
 |---|---:|---:|---|
-| Vue | 3.5.47 | 3.5.46 | SPA framework |
-| vue-router | 5.6.1 | 5.5.3 | Routes |
-| axios | 1.22.0 | 1.21.1 | API client |
-| DOMPurify | 3.5.1 | 3.5.0 | Sanitisation |
+| Vue | 3.5.48 | 3.5.48 | SPA framework |
+| vue-router | 5.7.7 | 5.7.7 | Routes |
+| axios | 1.23.0 | 1.23.0 | API client |
+| DOMPurify | 3.5.2 | 3.5.2 | Sanitisation |
 | ECharts | 6.1.0 | 6.1.0 | Charts |
-| marked | 18.4.0 | 18.3.0 | Markdown |
+| marked | 18.4.4 | 18.4.4 | Markdown |
 | SortableJS | 1.15.7 | 1.15.7 | Track reorder |
 | @novnc/novnc | 1.7.0 | 1.7.0 | RangeBox desktop |
-| @simplewebauthn/browser | 14.2.0 | not recorded | Passkeys |
-| Vite | 8.4.1 | 8.4.0 | Build |
+| @simplewebauthn/browser | 14.2.0 | 14.2.0 | Passkeys |
+| Vite | 8.4.6 | 8.4.6 | Build |
 | Vitest | 5.1.2 | 5.1.2 | Tests |
-| ESLint | 10.16.0 | 10.15.0 | Lint |
-| eslint-plugin-vue | 10.13.0 | 10.12.1 | Vue lint |
-| eslint-plugin-vuejs-accessibility | 2.6.3 | not recorded | A11y lint |
-| @vitejs/plugin-vue | 6.1.1 | 6.0.11 | Vue build |
+| ESLint | 10.17.0 | 10.17.0 | Lint |
+| eslint-plugin-vue | 10.14.0 | 10.14.0 | Vue lint |
+| eslint-plugin-vuejs-accessibility | 2.6.3 | 2.6.3 | A11y lint |
+| @vitejs/plugin-vue | 6.1.2 | 6.1.2 | Vue build |
 | @vue/test-utils | 2.6.0 | 2.6.0 | Component tests |
-| jsdom | 31.0.1 | 31.0.1 | Test DOM |
+| jsdom | 31.3.0 | 31.3.0 | Test DOM |
 | @eslint/js | 10.0.1 | 10.0.1 | ESLint config |
-| globals | 17.15.0 | 17.14.0 | ESLint globals |
-| vue-eslint-parser | 10.5.1 | 10.4.2 | ESLint parser |
-| openapi-typescript | 7.13.0 | not recorded | API types |
+| globals | 17.15.1 | 17.15.1 | ESLint globals |
+| vue-eslint-parser | 10.5.1 | 10.5.1 | ESLint parser |
+| openapi-typescript | 7.13.0 | 7.13.0 | API types |
 
 ## Images and build inputs
 
@@ -146,4 +151,4 @@ major line; major upgrades need their own wave.
 - `platform/frontend/package-lock.json`
 - `platform/backend/Dockerfile`, `platform/frontend/Dockerfile`
 - `platform/docker-compose.prod.yml`
-- PyPI, npm registry, GitHub releases, and endoflife.date, checked 26 November 2026
+- PyPI, npm registry, GitHub releases, and endoflife.date: backend/frontend packages checked 28 December 2026; runtime latest snapshot 26 November 2026

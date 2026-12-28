@@ -39,6 +39,28 @@ and `docs/COUNTS.md` before editing.
 - Removed the tracked duplicate `.onboarding-docs.zip` archive (the
   `.onboarding-docs/` folder remains the source of truth), as recommended in
   [Repository polish and cleanup](reviews/REPO-POLISH-AND-CLEANUP-2026-12-22.md).
+- Refreshed backend and frontend dependencies within the supported-major
+  policy: FastAPI 0.170.1, Uvicorn 0.58.0, SQLAlchemy 2.1.10, psycopg 3.3.11,
+  pwdlib 0.4.2, bcrypt 5.1.0, python-multipart 0.0.37, pydantic-settings
+  2.16.4, email-validator 2.4.0, PyYAML 6.0.5, APScheduler 3.11.4, PyOTP
+  2.12.5, webauthn 3.1.0, redis 8.2.1, qrcode 8.3.1; dev tools mkdocs-material
+  9.8.3 and ruff 0.17.8, with the docs toolchain pins (mkdocs-material 9.8.3,
+  pymdown-extensions 13.1.2, PyYAML 6.0.5) aligned in
+  `platform/wiki-builder/Dockerfile` and the Quality/docs-publish workflows;
+  frontend lockfile updated within existing ranges
+  (Vue 3.5.48, vue-router 5.7.7, axios 1.23.0, DOMPurify 3.5.2, marked
+  18.4.4, Vite 8.4.6, ESLint 10.17.0, and related plugins). cryptography stays
+  on 50.0.2 because 51.0.1 is a major upgrade needing its own wave.
+- Adopted FastAPI 0.170 lazy included-router contexts in
+  `app/security/route_audit.py` so route protection and object-route manifest
+  tests still see every effective route; refreshed `docs/_project_overview/openapi.json`
+  and `API-CAPABILITIES.md` for the new `format: binary` upload schema fields.
+- Regenerated the About inventory, licence copies, build metadata, and
+  backend/frontend CycloneDX SBOMs (`about.json`, `build.json`, `sbom/`), and
+  updated `LICENSING.md` current release status to `5.65.95`.
+- Refreshed `docs/_project_overview/SOFTWARE-METADATA.md` and
+  `software-metadata.json` pinned/current and latest-available columns from
+  PyPI and the npm registry (runtime latest snapshot remains 26 November 2026).
 
 ## Completed in the 22 December pass
 

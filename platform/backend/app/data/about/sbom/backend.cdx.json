@@ -1,8 +1,8 @@
 {
   "components": [
     {
-      "bom-ref": "requirements-L20",
-      "description": "requirements line 20: aiohttp==3.14.5",
+      "bom-ref": "requirements-L21",
+      "description": "requirements line 21: aiohttp==3.14.5",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -16,8 +16,8 @@
       "version": "3.14.5"
     },
     {
-      "bom-ref": "requirements-L23",
-      "description": "requirements line 23: alembic==1.20.1",
+      "bom-ref": "requirements-L24",
+      "description": "requirements line 24: alembic==1.20.1",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -32,7 +32,7 @@
     },
     {
       "bom-ref": "requirements-L14",
-      "description": "requirements line 14: apscheduler==3.11.3",
+      "description": "requirements line 14: apscheduler==3.11.4",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -41,13 +41,13 @@
         }
       ],
       "name": "apscheduler",
-      "purl": "pkg:pypi/apscheduler@3.11.3",
+      "purl": "pkg:pypi/apscheduler@3.11.4",
       "type": "library",
-      "version": "3.11.3"
+      "version": "3.11.4"
     },
     {
       "bom-ref": "requirements-L7",
-      "description": "requirements line 7: bcrypt==5.0.0",
+      "description": "requirements line 7: bcrypt==5.1.0",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -56,9 +56,9 @@
         }
       ],
       "name": "bcrypt",
-      "purl": "pkg:pypi/bcrypt@5.0.0",
+      "purl": "pkg:pypi/bcrypt@5.1.0",
       "type": "library",
-      "version": "5.0.0"
+      "version": "5.1.0"
     },
     {
       "bom-ref": "requirements-L15",
@@ -92,7 +92,7 @@
     },
     {
       "bom-ref": "requirements-L11",
-      "description": "requirements line 11: email-validator==2.3.0",
+      "description": "requirements line 11: email-validator==2.4.0",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -101,13 +101,13 @@
         }
       ],
       "name": "email-validator",
-      "purl": "pkg:pypi/email-validator@2.3.0",
+      "purl": "pkg:pypi/email-validator@2.4.0",
       "type": "library",
-      "version": "2.3.0"
+      "version": "2.4.0"
     },
     {
       "bom-ref": "requirements-L1",
-      "description": "requirements line 1: fastapi==0.162.2",
+      "description": "requirements line 1: fastapi==0.170.1",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -116,13 +116,13 @@
         }
       ],
       "name": "fastapi",
-      "purl": "pkg:pypi/fastapi@0.162.2",
+      "purl": "pkg:pypi/fastapi@0.170.1",
       "type": "library",
-      "version": "0.162.2"
+      "version": "0.170.1"
     },
     {
-      "bom-ref": "requirements-L18",
-      "description": "requirements line 18: fpdf2==2.9.0",
+      "bom-ref": "requirements-L19",
+      "description": "requirements line 19: fpdf2==2.9.0",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -136,8 +136,8 @@
       "version": "2.9.0"
     },
     {
-      "bom-ref": "requirements-L28",
-      "description": "requirements line 28: ldap3==2.9.1",
+      "bom-ref": "requirements-L30",
+      "description": "requirements line 30: ldap3==2.9.1",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -151,8 +151,8 @@
       "version": "2.9.1"
     },
     {
-      "bom-ref": "requirements-L19",
-      "description": "requirements line 19: matplotlib>=3.10",
+      "bom-ref": "requirements-L20",
+      "description": "requirements line 20: matplotlib>=3.11.2",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -166,7 +166,7 @@
     },
     {
       "bom-ref": "requirements-L4",
-      "description": "requirements line 4: psycopg[binary]==3.3.8",
+      "description": "requirements line 4: psycopg[binary]==3.3.11",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -181,13 +181,13 @@
           "value": "binary"
         }
       ],
-      "purl": "pkg:pypi/psycopg@3.3.8",
+      "purl": "pkg:pypi/psycopg@3.3.11",
       "type": "library",
-      "version": "3.3.8"
+      "version": "3.3.11"
     },
     {
       "bom-ref": "requirements-L6",
-      "description": "requirements line 6: pwdlib[argon2]==0.3.1",
+      "description": "requirements line 6: pwdlib[argon2]==0.4.2",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -202,13 +202,13 @@
           "value": "argon2"
         }
       ],
-      "purl": "pkg:pypi/pwdlib@0.3.1",
+      "purl": "pkg:pypi/pwdlib@0.4.2",
       "type": "library",
-      "version": "0.3.1"
+      "version": "0.4.2"
     },
     {
       "bom-ref": "requirements-L9",
-      "description": "requirements line 9: pydantic==2.14.3",
+      "description": "requirements line 9: pydantic==2.14.4",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -217,13 +217,13 @@
         }
       ],
       "name": "pydantic",
-      "purl": "pkg:pypi/pydantic@2.14.3",
+      "purl": "pkg:pypi/pydantic@2.14.4",
       "type": "library",
-      "version": "2.14.3"
+      "version": "2.14.4"
     },
     {
       "bom-ref": "requirements-L10",
-      "description": "requirements line 10: pydantic-settings==2.16.2",
+      "description": "requirements line 10: pydantic-settings==2.16.4",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -232,9 +232,9 @@
         }
       ],
       "name": "pydantic-settings",
-      "purl": "pkg:pypi/pydantic-settings@2.16.2",
+      "purl": "pkg:pypi/pydantic-settings@2.16.4",
       "type": "library",
-      "version": "2.16.2"
+      "version": "2.16.4"
     },
     {
       "bom-ref": "requirements-L5",
@@ -258,8 +258,8 @@
       "version": "2.15.1"
     },
     {
-      "bom-ref": "requirements-L24",
-      "description": "requirements line 24: pyotp==2.10.0",
+      "bom-ref": "requirements-L25",
+      "description": "requirements line 25: pyotp==2.12.5",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -268,13 +268,28 @@
         }
       ],
       "name": "pyotp",
-      "purl": "pkg:pypi/pyotp@2.10.0",
+      "purl": "pkg:pypi/pyotp@2.12.5",
       "type": "library",
-      "version": "2.10.0"
+      "version": "2.12.5"
+    },
+    {
+      "bom-ref": "requirements-L17",
+      "description": "requirements line 17: python-dateutil==4.0.0",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "type": "distribution",
+          "url": "https://pypi.org/simple/python-dateutil/"
+        }
+      ],
+      "name": "python-dateutil",
+      "purl": "pkg:pypi/python-dateutil@4.0.0",
+      "type": "library",
+      "version": "4.0.0"
     },
     {
       "bom-ref": "requirements-L8",
-      "description": "requirements line 8: python-multipart==0.0.33",
+      "description": "requirements line 8: python-multipart==0.0.37",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -283,13 +298,13 @@
         }
       ],
       "name": "python-multipart",
-      "purl": "pkg:pypi/python-multipart@0.0.33",
+      "purl": "pkg:pypi/python-multipart@0.0.37",
       "type": "library",
-      "version": "0.0.33"
+      "version": "0.0.37"
     },
     {
-      "bom-ref": "requirements-L29",
-      "description": "requirements line 29: python3-saml==1.16.0",
+      "bom-ref": "requirements-L31",
+      "description": "requirements line 31: python3-saml==1.16.0",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -303,8 +318,8 @@
       "version": "1.16.0"
     },
     {
-      "bom-ref": "requirements-L22",
-      "description": "requirements line 22: pywinrm>=0.4.3",
+      "bom-ref": "requirements-L23",
+      "description": "requirements line 23: pywinrm>=0.5.0",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -318,7 +333,7 @@
     },
     {
       "bom-ref": "requirements-L12",
-      "description": "requirements line 12: pyyaml==6.0.3",
+      "description": "requirements line 12: pyyaml==6.0.5",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -327,13 +342,13 @@
         }
       ],
       "name": "pyyaml",
-      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.5",
       "type": "library",
-      "version": "6.0.3"
+      "version": "6.0.5"
     },
     {
-      "bom-ref": "requirements-L31",
-      "description": "requirements line 31: qrcode[pil]==8.2",
+      "bom-ref": "requirements-L33",
+      "description": "requirements line 33: qrcode[pil]==8.3.1",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -348,13 +363,13 @@
           "value": "pil"
         }
       ],
-      "purl": "pkg:pypi/qrcode@8.2",
+      "purl": "pkg:pypi/qrcode@8.3.1",
       "type": "library",
-      "version": "8.2"
+      "version": "8.3.1"
     },
     {
-      "bom-ref": "requirements-L26",
-      "description": "requirements line 26: redis==8.1.0",
+      "bom-ref": "requirements-L28",
+      "description": "requirements line 28: redis==8.2.1",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -363,9 +378,9 @@
         }
       ],
       "name": "redis",
-      "purl": "pkg:pypi/redis@8.1.0",
+      "purl": "pkg:pypi/redis@8.2.1",
       "type": "library",
-      "version": "8.1.0"
+      "version": "8.2.1"
     },
     {
       "bom-ref": "requirements-L16",
@@ -383,8 +398,8 @@
       "version": "2.34.2"
     },
     {
-      "bom-ref": "requirements-L17",
-      "description": "requirements line 17: slowapi==0.1.10",
+      "bom-ref": "requirements-L18",
+      "description": "requirements line 18: slowapi==0.1.10",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -399,7 +414,7 @@
     },
     {
       "bom-ref": "requirements-L3",
-      "description": "requirements line 3: sqlalchemy==2.1.8",
+      "description": "requirements line 3: sqlalchemy==2.1.10",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -408,13 +423,13 @@
         }
       ],
       "name": "sqlalchemy",
-      "purl": "pkg:pypi/sqlalchemy@2.1.8",
+      "purl": "pkg:pypi/sqlalchemy@2.1.10",
       "type": "library",
-      "version": "2.1.8"
+      "version": "2.1.10"
     },
     {
       "bom-ref": "requirements-L2",
-      "description": "requirements line 2: uvicorn[standard]==0.54.0",
+      "description": "requirements line 2: uvicorn[standard]==0.58.0",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -429,13 +444,28 @@
           "value": "standard"
         }
       ],
-      "purl": "pkg:pypi/uvicorn@0.54.0",
+      "purl": "pkg:pypi/uvicorn@0.58.0",
       "type": "library",
-      "version": "0.54.0"
+      "version": "0.58.0"
     },
     {
-      "bom-ref": "requirements-L21",
-      "description": "requirements line 21: websocket-client==1.9.2",
+      "bom-ref": "requirements-L26",
+      "description": "requirements line 26: webauthn==3.1.0",
+      "externalReferences": [
+        {
+          "comment": "implicit dist url",
+          "type": "distribution",
+          "url": "https://pypi.org/simple/webauthn/"
+        }
+      ],
+      "name": "webauthn",
+      "purl": "pkg:pypi/webauthn@3.1.0",
+      "type": "library",
+      "version": "3.1.0"
+    },
+    {
+      "bom-ref": "requirements-L22",
+      "description": "requirements line 22: websocket-client==1.9.2",
       "externalReferences": [
         {
           "comment": "implicit dist url",
@@ -502,19 +532,25 @@
       "ref": "requirements-L24"
     },
     {
+      "ref": "requirements-L25"
+    },
+    {
       "ref": "requirements-L26"
     },
     {
       "ref": "requirements-L28"
     },
     {
-      "ref": "requirements-L29"
-    },
-    {
       "ref": "requirements-L3"
     },
     {
+      "ref": "requirements-L30"
+    },
+    {
       "ref": "requirements-L31"
+    },
+    {
+      "ref": "requirements-L33"
     },
     {
       "ref": "requirements-L4"
@@ -536,7 +572,7 @@
     }
   ],
   "metadata": {
-    "timestamp": "2026-11-12T21:25:59.639842+00:00",
+    "timestamp": "2026-12-28T19:29:05.102797+00:00",
     "tools": {
       "components": [
         {
@@ -586,7 +622,7 @@
           ],
           "name": "cyclonedx-py",
           "type": "application",
-          "version": "8.0.1"
+          "version": "9.0.2"
         },
         {
           "description": "Python library for CycloneDX",
@@ -635,12 +671,12 @@
           ],
           "name": "cyclonedx-python-lib",
           "type": "library",
-          "version": "11.12.0"
+          "version": "11.14.0"
         }
       ]
     }
   },
-  "serialNumber": "urn:uuid:605153ad-e0d6-46ca-9319-961414d78809",
+  "serialNumber": "urn:uuid:51320fe0-dd44-4bc7-98ef-50273e13dac3",
   "version": 1,
   "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
   "bomFormat": "CycloneDX",

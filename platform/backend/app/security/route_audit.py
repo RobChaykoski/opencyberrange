@@ -111,6 +111,12 @@ def audit_public_routes(app, allowlist: list[dict] | None = None) -> dict:
 def _iter_routes(routes):
     """Yield effective routes across FastAPI's lazy included-router wrappers."""
     for route in routes or []:
+        # FastAPI 0.170+ exposes resolved routes as effective_route_contexts();
+        # older lazy-router builds used effective_candidates().
+        contexts = getattr(route, "effective_route_contexts", None)
+        if callable(contexts) and hasattr(route, "original_router"):
+            yield from contexts()
+            continue
         candidates = getattr(route, "effective_candidates", None)
         if callable(candidates) and hasattr(route, "original_router"):
             yield from _iter_routes(candidates())

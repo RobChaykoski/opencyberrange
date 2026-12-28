@@ -46,6 +46,22 @@ dated-snapshot note to `LAB-TOOL-AUDIT.md`, re-signed the regenerated
 `.onboarding-docs.zip`. Ignored local build and log artifacts were removed; no
 runtime release asset or deploy path changed.
 
+A subsequent unreleased dependency refresh on `main` updates the backend pins
+within the supported-major policy (FastAPI 0.170.1, Uvicorn 0.58.0, SQLAlchemy
+2.1.10, psycopg 3.3.11, pwdlib 0.4.2, bcrypt 5.1.0, python-multipart 0.0.37,
+pydantic-settings 2.16.4, email-validator 2.4.0, PyYAML 6.0.5, APScheduler
+3.11.4, PyOTP 2.12.5, webauthn 3.1.0, redis 8.2.1, qrcode 8.3.1) and the
+frontend lockfile within its declared ranges. cryptography remains 50.0.2
+(51.0.1 is a major upgrade for its own wave). The refresh also adapts route
+auditing to FastAPI 0.170's lazy included-router contexts, regenerates the
+About inventory/SBOMs, and refreshes the overview metadata and signed
+supply-chain lock; it is not deployed to the hosts yet. Local verification after
+the refresh: 1,026 backend tests passed / 679 DB-skipped, 331 frontend tests
+passed, ruff and frontend lint clean, i18n/a11y/bundle budgets passed, `npm
+audit` 0 vulnerabilities, OSV 0 advisories across the 28 exact-pinned backend
+packages, OpenAPI/API-manual checks passed, and the re-signed supply-chain check
+passed (1,006 files / 312 labs).
+
 ## 5.65.95 deployment verification
 
 Production and development. Release 5.65.95 integrates the December 2026

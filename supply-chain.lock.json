@@ -13,13 +13,13 @@
       "sha256": "5f5fc6593c47ab9654c2959f0e67cf8fc977fb3aa9b349d54fbf68a74dd3c55e"
     },
     ".github/workflows/docs-publish.yml": {
-      "sha256": "20a58d0bbdab29da2491f4292c34be847cfed57631e0cc75c233d658009ef912"
+      "sha256": "43f7f764e4087da5b73dbd59b43c8766c8724665d778d73966255c471933894c"
     },
     ".github/workflows/image-scan.yml": {
       "sha256": "8d522de85e90558736466641b7db443b495b391360ba0a3a25524bef02be205c"
     },
     ".github/workflows/quality.yml": {
-      "sha256": "d5c469591ed3c475b2a71be06e0b17a51191e7a16affffa4f5a58d75a3b5a2fb"
+      "sha256": "e4b48125facd2fe32c7138f888874f4260c5d760613b3c2128e803e67552481d"
     },
     ".github/workflows/release.yml": {
       "sha256": "81ccd1e8492f546c70354b24f7687c8b9601b6e515bd5e1fd8b2e30dcafe3bc9"
@@ -460,10 +460,10 @@
       "sha256": "5b95da3b7bab88b3643d4e327c304b4594d614aaa5a4ed11fed0c526987438a3"
     },
     "platform/backend/app/data/about/about.json": {
-      "sha256": "430b315e12b293330fceb02869a7d4f934ae274b3239db5db5769bbb7bf18cd9"
+      "sha256": "f2717ad338d006529533482a7b485efb9337edf091a341bd7933144f6da0f42b"
     },
     "platform/backend/app/data/about/build.json": {
-      "sha256": "99995a83d75477aae5be28ede5145d2609d68339b218c07dd26d7f1aa47325c9"
+      "sha256": "350d05e165d82ec589d91f9af5a36bdb5d2e9a9bccc11a20419c63d5eeb1edec"
     },
     "platform/backend/app/data/about/licenses/Aman-Hardikar-NOTICE.txt": {
       "sha256": "08a32880c958ace7f026a66549997cfe13f3b4de4ade22a1bf9ba17dc09e9e55"
@@ -499,7 +499,7 @@
       "sha256": "c5fbc9d2cbe71073d8a0905e63fad486c9554c00eb18152d908afc460cbc7258"
     },
     "platform/backend/app/data/about/licenses/LICENSING.md": {
-      "sha256": "f49e1dbdb21fe05aeb4f004cc2ea9910e84ed274770920c315c863ac0678c291"
+      "sha256": "c46eaf62737b3813f817b31c28ed918e2dc34ea9363833d22e8aaed62734eb9f"
     },
     "platform/backend/app/data/about/licenses/MIT.txt": {
       "sha256": "103cbbea10dd2fee9a43009631d8dc9ede92b3613e069ad1584d7bb5ecdca7ed"
@@ -532,7 +532,7 @@
       "sha256": "2ec82e89efcca0e8b61dc2da639cb34635eac9e711da9c4ef624880d59485e1f"
     },
     "platform/backend/app/data/about/licenses/THIRD_PARTY_NOTICES.md": {
-      "sha256": "56fc78f1d97c4320a06e07d2acd450c7470b547374e5649616bb3d54d73c9ce1"
+      "sha256": "1398ffa1f07ef8b719512e3f13bc2e5d58a6b4d13fa4541bd11495b65b5e6c92"
     },
     "platform/backend/app/data/about/licenses/Threat-Modeling-Manifesto-CC-BY-4.0-NOTICE.txt": {
       "sha256": "6413bb063eb615036f855babb4d52c57dcc625e272927f9d9b3acb21b3a40285"
@@ -577,13 +577,13 @@
       "sha256": "5e3510c6b716d544c8f8487048459b3577d978bb9fdfe7c7963d9c682352d67f"
     },
     "platform/backend/app/data/about/sbom/backend.cdx.json": {
-      "sha256": "f01a03a84536f5563af30ed48ad7566bccf59ca5c9f5ec50c44977476b920049"
+      "sha256": "c95c24397264be2234483d20f93ab5c9630d21da0b3f2c8bf79e230e106c5052"
     },
     "platform/backend/app/data/about/sbom/frontend.cdx.json": {
-      "sha256": "cc08542230f183e3f28ed7adb64de4d04aef29e3e3562a96f66e89f50aa35873"
+      "sha256": "124c16e37cdcfd6249e0d0d0f1cfd961d3373d63cfeace810bb87d7c8b8ec5f4"
     },
     "platform/backend/app/data/about/sbom/manifest.json": {
-      "sha256": "a0f2d1b26bc1135eb11d982225eed9f87986de38585b002c405e62581dffdc63"
+      "sha256": "c1aeda2582e6c414a7dc13f1ca9d7f6f511f1cd2d88a8bd973f8198b49c75077"
     },
     "platform/backend/app/data/about/sbom/topology-node.cdx.json": {
       "sha256": "6f986540382f9b198f02e1ac6e193075ceaaa96318b6019a5fe198b734908ffb"
@@ -1231,7 +1231,7 @@
       "sha256": "fdb4df51c146ccfd8aee2bd8b4ceeae637a8a94307e9402150726edb3cc83090"
     },
     "platform/backend/app/security/route_audit.py": {
-      "sha256": "1e0b3fc43fe279cd8fd97e3cfc85e42a5ea916a05f8ab0aa2b09b2030d330c89"
+      "sha256": "555c37c979deeccc6bb0d8e81e260e20bdac55eafacab9316d15597df4c72b77"
     },
     "platform/backend/app/security/tenant.py": {
       "sha256": "c3ea98577a724f1e8c523bd682d70a0ec8abfff0b369f1a1445a273fc98ff7fb"
@@ -1735,10 +1735,10 @@
       "sha256": "b6722dd013e620bc829bbeba74ce77a8a3fdac42f75d6f9804d74dc91f75196f"
     },
     "platform/backend/requirements-dev.txt": {
-      "sha256": "c59fd0a99b4aa9ac44030169418573530123397e21578cdad0ea49901ecbd4f3"
+      "sha256": "bbc7760939e516f3c5f50f82c75df4b958dc649789fa2d3162541298ec5d1f88"
     },
     "platform/backend/requirements.txt": {
-      "sha256": "57ffae39f1824027e06aa044bc5509740290e89a7b54c63dafcd6443473e7251"
+      "sha256": "c557713a221d7ea18ed5d72a2e094733f4ff35f966d6d9d697c56cd155569fb4"
     },
     "platform/docker-compose.prod.yml": {
       "sha256": "95fb81ee784748e903b60f05143022632020fd11a4e64e875e9d31b97a362306"
@@ -1765,7 +1765,7 @@
       "sha256": "4f73473d7ef063e48c6e8fae9fb72c2bb38ae6571909634db1ba7eb844ee830f"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "ea322a70540afa2ce253de3ed589c781aff66ca51738deb1130ba6a75584e0d5"
+      "sha256": "eff3c27cf12689a5826f7c425e228d06671480f55a047d1c4ea1a3d19c801e73"
     },
     "platform/frontend/package.json": {
       "sha256": "9e07be9b97b6f6ace68bb575e8dc9c8701794a981ced334a6d25334974cdc56d"
@@ -3016,7 +3016,7 @@
       "sha256": "e6167bfe4c081dbe5a7495e9cb46ee794e234978e3e460d4e62b9e26217f19a6"
     },
     "versions.yaml": {
-      "sha256": "f10ef06de6eb34414090688407782824dbe7dc4b33c39bccfa83efc34c4c488d"
+      "sha256": "cba5e63cd888a06d8f166eb8ac39cfaf90f159bbeca7e5d0a3827a350ad1cf3a"
     }
   },
   "generator": "scripts/supply_chain.py",

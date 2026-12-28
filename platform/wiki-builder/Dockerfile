@@ -8,9 +8,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # step with platform/backend/requirements-dev.txt.
 RUN pip install --no-cache-dir \
     mkdocs==1.6.1 \
-    mkdocs-material==9.8.0 \
+    mkdocs-material==9.8.3 \
     nh3==0.3.8 \
-    PyYAML==6.0.3
+    PyYAML==6.0.5
 
 WORKDIR /builder
 COPY build_wiki.py /builder/build_wiki.py
