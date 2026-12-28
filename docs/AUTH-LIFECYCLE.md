@@ -69,8 +69,12 @@ exactly once.
   legacy plaintext rows; the read path still tolerates a legacy row so a
   deployment cannot lock out an enrolled user during the transition.
 - A recovery-code login is a lost-device signal. It is recorded as a warning
-  security event; the operator should notify the learner and prompt a new code
-  set. Email delivery is a follow-up.
+  security event and the account address receives a best-effort security notice
+  (`notify_recovery_code_used`, template `mail_template_recovery_code_used_*`)
+  with the remaining code count and a link to Profile → Security & privacy to
+  generate a new set. The same notice is queued when a recovery code is
+  consumed by step-up verification, reauthentication, or an administrator's
+  MFA-reset reauthentication. The message never contains a code.
 
 ## MFA brute-force throttling
 

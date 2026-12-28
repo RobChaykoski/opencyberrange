@@ -91,6 +91,19 @@ TEMPLATE_DEFAULTS = {
             "Powered by OpenCyberRange."
         ),
     },
+    "recovery_code_used": {
+        "subject": "A recovery code was used for your {platform_name} account",
+        "body": (
+            "Hi {display_name},\n\n"
+            "A recovery code was used to access your {platform_name} account. "
+            "{remaining_codes} unused recovery code(s) remain.\n\n"
+            "If this was not you, change your password immediately and contact "
+            "{support_email}.\n\n"
+            "Generate a new set of recovery codes in Profile -> Security & privacy:\n"
+            "{security_url}\n\n"
+            "Powered by OpenCyberRange."
+        ),
+    },
 }
 
 TEMPLATE_SETTING_PREFIX = "mail_template_"
@@ -101,6 +114,7 @@ NOTIFICATION_SETTINGS = {
     "account_rejected": "notify_account_rejected",
     "username_reminder": "notify_username_reminder",
     "password_reset": "notify_password_reset",
+    "recovery_code_used": "notify_recovery_code_used",
 }
 
 
@@ -239,6 +253,8 @@ def render_template(
         "usernames": context.get("usernames", ""),
         "reset_url": context.get("reset_url", ""),
         "expires_minutes": str(context.get("expires_minutes", "30")),
+        "remaining_codes": str(context.get("remaining_codes", "")),
+        "security_url": context.get("security_url", ""),
     }
     subject_value = _setting(
         db,
@@ -678,6 +694,58 @@ def send_password_reset_email(
         )
     except Exception as exc:
         logger.warning("Password reset email for %s failed: %s", to_email, exc)
+        return False
+    finally:
+        if db is not None:
+            db.close()
+
+
+def send_recovery_code_used_email(
+    *,
+    to_email: str,
+    username: str = "",
+    display_name: str = "",
+    remaining_codes: int = 0,
+    request_base: str = "",
+) -> bool:
+    """Background-task entry point for a used recovery-code security notice.
+
+    The code has already been consumed. Delivery stays best effort and never
+    includes a recovery code; it prompts the account holder to generate a new
+    set when unexpected.
+    """
+    from app.database import SessionLocal
+    from app.config import settings
+
+    db = None
+    try:
+        db = SessionLocal()
+        if not notification_enabled(db, "recovery_code_used"):
+            logger.debug("Recovery-code notice skipped by notification preference")
+            return False
+        support_email = getattr(settings, "PRIVACY_CONTACT_EMAIL", "") or ""
+        base = public_base_url(db, request_base)
+        security_url = f"{base}/profile?tab=security" if base else ""
+        subject, text_body, html_body = render_template(
+            db,
+            "recovery_code_used",
+            to_email=to_email,
+            username=username,
+            display_name=display_name,
+            remaining_codes=remaining_codes,
+            security_url=security_url,
+            support_email=support_email,
+        )
+        return send_email(
+            db,
+            to_email=to_email,
+            subject=subject,
+            text_body=text_body,
+            html_body=html_body,
+            fresh_settings=True,
+        )
+    except Exception as exc:
+        logger.warning("Recovery-code notice for %s failed: %s", to_email, exc)
         return False
     finally:
         if db is not None:

@@ -107,6 +107,8 @@ DEFAULT_SETTINGS = [
      "description": "Send the self-service username reminder email. Security and service messages may still be sent when other preferences are off."},
     {"key": "notify_password_reset", "value": "true", "category": "notifications",
      "description": "Send the self-service password reset email when someone requests a reset link for an eligible local account."},
+    {"key": "notify_recovery_code_used", "value": "true", "category": "notifications",
+     "description": "Email a learner when a single-use recovery code is used, prompting them to generate a new set."},
 
     # --- Email templates ---
     {"key": "mail_template_registration_received_subject",
@@ -151,6 +153,13 @@ DEFAULT_SETTINGS = [
      "value": "Hi {display_name},\n\nWe received a request to reset the password for the {platform_name} account registered to this email address.\n\nChoose a new password here (valid for {expires_minutes} minutes):\n{reset_url}\n\nIf you did not ask for this, you can ignore this message. Your password will not change.\n\nPowered by OpenCyberRange.",
      "category": "email-templates",
      "description": "Body for the self-service password reset email. Placeholder {reset_url} is the one-time link. Do not add extra links. Blank uses the built-in default."},
+    {"key": "mail_template_recovery_code_used_subject",
+     "value": "A recovery code was used for your {platform_name} account", "category": "email-templates",
+     "description": "Subject for the recovery-code used security notice. Placeholders: {platform_name}, {display_name}, {remaining_codes}, {security_url}, {support_email}. Blank uses the built-in default."},
+    {"key": "mail_template_recovery_code_used_body",
+     "value": "Hi {display_name},\n\nA recovery code was used to access your {platform_name} account. {remaining_codes} unused recovery code(s) remain.\n\nIf this was not you, change your password immediately and contact {support_email}.\n\nGenerate a new set of recovery codes in Profile -> Security & privacy:\n{security_url}\n\nPowered by OpenCyberRange.",
+     "category": "email-templates",
+     "description": "Body for the recovery-code used security notice. Never include a recovery code in this message. Blank uses the built-in default."},
 
     # --- Security ---
     {"key": "jwt_expiration_hours", "value": "24", "category": "security",

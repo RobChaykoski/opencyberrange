@@ -333,6 +333,7 @@ def reset_user_mfa(
     user_id: int,
     body: MfaResetRequest,
     request: Request,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     actor: User = Depends(get_current_institution_admin_user),
     _decision: PolicyDecision = Depends(require_permission("mfa.reset")),
@@ -346,10 +347,22 @@ def reset_user_mfa(
     """
     target = _visible_user_or_404(db, actor, user_id)
     target_had_mfa = bool(target.mfa_enabled)
-    reauth_service.verify_credentials(db, actor, body.admin_password, body.totp_code)
+    method = reauth_service.verify_credentials(
+        db, actor, body.admin_password, body.totp_code
+    )
     actor_session = reauth_service.session_for_user(db, actor)
     if actor_session is not None:
         reauth_service.mark_reauthenticated(db, actor, actor_session)
+    if method == "recovery":
+        remaining = mfa_service.recovery_remaining(actor)
+        background_tasks.add_task(
+            mail.send_recovery_code_used_email,
+            to_email=actor.email or "",
+            username=actor.username,
+            display_name=getattr(actor, "display_name", "") or actor.username,
+            remaining_codes=remaining,
+            request_base=str(request.base_url),
+        )
 
     target.totp_secret = None
     target.mfa_enabled = False

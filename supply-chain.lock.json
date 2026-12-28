@@ -928,7 +928,7 @@
       "sha256": "e44a2ce19ee497c6a4495f945676dcde0bbdb90b7e1c04e6967698b690e5a86a"
     },
     "platform/backend/app/routers/admin.py": {
-      "sha256": "46d5345c60c702deb5773a9c13a4e0be0603a538c9836e5b65f6bbbea65bd8a8"
+      "sha256": "f6f6377472cf0f2d3dd249d02d23e3d5c2e280270f7366929f7c7c7fc218e7d8"
     },
     "platform/backend/app/routers/analytics.py": {
       "sha256": "aeca6765bcbf25f224dae3ac8507679ff527e19f8733754accdde17c667bcd2a"
@@ -940,7 +940,7 @@
       "sha256": "5bcf30018edf4309670c90526e684e5febaf16622c5ceb0fe485fafa7d3be5d2"
     },
     "platform/backend/app/routers/auth.py": {
-      "sha256": "9ff4f2ad7510706814acbd6bc5f858ed309ba96f945cbb7c3dfe2cc0886cf0f2"
+      "sha256": "724259f9f6ba7a7aa1901a48e8fddf859514ae6c6e85173a4c0b35755ce6777b"
     },
     "platform/backend/app/routers/campaigns.py": {
       "sha256": "eab41e505d9ca2e3a91c0b6eab624ad54a9d8f83f009384d869d29752a06cc00"
@@ -1507,7 +1507,7 @@
       "sha256": "cf584938dda4deaa26c4d790a20993c0797d281ccb45c506c005951c03764851"
     },
     "platform/backend/app/services/mail.py": {
-      "sha256": "d76ad8b649d93518cbf251d447f2ced7a48c9b0e02b081f6be463a4b65b6d503"
+      "sha256": "aa8a7ddc29a392880739ce4286be2380d682e740567f7016cbe156d7fe40ab98"
     },
     "platform/backend/app/services/mfa.py": {
       "sha256": "82fa5cab735359013bafa65bf92a38c29441bb1c3110ba2de1e3ac19c561a500"
@@ -1588,7 +1588,7 @@
       "sha256": "ae56936fd1e72559cf4cad1ca14b050b83a25074306d58a90d285068dbac67df"
     },
     "platform/backend/app/services/reauth.py": {
-      "sha256": "61a654708c20d3b878f2586e9de50e9e0ad00276bdc434a6e466ed93a67665c4"
+      "sha256": "22e1fd88de858874ef77f45041aa566447f814cf7b66d9adeadfa83ec8a700c8"
     },
     "platform/backend/app/services/recognition.py": {
       "sha256": "f031ed0986a99d9ba05778ba3480a40ef067e9b48144cfdae3ff37ba9de837a9"
@@ -1636,7 +1636,7 @@
       "sha256": "6549ee0794cc304adc74b3347e64e1df76a3170928ce493acde7502d89717c3f"
     },
     "platform/backend/app/services/settings_service.py": {
-      "sha256": "c9ebaa22152228066fd277528e7f722254f37412ae28d5b2454d4cb875f905fc"
+      "sha256": "d7836ca31178ceca5f3a9214f94c403c09c32445bdc04a9e9e983fa05a187c01"
     },
     "platform/backend/app/services/skill_dna.py": {
       "sha256": "4e861ed800cc46c91a935ad54d40a22db09cce349f4d5570023d3554b1a5f729"

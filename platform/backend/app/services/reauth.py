@@ -48,8 +48,14 @@ def is_recent(db: Session, user: User) -> bool:
     return auth_sessions.recent_reauth(session, _window_minutes(db))
 
 
-def verify_credentials(db: Session, user: User, password: str, totp_code: str | None) -> None:
-    """Verify the account password and, when enabled, a live second factor."""
+def verify_credentials(
+    db: Session, user: User, password: str, totp_code: str | None
+) -> str | None:
+    """Verify the account password and, when enabled, a live second factor.
+
+    Returns the second-factor method (``totp`` or ``recovery``), or ``None``
+    when the account has no second factor.
+    """
     if not verify_password(password, user.hashed_password):
         security_events.record(
             "auth.reauth_failed",
@@ -61,7 +67,7 @@ def verify_credentials(db: Session, user: User, password: str, totp_code: str | 
         )
         raise HTTPException(status_code=401, detail="Current password is incorrect.")
     if not getattr(user, "mfa_enabled", False):
-        return
+        return None
     if not totp_code:
         raise HTTPException(
             status_code=401,
@@ -85,6 +91,7 @@ def verify_credentials(db: Session, user: User, password: str, totp_code: str | 
             detail="Invalid authenticator or recovery code.",
             headers={"X-MFA-Required": "true"},
         )
+    return method
 
 
 def mark_reauthenticated(db: Session, user: User, session: AuthSession) -> None:

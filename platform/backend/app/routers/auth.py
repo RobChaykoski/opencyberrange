@@ -421,6 +421,7 @@ async def reset_password(
 @limiter.limit(login_rate_limit)  # 10/minute normally; burst around an event
 def login(
     request: Request,
+    background_tasks: BackgroundTasks,
     form_data: OAuth2PasswordRequestForm = Depends(),
     totp_code: Optional[str] = Form(None),
     db: Session = Depends(get_db)
@@ -614,6 +615,14 @@ def login(
             )
         if method == "recovery":
             logger.info(f"User {user.username} used a recovery code at login")
+            background_tasks.add_task(
+                mail.send_recovery_code_used_email,
+                to_email=user.email or "",
+                username=user.username,
+                display_name=getattr(user, "display_name", "") or user.username,
+                remaining_codes=mfa_service.recovery_remaining(user),
+                request_base=str(request.base_url),
+            )
     elif webauthn_service.has_passkey(db, user):
         # A passkey-only account must prove possession; a password alone must
         # not sign it in. The client completes /api/auth/webauthn/login/*.
@@ -1108,6 +1117,8 @@ def generate_recovery_codes(
 @router.post("/mfa/recovery-codes/verify")
 def verify_recovery_code(
     body: RecoveryCodeVerifyRequest,
+    request: Request,
+    background_tasks: BackgroundTasks,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
 ):
@@ -1118,6 +1129,14 @@ def verify_recovery_code(
     if remaining is None:
         mfa_service.record_failure(db, current_user)
         raise HTTPException(status_code=401, detail="Invalid recovery code")
+    background_tasks.add_task(
+        mail.send_recovery_code_used_email,
+        to_email=current_user.email or "",
+        username=current_user.username,
+        display_name=getattr(current_user, "display_name", "") or current_user.username,
+        remaining_codes=remaining,
+        request_base=str(request.base_url),
+    )
     return {
         "message": "Recovery code accepted",
         "remaining": remaining,
@@ -1983,6 +2002,7 @@ def refresh_access_token(
 @limiter.limit("10/minute")
 def reauthenticate(
     request: Request,
+    background_tasks: BackgroundTasks,
     body: ReauthRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1995,8 +2015,19 @@ def reauthenticate(
             detail="A session-bound login is required before re-authentication.",
             headers={"X-Reauth-Required": "true"},
         )
-    reauth_service.verify_credentials(db, current_user, body.password, body.totp_code)
+    method = reauth_service.verify_credentials(
+        db, current_user, body.password, body.totp_code
+    )
     reauth_service.mark_reauthenticated(db, current_user, session)
+    if method == "recovery":
+        background_tasks.add_task(
+            mail.send_recovery_code_used_email,
+            to_email=current_user.email or "",
+            username=current_user.username,
+            display_name=getattr(current_user, "display_name", "") or current_user.username,
+            remaining_codes=mfa_service.recovery_remaining(current_user),
+            request_base=str(request.base_url),
+        )
     return {
         "reauth": True,
         "session_id": session.id,

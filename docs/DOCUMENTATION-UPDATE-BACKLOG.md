@@ -63,6 +63,11 @@ and `docs/COUNTS.md` before editing.
 - Refreshed `docs/_project_overview/SOFTWARE-METADATA.md` and
   `software-metadata.json` pinned/current and latest-available columns from
   PyPI and the npm registry (runtime latest snapshot remains 26 November 2026).
+- Implemented the Release 6.0 recovery-code-used notification: a best-effort
+  security email on recovery-code login, step-up verification, reauthentication,
+  and admin MFA-reset reauthentication, with `notify_recovery_code_used` and
+  `mail_template_recovery_code_used_*` settings; updated
+  `AUTH-HARDENING-6.0.md`, `AUTH-LIFECYCLE.md`, and `RELEASE-6-SCOPE.md`.
 
 ## Completed in the 22 December pass
 

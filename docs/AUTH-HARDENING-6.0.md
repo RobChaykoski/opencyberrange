@@ -1,8 +1,9 @@
 # Authentication hardening for Release 6.0
 
 Status: **phase 1 shipped in 5.65.19**, phase 2 implemented behind
-`webauthn_enabled` in the same release. This page is the engineering reference
-for the 6.0 authentication work. It extends
+`webauthn_enabled` in the same release, and recovery-code-used notifications
+implemented. This page is the engineering reference for the 6.0 authentication
+work. It extends
 [Authentication lifecycle](AUTH-LIFECYCLE.md), which remains the reference for
 sessions, TOTP, recovery codes, and reauthentication.
 
@@ -126,8 +127,25 @@ The codes are still shown once and never emailed by default. Phase 2 adds:
   were generated but not confirmed;
 - regeneration stays behind recent reauthentication.
 
-Email delivery is deliberately out of scope: it turns the mailbox into a
-second factor and duplicates the password-reset channel.
+Code-set email delivery is deliberately out of scope: it turns the mailbox into
+a second factor and duplicates the password-reset channel.
+
+### Recovery-code used notification
+
+The recovery code itself is never emailed. When a code is consumed, the account
+address receives a best-effort security notice:
+
+- sent on recovery-code login, step-up `/api/auth/mfa/recovery-codes/verify`,
+  reauthentication, and the administrator MFA-reset reauthentication when the
+  operator used a recovery code;
+- states how many unused codes remain and links to Profile → Security &
+  privacy to generate a new set;
+- is controlled by `notify_recovery_code_used` (default on), with editable
+  `mail_template_recovery_code_used_subject` / `..._body` templates;
+- never includes a code and never delays or blocks the authentication result.
+
+Covered by `tests/test_mail.py` template rendering and
+`tests/test_mfa.py` login/verify/task tests.
 
 ### SSO
 

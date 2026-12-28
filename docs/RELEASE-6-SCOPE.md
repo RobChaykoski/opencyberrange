@@ -141,9 +141,11 @@ reauthentication on high-impact actions. Release 6 adds:
   learners.
 - **Mandatory MFA for privileged roles**, enforced before the first privileged
   session rather than relying on voluntary enrollment.
-- **Recovery-code notification**: a used recovery code should email the learner
-  and prompt a new set. The security event exists; delivery is the remaining
-  work.
+- **Recovery-code notification**: a used recovery code now emails the account
+  holder a security notice with the remaining count and a link to Profile →
+  Security & privacy to generate a new set. The toggle
+  `notify_recovery_code_used` and `mail_template_recovery_code_used_*` templates
+  are configurable; codes are never emailed.
 - **No SMS or email OTP.** They lower assurance and reintroduce phishing; TOTP
   remains the floor, passkeys the target.
 
@@ -161,7 +163,7 @@ contract reviews and the 6.0 release rehearsal.
 | Competency contracts | **In progress** | 312 labs mapped: 230 reviewed, **82 baseline-derived awaiting SME review** (`audit-release6-coverage.py` reports Foundation 6.0 NOT READY on those 82 pending reviews). Keep attestations current when a lab changes |
 | Coverage gate for every object | **Structurally complete** | 312 labs, 11 quiz pathways, 13 role-profile capstones, and 102 level badges map cleanly; audit reports 0 structural gaps (missing contracts, missing/unknown competencies, bad weights, unmapped quiz pathways all 0). Full readiness waits on the 82 contract reviews; badges are derived from the lab contracts and gated in CI |
 | Learner-visible score gate | **Complete** | DNA, portfolio, readiness, competency views, analytics PDFs, and the portfolio export show unmeasured rather than zero. The transcript PDF now renders a Competency Evidence section where missing scores read **Not measured** and provisional scores are labelled; competency evidence is included only when advanced DNA insights are enabled and `cyber_dna` consent is on |
-| Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, and recovery codes exposed in Profile with download and acknowledgement. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
+| Authentication hardening (6.0) | **Shipped** | Mandatory MFA for local `admin`/`instructor` sessions, opt-in passkeys (WebAuthn) with policy integration, recovery codes exposed in Profile with download and acknowledgement, and recovery-code-used email notices with a prompt to generate a new set. SSO MFA stays with the identity provider. See [Authentication hardening](AUTH-HARDENING-6.0.md) |
 | Capstone Builder (6.1) | **Partial** | Deterministic planner, saved plans, versioning, approval gate, instructor API, `/capstone-builder` editor UI, and Markdown/PDF exports exist; publication to a course and LMS packaging remain |
 | Career GPS navigation contract (6.1) | **Shipped, post-5.65.15** | `GET /api/navigation/position` and `/route/{role_id}`: position, ranked destinations, territory, ordered gaps with one lab each, and a four-factor pivot. Consent-gated on `cyber_gps`. See [Navigation contract](NAVIGATION-CONTRACT.md) |
 | Career GPS charts (6.1) | **Shipped** | Position map, route chart, and transfer chart render on the navigation contract v1.2; the opt-in, lazily loaded 3D constellation ships with keyboard controls, reduced-motion handling, and an accessible list view; evidence tiers and freshness bands are exposed on position and route |

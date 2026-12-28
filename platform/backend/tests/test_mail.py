@@ -90,6 +90,25 @@ def test_task_lifecycle_templates_render_placeholders():
     assert "{username}" not in text_body
 
 
+def test_recovery_code_used_template_renders_guidance():
+    subject, text_body, html_body = mail_service.render_template(
+        None,
+        "recovery_code_used",
+        username="alice",
+        display_name="Alice Example",
+        remaining_codes=9,
+        security_url="https://range.example.com/profile?tab=security",
+        support_email="help@example.com",
+    )
+
+    assert "recovery code" in subject.lower()
+    assert "9 unused recovery code(s) remain" in text_body
+    assert "https://range.example.com/profile?tab=security" in text_body
+    assert "https://range.example.com/profile?tab=security" in html_body
+    assert "{remaining_codes}" not in text_body
+    assert "{security_url}" not in text_body
+
+
 def test_mail_config_requires_enabled_host_and_from_address():
     base = {
         "enabled": True,

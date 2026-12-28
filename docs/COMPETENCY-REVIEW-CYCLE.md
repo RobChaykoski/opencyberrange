@@ -1,8 +1,10 @@
 # Competency review cycle
 
-Status: **backend review cycle implemented; dashboard form is the next slice**.
-The current instructor workflow is the packet plus the YAML overrides file. The
-API now records a signed review with a period and a next-review date.
+Status: **backend review cycle and instructor dashboard implemented**. The
+instructor workflow is `/contract-review` (queue, draft, sign, request changes,
+export-ready) backed by the API below; the signed export writes the YAML
+overrides file. The API records a signed review with a period and a next-review
+date.
 
 Release 6.0 requires every lab contract to be reviewed. A one-time review is not
 enough: the exercise changes, the taxonomy changes, the evidence mix changes, and
