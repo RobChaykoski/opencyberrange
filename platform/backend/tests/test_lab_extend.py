@@ -13,14 +13,20 @@ from app.models import LabSession, User
 pytestmark = pytest.mark.db
 
 
-def _running_session(db_session, user_id: int, lab_id: int, offset_hours: int) -> LabSession:
+def _session(
+    db_session,
+    user_id: int,
+    lab_id: int,
+    offset_hours: int,
+    status: str = "running",
+) -> LabSession:
     now = datetime.now(timezone.utc)
     row = LabSession(
         user_id=user_id,
         lab_id=lab_id,
-        status="running",
-        started_at=now,
-        expires_at=now + timedelta(hours=offset_hours),
+        status=status,
+        started_at=now - timedelta(hours=1),
+        expires_at=None if status != "running" else now + timedelta(hours=offset_hours),
     )
     db_session.add(row)
     db_session.commit()
@@ -28,29 +34,36 @@ def _running_session(db_session, user_id: int, lab_id: int, offset_hours: int) -
     return row
 
 
-def test_extend_with_session_id_only_extends_that_session(
+def test_extend_with_session_id_does_not_fall_back_to_another_session(
     client, auth_headers, test_user, test_lab, db_session
 ):
-    first = _running_session(db_session, test_user.id, test_lab.id, 1)
-    second = _running_session(db_session, test_user.id, test_lab.id, 2)
-    first_expires = first.expires_at.replace(tzinfo=timezone.utc)
-    second_expires = second.expires_at.replace(tzinfo=timezone.utc)
+    running = _session(db_session, test_user.id, test_lab.id, offset_hours=1)
+    stopped = _session(db_session, test_user.id, test_lab.id, offset_hours=1, status="stopped")
+    running_expires = running.expires_at.replace(tzinfo=timezone.utc)
     try:
+        # Targeting a non-running session must fail instead of silently
+        # extending the user's other running session.
         response = client.post(
-            f"/api/labs/extend?session_id={second.id}", headers=auth_headers
+            f"/api/labs/extend?session_id={stopped.id}", headers=auth_headers
+        )
+        assert response.status_code == 404
+
+        db_session.expire_all()
+        running_after = db_session.query(LabSession).filter(LabSession.id == running.id).one()
+        assert running_after.expires_at.replace(tzinfo=timezone.utc) == running_expires
+
+        # Targeting the running session extends it.
+        response = client.post(
+            f"/api/labs/extend?session_id={running.id}", headers=auth_headers
         )
         assert response.status_code == 200, response.text
 
         db_session.expire_all()
-        first_after = db_session.query(LabSession).filter(LabSession.id == first.id).one()
-        second_after = db_session.query(LabSession).filter(LabSession.id == second.id).one()
-        first_after_expires = first_after.expires_at.replace(tzinfo=timezone.utc)
-        second_after_expires = second_after.expires_at.replace(tzinfo=timezone.utc)
-        assert first_after_expires == first_expires
-        assert second_after_expires - second_expires == timedelta(hours=1)
+        running_after = db_session.query(LabSession).filter(LabSession.id == running.id).one()
+        assert running_after.expires_at.replace(tzinfo=timezone.utc) - running_expires == timedelta(hours=1)
     finally:
         db_session.query(LabSession).filter(
-            LabSession.id.in_([first.id, second.id])
+            LabSession.id.in_([running.id, stopped.id])
         ).delete(synchronize_session=False)
         db_session.commit()
 
@@ -70,7 +83,7 @@ def test_extend_cannot_target_another_users_session(
     db_session.add(other)
     db_session.commit()
     db_session.refresh(other)
-    foreign = _running_session(db_session, other.id, test_lab.id, 1)
+    foreign = _session(db_session, other.id, test_lab.id, offset_hours=1)
     foreign_expires = foreign.expires_at.replace(tzinfo=timezone.utc)
     try:
         response = client.post(
