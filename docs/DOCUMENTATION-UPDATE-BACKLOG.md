@@ -47,7 +47,9 @@ and `docs/COUNTS.md` before editing.
   9.8.3 and ruff 0.17.8, with the docs toolchain pins (mkdocs-material 9.8.3,
   pymdown-extensions 13.1.2, PyYAML 6.0.5) aligned in
   `platform/wiki-builder/Dockerfile` and the Quality/docs-publish workflows;
-  frontend lockfile updated within existing ranges
+  refreshed the four changed MkDocs Material inline-script hashes in
+  `tools/wiki-gen/csp-script-hashes.txt` (14 distinct hashes across 637 pages,
+  0 inline event handlers); frontend lockfile updated within existing ranges
   (Vue 3.5.48, vue-router 5.7.7, axios 1.23.0, DOMPurify 3.5.2, marked
   18.4.4, Vite 8.4.6, ESLint 10.17.0, and related plugins). cryptography stays
   on 50.0.2 because 51.0.1 is a major upgrade needing its own wave.
