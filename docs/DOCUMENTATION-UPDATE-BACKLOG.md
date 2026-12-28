@@ -1,9 +1,26 @@
 # Documentation update backlog
 
-Last reviewed: **28 December 2026** (Release `5.65.95`). This is the persistent
+Last reviewed: **28 December 2026** (Release `5.65.97`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.97 release pass
+
+- Added a deterministic CycloneDX 1.6 CBOM (`platform/backend/app/data/about/sbom/cbom.json`)
+  and generated summary `docs/CBOM.md`, plus `ready-labs-simulator.cdx.json`, and
+  wired both `--check` gates into Quality checks.
+- Refreshed `THIRD_PARTY_NOTICES.md` and the About licence copies for the
+  ready-labs simulator and tooling (curl, jq, Python 3, BIND MPL-2.0), updated
+  the active release key fingerprint, and regenerated the full frontend SBOM.
+- Aligned active docs to 312 lab definitions / 20 tracks / 301 workbooks /
+  264 public / 47 course / 1 draft and the 238-rotating / 74-static flag split,
+  including `docs/README.md`, `docs/CATALOGUE-COVERAGE.md`, `docs/FLAG-EXPOSURE.md`,
+  `docs/SUPPORTED-VERSIONS.md`, the onboarding overview, and manual pages.
+- Added `docs/RELEASE-6.0-REHEARSAL.md` and refreshed the `docs/_project_overview`
+  pack to `5.65.97`.
+- Recorded the `v5.65.97` deployment verification in
+  `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`.
 
 ## Completed in the 28 December verification pass
 

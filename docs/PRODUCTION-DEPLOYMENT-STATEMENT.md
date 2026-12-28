@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 27 December 2026
+**Statement date:** 28 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,36 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.97 deployment verification
+
+Production and development. Release 5.65.97 adds a cryptography bill of
+materials (CycloneDX 1.6 CBOM plus `docs/CBOM.md`), a CycloneDX SBOM for the
+shared ready-labs simulator image, updated third-party licence notices and
+copies (curl, jq, Python 3, BIND MPL-2.0, refreshed frontend SBOM, active
+release key), target-hinted lab session extension (`POST /api/labs/extend`
+accepts `session_id` and only extends the caller-owned running session), shared
+frontend role helpers, refreshed docs counts and manual references, and the
+Release 6.0 rehearsal runbook.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.97` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.97` on `44c2f6d9` |
+| Rollback | `pre-v5.65.97` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 6 triggered gates green on `44c2f6d9`; CI backend 1,710 passed / 0 failed, frontend 331 passed; local backend 1,027 passed / 683 DB-skipped / 0 failed, lint/i18n 6047/a11y 562/build/bundle passed; OpenAPI/API-manual checks passed; docs map 529, links 1,657, publication audit 0; CBOM and simulator SBOM `--check` passed; licences OK |
+| Supply chain | 1,015 files / 312 labs; signed lock verified against release key |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.97` rebuilt/force-recreated backend/frontend, verified HTTPS, rebuilt 21 wiki sites, synced lab tool metadata; development: `DEPLOY_TAG=v5.65.97 bash scripts/deploy-updates.sh --platform` rebuilt 21 wiki sites; both report `5.65.97` healthy |
+| About inventory | `about.json` generated_for_release `5.65.97`, 5 SBOM files including `cbom.json` and `ready-labs-simulator.cdx.json`, verified inside both backend containers |
+| Post-install | Production 29 passed / 0 failed / 3 warnings; development 28 passed / 0 failed / 3 warnings; tenant isolation `PASSED` on development (49 tenant tables, 0 leaked) |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.97> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `44c2f6d9` |
+| `Publish documentation` workflow | Success on `44c2f6d9` |
 
 ## 5.65.96 deployment verification
 
