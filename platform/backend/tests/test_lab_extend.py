@@ -26,7 +26,8 @@ def _session(
         lab_id=lab_id,
         status=status,
         started_at=now - timedelta(hours=1),
-        expires_at=None if status != "running" else now + timedelta(hours=offset_hours),
+        stopped_at=now if status == "stopped" else None,
+        expires_at=now + timedelta(hours=offset_hours),
     )
     db_session.add(row)
     db_session.commit()
