@@ -9,6 +9,41 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.98 deployment verification
+
+Production and development. Release 5.65.98 is a reliability and security
+hardening release: it fixes the platform-watchdog single-run lock descriptor
+bug so scheduled health recovery runs, scopes data-integrity reviews to their
+recorded write window so new unattributed writes reopen the health review, and
+hardens unknown-role checks in the frontend role helper.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.98` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.98` on `4732c450` |
+| Rollback | `pre-v5.65.98` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Watchdog | `ocr-platform-watchdog` now logs `platform healthy; no action` every two minutes on production and development; production also recovered the stack during deployment |
+| Tests | All 7 triggered gates green on `4732c450`; local backend 1,707 passed / 4 skipped / 0 failed with PostgreSQL, frontend 331 passed, lint 0 errors, i18n 6051 (baseline updated for four admin review strings), a11y 562, build and bundle passed |
+| Security checks | Security delta review PASS; safe URL, nginx headers, CSP hash, privacy exclusion, minor-safe, malware governance, and Windows artifact checks PASS; npm audit 0 vulnerabilities; pip-audit reports Pillow 13.0.0 `CVE-2026-137940` with no fixed release (not reachable in this code, recorded `DEP-01`); Bandit/SQL-safety findings reviewed (validated identifiers/constants, no injection path); `audit-lab-isolation.py` critical reviewed as the offline simulator metadata-proof marker, no real endpoint |
+| Docs and licence checks | Documentation map 529, links 1,657, publication audit 0; licences OK; CBOM and simulator SBOM checks OK; supply chain 1,015 files / 312 labs; signed lock verified against release key |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.98` rebuilt/force-recreated backend/frontend, verified HTTPS, rebuilt 21 wiki sites, synced lab tool metadata; development: `DEPLOY_TAG=v5.65.98 bash scripts/deploy-updates.sh --platform` rebuilt 21 wiki sites; both report `5.65.98` healthy |
+| Post-install | Production 29 passed / 0 failed / 3 warnings; development 28 passed / 0 failed / 3 warnings; tenant isolation `PASSED` on development (49 tenant tables, 0 leaked) |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.98> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `4732c450` |
+| `Publish documentation` workflow | Success on `4732c450` |
+
+The corrected data-integrity review accounting now exposes writes that an older
+review had masked: production reports **31 unreviewed writes** (the five OSINT
+`labs` updates plus 26 `users` updates after the 22 December review window) and
+development reports **7**. These await an administrator's review in
+**Admin -> System -> Integrity**; the health warning is expected until that
+evidence is reviewed.
+
 ## 5.65.97 deployment verification
 
 Production and development. Release 5.65.97 adds a cryptography bill of

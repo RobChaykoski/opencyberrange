@@ -1,9 +1,27 @@
 # Documentation update backlog
 
-Last reviewed: **28 December 2026** (Release `5.65.97`). This is the persistent
+Last reviewed: **28 December 2026** (Release `5.65.98`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.98 reliability and security pass
+
+- Fixed `scripts/ensure-platform.sh` watchdog lock handling (descriptor opened
+  in the current shell and non-conflict `flock` errors now fail loudly) and
+  verified scheduled runs log `platform healthy; no action` on both hosts.
+- Fixed data-integrity review scope in `db_integrity.py`, the admin review
+  endpoint, and `AdminSystemIntegrityPanel.vue`: reviews cover only writes in
+  their recorded window and new unattributed writes reopen the warning/form.
+- Hardened `hasRole()` against unknown/prototype role names.
+- Ran security delta, safe URL/headers/CSP, privacy, dependency (`npm audit`
+  0; `pip-audit` Pillow CVE-2026-137940 accepted as `DEP-01`), Bandit,
+  SQL-safety, isolation, minor-safe, malware governance, and Windows artifact
+  checks; recorded the accepted dependency exception in
+  `docs/TRACKED-EXCEPTIONS.md`.
+- Refreshed version metadata, OpenAPI/API manual, About inventory, CBOM, and
+  simulator SBOM to `5.65.98`; recorded deployment verification in
+  `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`.
 
 ## Completed in the 5.65.97 release pass
 
