@@ -51,6 +51,10 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.101
+
+- **RangeBox build fix.** The RangeBox image now installs the `python-snap7` S7comm client from PyPI because the Kali rolling repository no longer ships the `python3-snap7` apt package. This lets the default range desktop image build cleanly again.
+
 ## What's new in Release 5.65.100
 
 - **Ready-lab simulator starts fixed.** All 82 newly integrated simulator exercises (plus two older labs with relative bind mounts) now mount their fixtures from the host labs path, so Docker no longer creates stray directories and the simulator containers start reliably.

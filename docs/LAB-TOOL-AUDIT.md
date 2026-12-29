@@ -52,7 +52,7 @@ check it, and `lite` remains available for constrained hosts via
 | `clamscan` | 1 (malware triage) | `clamav` installed |
 | `ghidra` | 1 (static reversing) | `ghidra` installed |
 | `exiv2` | 1 (EXIF metadata) | `exiv2` installed |
-| `snap7` | 1 (S7comm) | `python3-snap7` installed |
+| `snap7` | 1 (S7comm) | `python-snap7` installed from PyPI (Kali dropped `python3-snap7` from apt) |
 | `oletools` | 1 (malicious document) | installed from PyPI |
 
 These additions are in the shared `lite` layer, so `full` inherits them.
@@ -98,6 +98,7 @@ answer "what must the desktop carry?" and "where is the metadata lying?".
 
 - RangeBox default is `full`; `lite` stays for constrained hosts.
 - `mbpoll`, `default-jre-headless`, `clamav`, `exiv2`, `ghidra`,
-  `python3-snap7`, and `oletools` added to the shared image layer.
+  `python-snap7` (PyPI; originally the `python3-snap7` apt package), and
+  `oletools` added to the shared image layer.
 - Evidence notebook gained a visible **Back to exercise** control and Esc.
 - `scripts/audit-lab-tools.py` and this report added.

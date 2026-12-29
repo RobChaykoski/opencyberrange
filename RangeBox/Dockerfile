@@ -75,8 +75,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     default-jre-headless \
     # Malware triage and image metadata used by declared lab tools
     clamav exiv2 \
-    # Static reversing and S7comm
-    ghidra python3-snap7 \
+    # Static reversing (S7comm Python client comes from pip below; Kali
+    # dropped the python3-snap7 apt package in the rolling repository)
+    ghidra \
     # OSINT, image analysis & steganography
     steghide pngcheck imagemagick ruby ruby-dev zlib1g-dev python3-pil \
     # Network defense
@@ -106,6 +107,7 @@ RUN pip3 install --no-cache-dir --break-system-packages \
     impacket \
     volatility3 \
     oletools \
+    python-snap7 \
     requests \
     beautifulsoup4 \
     && gem install --no-document zsteg \

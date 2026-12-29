@@ -13,7 +13,7 @@ Operational commands for the two deployed environments.
 > [`MICROSOFT-LEGAL-NOTICE.md`](MICROSOFT-LEGAL-NOTICE.md) and
 > [`WINDOWS-ARTIFACT-POLICY.md`](WINDOWS-ARTIFACT-POLICY.md).
 
-**Current release:** `5.65.100` (signed tag `v5.65.100`, Alembic
+**Current release:** `5.65.101` (signed tag `v5.65.101`, Alembic
 `0083_inline_schema_parity`). The admin **System → Health → Release status**
 panel compares the installed version with the latest GitHub release or tag.
 The authoritative deployment state, including whether cutover has run, is in
@@ -82,8 +82,8 @@ Manual fallback:
 cd ~/opencyberrange
 git fetch --tags origin
 gpg --import docs/release-signing-key.asc
-git verify-tag v5.65.100
-git checkout --detach v5.65.100
+git verify-tag v5.65.101
+git checkout --detach v5.65.101
 
 python3 scripts/supply_chain.py --check \
   --signature supply-chain.lock.json.asc \

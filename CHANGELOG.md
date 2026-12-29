@@ -2,6 +2,16 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.101] - 2026-12-28
+
+### Fixed
+
+- **RangeBox image build:** Kali rolling no longer provides the
+  `python3-snap7` apt package, so `RangeBox/Dockerfile` now installs
+  `python-snap7` from PyPI in the existing Python tool layer. This restores
+  clean builds of `opencyberrange/rangebox:full` with the S7comm client used
+  by the OT lab workbook and `scripts/audit-lab-tools.py`.
+
 ## [5.65.100] - 2026-12-28
 
 ### Fixed
