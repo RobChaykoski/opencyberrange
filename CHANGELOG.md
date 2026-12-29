@@ -16,9 +16,10 @@ All notable changes to OpenCyberRange are recorded here.
   installed Python packages are detected correctly; the full RangeBox image
   reports 0 missing declared tools.
 - **Live lab harness:** `scripts/lab_harness.py` passes `/dev/kvm` to
-  KVM-preferred/required services like the backend spawn path, waits briefly
-  for labs with no declared expected service before solving, and still requires
-  flag recovery on stateful repeat solves without re-asserting preconditions
+  KVM-preferred/required services like the backend spawn path, defaults
+  `LABS_HOST_PATH` for host-side compose bind mounts, waits briefly for labs
+  with no declared expected service before solving, and still requires flag
+  recovery on stateful repeat solves without re-asserting preconditions
   changed by solve one.
 - **Live-memory lab test:** `forensics-3-1-live-linux-memory` uses
   `grep -a` when reading NUL-separated `/proc/*/environ`, so the automated test

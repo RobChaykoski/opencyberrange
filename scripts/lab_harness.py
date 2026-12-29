@@ -42,6 +42,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_ROOT = ROOT / "platform" / "tester" / "manifests"
 LABS_ROOT = ROOT / "platform" / "labs"
+# Host-side compose calls resolve ${LABS_HOST_PATH} for lab bind mounts. The
+# backend container has this variable set; a direct harness run does not.
+os.environ.setdefault("LABS_HOST_PATH", str(LABS_ROOT))
 TESTER_DIR = ROOT / "platform" / "tester"
 TOPOLOGY_KEY = "x-ocr-topology"
 # Match the platform's protected lab range (10.128.0.0/9). The engine maps

@@ -2989,7 +2989,7 @@
       "sha256": "47f9b084a529c6ef0460cdb0895f0b90d3adf18c6c37ecf97b4f34bfabe952cf"
     },
     "scripts/lab_harness.py": {
-      "sha256": "2f4c835c6f96d152c7a645cbba4e264c7d9481f9be6883c1494c47d925702e9c"
+      "sha256": "70fe5a91f2d4acec4dee8b05f710a07aa86854c8cf6bfa4a197c2ac9f2e6a369"
     },
     "scripts/monitor-deployment.sh": {
       "sha256": "0950c42d4331950a9cfff2ef4dfd86946a9d8dff524a7f4ccdf2eff8bf5e2136"
