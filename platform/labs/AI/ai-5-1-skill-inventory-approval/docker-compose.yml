@@ -14,7 +14,7 @@ services:
       FLAG: OCR{inventory_owner_review_date_revocation_and_audit_event}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/AI/ai-5-1-skill-inventory-approval/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

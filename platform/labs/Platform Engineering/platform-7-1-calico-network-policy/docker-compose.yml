@@ -14,7 +14,7 @@ services:
       FLAG: OCR{calico_global_policy_blocks_metadata_egress}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Platform Engineering/platform-7-1-calico-network-policy/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

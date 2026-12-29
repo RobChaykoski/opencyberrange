@@ -14,7 +14,7 @@ services:
       FLAG: OCR{unsigned_ground_update_reaches_constellation}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Space/ntn-4-2-constellation-and-supply-chain/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

@@ -14,7 +14,7 @@ services:
       FLAG: OCR{privileged_pod_and_overbroad_service_account}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Platform Engineering/platform-2-1-kubernetes-hardening/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

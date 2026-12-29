@@ -14,7 +14,7 @@ services:
       FLAG: OCR{fail2ban_jail_blocks_brute_force_without_self_lockout}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Security Operations/soc-7-1-host-defense-fail2ban/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

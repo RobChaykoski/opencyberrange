@@ -14,7 +14,7 @@ services:
       FLAG: OCR{kerberoastable_service_account_principal}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Identity/identity-3-1-active-directory-kerberos/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

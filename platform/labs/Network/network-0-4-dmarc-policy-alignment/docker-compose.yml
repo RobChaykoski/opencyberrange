@@ -14,7 +14,7 @@ services:
       FLAG: OCR{spf_pass_but_dmarc_alignment_fails}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Network/network-0-4-dmarc-policy-alignment/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

@@ -14,7 +14,7 @@ services:
       FLAG: OCR{zeek_uid_links_long_dns_tunnel_to_http_exfil}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Security Operations/soc-3-1-network-metadata-zeek/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

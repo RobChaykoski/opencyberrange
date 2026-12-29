@@ -14,7 +14,7 @@ services:
       FLAG: OCR{privileged_container_exposes_host_mount}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Platform Engineering/platform-1-1-docker-container-security/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

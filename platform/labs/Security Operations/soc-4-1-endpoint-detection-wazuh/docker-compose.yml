@@ -14,7 +14,7 @@ services:
       FLAG: OCR{wazuh_rule_fires_on_fim_change_and_vuln_match}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Security Operations/soc-4-1-endpoint-detection-wazuh/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

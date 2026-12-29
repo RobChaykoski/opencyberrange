@@ -14,7 +14,7 @@ services:
       FLAG: OCR{unregistered_device_on_iot_vlan_no_quarantine}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Network Engineering/neteng-5-1-packetfence-zero-trust/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

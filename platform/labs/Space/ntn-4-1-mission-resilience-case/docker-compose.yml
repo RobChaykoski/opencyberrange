@@ -14,7 +14,7 @@ services:
       FLAG: OCR{full_incident_timeline_and_fdir_gap}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Space/ntn-4-1-mission-resilience-case/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

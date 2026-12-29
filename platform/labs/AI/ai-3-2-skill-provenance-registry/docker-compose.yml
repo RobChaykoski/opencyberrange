@@ -14,7 +14,7 @@ services:
       FLAG: OCR{unsigned_skill_rejected_by_provenance_chain}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/AI/ai-3-2-skill-provenance-registry/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

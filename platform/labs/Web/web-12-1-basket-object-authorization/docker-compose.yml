@@ -14,7 +14,7 @@ services:
       FLAG: OCR{basket_id_owner_check_missing}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Web/web-12-1-basket-object-authorization/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

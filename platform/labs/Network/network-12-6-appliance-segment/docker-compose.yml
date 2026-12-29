@@ -20,8 +20,8 @@ services:
     sysctls:
       net.ipv4.ip_forward: "1"
     volumes:
-      - ./containers/appliance/entrypoint.sh:/lab/entrypoint.sh:ro
-      - ./containers/appliance/shadow:/lab/shadow:ro
+      - ${LABS_HOST_PATH}/Network/network-12-6-appliance-segment/containers/appliance/entrypoint.sh:/lab/entrypoint.sh:ro
+      - ${LABS_HOST_PATH}/Network/network-12-6-appliance-segment/containers/appliance/shadow:/lab/shadow:ro
     command: ["/bin/sh", "/lab/entrypoint.sh"]
     security_opt: [no-new-privileges:true]
     mem_limit: 256m

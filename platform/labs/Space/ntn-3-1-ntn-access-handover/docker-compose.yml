@@ -14,7 +14,7 @@ services:
       FLAG: OCR{unverified_neighbour_handover_accepted}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Space/ntn-3-1-ntn-access-handover/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

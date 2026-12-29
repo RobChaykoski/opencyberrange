@@ -14,7 +14,7 @@ services:
       FLAG: OCR{unbounded_page_size_and_missing_rate_limit}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Web/web-12-4-pagination-and-rate-limit-behaviour/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

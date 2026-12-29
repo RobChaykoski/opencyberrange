@@ -51,6 +51,11 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.100
+
+- **Ready-lab simulator starts fixed.** All 82 newly integrated simulator exercises (plus two older labs with relative bind mounts) now mount their fixtures from the host labs path, so Docker no longer creates stray directories and the simulator containers start reliably.
+- **Stricter compose mount validation.** The compose guard rejects relative bind sources and only permits host bind paths through `${LABS_HOST_PATH}/...`, preventing accidental host-path injection. The detection and platform simulator labs passed an end-to-end browser walkthrough on development.
+
 ## What's new in Release 5.65.99
 
 - **Hardened markdown rendering.** Lab and workbook prose sanitisation now uses an explicit HTML-only DOMPurify profile and drops form controls, style blocks, inline style attributes, SVG, and MathML.

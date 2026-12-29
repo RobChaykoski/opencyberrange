@@ -14,7 +14,7 @@ services:
       FLAG: OCR{agent_sandbox_no_egress_no_host_mount}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/AI/ai-4-1-isolate-agent-workflow/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

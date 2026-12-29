@@ -14,7 +14,7 @@ services:
       FLAG: OCR{pipeline_rejects_unreviewed_sigma_rule}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Security Operations/soc-6-1-detection-as-code/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

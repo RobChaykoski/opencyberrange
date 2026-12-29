@@ -14,7 +14,7 @@ services:
       FLAG: OCR{one_byte_digest_drift_rejected_with_safe_fallback}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/AI/ai-4-2-detect-skill-update-drift/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

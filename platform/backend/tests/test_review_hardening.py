@@ -97,14 +97,34 @@ def test_compose_guard_rejects_unsafe_top_level_blocks(compose):
         )
 
 
-def test_compose_guard_allows_lab_relative_binds_and_net_admin():
+@pytest.mark.parametrize(
+    "volume",
+    [
+        "./containers/sim/fixture.json:/app/fixture.json:ro",
+        "containers/sim/fixture.json:/app/fixture.json:ro",
+        "${HOME}/.ssh:/root/.ssh:ro",
+        "${LABS_HOST_PATH}/../../etc:/etc:ro",
+        {"type": "bind", "source": "config", "target": "/config"},
+    ],
+)
+def test_compose_guard_rejects_unresolvable_host_binds(volume):
+    with pytest.raises(ValueError):
+        validate_lab_compose(
+            {"services": {"target": {"volumes": [volume]}}}, "test-lab"
+        )
+
+
+def test_compose_guard_allows_host_labs_binds_and_net_admin():
     validate_lab_compose(
         {
             "volumes": {"ldap_data": None},
             "networks": {"control": {"internal": True}},
             "services": {
                 "target": {
-                    "volumes": ["./containers/target/config:/config:ro"],
+                    "volumes": [
+                        "${LABS_HOST_PATH}/Detection/test-lab/containers/target/config:/config:ro",
+                        "ldap_data:/var/lib/ldap",
+                    ],
                     "cap_add": ["NET_ADMIN", "NET_RAW"],
                     "security_opt": ["no-new-privileges:true"],
                     "sysctls": {"net.ipv4.ip_forward": "1"},

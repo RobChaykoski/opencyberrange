@@ -14,7 +14,7 @@ services:
       FLAG: OCR{jwt_alg_none_or_weak_claim_trust}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Web/web-12-2-token-claims-session-trust/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

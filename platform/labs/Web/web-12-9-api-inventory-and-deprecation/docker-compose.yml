@@ -14,7 +14,7 @@ services:
       FLAG: OCR{shadow_v1_endpoint_still_accepts_weak_auth}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Web/web-12-9-api-inventory-and-deprecation/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

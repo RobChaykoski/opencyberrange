@@ -39,7 +39,7 @@ services:
     labels:
       ocr_lab_net: "false"
     volumes:
-      - ./containers/beacon/tasking.json:/usr/share/nginx/html/tasking.json:ro
+      - ${LABS_HOST_PATH}/Network/network-2-6-wstunnel-c2-tunneling/containers/beacon/tasking.json:/usr/share/nginx/html/tasking.json:ro
     networks:
       internal:
     restart: unless-stopped

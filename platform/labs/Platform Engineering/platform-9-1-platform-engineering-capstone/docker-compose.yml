@@ -14,7 +14,7 @@ services:
       FLAG: OCR{secure_platform_delivery_end_to_end_evidence}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Platform Engineering/platform-9-1-platform-engineering-capstone/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

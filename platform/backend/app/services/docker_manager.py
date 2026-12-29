@@ -120,6 +120,78 @@ def _require_safe_relative(source: str, where: str, what: str) -> None:
         )
 
 
+def _validate_volume_source(volume, where: str) -> None:
+    """Validate a volume source against the container/host path split.
+
+    The backend runs in a container where labs live at /labs, while Docker
+    resolves bind-mount sources on the host. A relative source such as
+    ``./containers/sim/fixture.json`` is sent to the daemon as ``/labs/...``
+    and silently becomes a root-owned directory on the host instead of a file
+    bind. Shipped labs therefore use ``${LABS_HOST_PATH}/<track>/<lab>/...``;
+    reject relative binds and any other interpolation so an uploaded compose
+    file cannot mount arbitrary host locations through backend env vars.
+    """
+    if isinstance(volume, dict):
+        source = str(volume.get("source") or "").strip()
+        volume_type = str(volume.get("type") or "").strip().lower()
+    else:
+        source = str(volume or "").split(":", 1)[0].strip()
+        volume_type = ""
+    if not source:
+        return
+
+    if volume_type == "tmpfs":
+        raise ValueError(
+            f"{where}: tmpfs volume entries are not allowed; use the tmpfs key"
+        )
+    if volume_type not in ("", "bind", "volume"):
+        raise ValueError(f"{where}: volume type {volume_type!r} is not allowed")
+
+    if volume_type == "volume":
+        if (
+            "/" in source
+            or "\\" in source
+            or "$" in source
+            or source.startswith(".")
+            or ".." in Path(source).parts
+        ):
+            raise ValueError(
+                f"{where}: invalid named volume source {source!r}"
+            )
+        return
+
+    prefix = "${LABS_HOST_PATH}/"
+    if source.startswith(prefix):
+        relative = source[len(prefix):]
+        if not relative:
+            raise ValueError(
+                f"{where}: volume source must include a path under ${{LABS_HOST_PATH}}"
+            )
+        _require_safe_relative(relative, where, "volume source")
+        return
+
+    if "$" in source:
+        raise ValueError(
+            f"{where}: volume source {source!r} may only interpolate "
+            "${{LABS_HOST_PATH}}"
+        )
+    if volume_type == "bind":
+        raise ValueError(
+            f"{where}: bind volume source {source!r} must use "
+            "${{LABS_HOST_PATH}}/..."
+        )
+    if (
+        "/" in source
+        or "\\" in source
+        or source.startswith(".")
+        or ".." in Path(source).parts
+    ):
+        raise ValueError(
+            f"{where}: relative bind mount {source!r} will not resolve on the "
+            "host; use ${LABS_HOST_PATH}/..."
+        )
+
+
 def _require_relative_build_path(source: str, where: str, what: str) -> None:
     """Reject an absolute build path, but allow ``..`` for shared contexts.
 
@@ -255,13 +327,7 @@ def validate_lab_compose(compose_data: dict, lab_slug: str) -> None:
                 raise ValueError(f"{where}: {key}={value} is not allowed")
 
         for volume in service.get("volumes") or []:
-            if isinstance(volume, str):
-                source = volume.split(":", 1)[0].strip()
-            elif isinstance(volume, dict):
-                source = str(volume.get("source") or "").strip()
-            else:
-                source = ""
-            _require_safe_relative(source, where, "volume source")
+            _validate_volume_source(volume, where)
 
         env_files = service.get("env_file")
         if isinstance(env_files, (str, dict)):

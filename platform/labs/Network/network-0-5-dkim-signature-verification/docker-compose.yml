@@ -14,7 +14,7 @@ services:
       FLAG: OCR{body_modified_after_dkim_signing}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Network/network-0-5-dkim-signature-verification/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

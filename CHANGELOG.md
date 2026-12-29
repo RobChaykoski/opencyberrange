@@ -2,6 +2,30 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.100] - 2026-12-28
+
+### Fixed
+
+- **Ready-lab simulator bind mounts:** shipped lab compose files now reference
+  `${LABS_HOST_PATH}/<track>/<lab>/...` instead of `./containers/...`. The
+  backend passes the compose file to Docker from inside the container, so
+  relative sources resolved to `/labs/...` on the host; Docker silently
+  created root-owned directories there and the simulator failed at startup
+  with `IsADirectoryError`. Updated 84 compose files (all 82 ready-lab
+  simulators plus `network-2-6-wstunnel-c2-tunneling` and
+  `network-12-6-appliance-segment`).
+- **Compose bind-mount guard:** `validate_lab_compose()` now rejects relative
+  bind sources and volume interpolation other than `${LABS_HOST_PATH}/...`,
+  closing host-path injection through backend environment variables. Added
+  regression coverage and a test that validates every shipped lab compose file.
+
+### Verified
+
+- **Playwright lab walkthrough:** `detection-1-1-windows-event-triage` and
+  `platform-1-1-docker-container-security` passed a real-browser walkthrough on
+  development (launch, workspace, embedded workbook, invalid-flag rejection,
+  correct-flag completion celebration) with 30/30 checks.
+
 ## [5.65.99] - 2026-12-28
 
 ### Changed

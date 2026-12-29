@@ -14,7 +14,7 @@ services:
       FLAG: OCR{terraform_state_contains_plaintext_secret_and_public_bucket}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Platform Engineering/platform-4-1-terraform-iac-security/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

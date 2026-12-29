@@ -14,7 +14,7 @@ services:
       FLAG: OCR{mover_keeps_stale_finance_privilege}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Identity/identity-5-2-access-review-jml/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

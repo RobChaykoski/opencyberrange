@@ -14,7 +14,7 @@ services:
       FLAG: OCR{kql_hunt_finds_encoded_process_and_dns_tunnel}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Detection/detection-3-1-kql-hunt/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

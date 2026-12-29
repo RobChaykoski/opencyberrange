@@ -14,7 +14,7 @@ services:
       FLAG: OCR{changed_instruction_hash_blocks_agent_goal_hijack}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/AI/ai-3-5-pin-external-instructions/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

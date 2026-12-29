@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.100
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.100` | SWOCTS Cyber Range Release 5.65.100 | Ready-lab simulator bind-mount fix (`${LABS_HOST_PATH}` paths across 84 compose files), compose guard rejects relative/unsafe binds, Playwright end-to-end verification of the new labs |
+
 ## Release 5.65.99
 
 | Tag | Release | Status |

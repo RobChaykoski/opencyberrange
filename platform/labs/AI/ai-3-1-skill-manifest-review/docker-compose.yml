@@ -14,7 +14,7 @@ services:
       FLAG: OCR{hidden_instruction_and_unexpected_command_in_manifest}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/AI/ai-3-1-skill-manifest-review/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m

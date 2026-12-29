@@ -14,7 +14,7 @@ services:
       FLAG: OCR{ssrf_fetch_reaches_local_metadata_endpoint}
       LAB_FIXTURE: /app/fixture.json
     volumes:
-    - ./containers/sim/fixture.json:/app/fixture.json:ro
+    - ${LABS_HOST_PATH}/Web/web-12-7-ssrf-outbound-fetch-design/containers/sim/fixture.json:/app/fixture.json:ro
     read_only: true
     tmpfs:
     - /tmp:size=16m
