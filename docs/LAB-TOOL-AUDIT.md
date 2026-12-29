@@ -94,6 +94,16 @@ Useful measures: labs per tool, tool demand per track, tracks with thin
 metadata coverage, and declared tools the image does not provide. Those four
 answer "what must the desktop carry?" and "where is the metadata lying?".
 
+## Release 5.65.102 changes
+
+- Fixed shell quoting in `audit-lab-tools.py` for multi-argument probe
+  commands, so `python3 -c 'import snap7'` and `python3 -c 'import oletools'`
+  now run correctly; `opencyberrange/rangebox:full` reports **0 missing**.
+- Malware-track labs default to REMnux, OT/S7comm/Modbus/Metasploit labs to
+  Kali, and the launch default always matches the panel's desktop label.
+- `lab_harness.py` now injects `/dev/kvm` for KVM-preferred labs and handles
+  stateful repeat solves and unlisted listeners.
+
 ## Release 5.63.7 changes
 
 - RangeBox default is `full`; `lite` stays for constrained hosts.

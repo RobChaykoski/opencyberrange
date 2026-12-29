@@ -51,6 +51,10 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.102
+
+- **Labs open in the right desktop.** Malware labs now open REMnux, OT and Metasploit labs open Kali, and every Launch opens a desktop matching the panel label. The lab harness also mirrors the platform's KVM accelerator handoff, so VM-backed labs and live-memory exercises run under hardware acceleration in testing.
+
 ## What's new in Release 5.65.101
 
 - **RangeBox build fix.** The RangeBox image now installs the `python-snap7` S7comm client from PyPI because the Kali rolling repository no longer ships the `python3-snap7` apt package. This lets the default range desktop image build cleanly again.

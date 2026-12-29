@@ -22,7 +22,7 @@ solver:
     command: sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no {cred.analyst.user}@{target.target} 'sudo grep -l MEMFLAG= /proc/[0-9]*/environ 2>/dev/null | head -1' 2>&1
     expect: /proc/
   - name: Flag is present in the live process environment
-    command: sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no {cred.analyst.user}@{target.target} 'sudo grep -h MEMFLAG= /proc/[0-9]*/environ 2>/dev/null | head -1' 2>&1
+    command: sshpass -p '{cred.analyst.pass}' ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o PreferredAuthentications=password -o PubkeyAuthentication=no {cred.analyst.user}@{target.target} 'sudo grep -a -h MEMFLAG= /proc/[0-9]*/environ 2>/dev/null | head -1' 2>&1
     expect: '{flag}'
 expected_flag_count: 1
 expected_flag: '{flag}'

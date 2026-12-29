@@ -2,6 +2,28 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.102] - 2026-12-28
+
+### Fixed
+
+- **Lab desktop image selection:** extracted `rangeboxImageForLab` and
+  `defaultRangeboxImageForLab` into `utils/rangeboxImage.js`. Malware-track labs
+  now launch the REMnux desktop, OT labs with `mbpoll`/`snap7` and Metasploit
+  labs launch Kali, and every lab's Launch action matches its panel desktop
+  label instead of silently launching VPN-only for intermediate labs.
+- **Lab tool audit:** `scripts/audit-lab-tools.py` now shell-quotes multi-word
+  probe commands (`python3 -c 'import snap7'`, `'import oletools'`), so
+  installed Python packages are detected correctly; the full RangeBox image
+  reports 0 missing declared tools.
+- **Live lab harness:** `scripts/lab_harness.py` passes `/dev/kvm` to
+  KVM-preferred/required services like the backend spawn path, waits briefly
+  for labs with no declared expected service before solving, and still requires
+  flag recovery on stateful repeat solves without re-asserting preconditions
+  changed by solve one.
+- **Live-memory lab test:** `forensics-3-1-live-linux-memory` uses
+  `grep -a` when reading NUL-separated `/proc/*/environ`, so the automated test
+  step can read the live flag.
+
 ## [5.65.101] - 2026-12-28
 
 ### Fixed

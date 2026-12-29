@@ -1,6 +1,6 @@
 # Cryptography Bill of Materials (CBOM)
 
-Status: **current for release 5.65.101** (2026-12-28). Generated from
+Status: **current for release 5.65.102** (2026-12-28). Generated from
 `scripts/generate-cbom.py`; do not edit by hand. The machine-readable CycloneDX
 1.6 CBOM is committed at
 `platform/backend/app/data/about/sbom/cbom.json` and is downloadable from the

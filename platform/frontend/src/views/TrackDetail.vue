@@ -1384,6 +1384,7 @@ import { renderLabMarkdown } from '../utils/markdown'
 import { resolveWorkbookUrl, workbookSandbox as workbookSandboxFor } from '../utils/workbook'
 import axios from '../api/axios'
 import { parseApiError } from '../utils/apiErrors'
+import { defaultRangeboxImageForLab, rangeboxImageForLab } from '../utils/rangeboxImage'
 import ExerciseBrief from '../components/ExerciseBrief.vue'
 import ReportIssue from '../components/ReportIssue.vue'
 import StuckHelp from '../components/StuckHelp.vue'
@@ -1584,7 +1585,7 @@ const pollSpawnStatus = async (sessionId, { timeoutMs = 8 * 60 * 1000, intervalM
 
 const relaunchExpiredSession = () => {
   sessionExpired.value = false
-  launchWithImage(rangeboxImageForLab(activeLab.value?.lab))
+  launchWithImage(defaultRangeboxImageForLab(activeLab.value?.lab, trackSlug.value))
 }
 
 const retryLaunch = async () => {
@@ -1605,7 +1606,7 @@ const retryLaunch = async () => {
       return
     }
   }
-  await launchWithImage(rangeboxImageForLab(activeLab.value?.lab))
+  await launchWithImage(defaultRangeboxImageForLab(activeLab.value?.lab, trackSlug.value))
 }
 
 // Course context. Everything that leaves an exercise returns to the course
@@ -2346,39 +2347,13 @@ const viewLab = async (lab) => {
   await openActiveLab(lab)
 }
 
-// Labs whose workbook assumes a pre-installed tool on a desktop image
-// (Ghidra, Volatility, Kali tooling) must be launched with that image.
-const RANGEBOX_IMAGE_BY_TOOL = {
-  ghidra: 'remnux',
-  remnux: 'remnux',
-  volatility: 'remnux',
-  kali: 'kali',
-  rangebox: 'kali',
-}
+const trackSlug = computed(() => String(route.params.trackSlug || ''))
 
-const rangeboxImageForLab = (lab) => {
-  const tools = Array.isArray(lab?.tools) ? lab.tools : []
-  for (const tool of tools) {
-    const image = RANGEBOX_IMAGE_BY_TOOL[String(tool).toLowerCase()]
-    if (image) return image
-  }
-  return null
-}
-
-// Starting from the open panel must honour the lab's expected desktop image;
-// otherwise a RangeBox lab starts VPN-only and the workbook's desktop steps
-// cannot be followed. Beginner labs default to Kali so a new learner can work
-// entirely in the browser; the panel also offers an explicit VPN launch.
-const labIsBeginner = (lab) =>
-  String(lab?.difficulty || '').toLowerCase() === 'beginner'
-
-const defaultRangeboxImageForLab = (lab) =>
-  rangeboxImageForLab(lab) || (labIsBeginner(lab) ? 'kali' : null)
-
-const startExercise = () => launchWithImage(defaultRangeboxImageForLab(activeLab.value?.lab))
+const startExercise = () =>
+  launchWithImage(defaultRangeboxImageForLab(activeLab.value?.lab, trackSlug.value))
 
 const panelRangeboxLabel = computed(() => {
-  const image = rangeboxImageForLab(activeLab.value?.lab) || 'kali'
+  const image = rangeboxImageForLab(activeLab.value?.lab, trackSlug.value) || 'kali'
   if (image === 'remnux') return 'Start with REMnux desktop'
   if (image === 'ubuntu') return 'Start with Ubuntu desktop'
   return 'Start with Kali desktop'
@@ -2404,11 +2379,10 @@ const launchLab = async (lab) => {
   sessionExpired.value = false
   startSpawnTimer()
   try {
-    // Some labs assume a desktop image (for example Ghidra on REMnux). The
-    // plain Launch button used to spawn them without one, so the student got
-    // an evidence server and a workbook that said "open the REMnux desktop".
-    // Beginner labs now default to Kali so the browser-only path works.
-    const rangeboxImage = defaultRangeboxImageForLab(lab)
+    // Launch always opens the lab's declared desktop image (REMnux for Malware,
+    // Kali for OT/Metasploit, or the tool's image), defaulting to Kali. The
+    // panel still offers an explicit VPN launch for learners who prefer it.
+    const rangeboxImage = defaultRangeboxImageForLab(lab, trackSlug.value)
     const spawnBody = rangeboxImage
       ? { rangebox: true, rangebox_image: rangeboxImage }
       : { rangebox: false }

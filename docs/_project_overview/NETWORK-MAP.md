@@ -1,6 +1,6 @@
 # Internal network map
 
-Status: **current for release 5.65.101** (28 December 2026).
+Status: **current for release 5.65.102** (28 December 2026).
 
 This map describes the production Compose stack and the lab/VPN networks it
 creates. Real public addresses and the management IP are replaced with

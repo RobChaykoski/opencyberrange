@@ -1,7 +1,7 @@
 {
-  "version": "5.65.101",
-  "git_sha": "64bcab29",
-  "built_at": "2026-12-29T02:17:47+00:00",
+  "version": "5.65.102",
+  "git_sha": "45fa0409",
+  "built_at": "2026-12-29T03:41:15+00:00",
   "release_date": "2026-12-28",
   "status": "release",
   "python": "3.13",

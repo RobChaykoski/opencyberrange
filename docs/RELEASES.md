@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.102
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.102` | SWOCTS Cyber Range Release 5.65.102 | Correct desktop image selection for Malware/OT/Metasploit labs, lab tool audit quoting fix, KVM-aware lab harness, and live-memory test fix |
+
 ## Release 5.65.101
 
 | Tag | Release | Status |

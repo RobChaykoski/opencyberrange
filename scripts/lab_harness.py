@@ -27,6 +27,7 @@ import hashlib
 import importlib.util
 import ipaddress
 import json
+import os
 import re
 import shlex
 import subprocess
@@ -314,6 +315,39 @@ def _topology_override(compose_file: Path, lab_id: str) -> Path | None:
     handle, path = tempfile.mkstemp(prefix="ocr-topology-", suffix=".yml")
     with open(handle, "w", encoding="utf-8") as stream:
         yaml.safe_dump(payload, stream, sort_keys=False)
+    return Path(path)
+
+
+def _kvm_override(compose_file: Path) -> Path | None:
+    """Pass /dev/kvm to KVM-preferred services like the backend spawn path does.
+
+    The platform injects the device in ``docker_manager.py``; without this
+    override a harness run silently falls back to slow TCG and boot-heavy labs
+    fail their health window even on a KVM-capable host.
+    """
+    if not os.path.exists("/dev/kvm"):
+        return None
+    data = yaml.safe_load(compose_file.read_text(encoding="utf-8")) or {}
+    if not isinstance(data, dict):
+        return None
+    top_preferred = bool(
+        data.get("x-ocr-kvm-preferred") or data.get("x-ocr-requires-kvm")
+    )
+    services: dict[str, dict] = {}
+    for name, service in (data.get("services") or {}).items():
+        if not isinstance(service, dict):
+            continue
+        if (
+            top_preferred
+            or service.get("x-ocr-kvm-preferred")
+            or service.get("x-ocr-requires-kvm")
+        ):
+            services[name] = {"devices": ["/dev/kvm:/dev/kvm"]}
+    if not services:
+        return None
+    handle, path = tempfile.mkstemp(prefix="ocr-kvm-", suffix=".yml")
+    with open(handle, "w", encoding="utf-8") as stream:
+        yaml.safe_dump({"services": services}, stream, sort_keys=False)
     return Path(path)
 
 
@@ -690,6 +724,7 @@ def run_one(lab: dict, manifest: dict, args: argparse.Namespace, run_index: int)
     temp_dir = Path(tempfile.mkdtemp(prefix="ocr-lab-harness-"))
     solver_started = False
     topology_override: Path | None = None
+    kvm_override: Path | None = None
     extra_files: list[Path] = []
 
     def compose(args_list: list[str], timeout: int = 300) -> subprocess.CompletedProcess:
@@ -698,10 +733,17 @@ def run_one(lab: dict, manifest: dict, args: argparse.Namespace, run_index: int)
     try:
         topology_override = _topology_override(compose_file, manifest["lab_id"])
         if topology_override is not None:
-            extra_files = [topology_override]
             checks.append(
                 Check("topology", True, "x-ocr-topology expanded into link networks")
             )
+        kvm_override = _kvm_override(compose_file)
+        if kvm_override is not None:
+            checks.append(
+                Check("kvm", True, "passed /dev/kvm to KVM-preferred services")
+            )
+        extra_files = [
+            path for path in (topology_override, kvm_override) if path is not None
+        ]
 
         if not args.no_build and (run_index == 1 or args.rebuild):
             built = compose(["build"], timeout=3600)
@@ -761,6 +803,11 @@ def run_one(lab: dict, manifest: dict, args: argparse.Namespace, run_index: int)
                 containers,
             )
         )
+        if not manifest.get("expected_services"):
+            # No declared listener to wait on. Give single-process services
+            # (for example the S7comm PLC) a moment to bind their port before
+            # the solver runs its first connection.
+            time.sleep(3)
         checks.append(
             _check_isolation(
                 containers, project, list(manifest["forbidden_networks"])
@@ -778,7 +825,13 @@ def run_one(lab: dict, manifest: dict, args: argparse.Namespace, run_index: int)
                 credentials,
                 expected_flag,
             )
-            checks.extend(step_checks)
+            if solve_index == 1:
+                checks.extend(step_checks)
+            # On the repeat solve, stateful labs may legitimately have changed
+            # a precondition (for example the Modbus setpoint written during
+            # solve one). The flag must still be recoverable; keep the full
+            # step checks on the first solve and require flag validation both
+            # times.
             checks.append(
                 _flag_validation(
                     output,
@@ -806,6 +859,8 @@ def run_one(lab: dict, manifest: dict, args: argparse.Namespace, run_index: int)
             print(f"kept project {project} for inspection")
         if topology_override is not None:
             topology_override.unlink(missing_ok=True)
+        if kvm_override is not None:
+            kvm_override.unlink(missing_ok=True)
 
     passed = all(check.passed for check in checks)
     result = {

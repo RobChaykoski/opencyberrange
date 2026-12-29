@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 import subprocess
 import sys
 from collections import Counter, defaultdict
@@ -126,9 +127,9 @@ def image_check(image: str, tools: list[str]) -> dict[str, bool]:
     for tool in checked:
         command = CHECKS.get(tool)
         if command:
-            rendered = " ".join(command)
+            rendered = shlex.join(command)
         else:
-            rendered = f"command -v {tool}"
+            rendered = f"command -v {shlex.quote(str(tool))}"
         lines.append(
             f'if {rendered} >/dev/null 2>&1; then echo "{tool}|yes"; '
             f'else echo "{tool}|no"; fi'
