@@ -1,9 +1,35 @@
 # Documentation update backlog
 
-Last reviewed: **28 December 2026** (Release `5.65.100`). This is the persistent
+Last reviewed: **28 December 2026** (Release `5.65.102`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.101–5.65.102 image and lab-runtime pass
+
+- **5.65.101:** fixed `RangeBox/Dockerfile` to install `python-snap7` from
+  PyPI after Kali dropped `python3-snap7`; built
+  `opencyberrange/rangebox:full`, `opencyberrange/ubuntubox:latest`, and
+  `opencyberrange/remnuxbox:noble` on both hosts.
+- Provisioned the missing local target images `ocr-metasploitable2:latest`,
+  `ocr-ubuntu-memory:latest`, `ocr-network-tap:latest`, and
+  `ocr-lab/topology-node:latest`; pulled the pinned nginx, OpenWrt, and
+  OpenSearch images; post-install is now 0 warnings on both hosts.
+- **5.65.102:** fixed desktop image selection (`utils/rangeboxImage.js`) so
+  Malware labs launch REMnux, OT/S7comm/Modbus/Metasploit launch Kali, and the
+  Launch default matches the panel label.
+- Fixed `audit-lab-tools.py` shell quoting (RangeBox full now reports 0
+  missing declared tools), fixed the live-memory test to read binary
+  `/proc/*/environ` with `grep -a`, and hardened `lab_harness.py` with KVM
+  device injection, host `LABS_HOST_PATH`, unlisted-listener wait, and
+  stateful repeat-solve handling.
+- Verified 8 selected production labs with the live harness (OT, Malware,
+  Forensics, Metasploit, Network topology) and 21/21 Playwright checks on
+  development for `malware-1-7-embedded-js-worddoc-inetsim` (REMnux RangeBox +
+  network tap) and `metasploit-1-1-workspace-and-modules` (Kali RangeBox).
+- Refreshed version metadata, OpenAPI/API manual, About inventory, CBOM, and
+  simulator SBOM to `5.65.102`; deployed to development and production and
+  recorded evidence in `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`.
 
 ## Completed in the 5.65.100 bind-mount repair pass
 

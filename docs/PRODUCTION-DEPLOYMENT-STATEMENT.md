@@ -9,6 +9,51 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.102 deployment verification
+
+Production and development. Releases 5.65.101 and 5.65.102 completed the lab
+image fleet and fixed the blockers found by exercising labs directly:
+
+- **5.65.102:** desktop image selection now maps Malware labs to REMnux,
+  OT/S7comm/Modbus/Metasploit labs to Kali, and every launch matches the panel
+  desktop label; `audit-lab-tools.py` shell-quotes Python probes so `snap7` and
+  `oletools` are detected (full RangeBox reports **0 missing**);
+  `lab_harness.py` passes `/dev/kvm`, sets `LABS_HOST_PATH` for host compose
+  runs, waits for unlisted listeners and handles stateful repeat solves; the
+  live-memory test reads binary `/proc/*/environ` with `grep -a`.
+- **5.65.101:** `RangeBox/Dockerfile` installs `python-snap7` from PyPI because
+  Kali rolling dropped the `python3-snap7` apt package.
+- **Image fleet:** built `opencyberrange/rangebox:full` (9.9 GB),
+  `opencyberrange/ubuntubox:latest` (1.86 GB), and
+  `opencyberrange/remnuxbox:noble` (21.1 GB) on both hosts; provisioned
+  `ocr-metasploitable2:latest` (5.95 GB), `ocr-ubuntu-memory:latest` (8.09 GB),
+  `ocr-network-tap:latest` (15 MB), and `ocr-lab/topology-node:latest`; pulled
+  the pinned nginx, OpenWrt and OpenSearch images. The three RangeBox
+  post-install warnings are cleared.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.102` on production and development |
+| `/health` | Backend health endpoint healthy; database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.102` on `7aa9234e` |
+| Rollback | `pre-v5.65.102` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | Frontend 336 passed, lint 0 errors, build passed; targeted backend 358 passed; RangeBox tool audit 0 missing; live lab harness passed 8/8 selected production labs (`ot-2-1-s7comm-register-access`, `ot-1-3-modbus-gateway-bypass`, `malware-1-1-eicar-triage`, `malware-1-3-ghidra-static-reversing`, `forensics-1-1-windows-memory-volatility`, `forensics-3-1-live-linux-memory`, `metasploit-1-1-workspace-and-modules`, `network-12-6-appliance-segment`); development Playwright walkthrough passed 21/21 checks launching `malware-1-7-embedded-js-worddoc-inetsim` (REMnux RangeBox + network-tap sidecar) and `metasploit-1-1-workspace-and-modules` (Kali RangeBox + Metasploitable 2), plus the earlier 30/30 checks on the two new ready labs; temporary dev account and lab containers cleaned up |
+| Docs and licence checks | Documentation map 529, links 1,657, publication audit 0; licences OK; CBOM and simulator SBOM checks OK; OpenAPI/API manual checks OK; supply chain 1,017 files / 312 labs; signed lock verified |
+| Deploy | Development: `DEPLOY_TAG=v5.65.102 bash scripts/deploy-updates.sh --platform` completed; production: `bash scripts/deploy-inplace.sh --tag v5.65.102` built backend/frontend and hit a transient Compose recreate error on frontend removal; `docker compose up -d --force-recreate --no-deps frontend` completed cleanly, verified the running frontend image ID equals the rebuilt `ocr-frontend:latest`, rebuilt 21 wiki sites and synced lab tool metadata; both hosts report `5.65.102` healthy |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 31 passed / 0 failed / 0 warnings; tenant isolation `PASSED` on both (49 tenant tables, 0 leaked) |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.102> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `7aa9234e` |
+| `Publish documentation` workflow | Success on `7aa9234e` |
+
+The Admin → System → Integrity warning remains **31 unreviewed writes** on
+production and **7** on development; human admin review is still required.
+Pre-existing signed competency-review drift remains a human re-attestation
+item; this pass did not fabricate or alter any review decision.
+
 ## 5.65.100 deployment verification
 
 Production and development. Release 5.65.100 fixes the bind mounts used by
