@@ -9,6 +9,34 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.99 deployment verification
+
+Production and development. Release 5.65.99 is a small security-hardening
+release: markdown sanitisation now uses an explicit HTML-only DOMPurify profile
+that forbids forms, style blocks, inline styles, SVG, and MathML; the lab
+isolation audit checks declared targets instead of raw lab prose; and
+SQL-safety linting handles UTF-8 BOM files with documented `sql-safe`
+annotations so the check passes cleanly.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.99` on production and development |
+| `/health` | `healthy`, database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.99` on `9902f3e8` |
+| Rollback | `pre-v5.65.99` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 7 triggered gates green on `9902f3e8`; frontend 332 passed; local targeted backend 24 passed; lint 0 errors, i18n 6051, a11y 562, build and bundle passed; ruff and SQL-safety lint clean; audit-lab-isolation 0 critical |
+| Docs and licence checks | Documentation map 529, links 1,657, publication audit 0; licences OK; CBOM and simulator SBOM checks OK; OpenAPI/API manual checks OK; supply chain 1,015 files / 312 labs; signed lock verified |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.99` rebuilt/force-recreated backend/frontend, verified HTTPS, rebuilt 21 wiki sites, synced lab tool metadata; development: `DEPLOY_TAG=v5.65.99 bash scripts/deploy-updates.sh --platform` rebuilt 21 wiki sites; both report `5.65.99` healthy |
+| Post-install | Production 29 passed / 0 failed / 3 warnings; development 28 passed / 0 failed / 3 warnings; tenant isolation `PASSED` on development (49 tenant tables, 0 leaked) |
+| Watchdog | `ocr-platform-watchdog` continues to log `platform healthy; no action` every two minutes on both hosts |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.99> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `9902f3e8` |
+| `Publish documentation` workflow | Success on `9902f3e8` |
+
 ## 5.65.98 deployment verification
 
 Production and development. Release 5.65.98 is a reliability and security

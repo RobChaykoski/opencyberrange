@@ -1,9 +1,23 @@
 # Documentation update backlog
 
-Last reviewed: **28 December 2026** (Release `5.65.98`). This is the persistent
+Last reviewed: **28 December 2026** (Release `5.65.99`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.99 security-hardening pass
+
+- Added an explicit HTML-only DOMPurify profile for rendered markdown,
+  forbidding forms, style blocks, inline styles, SVG, and MathML, with a
+  regression test.
+- Refined `scripts/audit-lab-isolation.py` to inspect declared lab target
+  fields and added regression coverage; the real catalogue now reports 0
+  critical findings.
+- Fixed `scripts/lint_sql_safety.py` BOM handling and annotated validated
+  identifier SQL sites with `# sql-safe`; the SQL-safety check now passes.
+- Refreshed version metadata, OpenAPI/API manual, About inventory, CBOM, and
+  simulator SBOM to `5.65.99`; recorded deployment verification in
+  `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`.
 
 ## Completed in the 5.65.98 reliability and security pass
 
