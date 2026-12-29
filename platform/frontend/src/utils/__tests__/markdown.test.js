@@ -28,4 +28,25 @@ describe('markdown rendering', () => {
     expect(html).toContain('soc@trailline.example')
     expect(html).not.toContain('mailto:')
   })
+
+  it('drops scripts, event handlers, inline styles, forms, and SVG/MathML', () => {
+    const html = renderMarkdown(
+      '<script>alert(1)</script>' +
+        '<img src="x" onerror="alert(2)">' +
+        '<div style="color:red" onclick="alert(3)">safe text</div>' +
+        '<form><input value="x"><button>go</button></form>' +
+        '<svg onload="alert(4)"><circle /></svg>' +
+        '<math><mtext>x</mtext></math>',
+    )
+    expect(html).toContain('safe text')
+    expect(html).not.toContain('<script')
+    expect(html).not.toContain('onerror')
+    expect(html).not.toContain('onclick')
+    expect(html).not.toContain('style=')
+    expect(html).not.toContain('<form')
+    expect(html).not.toContain('<input')
+    expect(html).not.toContain('<button')
+    expect(html).not.toContain('<svg')
+    expect(html).not.toContain('<math')
+  })
 })

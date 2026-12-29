@@ -57,10 +57,10 @@ def ensure_audit_protection(conn) -> None:
         ("consent_audits", "DELETE"),
     ):
         conn.execute(
-            text(f"DROP TRIGGER IF EXISTS ocr_{table}_append_only ON {table}")
+            text(f"DROP TRIGGER IF EXISTS ocr_{table}_append_only ON {table}")  # sql-safe: fixed or validated schema identifiers
         )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE TRIGGER ocr_{table}_append_only "
                 f"BEFORE {operation} ON {table} "
                 "FOR EACH ROW EXECUTE FUNCTION ocr_block_audit_mutation()"

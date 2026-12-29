@@ -2,6 +2,25 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.99] - 2026-12-28
+
+### Changed
+
+- **Markdown sanitisation profile:** `renderMarkdown()` and
+  `renderLabMarkdown()` now pass an explicit DOMPurify configuration using the
+  HTML profile only, forbidding `style`, `form`, `input`, `button`, `textarea`,
+  and `select` elements plus inline `style` attributes. Added a regression test
+  covering script, event-handler, SVG/MathML, form, and inline-style payloads.
+- **Lab isolation audit precision:** `scripts/audit-lab-isolation.py` now
+  checks declared `hostnames` and `topology` target fields rather than raw
+  `lab.yaml` prose, preventing false positives on synthetic evidence strings;
+  regression tests cover the real catalogue and a synthetic management-endpoint
+  target.
+- **SQL-safety lint robustness:** `scripts/lint_sql_safety.py` reads UTF-8 with
+  BOM (`utf-8-sig`), removing false parse errors, and the validated-identifier
+  SQL sites carry explicit `# sql-safe` annotations with reasons. The local
+  SQL-safety lint now passes cleanly.
+
 ## [5.65.98] - 2026-12-28
 
 ### Fixed

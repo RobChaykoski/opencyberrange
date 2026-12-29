@@ -139,10 +139,10 @@ def _apply_optional_references(db: Session, user_id: int) -> dict[str, int]:
             # security-delta: allow
             if action == "delete":
                 # security-delta: allow sql built with an f-string
-                stmt = text(f"DELETE FROM {table} WHERE {column} = :uid")
+                stmt = text(f"DELETE FROM {table} WHERE {column} = :uid")  # sql-safe: fixed or validated schema identifiers
             else:
                 # security-delta: allow sql built with an f-string
-                stmt = text(f"UPDATE {table} SET {column} = NULL WHERE {column} = :uid")
+                stmt = text(f"UPDATE {table} SET {column} = NULL WHERE {column} = :uid")  # sql-safe: fixed or validated schema identifiers
             result = db.execute(stmt, {"uid": user_id})
             if result.rowcount:
                 counts[table] = result.rowcount

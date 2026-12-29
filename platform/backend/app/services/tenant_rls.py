@@ -183,13 +183,13 @@ def ensure_tenant_schema(conn) -> None:
             )
             continue
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"ALTER TABLE {table} ADD COLUMN IF NOT EXISTS "
                 "institution_id VARCHAR(64)"
             )
         )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"ALTER TABLE {table} ALTER COLUMN institution_id "
                 "SET DEFAULT 'default'"
             )
@@ -197,7 +197,7 @@ def ensure_tenant_schema(conn) -> None:
         if parent:
             parent_table, parent_column = parent
             conn.execute(
-                text(
+                text(  # sql-safe: fixed or validated schema identifiers
                     f"UPDATE {table} AS t SET institution_id = p.institution_id "
                     f"FROM {parent_table} p WHERE p.id = t.{parent_column} "
                     "AND (t.institution_id IS NULL OR t.institution_id = '')"
@@ -205,7 +205,7 @@ def ensure_tenant_schema(conn) -> None:
             )
         elif course:
             conn.execute(
-                text(
+                text(  # sql-safe: fixed or validated schema identifiers
                     f"UPDATE {table} AS t SET institution_id = c.institution_id "
                     f"FROM courses c WHERE c.id = t.{course} "
                     "AND (t.institution_id IS NULL OR t.institution_id = '')"
@@ -213,31 +213,31 @@ def ensure_tenant_schema(conn) -> None:
             )
         if owner:
             conn.execute(
-                text(
+                text(  # sql-safe: fixed or validated schema identifiers
                     f"UPDATE {table} AS t SET institution_id = u.institution_id "
                     f"FROM users u WHERE u.id = t.{owner} "
                     "AND (t.institution_id IS NULL OR t.institution_id = '')"
                 )
             )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"UPDATE {table} SET institution_id = 'default' "
                 "WHERE institution_id IS NULL OR institution_id = ''"
             )
         )
         conn.execute(
-            text(f"ALTER TABLE {table} ALTER COLUMN institution_id SET NOT NULL")
+            text(f"ALTER TABLE {table} ALTER COLUMN institution_id SET NOT NULL")  # sql-safe: fixed or validated schema identifiers
         )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE INDEX IF NOT EXISTS ix_{table}_institution_id "
                 f"ON {table} (institution_id)"
             )
         )
         conn.execute(text(_owner_function(table, spec)))
-        conn.execute(text(f"DROP TRIGGER IF EXISTS ocr_{table}_tenant ON {table}"))
+        conn.execute(text(f"DROP TRIGGER IF EXISTS ocr_{table}_tenant ON {table}"))  # sql-safe: fixed or validated schema identifiers
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE TRIGGER ocr_{table}_tenant "
                 f"BEFORE INSERT OR UPDATE ON {table} "
                 f"FOR EACH ROW EXECUTE FUNCTION ocr_{table}_tenant()"
@@ -253,32 +253,32 @@ def ensure_tenant_rls(conn) -> None:
     for table in TENANT_TABLES:
         if not _table_exists(conn, table):
             continue
-        conn.execute(text(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY"))
-        conn.execute(text(f"ALTER TABLE {table} FORCE ROW LEVEL SECURITY"))
+        conn.execute(text(f"ALTER TABLE {table} ENABLE ROW LEVEL SECURITY"))  # sql-safe: fixed or validated schema identifiers
+        conn.execute(text(f"ALTER TABLE {table} FORCE ROW LEVEL SECURITY"))  # sql-safe: fixed or validated schema identifiers
         for suffix in ("select", "insert", "update", "delete"):
             conn.execute(
-                text(f"DROP POLICY IF EXISTS {table}_tenant_{suffix} ON {table}")
+                text(f"DROP POLICY IF EXISTS {table}_tenant_{suffix} ON {table}")  # sql-safe: fixed or validated schema identifiers
             )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE POLICY {table}_tenant_select ON {table} "
                 f"FOR SELECT USING ({_RLS_USING})"
             )
         )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE POLICY {table}_tenant_insert ON {table} "
                 f"FOR INSERT WITH CHECK ({_RLS_USING})"
             )
         )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE POLICY {table}_tenant_update ON {table} "
                 f"FOR UPDATE USING ({_RLS_USING}) WITH CHECK ({_RLS_USING})"
             )
         )
         conn.execute(
-            text(
+            text(  # sql-safe: fixed or validated schema identifiers
                 f"CREATE POLICY {table}_tenant_delete ON {table} "
                 f"FOR DELETE USING ({_RLS_USING})"
             )

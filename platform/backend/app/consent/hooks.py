@@ -62,7 +62,7 @@ def _delete_table(db: Session, table: str, column: str, user_id: int) -> int:
     from sqlalchemy import text
 
     result = db.execute(
-        text(f"DELETE FROM {table} WHERE {column} = :user_id"),
+        text(f"DELETE FROM {table} WHERE {column} = :user_id"),  # sql-safe: fixed or validated schema identifiers
         {"user_id": user_id},
     )
     return int(result.rowcount or 0)
@@ -77,7 +77,7 @@ def _count_table(db: Session, table: str, column: str, user_id: int) -> int:
 
     return int(
         db.execute(
-            text(f"SELECT count(*) FROM {table} WHERE {column} = :user_id"),
+            text(f"SELECT count(*) FROM {table} WHERE {column} = :user_id"),  # sql-safe: fixed or validated schema identifiers
             {"user_id": user_id},
         ).scalar()
         or 0

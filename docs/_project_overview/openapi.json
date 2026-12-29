@@ -8401,7 +8401,7 @@
   "info": {
     "description": "Cybersecurity training platform, powered by OpenCyberRange.",
     "title": "SWOCTS Cyber Range",
-    "version": "5.65.98"
+    "version": "5.65.99"
   },
   "openapi": "3.1.0",
   "paths": {

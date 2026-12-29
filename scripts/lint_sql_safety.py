@@ -46,7 +46,7 @@ def _is_dynamic(node: ast.AST) -> bool:
 
 def scan_file(path: str) -> list[tuple[int, str]]:
     try:
-        with open(path, encoding="utf-8") as handle:
+        with open(path, encoding="utf-8-sig") as handle:
             src = handle.read()
         tree = ast.parse(src)
     except (SyntaxError, UnicodeDecodeError) as exc:

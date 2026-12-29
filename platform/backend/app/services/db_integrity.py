@@ -355,9 +355,9 @@ def ensure_ledger(engine: Engine) -> None:
                 logger.warning("Integrity trigger skipped: table %s is missing", table)
                 continue
             trigger = f"ocr_integrity_{table}"
-            conn.execute(text(f'DROP TRIGGER IF EXISTS {trigger} ON "{table}"'))
+            conn.execute(text(f'DROP TRIGGER IF EXISTS {trigger} ON "{table}"'))  # sql-safe: fixed or validated schema identifiers
             conn.execute(
-                text(
+                text(  # sql-safe: fixed or validated schema identifiers
                     f'CREATE TRIGGER {trigger} '
                     f'AFTER INSERT OR UPDATE OR DELETE ON "{table}" '
                     "FOR EACH ROW EXECUTE FUNCTION ocr_integrity_trigger()"

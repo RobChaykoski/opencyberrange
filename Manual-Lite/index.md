@@ -51,6 +51,11 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.99
+
+- **Hardened markdown rendering.** Lab and workbook prose sanitisation now uses an explicit HTML-only DOMPurify profile and drops form controls, style blocks, inline style attributes, SVG, and MathML.
+- **More precise security audits.** The lab isolation audit checks declared target fields instead of narrative text, so synthetic training markers are not misreported as real targets.
+
 ## What's new in Release 5.65.98
 
 - **Watchdog recovery fix.** The platform watchdog now holds its single-run lock in the current shell and distinguishes lock contention from a lock error, so scheduled health recovery actually runs.

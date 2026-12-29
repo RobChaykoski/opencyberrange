@@ -3,6 +3,16 @@ import DOMPurify from 'dompurify'
 
 marked.setOptions({ breaks: true, gfm: true })
 
+// Content-authored markdown is prose and tables only. Restrict DOMPurify to
+// the HTML profile (no SVG/MathML namespaces) and refuse executable/embedded
+// elements and inline style attributes so a malformed or hostile lab cannot
+// smuggle script vectors or styling into the app origin.
+const SANITIZE_OPTIONS = {
+  USE_PROFILES: { html: true },
+  FORBID_TAGS: ['style', 'form', 'input', 'button', 'textarea', 'select'],
+  FORBID_ATTR: ['style'],
+}
+
 // Lab prose contains invented addresses such as it@trailline.local. GFM
 // autolinks them and marked emits <a href="mailto:...">, which opens the
 // learner's mail client. Unwrap those anchors after sanitization so the text
@@ -19,7 +29,9 @@ function unlinkMailto(html) {
 // DOMPurify. Every v-html of user or content-authored markdown goes through
 // here so the sanitization step can never be forgotten at a call site.
 export function renderMarkdown(text) {
-  return unlinkMailto(DOMPurify.sanitize(marked.parse(String(text || ''))))
+  return unlinkMailto(
+    DOMPurify.sanitize(marked.parse(String(text || '')), SANITIZE_OPTIONS),
+  )
 }
 
 // Hints/scenarios use angle-bracket placeholders -- flag formats like
@@ -51,5 +63,10 @@ export function renderLabMarkdown(text, { unwrap = false } = {}) {
         .map((para) => para.replace(/\n/g, ' '))
         .join('\n\n')
     : source
-  return unlinkMailto(DOMPurify.sanitize(marked.parse(escapeLabPlaceholders(prepared))))
+  return unlinkMailto(
+    DOMPurify.sanitize(
+      marked.parse(escapeLabPlaceholders(prepared)),
+      SANITIZE_OPTIONS,
+    ),
+  )
 }
