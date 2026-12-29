@@ -1,9 +1,29 @@
 # Documentation update backlog
 
-Last reviewed: **28 December 2026** (Release `5.65.99`). This is the persistent
+Last reviewed: **28 December 2026** (Release `5.65.100`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.100 bind-mount repair pass
+
+- Corrected 84 shipped lab compose files (all 82 ready-lab simulators plus
+  `network-2-6-wstunnel-c2-tunneling` and `network-12-6-appliance-segment`) to
+  use `${LABS_HOST_PATH}/...` bind sources, fixing simulator containers that
+  failed with `IsADirectoryError` because Docker created root-owned
+  `/labs/...` directories on the host.
+- Hardened `validate_lab_compose()` to reject relative bind sources and volume
+  interpolation other than `${LABS_HOST_PATH}/...`; added regression tests and
+  catalogue-wide compose coverage.
+- Verified `detection-1-1-windows-event-triage` and
+  `platform-1-1-docker-container-security` with a Playwright browser
+  walkthrough on development (30/30 checks; launch, workspace, workbook,
+  invalid and correct flags, completion celebration) and cleaned up the
+  temporary student account and lab containers.
+- Refreshed version metadata, OpenAPI/API manual, About inventory, CBOM, and
+  simulator SBOM to `5.65.100`; deployed to development and production
+  (production lab discovery refreshed 312 definitions) and recorded evidence
+  in `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`.
 
 ## Completed in the 5.65.99 security-hardening pass
 

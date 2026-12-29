@@ -9,6 +9,42 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.100 deployment verification
+
+Production and development. Release 5.65.100 fixes the bind mounts used by
+the ready-lab simulator exercises. Relative `./containers/...` sources were
+resolved by the Docker daemon against the host root and became root-owned
+directories under `/labs`, so the simulator failed at startup with
+`IsADirectoryError`. All 82 ready-lab simulator compose files plus
+`network-2-6-wstunnel-c2-tunneling` and `network-12-6-appliance-segment` now
+use `${LABS_HOST_PATH}/<track>/<lab>/...`. `validate_lab_compose()` also
+rejects relative bind sources and volume interpolation other than
+`${LABS_HOST_PATH}/...`, with regression tests and a catalogue-wide compose
+test.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.100` on production and development |
+| `/health` | Backend health endpoint healthy; database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.100` on `d0385e0e` |
+| Rollback | `pre-v5.65.100` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 7 triggered gates green on `d0385e0e`; targeted backend 357 passed, ruff clean, `lint_labs` 0 errors / 0 warnings; SQL-safety lint clean; Playwright walkthrough on development passed 30/30 checks across `detection-1-1-windows-event-triage` and `platform-1-1-docker-container-security` (launch, workspace, embedded workbook, invalid-flag rejection, correct-flag celebration); temporary test account and sessions removed |
+| Docs and licence checks | Documentation map 529, links 1,657, publication audit 0; licences OK; CBOM and simulator SBOM checks OK; OpenAPI/API manual checks OK; supply chain 1,015 files / 312 labs; signed lock verified |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.100` rebuilt/force-recreated backend/frontend, verified HTTPS, rebuilt 21 wiki sites, synced lab tool metadata, then `discover_labs.py` refreshed 312 lab definitions and the background prebuild refreshed 84/84 changed lab images; development: `DEPLOY_TAG=v5.65.100 bash scripts/deploy-updates.sh --platform` rebuilt 21 wiki sites; both report `5.65.100` healthy |
+| Post-install | Production 29 passed / 0 failed / 3 warnings; development 28 passed / 0 failed / 3 warnings; tenant isolation `PASSED` on both (49 tenant tables, 0 leaked); the three known RangeBox base-image warnings remain unchanged |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.100> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `d0385e0e` |
+| `Publish documentation` workflow | Success on `d0385e0e` |
+
+The Admin → System → Integrity warning remains **31 unreviewed writes** on
+production and **7** on development; an administrator must review them. A
+regression test now covers every shipped lab compose file so a relative
+bind source cannot silently return in a future ready-lab pack.
+
 ## 5.65.99 deployment verification
 
 Production and development. Release 5.65.99 is a small security-hardening
