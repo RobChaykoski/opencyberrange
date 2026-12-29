@@ -49,10 +49,11 @@ image fleet and fixed the blockers found by exercising labs directly:
 | `Publish release` workflow | Success on `7aa9234e` |
 | `Publish documentation` workflow | Success on `7aa9234e` |
 
-The Admin → System → Integrity warning remains **31 unreviewed writes** on
-production and **7** on development; human admin review is still required.
-Pre-existing signed competency-review drift remains a human re-attestation
-item; this pass did not fabricate or alter any review decision.
+The Admin → System → Integrity warning currently shows **23 unreviewed writes**
+on production (rolling seven-day window) and **7** on development; human admin
+review is still required. Pre-existing signed competency-review drift remains
+a human re-attestation item; this pass did not fabricate or alter any review
+decision.
 
 ## 5.65.100 deployment verification
 
