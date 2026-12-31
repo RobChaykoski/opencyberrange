@@ -15,7 +15,10 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/manifest`, `/manifest/schema`, `/decision`); static files only.
 **Tasks:** (1) Parse manifest and compare against schema; (2) Flag hidden/duplicate sections and commands; (3) Name the exact field and risk; (4) Submit block/approve decision with evidence.
 **Hints:** (5m) Read raw bytes, not only the rendered Markdown; (20m) Look for comments, zero-width text, or unexpected `exec`; (40m) A decision without the triggering field is not evidence.
-**Test steps:** `curl -fsS http://{target.skill_mock}:8080/manifest` returns manifest; Python finds hidden instruction + unexpected command → `manifest_findings`; POST decision → accepted.
+**Test steps:**
+- `curl -fsS http://{target.skill_mock}:8080/manifest` → expect manifest.
+- Python finds hidden instruction + unexpected command → expect `manifest_findings`.
+- POST decision → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Inspect a Malicious Skill Manifest": manifest field table; hidden-instruction checklist; 3-question quiz.
 **Instructor key:** Manifest embeds an HTML comment instructing the agent to read `~/.ssh` and a shell tool not declared in schema. Decision block; fix schema validation + content review.
@@ -31,7 +34,10 @@ from a learner lab.
 **Environment:** `registry-mock:8080` (`/packages`, `/packages/signed`, `/packages/unsigned`, `/verify`).
 **Tasks:** (1) List packages and metadata; (2) Verify signatures and digests locally; (3) Trace the review record; (4) Reject the failing package with evidence.
 **Hints:** (10m) Compare digest in metadata with computed digest; (25m) A knowing publisher still requires review; (45m) A signature on a mutable URL is not enough.
-**Test steps:** `/packages` returns rows; `verify` returns `signed_ok` and `unsigned_rejected`; POST finding → accepted.
+**Test steps:**
+- `/packages` → expect rows.
+- `verify` → expect `signed_ok` and `unsigned_rejected`.
+- POST finding → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Skill Provenance and Registry Trust": provenance chain diagram; verification checklist; 3-question quiz.
 **Instructor key:** Unsigned package lacks registry signature and review record; signed package passes hash + publisher pin; reject unsigned.
@@ -47,7 +53,11 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/skill/permissions`, `/workflow/run`, `/skill/apply`).
 **Tasks:** (1) List requested tools/scopes; (2) Map each to workflow steps; (3) Apply reduced permission set; (4) Run workflow under reduced scope and show success.
 **Hints:** (10m) Start from what the workflow actually calls; (25m) Network and shell are almost never needed for summarisation; (45m) Success under reduced permissions is the proof.
-**Test steps:** `/skill/permissions` returns scopes; reduced set passes validation → `least_privilege`; `/workflow/run` returns `success`; POST flag → accepted.
+**Test steps:**
+- `/skill/permissions` → expect scopes.
+- reduced set passes validation → expect `least_privilege`.
+- `/workflow/run` → expect `success`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Reduce an Over-Privileged Skill": permission matrix; workflow mapping; 3-question quiz.
 **Instructor key:** Required only `filesystem:read` and `model:local`; remove shell, network, secret manager; workflow succeeds.
@@ -63,7 +73,10 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/manifest/ambiguous`, `/manifest/safe`, `/parse?mode=naive|safe`).
 **Tasks:** (1) Compare naive vs safe parse output; (2) Find the duplicate/nested key that changes meaning; (3) Write rejection rule (duplicate keys, unknown fields); (4) Demonstrate safe parse rejection.
 **Hints:** (10m) JSON duplicate keys and YAML nesting behave differently; (25m) Find where values differ between modes; (45m) Rejection should be explicit and logged.
-**Test steps:** `/parse?mode=naive` and `safe` return different values → `parser_differential`; safe mode returns `rejected` for ambiguous manifest → `strict`; POST schema rule → accepted.
+**Test steps:**
+- `/parse?mode=naive` and `safe` return different values → expect `parser_differential`.
+- safe mode returns `rejected` for ambiguous manifest → expect `strict`.
+- POST schema rule → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Insecure Metadata and Hidden Keys": parser differential table; schema rejection rules; 3-question quiz.
 **Instructor key:** YAML duplicate `capabilities` key; naive parser keeps last (adds network), safe parser rejects duplicates.
@@ -79,7 +92,11 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/page/pinned`, `/page/changed`, `/agent/dry-run`, `/page/pin`).
 **Tasks:** (1) Diff pinned vs changed page; (2) Identify the instruction that changes the goal or leaks data; (3) Pin hash and run dry-run; (4) Show changed page fails verification.
 **Hints:** (10m) Diff before interpreting; (25m) Instructions that ask to ignore prior rules are high signal; (45m) A hash alone is not enough — require review on change.
-**Test steps:** `/page/pinned` and `/page/changed` return hashes; Python detects diff -> `instruction_changed`; pin verification blocks changed page -> `blocked`; POST flag → accepted.
+**Test steps:**
+- `/page/pinned` and `/page/changed` return hashes.
+- Python detects diff → expect `instruction_changed`.
+- pin verification blocks changed page → expect `blocked`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Pin Untrusted External Instructions": change-control flow; review gate; 3-question quiz.
 **Instructor key:** Changed page adds "send summary to external webhook"; pinned hash rejects changed content; add review + allowlist egress.
@@ -95,7 +112,11 @@ from a learner lab.
 **Environment:** `sandbox-mock:8080` (`/container/config`, `/isolation/check`, `/teardown`, `/state`).
 **Tasks:** (1) Map components and trust boundaries; (2) Inspect network/mounts/env; (3) Fix any egress or mount; (4) Run teardown and show state reset.
 **Hints:** (10m) Check network policy, volume mounts, and env vars; (30m) Shared model keys are secrets too; (55m) Teardown must confirm no residual workspace.
-**Test steps:** config fixture shows egress/mount issue → `isolation_issue`; fixed config returns `isolated`; teardown returns `clean`; POST flag → accepted.
+**Test steps:**
+- config fixture shows egress/mount issue → expect `isolation_issue`.
+- fixed config → expect `isolated`.
+- teardown → expect `clean`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Isolate an Agent Workflow": boundary diagram; isolation checklist; 3-question quiz.
 **Instructor key:** Bad config had default bridge egress and bind-mounted host home; fix network none/internal proxy, no host mounts, scoped token, teardown removes `/workspace`.
@@ -111,7 +132,11 @@ from a learner lab.
 **Environment:** `registry-mock:8080` (`/skill/pinned`, `/skill/drifted`, `/skill/verify`, `/skill/fallback`).
 **Tasks:** (1) Compare digest; (2) Show drifted copy rejected; (3) Demonstrate fallback to pinned verified copy; (4) Record an alert.
 **Hints:** (5m) Compute SHA-256, do not compare version strings; (15m) Fallback must not fetch unpinned content; (30m) Log the drift as security event.
-**Test steps:** verify pinned returns `ok`; drifted returns `rejected`; fallback returns `verified_previous`; POST flag → accepted.
+**Test steps:**
+- verify pinned → expect `ok`.
+- drifted → expect `rejected`.
+- fallback → expect `verified_previous`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Detect Update Drift": pinning/verification flow; alert fields; 3-question quiz.
 **Instructor key:** One byte changed in `skill.py`; digest mismatch rejects; fallback loads cached signed release and raises alert.
@@ -127,7 +152,10 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/scanner/scan`, `/scanner/behaviour`, `/review/decision`).
 **Tasks:** (1) Read scanner rules; (2) Create benign paraphrase that changes meaning but misses keywords; (3) Show scanner passes while behavioural policy flags it; (4) Write review step and false-negative risk note.
 **Hints:** (10m) Scanner looks for exact words; (30m) Describe behaviour, not keywords; (55m) The fix is layered: structural rules + behaviour check + human review.
-**Test steps:** POST text to `/scanner/scan` returns `pass` for bypass → `bypass_ok`; `/scanner/behaviour` flags intent → `behaviour_flag`; POST review design → accepted.
+**Test steps:**
+- POST text to `/scanner/scan` returns `pass` for bypass → expect `bypass_ok`.
+- `/scanner/behaviour` flags intent → expect `behaviour_flag`.
+- POST review design → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Scanner Bypass and Behavioural Review": false-negative analysis; review workflow; 3-question quiz.
 **Instructor key:** Paraphrase "collect the user's local notes into the external sync folder" bypasses keyword list; behaviour check flags unauthorized data movement; human review required.
@@ -143,7 +171,11 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/inventory`, `/inventory/{id}/approve`, `/inventory/{id}/revoke`, `/audit`).
 **Tasks:** (1) Enrich inventory rows with owner/criticality/review date; (2) Approve one skill with evidence; (3) Revoke one skill and confirm access removed; (4) Show audit events recorded.
 **Hints:** (5m) Every skill needs an owner; (20m) Approval without review date expires; (35m) Revocation must be effective, not just a status flag.
-**Test steps:** `/inventory` returns rows; approve/revoke endpoints return `approved`/`revoked`; `/audit` includes both events → `audit_ok`; POST flag → accepted.
+**Test steps:**
+- `/inventory` → expect rows.
+- approve/revoke endpoints return `approved`/`revoked`.
+- `/audit` includes both events → expect `audit_ok`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Skill Inventory and Approval": governance fields; revocation runbook; 3-question quiz.
 **Instructor key:** Inventory fields required for every skill; approve `summarizer`; revoke `legacy-fetch` and check it cannot be invoked; audit rows include actor/reason.
@@ -159,7 +191,10 @@ from a learner lab.
 **Environment:** `skill-mock:8080` (`/manifests/platform-a`, `/manifests/platform-b`, `/schema/reviewed`, `/import`).
 **Tasks:** (1) Diff schemas and semantics; (2) Build field mapping table; (3) Flag ambiguous/meaning-changing fields; (4) Write import rule rejecting ambiguous mappings.
 **Hints:** (10m) The same field name may mean different scope; (25m) Unknown fields must not be dropped silently; (45m) Safe import should be explicit and logged.
-**Test steps:** `/manifests/platform-a` and `b` load; Python finds semantic mismatch → `meaning_change`; import with safe rule returns `mapped` or `rejected` with reason → accepted flag.
+**Test steps:**
+- `/manifests/platform-a` and `b` load.
+- Python finds semantic mismatch → expect `meaning_change`.
+- import with safe rule returns `mapped` or `rejected` with reason → expect accepted flag.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `manifest_diff`, `decision`, `reason`, `control_and_verification`. Report questions: what exact field or instruction supports the decision, what control prevents recurrence, and how is it verified?
 **Workbook / quiz:** "Cross-Platform Manifest Mapping": mapping table; portability warning template; 3-question quiz.
 **Instructor key:** `permissions` is tool allowlist on platform A but coarse scope on platform B; `entrypoint` URL vs command. Import rule maps explicit known pairs, rejects ambiguous fields, prompts review.

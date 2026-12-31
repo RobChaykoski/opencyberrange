@@ -18,7 +18,11 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/baskets/{id}`, `/api/login`, `/api/products`); two synthetic users.
 **Tasks:** (1) Enumerate API routes with the OpenAPI fixture; (2) Capture A's basket id and access B's; (3) Prove write impact (add item); (4) Fix: derive basket from session user, server-side ownership check.
 **Hints:** (5m) Try sequential IDs with your own token; (20m) Compare response owner field with token subject; (45m) A client-side hidden field is not authorization.
-**Test steps:** `curl` login users returns token; Python shows GET B's basket with A's token → `bola_read`; PATCH adds item → `bola_write`; POST finding → accepted.
+**Test steps:**
+- `curl` login users → expect token.
+- Python shows GET B's basket with A's token → expect `bola_read`.
+- PATCH adds item → expect `bola_write`.
+- POST finding → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API1 Basket Object Authorization": BOLA/IDOR model; ownership test matrix; 3-question quiz.
 **Instructor key:** `/api/baskets/2` returns user B data with user A token; write adds `productId`. Fix: query `basket.id == current_user.id`, return 404 for others, add regression test.
@@ -34,7 +38,10 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/auth/token`, `/api/admin`, `/api/me`); synthetic signing keys.
 **Tasks:** (1) Decode valid token header/claims; (2) Test algorithm confusion/`alg:none` and expired token; (3) Access admin route with forged role claim; (4) Write validation checklist (alg allowlist, signature, iss/aud/exp, revocation).
 **Hints:** (5m) Read the header algorithm; (25m) `alg` must be pinned server-side; (55m) Role claims must come from a trusted issuer and not be client-editable.
-**Test steps:** token fixture decoded; Python generates forged token with elevated role → `/api/admin` returns 200 → `forged_admin`; POST validation checklist → accepted.
+**Test steps:**
+- token fixture decoded.
+- Python generates forged token with elevated role → expect `/api/admin` returns 200 → expect `forged_admin`.
+- POST validation checklist → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API2 Token Claims and Session Trust": JWT validation table; revocation design; 3-question quiz.
 **Instructor key:** Server accepts `alg: none` and ignores `exp`; forge `role: admin`, access `/api/admin`. Fix: `algorithms=["RS256"]` with pinned key, verify `iss/aud/exp`, role from DB/user lookup, short TTL + revocation.
@@ -50,7 +57,11 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/profile`, `/api/profile` PUT, `/api/me`); synthetic accounts.
 **Tasks:** (1) Read profile schema from response; (2) Send extra fields including `role`; (3) Show escalation or exposed sensitive fields; (4) Fix with allowlist/Pydantic schema and explicit serialization.
 **Hints:** (5m) Compare response fields with editable fields; (25m) Try fields the UI does not show; (50m) A field being readable does not mean it is writable.
-**Test steps:** GET profile lists fields; PUT with `role:admin` returns role changed → `mass_assignment`; fixed schema rejects extra fields → `fixed`; POST flag → accepted.
+**Test steps:**
+- GET profile lists fields.
+- PUT with `role:admin` returns role changed → expect `mass_assignment`.
+- fixed schema rejects extra fields → expect `fixed`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API3 Mass Assignment": binding vs allowlist; response projection; 3-question quiz.
 **Instructor key:** PUT `/api/profile` binds blindly; adding `role: admin` succeeds; response also leaks `password_hash`/`internal_notes`. Fix: request schema excludes role; response projection includes only safe fields.
@@ -66,7 +77,11 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/search?page_size=...`, `/api/health`); local synthetic dataset.
 **Tasks:** (1) Request page_size values and record row counts/latency; (2) Test burst requests; (3) Identify missing cap and response behavior; (4) Specify capped pagination + per-route rate limit.
 **Hints:** (5m) Start at page_size=10 then 1000; (20m) A rate limiter must return 429 and Retry-After; (35m) Cap page_size server-side regardless of client input.
-**Test steps:** page_size=10000 returns huge count → `unbounded`; fixed config returns 422 or capped count → `capped`; burst returns 429 → `rate_limited`; POST flag → accepted.
+**Test steps:**
+- page_size=10000 returns huge count → expect `unbounded`.
+- fixed config returns 422 or capped count → expect `capped`.
+- burst returns 429 → expect `rate_limited`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API4 Pagination and Rate Limits": pagination patterns; 429 semantics; 3-question quiz.
 **Instructor key:** `/api/search` has no `limit` clamp and no limiter; fix max 100 per page, cursor pagination, global limiter with 429/Retry-After.
@@ -82,7 +97,10 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/admin/users`, `/api/admin/settings`, `/api/me`); normal and admin synthetic users.
 **Tasks:** (1) Compare OpenAPI routes with UI links; (2) Call admin route with normal token; (3) Read/modify synthetic setting; (4) Add server-side role dependency and test matrix.
 **Hints:** (5m) Hidden UI is not security; (20m) Check the route's auth dependency; (45m) Admin role must be checked server-side and tested for both roles.
-**Test steps:** normal token GET `/api/admin/users` returns 200 → `bfla`; fixed route returns 403 for normal, 200 for admin → `role_enforced`; POST flag → accepted.
+**Test steps:**
+- normal token GET `/api/admin/users` returns 200 → expect `bfla`.
+- fixed route returns 403 for normal, 200 for admin → expect `role_enforced`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API5 Function-Level Authorization": route inventory; RBAC test matrix; 3-question quiz.
 **Instructor key:** `/api/admin/settings` has only authenticated dependency; normal user changes banner text. Fix: `require_admin` dependency on router; route-protection test asserts every non-public route has auth dependency.
@@ -98,7 +116,11 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/password/request`, `/api/password/reset`, `/api/auth/login`); synthetic accounts.
 **Tasks:** (1) Map flow states; (2) Test request throttling and token binding; (3) Show abuse impact; (4) Write controls: rate limit, token one-time/short TTL, account alerting, no enumeration.
 **Hints:** (5m) Read responses for account enumeration; (25m) A reset token should be single-use and bound; (50m) Response times leak valid accounts.
-**Test steps:** request reset for unknown vs known user shows distinct response → `enumeration`; reuse token succeeds → `reused_token`; fixed flow rejects reuse and throttles → `hardened`; POST flag → accepted.
+**Test steps:**
+- request reset for unknown vs known user shows distinct response → expect `enumeration`.
+- reuse token succeeds → expect `reused_token`.
+- fixed flow rejects reuse and throttles → expect `hardened`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API6 Sensitive Flow Abuse": flow map; abuse checklist; 3-question quiz.
 **Instructor key:** `/api/password/request` returns different messages; reset token reusable and not bounded to email. Controls: uniform response, 1/min per account/IP, token TTL 10 min single-use, alert on sprays.
@@ -114,7 +136,10 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/fetch?url=`), synthetic internal service `mock-metadata:8080`; no real metadata endpoint.
 **Tasks:** (1) Test normal external-looking URL; (2) Probe localhost/RFC1918/link-local and alternate encodings against mock; (3) Read synthetic metadata flag; (4) Fix: allowlist hosts, re-resolve DNS, block private ranges, egress deny.
 **Hints:** (10m) Try URL forms; (35m) The mock metadata service is on the same lab network; (65m) Blocking string "127.0.0.1" is bypassable — resolve and validate addresses plus redirects.
-**Test steps:** `/api/fetch?url=http://mock-metadata:8080/latest/meta-data/` returns synthetic metadata → `ssrf`; fixed fetch blocks private target → `blocked`; POST control design → accepted.
+**Test steps:**
+- `/api/fetch?url=http://mock-metadata:8080/latest/meta-data/` returns synthetic metadata → expect `ssrf`.
+- fixed fetch blocks private target → expect `blocked`.
+- POST control design → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API7 SSRF": fetch architecture; allowlist/redirect controls; 3-question quiz.
 **Instructor key:** Fetch reaches mock metadata and returns flag; fix deny private/link-local after DNS resolution, allowlist webhook hosts, disable redirects, segregate egress.
@@ -130,7 +155,10 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/health`, `/api/error`, `/api/data`).
 **Tasks:** (1) Review headers and error responses; (2) Observe stack trace and wildcard origin; (3) Determine impact; (4) Write hardened checklist.
 **Hints:** (5m) Check `Access-Control-Allow-Origin`; (20m) A stack trace leaks framework/paths; (35m) Wildcard + credentials is invalid/dangerous.
-**Test steps:** `/api/error` returns stack trace → `verbose_error`; CORS header shows `*` with credentials true → `cors_bad`; POST checklist → accepted.
+**Test steps:**
+- `/api/error` returns stack trace → expect `verbose_error`.
+- CORS header shows `*` with credentials true → expect `cors_bad`.
+- POST checklist → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API8 API Misconfiguration": header review table; error handling policy; 3-question quiz.
 **Instructor key:** Error leaks Python traceback; `ACAO: *`, `ACAC: true`; fix generic error with correlation id, explicit origin allowlist, disable unused methods, security headers.
@@ -146,7 +174,10 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/openapi.json`, `/traffic.log`), legacy endpoint `/api/v1/users`.
 **Tasks:** (1) Diff traffic routes against OpenAPI; (2) Call shadow endpoint and inspect auth; (3) Add inventory entry with owner/data class/version; (4) Write deprecation plan with consumer notice and sunset.
 **Hints:** (5m) Traffic logs reveal unlisted routes; (25m) Basic auth on legacy is the finding; (45m) Deprecation needs a migration path, not immediate deletion.
-**Test steps:** Python finds `/api/v1/users` in traffic but not OpenAPI → `shadow_endpoint`; endpoint returns user data with weak auth → `weak_auth`; POST inventory + plan → accepted.
+**Test steps:**
+- Python finds `/api/v1/users` in traffic but not OpenAPI → expect `shadow_endpoint`.
+- endpoint returns user data with weak auth → expect `weak_auth`.
+- POST inventory + plan → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API9 API Inventory and Deprecation": inventory fields; deprecation timeline; 3-question quiz.
 **Instructor key:** Shadow `/api/v1/users` accepts default basic auth and returns synthetic user list. Plan: inventory, owner, block after notice, migrate clients to `/api/v2/users`, then remove.
@@ -162,7 +193,11 @@ request, response, impact, and defensive fix as evidence.
 **Environment:** `api-sim:8080` (`/api/upstream/mock` POST to configure partner response, `/api/sync`); local mock only.
 **Tasks:** (1) Inspect consumer behavior; (2) Craft oversized/malformed/extra-field upstream payload; (3) Show impact (e.g., stored extra field or error leak); (4) Write safe-consumption checklist.
 **Hints:** (10m) Look at response parsing boundaries; (35m) A partner payload is untrusted input; (60m) Limits + schema + timeout + circuit breaker are the baseline.
-**Test steps:** normal sync works; crafted payload changes state or leaks trace → `unsafe_upstream`; hardened config rejects with validation error/limit → `hardened`; POST flag → accepted.
+**Test steps:**
+- normal sync works.
+- crafted payload changes state or leaks trace → expect `unsafe_upstream`.
+- hardened config rejects with validation error/limit → expect `hardened`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `request_response`, `triage_note`, `remediation_fix`. Report questions: which request/response proves the flaw, what is the impact, and which control fixes it?
 **Workbook / quiz:** "API10 Unsafe Upstream Consumption": trust boundary diagram; consumer checklist; 3-question quiz.
 **Instructor key:** Upstream response with `role` extra field is merged into local object; oversized body consumes memory. Fix: JSON schema validation, field allowlist, body limit, timeout, circuit breaker, verify TLS/hostname.

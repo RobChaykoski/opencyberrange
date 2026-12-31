@@ -20,7 +20,10 @@ scanner is used.
 **Environment:** `ad-sim:8080` (`/directory/users`, `/directory/spns`, `/tickets/request`, `/directory/log`); synthetic `trailline.lab.example` users only.
 **Tasks:** (1) Enumerate users/SPNs and find the account whose SPN is not a gMSA; (2) Explain what a service ticket reveals and what it does not; (3) Identify the privilege path from the account to a tier-1 asset; (4) Recommend gMSA/AES/strong password plus tier separation.
 **Hints:** (10m) Filter `/directory/spns` for accounts with `msDS-GroupManagedServiceAccount: false`; (30m) A service ticket is offline-crackable only if the key is weak; (50m) Check the account's group membership against tier-1 nodes.
-**Test steps:** `curl -fsS http://{target.ad_sim}:8080/directory/spns` returns rows; Python finds `svc-report` as non-gMSA SPN → `exposed_spn`; POST `{account, control}` to `/flag` → accepted.
+**Test steps:**
+- `curl -fsS http://{target.ad_sim}:8080/directory/spns` → expect rows.
+- Python finds `svc-report` as non-gMSA SPN → expect `exposed_spn`.
+- POST `{account, control}` to `/flag` → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "AD and Kerberos": TGT/TGS flow; tiering table; 3-question quiz.
 **Instructor key:** `svc-report` (non-gMSA, `PasswordNeverExpires`, member of `Reporting-Admins`) is the Kerberoastable path. Fix: convert to gMSA or 32+ char rotation, remove tier-1 membership, monitor 4769 anomalies.
@@ -36,7 +39,11 @@ scanner is used.
 **Environment:** `cloud-sim:8080` (`/entra/users`, `/entra/roles`, `/entra/sync/config`, `/entra/signin`); synthetic tenant `trailline-lab`.
 **Tasks:** (1) Map synced accounts and their cloud roles; (2) Find the account with a privileged cloud role and its source; (3) Attempt a sign-in without MFA under a legacy policy; (4) Write a role/CA policy recommendation with a break-glass exception.
 **Hints:** (10m) Compare `/entra/roles` with `/entra/sync/config` scope; (30m) Legacy authentication bypasses modern CA if not blocked; (55m) Break-glass accounts need monitoring, not exclusion forever.
-**Test steps:** `curl -fsS http://{target.cloud_sim}:8080/entra/roles` returns rows; Python finds synced user with `Global Administrator`/`Privileged Role Administrator` → `overprivileged_sync`; CA fixture returns `legacy_bypass`; POST finding → accepted.
+**Test steps:**
+- `curl -fsS http://{target.cloud_sim}:8080/entra/roles` → expect rows.
+- Python finds synced user with `Global Administrator`/`Privileged Role Administrator` → expect `overprivileged_sync`.
+- CA fixture → expect `legacy_bypass`.
+- POST finding → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "Entra ID and Hybrid Identity": sync scope diagram; CA policy matrix; 3-question quiz.
 **Instructor key:** Synced `svc-sync-ops` holds `Privileged Role Administrator`; `legacy_auth_allowed=true` lets a password-only sign-in succeed. Fix: least-privilege sync account, PIM-eligible roles, block legacy auth, monitor break-glass.
@@ -52,7 +59,11 @@ scanner is used.
 **Environment:** `idp-sim:8080` (`/realms/trailline/.well-known/openid-configuration`, `/clients`, `/token?client_id=...&redirect_uri=...`, `/roles`); no live Keycloak required.
 **Tasks:** (1) Read client settings and flag wildcard redirect URIs; (2) Request a token through the mock endpoint and decode `realm_access`/custom claims; (3) Show the mapper turns a user-controlled group into admin; (4) Fix redirect URI, mapper source, and audience checks.
 **Hints:** (10m) The discovery document names issuers and endpoints; (30m) Check `/clients` for `*`; (55m) Compare the claim source (`user attribute`) with the intended directory group claim.
-**Test steps:** `curl -fsS http://{target.idp_sim}:8080/clients` returns clients; Python detects `redirectUris` containing `*` → `wildcard_redirect`; token decode shows `role=admin` from user attribute → `mapper_overclaim`; POST evidence → accepted.
+**Test steps:**
+- `curl -fsS http://{target.idp_sim}:8080/clients` → expect clients.
+- Python detects `redirectUris` containing `*` → expect `wildcard_redirect`.
+- token decode shows `role=admin` from user attribute → expect `mapper_overclaim`.
+- POST evidence → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "Keycloak and OIDC": authorization-code flow; client hardening checklist; 3-question quiz.
 **Instructor key:** Client `ground-console` has `redirect_uri: https://*.lab.example/callback` and mapper `role` from `user.attribute.team` defaulting to `admin`. Fix: exact redirect URIs, mapper from IdP-managed group with allowlist, audience validation.
@@ -68,7 +79,11 @@ scanner is used.
 **Environment:** `auth-sim:8080` (`/applications`, `/policies`, `/flows/recovery`, `/auth/login`); synthetic users.
 **Tasks:** (1) List applications and bound policies; find the unbound app; (2) Attempt login with password only and show it succeeds; (3) Walk the recovery flow and find the missing identity proof; (4) Recommend per-app binding, WebAuthn/TOTP fallback, recovery codes with re-auth.
 **Hints:** (10m) An unbound application inherits no policy; (25m) Recovery should require the same assurance as login; (45m) Recovery codes are single-use and must alert on use.
-**Test steps:** `curl -fsS http://{target.auth_sim}:8080/applications` lists apps; Python finds `hr-portal` with empty bindings → `unbound_app`; login without TOTP returns success → `mfa_bypass`; POST evidence → accepted.
+**Test steps:**
+- `curl -fsS http://{target.auth_sim}:8080/applications` lists apps.
+- Python finds `hr-portal` with empty bindings → expect `unbound_app`.
+- login without TOTP returns success → expect `mfa_bypass`.
+- POST evidence → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "Authentik and MFA": policy binding model; recovery hierarchy table; 3-question quiz.
 **Instructor key:** `hr-portal` has no policy binding; `/flows/recovery` asks only for username. Fix: bind `swocts-staff` policy group, require TOTP or passkey, recovery code flow with re-auth and email alert.
@@ -84,7 +99,11 @@ scanner is used.
 **Environment:** `sp-sim:8080` (`/saml/config`, `/saml/acs`, `/metadata`), `idp-sim:8080` (`/sso`, `/cert`); synthetic identities.
 **Tasks:** (1) Inspect SP metadata and config for signature requirement; (2) Submit a synthetic unsigned assertion and observe acceptance; (3) Identify the NameID conflict and its authorization impact; (4) Write a checklist for SAML/OIDC trust.
 **Hints:** (10m) Check `WantAssertionsSigned`; (30m) NameID should be immutable, not email; (55m) Compare the OIDC `sub`/`iss`/`aud` contract.
-**Test steps:** `curl -fsS http://{target.sp_sim}:8080/saml/config` returns config; Python finds `want_assertions_signed=false` → `unsigned_saml_accepted`; ACS accepts crafted synthetic assertion → `accepted`; POST control tuple → accepted.
+**Test steps:**
+- `curl -fsS http://{target.sp_sim}:8080/saml/config` → expect config.
+- Python finds `want_assertions_signed=false` → expect `unsigned_saml_accepted`.
+- ACS accepts crafted synthetic assertion → expect `accepted`.
+- POST control tuple → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "Federation: SAML and OIDC": assertion flow diagram; validation matrix; 3-question quiz.
 **Instructor key:** `want_assertions_signed=false`, NameID mapped from `mail` which collides across two synthetic users. Fix: require signatures, bind NameID to immutable `sub`, validate audience/conditions, single logout/replay cache.
@@ -100,7 +119,10 @@ scanner is used.
 **Environment:** `iam-sim:8080` (`/hr/events`, `/entitlements`, `/reviews`, `/approvals`); synthetic employees.
 **Tasks:** (1) Join HR events to current entitlements; (2) List entitlements that no longer match role; (3) Produce a review decision for each flagged row (revoke/retain with reason); (4) Write a JML control checklist with review cadence.
 **Hints:** (10m) Compare `effective_role` with `entitlements`; (25m) The mover event lacks a revoke ticket; (45m) Access reviews need owner and evidence, not just a checkbox.
-**Test steps:** `curl -fsS http://{target.iam_sim}:8080/hr/events` loads events; Python finds mover without revoke → `stale_entitlement`; POST `{user, entitlement}` → accepted.
+**Test steps:**
+- `curl -fsS http://{target.iam_sim}:8080/hr/events` loads events.
+- Python finds mover without revoke → expect `stale_entitlement`.
+- POST `{user, entitlement}` → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "Access Review and JML": JML state machine; review evidence table; 3-question quiz.
 **Instructor key:** `priya` moved finance→engineering; `finance.reports:read` remains. Fix: event-driven deprovisioning from HR feed, quarterly owner review, audit trail of revoke decisions.
@@ -116,7 +138,11 @@ scanner is used.
 **Environment:** `iga-sim:8080` (`/roles`, `/entitlements`, `/sod/policies`, `/certifications`); synthetic employees only.
 **Tasks:** (1) Map roles to entitlements; (2) Find the role combo violating `approve_vendor` + `create_vendor`; (3) Launch a certification campaign and record one approve/revoke decision; (4) Write the SoD policy and compensating control.
 **Hints:** (15m) Build a role-entitlement matrix first; (45m) The SoD policy names forbidden pairs; (80m) A compensating control needs owner and monitoring evidence.
-**Test steps:** `curl -fsS http://{target.iga_sim}:8080/sod/policies` returns policies; Python detects a user holding both sides → `sod_violation`; certification endpoint accepts decision → `certified`; POST flag → accepted.
+**Test steps:**
+- `curl -fsS http://{target.iga_sim}:8080/sod/policies` → expect policies.
+- Python detects a user holding both sides → expect `sod_violation`.
+- certification endpoint accepts decision → expect `certified`.
+- POST flag → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "OpenIAM Identity Governance": role mining table; SoD policy design; 3-question quiz.
 **Instructor key:** Synthetic user `jdoe` holds `vendor-requester` + `vendor-approver`. Fix: split roles, add SoD rule, require dual approval, quarterly certification, compensating monitoring of vendor master changes.
@@ -132,7 +158,10 @@ scanner is used.
 **Environment:** `iam-sim:8080` exposes logs from the previous labs (`/auth/log`, `/directory/log`, `/audit/grants`), read-only.
 **Tasks:** (1) Build a UTC timeline from sign-in, token, directory, and entitlement events; (2) Identify the initial access and the three controls that failed; (3) Write containment actions in order (revoke sessions, disable account, rotate secret, restrict client); (4) Produce a remediation plan with owners and a verification step.
 **Hints:** (20m) Start at the sign-in anomaly and follow token `jti`; (60m) A revoke is not complete until sessions and refresh tokens are invalid; (100m) The final report must cite at least four event IDs.
-**Test steps:** `curl -fsS http://{target.iam_sim}:8080/auth/log` returns logs; Python validates report includes revocation, rotation, review markers → `report_complete`; POST report digest `{target}` → accepted.
+**Test steps:**
+- `curl -fsS http://{target.iam_sim}:8080/auth/log` → expect logs.
+- Python validates report includes revocation, rotation, review markers → expect `report_complete`.
+- POST report digest `{target}` → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `query_result`, `triage_note`, `control_rationale`. Report questions: which identity or trust boundary failed, which evidence supports the conclusion, and what does the proposed control leave open?
 **Workbook / quiz:** "IAM Capstone": incident report template; containment order; 5-question concept check.
 **Instructor key:** Compromised `svc-sync-ops` → wildcard redirect token replay → stale `finance.reports:read` used for access. Containment: revoke refresh tokens, disable account, rotate secrets, remove wildcard redirect, then review entitlements and SoD.
@@ -150,7 +179,10 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/inventory/cmdb`, `/scan/hosts`, `/scan/services`); isolated synthetic documentation range; use only the hostnames and services returned by the simulator.
 **Tasks:** (1) Diff scan hosts against CMDB; (2) Enrich the missing host with services and a synthetic owner from the ticket system; (3) Rank exposures by criticality and reachability; (4) Write an inventory update and an exposure ticket.
 **Hints:** (5m) Start with host names, not ports; (20m) One scan host has no CMDB row; (40m) An admin port reachable from the user VLAN is higher risk than an unknown device offline.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/scan/hosts` returns hosts; Python finds hosts absent from CMDB → `shadow_asset`; POST host + owner → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/scan/hosts` → expect hosts.
+- Python finds hosts absent from CMDB → expect `shadow_asset`.
+- POST host + owner → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Asset Inventory and Exposure": inventory fields; exposure scoring table; 3-question quiz.
 **Instructor key:** Shadow host `10.20.0.44` (`print-srv-02`) exposes port 8080 admin UI; CMDB has no owner. Fix: register owner, restrict admin port to management VLAN, ticket.
@@ -166,7 +198,10 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/scan/openvas/unauth`, `/scan/openvas/auth`, `/targets`); simulated only.
 **Tasks:** (1) Compare unauth vs auth result counts and severity; (2) Name the OS patch-level finding visible only authenticated; (3) Explain credential risk and least-privilege scan account; (4) Write scope + authorisation statement.
 **Hints:** (5m) Compare finding IDs, not just counts; (25m) Authenticated scans see package versions; (45m) A scan account needs only the minimum read permissions.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/scan/openvas/unauth` returns report; Python finds auth-only finding → `auth_only_finding`; POST CVE/finding + scan account note → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/scan/openvas/unauth` → expect report.
+- Python finds auth-only finding → expect `auth_only_finding`.
+- POST CVE/finding + scan account note → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Authenticated Scanning": scan lifecycle; credential handling; 3-question quiz.
 **Instructor key:** Auth-only finding `openssl 3.0.x` outdated; risk is stored scan credentials; scope must list targets and window.
@@ -182,7 +217,11 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/web/nikto`, `/web/zap`, `/web/target`); `webapp:8080` mock site; synthetic only.
 **Tasks:** (1) Run the provided mock scanner endpoints and list findings; (2) Confirm the directory listing with a manual HTTP request; (3) Separate informational findings from risk findings; (4) Write ticket with severity, owner, fix, retest.
 **Hints:** (5m) Scanner output includes false positives; (30m) Confirm by direct `curl`; (55m) A ticket without a retest step is incomplete.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/web/nikto` returns findings; Python finds directory listing; `curl -fsS http://{target.webapp}:8080/exports/` returns index HTML → `listing_confirmed`; POST ticket → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/web/nikto` → expect findings.
+- Python finds directory listing.
+- `curl -fsS http://{target.webapp}:8080/exports/` returns index HTML → expect `listing_confirmed`.
+- POST ticket → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Nessus and Web Scanning": scanner comparison; ticket template; 3-question quiz.
 **Instructor key:** Nikto reports `/exports/` directory listing; ZAP baseline corroborates; manual GET shows filenames. Fix: disable autoindex, move files out of web root, retest with 404 check.
@@ -198,7 +237,10 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/findings`, `/assets`).
 **Tasks:** (1) Read findings and assets; (2) Sort by CVSS then show why raw sort is wrong; (3) Rank by risk with business context and KEV; (4) Write a one-line justification per top two and an exception for the rest.
 **Hints:** (5m) Read all fields first; (25m) A KEV on an internet-facing host outranks a higher CVSS inside; (45m) Your output needs an owner and a date.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/findings` returns four findings; Python validates ranking names KEV public-facing first → `priority_ok`; POST ranking + rationale → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/findings` → expect four findings.
+- Python validates ranking names KEV public-facing first → expect `priority_ok`.
+- POST ranking + rationale → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Risk Scoring and Prioritisation": CVSS/EPSS/KEV comparison table; decision memo; 3-question quiz.
 **Instructor key:** Finding `CVE-2026-0001` (CVSS 7.7, KEV yes, public admin UI) outranks internal medium; justify by exploit availability and exposure.
@@ -214,7 +256,12 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/patch/host`, `/patch/apply`, `/patch/verify`, `/patch/regression`).
 **Tasks:** (1) Record pre-patch finding; (2) Apply simulated patch via documented endpoint; (3) Run verification and regression; (4) Write evidence and rollback plan.
 **Hints:** (5m) Capture the before state; (25m) A closed port can mean patched or broken — check the service; (50m) Regression must test the business function.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/patch/host` returns version; POST apply → `patched`; `/patch/verify` returns `closed`; `/patch/regression` returns `pass`; POST evidence → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/patch/host` → expect version.
+- POST apply → expect `patched`.
+- `/patch/verify` → expect `closed`.
+- `/patch/regression` → expect `pass`.
+- POST evidence → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Patch Validation": change record; verification checklist; 3-question quiz.
 **Instructor key:** Old version `2.1.0` → `2.1.1`; verify service health + regression pass; rollback snapshot available.
@@ -230,7 +277,10 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/exceptions`, `/exceptions/{id}/decide`, `/legacy/instruments`).
 **Tasks:** (1) Read both exception requests; (2) Approve the valid one and reject the deficient one with reason; (3) Define expiry, review date, and compensating control; (4) State what happens at expiry.
 **Hints:** (5m) Every required field is in the policy; (20m) "No budget" is not a compensating control; (40m) An exception without expiry is a permanent vulnerability.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/exceptions` returns two requests; Python validates decision includes owner/expiry/control → `exception_ok`; POST decision → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/exceptions` → expect two requests.
+- Python validates decision includes owner/expiry/control → expect `exception_ok`.
+- POST decision → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Exceptions and Remediation": exception form; acceptance criteria; 3-question quiz.
 **Instructor key:** Request A approved with expiry 90 days, owner, network ACL compensating control; request B rejected (no expiry/control). At expiry it returns to remediation backlog automatically.
@@ -246,7 +296,11 @@ scanner is used.
 **Environment:** `vm-sim:8080` (`/lynis/before`, `/lynis/apply`, `/lynis/after`); `host-sim` config model only, no real host SSH.
 **Tasks:** (1) Identify the top three findings driving the index; (2) Apply the allowed hardening changes; (3) Rerun audit and compare; (4) Explain one change that could break operations.
 **Hints:** (5m) Sort findings by warning severity; (25m) SSH root login and password auth are top fixes; (50m) A hardening change without a rollback plan is risky.
-**Test steps:** `curl -fsS http://{target.vm_sim}:8080/lynis/before` returns index; POST apply returns `applied`; `/lynis/after` index > before → `improved`; POST evidence → accepted.
+**Test steps:**
+- `curl -fsS http://{target.vm_sim}:8080/lynis/before` → expect index.
+- POST apply → expect `applied`.
+- `/lynis/after` index > before → expect `improved`.
+- POST evidence → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Host Hardening with Lynis": audit finding-to-fix table; change safety; 3-question quiz.
 **Instructor key:** Before index 62; fixes: `PermitRootLogin no`, `PasswordAuthentication no` with key access tested, chmod 755 web root. After index ≥ 80; rollback = snapshot/console access.
@@ -262,7 +316,10 @@ scanner is used.
 **Environment:** `vm-sim:8080` serves combined endpoints from the track labs.
 **Tasks:** (1) Reconcile inventory and scope; (2) Prioritise findings; (3) Patch one, exception one, harden one; (4) Produce an executive summary plus technical evidence appendix; (5) State residual risk.
 **Hints:** (15m) Do not start with the scanner; start with inventory; (45m) Every remediation has a verification step; (80m) The executive summary must be readable without the appendix.
-**Test steps:** Python fetches all evidence endpoints → `sources_ok`; validates report contains inventory, priority, patch, exception, retest, residual risk → `report_complete`; POST digest → accepted.
+**Test steps:**
+- Python fetches all evidence endpoints → expect `sources_ok`.
+- validates report contains inventory, priority, patch, exception, retest, residual risk → expect `report_complete`.
+- POST digest → expect accepted.
 **Evidence / assessment:** `analyst_finding_required: true`; evidence `inventory_or_scan`, `risk_decision`, `remediation_ticket`. Report questions: what asset and finding support the decision, how was it prioritised, and how was remediation verified?
 **Workbook / quiz:** "Vulnerability Management Capstone": report template; decision log; 5-question concept check.
 **Instructor key:** Owner-ready report with one patched CVE and regression pass, one time-boxed exception, one hardened host, and residual risk statement; grading rubric weights evidence 40%, prioritisation 25%, remediation 20%, communication 15%.
