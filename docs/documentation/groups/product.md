@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-72 document(s) in this group.
+73 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -80,6 +80,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Internal network map](../../_project_overview/NETWORK-MAP.md) | `reference` | internal | unreviewed |  | unset |
 | [Project overview pack](../../_project_overview/README.md) | `reference` | internal | unreviewed |  | unset |
 | [Software metadata and versions](../../_project_overview/SOFTWARE-METADATA.md) | `reference` | internal | unreviewed |  | unset |
+| [OpenMetadata export](../../_project_overview/openmetadata/README.md) | `reference` | internal | unreviewed |  | unset |
 | [Accessibility test report](../../accessibility-test/report-template.md) | `reference` | internal | unreviewed |  | unset |
 | [OCR Lite Quickstart](../../lite/QUICKSTART.md) | `reference` | internal | unreviewed |  | unset |
 | [OCR-Lite Solo Operator Guide](../../lite/SOLO_OPERATOR_GUIDE.md) | `reference` | internal | unreviewed |  | unset |

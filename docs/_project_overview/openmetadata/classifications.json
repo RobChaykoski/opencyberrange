@@ -1,0 +1,554 @@
+{
+  "schema_version": "1.0",
+  "classifications": [
+    {
+      "name": "Classification",
+      "description": "Data handling classification used by the metadata policy-context contract.",
+      "mutuallyExclusive": true,
+      "tags": [
+        {
+          "name": "Public",
+          "description": "Reviewed content safe for public release."
+        },
+        {
+          "name": "Internal",
+          "description": "Internal teaching or platform content; not a secret."
+        },
+        {
+          "name": "Confidential",
+          "description": "Restricted business, assessment, or personal context."
+        },
+        {
+          "name": "Restricted",
+          "description": "Answer keys, secrets, or restricted operational data."
+        }
+      ]
+    },
+    {
+      "name": "ContentFlags",
+      "description": "Sensitivity and handling flags. Booleans in policy-context are authoritative.",
+      "mutuallyExclusive": false,
+      "tags": [
+        {
+          "name": "ContainsPII",
+          "description": "Contains or describes personal information."
+        },
+        {
+          "name": "AssessmentAnswerKey",
+          "description": "Contains flags or expected assessment answers."
+        },
+        {
+          "name": "ContainsInfrastructureMetadata",
+          "description": "Contains hostnames, addresses, ports, or topology."
+        },
+        {
+          "name": "ContainsSecrets",
+          "description": "Contains credentials, tokens, or private keys."
+        },
+        {
+          "name": "TrainingData",
+          "description": "Synthetic teaching data, not production learner records."
+        },
+        {
+          "name": "PublicationSafe",
+          "description": "Reviewed and redacted for publication."
+        }
+      ]
+    },
+    {
+      "name": "ReviewStatus",
+      "description": "Human or automated review state.",
+      "mutuallyExclusive": true,
+      "tags": [
+        {
+          "name": "Reviewed",
+          "description": "Reviewed by a human owner."
+        },
+        {
+          "name": "PendingReview",
+          "description": "Awaiting human review or SME attestation."
+        },
+        {
+          "name": "BaselineDerived",
+          "description": "Derived baseline contract awaiting SME review."
+        },
+        {
+          "name": "Provisional",
+          "description": "Provisional mapping; use as context, not evidence."
+        },
+        {
+          "name": "ReviewedOptOut",
+          "description": "Reviewed evidence-notebook opt-out."
+        }
+      ]
+    },
+    {
+      "name": "EvidencePolicy",
+      "description": "Evidence-notebook classification for a lab.",
+      "mutuallyExclusive": true,
+      "tags": [
+        {
+          "name": "NotebookRequired",
+          "description": "Analyst evidence notebook is required."
+        },
+        {
+          "name": "ReviewedOptOut",
+          "description": "Reviewed opt-out recorded with a reason."
+        }
+      ]
+    },
+    {
+      "name": "FlagPosture",
+      "description": "Flag rotation posture. Values are never exported.",
+      "mutuallyExclusive": true,
+      "tags": [
+        {
+          "name": "SessionRotated",
+          "description": "Per-session rotation is sound and effective."
+        },
+        {
+          "name": "Static",
+          "description": "Static lab flag; track for Release 6 rotation."
+        },
+        {
+          "name": "RotationContractUnsound",
+          "description": "Known baseline exception; runtime falls back to static."
+        }
+      ]
+    },
+    {
+      "name": "Framework",
+      "description": "Selective curriculum framework alignment.",
+      "mutuallyExclusive": false,
+      "tags": [
+        {
+          "name": "NICE",
+          "description": "NICE Workforce Framework for Cybersecurity"
+        },
+        {
+          "name": "NIST_CSF",
+          "description": "NIST Cybersecurity Framework 2.0"
+        },
+        {
+          "name": "NIST_SSDF",
+          "description": "NIST Secure Software Development Framework"
+        },
+        {
+          "name": "CWE",
+          "description": "Common Weakness Enumeration"
+        },
+        {
+          "name": "OWASP_TOP10",
+          "description": "OWASP Top 10"
+        },
+        {
+          "name": "OWASP_ASVS",
+          "description": "OWASP Application Security Verification Standard"
+        },
+        {
+          "name": "NIST_AI_RMF",
+          "description": "NIST AI Risk Management Framework"
+        },
+        {
+          "name": "OWASP_LLM",
+          "description": "OWASP Top 10 for LLM Applications"
+        },
+        {
+          "name": "MITRE_ATTACK",
+          "description": "MITRE ATT&CK"
+        },
+        {
+          "name": "MITRE_ATLAS",
+          "description": "MITRE ATLAS"
+        },
+        {
+          "name": "NIST_800_82",
+          "description": "NIST SP 800-82 Rev. 3"
+        },
+        {
+          "name": "IEC_62443",
+          "description": "IEC 62443"
+        },
+        {
+          "name": "CYCLONEDX",
+          "description": "CycloneDX"
+        },
+        {
+          "name": "SPDX",
+          "description": "SPDX"
+        }
+      ]
+    }
+  ],
+  "customProperties": {
+    "lab": [
+      {
+        "name": "slug",
+        "type": "string",
+        "description": "Stable lab slug."
+      },
+      {
+        "name": "trackSlug",
+        "type": "string",
+        "description": "Curriculum track slug."
+      },
+      {
+        "name": "difficulty",
+        "type": "string",
+        "description": "beginner, intermediate, advanced, or expert."
+      },
+      {
+        "name": "estimatedTimeMinutes",
+        "type": "integer",
+        "description": "Estimated completion time."
+      },
+      {
+        "name": "owner",
+        "type": "string",
+        "description": "Content owner."
+      },
+      {
+        "name": "contentVersion",
+        "type": "string",
+        "description": "Lab metadata content version."
+      },
+      {
+        "name": "reviewStatus",
+        "type": "string",
+        "description": "Lab review status."
+      },
+      {
+        "name": "contractReviewStatus",
+        "type": "string",
+        "description": "Competency contract review status."
+      },
+      {
+        "name": "evidencePolicy",
+        "type": "string",
+        "description": "notebook_required or reviewed_opt_out."
+      },
+      {
+        "name": "flagEffective",
+        "type": "string",
+        "description": "session_rotated, static, or static_fallback."
+      },
+      {
+        "name": "flagRotationMode",
+        "type": "string",
+        "description": "render, topology, env, or none."
+      },
+      {
+        "name": "flagRotationSound",
+        "type": "boolean",
+        "description": "Whether rotation contract is sound."
+      },
+      {
+        "name": "hasManifest",
+        "type": "boolean",
+        "description": "Tester manifest exists."
+      },
+      {
+        "name": "hasContract",
+        "type": "boolean",
+        "description": "Competency contract exists."
+      },
+      {
+        "name": "hasWorkbook",
+        "type": "boolean",
+        "description": "Workbook mapping exists."
+      },
+      {
+        "name": "hasNiceMapping",
+        "type": "boolean",
+        "description": "NICE mapping exists."
+      },
+      {
+        "name": "niceReviewStatus",
+        "type": "string",
+        "description": "provisional or reviewed."
+      },
+      {
+        "name": "analystFindingRequired",
+        "type": "boolean",
+        "description": "Evidence notebook required."
+      },
+      {
+        "name": "hintCount",
+        "type": "integer",
+        "description": "Number of staged hints."
+      },
+      {
+        "name": "controlCount",
+        "type": "integer",
+        "description": "Mapped OpenGRC controls."
+      },
+      {
+        "name": "competencyIds",
+        "type": "string",
+        "description": "JSON list of competency IDs and weights."
+      },
+      {
+        "name": "frameworks",
+        "type": "string",
+        "description": "JSON list of framework IDs."
+      },
+      {
+        "name": "mitreAttack",
+        "type": "string",
+        "description": "JSON list of ATT&CK mappings."
+      },
+      {
+        "name": "tools",
+        "type": "string",
+        "description": "JSON list of tools if declared."
+      },
+      {
+        "name": "prerequisites",
+        "type": "string",
+        "description": "JSON list of prerequisite slugs."
+      },
+      {
+        "name": "controls",
+        "type": "string",
+        "description": "JSON list of OpenGRC control IDs."
+      }
+    ],
+    "workbook": [
+      {
+        "name": "labSlug",
+        "type": "string",
+        "description": "Lab slug."
+      },
+      {
+        "name": "trackSlug",
+        "type": "string",
+        "description": "Track slug."
+      },
+      {
+        "name": "path",
+        "type": "string",
+        "description": "Wiki workbook path."
+      },
+      {
+        "name": "chapterId",
+        "type": "string",
+        "description": "Curriculum chapter ID."
+      },
+      {
+        "name": "directoryExists",
+        "type": "boolean",
+        "description": "Workbook chapter directory exists."
+      }
+    ],
+    "contract": [
+      {
+        "name": "labSlug",
+        "type": "string",
+        "description": "Lab slug."
+      },
+      {
+        "name": "track",
+        "type": "string",
+        "description": "Track display name."
+      },
+      {
+        "name": "reviewStatus",
+        "type": "string",
+        "description": "Contract review status."
+      },
+      {
+        "name": "reviewedAt",
+        "type": "string",
+        "description": "Review date."
+      },
+      {
+        "name": "contentVersion",
+        "type": "string",
+        "description": "Contract content version."
+      },
+      {
+        "name": "competencyIds",
+        "type": "string",
+        "description": "JSON competency weights."
+      },
+      {
+        "name": "evidence",
+        "type": "string",
+        "description": "JSON evidence model."
+      },
+      {
+        "name": "assessmentReliability",
+        "type": "string",
+        "description": "JSON reliability metadata."
+      },
+      {
+        "name": "prohibitedCollection",
+        "type": "string",
+        "description": "JSON prohibited collection list."
+      },
+      {
+        "name": "flagRequired",
+        "type": "boolean",
+        "description": "Whether a flag is required."
+      },
+      {
+        "name": "testStepsCount",
+        "type": "integer",
+        "description": "Contract test step count."
+      },
+      {
+        "name": "assessmentCriteriaCount",
+        "type": "integer",
+        "description": "Assessment criteria count."
+      }
+    ],
+    "quiz_pathway": [
+      {
+        "name": "pathwayId",
+        "type": "string",
+        "description": "Pathway slug."
+      },
+      {
+        "name": "code",
+        "type": "string",
+        "description": "Certification code."
+      },
+      {
+        "name": "questionCount",
+        "type": "integer",
+        "description": "Questions in the bank."
+      },
+      {
+        "name": "tracks",
+        "type": "string",
+        "description": "JSON track list."
+      },
+      {
+        "name": "domains",
+        "type": "string",
+        "description": "JSON domain weights."
+      },
+      {
+        "name": "careers",
+        "type": "string",
+        "description": "JSON career list."
+      },
+      {
+        "name": "competencies",
+        "type": "string",
+        "description": "JSON competency list."
+      }
+    ],
+    "data_dictionary_field": [
+      {
+        "name": "section",
+        "type": "string",
+        "description": "Data dictionary section."
+      },
+      {
+        "name": "field",
+        "type": "string",
+        "description": "table.column or derived metric."
+      },
+      {
+        "name": "table",
+        "type": "string",
+        "description": "Table or derived namespace."
+      },
+      {
+        "name": "authority",
+        "type": "string",
+        "description": "Processing authority."
+      },
+      {
+        "name": "retention",
+        "type": "string",
+        "description": "Retention rule."
+      },
+      {
+        "name": "access",
+        "type": "string",
+        "description": "Who can view the field."
+      },
+      {
+        "name": "exports",
+        "type": "string",
+        "description": "Exports that can include the field."
+      },
+      {
+        "name": "onDeletion",
+        "type": "string",
+        "description": "Deletion outcome."
+      },
+      {
+        "name": "classification",
+        "type": "string",
+        "description": "Derived classification; review before relying on it."
+      },
+      {
+        "name": "containsPii",
+        "type": "boolean",
+        "description": "Derived PII indicator."
+      },
+      {
+        "name": "containsSecrets",
+        "type": "boolean",
+        "description": "Derived secret indicator."
+      },
+      {
+        "name": "publicationSafe",
+        "type": "boolean",
+        "description": "Derived publication-safe indicator."
+      }
+    ],
+    "achievement": [
+      {
+        "name": "key",
+        "type": "string",
+        "description": "Achievement key."
+      },
+      {
+        "name": "tier",
+        "type": "string",
+        "description": "Achievement tier."
+      },
+      {
+        "name": "category",
+        "type": "string",
+        "description": "Achievement category."
+      },
+      {
+        "name": "status",
+        "type": "string",
+        "description": "Achievement status."
+      },
+      {
+        "name": "rule",
+        "type": "string",
+        "description": "Achievement rule."
+      }
+    ],
+    "control": [
+      {
+        "name": "id",
+        "type": "string",
+        "description": "OpenGRC control id."
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Control name."
+      },
+      {
+        "name": "goal",
+        "type": "string",
+        "description": "Control goal."
+      },
+      {
+        "name": "labCount",
+        "type": "integer",
+        "description": "Number of mapped labs."
+      }
+    ]
+  }
+}

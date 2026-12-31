@@ -16,6 +16,7 @@ reading the whole repository.
 | [DATA-DICTIONARY.md](DATA-DICTIONARY.md) | The data dictionary copy for this pack |
 | [API-CAPABILITIES.md](API-CAPABILITIES.md) | Human-readable OpenAPI capability inventory grouped by tag |
 | [openapi.json](openapi.json) | The live OpenAPI 3.1 contract exported from FastAPI |
+| [openmetadata/README.md](openmetadata/README.md) | OpenMetadata-ready metadata bundle: labs, curriculum, assessments, controls, data dictionary, relations, and policy context |
 
 ## Source of truth
 
@@ -33,6 +34,13 @@ The API files are generated from the live FastAPI app so they cannot drift:
 ```bash
 python scripts/export-openapi.py
 python scripts/export-openapi.py --check
+```
+
+The OpenMetadata export is generated separately:
+
+```bash
+python scripts/export-openmetadata.py
+python scripts/export-openmetadata.py --check
 ```
 
 `DATA-DICTIONARY.md` is a copy of the reviewed data dictionary. When the source

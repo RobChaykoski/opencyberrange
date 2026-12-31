@@ -26,6 +26,15 @@ curl -s http://127.0.0.1:8090/health
 Fixture metadata is in `fixtures/metadata.json`. Set `METADATA_MODE=http` and
 `METADATA_LOOKUP_URL` to use the normalized OpenMetadata adapter endpoint.
 
+For a complete local policy view, generate the OpenMetadata export and mount
+`docs/_project_overview/openmetadata/policy-context.json` as `METADATA_FILE`:
+
+```bash
+python scripts/export-openmetadata.py
+METADATA_FILE=$PWD/docs/_project_overview/openmetadata/policy-context.json \
+  CONTEXT_SERVICE_TOKEN=dev-context-token docker compose up --build
+```
+
 ## Decision example
 
 ```bash

@@ -32,6 +32,19 @@ OPA never calls OpenMetadata. The context service builds one input document,
 calls OPA, and returns the decision plus the policy version and metadata
 snapshot hash.
 
+## OpenMetadata export bundle
+
+`python scripts/export-openmetadata.py` generates the publication-safe
+OpenMetadata export under `docs/_project_overview/openmetadata/`. It contains
+lab assets, curriculum and assessment metadata, OpenGRC control mappings, the
+data dictionary, lineage relations, classification/tag definitions, and a
+complete `policy-context.json` keyed by `resourceId`. The policy-context file
+matches the `ResourceMetadata` contract below and can be mounted as
+`METADATA_FILE` for local context-service use or consumed by the normalized
+OpenMetadata lookup adapter. Flag values, question-bank answers, learner data,
+and secrets are never exported; flag posture is represented only by metadata
+(`session_rotated`, `static`, or `static_fallback`).
+
 ## Metadata contract
 
 A resource must carry these fields before it can receive a policy decision:

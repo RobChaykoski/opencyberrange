@@ -1,0 +1,466 @@
+{
+  "bundle": "SWOCTS Cyber Range OpenMetadata export",
+  "schema_version": "1.0",
+  "generator": "scripts/export-openmetadata.py",
+  "product": {
+    "name": "SWOCTS Cyber Range",
+    "release": "5.65.102",
+    "releaseDate": "2026-12-28",
+    "platformVersion": "5.65.102",
+    "edition": "Community / Academic",
+    "license": "PolyForm Noncommercial License 1.0.0"
+  },
+  "privacy": {
+    "answerKeysExported": false,
+    "learnerRecordsExported": false,
+    "secretsExported": false,
+    "note": "Flag values, question-bank answers, learner records, and real infrastructure details are intentionally excluded. Policy-context rows record sensitivity flags so consumers can enforce access."
+  },
+  "counts": {
+    "labs": 312,
+    "tracks": 20,
+    "workbooks": 301,
+    "competencyContracts": 312,
+    "competencyContractStatus": {
+      "baseline_derived": 82,
+      "reviewed": 230
+    },
+    "competencyDomains": 16,
+    "competencies": 246,
+    "learningCompetencies": 11,
+    "frameworks": 14,
+    "frameworkUsage": {
+      "CWE": 36,
+      "IEC_62443": 6,
+      "MITRE_ATLAS": 11,
+      "MITRE_ATTACK": 114,
+      "NICE": 244,
+      "NIST_800_82": 6,
+      "NIST_AI_RMF": 5,
+      "NIST_CSF": 100,
+      "NIST_SSDF": 4,
+      "OWASP_ASVS": 41,
+      "OWASP_LLM": 14,
+      "OWASP_TOP10": 43
+    },
+    "achievements": 49,
+    "badges": 102,
+    "quizPathways": 11,
+    "quizQuestions": 188,
+    "rubrics": 5,
+    "niceTerms": 348,
+    "controls": 10,
+    "controlLabMappings": 30,
+    "controlUsage": {
+      "SMALLBIZ-01": 3,
+      "SMALLBIZ-02": 3,
+      "SMALLBIZ-03": 4,
+      "SMALLBIZ-04": 3,
+      "SMALLBIZ-05": 1,
+      "SMALLBIZ-06": 4,
+      "SMALLBIZ-07": 3,
+      "SMALLBIZ-08": 2,
+      "SMALLBIZ-09": 3,
+      "SMALLBIZ-10": 4
+    },
+    "evidencePolicy": {
+      "notebook_required": 140,
+      "reviewed_opt_out": 172
+    },
+    "flagPosture": {
+      "session_rotated": 220,
+      "static": 74,
+      "static_fallback": 18
+    },
+    "difficulty": {
+      "advanced": 43,
+      "beginner": 112,
+      "expert": 1,
+      "intermediate": 156
+    },
+    "category": {
+      "ai": 15,
+      "assessment": 19,
+      "authentication": 20,
+      "credential-attacks": 21,
+      "crypto": 4,
+      "enumeration": 32,
+      "exploitation": 8,
+      "forensics": 31,
+      "general": 15,
+      "network": 26,
+      "network-analysis": 17,
+      "osint": 10,
+      "ot": 6,
+      "post-exploitation": 11,
+      "privilege-escalation": 8,
+      "reconnaissance": 14,
+      "space": 10,
+      "web": 45
+    },
+    "dataDictionaryFields": 586,
+    "dataDictionaryTables": 128,
+    "relations": 8489,
+    "policyContextResources": 1468,
+    "byTrack": [
+      {
+        "slug": "ai",
+        "displayName": "AI",
+        "labs": 15,
+        "workbookMappedLabs": 15,
+        "contractsReviewed": 5,
+        "contractsPending": 10,
+        "notebookRequired": 11,
+        "reviewedOptOut": 4,
+        "sessionRotated": 15,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "beginning-cybersecurity",
+        "displayName": "Beginning Cybersecurity",
+        "labs": 18,
+        "workbookMappedLabs": 18,
+        "contractsReviewed": 18,
+        "contractsPending": 0,
+        "notebookRequired": 14,
+        "reviewedOptOut": 4,
+        "sessionRotated": 18,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "cyber-physical",
+        "displayName": "Cyber-Physical",
+        "labs": 3,
+        "workbookMappedLabs": 3,
+        "contractsReviewed": 0,
+        "contractsPending": 3,
+        "notebookRequired": 3,
+        "reviewedOptOut": 0,
+        "sessionRotated": 3,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "detection",
+        "displayName": "Detection",
+        "labs": 7,
+        "workbookMappedLabs": 7,
+        "contractsReviewed": 0,
+        "contractsPending": 7,
+        "notebookRequired": 7,
+        "reviewedOptOut": 0,
+        "sessionRotated": 7,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "forensics",
+        "displayName": "Forensics",
+        "labs": 5,
+        "workbookMappedLabs": 5,
+        "contractsReviewed": 5,
+        "contractsPending": 0,
+        "notebookRequired": 5,
+        "reviewedOptOut": 0,
+        "sessionRotated": 4,
+        "effectiveStatic": 1
+      },
+      {
+        "slug": "identity",
+        "displayName": "Identity",
+        "labs": 14,
+        "workbookMappedLabs": 14,
+        "contractsReviewed": 6,
+        "contractsPending": 8,
+        "notebookRequired": 14,
+        "reviewedOptOut": 0,
+        "sessionRotated": 14,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "linux",
+        "displayName": "Linux",
+        "labs": 37,
+        "workbookMappedLabs": 30,
+        "contractsReviewed": 37,
+        "contractsPending": 0,
+        "notebookRequired": 0,
+        "reviewedOptOut": 37,
+        "sessionRotated": 8,
+        "effectiveStatic": 29
+      },
+      {
+        "slug": "malware",
+        "displayName": "Malware",
+        "labs": 10,
+        "workbookMappedLabs": 10,
+        "contractsReviewed": 10,
+        "contractsPending": 0,
+        "notebookRequired": 0,
+        "reviewedOptOut": 10,
+        "sessionRotated": 2,
+        "effectiveStatic": 8
+      },
+      {
+        "slug": "metasploit",
+        "displayName": "Metasploit",
+        "labs": 8,
+        "workbookMappedLabs": 8,
+        "contractsReviewed": 8,
+        "contractsPending": 0,
+        "notebookRequired": 8,
+        "reviewedOptOut": 0,
+        "sessionRotated": 8,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "network",
+        "displayName": "Network",
+        "labs": 26,
+        "workbookMappedLabs": 25,
+        "contractsReviewed": 23,
+        "contractsPending": 3,
+        "notebookRequired": 4,
+        "reviewedOptOut": 22,
+        "sessionRotated": 11,
+        "effectiveStatic": 15
+      },
+      {
+        "slug": "network-engineering",
+        "displayName": "Network Engineering",
+        "labs": 9,
+        "workbookMappedLabs": 9,
+        "contractsReviewed": 0,
+        "contractsPending": 9,
+        "notebookRequired": 9,
+        "reviewedOptOut": 0,
+        "sessionRotated": 9,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "osint",
+        "displayName": "OSINT",
+        "labs": 10,
+        "workbookMappedLabs": 10,
+        "contractsReviewed": 10,
+        "contractsPending": 0,
+        "notebookRequired": 8,
+        "reviewedOptOut": 2,
+        "sessionRotated": 9,
+        "effectiveStatic": 1
+      },
+      {
+        "slug": "ot",
+        "displayName": "OT",
+        "labs": 5,
+        "workbookMappedLabs": 4,
+        "contractsReviewed": 5,
+        "contractsPending": 0,
+        "notebookRequired": 2,
+        "reviewedOptOut": 3,
+        "sessionRotated": 4,
+        "effectiveStatic": 1
+      },
+      {
+        "slug": "platform-engineering",
+        "displayName": "Platform Engineering",
+        "labs": 9,
+        "workbookMappedLabs": 9,
+        "contractsReviewed": 0,
+        "contractsPending": 9,
+        "notebookRequired": 9,
+        "reviewedOptOut": 0,
+        "sessionRotated": 9,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "security-operations",
+        "displayName": "Security Operations",
+        "labs": 8,
+        "workbookMappedLabs": 8,
+        "contractsReviewed": 0,
+        "contractsPending": 8,
+        "notebookRequired": 8,
+        "reviewedOptOut": 0,
+        "sessionRotated": 8,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "software-security",
+        "displayName": "Software Security",
+        "labs": 6,
+        "workbookMappedLabs": 6,
+        "contractsReviewed": 6,
+        "contractsPending": 0,
+        "notebookRequired": 6,
+        "reviewedOptOut": 0,
+        "sessionRotated": 6,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "space",
+        "displayName": "Space",
+        "labs": 8,
+        "workbookMappedLabs": 8,
+        "contractsReviewed": 1,
+        "contractsPending": 7,
+        "notebookRequired": 8,
+        "reviewedOptOut": 0,
+        "sessionRotated": 8,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "vulnerability-management",
+        "displayName": "Vulnerability Management",
+        "labs": 8,
+        "workbookMappedLabs": 8,
+        "contractsReviewed": 0,
+        "contractsPending": 8,
+        "notebookRequired": 8,
+        "reviewedOptOut": 0,
+        "sessionRotated": 8,
+        "effectiveStatic": 0
+      },
+      {
+        "slug": "web",
+        "displayName": "Web",
+        "labs": 41,
+        "workbookMappedLabs": 41,
+        "contractsReviewed": 31,
+        "contractsPending": 10,
+        "notebookRequired": 15,
+        "reviewedOptOut": 26,
+        "sessionRotated": 31,
+        "effectiveStatic": 10
+      },
+      {
+        "slug": "windows",
+        "displayName": "Windows",
+        "labs": 65,
+        "workbookMappedLabs": 63,
+        "contractsReviewed": 65,
+        "contractsPending": 0,
+        "notebookRequired": 1,
+        "reviewedOptOut": 64,
+        "sessionRotated": 38,
+        "effectiveStatic": 27
+      }
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "versions.yaml",
+      "sha256": "ac55d72faacbaf9b7b70f7c42e81a0fb6545bc9a3d0b30cbea5309be48b5811b"
+    },
+    {
+      "path": "curriculum-manifest.yaml",
+      "sha256": "515068c6dad7459037d5c38f330cc53909f9a7fbe4acc365ff09979765fb2735"
+    },
+    {
+      "path": "curriculum-frameworks.yaml",
+      "sha256": "f9ee5b46f03fe8edbbc945555518f95e7da6c2b31fe39e2a37fc4dc5f651189b"
+    },
+    {
+      "path": "platform/backend/app/data/competency-contracts.yaml",
+      "sha256": "43efa45235b78f77a436c07f02f6b215b8d990047001e8c8307a3d6ddf1f7552"
+    },
+    {
+      "path": "platform/backend/app/data/competency-taxonomy.yaml",
+      "sha256": "7c2d95d9d7394799c9802667d67affe7530d07baa1e793a17ca25782d71ebd69"
+    },
+    {
+      "path": "platform/backend/app/data/lab-outcomes.yaml",
+      "sha256": "7211818215b1c532eebbb6fb94b3ded768addc3f3e4d86e455e88bfd638bf0f7"
+    },
+    {
+      "path": "platform/backend/app/data/evidence-notebook-opt-outs.yaml",
+      "sha256": "7368bb91bc5e53f2898108549b212d3f97b0b73bfbbeefd1aa1a3da97f4ff9b2"
+    },
+    {
+      "path": "platform/backend/app/data/nice/lab-mappings.yaml",
+      "sha256": "58c37abb4ca12133f8a0ebc61dc6fee8a3288c1cd5ebf181ec34fe56b230eb80"
+    },
+    {
+      "path": "platform/backend/app/data/nice/nice-v2.2.0.json.gz",
+      "sha256": "462e45859d788197344f6321e9995a2c2e16508e7aa41f03ad26d262b388b41f"
+    },
+    {
+      "path": "platform/backend/app/data/achievements.yaml",
+      "sha256": "a25d9498fece612844e27796ee0f65bead360329e3530e6f4fece5a8e48e6a82"
+    },
+    {
+      "path": "platform/backend/app/data/badge-competencies.yaml",
+      "sha256": "bdabf10dc8c689029a10e8176a1cb917d770420dfc942bde788430fdcf51c58b"
+    },
+    {
+      "path": "platform/backend/app/data/certification-question-banks.yaml",
+      "sha256": "64c2179a2d336a164a70ff5ccb0ba383fc8742415d95c3c73046886ad6e16d00"
+    },
+    {
+      "path": "platform/backend/app/data/opengrc-control-map.yaml",
+      "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
+    },
+    {
+      "path": "docs/DATA-DICTIONARY.md",
+      "sha256": "38e6ba8295cac13dc51722a7dce0c3a492163b50b82e5c256fc3908cc871a401"
+    },
+    {
+      "path": "docs/flag-rotation-baseline.txt",
+      "sha256": "3ff7abe1dcc5795cc87e94a03d69bd35a668e2c582f6684b39002d1e9c04a62d"
+    },
+    {
+      "path": "services/context-service/fixtures/metadata.json",
+      "sha256": "cf1b4bd76fa2f29377d716800c4619ada1056bc3820b65561e92ccb82c630fce"
+    }
+  ],
+  "files": {
+    "classifications.json": {
+      "sha256": "fe33f7611ea14351070a7dfc46397300c7407cc86b4dfd71a28f6779b65866ee",
+      "bytes": 14154,
+      "records": null
+    },
+    "glossary.json": {
+      "sha256": "fd7fab642de3764dc567d49b07698fbe855355462f4689e12c5903c48e8a22b1",
+      "bytes": 259351,
+      "records": null
+    },
+    "curriculum.json": {
+      "sha256": "24bbb7b7241dd12aa1239b6bd8cb4fcb36c4736d0fb979481b0b842571ff0e78",
+      "bytes": 434100,
+      "records": null
+    },
+    "labs.json": {
+      "sha256": "4069b1e4037d75aa9e10ff47d0d44b4ace113b1e4668d3dd9c1e377bc252f9c1",
+      "bytes": 3040013,
+      "records": null
+    },
+    "assessments.json": {
+      "sha256": "f64c07e0ab1cd4ebf1b7fa0e0a907798b4e5f0ed2a4b275e98e3f676c11da595",
+      "bytes": 1184735,
+      "records": null
+    },
+    "controls.json": {
+      "sha256": "bcdd82a1f36f3aae711b4dadeeda8b15aa87b3448b29ba95b7249db05c9a7b7b",
+      "bytes": 4525,
+      "records": null
+    },
+    "data-dictionary.json": {
+      "sha256": "ae8d3a36cc5950717860e5c6e136efc330cf9baa842aefb287eecdb327a1ac69",
+      "bytes": 778291,
+      "records": null
+    },
+    "policy-context.json": {
+      "sha256": "92c2f8cb5004fef40b005f79a08a4856c1cd8e632e0f3691828ceffc85cc7b92",
+      "bytes": 814553,
+      "records": null
+    },
+    "relations.json": {
+      "sha256": "e8d17986aff348f7b9ccfcec4c88c523777f1bc64002a60972e6a6e8255ef425",
+      "bytes": 1474048,
+      "records": null
+    },
+    "summary.json": {
+      "sha256": "e5a0ca4a6aeda24f81ec19fd3042359ff23ebd9e9b2c355687b380c80ee875d2",
+      "bytes": 7752,
+      "records": null
+    }
+  }
+}
