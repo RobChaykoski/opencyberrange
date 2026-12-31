@@ -9,6 +9,7 @@ from fastapi import APIRouter, Depends, Form, HTTPException, Request
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.auth import get_current_active_user, get_current_admin_user
 from app.config import settings
@@ -484,7 +485,7 @@ def tool_jwks(
     return lti_service.tool_jwks(platforms)
 
 
-async def _lti_login(db: Session, params: dict[str, str]):
+def _lti_login(db: Session, params: dict[str, str]):
     """Shared OIDC third-party initiated login handling."""
     iss = str(params.get("iss") or "").strip()
     client_id = str(params.get("client_id") or "").strip()
@@ -526,12 +527,12 @@ async def _lti_login(db: Session, params: dict[str, str]):
 
 @router.get("/login", operation_id="lti_login_get")
 @limiter.limit("30/minute")
-async def lti_login_get(
+def lti_login_get(
     request: Request,
     db: Session = Depends(get_db),
 ):
     """OIDC third-party initiated login from the LMS (GET)."""
-    return await _lti_login(db, dict(request.query_params))
+    return _lti_login(db, dict(request.query_params))
 
 
 @router.post("/login", operation_id="lti_login_post")
@@ -544,7 +545,7 @@ async def lti_login_post(
     params = dict(request.query_params)
     form = await request.form()
     params.update({key: str(value) for key, value in form.items()})
-    return await _lti_login(db, params)
+    return await run_in_threadpool(_lti_login, db, params)
 
 
 @router.get("/deep-link/{session_token}")

@@ -952,7 +952,7 @@
       "sha256": "d0fdde71ce4c2a69e93b4378cb8b3ddf6eb6575ae3c1681a87875cdf3dbdd72a"
     },
     "platform/backend/app/routers/analytics.py": {
-      "sha256": "aeca6765bcbf25f224dae3ac8507679ff527e19f8733754accdde17c667bcd2a"
+      "sha256": "0c106390680ebee5cca7edfda0323d129a672bdbc6d4f5b5985b8d2a8111653e"
     },
     "platform/backend/app/routers/archive.py": {
       "sha256": "077bc097bd970693073f126258a38e5804733647552056c59762beb27ca2d71a"
@@ -1027,13 +1027,13 @@
       "sha256": "fdad21e30bb3b684328d9c23d0e5adaff22a0f84d7e6eaca23e127461f4144d8"
     },
     "platform/backend/app/routers/labs.py": {
-      "sha256": "8eb5d8e40b99e911af6ab03a742886982ce1af779580d0c524dcde2784862a10"
+      "sha256": "6bb9744f0e743ef5d82c8fcf18ea08f64d510116dab59e4b6170fc5ad8f5b5ae"
     },
     "platform/backend/app/routers/learning_opportunities.py": {
       "sha256": "e68aa2a9890a9fc2e53785f1a8853892ad206c91abe453ef005a9ac515cb02bc"
     },
     "platform/backend/app/routers/lti.py": {
-      "sha256": "3fefc922d6f2d95b609d6680346adabf2c14fa27b54ecd9d97aadb3e16033365"
+      "sha256": "4e6b84391c8e31872c62bdc5a04689129c1c9f7ebe7f1260495216e2ac7a2cc6"
     },
     "platform/backend/app/routers/modules.py": {
       "sha256": "5dfb81ab0c4f9821cdecd10bfae428777cf006c3953c094c48a1b1d6c4a81cbb"

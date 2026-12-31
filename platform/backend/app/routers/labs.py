@@ -1110,7 +1110,7 @@ def vpn_is_enabled(db: Session) -> bool:
 
 
 @router.get("/vpn-config", response_class=PlainTextResponse)
-async def get_vpn_config(
+def get_vpn_config(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1267,7 +1267,7 @@ async def get_vpn_config(
 
 
 @router.get("/vpn-config/qr")
-async def get_vpn_config_qr(
+def get_vpn_config_qr(
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_active_user),
@@ -1281,7 +1281,7 @@ async def get_vpn_config_qr(
     import io
     import qrcode
 
-    config_content = await get_vpn_config(request, db, current_user)
+    config_content = get_vpn_config(request, db, current_user)
     qr = qrcode.QRCode(
         version=None,
         error_correction=qrcode.constants.ERROR_CORRECT_L,

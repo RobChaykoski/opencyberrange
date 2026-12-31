@@ -1163,7 +1163,7 @@ def student_analytics(
 
 
 @router.get("/courses/{course_id}/overview")
-async def course_overview(
+def course_overview(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
@@ -2028,7 +2028,7 @@ async def reports_export_pdf(
 
 
 @router.get("/courses/{course_id}/exercises")
-async def course_exercises(
+def course_exercises(
     course_id: int,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
