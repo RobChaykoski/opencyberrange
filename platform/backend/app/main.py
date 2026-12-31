@@ -675,6 +675,7 @@ async def actor_request_context(request: Request, call_next):
     no actor; the database trigger falls back to ``application_name``.
     """
     request_id = request.headers.get("x-request-id") or uuid.uuid4().hex
+    request.state.request_id = request_id
     set_request_id(request_id)
     from app.security.tenant import begin_request
 

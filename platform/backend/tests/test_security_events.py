@@ -105,6 +105,8 @@ def test_http_coverage_records_denials_and_skips_health(client, db_session):
     )
     assert row is not None
     assert row.status_code == 401
+    assert row.request_id
+    assert row.resource == "/api/admin/security/events"
 
 
 def test_admin_can_query_and_summarize_events(client, db_session):

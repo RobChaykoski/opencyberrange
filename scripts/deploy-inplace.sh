@@ -138,6 +138,11 @@ if [[ "$DRY_RUN" == "0" ]]; then
     else
         chmod -R a+rX "$REPO_DIR/platform/labs" 2>/dev/null || true
     fi
+    # The backend runs as UID 10001 and reads the mounted curriculum files
+    # directly. A restrictive checkout umask (0660) leaves them unreadable by
+    # the container user, which silently disables framework/chapter metadata.
+    chmod a+r "$REPO_DIR"/curriculum-*.yaml 2>/dev/null || true
+    chmod -R a+rX "$REPO_DIR/platform/templates" 2>/dev/null || true
 fi
 
 log "Verifying the supply-chain lock"

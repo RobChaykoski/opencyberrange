@@ -98,7 +98,7 @@
       "space": 10,
       "web": 45
     },
-    "dataDictionaryFields": 586,
+    "dataDictionaryFields": 587,
     "dataDictionaryTables": 128,
     "relations": 8489,
     "policyContextResources": 1468,
@@ -400,7 +400,7 @@
     },
     {
       "path": "docs/DATA-DICTIONARY.md",
-      "sha256": "38e6ba8295cac13dc51722a7dce0c3a492163b50b82e5c256fc3908cc871a401"
+      "sha256": "01933a66e2fb32d1736ea1c45723352c11f0f56172e31bf75d2b80decd84568c"
     },
     {
       "path": "docs/flag-rotation-baseline.txt",
@@ -443,8 +443,8 @@
       "records": null
     },
     "data-dictionary.json": {
-      "sha256": "ae8d3a36cc5950717860e5c6e136efc330cf9baa842aefb287eecdb327a1ac69",
-      "bytes": 778291,
+      "sha256": "92a959c6b366ddeb39941d85c20b658d6fb8ded82adb6d0030ac0d4f30fa7753",
+      "bytes": 779554,
       "records": null
     },
     "policy-context.json": {
@@ -458,7 +458,7 @@
       "records": null
     },
     "summary.json": {
-      "sha256": "e5a0ca4a6aeda24f81ec19fd3042359ff23ebd9e9b2c355687b380c80ee875d2",
+      "sha256": "2116ee21290d6c0d13d62d109d2e6378a4efbb0eb90111051883d53c76e6c08c",
       "bytes": 7752,
       "records": null
     }

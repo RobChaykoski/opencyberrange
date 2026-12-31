@@ -835,7 +835,7 @@
       "sha256": "df207fa0bd94b22daea9a5bd1a83d304b3d671b797d815ab522a584fa9aa0419"
     },
     "platform/backend/app/main.py": {
-      "sha256": "bc2817ce5da14a3e7d1bcb702830428446abe928dc70ab77dd708e70ecdb6d24"
+      "sha256": "369add054c29e26a52c8ba3ecb737130c836e04230d6c9de679ca9a9c39f8f8d"
     },
     "platform/backend/app/models/__init__.py": {
       "sha256": "114d44831c0c4eda5fa50dfd17ae4238e986c2508939f17cb1aaff2a878a75f2"
@@ -1648,7 +1648,7 @@
       "sha256": "4d89fade8976ebcd38d1292a8eb2ea9a861bce72609b2587003dbbe2961d6ed0"
     },
     "platform/backend/app/services/security_events.py": {
-      "sha256": "78a4a12bcb91e1fbdf005fc1991d06a8b6665b3270a57e003e22ffae214d23eb"
+      "sha256": "8bb32fc0f51305f9c2b2a4530fb49003f63dad8e85a63bbba8b0a0a2b793875f"
     },
     "platform/backend/app/services/security_metrics.py": {
       "sha256": "28e8d6f4ca33464539e74ba3e0bffa9e127982c42567f6f2f36042f27d529d20"
@@ -2935,7 +2935,7 @@
       "sha256": "954f26ed113e4b8bc9b2f86f5fd53dba2618a926b8fd832a2d034edda43b4a7e"
     },
     "scripts/deploy-inplace.sh": {
-      "sha256": "c752763d8a3df3dbca7d60a58b1265c02dc59c18e4dd0885d850e97c0f48747c"
+      "sha256": "acccc3493b46882cb2099448144b3cad432fa0a84adbd3cd548c8e0f65eb62ef"
     },
     "scripts/deploy-updates.sh": {
       "sha256": "8fba368ec08cc0c13fdad46b8501163e174ed0e088e558239e8ecedc2c5e3a01"

@@ -9082,6 +9082,23 @@
       "publicationSafe": false
     },
     {
+      "resourceId": "data-field:security_events.resource",
+      "section": "Sessions, RBAC, and security evidence",
+      "field": "security_events.resource",
+      "table": "security_events",
+      "description": "Target and request context",
+      "purpose": "Reproduce and scope an event",
+      "authority": "Security",
+      "retention": "Event retention",
+      "access": "Admin; auditor",
+      "exports": "Not in learner exports",
+      "onDeletion": "Target/learner identifiers anonymised; IP removed by erasure",
+      "classification": "internal",
+      "containsPii": false,
+      "containsSecrets": false,
+      "publicationSafe": false
+    },
+    {
       "resourceId": "data-field:security_events.severity",
       "section": "Sessions, RBAC, and security evidence",
       "field": "security_events.severity",
@@ -17483,6 +17500,21 @@
         {
           "name": "target_label",
           "field": "security_events.target_label",
+          "description": "Target and request context",
+          "purpose": "Reproduce and scope an event",
+          "authority": "Security",
+          "retention": "Event retention",
+          "access": "Admin; auditor",
+          "exports": "Not in learner exports",
+          "onDeletion": "Target/learner identifiers anonymised; IP removed by erasure",
+          "classification": "internal",
+          "containsPii": false,
+          "containsSecrets": false,
+          "publicationSafe": false
+        },
+        {
+          "name": "resource",
+          "field": "security_events.resource",
           "description": "Target and request context",
           "purpose": "Reproduce and scope an event",
           "authority": "Security",

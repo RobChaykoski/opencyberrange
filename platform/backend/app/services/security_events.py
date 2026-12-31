@@ -306,12 +306,16 @@ def resolve_request_user(request: Request, db: Session) -> User | None:
 
 def request_metadata(request: Request) -> dict[str, Any]:
     client_ip = request.client.host if request.client else None
+    request_id = getattr(request.state, "request_id", None) or request.headers.get(
+        "x-request-id"
+    )
     return {
         "method": request.method,
         "path": request.url.path,
+        "resource": request.url.path,
         "ip_address": client_ip,
         "user_agent": request.headers.get("user-agent"),
-        "request_id": request.headers.get("x-request-id"),
+        "request_id": request_id,
     }
 
 
