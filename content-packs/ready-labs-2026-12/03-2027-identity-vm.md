@@ -147,7 +147,7 @@ scanner is used.
 **Flag:** `<flag_n>`
 **Scenario:** A small organisation has a partial CMDB and a live /24 synthetic scan snapshot. Find the shadow asset missing from the inventory, record it with owner and criticality, and prioritise the exposed admin interface.
 **Objective:** Build an authoritative asset inventory from discovery evidence and identify unmanaged exposure.
-**Environment:** `vm-sim:8080` (`/inventory/cmdb`, `/scan/hosts`, `/scan/services`); documentation range 10.20.0.0/24 only.
+**Environment:** `vm-sim:8080` (`/inventory/cmdb`, `/scan/hosts`, `/scan/services`); isolated synthetic documentation range; use only the hostnames and services returned by the simulator.
 **Tasks:** (1) Diff scan hosts against CMDB; (2) Enrich the missing host with services and a synthetic owner from the ticket system; (3) Rank exposures by criticality and reachability; (4) Write an inventory update and an exposure ticket.
 **Hints:** (5m) Start with host names, not ports; (20m) One scan host has no CMDB row; (40m) An admin port reachable from the user VLAN is higher risk than an unknown device offline.
 **Test steps:** `curl -fsS http://{target.vm_sim}:8080/scan/hosts` returns hosts; Python finds hosts absent from CMDB → `shadow_asset`; POST host + owner → accepted.

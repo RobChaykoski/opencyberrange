@@ -36,6 +36,18 @@ Each lab entry uses the same fields the platform's `lab.yaml` and harness need:
 - **Instructor key** — the intended path and what a correct answer proves
 - **Defensive takeaway** — the control, the detection, and its limits
 
+### Level and difficulty conventions
+
+`Track/Level` records the source curriculum position, not a difficulty score:
+pathway and CTF packs (Detection, Space, Cyber-Physical) use their track tier,
+while chapter-based packs (AI, API, DNS/email) keep the source chapter number.
+Always use `Difficulty` for learner readiness. Two deliberate exceptions to
+the usual tier-to-difficulty pairing are recorded here:
+`network-0-6-dnssec-chain-of-trust` is level 0 / intermediate because level 0
+is the Network foundations chapter and DNSSEC builds on the preceding email/DNS
+labs; `cyber-physical-1-1-ghost-horizon` is level 1 / intermediate because it
+is the track's first lab but assumes the network prerequisite.
+
 ## Alignment needed when a lab is brought back
 
 1. Create `platform/labs/<Track>/<slug>/lab.yaml` and the `docker-compose.yml`
