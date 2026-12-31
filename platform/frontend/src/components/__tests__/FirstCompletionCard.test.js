@@ -21,6 +21,20 @@ describe('FirstCompletionCard', () => {
     expect(wrapper.emitted('dismiss')).toHaveLength(1)
   })
 
+  it('offers the next exercise when one is available', () => {
+    const wrapper = mount(FirstCompletionCard, {
+      props: {
+        visible: true,
+        nextLink: '/exercises/linux?labId=2',
+        nextLabel: 'Start your next exercise',
+      },
+      global: { stubs },
+    })
+    expect(wrapper.text()).toContain('Start your next exercise')
+    expect(wrapper.find('a[href="/exercises/linux?labId=2"]').exists()).toBe(true)
+    expect(wrapper.find('a[href="/my-evidence"]').classes()).toContain('btn--secondary')
+  })
+
   it('renders nothing when hidden', () => {
     const wrapper = mount(FirstCompletionCard, {
       props: { visible: false },

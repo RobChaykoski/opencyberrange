@@ -104,7 +104,12 @@
       @tour="startTour && startTour()"
     />
 
-    <FirstCompletionCard :visible="showFirstWin" @dismiss="dismissFirstWin" />
+    <FirstCompletionCard
+      :visible="showFirstWin"
+      :next-link="data.next_objective ? resumeLink : ''"
+      next-label="Start your next exercise"
+      @dismiss="dismissFirstWin"
+    />
 
     <CyberDnaBand v-if="profile" :profile="profile" :settings="settings" />
     <TargetRoleSwitcher variant="band" />

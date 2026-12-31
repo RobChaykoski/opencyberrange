@@ -635,7 +635,7 @@
               :class="['workspace-tabs__tab', { 'workspace-tabs__tab--active': workspaceTab === 'exercise' }]"
               @click="workspaceTab = 'exercise'"
             >
-              Exercise
+              Flag &amp; help
             </button>
             <button
               v-if="!activeLab?.lab?.exam_materials_hidden"
@@ -658,6 +658,21 @@
           >
             Evidence notebook
           </router-link>
+          <div
+            v-if="workspaceMode && isBeginnerLab && !wideWorkspace && activeLab?.lab?.workbook && !activeLab?.lab?.exam_materials_hidden"
+            class="beginner-workbook-callout"
+          >
+            <div>
+              <strong>New to this exercise?</strong>
+              <p>
+                Follow the workbook walkthrough, one step at a time. On a wide
+                screen it stays open beside the desktop.
+              </p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" @click="focusWorkbook">
+              Open workbook
+            </button>
+          </div>
           <div
             ref="workspaceGrid"
             class="active-lab-grid"
@@ -801,19 +816,6 @@
               class="lab-details"
               :class="{ 'lab-details--workspace': workspaceMode }"
             >
-            <!-- Beginner labs are workbook-led: keep the walkthrough in view. -->
-            <div v-if="workspaceMode && isBeginnerLab && !wideWorkspace" class="beginner-workbook-callout">
-              <div>
-                <strong>New to this exercise?</strong>
-                <p>
-                  Follow the workbook walkthrough below. On a wide screen it stays
-                  open beside the desktop so you can work through the steps.
-                </p>
-              </div>
-              <button type="button" class="btn btn--secondary btn--sm" @click="focusWorkbook">
-                Open workbook
-              </button>
-            </div>
             <!-- Sticky workspace context: subnet, targets, hints -->
             <div
               v-if="workspaceMode && activeLab.session"
@@ -830,6 +832,23 @@
               />
               <span class="workspace-context__hints">
                 {{ receivedHints.length }} / {{ activeLab.lab.hints?.length || 0 }} hints
+              </span>
+              <span class="workspace-context__actions" role="group" aria-label="Exercise shortcuts">
+                <button
+                  v-if="!activeLab.lab.is_completed"
+                  type="button"
+                  class="btn btn--primary btn--sm"
+                  @click="openFlagPanel"
+                >
+                  Submit flag
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm"
+                  @click="openWorkspaceHelp"
+                >
+                  Stuck? Get help
+                </button>
               </span>
             </div>
             <!-- Scenario (spans full width of grid) -->
@@ -1093,6 +1112,7 @@
                 :step="workspaceTab === 'desktop' ? 'workspace' : workspaceTab"
               />
               <StuckHelp
+                id="lab-help"
                 :lab-slug="activeLab.lab.slug"
                 :step="workspaceTab === 'desktop' ? 'workspace' : workspaceTab"
                 :journey-stage="activeLab.lab.slug === 'linux-1-1-ssh-service-detection' ? 'first-lab' : 'exercise'"
@@ -1426,6 +1446,26 @@ const scrollToLabSection = (id) => {
   const element = document.getElementById(id)
   element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
 }
+
+// The narrow workspace hides the flag, hints, and help form behind a tab.
+// Shortcuts in the sticky context bar open that tab and take the learner
+// straight to the action they need.
+const openWorkspaceSection = async (target) => {
+  if (!wideWorkspace.value) workspaceTab.value = 'exercise'
+  await nextTick()
+  const element = document.getElementById(target)
+  if (target === 'lab-help' && element?.tagName === 'DETAILS') {
+    element.open = true
+  }
+  element?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (target === 'lab-flag') {
+    document.getElementById('lab-flag-input')?.focus({ preventScroll: true })
+  } else if (target === 'lab-help') {
+    element?.querySelector('summary')?.focus({ preventScroll: true })
+  }
+}
+const openFlagPanel = () => openWorkspaceSection('lab-flag')
+const openWorkspaceHelp = () => openWorkspaceSection('lab-help')
 
 // State
 const track = ref(null)
@@ -4556,6 +4596,30 @@ watch(timeRemaining, (val) => {
   white-space: nowrap;
 }
 
+.workspace-context__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-left: 0.35rem;
+}
+
+.workspace-context__actions .btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .workspace-context__actions {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .workspace-context__actions .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 .lab-details--workspace #lab-briefing,
 .lab-details--workspace #lab-targets,
 .lab-details--workspace #lab-flag,
@@ -5335,6 +5399,7 @@ watch(timeRemaining, (val) => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  margin-bottom: 0.75rem;
   padding: 0.9rem 1rem;
   border: 1px solid var(--border-color);
   border-left: 3px solid var(--accent);

@@ -9,7 +9,14 @@
       </p>
     </div>
     <div class="first-win__actions">
-      <router-link to="/my-evidence" class="btn btn--primary btn--sm">
+      <router-link v-if="nextLink" :to="nextLink" class="btn btn--primary btn--sm">
+        {{ nextLabel }}
+      </router-link>
+      <router-link
+        to="/my-evidence"
+        class="btn btn--sm"
+        :class="nextLink ? 'btn--secondary' : 'btn--primary'"
+      >
         Open evidence record
       </router-link>
       <router-link to="/profile?tab=skill-tree" class="btn btn--secondary btn--sm">
@@ -25,6 +32,8 @@
 <script setup>
 defineProps({
   visible: { type: Boolean, default: true },
+  nextLink: { type: [String, Object], default: '' },
+  nextLabel: { type: String, default: 'Next exercise' },
 })
 defineEmits(['dismiss'])
 </script>
