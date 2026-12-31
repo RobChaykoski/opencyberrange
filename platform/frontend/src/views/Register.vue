@@ -11,7 +11,7 @@
         title="Powered by OpenCyberRange"
       >
         <span>Powered by</span>
-        <img src="/ocr-logo-dark.png" alt="OpenCyberRange" />
+        <img src="/ocr-logo-dark.webp" alt="OpenCyberRange" />
         <span>OpenCyberRange</span>
       </a>
       <span class="login-powered__divider" aria-hidden="true"></span>
@@ -34,7 +34,7 @@
         <div class="form-panel-inner">
           <!-- Brand -->
           <div class="brand">
-            <img src="/swocts-cyber-range-mark.png" alt="" class="brand-icon" />
+            <img src="/swocts-cyber-range-mark.webp" alt="" class="brand-icon" width="512" height="512" />
             <div class="brand-text">
               <h1 class="brand-title">SWOCTS Cyber Range</h1>
               <p class="brand-subtitle">Create Account</p>
@@ -467,37 +467,54 @@
             </li>
           </ol>
 
-          <div class="preview-grid">
-            <article class="preview-card preview-card--certificate">
-              <div class="preview-certificate">
-                <div class="preview-certificate__top">
-                  <span class="preview-certificate__seal">SWOCTS</span>
-                  <span class="preview-certificate__label">Certificate of Completion</span>
-                </div>
-                <strong class="preview-certificate__name">Avery Chen</strong>
-                <span class="preview-certificate__track">Network Foundations · Level 1</span>
-                <span class="preview-certificate__meta">Verified · SWOCTS-2026-0142</span>
+          <!-- Real product screenshots from the range UI rendered with synthetic
+               fixture data only: no learner records, flags, hostnames, or IPs. -->
+          <div class="preview-shots">
+            <figure class="preview-shot">
+              <div class="preview-shot__frame">
+                <img
+                  src="/login/login-workspace.webp"
+                  width="900"
+                  height="561"
+                  alt="Product screenshot: active lab workspace with the scenario, submit-flag dock, and help shortcuts."
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
-            </article>
+              <figcaption>Lab workspace</figcaption>
+            </figure>
+            <figure class="preview-shot">
+              <div class="preview-shot__frame">
+                <img
+                  src="/login/login-labs.webp"
+                  width="900"
+                  height="562"
+                  alt="Product screenshot: Linux Fundamentals track listing hands-on labs with difficulty, duration, and completion status."
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+              <figcaption>Hands-on labs</figcaption>
+            </figure>
+          </div>
 
-            <article class="preview-card preview-card--privacy">
-              <div class="preview-card__head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="4" y="10" width="16" height="10" rx="2"/>
-                  <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-                </svg>
-                <span>Private by default</span>
-              </div>
-              <p>
-                Your individual progress stays private. Under-18 accounts are
-                excluded from instructor reports and course analytics.
-              </p>
-            </article>
+          <div class="preview-card preview-card--privacy">
+            <div class="preview-card__head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="10" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+              <span>Private by default</span>
+            </div>
+            <p>
+              Your individual progress stays private. Under-18 accounts are
+              excluded from instructor reports and course analytics.
+            </p>
           </div>
 
           <p class="hero-note">
-            You can stop and resume at any time. Event leaderboards use the
-            display name you choose.
+            Actual product screens with synthetic sample data. You can stop and
+            resume at any time. Event leaderboards use the display name you choose.
           </p>
         </div>
       </aside>
@@ -1467,10 +1484,52 @@ const handleRegister = async () => {
   line-height: 1.45;
 }
 
-.preview-grid {
+.preview-shots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
+}
+
+.preview-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.preview-shot__frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #0f172a;
+  box-shadow: 0 14px 30px rgba(2, 6, 23, 0.35);
+}
+
+.preview-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preview-shot figcaption {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #cbd5e1;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.preview-shot figcaption::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: var(--accent, #38bdf8);
 }
 
 .preview-card {
@@ -1497,86 +1556,6 @@ const handleRegister = async () => {
   width: 16px;
   height: 16px;
   color: #93c5fd;
-}
-
-.preview-card--certificate {
-  display: flex;
-  align-items: center;
-}
-
-.preview-certificate {
-  width: 100%;
-  min-width: 0;
-  padding: 0.7rem;
-  border: 1px solid rgba(251, 191, 36, 0.32);
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(251, 191, 36, 0.1), transparent 52%),
-    rgba(15, 23, 42, 0.55);
-}
-
-.preview-certificate__top {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.18);
-}
-
-.preview-certificate__seal {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(251, 191, 36, 0.65);
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), transparent 45%),
-    rgba(251, 191, 36, 0.14);
-  color: #fbbf24;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.36rem;
-  font-weight: 900;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  overflow: hidden;
-}
-
-.preview-certificate__label {
-  flex: 1 1 120px;
-  min-width: 0;
-  color: #fbbf24;
-  font-size: 0.5rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
-.preview-certificate__name {
-  display: block;
-  margin: 0.4rem 0 0.15rem;
-  color: #f8fafc;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
-
-.preview-certificate__track {
-  display: block;
-  color: #dbeafe;
-  font-size: 0.66rem;
-  line-height: 1.4;
-}
-
-.preview-certificate__meta {
-  display: block;
-  margin-top: 0.18rem;
-  color: #94a3b8;
-  font-size: 0.56rem;
 }
 
 .preview-card--privacy {
@@ -1660,8 +1639,20 @@ const handleRegister = async () => {
     font-size: 1.45rem;
   }
 
-  .preview-grid {
-    grid-template-columns: 1fr;
+  .preview-shots {
+    gap: 0.45rem;
+  }
+
+  .preview-shot figcaption {
+    gap: 0.28rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.025em;
+  }
+
+  .preview-shot figcaption::before {
+    width: 4px;
+    height: 4px;
+    flex-basis: 4px;
   }
 
   .brand-icon {

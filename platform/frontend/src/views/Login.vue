@@ -10,7 +10,7 @@
         title="Powered by OpenCyberRange"
       >
         <span>Powered by</span>
-        <img src="/ocr-logo-dark.png" alt="" />
+        <img src="/ocr-logo-dark.webp" alt="" />
         <span>OpenCyberRange</span>
       </a>
       <span class="login-powered__divider" aria-hidden="true"></span>
@@ -33,7 +33,7 @@
       <main class="login-form-panel" id="signin-form" tabindex="-1">
         <div class="form-panel-inner">
           <div class="brand">
-            <img src="/swocts-cyber-range-mark.png" alt="" class="brand-icon" />
+            <img src="/swocts-cyber-range-mark.webp" alt="" class="brand-icon" width="512" height="512" />
             <div class="brand-text">
               <h1 class="brand-title">SWOCTS Cyber Range</h1>
               <p class="brand-subtitle">Welcome back</p>
@@ -356,6 +356,19 @@
               <figcaption>Learner dashboard</figcaption>
             </figure>
             <div class="preview-mosaic__row">
+              <figure class="preview-shot">
+                <div class="preview-shot__frame">
+                  <img
+                    src="/login/login-workspace.webp"
+                    width="900"
+                    height="561"
+                    alt="Product screenshot: active lab workspace with the scenario, submit-flag dock, and help shortcuts."
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>Lab workspace</figcaption>
+              </figure>
               <figure class="preview-shot">
                 <div class="preview-shot__frame">
                   <img
@@ -1452,8 +1465,8 @@ const handleLogin = async () => {
 
 .preview-mosaic__row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 
 .preview-shot {
@@ -1551,7 +1564,19 @@ const handleLogin = async () => {
   }
 
   .preview-mosaic__row {
-    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .preview-shot figcaption {
+    gap: 0.28rem;
+    font-size: 0.55rem;
+    letter-spacing: 0.025em;
+  }
+
+  .preview-shot figcaption::before {
+    width: 4px;
+    height: 4px;
+    flex-basis: 4px;
   }
 
   .hero-title {

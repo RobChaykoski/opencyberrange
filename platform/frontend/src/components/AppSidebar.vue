@@ -520,8 +520,8 @@ defineEmits(['toggle', 'logout', 'close'])
 const route = useRoute()
 const { privacyMode, togglePrivacy } = usePrivacy()
 const { toggleTool } = useToolPanel()
-const brandIcon = '/swocts-cyber-range-mark.png'
-const poweredLogo = '/ocr-logo-dark.png'
+const brandIcon = '/swocts-cyber-range-mark.webp'
+const poweredLogo = '/ocr-logo-dark.webp'
 const manualUrl = computed(() => wikiUrl('/wiki/reference/manual/'))
 const startTour = inject('startTour', null)
 const replayTour = () => { if (startTour) startTour() }

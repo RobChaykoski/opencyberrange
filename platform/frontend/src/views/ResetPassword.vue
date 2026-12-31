@@ -1,94 +1,109 @@
 <template>
-  <div class="auth-page">
-    <div class="auth-card">
-      <div class="auth-head">
-        <h1 class="auth-title">Choose a new password</h1>
-        <p class="auth-subtitle" v-if="token">
-          Your reset link is valid for a short time. Choose a strong password you
-          have not used on this account before.
-        </p>
-        <p class="auth-subtitle" v-else>
-          This page needs a reset link. Request a new link to continue.
-        </p>
-      </div>
+  <GuestAuthLayout
+    brand-subtitle="Account security"
+    skip-target="reset-form"
+    hero-label="Password guidance"
+    hero-kicker="Password reset"
+    hero-title="Choose a strong new password."
+    hero-subtitle="You are almost back in. Pick a unique password you have not used on this account before."
+    hero-note="After saving, sign in again with your new password."
+  >
+    <div class="auth-head">
+      <h2 class="auth-title">Choose a new password</h2>
+      <p class="auth-subtitle" v-if="token">
+        Your reset link is valid for a short time. Choose a strong password you
+        have not used on this account before.
+      </p>
+      <p class="auth-subtitle" v-else>
+        This page needs a reset link. Request a new link to continue.
+      </p>
+    </div>
 
-      <div v-if="!token" class="error-message" role="alert">
-        The reset link is missing or incomplete.
-      </div>
+    <div v-if="!token" class="error-message" role="alert">
+      The reset link is missing or incomplete.
+    </div>
 
-      <div v-if="done" class="success-message" role="status">
-        <p>{{ message }}</p>
-        <router-link to="/login" class="btn btn--primary auth-submit">Go to sign in</router-link>
-      </div>
+    <div v-if="done" class="success-message" role="status">
+      <p>{{ message }}</p>
+      <router-link to="/login" class="btn btn--primary auth-submit">Go to sign in</router-link>
+    </div>
 
-      <form v-else-if="token" class="auth-form" @submit.prevent="submit" novalidate>
-        <div class="form-group">
-          <label for="new-password" class="form-label">New password</label>
-          <div class="password-wrap">
-            <input
-              id="new-password"
-              v-model="newPassword"
-              :type="showPassword ? 'text' : 'password'"
-              class="form-input"
-              placeholder="Enter a new password"
-              autocomplete="new-password"
-              minlength="8"
-              maxlength="128"
-              required
-              :disabled="loading"
-            />
-            <button
-              type="button"
-              class="password-toggle"
-              :aria-label="showPassword ? 'Hide password' : 'Show password'"
-              :aria-pressed="showPassword ? 'true' : 'false'"
-              @click="showPassword = !showPassword"
-            >
-              {{ showPassword ? 'Hide' : 'Show' }}
-            </button>
-          </div>
-          <p class="field-help">
-            At least 8 characters with uppercase, lowercase, and a number. Avoid
-            common words, names, and simple patterns.
-          </p>
-        </div>
-
-        <div class="form-group">
-          <label for="confirm-password" class="form-label">Confirm new password</label>
+    <form v-else-if="token" class="auth-form" @submit.prevent="submit" novalidate>
+      <div class="form-group">
+        <label for="new-password" class="form-label">New password</label>
+        <div class="password-wrap">
           <input
-            id="confirm-password"
-            v-model="confirmPassword"
+            id="new-password"
+            v-model="newPassword"
             :type="showPassword ? 'text' : 'password'"
             class="form-input"
-            placeholder="Enter the same password again"
+            placeholder="Enter a new password"
             autocomplete="new-password"
             minlength="8"
             maxlength="128"
             required
             :disabled="loading"
           />
+          <button
+            type="button"
+            class="password-toggle"
+            :aria-label="showPassword ? 'Hide password' : 'Show password'"
+            :aria-pressed="showPassword ? 'true' : 'false'"
+            @click="showPassword = !showPassword"
+          >
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
         </div>
+        <p class="field-help">
+          At least 8 characters with uppercase, lowercase, and a number. Avoid
+          common words, names, and simple patterns.
+        </p>
+      </div>
 
-        <p v-if="errorMessage" class="error-message" role="alert">{{ errorMessage }}</p>
+      <div class="form-group">
+        <label for="confirm-password" class="form-label">Confirm new password</label>
+        <input
+          id="confirm-password"
+          v-model="confirmPassword"
+          :type="showPassword ? 'text' : 'password'"
+          class="form-input"
+          placeholder="Enter the same password again"
+          autocomplete="new-password"
+          minlength="8"
+          maxlength="128"
+          required
+          :disabled="loading"
+        />
+      </div>
 
-        <button type="submit" class="btn btn--primary auth-submit" :disabled="loading">
-          {{ loading ? 'Saving...' : 'Set new password' }}
-        </button>
-      </form>
+      <p v-if="errorMessage" class="error-message" role="alert">{{ errorMessage }}</p>
 
-      <p class="auth-links">
-        <router-link to="/login">Back to sign in</router-link>
-        <span aria-hidden="true">·</span>
-        <router-link to="/forgot-password">Request a new link</router-link>
-      </p>
-    </div>
-  </div>
+      <button type="submit" class="btn btn--primary auth-submit" :disabled="loading">
+        {{ loading ? 'Saving...' : 'Set new password' }}
+      </button>
+    </form>
+
+    <p class="auth-links">
+      <router-link to="/login">Back to sign in</router-link>
+      <span aria-hidden="true">&middot;</span>
+      <router-link to="/forgot-password">Request a new link</router-link>
+    </p>
+
+    <template #hero>
+      <ul class="password-tips" aria-label="Password requirements">
+        <li>At least 8 characters</li>
+        <li>Uppercase, lowercase, and a number</li>
+        <li>Unique to this account, not reused elsewhere</li>
+      </ul>
+    </template>
+  </GuestAuthLayout>
 </template>
 
 <script setup>
 import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import axios from '../api/axios'
+import GuestAuthLayout from '../components/GuestAuthLayout.vue'
 import { passwordPolicyError } from '../utils/passwordPolicy'
 
 const route = useRoute()
@@ -166,25 +181,8 @@ async function submit() {
 </script>
 
 <style scoped>
-.auth-page {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  padding: 1.5rem;
-  background: var(--bg-primary);
-}
-
-.auth-card {
-  width: min(440px, 100%);
-  padding: 2rem 1.75rem;
-  border: 1px solid var(--border-color);
-  border-radius: 14px;
-  background: var(--bg-secondary);
-  box-shadow: 0 20px 45px rgba(2, 6, 23, 0.18);
-}
-
 .auth-head {
-  margin-bottom: 1.4rem;
+  margin-bottom: 1.35rem;
 }
 
 .auth-title {
@@ -223,6 +221,12 @@ async function submit() {
   cursor: pointer;
 }
 
+.password-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .field-help {
   margin: 0.35rem 0 0;
   color: var(--text-secondary);
@@ -252,5 +256,38 @@ async function submit() {
 
 .auth-links a:hover {
   text-decoration: underline;
+}
+
+.auth-links a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.password-tips {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.password-tips li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: #dbeafe;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.password-tips li::before {
+  content: '';
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.42rem;
+  border-radius: 50%;
+  background: #38bdf8;
 }
 </style>

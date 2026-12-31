@@ -6,7 +6,7 @@
       storage-key="ocr.notice.instructor-dashboard"
     />
     <div class="dashboard-header">
-      <img src="/swocts-cyber-range-mark.png" alt="SWOCTS Cyber Range" class="dashboard-logo" />
+      <img src="/swocts-cyber-range-mark.webp" alt="SWOCTS Cyber Range" class="dashboard-logo" />
       <div class="dashboard-header__text">
         <h1 class="page-title">Teaching &amp; operations</h1>
         <p class="page-subtitle">Course health, coaching, and real-time platform activity</p>

@@ -2,7 +2,7 @@
   <div class="verify-page">
     <header class="verify-nav">
       <router-link to="/" class="verify-brand" aria-label="SWOCTS Cyber Range home">
-        <img src="/swocts-cyber-range-mark.png" alt="" />
+        <img src="/swocts-cyber-range-mark.webp" alt="" />
         <span>SWOCTS Cyber Range</span>
       </router-link>
       <nav class="verify-nav__links" aria-label="Public links">

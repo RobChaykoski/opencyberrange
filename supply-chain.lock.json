@@ -1795,7 +1795,7 @@
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "72f73fbde0005a00fd985fa4cc9925f93beee64d1055268e33915c589f0f815b"
+      "sha256": "9d3228131cc25e381d061bbf810df3cd0bd8ceb2d7f531b63f7ffacd96c68ee8"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -1852,7 +1852,7 @@
       "sha256": "37e93289ff21a47eb4aa2531bde86b1a80cccf93ce764a89874649615310655a"
     },
     "platform/frontend/src/components/AppSidebar.vue": {
-      "sha256": "5fbf97a23d1b205aae77b6e0b5121eec68448598af6bf08d3ff0ee4507a2e323"
+      "sha256": "f0158219112eff5842c798854b1b22896cc6b0567c707570babed12f0942cb03"
     },
     "platform/frontend/src/components/AuditHistory.vue": {
       "sha256": "6fd348630ad701b1df91d51577b2c6491d9518eb421bfee4da8ec497a3eaa934"
@@ -1961,6 +1961,9 @@
     },
     "platform/frontend/src/components/GradingReport.vue": {
       "sha256": "9becc46ce7dfd066bbec3a802c0feb1992d9e2d121cbc6f6ff16fd841fdabe14"
+    },
+    "platform/frontend/src/components/GuestAuthLayout.vue": {
+      "sha256": "12cdd439b9cfc4ca52c4bff52a6f26297090de055b4985b1c7574e767bc28533"
     },
     "platform/frontend/src/components/GuestLabAllowlist.vue": {
       "sha256": "91b7d45961553bd5499b49579d19c791df2b2bb3bef5bf38b7e40b52799704be"
@@ -2611,7 +2614,7 @@
       "sha256": "a82bb114a5ae4e0462f6737e680856ddea9e164849c618cf3450fff85f33a9b1"
     },
     "platform/frontend/src/views/About.vue": {
-      "sha256": "62cea9ef96572b97448735bb94dadaeb2c964ed8b2bd5dfff8a354268758cc1f"
+      "sha256": "96f6f612883f933567f964d27be336efcf8c94114068be52f102c8e9cca4e4a2"
     },
     "platform/frontend/src/views/Admin.vue": {
       "sha256": "4c853c4887120e7aa09ffb89d08e64b4475a358367dadff8525a63ffa9d3c03b"
@@ -2653,7 +2656,7 @@
       "sha256": "77ddcd8ae94d9cec31b52cadb50436b16d097cbca2c60a7803baec2b0f6e1d36"
     },
     "platform/frontend/src/views/Dashboard.vue": {
-      "sha256": "051e3c9c7478875394cb025ae9c84b1cc1decaa59476d715801a4ade4debf0ef"
+      "sha256": "7bd8d3d5a05bb82393077c0791b52aa95942f75f8475f5a4b969da1b2e6aa3d9"
     },
     "platform/frontend/src/views/DashboardRouter.vue": {
       "sha256": "083cb3ca969dd7a175a2b477b95107d4bc5b519327d5b951bbb03ac12487336d"
@@ -2674,7 +2677,7 @@
       "sha256": "ef184f6957b78593f563c72376f63061f0120e0a14ada26fa0676f95dea4a766"
     },
     "platform/frontend/src/views/ForgotPassword.vue": {
-      "sha256": "ddab35b4630ae3f9061aea48462cfe238e895a7b1661373397f151f8f1769bd2"
+      "sha256": "749f978f48526ec3704077866c2dcae4a1f1131a45e80d61d94b93aa8b749d86"
     },
     "platform/frontend/src/views/Governance.vue": {
       "sha256": "ba264b77b6cbf1fe3829c1e45eb1fe9710bfa1ec43d49d6283475926deb3ce77"
@@ -2683,7 +2686,7 @@
       "sha256": "bc026791591ec01eeb94589d78e485bf5e5004dcf5ee95d000e05659cb1a12c8"
     },
     "platform/frontend/src/views/InstructorDashboard.vue": {
-      "sha256": "0b178c0b152f6ce67c2f5e3ff21a1093b5d93ebf63f44e42bfeef8317c9eaf84"
+      "sha256": "2fdc819a1c794ea9d8cec6df82ff677b49dc18f19e3858211bde21e28d118671"
     },
     "platform/frontend/src/views/InstructorPanel.vue": {
       "sha256": "4ffe38aabc6d92f05bb911d9a1cae7b23f6592460b511516701a29fe02454347"
@@ -2695,7 +2698,7 @@
       "sha256": "6803ea92b9f34092d302bcee3a22fab2dc1a2ffd2d7cb18175a37e0a456b657e"
     },
     "platform/frontend/src/views/Login.vue": {
-      "sha256": "59122aae6e28fe020e8433fe6644fb5af82ccaf64472515fc2678a3e67e19cef"
+      "sha256": "8bc0b4561644b721ef04d27be5d27e3175f762b774220470fb55d0f3f3e0571c"
     },
     "platform/frontend/src/views/MyEvidence.vue": {
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"
@@ -2710,7 +2713,7 @@
       "sha256": "dde59336165696253e46bebe18fd6794b68d45027ff7e0efcbe0a07d535e8e6d"
     },
     "platform/frontend/src/views/PublicAbout.vue": {
-      "sha256": "97a238d7ea5778c97b48005d9ed97351ac0f395150a3e713bf656f6d6b3b4d51"
+      "sha256": "c39e6f612bd5bba28b01865b6c444112932c6bcda513263d7747665c9b1d1436"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
       "sha256": "791aaac6ad7824173c34bbeb8deaf45c1d2434117353f638d0dc89b8c9aa7e80"
@@ -2719,22 +2722,22 @@
       "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"
     },
     "platform/frontend/src/views/Register.vue": {
-      "sha256": "299f8188e6a0aeed38359c82c848450641d310f1b1ee90344282ea106d92005b"
+      "sha256": "1a01165a46bbfde30ee9b07f84c9b1d00ca344bf49753140ffe7dd89da8af9ca"
     },
     "platform/frontend/src/views/Reports.vue": {
       "sha256": "c26887fa509b0072b5eb756703113b2e12208d8858ea10da292fd2896fbdcfdf"
     },
     "platform/frontend/src/views/ResetPassword.vue": {
-      "sha256": "f213d868332420f1f6bb45e17c073f67ac92f00ba5e08edbd4f52fa1c52964f3"
+      "sha256": "4eba1abfcb5df12d1d40e34ff5d9210dca11b4d83dfa634d82afbf65a2eb257d"
     },
     "platform/frontend/src/views/Setup.vue": {
-      "sha256": "2a22598a8107869f201891032f33b0415f4d972b57db4b2a1d67dcabc210d21b"
+      "sha256": "e0205685aacd2143a26f445b88f611724e300ef72517dbe728e2d196992470f0"
     },
     "platform/frontend/src/views/SsoCallback.vue": {
       "sha256": "7eb03e83c853d2b597d6b9fa295463ad28fe70a822c24ce443214fc964993ca2"
     },
     "platform/frontend/src/views/StudentDashboard.vue": {
-      "sha256": "d8cf633e77694a6791c65486edff3b427f95240fd1b5e6d0b73bb9713147344e"
+      "sha256": "368e1a78abd32a6596ef1087cf09e58bd5efc573eeae68cab337a97857fbdb83"
     },
     "platform/frontend/src/views/SubmissionQueue.vue": {
       "sha256": "a31a1a17e3a3c2ea96ae8939c33462329f6cc8cc2ff91844aa9d378d7d9481c6"
@@ -2752,7 +2755,7 @@
       "sha256": "f242d361481dd13825dcdbad231109de59d20952622bd3a121a053342693a539"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
-      "sha256": "5711e5fbc4761c2e1dc0bef5809fa5c26817e556cb62f99e69c36254dd3eda66"
+      "sha256": "59a16875994a24880c2d1bd58f550107865fd01deef08d410efc6adc201e3489"
     },
     "platform/frontend/src/views/WorkbookAnswers.vue": {
       "sha256": "a2785fde80b59fe19a90d00cae95dab4260fbcd9472acd4f420640e8a2a69145"

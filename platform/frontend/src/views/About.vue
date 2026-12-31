@@ -10,7 +10,7 @@
 
     <template v-else-if="about">
       <header class="about-hero">
-        <img src="/swocts-cyber-range-mark.png" alt="" class="about-hero__mark" />
+        <img src="/swocts-cyber-range-mark.webp" alt="" class="about-hero__mark" />
         <div class="about-hero__copy">
           <p class="about-hero__eyebrow">About this installation</p>
           <h1>{{ about.platform.name }}</h1>

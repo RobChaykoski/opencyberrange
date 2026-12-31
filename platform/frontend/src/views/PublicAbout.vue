@@ -2,7 +2,7 @@
   <div class="public-about">
     <header class="public-about__nav">
       <router-link to="/" class="public-about__brand" aria-label="SWOCTS Cyber Range home">
-        <img src="/swocts-cyber-range-mark.png" alt="" />
+        <img src="/swocts-cyber-range-mark.webp" alt="" />
         <span>SWOCTS Cyber Range</span>
       </router-link>
       <nav class="public-about__nav-links" aria-label="Public links">

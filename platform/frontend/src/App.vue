@@ -86,7 +86,7 @@
             </svg>
           </button>
           <router-link to="/dashboard" class="mobile-topbar__brand" aria-label="SWOCTS Cyber Range home">
-            <img src="/swocts-cyber-range-mark.png" alt="" />
+            <img src="/swocts-cyber-range-mark.webp" alt="" />
             <span>SWOCTS</span>
           </router-link>
           <button
@@ -153,7 +153,7 @@
 
     <footer v-if="!isBareRoute" class="app-footer">
       <router-link to="/dashboard" class="app-footer__brand" aria-label="SWOCTS Cyber Range">
-        <img src="/swocts-cyber-range-mark.png" alt="" class="app-footer__mark" />
+        <img src="/swocts-cyber-range-mark.webp" alt="" class="app-footer__mark" />
         <span>SWOCTS Cyber Range</span>
       </router-link>
       <span class="app-footer__powered-label">Powered by</span>
@@ -163,7 +163,7 @@
         rel="noopener noreferrer"
         class="app-footer__powered"
       >
-        <img src="/ocr-logo-dark.png" alt="" class="app-footer__logo" />
+        <img src="/ocr-logo-dark.webp" alt="" class="app-footer__logo" />
         <span>OpenCyberRange</span>
       </a>
       <router-link to="/verify" class="app-footer__verify">Verify a certificate</router-link>
