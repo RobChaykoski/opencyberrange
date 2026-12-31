@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:903f5435-d9dd-5411-89ae-560241559e11",
+  "serialNumber": "urn:uuid:0f482937-ec79-5097-b250-c392f737a8dc",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-28T00:00:00Z",
+    "timestamp": "2026-12-31T00:00:00Z",
     "tools": [
       {
         "vendor": "SWOCTS",
@@ -16,7 +16,7 @@
       "type": "application",
       "bom-ref": "ready-labs-simulator",
       "name": "SWOCTS Cyber Range ready-labs simulator",
-      "version": "5.65.102",
+      "version": "5.65.103",
       "description": "Deterministic offline HTTP simulator used by the 82 December 2026 ready-labs exercises.",
       "properties": [
         {

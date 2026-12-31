@@ -8,7 +8,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-105 document(s) in this group.
+106 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -57,6 +57,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Exercise export and import](../../EXERCISE-EXPORT-IMPORT.md) | `reference` | internal | unreviewed |  | unset |
 | [Exercise Knowledge Checks](../../EXERCISE-QUIZZES.md) | `reference` | internal | unreviewed |  | unset |
 | [The Age of Foundations](../../FOUNDATIONS.md) | `reference` | internal | unreviewed |  | unset |
+| [Homelab and external tracks](../../HOMELAB-EXTERNAL-TRACKS.md) | `reference` | internal | unreviewed |  | unset |
 | [Identity and Quests](../../IDENTITY-QUESTS.md) | `reference` | internal | unreviewed |  | unset |
 | [Impact and Legacy](../../IMPACT-AND-LEGACY.md) | `reference` | internal | unreviewed |  | unset |
 | [Instructor Analytics](../../INSTRUCTOR-ANALYTICS.md) | `reference` | internal | unreviewed |  | unset |

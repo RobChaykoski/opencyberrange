@@ -143,6 +143,11 @@ jobs:
       - name: Check licence compliance
         run: python scripts/check-licences.py
 
+      - name: Test optional SOC copilot service
+        run: |
+          python services/soc-copilot/validate.py
+          python -m unittest discover -s services/soc-copilot/tests -v
+
       - name: Audit Windows media and activation material
         run: python scripts/check-windows-artifacts.py
 

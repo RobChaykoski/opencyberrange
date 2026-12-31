@@ -51,6 +51,10 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.103
+
+- **A clearer start.** The sign-in, registration, and password-recovery pages now share one branded layout with real product screenshots, shorter mobile previews, and lighter brand assets.
+
 ## What's new in Release 5.65.102
 
 - **Labs open in the right desktop.** Malware labs now open REMnux, OT and Metasploit labs open Kali, and every Launch opens a desktop matching the panel label. The lab harness also mirrors the platform's KVM accelerator handoff, so VM-backed labs and live-memory exercises run under hardware acceleration in testing.

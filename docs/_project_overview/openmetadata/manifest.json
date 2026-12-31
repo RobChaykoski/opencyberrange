@@ -4,9 +4,9 @@
   "generator": "scripts/export-openmetadata.py",
   "product": {
     "name": "SWOCTS Cyber Range",
-    "release": "5.65.102",
-    "releaseDate": "2026-12-28",
-    "platformVersion": "5.65.102",
+    "release": "5.65.103",
+    "releaseDate": "2026-12-31",
+    "platformVersion": "5.65.103",
     "edition": "Community / Academic",
     "license": "PolyForm Noncommercial License 1.0.0"
   },
@@ -348,7 +348,7 @@
   "sourceFiles": [
     {
       "path": "versions.yaml",
-      "sha256": "4669cf8d2b798c4ce807ce265c6e5c45a576a1ca859ab4370c4e3753842a2baf"
+      "sha256": "46d9c1c6bb1e085b35caa3b9fc38d8ffe595f8c37965ebe3464505a23a51d82c"
     },
     {
       "path": "curriculum-manifest.yaml",

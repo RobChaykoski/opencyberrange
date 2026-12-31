@@ -2,6 +2,48 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.103] - 2026-12-31
+
+### Added
+
+- **Optional SOC copilot service and homelab guide:** `services/soc-copilot/`
+  adds a local, advisory-only Wazuh alert triage helper with deterministic
+  fallback, untrusted-alert prompt framing, strict model-output validation, and
+  loopback-only container defaults, adapted from `philfunk/cyber-range` (MIT).
+  `docs/HOMELAB-EXTERNAL-TRACKS.md` maps optional Wazuh, WAF/Juice Shop, local
+  AI triage, Security Onion, MobSF, Nmap, PortSwigger, and GOAD tracks to the
+  built-in catalogue with safety and resource guidance.
+- **OpenMetadata export bundle:** deterministic publication-safe metadata
+  export under `docs/_project_overview/openmetadata/` covering curriculum,
+  assessments, competencies, controls, relations, and policy context, with
+  explicit privacy guards excluding flags, answer keys, learner records, and
+  secrets.
+- **Refreshed guest experience:** login, registration, and password recovery
+  now share the branded split layout and feature real product screenshots
+  rendered from synthetic sample data. Added compact mobile thumbnails, WebP
+  brand assets, and refreshed Manual-Lite guest screenshots.
+
+### Changed
+
+- **Lab metadata reconciliation:** registered labs now carry chapter IDs,
+  primary competencies, and framework references from the curriculum files,
+  and new security events capture request and resource context.
+- **Ready-lab content pack:** clarified level conventions, documented quiz
+  lengths and canonical tester manifests, converted prose test steps into
+  structured checklists, and removed the subnet example from learner content.
+
+### Performance
+
+- Moved the remaining database-only route handlers off the event loop and
+  batched student dashboard, instructor overview, and track quiz queries.
+- Unblocked report handlers so slow exports no longer hold request workers.
+
+### Fixed
+
+- Surfaced the first-lab flag submission, help, and next-exercise actions in
+  the learner workspace, and corrected the first-completion prompt.
+- Stabilized OpenMetadata source hashes across Windows and Linux line endings.
+
 ## [5.65.102] - 2026-12-28
 
 ### Fixed

@@ -10,6 +10,10 @@ different jobs.
 The dev-only training stack lives in `deploy/ecosystem-test/` and is documented
 in `docs/TRAINING-ECOSYSTEM.md`. It runs Moodle, Authentik, NetBox, Ralph, and
 Fleet with synthetic data so capstones can be exercised across realistic tools.
+For optional self-hosted Wazuh/WAF, Security Onion, MobSF, GOAD, and local AI
+SOC triage, see [`HOMELAB-EXTERNAL-TRACKS.md`](HOMELAB-EXTERNAL-TRACKS.md). The
+optional advisory triage helper is in
+[`services/soc-copilot/`](../services/soc-copilot/README.md).
 It is never deployed to production and never receives production credentials or
 records. OpenIAM is fetched separately as its own compose stack.
 

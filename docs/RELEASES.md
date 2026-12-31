@@ -49,6 +49,12 @@ Steps 2 and 3 order matters: the manifest copies the lock's `release` field.
 Releases 5.46.0 and 5.46.1 skipped step 3, so the committed manifest still said
 `5.45.0` and the CI integrity gate failed.
 
+## Release 5.65.103
+
+| Tag | Release | Status |
+|---|---|---|
+| `v5.65.103` | SWOCTS Cyber Range Release 5.65.103 | OpenMetadata export bundle, optional advisory SOC copilot service and homelab guide, faster dashboards and reports, reconciled lab metadata, refreshed guest UI and manual screenshots, and WebP brand assets |
+
 ## Release 5.65.102
 
 | Tag | Release | Status |

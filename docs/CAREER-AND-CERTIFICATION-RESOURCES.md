@@ -36,6 +36,11 @@ These are third-party works. Link to them; do not copy their content, charts,
 challenge text, or course material into the platform. Attribute the author and
 keep the link current. The platform links are references for exploration only.
 
+For optional local homelab and external VM tracks that complement the built-in
+catalogue, see [`HOMELAB-EXTERNAL-TRACKS.md`](HOMELAB-EXTERNAL-TRACKS.md). The
+optional advisory SOC triage companion is in
+[`services/soc-copilot/`](../services/soc-copilot/README.md).
+
 ## Development career profiles
 
 The development seed creates three demonstration learners and exports a
