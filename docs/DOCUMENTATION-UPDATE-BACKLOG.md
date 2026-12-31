@@ -1,9 +1,23 @@
 # Documentation update backlog
 
-Last reviewed: **31 December 2026** (Release `5.65.103`). This is the persistent
+Last reviewed: **31 December 2026** (Release `5.65.104`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.104 release pass
+
+- Fixed the sign-in route collision with `public/login/` imagery by adding
+  explicit nginx locations for `/login` and `/login/` in both HTTP and HTTPS
+  configurations, with no-store headers.
+- Changed the `/wiki/` landing auth failures to named redirect locations and
+  updated `tools/wiki-gen/generate.py` so future wiki rebuilds keep the fix;
+  added regression coverage in `scripts/check-nginx-security-headers.py` and
+  `platform/backend/tests/test_scripts_hardening.py`.
+- Bumped the release to `5.65.104`, refreshed About/CBOM/simulator
+  SBOM/OpenAPI/API manual/OpenMetadata outputs and version references, re-signed
+  the supply-chain lock, deployed to development and production from the signed
+  tag, and cleaned the production checkout back to the tagged tree.
 
 ## Completed in the 5.65.103 release pass
 

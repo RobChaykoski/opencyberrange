@@ -9,6 +9,39 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.104 deployment verification
+
+Production and development. Release 5.65.104 fixes the sign-in route
+regression introduced when the rebuilt frontend included `public/login/`
+imagery: `/login` and `/login/` now serve the SPA entry point instead of the
+image directory's 403, and the `/wiki/` landing location uses named redirects
+with a real `Location` header. The wiki generator emits the same blocks on
+future rebuilds, and regression checks cover both the nginx configurations and
+the generator.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.104` on production and development |
+| `/health` | Backend health endpoint healthy; database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.104` on `4bffca22` |
+| Rollback | `pre-v5.65.104` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 7 triggered gates green on `4bffca22` (CI, CodeQL, Image vulnerability scan, OpenSSF Scorecard, Quality checks, Security delta review, Trivy security scan); targeted backend hardening tests 18 passed; nginx security-header check passed; ruff clean; release preflight passed |
+| Docs and licence checks | Documentation map 532, links 1,660 files clean, publication audit 0; licence compliance OK; CBOM, simulator SBOM, OpenAPI/API capability index, API manual, and OpenMetadata export current; supply chain 1,018 files / 312 labs signed and verified; generated artefacts and version strings refreshed to 5.65.104 |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.104` checked out the signed tag, rebuilt/recreated backend and frontend, rebuilt 21 wiki sites, synced lab tool metadata, and ran the background changed-lab-image check (`No labs to build.`); production tracked files are clean at the tag. Development: `DEPLOY_TAG=v5.65.104 bash scripts/deploy-updates.sh --platform` completed (backup `20261231_210247`, 21 wiki sites). Both hosts report `5.65.104` healthy |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 31 passed / 0 failed / 0 warnings; tenant isolation `PASSED` on both (49 tenant tables, 0 leaked) |
+| Login and workbook checks | `/login` and `/login/` return 200 with the same SPA HTML as `/` and no-store headers; `/login/login-workspace.webp` returns 200 `image/webp`; `/wiki/` returns 302 `Location: /login` and the followed URL returns 200; `https://127.0.0.1:8443/wiki/` returns 302; `ocr-monitor` reports OK (`issues: []`) after deployment; `/tools/nuclei-scan/` returns 200 on both hosts |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.104> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `4bffca22` |
+| `Publish documentation` workflow | Success on `4bffca22` |
+
+Human review of unreviewed integrity-ledger writes and the 82 ready-lab
+competency contracts remains open; this release did not fabricate or alter any
+review decision.
+
 ## 5.65.103 deployment verification
 
 Production and development. Release 5.65.103 ships the publication-safe
