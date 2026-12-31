@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 28 December 2026
+**Statement date:** 31 December 2026
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,40 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.103 deployment verification
+
+Production and development. Release 5.65.103 ships the publication-safe
+OpenMetadata export, an optional advisory-only SOC copilot service and
+homelab/external-track guide adapted from `philfunk/cyber-range` (MIT), an
+offline template-scoped Nuclei scan planner, event-loop and query-batching
+performance work, reconciled lab metadata and security-event request context,
+and refreshed login, registration, and password-recovery pages with
+privacy-safe product screenshots, WebP brand assets, and updated guest manual
+captures.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.103` on production and development |
+| `/health` | Backend health endpoint healthy; database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.103` on `1d3fae68` |
+| Rollback | `pre-v5.65.103` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 6 triggered gates green on `1d3fae68` (CI, CodeQL, OpenSSF Scorecard, Quality checks, Security delta review, Trivy security scan); frontend 337 passed; lint 0 errors; a11y baseline 562; i18n 6044; build and bundle budget passed; SOC copilot 15 tests and static policy validation passed; release preflight passed |
+| Docs and licence checks | Documentation map 532, links 1,660 files clean, publication audit 0; licence compliance OK; CBOM and simulator SBOM current; OpenAPI 556 paths / 624 operations; supply chain 1,018 files / 312 labs; signed lock verified |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.103` rebuilt/recreated backend and frontend, rebuilt 21 wiki sites, synced lab tool metadata, and ran the background changed-lab-image check (`No labs found to build.`); development: `DEPLOY_TAG=v5.65.103 bash scripts/deploy-updates.sh --platform` completed (backup `20261231_201550`, 21 wiki sites); both hosts report `5.65.103` healthy |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 31 passed / 0 failed / 0 warnings; tenant isolation `PASSED` on both (49 tenant tables, 0 leaked) |
+| New tool check | `/tools/nuclei-scan/` served with 200 on both hosts; `/login/login-workspace.webp` served with 200 |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.103> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `1d3fae68` |
+| `Publish documentation` workflow | Success on `1d3fae68` |
+
+Human review of unreviewed integrity-ledger writes and the 82 ready-lab
+competency contracts remains open; this release did not fabricate or alter any
+review decision.
 
 ## 5.65.102 deployment verification
 

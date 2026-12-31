@@ -1,9 +1,30 @@
 # Documentation update backlog
 
-Last reviewed: **28 December 2026** (Release `5.65.102`). This is the persistent
+Last reviewed: **31 December 2026** (Release `5.65.103`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.103 release pass
+
+- Added the deterministic, publication-safe OpenMetadata export bundle and
+  privacy/relations coverage.
+- Reconciled registered lab metadata and added security-event request/resource
+  context; stabilized OpenMetadata source hashing across line endings.
+- Moved remaining database-only route handlers off the event loop and batched
+  student dashboard, instructor overview, and track quiz queries.
+- Refreshed login, registration, and password-recovery pages with the shared
+  branded split layout, real product screenshots using synthetic sample data,
+  compact mobile thumbnails, and WebP brand assets; refreshed Manual-Lite guest
+  screenshots.
+- Added the optional advisory-only SOC copilot service with deterministic
+  fallback, static policy checks, tests, and the homelab/external-track guide
+  adapted from `philfunk/cyber-range` (MIT).
+- Added the offline Nuclei scan planner and wired it into the tool catalogue,
+  sidebar, active-lab toolbar, tools page, manual, and documentation map.
+- Refreshed version metadata, OpenAPI/API manual, About inventory, CBOM, and
+  simulator SBOM to `5.65.103`; deployed to development and production and
+  recorded evidence in `docs/PRODUCTION-DEPLOYMENT-STATEMENT.md`.
 
 ## Completed in the 5.65.101–5.65.102 image and lab-runtime pass
 
