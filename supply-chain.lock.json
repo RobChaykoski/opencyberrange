@@ -463,10 +463,10 @@
       "sha256": "ebce9cfb2ac7054b84855f0917e795f3bcb2de5b4da8a226bf0ab5a1990a911e"
     },
     "platform/backend/app/data/about/about.json": {
-      "sha256": "a90c5f4fa6a08c6b66e224e4f7c4d5aa9ef96ff1f8f462e37f7ad753d2324dfd"
+      "sha256": "43dcd13dcc36e7fcb0b0b9a0ea4139d3ed4e12b875ffd8c87acf684f3bb5735d"
     },
     "platform/backend/app/data/about/build.json": {
-      "sha256": "d9c46ea4048269bf62717c81a6c002d56015703d6eaa712ea8604bca52f5ab1b"
+      "sha256": "a5766719df8e400b72cd132159f897b8b070c02ea3a9c8ddec2f0130c41436fb"
     },
     "platform/backend/app/data/about/licenses/Aman-Hardikar-NOTICE.txt": {
       "sha256": "08a32880c958ace7f026a66549997cfe13f3b4de4ade22a1bf9ba17dc09e9e55"
@@ -598,10 +598,10 @@
       "sha256": "d1e6cabcac7cecc6308bfeb516d77817245951aec95ccd07273eef76e9961234"
     },
     "platform/backend/app/data/about/sbom/frontend.cdx.json": {
-      "sha256": "b903acbf0d1e4bcf3499a51009191a547f582d73ff8ce7247ef5cf19a8ed1a1c"
+      "sha256": "2c546c7cc947c6e6cf169ee9945f15eb7801cd8dd565cca19f0419fe471f5993"
     },
     "platform/backend/app/data/about/sbom/manifest.json": {
-      "sha256": "db97fa0753f603521d912845463f3f1c73d6602239b9e58ff8f72c4c9852a4b1"
+      "sha256": "418b719b22489189af50f5c3dc4d6054a655c36fd7b4ffbdc1ca82490d13f930"
     },
     "platform/backend/app/data/about/sbom/ready-labs-simulator.cdx.json": {
       "sha256": "ace4e603cae616caf52f72cf7fba342e25b08e949e0f2b1f124beaa6463ba03d"
@@ -1786,10 +1786,10 @@
       "sha256": "8a1c27858157bd3b779dc18ea002d92b91f9267e552e90a90addb15600665866"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "ed0b6189629ff8ef44329cf59479b8b47b8eb683d54a778c54702bc3ca0d342f"
+      "sha256": "9ea7c753cf50f34cb03b68e442fdb7cf33a5dff2b65bbde5cbc02204170dca8e"
     },
     "platform/frontend/package.json": {
-      "sha256": "1f188bb23dded4225bda22a4527043ba736733e8aafd8aba27d3887b748d7c2b"
+      "sha256": "af15dc92157f00c7abc41c8cdc06aa2ffa06955ac7e7ad586c781a03a85e64fb"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:fe4e3450-641b-43ac-8bd9-4d5aa7f5a4bd",
+  "serialNumber": "urn:uuid:9eec4aa9-8c29-4be5-99d4-657b25a90a1c",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-28T20:53:32.430Z",
+    "timestamp": "2026-12-31T21:32:13.953Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -19,12 +19,12 @@
       }
     ],
     "component": {
-      "bom-ref": "opencyberrange-frontend@5.65.97",
+      "bom-ref": "opencyberrange-frontend@5.65.104",
       "type": "library",
       "name": "frontend",
-      "version": "5.65.97",
+      "version": "5.65.104",
       "scope": "required",
-      "purl": "pkg:npm/opencyberrange-frontend@5.65.97",
+      "purl": "pkg:npm/opencyberrange-frontend@5.65.104",
       "properties": [
         {
           "name": "cdx:npm:package:private",
@@ -1075,12 +1075,12 @@
       ]
     },
     {
-      "bom-ref": "@one-ini/wasm@0.2.1",
+      "bom-ref": "@one-ini/wasm@0.2.3",
       "type": "library",
       "name": "@one-ini/wasm",
-      "version": "0.2.1",
+      "version": "0.2.3",
       "scope": "optional",
-      "purl": "pkg:npm/%40one-ini/wasm@0.2.1",
+      "purl": "pkg:npm/%40one-ini/wasm@0.2.3",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -1090,13 +1090,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/@one-ini/wasm/-/wasm-0.2.1.tgz"
+          "url": "https://registry.npmjs.org/@one-ini/wasm/-/wasm-0.2.3.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "4d4a8445718d4e27d9f72da0df03f142bc371e91efff4d83b16dc3f744fdc74861a27acbd59aa94a636b5365e4a08ab47cfd4dea065f550cf2d85c3566f18136"
+          "content": "206754c264b9b89cbdc3e3925c862d9997fac8cb58cf5f0d6786e6d91836a130adfc2be9db8561a6386d6861be6f0c03b3ad53e2bc006409f120e0a1cbd00588"
         }
       ],
       "licenses": [
@@ -3345,12 +3345,12 @@
       ]
     },
     {
-      "bom-ref": "commander@14.0.3",
+      "bom-ref": "commander@15.1.0",
       "type": "library",
       "name": "commander",
-      "version": "14.0.3",
+      "version": "15.1.0",
       "scope": "optional",
-      "purl": "pkg:npm/commander@14.0.3",
+      "purl": "pkg:npm/commander@15.1.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -3360,13 +3360,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/commander/-/commander-14.0.3.tgz"
+          "url": "https://registry.npmjs.org/commander/-/commander-15.1.0.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "1fecb4268fd3d5167da8f3f8121d6991c41c2d1825ada25a48ba323ad1f1bba01aa648d6542cb64a2b75410e31dc39e0f2a0e54ac6447adee0e4fab4e8cbd383"
+          "content": "7209d0f3c4d1ad6702ee956ae3a47325544c92dbb75b645c6e7a227677c1b25d5b983081c094bfb9d7086692a80ab6c0618682aaccf5c990952206c8694ddd75"
         }
       ],
       "licenses": [
@@ -3765,12 +3765,12 @@
       ]
     },
     {
-      "bom-ref": "editorconfig@3.0.2",
+      "bom-ref": "editorconfig@4.0.3",
       "type": "library",
       "name": "editorconfig",
-      "version": "3.0.2",
+      "version": "4.0.3",
       "scope": "optional",
-      "purl": "pkg:npm/editorconfig@3.0.2",
+      "purl": "pkg:npm/editorconfig@4.0.3",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -3780,13 +3780,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/editorconfig/-/editorconfig-3.0.2.tgz"
+          "url": "https://registry.npmjs.org/editorconfig/-/editorconfig-4.0.3.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "4f48b1f0686dc722957d414472f74d0eddd81aa9709051db0f8ff96e01540e0166c6123f712440789f3bfd2cfffc2abc11a9ba257fdedb7464a053bbd4feda00"
+          "content": "b5f0acfa84f77872134601d0ec5a70650c54306804f254e67eac7b4ba0d9bfac1f20daa9288098cf6e8e4d5f6280fdb3ca9ba6264e897286cd58cabb3836ffa0"
         }
       ],
       "licenses": [
@@ -4817,12 +4817,12 @@
       ]
     },
     {
-      "bom-ref": "glob@14.0.9",
+      "bom-ref": "glob@15.0.20",
       "type": "library",
       "name": "glob",
-      "version": "14.0.9",
+      "version": "15.0.20",
       "scope": "optional",
-      "purl": "pkg:npm/glob@14.0.9",
+      "purl": "pkg:npm/glob@15.0.20",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -4832,13 +4832,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/glob/-/glob-14.0.9.tgz"
+          "url": "https://registry.npmjs.org/glob/-/glob-15.0.20.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "6ffe969e9e3861a0d612382c51db8f78eab65ffd7f66f851a523b0288e7e4290ad2ca1a90b274c5ee4037268aa14e568b133a823e83bbd7c19ae6a73f5b53d2f"
+          "content": "cdb843a14e69a252f01c2b3e1ccb46c63f4999c3ad22efe166ed672769791cfa46ffade6e7f44dfa1c5b6eb910e3cd9861381c38b894d172fcb53b8700256bcd"
         }
       ],
       "licenses": [
@@ -5546,12 +5546,12 @@
       ]
     },
     {
-      "bom-ref": "js-beautify@2.0.3",
+      "bom-ref": "js-beautify@2.1.0",
       "type": "library",
       "name": "js-beautify",
-      "version": "2.0.3",
+      "version": "2.1.0",
       "scope": "optional",
-      "purl": "pkg:npm/js-beautify@2.0.3",
+      "purl": "pkg:npm/js-beautify@2.1.0",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -5561,13 +5561,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/js-beautify/-/js-beautify-2.0.3.tgz"
+          "url": "https://registry.npmjs.org/js-beautify/-/js-beautify-2.1.0.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "73215b877b643e19279d30ffd1b2dfd13d32cb66486ea2f4e66b6dcdbb78cb565fafb371a97419eb676404b2acde81c7fe5a639834409dc8898925323b2f17c1"
+          "content": "b8a76c4a16aafa4c4975d1564bc3d1538a87f997faebb122cbcf779446eaa227980a0f7af29e29db3adfc7d76dafc468aebcd353a47320833a314b081fdf3362"
         }
       ],
       "licenses": [
@@ -6456,39 +6456,6 @@
       ]
     },
     {
-      "bom-ref": "minipass@7.1.3",
-      "type": "library",
-      "name": "minipass",
-      "version": "7.1.3",
-      "scope": "optional",
-      "purl": "pkg:npm/minipass@7.1.3",
-      "properties": [
-        {
-          "name": "cdx:npm:package:development",
-          "value": "true"
-        }
-      ],
-      "externalReferences": [
-        {
-          "type": "distribution",
-          "url": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz"
-        }
-      ],
-      "hashes": [
-        {
-          "alg": "SHA-512",
-          "content": "b44047a839c8a0cff5ad7304d738246bd83a43695ca029311cbb9cece0c9e41c5b3f977873667970682d5c092ee7ddb4d02c7b762b874ce61f4810fc9fa9a6f0"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "BlueOak-1.0.0"
-          }
-        }
-      ]
-    },
-    {
       "bom-ref": "ms@2.1.3",
       "type": "library",
       "name": "ms",
@@ -7063,12 +7030,12 @@
       ]
     },
     {
-      "bom-ref": "path-scurry@3.0.3",
+      "bom-ref": "path-scurry@4.1.8",
       "type": "library",
       "name": "path-scurry",
-      "version": "3.0.3",
+      "version": "4.1.8",
       "scope": "optional",
-      "purl": "pkg:npm/path-scurry@3.0.3",
+      "purl": "pkg:npm/path-scurry@4.1.8",
       "properties": [
         {
           "name": "cdx:npm:package:development",
@@ -7078,13 +7045,13 @@
       "externalReferences": [
         {
           "type": "distribution",
-          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-3.0.3.tgz"
+          "url": "https://registry.npmjs.org/path-scurry/-/path-scurry-4.1.8.tgz"
         }
       ],
       "hashes": [
         {
           "alg": "SHA-512",
-          "content": "21eddcdc5fbb5893940abd2bf15f2e12e9d8e528f83c6143a0166f170ec998726cffe1f91992be1ac20cf2d1cc719cbb736ed98fe53534e715cea942eed049a6"
+          "content": "32fe9f63913273c3da1780730586c059a4f3a5c17c9c4cc517d3ba85156e88f23b4dd260e47615b6a8248a53fc1db1801e97c7cc8e63b65681f060ca14c02bdd"
         }
       ],
       "licenses": [
@@ -8255,6 +8222,39 @@
       ]
     },
     {
+      "bom-ref": "verkit@0.5.0",
+      "type": "library",
+      "name": "verkit",
+      "version": "0.5.0",
+      "scope": "optional",
+      "purl": "pkg:npm/verkit@0.5.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        }
+      ],
+      "externalReferences": [
+        {
+          "type": "distribution",
+          "url": "https://registry.npmjs.org/verkit/-/verkit-0.5.0.tgz"
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-512",
+          "content": "bb827586be98f82fe18addf81b02f77887147f7c27813f139585232bbb64d23c7274a2c0ab7b18be27e37530c0e94dca08a45c40240319ffecae3c5f645de5ee"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
       "bom-ref": "vite@8.4.6",
       "type": "library",
       "name": "vite",
@@ -8892,7 +8892,7 @@
   ],
   "dependencies": [
     {
-      "ref": "opencyberrange-frontend@5.65.97",
+      "ref": "opencyberrange-frontend@5.65.104",
       "dependsOn": [
         "@novnc/novnc@1.7.0",
         "@simplewebauthn/browser@14.2.0",
@@ -9104,7 +9104,7 @@
       "dependsOn": []
     },
     {
-      "ref": "@one-ini/wasm@0.2.1",
+      "ref": "@one-ini/wasm@0.2.3",
       "dependsOn": []
     },
     {
@@ -9381,7 +9381,7 @@
         "@vue/compiler-dom@3.5.48",
         "vue@3.5.48",
         "@vue/server-renderer@3.5.48",
-        "js-beautify@2.0.3",
+        "js-beautify@2.1.0",
         "vue-component-type-helpers@3.4.5"
       ]
     },
@@ -9520,7 +9520,7 @@
       ]
     },
     {
-      "ref": "commander@14.0.3",
+      "ref": "commander@15.1.0",
       "dependsOn": []
     },
     {
@@ -9597,12 +9597,12 @@
       ]
     },
     {
-      "ref": "editorconfig@3.0.2",
+      "ref": "editorconfig@4.0.3",
       "dependsOn": [
-        "@one-ini/wasm@0.2.1",
-        "commander@14.0.3",
+        "@one-ini/wasm@0.2.3",
+        "commander@15.1.0",
         "minimatch@11.0.28",
-        "semver@7.8.6"
+        "verkit@0.5.0"
       ]
     },
     {
@@ -9833,11 +9833,10 @@
       ]
     },
     {
-      "ref": "glob@14.0.9",
+      "ref": "glob@15.0.20",
       "dependsOn": [
         "minimatch@11.0.28",
-        "minipass@7.1.3",
-        "path-scurry@3.0.3"
+        "path-scurry@4.1.8"
       ]
     },
     {
@@ -9947,11 +9946,11 @@
       "dependsOn": []
     },
     {
-      "ref": "js-beautify@2.0.3",
+      "ref": "js-beautify@2.1.0",
       "dependsOn": [
         "config-chain@1.1.13",
-        "editorconfig@3.0.2",
-        "glob@14.0.9",
+        "editorconfig@4.0.3",
+        "glob@15.0.20",
         "js-cookie@3.0.8",
         "nopt@10.0.1"
       ]
@@ -10122,10 +10121,6 @@
       ]
     },
     {
-      "ref": "minipass@7.1.3",
-      "dependsOn": []
-    },
-    {
       "ref": "ms@2.1.3",
       "dependsOn": []
     },
@@ -10229,11 +10224,8 @@
       "dependsOn": []
     },
     {
-      "ref": "path-scurry@3.0.3",
-      "dependsOn": [
-        "lru-cache@11.6.8",
-        "minipass@7.1.3"
-      ]
+      "ref": "path-scurry@4.1.8",
+      "dependsOn": []
     },
     {
       "ref": "pathe@2.0.3",
@@ -10432,6 +10424,10 @@
     },
     {
       "ref": "util-deprecate@1.0.2",
+      "dependsOn": []
+    },
+    {
+      "ref": "verkit@0.5.0",
       "dependsOn": []
     },
     {
