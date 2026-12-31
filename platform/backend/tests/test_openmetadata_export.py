@@ -120,6 +120,15 @@ def test_bundle_counts_and_policy_context_are_complete():
         assert relation["to"] in known, relation
 
 
+def test_source_hash_is_line_ending_independent(tmp_path):
+    module = _module()
+    lf = tmp_path / "source-lf.yaml"
+    crlf = tmp_path / "source-crlf.yaml"
+    lf.write_bytes(b"tracks:\n  - id: ai\n")
+    crlf.write_bytes(b"tracks:\r\n  - id: ai\r\n")
+    assert module.sha256_file(lf) == module.sha256_file(crlf)
+
+
 def test_data_dictionary_fields_have_policy_metadata():
     serialized = _bundle()
     data_dictionary = json.loads(serialized["data-dictionary.json"])

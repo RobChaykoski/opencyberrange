@@ -48,7 +48,6 @@ from app.services.exercise_quiz import quiz_available
 from app.services.forecast import linear_forecast
 from app.services.period import parse_window
 from app.services.spreadsheet_safety import neutralize_row
-from app.routers.courses import get_course_completed_lab_ids
 from app.routers.curriculum import (
     _is_lab_visible,
     get_accessible_exclusive_lab_ids,

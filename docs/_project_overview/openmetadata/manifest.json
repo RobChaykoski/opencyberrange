@@ -348,7 +348,7 @@
   "sourceFiles": [
     {
       "path": "versions.yaml",
-      "sha256": "ac55d72faacbaf9b7b70f7c42e81a0fb6545bc9a3d0b30cbea5309be48b5811b"
+      "sha256": "4669cf8d2b798c4ce807ce265c6e5c45a576a1ca859ab4370c4e3753842a2baf"
     },
     {
       "path": "curriculum-manifest.yaml",
@@ -372,11 +372,11 @@
     },
     {
       "path": "platform/backend/app/data/evidence-notebook-opt-outs.yaml",
-      "sha256": "7368bb91bc5e53f2898108549b212d3f97b0b73bfbbeefd1aa1a3da97f4ff9b2"
+      "sha256": "cf7283a3e7747eabdaf7575d4a4b5650787ba88a708169c326dc2d14bd1aeb21"
     },
     {
       "path": "platform/backend/app/data/nice/lab-mappings.yaml",
-      "sha256": "58c37abb4ca12133f8a0ebc61dc6fee8a3288c1cd5ebf181ec34fe56b230eb80"
+      "sha256": "a9df7eb88b62b4c2c088bb84af2f5c01122d07e0ad36a6b95ea7319f8ea86fe4"
     },
     {
       "path": "platform/backend/app/data/nice/nice-v2.2.0.json.gz",
@@ -384,11 +384,11 @@
     },
     {
       "path": "platform/backend/app/data/achievements.yaml",
-      "sha256": "a25d9498fece612844e27796ee0f65bead360329e3530e6f4fece5a8e48e6a82"
+      "sha256": "a736a77c7d7d874cae3df545a3c9db2aa4737d886af3c6ea9b44f62dd8db76d3"
     },
     {
       "path": "platform/backend/app/data/badge-competencies.yaml",
-      "sha256": "bdabf10dc8c689029a10e8176a1cb917d770420dfc942bde788430fdcf51c58b"
+      "sha256": "dc0a9a0c87580295719bcfa8df0a3b26416c04e62a9d744e586a408f395c48dc"
     },
     {
       "path": "platform/backend/app/data/certification-question-banks.yaml",
@@ -404,7 +404,7 @@
     },
     {
       "path": "docs/flag-rotation-baseline.txt",
-      "sha256": "3ff7abe1dcc5795cc87e94a03d69bd35a668e2c582f6684b39002d1e9c04a62d"
+      "sha256": "5da421913663ccbb27b6615abfc57467193f23c822d2a3e607fe77c8d68c38b4"
     },
     {
       "path": "services/context-service/fixtures/metadata.json",

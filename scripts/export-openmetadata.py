@@ -107,12 +107,15 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+BINARY_SUFFIXES = {".gz", ".png", ".jpg", ".jpeg", ".webp", ".zip", ".pdf", ".bin"}
+
+
 def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+    """Hash source files identically on Windows and Linux checkouts."""
+    data = path.read_bytes()
+    if path.suffix.lower() not in BINARY_SUFFIXES:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def canonical_json(data: Any) -> str:
