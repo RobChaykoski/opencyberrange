@@ -389,6 +389,13 @@
                 >
                   ZAP
                 </button>
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm"
+                  @click="toggleTool('nuclei')"
+                >
+                  Nuclei
+                </button>
               </div>
             </details>
             <button

@@ -244,6 +244,20 @@
           </svg>
           <span v-show="!collapsed" class="nav-item__label">ZAP scan</span>
         </button>
+        <button
+          type="button"
+          aria-label="Nuclei scan planner (opens in a panel)"
+          title="Nuclei scan planner - build an authorised template-scoped scan"
+          class="nav-item nav-item--button"
+          @click="toggleTool('nuclei')"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-item__icon" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/>
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+          </svg>
+          <span v-show="!collapsed" class="nav-item__label">Nuclei scan</span>
+        </button>
       </div>
 
       <template v-if="showUserNav">

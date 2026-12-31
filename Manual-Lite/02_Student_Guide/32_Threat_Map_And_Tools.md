@@ -72,6 +72,7 @@ shortcut, or the active-lab toolbar.
 | **OT scan** | Build a slow, scoped nmap command for OT protocols | Yes, command planner |
 | **ATT&CK** | Explore techniques and build a coverage layer | No, needs internet |
 | **ZAP scan** | Build an authorised ZAP baseline or full-scan command | Yes, command planner |
+| **Nuclei scan** | Build an authorised, template-scoped Nuclei command | Yes, command planner |
 
 ### How the panel behaves
 
@@ -104,12 +105,32 @@ planner writes a command and a triage checklist; it does not run a scan.
 ZAP reports candidates. A person still has to reproduce each finding, decide
 whether it matters, and write the remediation and retest note.
 
+### Nuclei scan planner
+
+Nuclei is a template-driven scanner. The planner writes an authorised command
+with one template scope, conservative rate limits, JSONL output, no OAST
+callbacks, and no update check. It never runs Nuclei or fetches templates.
+
+1. Enter a practice target URL. Do not put credentials in the URL.
+2. Choose the default missing-security-headers template or a reviewed custom
+   template path or ID.
+3. Choose Docker or a local Nuclei install, the severity filter, and the rate
+   and timeout limits.
+4. Tick all three authorisation boxes to enable **Copy command**.
+5. Download Nuclei if you do not have it, run the command in your lab, then
+   follow the **After the scan** checklist.
+
+!!! warning
+    Templates are code. Review a custom template before running it, keep reports
+    inside the lab, and do not scan shared or production services. A clean
+    template scan is not a security proof.
+
 ## Privacy
 
 The threat map uses a local, aggregated snapshot. The Tools panel does not send
 your learner record, prompts, or lab traffic to a third party. External tools
-such as ATT&CK Navigator need internet access and are labelled. The ZAP planner
-makes no network request at all.
+such as ATT&CK Navigator need internet access and are labelled. The ZAP and
+Nuclei planners make no network request at all.
 
 ## Where to go next
 

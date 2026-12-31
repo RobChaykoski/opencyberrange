@@ -68,6 +68,23 @@
       </button>
     </section>
 
+    <section v-if="nuclei" class="zap-note" aria-labelledby="nuclei-note-title">
+      <div>
+        <p class="tools-head__eyebrow">Template-driven scanning</p>
+        <h2 id="nuclei-note-title">Nuclei runs reviewed templates, so the panel scopes the plan</h2>
+        <p>
+          The Nuclei planner writes a single-target command with an explicit
+          template scope, conservative rate limits, no OAST callbacks, and a
+          JSONL report path. It does not run a scan or fetch templates. Review
+          the template first, then run the command only against an isolated
+          practice target.
+        </p>
+      </div>
+      <button type="button" class="btn btn--secondary btn--sm" @click="openTool('nuclei')">
+        Open the Nuclei planner
+      </button>
+    </section>
+
     <section class="tools-how" aria-labelledby="tools-how-title">
       <h2 id="tools-how-title">How tools work here</h2>
       <ul>
@@ -88,8 +105,8 @@
         </li>
         <li>
           <strong>Same shortcuts everywhere.</strong> The active-lab toolbar uses
-          the same tool keys: CyberChef, OT scan, ATT&amp;CK, and ZAP. One
-          behaviour, one set of permissions.
+          the same tool keys: CyberChef, OT scan, ATT&amp;CK, ZAP, and Nuclei.
+          One behaviour, one set of permissions.
         </li>
       </ul>
     </section>
@@ -104,6 +121,7 @@ import { useToolPanel } from '../composables/useToolPanel'
 
 const { openTool, toolList } = useToolPanel()
 const zap = computed(() => toolList.value.find((tool) => tool.key === 'zap'))
+const nuclei = computed(() => toolList.value.find((tool) => tool.key === 'nuclei'))
 </script>
 
 <style scoped>

@@ -93,6 +93,14 @@ target behind the CRS WAF. Record whether the WAF blocked, logged, or missed the
 request, and write a defensive fix or detection for every successful test. Do
 not scan hosted Academy labs with local tooling.
 
+### Template-scoped scanning with Nuclei
+
+Use the offline Nuclei scan planner in the Tools panel (`/tools/nuclei-scan/`)
+to generate a single-target command from a reviewed template or template path
+with conservative limits, no OAST callbacks, and no update checks. Reproduce any
+candidate finding by hand and keep reports inside the lab. The planner does not
+run Nuclei or fetch templates; see [`NUCLEI-SCAN-PLANNER.md`](NUCLEI-SCAN-PLANNER.md).
+
 ### GOAD Active Directory
 
 Use the official GOAD provisioner with host-only networking. GOAD-Light is the

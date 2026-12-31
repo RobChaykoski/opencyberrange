@@ -56,7 +56,7 @@ records. OpenIAM is fetched separately as its own compose stack.
 | Endpoint detection | Wazuh, Sysmon, Fail2Ban, Lynis | SOC01/SOC04/SOC07 labs | Endpoint control evidence | Collector host hardening | Clinical endpoint compliance |
 | Network detection | Suricata, Zeek, Security Onion | SOC02/SOC03/SOC08 labs | Detection-control evidence | Sensor detection evidence | Clinical network monitoring evidence |
 | Full packet capture / NSM | Arkime | network-2-7 indexed session triage lab | Aggregate session evidence and links; no PCAP or payload (OpenGRC ADR 0060) | Sensor context | Clinical network investigation reference |
-| Web/VM scanning | OpenVAS, Nessus, Nikto, OWASP ZAP | Web application security labs, the ZAP scan planner, and `web-11-11-zap-baseline-triage` | Vulnerability-management control evidence | Web service exposure evidence | Clinical web app vulnerability evidence |
+| Web/VM scanning | OpenVAS, Nessus, Nikto, OWASP ZAP, Nuclei | Web application security labs, the ZAP and Nuclei scan planners, and `web-11-11-zap-baseline-triage` | Vulnerability-management control evidence | Web service exposure evidence | Clinical web app vulnerability evidence |
 | Source attack-surface inventory | OWASP Noir | Source-side endpoint inventory for the `web-11-1-api-inventory` extension and code-review labs; instructor demo by default | Endpoint inventory to bound a connector review | Route list for test harnesses | Route inventory for a clinical app review |
 | Asset ownership | Ralph, NetBox | Asset ownership report | Asset/control scope | Data-source ownership | Clinical asset ownership |
 | Endpoint compliance | Fleet | Endpoint compliance report | Control evidence | Collector posture | Clinical device posture |
@@ -97,6 +97,12 @@ reference only. See `docs/DETECTION-ENGINEERING-PATHWAY.md` (DET-08) and the
 OWASP ZAP is a desktop scanner. OCR exposes a first-party scan planner in the
 Tools panel and uses ZAP in the `web-11-11-zap-baseline-triage` Web lab; the
 planner does not bundle or run ZAP. See `docs/ZAP-SCAN-PLANNER.md`.
+
+Nuclei is a template-driven scanner. OCR exposes a first-party Nuclei scan
+planner in the Tools panel that produces a single-target, template-scoped
+command with no OAST callbacks, no update checks, and conservative limits; the
+planner does not bundle, download, or run Nuclei. See
+`docs/NUCLEI-SCAN-PLANNER.md`.
 
 ### Localization, scenario, and content tooling
 

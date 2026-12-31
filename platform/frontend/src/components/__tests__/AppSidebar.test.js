@@ -65,6 +65,7 @@ describe('AppSidebar navigation', () => {
       'OT scan',
       'ATT&CK',
       'ZAP scan',
+      'Nuclei scan',
     ]))
     expect(wrapper.text()).toContain('Explore')
   })
@@ -77,6 +78,8 @@ describe('AppSidebar navigation', () => {
     expect(allTools.attributes('href')).toBe('/toolbox')
     const zap = wrapper.findAll('button').find((button) => button.text().includes('ZAP scan'))
     expect(zap).toBeTruthy()
+    const nuclei = wrapper.findAll('button').find((button) => button.text().includes('Nuclei scan'))
+    expect(nuclei).toBeTruthy()
   })
 
   it('keeps the instructor workspace separate from the learner library', async () => {

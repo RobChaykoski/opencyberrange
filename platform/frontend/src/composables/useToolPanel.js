@@ -52,6 +52,19 @@ const TOOLS = Object.freeze({
     attribution:
       'OWASP ZAP is an Apache-2.0 project by the ZAP community. The planner is first-party and writes a command; it does not bundle or run ZAP.',
   },
+  nuclei: {
+    key: 'nuclei',
+    title: 'Nuclei scan planner',
+    url: '/tools/nuclei-scan/',
+    category: 'Web application scanning',
+    description:
+      'Build an authorised, template-scoped Nuclei scan, then triage the JSONL findings.',
+    tags: ['Offline', 'Planner', 'Templates'],
+    downloadUrl: 'https://github.com/projectdiscovery/nuclei/releases',
+    downloadLabel: 'Download Nuclei',
+    attribution:
+      'Nuclei is an MIT-licensed project by ProjectDiscovery. The planner is first-party and writes a command; it does not bundle or run Nuclei.',
+  },
 })
 
 const activeKey = ref(null)

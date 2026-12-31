@@ -13,6 +13,11 @@ All notable changes to OpenCyberRange are recorded here.
   `docs/HOMELAB-EXTERNAL-TRACKS.md` maps optional Wazuh, WAF/Juice Shop, local
   AI triage, Security Onion, MobSF, Nmap, PortSwigger, and GOAD tracks to the
   built-in catalogue with safety and resource guidance.
+- **Nuclei scan planner:** the tool catalogue adds an offline, first-party
+  command planner for template-scoped Nuclei scans with explicit target and
+  template validation, conservative limits, JSONL output, no OAST callbacks,
+  no update checks, and authorisation gating. It does not bundle or run Nuclei.
+  See `docs/NUCLEI-SCAN-PLANNER.md`.
 - **OpenMetadata export bundle:** deterministic publication-safe metadata
   export under `docs/_project_overview/openmetadata/` covering curriculum,
   assessments, competencies, controls, relations, and policy context, with

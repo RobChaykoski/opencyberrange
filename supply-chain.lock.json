@@ -1852,7 +1852,7 @@
       "sha256": "37e93289ff21a47eb4aa2531bde86b1a80cccf93ce764a89874649615310655a"
     },
     "platform/frontend/src/components/AppSidebar.vue": {
-      "sha256": "f0158219112eff5842c798854b1b22896cc6b0567c707570babed12f0942cb03"
+      "sha256": "b94fdc3344d13ab20cf8ffa923ebad9d6c59a4ca0bdd95f70df8ff2806dcd506"
     },
     "platform/frontend/src/components/AuditHistory.vue": {
       "sha256": "6fd348630ad701b1df91d51577b2c6491d9518eb421bfee4da8ec497a3eaa934"
@@ -2104,7 +2104,7 @@
       "sha256": "a64cee745744d94daf3bcaf12714d7469902809363b842b3b1aadd34b5c1bb87"
     },
     "platform/frontend/src/components/ToolIcon.vue": {
-      "sha256": "72c036bb0a243f1a477e121ed6295c9c55ddcf271c83e2eed8bba31002645175"
+      "sha256": "84eadf396a6b45518b8e4285f4b4f1b69a22796fa29e64c86ce2b9d7f462ae6e"
     },
     "platform/frontend/src/components/ToolPanel.vue": {
       "sha256": "887f08586c1bc8f707111c89dfad9f27688bfc45aeba6d5b3c5435df98a95627"
@@ -2155,7 +2155,7 @@
       "sha256": "e2fb81ec7bf968e70a34dc897869b08bcd5dfd0e0aae836623fd0bedfb490e1d"
     },
     "platform/frontend/src/components/__tests__/AppSidebar.test.js": {
-      "sha256": "f8f9784de13b5ed033c814c16768952bc0edb4e5a144ec1256aabd029f0c9615"
+      "sha256": "8d73a10be996cafd1b8fe0042e0e814eecc96a11e20403bb030d3733948906fb"
     },
     "platform/frontend/src/components/__tests__/CareerAtlas.test.js": {
       "sha256": "ef212034317974f0652d03ad2b9cd24be1e72f4226b602c4874f5073145a8284"
@@ -2470,10 +2470,10 @@
       "sha256": "21dad621cc32142a0cde5d494f5c69d49396956068f78d323143612ad412dd49"
     },
     "platform/frontend/src/composables/useToolPanel.js": {
-      "sha256": "cfef50f3e9bdfc884676416a186701cb742a1735a56af744fe227e4a3010bff2"
+      "sha256": "bee6f7f474bcf5497d28f8c32794919a9177138484b62743bcdfef5fbeb0806d"
     },
     "platform/frontend/src/composables/useToolPanel.test.js": {
-      "sha256": "a9c09c3b0e5faaf0c6ca1ff5f6be17db93319c40ba766920e5a83cfbc3f4e2f4"
+      "sha256": "8c85a7594e3a6c527af14c0d4349c933e4394181829459faa8ed7d71dae78941"
     },
     "platform/frontend/src/composables/useVpnStatus.js": {
       "sha256": "337ad95c173fb0f067ec6abaa6b2e76783566e4a8adf6883d0eb884ef9a5e28b"
@@ -2749,10 +2749,10 @@
       "sha256": "07d524b17f052bf6cf1744692f57e7483b0c30732c43b92e512a1783031f405b"
     },
     "platform/frontend/src/views/Tools.vue": {
-      "sha256": "aad0b5f3f58031d44ea7c355df159712622d3e579631a85427ecf8bdfd9ec294"
+      "sha256": "925809390cf4c3192b1c0056bc7c57b539b7456a2921264326dc5f0a4dc7f48d"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "f242d361481dd13825dcdbad231109de59d20952622bd3a121a053342693a539"
+      "sha256": "c3f4cb511ca9abe2fea5e988b4e14142091ba5141e3829cd89a04e7dbd33f490"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "59a16875994a24880c2d1bd58f550107865fd01deef08d410efc6adc201e3489"

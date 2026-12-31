@@ -52,7 +52,7 @@ The sidebar groups links into sections. You see only the sections your role allo
 | --- | --- | --- |
 | Workspace | Dashboard, RangeBox | Learners and instructors |
 | Learn | Courses, Exercises, Workbooks, Analyst answers, Practice exams | Learners and instructors |
-| Tools | All tools, CyberChef, OT scan, ATT&CK, ZAP scan | Everyone |
+| Tools | All tools, CyberChef, OT scan, ATT&CK, ZAP scan, Nuclei scan | Everyone |
 | Your progress | Journey & mission, Impact & recognition, Cyber DNA, Career GPS, Evidence portfolio | Learners and instructors |
 | Explore | Threat map, Events, Celebration wall | Learners and instructors |
 | Teaching | Course workspace, Exercise authoring, Evidence review, Contract review, Reports & analytics, Surveys | Instructors |
@@ -65,8 +65,9 @@ The sidebar groups links into sections. You see only the sections your role allo
 
 **Tools** is one catalogue for every role. **All tools** opens `/toolbox`; the
 shortcuts open the same allow-listed panel as the active-lab toolbar. The
-**ZAP scan** planner writes a command for a practice target; it does not run a
-scan. See [Threat map and tools](../02_Student_Guide/32_Threat_Map_And_Tools.md).
+**ZAP scan** and **Nuclei scan** planners write commands for a practice target;
+they do not run a scan. See
+[Threat map and tools](../02_Student_Guide/32_Threat_Map_And_Tools.md).
 
 **Events** replaces the older Team Challenges module: it lists opt-in,
 time-boxed competitions and the community calendar. Events appear only when an

@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-73 document(s) in this group.
+74 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -51,6 +51,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [LTI 1.3 Advantage: design contract](../../LTI.md) | `reference` | internal | unreviewed |  | unset |
 | [Career GPS navigation contract](../../NAVIGATION-CONTRACT.md) | `reference` | internal | unreviewed |  | unset |
 | [Next steps](../../NEXT-STEPS.md) | `reference` | internal | unreviewed |  | unset |
+| [Nuclei scan planner](../../NUCLEI-SCAN-PLANNER.md) | `reference` | internal | unreviewed |  | unset |
 | [Plain-language glossary](../../PLAIN-LANGUAGE-GLOSSARY.md) | `reference` | internal | unreviewed |  | unset |
 | [Platform-enforced lab topology](../../PLATFORM-TOPOLOGY-ENFORCEMENT.md) | `reference` | internal | unreviewed |  | unset |
 | [Polish standard](../../POLISH-STANDARD.md) | `reference` | internal | unreviewed |  | unset |
