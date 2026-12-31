@@ -131,6 +131,45 @@ def test_nginx_sets_forwarded_for_for_api_requests():
         assert "X-Real-IP $remote_addr" in text
 
 
+def test_login_spa_route_is_not_shadowed_by_public_login_images():
+    """A rebuilt frontend includes public/login/ imagery. Both nginx configs
+    must send /login and /login/ to the SPA entry point instead of letting
+    try_files hit the static directory and return 403."""
+    for name in ("nginx.conf", "nginx-ssl.conf"):
+        text = (ROOT / "platform" / "frontend" / name).read_text(encoding="utf-8")
+        static_root = text.index("    location / {")
+        for header in ("location = /login {", "location = /login/ {"):
+            start = text.index(header)
+            assert start < static_root, f"{name}: {header} must precede location /"
+            block = text[start : text.index("\n    }", start)]
+            assert "include /etc/nginx/snippets/security-headers.conf;" in block
+            assert "try_files /index.html =404;" in block
+            assert 'add_header Cache-Control "no-cache, no-store, must-revalidate";' in block
+
+
+def test_wiki_landing_redirects_use_named_locations_in_configs_and_generator():
+    """The /wiki/ landing page must emit a real Location header on 401/403
+    instead of serving /login content under a redirect status, and its
+    generator must preserve that after the next wiki rebuild."""
+    for name in ("nginx.conf", "nginx-ssl.conf"):
+        text = (ROOT / "platform" / "frontend" / name).read_text(encoding="utf-8")
+        start = text.index("    location = /wiki/ {")
+        block = text[start : text.index("\n    }", start)]
+        assert "error_page 401 = @wiki_login;" in block
+        assert "error_page 403 = @wiki_denied;" in block
+        assert "error_page 401 =302 /login;" not in block
+        assert "error_page 403 =302 /login;" not in block
+
+    generator = (ROOT / "tools" / "wiki-gen" / "generate.py").read_text(encoding="utf-8")
+    start = generator.index("def build_nginx_index_block():")
+    end = generator.index("def build_nginx(all_wikis):", start)
+    index_block = generator[start:end]
+    assert "error_page 401 = @wiki_login;" in index_block
+    assert "error_page 403 = @wiki_denied;" in index_block
+    assert "error_page 401 =302 /login;" not in index_block
+    assert "error_page 403 =302 /login;" not in index_block
+
+
 def test_docker_socket_proxy_allows_disk_usage_accounting():
     """Admin -> Disk Management calls /system/df through the socket proxy.
 

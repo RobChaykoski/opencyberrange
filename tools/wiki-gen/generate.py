@@ -242,8 +242,8 @@ def build_nginx_index_block():
     location = /wiki/ {{
         auth_request /_wiki_auth;
         auth_request_set $wiki_frame_ancestor $upstream_http_x_wiki_frame_ancestor;
-        error_page 401 =302 /login;
-        error_page 403 =302 /login;
+        error_page 401 = @wiki_login;
+        error_page 403 = @wiki_denied;
 
         alias {CONTENT_ROOT}/;
         index index.html;

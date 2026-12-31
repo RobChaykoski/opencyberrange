@@ -51,6 +51,10 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.104
+
+- **Sign-in stays reachable.** Opening the sign-in page or following a workbook redirect now returns the login screen instead of a directory error, including after a frontend rebuild.
+
 ## What's new in Release 5.65.103
 
 - **A clearer start.** The sign-in, registration, and password-recovery pages now share one branded layout with real product screenshots, shorter mobile previews, and lighter brand assets.

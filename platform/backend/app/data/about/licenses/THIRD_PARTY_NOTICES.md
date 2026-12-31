@@ -44,6 +44,16 @@ The project source and its original content are licensed under the
 [`BUILD_NOTICE.md`](BUILD_NOTICE.md). Third-party components remain under
 their own licences; the project licence does not override them.
 
+## Optional SOC copilot service
+
+`services/soc-copilot/` adapts the advisory-only alert triage helper from
+[`philfunk/cyber-range`](https://github.com/philfunk/cyber-range) (MIT,
+Copyright (c) 2026 Philippe Funk). It uses Python's standard library, includes a
+deterministic fallback, and has no automated-response endpoint. Upstream
+licence text: `services/soc-copilot/LICENSE.upstream`. Generated reports are
+bounded and advisory only; optional Ollama analysis is disabled unless
+`OLLAMA_URL` is configured.
+
 ## Release 4 update
 
 - Backend adds `ldap3==2.9.1` (LGPL-3.0-only), `python3-saml==1.16.0` (MIT),

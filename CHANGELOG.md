@@ -2,6 +2,18 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.104] - 2026-12-31
+
+### Fixed
+
+- **Sign-in route and workbook redirect:** `nginx.conf` and `nginx-ssl.conf`
+  now serve the SPA entry point for `/login` and `/login/` even though
+  `public/login/` holds login imagery, instead of returning 403 from the static
+  directory. The `/wiki/` landing location now uses named redirect locations so
+  its 401/403 responses send a real `Location` header, and the wiki generator
+  emits the same blocks on future rebuilds. This restores the sign-in page and
+  fixes the `ocr-monitor` `workbook-8443` check after a frontend rebuild.
+
 ## [5.65.103] - 2026-12-31
 
 ### Added

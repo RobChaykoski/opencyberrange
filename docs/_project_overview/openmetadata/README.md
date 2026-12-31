@@ -1,6 +1,6 @@
 # OpenMetadata export
 
-Status: **generated for release 5.65.103** from the repository's canonical
+Status: **generated for release 5.65.104** from the repository's canonical
 curriculum, assessment, competency, evidence, control, and data-dictionary
 sources.
 

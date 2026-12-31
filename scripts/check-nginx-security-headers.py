@@ -121,6 +121,23 @@ for path in NGINX_FILES:
     if "limit_req zone=auth_login" not in login:
         fail(f"{path.name} does not rate-limit /api/auth/login")
 
+    # /login is an SPA route, but public/login/ holds login imagery. The
+    # directory collision must not shadow the Vue route or the workbook
+    # redirect target.
+    for header in ("location = /login {", "location = /login/ {"):
+        login_route = block_after(text, header)
+        if not login_route:
+            fail(f"{path.name} is missing {header[:-2]}")
+        elif "try_files /index.html =404;" not in login_route:
+            fail(f"{path.name} {header[:-2]} does not serve the SPA entry point")
+        elif INCLUDE not in login_route:
+            fail(f"{path.name} {header[:-2]} is missing the security headers include")
+    wiki_index = block_after(text, "location = /wiki/ {")
+    if "error_page 401 = @wiki_login;" not in wiki_index:
+        fail(f"{path.name} /wiki/ must redirect 401 with the named wiki login location")
+    if "error_page 403 = @wiki_denied;" not in wiki_index:
+        fail(f"{path.name} /wiki/ must redirect 403 with the named wiki denied location")
+
 if failures:
     sys.exit(1)
 

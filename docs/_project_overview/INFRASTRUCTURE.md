@@ -1,6 +1,6 @@
 # Infrastructure and component communications
 
-Status: **current for release 5.65.103** (31 December 2026).
+Status: **current for release 5.65.104** (31 December 2026).
 
 This page shows the runtime components and every communication path that matters
 for operation, security review, and troubleshooting. It uses placeholders for
