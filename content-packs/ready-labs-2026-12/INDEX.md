@@ -29,7 +29,8 @@ Each lab entry uses the same fields the platform's `lab.yaml` and harness need:
 - **Environment** — service/host names and ports (never a hardcoded subnet)
 - **Tasks** — the observable work the learner must do
 - **Hints** — three staged hints; the last points at evidence, not the flag
-- **Test steps** — manifest checks with command and expected output
+- **Test steps** — the checks the lab must satisfy; canonical commands and
+  expected output live in `platform/tester/manifests/<slug>.yaml`
 - **Evidence and assessment** — notebook/artefact fields for the rubric
 - **Alignment** — competency IDs, NICE role codes, ATT&CK mappings
 - **Workbook and quiz** — page title, questions, and concept checks
@@ -47,6 +48,12 @@ the usual tier-to-difficulty pairing are recorded here:
 is the Network foundations chapter and DNSSEC builds on the preceding email/DNS
 labs; `cyber-physical-1-1-ghost-horizon` is level 1 / intermediate because it
 is the track's first lab but assumes the network prerequisite.
+
+Quiz length follows the same pattern: standard labs use a 3-question concept
+check, while `detection-3-2-multi-stage-hunt`, `ntn-4-1-mission-resilience-case`,
+`identity-7-1-iam-capstone`, `vm-8-1-vulnerability-management-capstone`,
+`soc-8-1-security-onion-capstone`, `platform-9-1-platform-engineering-capstone`,
+and `neteng-9-1-network-engineering-capstone` use 5-question concept checks.
 
 ## Alignment needed when a lab is brought back
 
