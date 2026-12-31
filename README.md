@@ -6,6 +6,14 @@ Students open a web portal, launch isolated Docker labs (including an in-browser
 
 Current release: see [Release tags](docs/RELEASES.md); the signed tag and [`versions.yaml`](versions.yaml) are authoritative. Edition: **Community / Academic**, single host
 
+> **SWOCTS platform architecture:** OpenCyberRange (OCR / OCR-v2) is the
+> learning and identity host of the SWOCTS platform. The canonical cross-repo
+> logical, deployment and repository-ownership diagrams are maintained at
+> `E:\Repos\Opnsense-Fork\ARCHITECTURE.md`
+> (`docs/assets/platform-architecture.svg`, `docs/assets/platform-topology.svg`,
+> `docs/assets/repo-architecture-map.svg`). Link to the published copy rather
+> than duplicating them.
+
 [![Platform](https://img.shields.io/badge/platform-Release%205-8b5cf6)](docs/RELEASES.md)
 [![Labs](https://img.shields.io/badge/labs-312-blue)](platform/labs/)
 [![Tracks](https://img.shields.io/badge/tracks-20-green)](platform/labs/)
