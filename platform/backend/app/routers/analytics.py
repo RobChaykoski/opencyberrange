@@ -1587,7 +1587,7 @@ def _total_skill_tree(rows: list[dict]) -> dict:
 
 
 @router.get("/reports/overview")
-async def reports_overview(
+def reports_overview(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -1599,7 +1599,7 @@ async def reports_overview(
 
     rows = []
     for course in courses:
-        detail = await course_overview(course.id, db, current_user)
+        detail = course_overview(course.id, db, current_user)
         rows.append({
             "course": detail["course"],
             "summary": detail["summary"],
@@ -1870,7 +1870,7 @@ def reports_activity(
 
 
 @router.get("/reports/curriculum-demand")
-async def curriculum_demand(
+def curriculum_demand(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_instructor_user),
 ):
@@ -1887,7 +1887,7 @@ async def curriculum_demand(
     learner_ids: set[int] = set()
 
     for course in courses:
-        detail = await course_overview(course.id, db, current_user)
+        detail = course_overview(course.id, db, current_user)
         course_rows.append(
             {
                 "id": course.id,
@@ -1903,7 +1903,7 @@ async def curriculum_demand(
         learner_ids |= course_learners
         for topic in detail.get("trending_topics", []):
             topic_counts[topic["key"]] += topic["count"]
-        exercise_detail = await course_exercises(course.id, db, current_user)
+        exercise_detail = course_exercises(course.id, db, current_user)
         for row in exercise_detail.get("exercises", []):
             if row.get("cohort_state") != "available":
                 continue
@@ -1987,7 +1987,7 @@ async def reports_export_pdf(
     """Download the cross-course report as a PDF."""
     from app.services.analytics_report import generate_reports_pdf
 
-    payload = await reports_overview(db, current_user)
+    payload = reports_overview(db, current_user)
     payload["export_period"] = {
         "label": range_label or "All-time snapshot",
         "start": start,

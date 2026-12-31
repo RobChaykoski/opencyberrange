@@ -799,10 +799,10 @@ async def course_health_report(
     course = _report_course_or_403(
         db, request, course_id, current_user, "course-health", export=True
     )
-    overview = await course_overview(
+    overview = course_overview(
         course_id, db, _analytics_actor(db, course, current_user)
     )
-    exercises = await course_exercises(
+    exercises = course_exercises(
         course_id, db, _analytics_actor(db, course, current_user)
     )
     report_id = str(uuid.uuid4())
@@ -838,7 +838,7 @@ async def exercise_diagnostics_report(
         db, request, course_id, current_user, "exercise-diagnostics", export=True
     )
     _labs, _user_ids, completions, _sessions = _course_context(db, course)
-    payload = await course_exercises(
+    payload = course_exercises(
         course_id, db, _analytics_actor(db, course, current_user)
     )
     payload = _with_exercise_baselines(payload, completions)
@@ -878,7 +878,7 @@ async def exercise_diagnostics_csv(
         db, request, course_id, current_user, "exercise-diagnostics", export=True
     )
     _labs, _user_ids, completions, _sessions = _course_context(db, course)
-    payload = await course_exercises(
+    payload = course_exercises(
         course_id, db, _analytics_actor(db, course, current_user)
     )
     payload = _with_exercise_baselines(payload, completions)

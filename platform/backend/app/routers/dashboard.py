@@ -1496,23 +1496,69 @@ def student_dashboard(
         Course.end_date >= now_utc,
     ).order_by(Course.code).all()
 
-    for course, _enrollment in enrollment_rows:
-        assigned_lab_ids = [
-            r[0] for r in db.query(CourseLabAssignment.lab_id).filter(
-                CourseLabAssignment.course_id == course.id,
-            ).all()
+    # Batch the per-course matrix lookups: assignment rows, course labs,
+    # completions, and resets are fetched once for all enrolled courses.
+    course_ids = [course.id for course, _ in enrollment_rows]
+    assignments_by_course = {}
+    all_assigned_lab_ids = set()
+    if course_ids:
+        for course_id, lab_id in db.query(
+            CourseLabAssignment.course_id, CourseLabAssignment.lab_id
+        ).filter(CourseLabAssignment.course_id.in_(course_ids)).all():
+            assignments_by_course.setdefault(course_id, []).append(lab_id)
+            all_assigned_lab_ids.add(lab_id)
+
+    labs_by_id = {}
+    if all_assigned_lab_ids:
+        for lab in db.query(Lab).options(
+            joinedload(Lab.level).joinedload(Level.track)
+        ).filter(
+            Lab.id.in_(all_assigned_lab_ids),
+            Lab.is_active == True,
+        ).all():
+            labs_by_id[lab.id] = lab
+
+    completion_rows = []
+    reset_map = {}
+    if all_assigned_lab_ids:
+        completion_rows = db.query(
+            LabCompletion.lab_id, LabCompletion.completed_at
+        ).filter(
+            LabCompletion.user_id == current_user.id,
+            LabCompletion.lab_id.in_(all_assigned_lab_ids),
+            LabCompletion.flag_submitted.isnot(None),
+            LabCompletion.flag_submitted != "",
+        ).all()
+        for course_id, lab_id, reset_at in db.query(
+            CourseCompletionReset.course_id,
+            CourseCompletionReset.lab_id,
+            CourseCompletionReset.reset_at,
+        ).filter(
+            CourseCompletionReset.course_id.in_(course_ids),
+            CourseCompletionReset.user_id == current_user.id,
+        ).all():
+            key = (course_id, lab_id)
+            if key not in reset_map or reset_at > reset_map[key]:
+                reset_map[key] = reset_at
+
+    for course, enrollment in enrollment_rows:
+        assigned_lab_ids = assignments_by_course.get(course.id, [])
+        assigned_set = set(assigned_lab_ids)
+        course_completed_ids = set()
+        for lab_id, completed_at in completion_rows:
+            if lab_id not in assigned_set or completed_at is None:
+                continue
+            if enrollment.enrolled_at is not None and completed_at < enrollment.enrolled_at:
+                continue
+            latest_reset = reset_map.get((course.id, lab_id))
+            if latest_reset and completed_at <= latest_reset:
+                continue
+            course_completed_ids.add(lab_id)
+        course_labs = [
+            labs_by_id[lab_id]
+            for lab_id in assigned_lab_ids
+            if lab_id in labs_by_id
         ]
-        course_completed_ids = get_course_completed_lab_ids(
-            db, current_user.id, course.id, set(assigned_lab_ids),
-        )
-        course_labs = []
-        if assigned_lab_ids:
-            course_labs = db.query(Lab).options(
-                joinedload(Lab.level).joinedload(Level.track)
-            ).filter(
-                Lab.id.in_(assigned_lab_ids),
-                Lab.is_active == True,
-            ).all()
 
         cells = {}
         for lab in course_labs:

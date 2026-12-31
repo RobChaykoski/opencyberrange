@@ -147,21 +147,28 @@ def instructor_overview(
     lab_ids: set[int] = set()
     pending_reviews = 0
     rows = []
+    enrollments_by_course: dict[int, set[int]] = {cid: set() for cid in course_ids}
+    labs_by_course: dict[int, list[int]] = {cid: [] for cid in course_ids}
+    completed_by_course: dict[int, int] = {}
+    active_by_course: dict[int, int] = {}
+    pending_by_course: dict[int, int] = {}
 
     if course_ids:
-        for enrollment in (
+        for cid, uid in (
             db.query(CourseEnrollment.course_id, CourseEnrollment.user_id)
             .filter(CourseEnrollment.course_id.in_(course_ids))
             .all()
         ):
-            if student_id is None or enrollment.user_id == student_id:
-                learner_ids.add(enrollment.user_id)
-        lab_ids = {
-            row.lab_id
-            for row in db.query(CourseLabAssignment.lab_id)
+            if student_id is None or uid == student_id:
+                enrollments_by_course[cid].add(uid)
+                learner_ids.add(uid)
+        for cid, lid in (
+            db.query(CourseLabAssignment.course_id, CourseLabAssignment.lab_id)
             .filter(CourseLabAssignment.course_id.in_(course_ids))
             .all()
-        }
+        ):
+            labs_by_course[cid].append(lid)
+            lab_ids.add(lid)
         active_ids = {
             row.user_id
             for row in db.query(LabSession.user_id)
@@ -174,13 +181,65 @@ def instructor_overview(
             .distinct()
             .all()
         } if lab_ids else set()
-        pending_reviews = (
-            db.query(ReviewRequest)
+
+        pending_by_course = dict(
+            db.query(ReviewRequest.course_id, func.count(ReviewRequest.id))
             .filter(
                 ReviewRequest.course_id.in_(course_ids),
                 ReviewRequest.status == "pending",
             )
-            .count()
+            .group_by(ReviewRequest.course_id)
+            .all()
+        )
+        pending_reviews = sum(pending_by_course.values())
+
+        enrollment_filter = []
+        if student_id is not None:
+            enrollment_filter.append(CourseEnrollment.user_id == student_id)
+        completed_by_course = dict(
+            db.query(CourseLabAssignment.course_id, func.count(LabCompletion.id))
+            .join(
+                CourseEnrollment,
+                CourseEnrollment.course_id == CourseLabAssignment.course_id,
+            )
+            .join(
+                LabCompletion,
+                and_(
+                    LabCompletion.lab_id == CourseLabAssignment.lab_id,
+                    LabCompletion.user_id == CourseEnrollment.user_id,
+                ),
+            )
+            .filter(
+                CourseLabAssignment.course_id.in_(course_ids),
+                *enrollment_filter,
+            )
+            .group_by(CourseLabAssignment.course_id)
+            .all()
+        )
+        active_by_course = dict(
+            db.query(
+                CourseLabAssignment.course_id,
+                func.count(func.distinct(LabSession.user_id)),
+            )
+            .join(
+                CourseEnrollment,
+                CourseEnrollment.course_id == CourseLabAssignment.course_id,
+            )
+            .join(
+                LabSession,
+                and_(
+                    LabSession.lab_id == CourseLabAssignment.lab_id,
+                    LabSession.user_id == CourseEnrollment.user_id,
+                ),
+            )
+            .filter(
+                CourseLabAssignment.course_id.in_(course_ids),
+                LabSession.started_at >= start_dt,
+                LabSession.started_at <= end_dt,
+                *enrollment_filter,
+            )
+            .group_by(CourseLabAssignment.course_id)
+            .all()
         )
 
     total_assigned = total_completed = 0
@@ -188,51 +247,12 @@ def instructor_overview(
         if student_id is not None:
             enrolled_ids = {student_id}
         else:
-            enrolled_ids = {
-                row.user_id
-                for row in db.query(CourseEnrollment.user_id)
-                .filter(CourseEnrollment.course_id == course.id)
-                .all()
-            }
-        course_lab_ids = [
-            row.lab_id
-            for row in db.query(CourseLabAssignment.lab_id)
-            .filter(CourseLabAssignment.course_id == course.id)
-            .all()
-        ]
+            enrolled_ids = enrollments_by_course.get(course.id, set())
+        course_lab_ids = labs_by_course.get(course.id, [])
         assigned_pairs = len(enrolled_ids) * len(course_lab_ids)
-        completed = 0
-        if enrolled_ids and course_lab_ids:
-            completed = (
-                db.query(func.count(LabCompletion.id))
-                .filter(
-                    LabCompletion.user_id.in_(enrolled_ids),
-                    LabCompletion.lab_id.in_(course_lab_ids),
-                )
-                .scalar()
-                or 0
-            )
-        active = 0
-        if enrolled_ids and course_lab_ids:
-            active = (
-                db.query(LabSession.user_id)
-                .filter(
-                    LabSession.user_id.in_(enrolled_ids),
-                    LabSession.lab_id.in_(course_lab_ids),
-                    LabSession.started_at >= start_dt,
-                    LabSession.started_at <= end_dt,
-                )
-                .distinct()
-                .count()
-            )
-        course_pending = (
-            db.query(ReviewRequest)
-            .filter(
-                ReviewRequest.course_id == course.id,
-                ReviewRequest.status == "pending",
-            )
-            .count()
-        )
+        completed = int(completed_by_course.get(course.id, 0)) if enrolled_ids and course_lab_ids else 0
+        active = int(active_by_course.get(course.id, 0)) if enrolled_ids and course_lab_ids else 0
+        course_pending = int(pending_by_course.get(course.id, 0))
         suppressed = student_id is None and 0 < len(enrolled_ids) < 5
         rate = None
         if assigned_pairs and not suppressed:

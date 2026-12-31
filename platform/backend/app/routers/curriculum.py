@@ -1611,6 +1611,14 @@ def get_track(
         current_user,
         [lab.slug for level in track.levels for lab in level.labs],
     )
+    level_ids = [level.id for level in track.levels]
+    quiz_level_ids = {
+        row[0]
+        for row in db.query(LevelQuiz.level_id).filter(
+            LevelQuiz.level_id.in_(level_ids),
+            LevelQuiz.is_active == True,
+        ).all()
+    } if level_ids else set()
 
     levels_data = []
     for level in sorted(track.levels, key=lambda l: l.level_number):
@@ -1696,10 +1704,7 @@ def get_track(
             lab for lab in labs_data if lab.get("counts_toward_certificate", True)
         ]
         level_completed = sum(1 for lab in required_labs_data if lab["is_completed"])
-        has_quiz = db.query(LevelQuiz.id).filter(
-            LevelQuiz.level_id == level.id,
-            LevelQuiz.is_active == True,
-        ).first() is not None
+        has_quiz = level.id in quiz_level_ids
         levels_data.append({
             "id": level.id,
             "level_number": level.level_number,

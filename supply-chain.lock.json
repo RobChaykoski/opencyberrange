@@ -952,7 +952,7 @@
       "sha256": "d0fdde71ce4c2a69e93b4378cb8b3ddf6eb6575ae3c1681a87875cdf3dbdd72a"
     },
     "platform/backend/app/routers/analytics.py": {
-      "sha256": "0c106390680ebee5cca7edfda0323d129a672bdbc6d4f5b5985b8d2a8111653e"
+      "sha256": "ee18054c654522bc642edcd05f2875260bc5144f629f8adb066a31b945b1b0dd"
     },
     "platform/backend/app/routers/archive.py": {
       "sha256": "077bc097bd970693073f126258a38e5804733647552056c59762beb27ca2d71a"
@@ -988,13 +988,13 @@
       "sha256": "a6608d252ed688742f468e0dc4b9baa01028cdbec3c179bb8cc1b7c9e271dbda"
     },
     "platform/backend/app/routers/curriculum.py": {
-      "sha256": "1bc6396de82a076517a6e45a9c8dd6fed64518f9b77156ffc9c4310347fe6dd6"
+      "sha256": "bd78b65f9106b7f1f192bfea747d61baef3c72a4c5553e84be481637b8df38a2"
     },
     "platform/backend/app/routers/curriculum_admin.py": {
       "sha256": "01a39da370eae40cdda91b23221718a1b0e15b3bf4c95200e0adede4696a2270"
     },
     "platform/backend/app/routers/dashboard.py": {
-      "sha256": "6ca7f2b2ff5d191ce22d7201b124c18beb271d3c2cbeb6ffd8ffab9c04095c3b"
+      "sha256": "0327105acc97417a523552e1bc12ecf1f2c4fc52c6421be712f0fc80221b6d5f"
     },
     "platform/backend/app/routers/evidence.py": {
       "sha256": "7f56b3260f48ed80b7305ae40015c0e2f8b70df2e7e3944f5ee294ff5c47bdc5"
@@ -1015,7 +1015,7 @@
       "sha256": "0d3403ebc2e9732fa02877586e9ea879af35b65aa32becf3a3d9f5db413809a6"
     },
     "platform/backend/app/routers/instructor.py": {
-      "sha256": "ab91065c04161bc6a22071ec710662d1a0c848022e9224b2a0897533b12bd926"
+      "sha256": "b658a149b520858f1e4e7a0814219467e4dfda5c0286d3a40d9804a778f68ee9"
     },
     "platform/backend/app/routers/issues.py": {
       "sha256": "6b10147587e32a6792224cd14871a377626847adf07b3f4ca032825ee8f088ac"
@@ -1081,7 +1081,7 @@
       "sha256": "5f9ff9a7c67bb3bdf44332ca0dff5d2038f1521c2352212811af80e514d798e4"
     },
     "platform/backend/app/routers/reports.py": {
-      "sha256": "cfac65dcace35ef9129dfb71d0940b55a686268e1c3fc587c456de0089901ab3"
+      "sha256": "d5c750f33bfc6eb9a1a8ca0b4783dcb419222b3561349624257344560f25c5be"
     },
     "platform/backend/app/routers/reviews.py": {
       "sha256": "2f121d595d4d59b643903f9b29e143b7576f2523649d244fa5c22f61bff76e00"
