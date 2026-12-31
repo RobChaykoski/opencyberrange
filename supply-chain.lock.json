@@ -2695,7 +2695,7 @@
       "sha256": "6803ea92b9f34092d302bcee3a22fab2dc1a2ffd2d7cb18175a37e0a456b657e"
     },
     "platform/frontend/src/views/Login.vue": {
-      "sha256": "795274906f12351d966cdf696b639b66e3665fd2c522f6c2252ee27514d584eb"
+      "sha256": "59122aae6e28fe020e8433fe6644fb5af82ccaf64472515fc2678a3e67e19cef"
     },
     "platform/frontend/src/views/MyEvidence.vue": {
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"

@@ -340,141 +340,54 @@
             </ul>
           </div>
 
-          <div class="preview-grid">
-            <article class="preview-card preview-card--dna">
-              <div class="preview-card__head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M7 3c0 6 10 6 10 12M17 3c0 6-10 6-10 12M7 21c0-1 10-1 10-6M17 21c0-1-10-1-10-6"/>
-                  <path d="M8.5 6h7M8.5 18h7M9.5 9h5M9.5 15h5"/>
-                </svg>
-                <span>Cyber DNA · Career GPS</span>
+          <!-- Real product screenshots from the range UI rendered with synthetic
+               fixture data only: no learner records, flags, hostnames, or IPs. -->
+          <div class="preview-mosaic">
+            <figure class="preview-shot preview-shot--main">
+              <div class="preview-shot__frame">
+                <img
+                  src="/login/login-dashboard.webp"
+                  width="1400"
+                  height="790"
+                  alt="Product screenshot: learner dashboard with a sample profile, a next exercise card, and a Cyber DNA summary."
+                  decoding="async"
+                />
               </div>
-              <div class="preview-dna">
-                <svg class="preview-dna__chart" viewBox="0 0 120 120" aria-hidden="true">
-                  <polygon class="preview-dna__grid" points="60,10 103,35 103,85 60,110 17,85 17,35" />
-                  <polygon class="preview-dna__grid preview-dna__grid--inner" points="60,32 84,46 84,74 60,88 36,74 36,46" />
-                  <polygon class="preview-dna__shape" points="60,22 96,40 88,78 60,96 30,80 24,44" />
-                </svg>
-                <div class="preview-dna__body">
-                  <strong>Investigator</strong>
-                  <small>Primary archetype · confidence 0.88</small>
-                  <p class="preview-dna__career">Career GPS: Threat Intelligence Analyst <b>94%</b></p>
-                  <p class="preview-dna__evidence">14 evidence labs · Defender +18% this month</p>
+              <figcaption>Learner dashboard</figcaption>
+            </figure>
+            <div class="preview-mosaic__row">
+              <figure class="preview-shot">
+                <div class="preview-shot__frame">
+                  <img
+                    src="/login/login-labs.webp"
+                    width="900"
+                    height="562"
+                    alt="Product screenshot: Linux Fundamentals track listing hands-on labs with difficulty, duration, and completion status."
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-              </div>
-            </article>
-            <article class="preview-card preview-card--labs">
-              <div class="preview-card__head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"/>
-                  <circle cx="12" cy="12" r="4"/>
-                  <circle cx="12" cy="12" r="1"/>
-                </svg>
-                <span>Labs</span>
-              </div>
-              <ul class="preview-lab-list">
-                <li>
-                  <span class="preview-dot preview-dot--done"></span>
-                  <span><strong>Windows port scan</strong><small>Recon · 120 min</small></span>
-                  <span class="preview-status">Complete</span>
-                </li>
-                <li>
-                  <span class="preview-dot preview-dot--next"></span>
-                  <span><strong>SMB share enumeration</strong><small>Windows · 90 min</small></span>
-                  <span class="preview-status">Next</span>
-                </li>
-                <li>
-                  <span class="preview-dot preview-dot--locked"></span>
-                  <span><strong>Memory analysis</strong><small>Forensics · 60 min</small></span>
-                  <span class="preview-status">Locked</span>
-                </li>
-              </ul>
-            </article>
-
-            <article class="preview-card preview-card--rangebox">
-              <div class="preview-card__head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="4" width="18" height="16" rx="2"/>
-                  <path d="m7 9 3 3-3 3"/>
-                  <path d="M13 15h4"/>
-                </svg>
-                <span>RangeBox</span>
-              </div>
-              <div class="mini-terminal" aria-label="Sample RangeBox terminal">
-                <div class="mini-terminal__bar">
-                  <span></span><span></span><span></span>
-                  <small>rangebox://kali</small>
+                <figcaption>Hands-on labs</figcaption>
+              </figure>
+              <figure class="preview-shot">
+                <div class="preview-shot__frame">
+                  <img
+                    src="/login/login-dna.webp"
+                    width="900"
+                    height="563"
+                    alt="Product screenshot: Cyber DNA report showing six practice branches with evidence-based scores."
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
-                <p><b>$</b> nmap -sV 10.100.3.0/24</p>
-                <p class="mini-terminal__muted">445/tcp open microsoft-ds</p>
-                <p class="mini-terminal__ok">Session ready · 01:42:18</p>
-              </div>
-            </article>
-
-            <article class="preview-card preview-card--achievements">
-              <div class="preview-card__head">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="8" r="5"/>
-                  <path d="m8.5 12-1 9 4.5-2.5L16.5 21l-1-9"/>
-                </svg>
-                <span>Achievements</span>
-              </div>
-              <div class="preview-badges">
-                <span class="preview-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>First Blood</span>
-                <span class="preview-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12c.5.5 1 1.2 1 2h6c0-.8.5-1.5 1-2A7 7 0 0 0 12 2Z"/></svg>Self-Reliant</span>
-                <span class="preview-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2c1 4-1 5-1 8a3 3 0 0 0 6 0c0-1-.5-2-1-3 3 2 5 5 5 8a7 7 0 0 1-14 0c0-4 2-7 5-13Z"/></svg>On a Roll</span>
-              </div>
-            </article>
-
-            <article class="preview-card preview-card--certificate">
-              <div class="preview-certificate">
-                <div class="preview-certificate__brandline">
-                  <img src="/swocts-cyber-range-mark.png" alt="" class="preview-certificate__logo" />
-                  <strong>SWOCTS Cyber Range</strong>
-                  <span class="preview-certificate__powered">
-                    <span>Powered by</span>
-                    <a
-                      class="preview-certificate__site"
-                      href="https://github.com/RobChaykoski/opencyberrange"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="OpenCyberRange project"
-                    >OpenCyberRange</a>
-                    <a
-                      class="preview-certificate__social"
-                      href="https://www.linkedin.com/company/swocts"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="SWOCTS on LinkedIn"
-                      title="SWOCTS on LinkedIn"
-                    >
-                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45Z"/>
-                      </svg>
-                    </a>
-                  </span>
-                </div>
-                <div class="preview-certificate__main">
-                  <span class="preview-certificate__seal">SWOCTS</span>
-                  <div class="preview-certificate__body">
-                    <small class="preview-certificate__eyebrow">Certificate of Completion</small>
-                    <strong class="preview-certificate__name">Avery Chen</strong>
-                    <span>Network Foundations · Level 1</span>
-                    <small class="preview-certificate__meta">Issued 04 Nov 2026 · SWOCTS-2026-0142</small>
-                    <span class="preview-certificate__verified">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                        <path d="m5 12 4 4L19 6"/>
-                      </svg>
-                      Verified
-                    </span>
-                  </div>
-                </div>
-              </div>
-            </article>
+                <figcaption>Cyber DNA</figcaption>
+              </figure>
+            </div>
           </div>
 
           <p class="hero-note">
-            Sample preview. Your real progress stays private and is never publicly ranked.
+            Actual product screens with synthetic sample data. Your real progress stays
+            private and is never publicly ranked.
           </p>
         </div>
       </aside>
@@ -1531,390 +1444,58 @@ const handleLogin = async () => {
   text-underline-offset: 2px;
 }
 
-.preview-grid {
+.preview-mosaic {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.preview-mosaic__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
+  gap: 0.7rem;
 }
 
-.preview-card {
+.preview-shot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
   min-width: 0;
-  padding: 0.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.055);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  margin: 0;
 }
 
-.preview-card__head {
+.preview-shot__frame {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: #0f172a;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.38);
+}
+
+.preview-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preview-shot figcaption {
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  margin-bottom: 0.55rem;
-  color: #dbeafe;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.preview-card__head svg {
-  width: 16px;
-  height: 16px;
-  color: #93c5fd;
-}
-
-.preview-lab-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.preview-lab-list li {
-  display: grid;
-  grid-template-columns: 8px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.45rem;
-  min-width: 0;
-}
-
-.preview-lab-list strong {
-  display: block;
-  color: #f1f5f9;
-  font-size: 0.7rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.preview-lab-list small {
-  display: block;
-  color: #94a3b8;
-  font-size: 0.6rem;
-}
-
-.preview-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-}
-
-.preview-dot--done { background: #22c55e; }
-.preview-dot--next { background: #f59e0b; }
-.preview-dot--locked { background: #64748b; }
-
-.preview-status {
-  color: #94a3b8;
-  font-size: 0.58rem;
+  color: #cbd5e1;
+  font-size: 0.68rem;
   font-weight: 700;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
-.mini-terminal {
-  padding: 0.55rem 0.6rem;
-  border-radius: 8px;
-  background: #0f172a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-  font-size: 0.63rem;
-  line-height: 1.55;
-}
-
-.mini-terminal__bar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: 0.35rem;
-}
-
-.mini-terminal__bar span {
+.preview-shot figcaption::before {
+  content: '';
   width: 6px;
   height: 6px;
+  flex: 0 0 6px;
   border-radius: 50%;
-  background: #475569;
-}
-
-.mini-terminal__bar span:first-child { background: #f38ba8; }
-.mini-terminal__bar span:nth-child(2) { background: #f9e2af; }
-.mini-terminal__bar span:nth-child(3) { background: #a6e3a1; }
-
-.mini-terminal__bar small {
-  margin-left: 0.3rem;
-  color: #64748b;
-  font-size: 0.58rem;
-}
-
-.mini-terminal p {
-  margin: 0;
-  color: #cbd5e1;
-  overflow-wrap: anywhere;
-}
-
-.mini-terminal b { color: #86efac; }
-.mini-terminal__muted { color: #94a3b8 !important; }
-.mini-terminal__ok { color: #86efac !important; }
-
-.preview-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-}
-
-.preview-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.28rem 0.45rem;
-  border: 1px solid rgba(147, 197, 253, 0.3);
-  border-radius: 999px;
-  background: rgba(59, 130, 246, 0.12);
-  color: #dbeafe;
-  font-size: 0.62rem;
-  font-weight: 700;
-}
-
-.preview-badge svg {
-  width: 13px;
-  height: 13px;
-  color: #93c5fd;
-}
-
-.preview-card--dna {
-  grid-column: 1 / -1;
-  border-color: rgba(96, 165, 250, 0.45);
-  background:
-    radial-gradient(420px 120px at 12% 0%, rgba(59, 130, 246, 0.22), transparent 70%),
-    rgba(15, 23, 42, 0.6);
-}
-
-.preview-dna {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.preview-dna__chart {
-  width: 72px;
-  height: 72px;
-  flex: 0 0 72px;
-}
-
-.preview-dna__grid {
-  fill: none;
-  stroke: rgba(147, 197, 253, 0.25);
-  stroke-width: 1;
-}
-
-.preview-dna__grid--inner {
-  stroke: rgba(147, 197, 253, 0.16);
-}
-
-.preview-dna__shape {
-  fill: rgba(59, 130, 246, 0.35);
-  stroke: #60a5fa;
-  stroke-width: 1.5;
-}
-
-.preview-dna__body {
-  min-width: 0;
-}
-
-.preview-dna__body strong {
-  display: block;
-  color: #eff6ff;
-  font-size: 0.95rem;
-}
-
-.preview-dna__body small {
-  color: #93c5fd;
-  font-size: 0.66rem;
-}
-
-.preview-dna__career {
-  margin: 0.3rem 0 0.15rem;
-  color: #dbeafe;
-  font-size: 0.74rem;
-}
-
-.preview-dna__career b {
-  color: #86efac;
-}
-
-.preview-dna__evidence {
-  margin: 0;
-  color: #94a3b8;
-  font-size: 0.66rem;
-}
-
-.preview-card--certificate {
-  display: flex;
-  align-items: center;
-}
-
-.preview-certificate {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-width: 0;
-  width: 100%;
-  padding: 0.6rem;
-  border: 1px solid rgba(251, 191, 36, 0.32);
-  border-radius: 8px;
-  background:
-    linear-gradient(135deg, rgba(251, 191, 36, 0.1), transparent 52%),
-    rgba(15, 23, 42, 0.55);
-}
-
-.preview-certificate__brandline {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(251, 191, 36, 0.18);
-  color: #f8fafc;
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-}
-
-.preview-certificate__logo {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-}
-
-.preview-certificate__powered {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  margin-left: auto;
-  color: #94a3b8;
-  font-size: 0.48rem;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-.preview-certificate__site {
-  color: #cbd5e1;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.preview-certificate__site:hover {
-  color: #f8fafc;
-  text-decoration: underline;
-}
-
-.preview-certificate__social {
-  display: grid;
-  place-items: center;
-  width: 15px;
-  height: 15px;
-  border-radius: 3px;
-  background: rgba(56, 189, 248, 0.16);
-  color: #93c5fd;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-
-.preview-certificate__social:hover {
-  background: rgba(56, 189, 248, 0.28);
-  color: #e0f2fe;
-}
-
-.preview-certificate__social svg {
-  width: 9px;
-  height: 9px;
-}
-
-.preview-certificate a:focus-visible {
-  outline: 2px solid #38bdf8;
-  outline-offset: 2px;
-  border-radius: 3px;
-}
-
-.preview-certificate__main {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-
-.preview-certificate__seal {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(251, 191, 36, 0.65);
-  background:
-    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.22), transparent 45%),
-    rgba(251, 191, 36, 0.14);
-  color: #fbbf24;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.58rem;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.07);
-}
-
-.preview-certificate__body {
-  min-width: 0;
-}
-
-.preview-certificate__eyebrow {
-  display: block;
-  color: #fbbf24;
-  font-size: 0.52rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.preview-certificate__name {
-  display: block;
-  margin: 0.1rem 0 0.12rem;
-  color: #f8fafc;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  overflow-wrap: anywhere;
-}
-
-.preview-certificate__body > span:not(.preview-certificate__verified) {
-  display: block;
-  color: #dbeafe;
-  font-size: 0.62rem;
-  line-height: 1.4;
-}
-
-.preview-certificate__meta {
-  display: block;
-  margin-top: 0.15rem;
-  color: #94a3b8;
-  font-size: 0.54rem;
-}
-
-.preview-certificate__verified {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22rem;
-  margin-top: 0.3rem;
-  color: #86efac;
-  font-size: 0.54rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.preview-certificate__verified svg {
-  width: 11px;
-  height: 11px;
+  background: var(--accent, #38bdf8);
 }
 
 .hero-note {
@@ -1969,7 +1550,7 @@ const handleLogin = async () => {
     padding: 1.75rem 1rem;
   }
 
-  .preview-grid {
+  .preview-mosaic__row {
     grid-template-columns: 1fr;
   }
 
@@ -1988,9 +1569,7 @@ const handleLogin = async () => {
   .login-button,
   .password-toggle,
   .login-powered__brand,
-  .login-powered__social,
-  .preview-certificate__site,
-  .preview-certificate__social {
+  .login-powered__social {
     transition: none;
   }
 
