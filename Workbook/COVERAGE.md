@@ -7,7 +7,7 @@ links.
 | Track | Labs with workbook |
 |---|---:|
 | AI | 15 |
-| Beginning Cybersecurity | 18 |
+| Beginning Cybersecurity | 19 |
 | Cyber-Physical | 3 |
 | Detection | 7 |
 | Forensics | 5 |
@@ -26,7 +26,7 @@ links.
 | Vulnerability Management | 8 |
 | Web | 41 |
 | Windows | 63 |
-| **Total** | **301** |
+| **Total** | **302** |
 
 ## Labs
 
@@ -54,6 +54,7 @@ links.
 | Beginning Cybersecurity | CyberChef: Peel Back Two Layers (`beginning-cybersecurity-1-5-cyberchef-layered-message`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/05_CyberChef_Layers/` |
 | Beginning Cybersecurity | CyberChef: Read a Caesar Shift (`beginning-cybersecurity-1-4-cyberchef-caesar-shift`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/04_CyberChef_Caesar/` |
 | Beginning Cybersecurity | Dissect an Email (`beginning-cybersecurity-2-3-email-metadata`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/03_Email_Metadata/` |
+| Beginning Cybersecurity | GoPhish Phishing Simulation Operations (`beginning-cybersecurity-4-3-phishing-simulation-operations`) | `wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/03_Phishing_Simulation_Operations/` |
 | Beginning Cybersecurity | Know the File Before You Open It (`beginning-cybersecurity-1-7-know-the-file`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/07_Know_The_File/` |
 | Beginning Cybersecurity | MFA and the Lost Phone (`beginning-cybersecurity-2-4-mfa-lost-phone`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/04_MFA_Lost_Phone/` |
 | Beginning Cybersecurity | Media Provenance: Is It Real? (`beginning-cybersecurity-3-2-media-provenance`) | `wiki/range/beginning-cybersecurity/CH_BC03_Defensive_Evidence/02_Media_Provenance/` |

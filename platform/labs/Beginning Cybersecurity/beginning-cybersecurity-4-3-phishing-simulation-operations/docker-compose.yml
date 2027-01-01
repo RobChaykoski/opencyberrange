@@ -1,0 +1,25 @@
+services:
+  sim:
+    build:
+      context: ../../_shared/simulator
+      dockerfile: Dockerfile
+    hostname: sim
+    mem_limit: 192m
+    cpus: 0.25
+    pids_limit: 128
+    labels:
+      ip_offset: '60'
+    environment:
+      LAB_ID: beginning-cybersecurity-4-3-phishing-simulation-operations
+      FLAG: OCR{consent_scope_aggregate_only_no_credentials}
+      LAB_FIXTURE: /app/fixture.json
+    volumes:
+    - ${LABS_HOST_PATH}/Beginning Cybersecurity/beginning-cybersecurity-4-3-phishing-simulation-operations/containers/sim/fixture.json:/app/fixture.json:ro
+    read_only: true
+    tmpfs:
+    - /tmp:size=16m
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    restart: unless-stopped

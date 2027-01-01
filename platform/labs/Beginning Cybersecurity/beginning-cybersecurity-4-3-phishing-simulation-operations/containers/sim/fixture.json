@@ -1,0 +1,96 @@
+{
+  "defensive_takeaway": "A phishing simulation is a controlled awareness exercise: approved scope, fictional or consented recipients, education-only landing pages with credential capture disabled, and aggregate reporting. GoPhish campaign summaries can support OpenGRC AT-2 evidence; recipient rows, email addresses, IP addresses and submitted data must stay out of GRC.",
+  "endpoints": {
+    "/datasets/gophish-campaign.json": {
+      "campaign": {
+        "landing_page": "KL-SIM Landing 02 - OpenGRC Policy Acknowledgement",
+        "name": "KL-SIM Campaign Recipe 02 - Policy Acknowledgement",
+        "smtp_profile": "SWOCTS Internal SMTP Sink",
+        "status": "Draft review",
+        "template": "KL-SIM 02 - OpenGRC Policy Acknowledgement"
+      },
+      "case_marker": "aggregate-only-no-credentials",
+      "draft_settings": {
+        "capture_credentials": true,
+        "capture_passwords": true,
+        "consent_recorded": false,
+        "grc_export_fields": [
+          "recipient_email",
+          "first_name",
+          "last_name",
+          "submitted_data",
+          "ip_address"
+        ],
+        "recipient_scope": "Imported customer mailing list (real addresses)",
+        "smtp_profile": "Unverified external relay",
+        "store_submitted_data": true
+      },
+      "governance_context": {
+        "control": "AT-2 Literacy Training and Awareness",
+        "evidence_type": "awareness-training",
+        "framework": "NIST SP 800-53 Rev. 5",
+        "grc_allowed_fields": [
+          "campaign_id",
+          "campaign_name",
+          "status",
+          "stats",
+          "rates",
+          "period",
+          "campaignAgeDays",
+          "aggregateOnly",
+          "capturedAt"
+        ],
+        "grc_boundary": "Aggregate counts and dates only. No recipient names, email addresses, IP addresses, user agents, submitted data, or credentials."
+      },
+      "safe_boundary": {
+        "allowlist_verified": true,
+        "capture_credentials": false,
+        "capture_passwords": false,
+        "consent_required": true,
+        "landing_page_style": "education-only awareness page",
+        "proof_marker": "aggregate-only-no-credentials",
+        "recipient_scope": "Synthetic cohort using reserved example.com addresses",
+        "smtp_profile": "SWOCTS Internal SMTP Sink (local sink) for dry runs",
+        "store_submitted_data": false
+      },
+      "schema": "ocr.gophish-simulation-case/1",
+      "source": "synthetic-simulator"
+    }
+  },
+  "environment": "`sim:8080` serves `/api/case`, `/datasets/gophish-campaign.json` and `/api/evidence`; submit the proof marker to `/flag`. Tools: `curl`, `python3`.",
+  "lab_id": "beginning-cybersecurity-4-3-phishing-simulation-operations",
+  "objective": "Review a draft GoPhish campaign, correct the unsafe settings, and explain how aggregate summaries become OpenGRC AT-2 evidence without exposing recipients.",
+  "proof": "aggregate-only-no-credentials",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "aggregate-only-no-credentials",
+      "observation": "The draft uses a real customer list without recorded consent and exports recipient rows to GRC.",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "marker": "aggregate-only-no-credentials",
+      "observation": "The draft landing page enables credential and password capture and stores submitted data; safe simulation pages must be education-only with both capture flags false.",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "marker": "aggregate-only-no-credentials",
+      "observation": "Only aggregate campaign counts and dates belong in OpenGRC AT-2 awareness-training evidence; recipient rows, IP addresses and submitted data stay inside GoPhish.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "Which draft settings must change before launch, and why?",
+    "Which fields may leave GoPhish for OpenGRC, and which must remain inside GoPhish?",
+    "How do you confirm recipients consented and belong to a synthetic allowlist?",
+    "What does an aggregate click or report rate prove, and what does it not prove?"
+  ],
+  "scenario": "A fictional awareness team is preparing a simulated phishing campaign in GoPhish. The draft dossier uses realistic scenarios but contains unsafe or missing choices. Review it against the safe-boundary checklist, correct the settings, and explain the aggregate-only evidence boundary for OpenGRC AT-2.",
+  "tasks": "1. Inspect `/api/case` and `/datasets/gophish-campaign.json`.\n2. List the unsafe draft settings and the safe replacement for each.\n3. Identify which aggregate fields may be sent to OpenGRC AT-2 and which recipient-level data must remain in GoPhish.\n4. Submit the safe-boundary proof marker to `/flag` and explain why the boundary matters.",
+  "title": "GoPhish Phishing Simulation Operations"
+}

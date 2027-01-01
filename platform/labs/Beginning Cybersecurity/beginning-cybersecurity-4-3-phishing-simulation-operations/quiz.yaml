@@ -1,0 +1,42 @@
+questions:
+  - id: "bc43-gophish-1"
+    prompt: "In GoPhish, which object defines the set of people who will receive a campaign?"
+    options: [
+      "A group containing targets",
+      "A landing page",
+      "An SMTP profile",
+      "A campaign template"
+    ]
+    correct: 0
+    explanation: "A GoPhish group holds targets (email and optional first name, last name, and position). A campaign combines a group with a template, landing page, SMTP profile, and sending schedule."
+    reference:
+      label: "GoPhish documentation"
+      url: "https://docs.getgophish.com/"
+
+  - id: "bc43-gophish-2"
+    prompt: "What is the safest configuration for a training-only phishing simulation landing page?"
+    options: [
+      "Education-only content with capture_credentials and capture_passwords both disabled",
+      "A real sign-in form that stores every password for training evidence",
+      "A page that redirects to the real identity provider after capturing credentials",
+      "A page that exports recipient email addresses to OpenGRC"
+    ]
+    correct: 0
+    explanation: "Training landing pages should teach the learner what happened. Capture flags must remain disabled, and no credentials or submitted data should be stored."
+    reference:
+      label: "NIST SP 800-50: Building an Information Technology Security Awareness and Training Program"
+      url: "https://csrc.nist.gov/pubs/sp/800/50/final"
+
+  - id: "bc43-gophish-3"
+    prompt: "Which data is appropriate for OpenGRC awareness-training evidence from GoPhish?"
+    options: [
+      "Aggregate campaign counts, rates, and dates with no recipient rows",
+      "Recipient email addresses and click timestamps per person",
+      "Passwords submitted to the landing page",
+      "IP addresses and user agents for every recipient"
+    ]
+    correct: 0
+    explanation: "OpenGRC receives aggregate campaign summaries only. Recipient-level data, submitted data, IP addresses, and credentials stay inside GoPhish and are not compliance evidence."
+    reference:
+      label: "NIST SP 800-53 Rev. 5 AT-2: Literacy Training and Awareness"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"

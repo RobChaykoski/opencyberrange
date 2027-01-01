@@ -1778,6 +1778,53 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-15'
+  beginning-cybersecurity-4-3-phishing-simulation-operations:
+    track: Beginning Cybersecurity
+    difficulty: intermediate
+    expected_duration_minutes: 45
+    workbook: wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/03_Phishing_Simulation_Operations/
+    skills_earned:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+    competencies_proven:
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.4
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.35
+      category: Professional Practice
+    - id: PROF-007
+      name: Time Management
+      weight: 0.25
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    practice_axes:
+    - Identity and access
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   cyber-physical-1-1-ghost-horizon:
     track: Cyber-Physical
     difficulty: intermediate

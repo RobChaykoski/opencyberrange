@@ -5,26 +5,27 @@ when updating the README, release notes, or a deployment record.
 
 | Count | Value | Source |
 |---|---:|---|
-| Lab definitions | **312** | every `platform/labs/**/lab.yaml` |
-| Unique lab slugs | **312** | directory name of each `lab.yaml` |
-| Tester manifests | **312** | `platform/tester/manifests/*.yaml` |
-| Competency contracts | **312** | `platform/backend/app/data/competency-contracts.yaml` |
-| Labs with a workbook link | **301** | non-empty `workbook:` in `lab.yaml` |
+| Lab definitions | **313** | every `platform/labs/**/lab.yaml` |
+| Unique lab slugs | **313** | directory name of each `lab.yaml` |
+| Tester manifests | **313** | `platform/tester/manifests/*.yaml` |
+| Competency contracts | **313** | `platform/backend/app/data/competency-contracts.yaml` |
+| Labs with a workbook link | **302** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **11** | remaining `lab.yaml` files |
-| Registered labs (production) | **312** | `labs` table after discovery (verified 28 December 2026) |
+| Registered labs (production) | **313** | `labs` table after discovery (verified 1 January 2027) |
 | Registered labs (development) | **321** | `labs` table; development keeps extra test rows (verified 28 December 2026) |
-| Public catalogue labs | **264** | `visibility = 'public'`; what a student sees before course enrolment |
+| Public catalogue labs | **265** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Draft labs | **1** | `visibility = 'draft'`; not visible to learners |
 | Tracks | **20** | track folders under `platform/labs` |
 
-The badge and headline should use **312 lab definitions** and, when referring
-to workbook coverage, **301 workbook-mapped labs**. A deployment record should
-state the registered count for that host; production is **312** and development
-**321** as of 28 December 2026 (the ready-lab pack before discovery was 223 and
-232). Post-`5.65.95` discovery created 82 labs and updated 230 on production
-(validation 312 ok / 0 warnings / 0 errors); refresh the counts from the host
-after each discovery run.
+The badge and headline should use **313 lab definitions** and, when referring
+to workbook coverage, **302 workbook-mapped labs**. A deployment record should
+state the registered count for that host; production is **313** and development
+**321** as of 1 January 2027 (the ready-lab pack before discovery was 223 and
+232). Post-`5.65.95` discovery created 82 labs and updated 230 on production;
+the GoPhish simulation-operations lab was added on 1 January 2027 (validation
+313 ok / 0 warnings / 0 errors). Refresh the counts from the host after each
+discovery run.
 
 The student dashboard and exercise catalogue show **264 public exercises**,
 because 47 of the 312 are course-scoped and 1 is draft. Do not treat the 264

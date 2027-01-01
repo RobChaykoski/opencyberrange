@@ -13,7 +13,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 | Track ID | Display name | Audience | Difficulty | Prerequisites | Exercises | Duration | Required environment | Recommended next | Role alignment | Status |
 |---|---|---|---|---|---:|---|---|---|---|---|
-| `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 18 | 7h 00m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
+| `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 19 | 7h 45m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 25 | 21h 45m | RangeBox with terminal, browser, and network lab targets | `webpt` | Network Defender; SOC Analyst; Network Engineer | published |
 | `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 41 | 53h 20m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | RangeBox with browser and software-security lab targets | `malware` | Secure Developer; Application Security Engineer; Penetration Tester | published |
@@ -41,7 +41,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `BEG01` | RangeBox Foundations | `CH_BC01_RangeBox_Foundations` | beginner | None | 8 | 2h 40m | `BEG02` | published |
 | `BEG02` | Command Line, Files, and Networks | `CH_BC02_Command_Line_Files_Networks` | beginner | BEG01 | 6 | 2h 25m | `BEG03` | published |
 | `BEG03` | Defensive Evidence | `CH_BC03_Defensive_Evidence` | intermediate | BEG02 | 2 | 55m | `BEG04` | published |
-| `BEG04` | Applied Challenges | `CH_BC04_Applied_Challenges` | intermediate | BEG03 | 2 | 1h 00m | `NET00` | published |
+| `BEG04` | Applied Challenges | `CH_BC04_Applied_Challenges` | intermediate | BEG03 | 3 | 1h 45m | `NET00` | published |
 | `NET00` | Network Foundations | `CH_N0_Network_Foundations` | beginner | None | 3 | 1h 15m | `NET01` | published |
 | `NET01` | Log Analysis | `CH_NET01_Log_Analysis` | beginner | NET00 | 4 | 3h 00m | `NET01B` | published |
 | `NET01B` | Traffic and Log Correlation | `CH_NET01B_Traffic_And_Logs` | beginner | NET01 | 2 | 2h 00m | `NET02` | published |
@@ -184,8 +184,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age.
 - **Difficulty:** beginner
 - **Track prerequisites:** None
-- **Exercises:** 18
-- **Estimated duration:** 7h 00m
+- **Exercises:** 19
+- **Estimated duration:** 7h 45m
 - **Required environment:** RangeBox with browser, terminal, and beginner lab targets
 - **Recommended next track:** `netfor`
 - **Role alignment:** Entry-level Cyber Defense Analyst, IT Support, SOC Analyst (entry)

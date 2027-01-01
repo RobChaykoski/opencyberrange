@@ -11,15 +11,15 @@ Register reviewed: **2026-12-23**.
 
 ## Summary
 
-- Labs total: **312**
-- Opt-in (evidence notebook required): **140**
+- Labs total: **313**
+- Opt-in (evidence notebook required): **141**
 - Reviewed opt-out: **172**
 - Unclassified: **0**
 
 | Track | Opt-in | Opt-out | Total |
 |---|---:|---:|---:|
 | AI | 11 | 4 | 15 |
-| Beginning Cybersecurity | 14 | 4 | 18 |
+| Beginning Cybersecurity | 15 | 4 | 19 |
 | Cyber-Physical | 3 | 0 | 3 |
 | Detection | 7 | 0 | 7 |
 | Forensics | 5 | 0 | 5 |
@@ -68,6 +68,7 @@ Register reviewed: **2026-12-23**.
 | `beginning-cybersecurity-3-2-media-provenance` | Beginning Cybersecurity | Media Provenance: Is It Real? |
 | `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | Community Dev Day Portal |
 | `beginning-cybersecurity-4-2-crypto-rug-pull` | Beginning Cybersecurity | Crypto Rug Pull: Follow the Liquidity |
+| `beginning-cybersecurity-4-3-phishing-simulation-operations` | Beginning Cybersecurity | GoPhish Phishing Simulation Operations |
 | `cyber-physical-1-1-ghost-horizon` | Cyber-Physical | Ghost Horizon (GNSS spoofing) |
 | `cyber-physical-2-1-blackout-on-the-grid` | Cyber-Physical | Blackout on the Grid (ICS/SCADA substation) |
 | `cyber-physical-3-1-silent-orbit` | Cyber-Physical | Silent Orbit (satellite telemetry / CCSDS) |
