@@ -1,0 +1,149 @@
+title: "Vishing and Voicemail Awareness"
+category: general
+difficulty: intermediate
+estimated_time: 40
+prerequisites:
+  - beginning-cybersecurity-4-3-phishing-simulation-operations
+# By completion learners will be able to:
+learning_outcomes:
+  - Identify common vishing and voicemail red flags, including urgency, caller-controlled callback numbers and verification-code requests.
+  - Distinguish a consent-based awareness simulation from caller-ID spoofing, impersonation and credential collection.
+  - Analyse a synthetic voicemail dossier and explain the safe response using a known callback channel.
+  - Document the aggregate-only vishing evidence boundary for OpenGRC AT-2(3).
+mapped_skills:
+  - identity_access
+  - incident_forensics
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Identify the voicemail red flags and state the safe response.
+  - Explain why a vishing simulation needs consent, disclosure and aggregate-only reporting.
+learning_concepts:
+  - vishing red flags
+  - callback verification
+  - consent and allowlist gates
+  - OpenGRC AT-2(3) evidence boundary
+competency_tags:
+  - vishing.awareness
+  - caller_id.verification
+  - consent.based.simulation
+  - grc.at2.3.social_engineering
+defensive_skills:
+  - verify_callback_via_known_number
+  - never_share_one_time_codes
+  - require_consent_and_allowlist
+  - publish_aggregate_only_evidence
+analyst_finding_required: true
+evidence_required:
+  - voicemail_notes
+  - red_flag_review
+  - safe_response_plan
+report_questions:
+  - Which details made the voicemail suspicious?
+  - What should you never do with a caller-supplied number or a one-time code?
+  - How would you verify the request through a separate channel?
+  - Which vishing simulation data may leave the lab for OpenGRC, and which must stay private?
+mitre_attack:
+  - tactic: Initial Access
+    technique: T1566.004
+    technique_name: Spearphishing Voice
+    detection: Verify unexpected callback requests through a known number; never share one-time codes; require consent, allowlists and aggregate-only evidence for awareness simulations.
+owner: "OpenCyberRange Curriculum"
+content_version: "2.6.0"
+reviewed_at: "2027-01-01"
+review_status: "new lab; static validation pending live walkthrough"
+description: "A fictional voicemail claims an urgent account issue and asks you to call a supplied number with a verification code ready. Analyse the transcript and synthetic audio, identify the red flags, choose a safe response, and explain the aggregate-only OpenGRC AT-2(3) boundary."
+visibility: public
+audience: beginners
+offline_only: true
+external_targets: []
+personal_data: none
+free_text: false
+public_profiles: false
+phone_required: false
+analytics: aggregate_only
+minor_safe_defaults: true
+flag: "OCR{verify_callback_with_known_number}"
+
+tools:
+  - browser
+  - curl
+  - python3
+
+scenario: |
+  A fictional staff member receives a voicemail from someone claiming to be
+  the Koski Labs IT service desk. The caller says an unusual sign-in will lock
+  the account in thirty minutes and asks the recipient to call a supplied
+  callback number with a one-time verification code ready.
+
+  The voicemail is a synthetic training example. No real phone number, person,
+  account, or credential is involved. Review the transcript and the synthetic
+  audio, identify the red flags, choose a safe response, and explain which
+  aggregate-only evidence may support an OpenGRC AT-2(3) awareness campaign.
+
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic. If audio cannot play in the browser, use the transcript on this page and the dossier endpoint."
+defensive_takeaways: "Caller ID can be spoofed and a supplied callback number can belong to the attacker. Hang up, verify the request through a number you already know, and never share a one-time code or password with an unsolicited caller. An authorized vishing simulation uses consenting or synthetic recipients, an owned caller ID, quiet hours, a mandatory disclosure and aggregate-only reporting to OpenGRC."
+difficulty_evidence: "Static fixture and test contract verified locally; live learner walkthrough pending."
+difficulty_evidence_source: "validator_and_static_walkthrough"
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: "provisional"
+difficulty_evidence_reviewed_at: "2027-01-01"
+workbook: "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/04_Vishing_Voicemail_Awareness/"
+
+hostnames:
+  - ip_offset: "60"
+    hostname: "sim"
+    description: "Synthetic vishing and voicemail awareness dossier (HTTP/8080)"
+
+topology:
+  nodes:
+    - id: "sim"
+      label: "Synthetic vishing awareness dossier"
+      type: "server"
+      ip_offset: "60"
+      ports: [8080]
+      services: ["http"]
+      x: 1
+      y: 1
+
+hints:
+  - text: |
+      Read `/api/case` and `/datasets/voicemail-case.json`, then review the
+      transcript and audio. No real call is made and no real phone number is
+      used.
+    unlock_after_minutes: 0
+
+  - text: |
+      Look for urgency, a caller-supplied callback number, a request to have a
+      verification code ready, and a display name that can be spoofed.
+    unlock_after_minutes: 10
+
+  - text: |
+      The proof marker is the safe-response short name in the dossier. Submit
+      it to the simulator's `/flag` endpoint to receive the training token.
+    unlock_after_minutes: 25
+
+test:
+  expected_services:
+    - port: 8080
+      protocol: tcp
+  steps:
+    - name: "Simulator case endpoint responds"
+      command: "python3 -c \"import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='beginning-cybersecurity-4-4-vishing-voicemail-awareness' else 'bad')\""
+      expect: "ok"
+      timeout: 20
+
+    - name: "Synthetic voicemail dossier is served"
+      command: "python3 -c \"import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/datasets/voicemail-case.json',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'verify-callback-with-known-number' in d else 'missing')\""
+      expect: "evidence_ok"
+      timeout: 20
+
+    - name: "Safe-response marker is accepted"
+      command: "python3 -c \"import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'verify-callback-with-known-number'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')\""
+      expect: "accepted"
+      timeout: 20
+
+    - name: "Accepted marker returns the lab flag"
+      command: "python3 -c \"import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=verify-callback-with-known-number',timeout=10));print(d.get('flag',''))\""
+      expect: "OCR{"
+      timeout: 20

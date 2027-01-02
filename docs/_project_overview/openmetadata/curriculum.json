@@ -173,13 +173,13 @@
       "resourceId": "track:beginning-cybersecurity",
       "name": "beginning-cybersecurity",
       "displayName": "Beginning Cybersecurity",
-      "labs": 18,
-      "workbookMappedLabs": 18,
+      "labs": 20,
+      "workbookMappedLabs": 20,
       "contractsReviewed": 18,
-      "contractsPending": 0,
-      "notebookRequired": 14,
+      "contractsPending": 2,
+      "notebookRequired": 16,
       "reviewedOptOut": 4,
-      "sessionRotated": 18,
+      "sessionRotated": 20,
       "effectiveStatic": 0,
       "curriculumManifestId": "beginning-cybersecurity",
       "audience": "New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age.",
@@ -230,8 +230,8 @@
           "prerequisites": [
             "BEG03"
           ],
-          "exercises": 2,
-          "estimatedMinutes": 60,
+          "exercises": 4,
+          "estimatedMinutes": 145,
           "status": "published"
         }
       ]
@@ -2502,6 +2502,26 @@
       "labSlug": "beginning-cybersecurity-4-2-crypto-rug-pull",
       "trackSlug": "beginning-cybersecurity",
       "path": "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/02_Crypto_Rug_Pull/",
+      "chapterId": "BEG04",
+      "chapterDirectory": "CH_BC04_Applied_Challenges",
+      "directoryExists": true
+    },
+    {
+      "resourceId": "workbook:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "fullyQualifiedName": "opencyberrange.curriculum.beginning-cybersecurity.workbook.beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "labSlug": "beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "trackSlug": "beginning-cybersecurity",
+      "path": "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/03_Phishing_Simulation_Operations/",
+      "chapterId": "BEG04",
+      "chapterDirectory": "CH_BC04_Applied_Challenges",
+      "directoryExists": true
+    },
+    {
+      "resourceId": "workbook:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "fullyQualifiedName": "opencyberrange.curriculum.beginning-cybersecurity.workbook.beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "labSlug": "beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "trackSlug": "beginning-cybersecurity",
+      "path": "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/04_Vishing_Voicemail_Awareness/",
       "chapterId": "BEG04",
       "chapterDirectory": "CH_BC04_Applied_Challenges",
       "directoryExists": true
@@ -8968,7 +8988,9 @@
       "levelNumber": 4,
       "labs": [
         "beginning-cybersecurity-4-1-devfest-community-portal",
-        "beginning-cybersecurity-4-2-crypto-rug-pull"
+        "beginning-cybersecurity-4-2-crypto-rug-pull",
+        "beginning-cybersecurity-4-3-phishing-simulation-operations",
+        "beginning-cybersecurity-4-4-vishing-voicemail-awareness"
       ],
       "competencies": [
         "OSINT-001",
@@ -11959,8 +11981,8 @@
             "prerequisites": [
               "BEG03"
             ],
-            "exercises": 2,
-            "estimated_minutes": 60,
+            "exercises": 4,
+            "estimated_minutes": 145,
             "recommended_next": "NET00",
             "status": "published",
             "intro": "CH_BC04_Applied_Challenges/00_Introduction.md"

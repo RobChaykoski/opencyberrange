@@ -631,7 +631,7 @@
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
     },
     "platform/backend/app/data/badge-competencies.yaml": {
-      "sha256": "e96596f0d9248ff71420b9f71394a5a0f5f4aa1cd26558cc6c33bec7169caef9"
+      "sha256": "4554d511c110e13d9ecb7dccbb7151cdcaeabaf74006772b338fbc6aaf71f2ea"
     },
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
       "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
@@ -649,7 +649,7 @@
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "7f48fd564818f3372f4b8b1e5dd6e29e0ea989bbd6b74ec92bf3567c9d88d3b8"
+      "sha256": "49c4155247c1ec0d4ea079350015957cb3de64a401cb317020867c614e114f63"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
       "sha256": "217bfbdfe696b05720e7b9157d0de64700c291f703d05a7a835d4077e6d3d958"
@@ -778,7 +778,7 @@
       "sha256": "ce04dde4b6218e9a2635bc2885767d0ecce2f19c3b47803c50ac7cdd8ab4d081"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "b36c88a50e9a381f039af4ccae61d118147521bd53da4371e2365fa32b09bb69"
+      "sha256": "147176a527abfa74746ec1941fa04dd2aa3ca7a6051d04db8158111704398b98"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
@@ -793,7 +793,7 @@
       "sha256": "a89c04cfad035e478fd05249a7e6bcd8cfd3b6d5ecb5eb20403982dd2ba81dd2"
     },
     "platform/backend/app/data/nice/lab-mappings.yaml": {
-      "sha256": "285101030417161b21a66962a19f008c51b7db65a660e6def17e35df728c0e83"
+      "sha256": "e7fdd94c0f99a4e0fe1d4d13dc225f0f5c079da864fe1e94e377cec6488bfc49"
     },
     "platform/backend/app/data/nice/nice-v2.2.0.json.gz": {
       "sha256": "462e45859d788197344f6321e9995a2c2e16508e7aa41f03ad26d262b388b41f"
@@ -802,7 +802,7 @@
       "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
     },
     "platform/backend/app/data/opengrc-training-map.json": {
-      "sha256": "1d8985d56f4ad547dfa4310055bad665d0f9f4e12b8a46eed197d212a370563a"
+      "sha256": "9c0f3dcba773664b1e28bec40f055213371fd2ffc8bae0765d16d4ed55893028"
     },
     "platform/backend/app/data/owasp-security-baseline.yaml": {
       "sha256": "a67628fe072235c02aeecb19b468f5c71fd4e5d66163f6a3a2c4c3c19caa3fc4"
@@ -826,7 +826,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "42dc6468f92e43f81a561b65f1aeae6a9d654f4cecb62abbc8999e38362e7e7d"
+      "sha256": "ab781c8420f9b85270f82310effce75d1bc2f06a54e6ed232ccc00382448e0a3"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -3272,6 +3272,18 @@
       "content_hash": "4dcd668e43c9a7dc5a883feea918716cde7566da278432c47ad0ede433a4abc9",
       "services": [
         "portal"
+      ]
+    },
+    "beginning-cybersecurity-4-3-phishing-simulation-operations": {
+      "content_hash": "c5504fbbd0b193d8b96a4a644fb9db8b5bf832a927d6a23cfde0a5da34f5d34c",
+      "services": [
+        "sim"
+      ]
+    },
+    "beginning-cybersecurity-4-4-vishing-voicemail-awareness": {
+      "content_hash": "1aad41215a6770003a0296709c8d10b2d05da1724d0d954ef24e8c92ec193870",
+      "services": [
+        "sim"
       ]
     },
     "cyber-physical-1-1-ghost-horizon": {

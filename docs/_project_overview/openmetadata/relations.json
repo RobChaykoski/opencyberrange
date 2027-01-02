@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "relationCount": 8612,
+  "relationCount": 8660,
   "relations": [
     {
       "from": "lab:ai-1-1-prompt-injection-basics",
@@ -333,6 +333,26 @@
       "type": "ALIGNED_TO_FRAMEWORK"
     },
     {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "framework:NICE",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "framework:NIST_CSF",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "framework:NICE",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "framework:NIST_CSF",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
       "from": "lab:cyber-physical-1-1-ghost-horizon",
       "to": "framework:MITRE_ATTACK",
       "type": "ALIGNED_TO_FRAMEWORK"
@@ -3334,6 +3354,16 @@
     },
     {
       "from": "lab:beginning-cybersecurity-4-2-crypto-rug-pull",
+      "to": "track:beginning-cybersecurity",
+      "type": "BELONGS_TO"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "track:beginning-cybersecurity",
+      "type": "BELONGS_TO"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
       "to": "track:beginning-cybersecurity",
       "type": "BELONGS_TO"
     },
@@ -5763,6 +5793,54 @@
       "type": "COVERS_COMPETENCY",
       "properties": {
         "weight": 0.1
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "competency:PROF-001",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "competency:PROF-004",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.35
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "competency:PROF-007",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.25
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "competency:PROF-001",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "competency:PROF-004",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.35
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "competency:PROF-007",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.25
       }
     },
     {
@@ -14900,6 +14978,16 @@
       "type": "HAS_ASSESSMENT_CONTRACT"
     },
     {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "contract:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "contract:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
       "from": "lab:cyber-physical-1-1-ghost-horizon",
       "to": "contract:cyber-physical-1-1-ghost-horizon",
       "type": "HAS_ASSESSMENT_CONTRACT"
@@ -16487,6 +16575,16 @@
     {
       "from": "lab:beginning-cybersecurity-4-2-crypto-rug-pull",
       "to": "lab:beginning-cybersecurity-4-1-devfest-community-portal",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "lab:beginning-cybersecurity-4-2-crypto-rug-pull",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
       "type": "HAS_PREREQUISITE"
     },
     {
@@ -18745,6 +18843,16 @@
       "type": "HAS_TESTER_MANIFEST"
     },
     {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "manifest:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "manifest:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
       "from": "lab:cyber-physical-1-1-ghost-horizon",
       "to": "manifest:cyber-physical-1-1-ghost-horizon",
       "type": "HAS_TESTER_MANIFEST"
@@ -20423,6 +20531,22 @@
     {
       "from": "lab:beginning-cybersecurity-4-2-crypto-rug-pull",
       "to": "workbook:beginning-cybersecurity-4-2-crypto-rug-pull",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "BEG04"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "workbook:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "BEG04"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "workbook:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
       "type": "HAS_WORKBOOK",
       "properties": {
         "chapterId": "BEG04"
@@ -25687,6 +25811,198 @@
     {
       "from": "lab:beginning-cybersecurity-4-2-crypto-rug-pull",
       "to": "nice:T1260",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:IO-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:IO-WRL-006",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:K0685",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:K0716",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:K0717",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:PD-WRL-001",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:S0156",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:S0448",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:S0449",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:T1130",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:T1172",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "nice:T1177",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:IO-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:IO-WRL-006",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:K0724",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:K0725",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:K0742",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:PD-WRL-001",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:S0484",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:S0485",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:S0844",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:T1130",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:T1141",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "nice:T1174",
       "type": "MAPPED_TO_NICE",
       "properties": {
         "componentType": "task"
@@ -52738,6 +53054,16 @@
       "type": "PRIMARY_COMPETENCY"
     },
     {
+      "from": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "to": "learning-competency:digital_safety",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
+      "from": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "to": "learning-competency:digital_safety",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
       "from": "lab:cyber-physical-1-1-ghost-horizon",
       "to": "learning-competency:network_systems",
       "type": "PRIMARY_COMPETENCY"
@@ -54340,6 +54666,16 @@
     {
       "from": "badge:beginning-cybersecurity:4",
       "to": "lab:beginning-cybersecurity-4-2-crypto-rug-pull",
+      "type": "REQUIRES_LAB"
+    },
+    {
+      "from": "badge:beginning-cybersecurity:4",
+      "to": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "type": "REQUIRES_LAB"
+    },
+    {
+      "from": "badge:beginning-cybersecurity:4",
+      "to": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
       "type": "REQUIRES_LAB"
     },
     {

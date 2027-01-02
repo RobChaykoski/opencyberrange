@@ -6186,6 +6186,16 @@
         "fqn": "OpenCyberRangeGlossary.NICE.T1172"
       },
       {
+        "resourceId": "nice:T1174",
+        "name": "T1174",
+        "displayName": "T1174",
+        "termType": "nice_task",
+        "description": "Document commercial product timeline requirements dictated by the management authority for intended operational environments",
+        "parent": "NICE v2.2.0",
+        "source": "NICE Framework v2.2.0",
+        "fqn": "OpenCyberRangeGlossary.NICE.T1174"
+      },
+      {
         "resourceId": "nice:T1175",
         "name": "T1175",
         "displayName": "T1175",

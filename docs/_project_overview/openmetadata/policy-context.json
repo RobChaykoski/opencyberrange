@@ -1500,6 +1500,46 @@
     "controls": [],
     "training_data": true
   },
+  "contract:beginning-cybersecurity-4-3-phishing-simulation-operations": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "contract:beginning-cybersecurity-4-4-vishing-voicemail-awareness": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
   "contract:cyber-physical-1-1-ghost-horizon": {
     "classification": "confidential",
     "owner": "curriculum",
@@ -10965,6 +11005,46 @@
     "controls": [],
     "training_data": true
   },
+  "lab:beginning-cybersecurity-4-3-phishing-simulation-operations": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
   "lab:cyber-physical-1-1-ghost-horizon": {
     "classification": "restricted",
     "owner": "curriculum",
@@ -17345,6 +17425,46 @@
     "training_data": true
   },
   "manifest:beginning-cybersecurity-4-2-crypto-rug-pull": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "manifest:beginning-cybersecurity-4-3-phishing-simulation-operations": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "manifest:beginning-cybersecurity-4-4-vishing-voicemail-awareness": {
     "classification": "restricted",
     "owner": "curriculum",
     "steward": "curriculum",
@@ -24447,6 +24567,46 @@
     "training_data": true
   },
   "workbook:beginning-cybersecurity-4-2-crypto-rug-pull": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "workbook:beginning-cybersecurity-4-3-phishing-simulation-operations": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "nice",
+      "nist_csf"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "workbook:beginning-cybersecurity-4-4-vishing-voicemail-awareness": {
     "classification": "internal",
     "owner": "curriculum",
     "steward": "curriculum",

@@ -17,12 +17,12 @@
     "note": "Flag values, question-bank answers, learner records, and real infrastructure details are intentionally excluded. Policy-context rows record sensitivity flags so consumers can enforce access."
   },
   "counts": {
-    "labs": 317,
+    "labs": 319,
     "tracks": 20,
-    "workbooks": 306,
-    "competencyContracts": 317,
+    "workbooks": 308,
+    "competencyContracts": 319,
     "competencyContractStatus": {
-      "baseline_derived": 87,
+      "baseline_derived": 89,
       "reviewed": 230
     },
     "competencyDomains": 16,
@@ -34,10 +34,10 @@
       "IEC_62443": 6,
       "MITRE_ATLAS": 11,
       "MITRE_ATTACK": 116,
-      "NICE": 246,
+      "NICE": 248,
       "NIST_800_82": 6,
       "NIST_AI_RMF": 5,
-      "NIST_CSF": 100,
+      "NIST_CSF": 102,
       "NIST_SSDF": 4,
       "OWASP_ASVS": 44,
       "OWASP_LLM": 14,
@@ -48,7 +48,7 @@
     "quizPathways": 11,
     "quizQuestions": 188,
     "rubrics": 5,
-    "niceTerms": 351,
+    "niceTerms": 352,
     "controls": 10,
     "controlLabMappings": 30,
     "controlUsage": {
@@ -64,11 +64,11 @@
       "SMALLBIZ-10": 4
     },
     "evidencePolicy": {
-      "notebook_required": 145,
+      "notebook_required": 147,
       "reviewed_opt_out": 172
     },
     "flagPosture": {
-      "session_rotated": 225,
+      "session_rotated": 227,
       "static": 74,
       "static_fallback": 18
     },
@@ -76,7 +76,7 @@
       "advanced": 45,
       "beginner": 113,
       "expert": 1,
-      "intermediate": 158
+      "intermediate": 160
     },
     "category": {
       "ai": 15,
@@ -87,7 +87,7 @@
       "enumeration": 32,
       "exploitation": 8,
       "forensics": 31,
-      "general": 15,
+      "general": 17,
       "network": 26,
       "network-analysis": 17,
       "osint": 10,
@@ -100,8 +100,8 @@
     },
     "dataDictionaryFields": 587,
     "dataDictionaryTables": 128,
-    "relations": 8612,
-    "policyContextResources": 1488,
+    "relations": 8660,
+    "policyContextResources": 1496,
     "byTrack": [
       {
         "slug": "ai",
@@ -118,13 +118,13 @@
       {
         "slug": "beginning-cybersecurity",
         "displayName": "Beginning Cybersecurity",
-        "labs": 18,
-        "workbookMappedLabs": 18,
+        "labs": 20,
+        "workbookMappedLabs": 20,
         "contractsReviewed": 18,
-        "contractsPending": 0,
-        "notebookRequired": 14,
+        "contractsPending": 2,
+        "notebookRequired": 16,
         "reviewedOptOut": 4,
-        "sessionRotated": 18,
+        "sessionRotated": 20,
         "effectiveStatic": 0
       },
       {
@@ -352,7 +352,7 @@
     },
     {
       "path": "curriculum-manifest.yaml",
-      "sha256": "76314d3242716df6d029ae9ecd3b8a7ce14115715f9c58360361661a453674df"
+      "sha256": "8dfb9772b83a4a3fd376b9cc876674c6a08145847f0cba3cd7a5298825d5ab7b"
     },
     {
       "path": "curriculum-frameworks.yaml",
@@ -360,7 +360,7 @@
     },
     {
       "path": "platform/backend/app/data/competency-contracts.yaml",
-      "sha256": "7f48fd564818f3372f4b8b1e5dd6e29e0ea989bbd6b74ec92bf3567c9d88d3b8"
+      "sha256": "49c4155247c1ec0d4ea079350015957cb3de64a401cb317020867c614e114f63"
     },
     {
       "path": "platform/backend/app/data/competency-taxonomy.yaml",
@@ -368,7 +368,7 @@
     },
     {
       "path": "platform/backend/app/data/lab-outcomes.yaml",
-      "sha256": "b36c88a50e9a381f039af4ccae61d118147521bd53da4371e2365fa32b09bb69"
+      "sha256": "147176a527abfa74746ec1941fa04dd2aa3ca7a6051d04db8158111704398b98"
     },
     {
       "path": "platform/backend/app/data/evidence-notebook-opt-outs.yaml",
@@ -376,7 +376,7 @@
     },
     {
       "path": "platform/backend/app/data/nice/lab-mappings.yaml",
-      "sha256": "285101030417161b21a66962a19f008c51b7db65a660e6def17e35df728c0e83"
+      "sha256": "e7fdd94c0f99a4e0fe1d4d13dc225f0f5c079da864fe1e94e377cec6488bfc49"
     },
     {
       "path": "platform/backend/app/data/nice/nice-v2.2.0.json.gz",
@@ -388,7 +388,7 @@
     },
     {
       "path": "platform/backend/app/data/badge-competencies.yaml",
-      "sha256": "e96596f0d9248ff71420b9f71394a5a0f5f4aa1cd26558cc6c33bec7169caef9"
+      "sha256": "4554d511c110e13d9ecb7dccbb7151cdcaeabaf74006772b338fbc6aaf71f2ea"
     },
     {
       "path": "platform/backend/app/data/certification-question-banks.yaml",
@@ -418,23 +418,23 @@
       "records": null
     },
     "glossary.json": {
-      "sha256": "8d5f929229a45a86b1c4bfde79fe8124d8e68d9ecec2b6580c44dfe936aacafb",
-      "bytes": 260379,
+      "sha256": "92d4d50f5472c98ce0f7ed5c0b17ea2f37706d8c00c405ddb90bcf993b80cbbc",
+      "bytes": 260800,
       "records": null
     },
     "curriculum.json": {
-      "sha256": "ed1539cbb88b0e4b915a57284cbba2cb6cfdc8c2abe12896e1a6bab1e777ca42",
-      "bytes": 440441,
+      "sha256": "b06595116018fcc56209c136d122a9d57c6eaafb13eda3a92ec99766a1abbfa8",
+      "bytes": 441780,
       "records": null
     },
     "labs.json": {
-      "sha256": "f28d97ff42c42d75a63bdfb935407f6f114b14988cfabaa43856ef954991d704",
-      "bytes": 3088945,
+      "sha256": "f451ca7a4a98d51703c3034c91e6a2ebdded05f96cdf0e23eb89c2e6672b542a",
+      "bytes": 3109701,
       "records": null
     },
     "assessments.json": {
-      "sha256": "3c02b8391ef4c947f5218f94331292cb7de6fc00c3ab2d539ee4e6c9aae32d88",
-      "bytes": 1202065,
+      "sha256": "4413b0933439a1f1daec23dd80054639bf3a3219f0c454f43470295d17ec2e32",
+      "bytes": 1209340,
       "records": null
     },
     "controls.json": {
@@ -448,17 +448,17 @@
       "records": null
     },
     "policy-context.json": {
-      "sha256": "570d607525209adf9b5fe80ec32b6816e3fba733119fb72ac98ec6b167cd0c04",
-      "bytes": 825835,
+      "sha256": "95dd87aa2be8b6c69cabb1b9bb2a7dba8fec50370a7957e42bc097f9007b0862",
+      "bytes": 830451,
       "records": null
     },
     "relations.json": {
-      "sha256": "9c37503cfa5c2ae22a0f22634a07eef4cc9390ef8c7fb68d5e4abe50d7ca8eb3",
-      "bytes": 1495531,
+      "sha256": "ac828dfd557f50cd58d7ae3cf59b6b5d330783a3432f595a8d8f36e2cfa799bd",
+      "bytes": 1505397,
       "records": null
     },
     "summary.json": {
-      "sha256": "68be96600a9631e11d8a45c7972eafc142dcde1ce3ad3ee01334eea95ed0068c",
+      "sha256": "144c3c879ff336dee0dbc80e1738bbc27c4b8873abb6889e737f0c0d0d299a95",
       "bytes": 7753,
       "records": null
     }

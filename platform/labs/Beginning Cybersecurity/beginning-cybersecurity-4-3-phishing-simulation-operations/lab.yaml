@@ -1,0 +1,152 @@
+title: "GoPhish Phishing Simulation Operations"
+category: general
+difficulty: intermediate
+estimated_time: 45
+prerequisites:
+  - beginning-cybersecurity-4-2-crypto-rug-pull
+# By completion learners will be able to:
+learning_outcomes:
+  - Explain how GoPhish templates, landing pages, groups, SMTP profiles and campaigns fit together.
+  - Design a safe simulation that uses fictional recipients, verified consent and education-only landing pages with credential capture disabled.
+  - Interpret aggregate campaign metrics such as sent, opened, clicked and reported without collecting recipient-level rows.
+  - Map aggregate GoPhish campaign evidence to the OpenGRC AT-2 awareness-training control and explain what must stay out of GRC.
+mapped_skills:
+  - identity_access
+  - incident_forensics
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Identify the unsafe draft settings in the dossier and state the safe replacement for each.
+  - Explain the aggregate-only evidence boundary for OpenGRC AT-2.
+learning_concepts:
+  - GoPhish object model
+  - safe simulation boundaries
+  - aggregate awareness metrics
+  - OpenGRC AT-2 evidence mapping
+competency_tags:
+  - phishing.simulation.operations
+  - awareness.campaign.safety
+  - privacy.aggregate.reporting
+  - grc.at2.awareness.evidence
+defensive_skills:
+  - verify_recipient_allowlist_and_consent
+  - disable_credential_capture_on_landing_pages
+  - report_aggregate_awareness_metrics_only
+  - keep_recipient_rows_out_of_grc
+analyst_finding_required: true
+evidence_required:
+  - campaign_config
+  - risk_review
+  - evidence_mapping
+report_questions:
+  - Which draft settings must change before launch, and why?
+  - Which fields may leave GoPhish for OpenGRC, and which must remain inside GoPhish?
+  - How do you confirm recipients consented and belong to a synthetic allowlist?
+  - What does an aggregate click or report rate prove, and what does it not prove?
+mitre_attack:
+  - tactic: Initial Access
+    technique: T1566.002
+    technique_name: Spearphishing Link
+    detection: Review approved simulation scope, consent/allowlist records and aggregate campaign reports; landing pages must be education-only and capture no credentials.
+owner: "OpenCyberRange Curriculum"
+content_version: "2.6.0"
+reviewed_at: "2027-01-01"
+review_status: "new lab; static validation pending live walkthrough"
+description: "You are reviewing a draft GoPhish awareness campaign before launch. Compare the draft settings with a safe simulation boundary, fix the unsafe choices, and explain how aggregate campaign summaries become OpenGRC AT-2 evidence without exposing recipients."
+visibility: public
+audience: beginners
+offline_only: true
+external_targets: []
+personal_data: none
+free_text: false
+public_profiles: false
+phone_required: false
+analytics: aggregate_only
+minor_safe_defaults: true
+flag: "OCR{consent_scope_aggregate_only_no_credentials}"
+
+tools:
+  - curl
+  - python3
+
+scenario: |
+  A fictional awareness team is preparing a simulated phishing campaign in
+  GoPhish. The draft dossier uses realistic scenarios: an MFA reset notice, a
+  policy acknowledgement reminder, a shared risk brief, a vendor payment
+  change, and a mailbox quota warning.
+
+  Before launch, review the draft campaign settings against the safe-boundary
+  checklist. The draft contains unsafe or missing choices that would turn an
+  awareness exercise into a real privacy and compliance problem. Decide what
+  must change and which aggregate fields may be sent to OpenGRC.
+
+  This is an offline simulator. It contacts no real GoPhish server, sends no
+  email, and contains no real recipients or credentials. Use the fictional
+  dossier only.
+
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape. If a JSON field looks unfamiliar, compare the draft_settings and safe_boundary sections in the dossier."
+defensive_takeaways: "A phishing simulation is a controlled awareness exercise: approved scope, fictional or consented recipients, education-only landing pages with credential capture disabled, and aggregate reporting. GoPhish campaign summaries can support OpenGRC AT-2 evidence; recipient rows, email addresses, IP addresses and submitted data must stay out of GRC."
+difficulty_evidence: "Static fixture and test contract verified locally; live learner walkthrough pending."
+difficulty_evidence_source: "validator_and_static_walkthrough"
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: "provisional"
+difficulty_evidence_reviewed_at: "2027-01-01"
+workbook: "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/03_Phishing_Simulation_Operations/"
+
+hostnames:
+  - ip_offset: "60"
+    hostname: "sim"
+    description: "Synthetic GoPhish campaign dossier and awareness boundary simulator (HTTP/8080)"
+
+topology:
+  nodes:
+    - id: "sim"
+      label: "Synthetic GoPhish campaign dossier"
+      type: "server"
+      ip_offset: "60"
+      ports: [8080]
+      services: ["http"]
+      x: 1
+      y: 1
+
+hints:
+  - text: |
+      Read `/api/case` and `/datasets/gophish-campaign.json`. Focus on the
+      `draft_settings` and `safe_boundary` sections; no email is sent.
+    unlock_after_minutes: 0
+
+  - text: |
+      Compare each draft setting with the safe boundary: recipient scope and
+      consent, credential capture, submitted-data storage, SMTP sink profile,
+      and the fields permitted to cross into OpenGRC.
+    unlock_after_minutes: 10
+
+  - text: |
+      The proof marker is the safe-boundary short name in the dossier. Submit
+      it to the simulator's `/flag` endpoint to receive the training token.
+    unlock_after_minutes: 25
+
+test:
+  expected_services:
+    - port: 8080
+      protocol: tcp
+  steps:
+    - name: "Simulator case endpoint responds"
+      command: "python3 -c \"import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='beginning-cybersecurity-4-3-phishing-simulation-operations' else 'bad')\""
+      expect: "ok"
+      timeout: 20
+
+    - name: "Synthetic campaign dossier is served"
+      command: "python3 -c \"import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/datasets/gophish-campaign.json',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if len(d)>20 and 'aggregate-only-no-credentials' in d else 'missing')\""
+      expect: "evidence_ok"
+      timeout: 20
+
+    - name: "Safe-boundary marker is accepted"
+      command: "python3 -c \"import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'aggregate-only-no-credentials'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')\""
+      expect: "accepted"
+      timeout: 20
+
+    - name: "Accepted marker returns the lab flag"
+      command: "python3 -c \"import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=aggregate-only-no-credentials',timeout=10));print(d.get('flag',''))\""
+      expect: "OCR{"
+      timeout: 20

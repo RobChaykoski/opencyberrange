@@ -142,6 +142,8 @@ badges:
     labs:
     - beginning-cybersecurity-4-1-devfest-community-portal
     - beginning-cybersecurity-4-2-crypto-rug-pull
+    - beginning-cybersecurity-4-3-phishing-simulation-operations
+    - beginning-cybersecurity-4-4-vishing-voicemail-awareness
     competencies:
     - OSINT-001
     - OSINT-002

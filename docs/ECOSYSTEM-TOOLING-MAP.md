@@ -139,7 +139,8 @@ Two rules keep this sane:
 
 | Capability | Tool | OpenGRC | OCR | Boundary |
 |---|---|---|---|---|
-| Phishing and awareness campaigns | Gophish | Campaign templates, aggregate click/report rates as awareness evidence | Phishing-recognition labs and leadership injects | Fictional recipients only; no real staff addresses; consent and allowlist before any send |
+| Phishing and awareness campaigns | Gophish | Campaign templates, aggregate click/report rates as awareness evidence | Phishing-recognition labs, `beginning-cybersecurity-4-3-phishing-simulation-operations` (campaign safety, aggregate-only OpenGRC AT-2 evidence), and leadership injects | Fictional recipients only; no real staff addresses; consent and allowlist before any send |
+| Vishing and voicemail awareness | Custom vishing runner (HTTP/Twilio adapters) + synthetic audio | Aggregate `vishing-awareness/v1` evidence for AT-2(3) Social Engineering and Mining | Vishing/voicemail awareness lab and approved simulation scripts | Consent/allowlist and owned caller ID only; no caller-ID spoofing, voice cloning, credential capture or recipient recordings |
 | Patch and version compliance | PatchMon | Patch status, exceptions, and SLA evidence | Patch-management labs and the "cost of delay" scenario | Read-only evidence; no agent on learner devices |
 | Identity bus | Authentik | SSO for OpenGRC and its tools | SSO for the platform | One IdP for Gophish, PatchMon, Weblate, and OpenAEV too; no second password store |
 
@@ -333,3 +334,36 @@ audit events.
 4. Shared CI gates: SonarQube, Dependency-Check, ScanCode, signed artifacts.
 5. Shared network/asset context: NetBox to Ralph, LibreNMS/Oxidized/NAPALM for
    operational evidence, Fleet for endpoint posture.
+
+## Container/runtime tooling evaluation (2027-01-02)
+
+Evaluated ctop, gVisor, Moby, Kong, Rancher and BunkerWeb for fit with the
+Proxmox + Docker/Compose stack and OpenCyberRange.
+
+- **gVisor:** potential opt-in CPU-only sandbox runtime for untrusted
+  OpenCyberRange simulator/parser/benchmark workers. Not for GPU Ollama, ARTEX
+  Docker-socket runners, or core infrastructure. Pilot on OCR-v2 was attempted
+  (runsc release 20261231.0, checksum verified) but blocked by lack of sudo to
+  install `/usr/local/bin/runsc`, update Docker `daemon.json`, and restart
+  Docker; rootless OCI smoke failed (`/proc/self/exe: permission denied`).
+  No runtime change was applied. Requires an admin maintenance window and
+  per-lab compatibility testing before any OCR use.
+- **ctop:** admin-only convenience; installed on VM 1088 only (not on OCR/lab
+  hosts) because it needs Docker socket access. Existing cAdvisor/Grafana/
+  lab-status/Docker Ops remain the monitoring path.
+- **Moby:** Docker Engine is already Moby upstream; no deployment change.
+- **Kong:** deferred; current `ollama-guard` provides path filtering, rate
+  limits, body caps, metrics and optional token auth. Revisit only if API
+  gateway requirements grow.
+- **Rancher:** not applicable; no Kubernetes cluster and no migration planned.
+- **BunkerWeb:** loopback staging pilot completed on OCR-v2 using pinned
+  `bunkerweb-all-in-one` 1.6.20 against a disposable nginx fixture: ready in
+  ~20 s, baseline HTTP 200 with security headers, SQLi/XSS query probes
+  returned 429 and path traversal 404; containers/network were removed after
+  the test. It is not integrated with NPM, Authentik or OPNsense/SNI, which
+  remain the production edge; any real deployment needs a maintenance window
+  to validate proxy/auth/cert/WebSocket behavior.
+
+No persistent OCR runtime, edge or orchestrator configuration was changed by
+this evaluation.
+

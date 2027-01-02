@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "count": 317,
+  "count": 319,
   "labs": [
     {
       "resourceId": "lab:ai-1-1-prompt-injection-basics",
@@ -10122,6 +10122,608 @@
         {
           "tagFQN": "ReviewStatus.Reviewed",
           "label": "Reviewed"
+        },
+        {
+          "tagFQN": "FlagPosture.SessionRotated"
+        },
+        {
+          "tagFQN": "Framework.NICE",
+          "label": "NICE"
+        },
+        {
+          "tagFQN": "Framework.NIST_CSF",
+          "label": "NIST_CSF"
+        }
+      ]
+    },
+    {
+      "resourceId": "lab:beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "entityType": "lab",
+      "name": "beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "displayName": "GoPhish Phishing Simulation Operations",
+      "fullyQualifiedName": "opencyberrange.curriculum.beginning-cybersecurity.beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "sourcePath": "platform/labs/Beginning Cybersecurity/beginning-cybersecurity-4-3-phishing-simulation-operations",
+      "track": {
+        "slug": "beginning-cybersecurity",
+        "displayName": "Beginning Cybersecurity"
+      },
+      "category": "general",
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 45,
+      "description": "You are reviewing a draft GoPhish awareness campaign before launch. Compare the draft settings with a safe simulation boundary, fix the unsafe choices, and explain how aggregate campaign summaries become OpenGRC AT-2 evidence without exposing recipients.",
+      "learningOutcomes": [
+        "Explain how GoPhish templates, landing pages, groups, SMTP profiles and campaigns fit together.",
+        "Design a safe simulation that uses fictional recipients, verified consent and education-only landing pages with credential capture disabled.",
+        "Interpret aggregate campaign metrics such as sent, opened, clicked and reported without collecting recipient-level rows.",
+        "Map aggregate GoPhish campaign evidence to the OpenGRC AT-2 awareness-training control and explain what must stay out of GRC."
+      ],
+      "prerequisites": [
+        "beginning-cybersecurity-4-2-crypto-rug-pull"
+      ],
+      "mappedSkills": [
+        "identity_access",
+        "incident_forensics"
+      ],
+      "competencyTags": [
+        "phishing.simulation.operations",
+        "awareness.campaign.safety",
+        "privacy.aggregate.reporting",
+        "grc.at2.awareness.evidence"
+      ],
+      "primaryCompetency": "digital_safety",
+      "frameworkRefs": [
+        "NICE",
+        "NIST_CSF"
+      ],
+      "measurableOutcome": "Explain how GoPhish templates, landing pages, groups, SMTP profiles and campaigns fit together.",
+      "visibility": "public",
+      "owner": "OpenCyberRange Curriculum",
+      "contentVersion": "2.6.0",
+      "reviewStatus": "new lab; static validation pending live walkthrough",
+      "reviewedAt": "2027-01-01",
+      "difficultyEvidence": {
+        "quality": "provisional",
+        "source": "validator_and_static_walkthrough",
+        "reviewedAt": "2027-01-01",
+        "sample": 0
+      },
+      "assessment": {
+        "analystFindingRequired": true,
+        "evidenceRequired": [
+          "campaign_config",
+          "risk_review",
+          "evidence_mapping"
+        ],
+        "reportQuestions": [
+          "Which draft settings must change before launch, and why?",
+          "Which fields may leave GoPhish for OpenGRC, and which must remain inside GoPhish?",
+          "How do you confirm recipients consented and belong to a synthetic allowlist?",
+          "What does an aggregate click or report rate prove, and what does it not prove?"
+        ],
+        "defensiveSkills": [
+          "verify_recipient_allowlist_and_consent",
+          "disable_credential_capture_on_landing_pages",
+          "report_aggregate_awareness_metrics_only",
+          "keep_recipient_rows_out_of_grc"
+        ],
+        "learningConcepts": [
+          "GoPhish object model",
+          "safe simulation boundaries",
+          "aggregate awareness metrics",
+          "OpenGRC AT-2 evidence mapping"
+        ],
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Identify the unsafe draft settings in the dossier and state the safe replacement for each.",
+          "Explain the aggregate-only evidence boundary for OpenGRC AT-2."
+        ],
+        "hints": {
+          "count": 3,
+          "stages": [
+            {
+              "unlockAfterMinutes": 0,
+              "pointCost": 0
+            },
+            {
+              "unlockAfterMinutes": 10,
+              "pointCost": 0
+            },
+            {
+              "unlockAfterMinutes": 25,
+              "pointCost": 0
+            }
+          ]
+        },
+        "hintCount": 3
+      },
+      "contract": {
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "2.6.0",
+        "assessmentCriteriaCount": 4,
+        "testStepsCount": 4,
+        "flagRequired": true,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Identify the unsafe draft settings in the dossier and state the safe replacement for each.",
+          "Explain the aggregate-only evidence boundary for OpenGRC AT-2."
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/beginning-cybersecurity-4-3-phishing-simulation-operations.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "competencyIds": [
+          {
+            "id": "PROF-001",
+            "weight": 0.4
+          },
+          {
+            "id": "PROF-004",
+            "weight": 0.35
+          },
+          {
+            "id": "PROF-007",
+            "weight": 0.25
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        }
+      },
+      "evidenceNotebook": {
+        "required": true,
+        "decision": "notebook_required",
+        "reason": null,
+        "reviewStatus": "lab_metadata",
+        "reviewedAt": "2027-01-01",
+        "reviewBasis": "analyst_finding_required"
+      },
+      "nice": {
+        "reviewStatus": "provisional",
+        "confidence": "medium",
+        "source": "derived_from_competency_and_category",
+        "reviewedAt": null,
+        "workRoles": [
+          "PD-WRL-001",
+          "IO-WRL-005",
+          "IO-WRL-006"
+        ],
+        "tasks": [
+          "T1130",
+          "T1172",
+          "T1177"
+        ],
+        "knowledge": [
+          "K0685",
+          "K0716",
+          "K0717"
+        ],
+        "skills": [
+          "S0156",
+          "S0448",
+          "S0449"
+        ]
+      },
+      "tester": {
+        "manifestPath": "platform/tester/manifests/beginning-cybersecurity-4-3-phishing-simulation-operations.yaml",
+        "expectedServices": [
+          {
+            "port": 8080,
+            "protocol": "tcp"
+          }
+        ],
+        "healthTimeoutSeconds": 60,
+        "expectedFlagCount": 1,
+        "expectedFlagIsPlaceholder": true,
+        "stepCount": 4,
+        "stepNames": [
+          "Simulator case endpoint responds",
+          "Synthetic campaign dossier is served",
+          "Safe-boundary marker is accepted",
+          "Accepted marker returns the lab flag"
+        ],
+        "maxMemoryMb": 448,
+        "maxCpu": 0.5,
+        "forbiddenNetworks": [
+          "control-plane",
+          "database",
+          "other-learners"
+        ]
+      },
+      "workbook": {
+        "resourceId": "workbook:beginning-cybersecurity-4-3-phishing-simulation-operations",
+        "fullyQualifiedName": "opencyberrange.curriculum.beginning-cybersecurity.workbook.beginning-cybersecurity-4-3-phishing-simulation-operations",
+        "labSlug": "beginning-cybersecurity-4-3-phishing-simulation-operations",
+        "trackSlug": "beginning-cybersecurity",
+        "path": "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/03_Phishing_Simulation_Operations/",
+        "chapterId": "BEG04",
+        "chapterDirectory": "CH_BC04_Applied_Challenges",
+        "directoryExists": true
+      },
+      "controls": [],
+      "frameworks": [
+        "NICE",
+        "NIST_CSF"
+      ],
+      "flagPosture": {
+        "rotationMode": "env",
+        "rotationSound": true,
+        "knownUnsoundBaseline": false,
+        "effective": "session_rotated",
+        "renderContract": false,
+        "staticValueExported": false
+      },
+      "coverage": {
+        "definition": true,
+        "manifest": true,
+        "contract": true,
+        "outcome": true,
+        "workbook": true,
+        "niceMapping": true,
+        "evidencePolicy": true,
+        "frameworkMap": true,
+        "controlMapping": false
+      },
+      "tags": [
+        {
+          "tagFQN": "Classification.Restricted",
+          "label": "Restricted",
+          "source": "lab definitions contain assessment answer keys"
+        },
+        {
+          "tagFQN": "EvidencePolicy.NotebookRequired",
+          "label": "NotebookRequired"
+        },
+        {
+          "tagFQN": "ContentFlags.TrainingData",
+          "label": "TrainingData"
+        },
+        {
+          "tagFQN": "ContentFlags.ContainsInfrastructureMetadata",
+          "label": "ContainsInfrastructureMetadata"
+        },
+        {
+          "tagFQN": "ContentFlags.AssessmentAnswerKey",
+          "label": "AssessmentAnswerKey"
+        },
+        {
+          "tagFQN": "ReviewStatus.PendingReview",
+          "label": "PendingReview"
+        },
+        {
+          "tagFQN": "FlagPosture.SessionRotated"
+        },
+        {
+          "tagFQN": "Framework.NICE",
+          "label": "NICE"
+        },
+        {
+          "tagFQN": "Framework.NIST_CSF",
+          "label": "NIST_CSF"
+        }
+      ]
+    },
+    {
+      "resourceId": "lab:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "entityType": "lab",
+      "name": "beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "displayName": "Vishing and Voicemail Awareness",
+      "fullyQualifiedName": "opencyberrange.curriculum.beginning-cybersecurity.beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "sourcePath": "platform/labs/Beginning Cybersecurity/beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+      "track": {
+        "slug": "beginning-cybersecurity",
+        "displayName": "Beginning Cybersecurity"
+      },
+      "category": "general",
+      "difficulty": "intermediate",
+      "estimatedTimeMinutes": 40,
+      "description": "A fictional voicemail claims an urgent account issue and asks you to call a supplied number with a verification code ready. Analyse the transcript and synthetic audio, identify the red flags, choose a safe response, and explain the aggregate-only OpenGRC AT-2(3) boundary.",
+      "learningOutcomes": [
+        "Identify common vishing and voicemail red flags, including urgency, caller-controlled callback numbers and verification-code requests.",
+        "Distinguish a consent-based awareness simulation from caller-ID spoofing, impersonation and credential collection.",
+        "Analyse a synthetic voicemail dossier and explain the safe response using a known callback channel.",
+        "Document the aggregate-only vishing evidence boundary for OpenGRC AT-2(3)."
+      ],
+      "prerequisites": [
+        "beginning-cybersecurity-4-3-phishing-simulation-operations"
+      ],
+      "mappedSkills": [
+        "identity_access",
+        "incident_forensics"
+      ],
+      "competencyTags": [
+        "vishing.awareness",
+        "caller_id.verification",
+        "consent.based.simulation",
+        "grc.at2.3.social_engineering"
+      ],
+      "primaryCompetency": "digital_safety",
+      "frameworkRefs": [
+        "NICE",
+        "NIST_CSF"
+      ],
+      "measurableOutcome": "Identify common vishing and voicemail red flags, including urgency, caller-controlled callback numbers and verification-code requests.",
+      "visibility": "public",
+      "owner": "OpenCyberRange Curriculum",
+      "contentVersion": "2.6.0",
+      "reviewStatus": "new lab; static validation pending live walkthrough",
+      "reviewedAt": "2027-01-01",
+      "difficultyEvidence": {
+        "quality": "provisional",
+        "source": "validator_and_static_walkthrough",
+        "reviewedAt": "2027-01-01",
+        "sample": 0
+      },
+      "assessment": {
+        "analystFindingRequired": true,
+        "evidenceRequired": [
+          "voicemail_notes",
+          "red_flag_review",
+          "safe_response_plan"
+        ],
+        "reportQuestions": [
+          "Which details made the voicemail suspicious?",
+          "What should you never do with a caller-supplied number or a one-time code?",
+          "How would you verify the request through a separate channel?",
+          "Which vishing simulation data may leave the lab for OpenGRC, and which must stay private?"
+        ],
+        "defensiveSkills": [
+          "verify_callback_via_known_number",
+          "never_share_one_time_codes",
+          "require_consent_and_allowlist",
+          "publish_aggregate_only_evidence"
+        ],
+        "learningConcepts": [
+          "vishing red flags",
+          "callback verification",
+          "consent and allowlist gates",
+          "OpenGRC AT-2(3) evidence boundary"
+        ],
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Identify the voicemail red flags and state the safe response.",
+          "Explain why a vishing simulation needs consent, disclosure and aggregate-only reporting."
+        ],
+        "hints": {
+          "count": 3,
+          "stages": [
+            {
+              "unlockAfterMinutes": 0,
+              "pointCost": 0
+            },
+            {
+              "unlockAfterMinutes": 10,
+              "pointCost": 0
+            },
+            {
+              "unlockAfterMinutes": 25,
+              "pointCost": 0
+            }
+          ]
+        },
+        "hintCount": 3
+      },
+      "contract": {
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "2.6.0",
+        "assessmentCriteriaCount": 4,
+        "testStepsCount": 4,
+        "flagRequired": true,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Identify the voicemail red flags and state the safe response.",
+          "Explain why a vishing simulation needs consent, disclosure and aggregate-only reporting."
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/beginning-cybersecurity-4-4-vishing-voicemail-awareness.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "competencyIds": [
+          {
+            "id": "PROF-001",
+            "weight": 0.4
+          },
+          {
+            "id": "PROF-004",
+            "weight": 0.35
+          },
+          {
+            "id": "PROF-007",
+            "weight": 0.25
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        }
+      },
+      "evidenceNotebook": {
+        "required": true,
+        "decision": "notebook_required",
+        "reason": null,
+        "reviewStatus": "lab_metadata",
+        "reviewedAt": "2027-01-01",
+        "reviewBasis": "analyst_finding_required"
+      },
+      "nice": {
+        "reviewStatus": "provisional",
+        "confidence": "medium",
+        "source": "derived_from_competency_and_category",
+        "reviewedAt": null,
+        "workRoles": [
+          "PD-WRL-001",
+          "IO-WRL-005",
+          "IO-WRL-006"
+        ],
+        "tasks": [
+          "T1130",
+          "T1141",
+          "T1174"
+        ],
+        "knowledge": [
+          "K0724",
+          "K0725",
+          "K0742"
+        ],
+        "skills": [
+          "S0844",
+          "S0484",
+          "S0485"
+        ]
+      },
+      "tester": {
+        "manifestPath": "platform/tester/manifests/beginning-cybersecurity-4-4-vishing-voicemail-awareness.yaml",
+        "expectedServices": [
+          {
+            "port": 8080,
+            "protocol": "tcp"
+          }
+        ],
+        "healthTimeoutSeconds": 60,
+        "expectedFlagCount": 1,
+        "expectedFlagIsPlaceholder": true,
+        "stepCount": 4,
+        "stepNames": [
+          "Simulator case endpoint responds",
+          "Synthetic voicemail dossier is served",
+          "Safe-response marker is accepted",
+          "Accepted marker returns the lab flag"
+        ],
+        "maxMemoryMb": 448,
+        "maxCpu": 0.5,
+        "forbiddenNetworks": [
+          "control-plane",
+          "database",
+          "other-learners"
+        ]
+      },
+      "workbook": {
+        "resourceId": "workbook:beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+        "fullyQualifiedName": "opencyberrange.curriculum.beginning-cybersecurity.workbook.beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+        "labSlug": "beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+        "trackSlug": "beginning-cybersecurity",
+        "path": "wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/04_Vishing_Voicemail_Awareness/",
+        "chapterId": "BEG04",
+        "chapterDirectory": "CH_BC04_Applied_Challenges",
+        "directoryExists": true
+      },
+      "controls": [],
+      "frameworks": [
+        "NICE",
+        "NIST_CSF"
+      ],
+      "flagPosture": {
+        "rotationMode": "env",
+        "rotationSound": true,
+        "knownUnsoundBaseline": false,
+        "effective": "session_rotated",
+        "renderContract": false,
+        "staticValueExported": false
+      },
+      "coverage": {
+        "definition": true,
+        "manifest": true,
+        "contract": true,
+        "outcome": true,
+        "workbook": true,
+        "niceMapping": true,
+        "evidencePolicy": true,
+        "frameworkMap": true,
+        "controlMapping": false
+      },
+      "tags": [
+        {
+          "tagFQN": "Classification.Restricted",
+          "label": "Restricted",
+          "source": "lab definitions contain assessment answer keys"
+        },
+        {
+          "tagFQN": "EvidencePolicy.NotebookRequired",
+          "label": "NotebookRequired"
+        },
+        {
+          "tagFQN": "ContentFlags.TrainingData",
+          "label": "TrainingData"
+        },
+        {
+          "tagFQN": "ContentFlags.ContainsInfrastructureMetadata",
+          "label": "ContainsInfrastructureMetadata"
+        },
+        {
+          "tagFQN": "ContentFlags.AssessmentAnswerKey",
+          "label": "AssessmentAnswerKey"
+        },
+        {
+          "tagFQN": "ReviewStatus.PendingReview",
+          "label": "PendingReview"
         },
         {
           "tagFQN": "FlagPosture.SessionRotated"

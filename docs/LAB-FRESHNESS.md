@@ -1,10 +1,10 @@
 # Lab freshness
 
-Generated: **2027-01-01**. Policy: review every **365 days**; provisional difficulty evidence is flagged after **180 days**.
+Generated: **2027-01-02**. Policy: review every **365 days**; provisional difficulty evidence is flagged after **180 days**.
 
-- Labs: **317**
+- Labs: **319**
 - Stale or missing review: **0**
-- Provisional difficulty evidence: **311**
+- Provisional difficulty evidence: **313**
 - Promotion candidates (5+ observations): **0**
 
 ## By track
@@ -12,7 +12,7 @@ Generated: **2027-01-01**. Policy: review every **365 days**; provisional diffic
 | Track | Labs | Stale | Provisional | Provisional over 2 quarters |
 |---|---:|---:|---:|---:|
 | AI | 15 | 0 | 15 | 0 |
-| Beginning Cybersecurity | 18 | 0 | 18 | 0 |
+| Beginning Cybersecurity | 20 | 0 | 20 | 0 |
 | Cyber-Physical | 3 | 0 | 3 | 0 |
 | Detection | 7 | 0 | 7 | 0 |
 | Forensics | 5 | 0 | 5 | 0 |
@@ -40,16 +40,16 @@ None. Every lab has a review date inside the policy window.
 
 | Lab | Track | Reviewed | Age (days) |
 |---|---|---|---:|
-| `ai-1-1-prompt-injection-basics` | AI | 2026-11-08 | 54 |
-| `ai-1-2-jailbreak-policy-bypass` | AI | 2026-11-08 | 54 |
-| `ai-1-3-indirect-prompt-injection` | AI | 2026-11-08 | 54 |
-| `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | 2026-11-08 | 54 |
-| `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | 2026-11-08 | 54 |
-| `beginning-cybersecurity-3-1-rangebox-log-detective` | Beginning Cybersecurity | 2026-11-08 | 54 |
-| `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | 2026-11-08 | 54 |
-| `forensics-1-1-windows-memory-volatility` | Forensics | 2026-11-08 | 54 |
-| `forensics-2-1-voip-call-reconstruction` | Forensics | 2026-11-08 | 54 |
-| `linux-1-1-ssh-service-detection` | Linux | 2026-11-08 | 54 |
+| `ai-1-1-prompt-injection-basics` | AI | 2026-11-08 | 55 |
+| `ai-1-2-jailbreak-policy-bypass` | AI | 2026-11-08 | 55 |
+| `ai-1-3-indirect-prompt-injection` | AI | 2026-11-08 | 55 |
+| `beginning-cybersecurity-1-1-rangebox-first-steps` | Beginning Cybersecurity | 2026-11-08 | 55 |
+| `beginning-cybersecurity-1-2-rangebox-file-hunt` | Beginning Cybersecurity | 2026-11-08 | 55 |
+| `beginning-cybersecurity-3-1-rangebox-log-detective` | Beginning Cybersecurity | 2026-11-08 | 55 |
+| `beginning-cybersecurity-4-1-devfest-community-portal` | Beginning Cybersecurity | 2026-11-08 | 55 |
+| `forensics-1-1-windows-memory-volatility` | Forensics | 2026-11-08 | 55 |
+| `forensics-2-1-voip-call-reconstruction` | Forensics | 2026-11-08 | 55 |
+| `linux-1-1-ssh-service-detection` | Linux | 2026-11-08 | 55 |
 
 ## Difficulty promotion candidates
 

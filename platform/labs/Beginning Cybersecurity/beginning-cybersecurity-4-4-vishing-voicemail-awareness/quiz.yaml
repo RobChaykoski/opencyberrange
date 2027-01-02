@@ -1,0 +1,42 @@
+questions:
+  - id: "bc44-vishing-1"
+    prompt: "A voicemail displays the name of your organization's IT service desk. Why should you still verify the callback number?"
+    options: [
+      "Caller ID and display names can be spoofed, and the supplied callback number may belong to the attacker.",
+      "Display names are always accurate but callback numbers are not.",
+      "The service desk never calls employees.",
+      "Verification is only required when the message contains a link."
+    ]
+    correct: 0
+    explanation: "Caller ID and display names can be forged. A supplied callback number can lead to an attacker-controlled call center, so verify through a number you already know."
+    reference:
+      label: "NIST SP 800-53 Rev. 5 AT-2(3): Social Engineering and Mining"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "bc44-vishing-2"
+    prompt: "What is the safest response to a voicemail asking you to call a number and have a one-time verification code ready?"
+    options: [
+      "Hang up, verify through a known service-desk number, and never share the code.",
+      "Call the supplied number and read the code to confirm your identity.",
+      "Reply with the code by email.",
+      "Wait five minutes and call the supplied number again."
+    ]
+    correct: 0
+    explanation: "One-time codes are credentials. Never share them with an unsolicited caller; verify the request through a separate, known channel."
+    reference:
+      label: "NIST SP 800-53 Rev. 5 AT-2(3): Social Engineering and Mining"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+
+  - id: "bc44-vishing-3"
+    prompt: "Which data is appropriate for OpenGRC AT-2(3) vishing-awareness evidence?"
+    options: [
+      "Aggregate campaign counts and safety-control flags, with no phone numbers, names, audio, or recipient rows.",
+      "The recipient phone list and voicemail audio files.",
+      "Recordings of each recipient's voicemail greeting.",
+      "Each recipient's one-time verification code."
+    ]
+    correct: 0
+    explanation: "OpenGRC receives aggregate counts and control flags only. Phone numbers, names, audio recordings, consent references, and other recipient-level data stay out of GRC."
+    reference:
+      label: "NIST SP 800-53 Rev. 5 AT-2(3): Social Engineering and Mining"
+      url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"

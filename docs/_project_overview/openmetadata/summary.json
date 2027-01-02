@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "labs": 317,
+  "labs": 319,
   "tracks": 20,
-  "workbooks": 306,
-  "competencyContracts": 317,
+  "workbooks": 308,
+  "competencyContracts": 319,
   "competencyContractStatus": {
-    "baseline_derived": 87,
+    "baseline_derived": 89,
     "reviewed": 230
   },
   "competencyDomains": 16,
@@ -17,10 +17,10 @@
     "IEC_62443": 6,
     "MITRE_ATLAS": 11,
     "MITRE_ATTACK": 116,
-    "NICE": 246,
+    "NICE": 248,
     "NIST_800_82": 6,
     "NIST_AI_RMF": 5,
-    "NIST_CSF": 100,
+    "NIST_CSF": 102,
     "NIST_SSDF": 4,
     "OWASP_ASVS": 44,
     "OWASP_LLM": 14,
@@ -31,7 +31,7 @@
   "quizPathways": 11,
   "quizQuestions": 188,
   "rubrics": 5,
-  "niceTerms": 351,
+  "niceTerms": 352,
   "controls": 10,
   "controlLabMappings": 30,
   "controlUsage": {
@@ -47,11 +47,11 @@
     "SMALLBIZ-10": 4
   },
   "evidencePolicy": {
-    "notebook_required": 145,
+    "notebook_required": 147,
     "reviewed_opt_out": 172
   },
   "flagPosture": {
-    "session_rotated": 225,
+    "session_rotated": 227,
     "static": 74,
     "static_fallback": 18
   },
@@ -59,7 +59,7 @@
     "advanced": 45,
     "beginner": 113,
     "expert": 1,
-    "intermediate": 158
+    "intermediate": 160
   },
   "category": {
     "ai": 15,
@@ -70,7 +70,7 @@
     "enumeration": 32,
     "exploitation": 8,
     "forensics": 31,
-    "general": 15,
+    "general": 17,
     "network": 26,
     "network-analysis": 17,
     "osint": 10,
@@ -83,8 +83,8 @@
   },
   "dataDictionaryFields": 587,
   "dataDictionaryTables": 128,
-  "relations": 8612,
-  "policyContextResources": 1488,
+  "relations": 8660,
+  "policyContextResources": 1496,
   "byTrack": [
     {
       "slug": "ai",
@@ -101,13 +101,13 @@
     {
       "slug": "beginning-cybersecurity",
       "displayName": "Beginning Cybersecurity",
-      "labs": 18,
-      "workbookMappedLabs": 18,
+      "labs": 20,
+      "workbookMappedLabs": 20,
       "contractsReviewed": 18,
-      "contractsPending": 0,
-      "notebookRequired": 14,
+      "contractsPending": 2,
+      "notebookRequired": 16,
       "reviewedOptOut": 4,
-      "sessionRotated": 18,
+      "sessionRotated": 20,
       "effectiveStatic": 0
     },
     {
