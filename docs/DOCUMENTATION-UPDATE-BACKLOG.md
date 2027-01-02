@@ -1,9 +1,38 @@
 # Documentation update backlog
 
-Last reviewed: **31 December 2026** (Release `5.65.104`). This is the persistent
+Last reviewed: **2 January 2027** (Release `5.65.105`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.105 release pass
+
+- Integrated the GoPhish phishing-simulation and vishing/voicemail-awareness
+  Beginning Cybersecurity labs created on the production host, plus three
+  BunkerWeb edge-WAF labs and two Active Directory labs; regenerated curriculum,
+  competency, NICE, OpenMetadata, workbook-coverage, freshness, outcomes,
+  badges, counts, and supply-chain metadata for 319 labs.
+- Added optional BunkerWeb edge assets and runbook, external-resource evaluation
+  and companion guides (AWS security tools, OWASP ASVS 4.0, AD
+  Attack/Defense, awesome-list submission kit), and the OWASP CC BY-SA notice.
+- Improved mobile UX across the platform shell, navigation, login/guest layouts,
+  RangeBox workspace toolbar/flag dock, Workbook, and Manual-Lite; added a
+  mobile contract test; corrected active documentation counts.
+- Added the lab-columns discovery guard and terminal-session `stopped_at`
+  invariant, switched health probes from `/wiki/` to `/login`, added a quiet
+  nginx 404 for source-map probes, and sanitized the Longbox scrape target to
+  the local-target convention.
+- Bumped release metadata to `5.65.105`, refreshed About/CBOM/SBOM/OpenAPI/API
+  manual/OpenMetadata artefacts and version references, re-signed the
+  supply-chain lock, deployed to development and production from the signed tag,
+  and recorded 319 registered labs on production (328 on development including
+  9 extra draft test rows) with 0 stale terminal sessions.
+- Known minor follow-ups for the next pass: the `CH_WAF01` workbook intro links
+  to `docs/BUNKERWEB-WAF.md` outside the wiki docs tree (fix link target or
+  point to the GitHub path); the production backend restarted once during
+  concurrent multi-worker integrity-ledger startup DDL before becoming healthy,
+  so serialize startup DDL steps under one advisory lock; consider rebuilding
+  the wiki after the link fix.
 
 ## Completed in the 5.65.104 release pass
 

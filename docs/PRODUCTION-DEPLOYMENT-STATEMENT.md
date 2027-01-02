@@ -1,6 +1,6 @@
 # Production deployment statement
 
-**Statement date:** 31 December 2026
+**Statement date:** 2 January 2027
 
 This is the authoritative statement for the current production deployment. If
 another document disagrees, this page and the signed tag win.
@@ -8,6 +8,45 @@ another document disagrees, this page and the signed tag win.
 > **Public copy.** Real addresses, hostnames, and deployment accounts are
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
+
+## 5.65.105 deployment verification
+
+Production and development. Release 5.65.105 integrates the two January
+Beginning Cybersecurity labs (GoPhish phishing simulation operations and
+vishing/voicemail awareness), three optional BunkerWeb edge-WAF labs, two Active
+Directory labs, 2027 external-resource evaluation and companion guides, mobile
+UX improvements across the platform, RangeBox, Workbook, and Manual-Lite, and
+operations fixes for lab discovery columns, terminal session timestamps, health
+probes, and source-map log noise.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.105` on production and development |
+| `/health` | Backend health endpoint healthy; database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.105` on `add99569` |
+| Rollback | `pre-v5.65.105` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 6 triggered gates green on `add99569` (CI, CodeQL, OpenSSF Scorecard, Quality checks, Security delta review, Trivy security scan); backend 1,381 passed / 684 DB-skipped locally plus 5 DB-backed invariant/crash-cleanup tests passed against disposable PostgreSQL 17; ruff clean; frontend 341 passed, lint 0 errors, a11y baseline 562, i18n 6044, build and bundle budget passed; release preflight passed |
+| Docs and licence checks | Documentation map 538, links 1,676 files clean, publication audit 0; licence compliance OK; CBOM, simulator SBOM, OpenAPI 556 paths / 624 operations, API manual, and OpenMetadata export current; supply chain 1,025 files / 319 labs signed and verified; generated artefacts and version strings refreshed to 5.65.105 |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.105` checked out the signed tag, rebuilt/recreated backend and frontend, rebuilt 21 wiki sites, synced lab tool metadata, and ran the background changed-lab-image build (`7/7` new labs built, 312 unchanged); production tracked files are clean at the tag. Development: `DEPLOY_TAG=v5.65.105 bash scripts/deploy-updates.sh --platform` completed (backup `20270102_054723`, 21 wiki sites). Both hosts report `5.65.105` healthy |
+| Lab discovery | Production: Created 5, Updated 314, validation 319 ok / 0 warnings / 0 errors; registered labs now 319 (271 public / 47 course / 1 draft). Development: Created 7, Updated 312, validation 319 ok; database has 328 rows including 9 extra draft test rows. Terminal `lab_sessions` with missing `stopped_at` now 0 on both hosts |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 31 passed / 0 failed / 0 warnings; tenant isolation `PASSED` on both (49 tenant tables, 0 leaked) |
+| Login and workbook checks | `/login` returns 200; `/wiki/` returns 302 with `Location: /login`; `:8443/wiki/` returns 302; `/assets/config.js` returns 404; `ocr-monitor` reports OK (`issues: []` at 06:08:07Z); `/api/version` returns 200 |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.105> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `add99569` |
+| `Publish documentation` workflow | Success on `add99569` |
+
+One transient production backend restart occurred on first multi-worker
+startup when concurrent integrity-ledger DDL deadlocked; the container
+restarted once and has been healthy since. Startup-step serialization under a
+single advisory lock and the `CH_WAF01` workbook link target are queued for the
+next pass. Human review of the 89 pending competency contracts (82 December
+2026 ready-lab contracts plus seven January 2027 integration labs) and
+unreviewed integrity-ledger writes remains open; this release did not
+fabricate or alter any review decision.
 
 ## 5.65.104 deployment verification
 

@@ -11,8 +11,8 @@ when updating the README, release notes, or a deployment record.
 | Competency contracts | **319** | `platform/backend/app/data/competency-contracts.yaml` |
 | Labs with a workbook link | **308** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **11** | remaining `lab.yaml` files |
-| Registered labs (production) | **314** | `labs` table after discovery (verified 2 January 2027) |
-| Registered labs (development) | **321** | `labs` table; development keeps extra draft test rows (verified 2 January 2027) |
+| Registered labs (production) | **319** | `labs` table after discovery (verified 2 January 2027) |
+| Registered labs (development) | **328** | `labs` table; development keeps 9 extra draft test rows (verified 2 January 2027) |
 | Public catalogue labs | **271** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Draft labs | **1** | `visibility = 'draft'`; not visible to learners |
@@ -20,27 +20,27 @@ when updating the README, release notes, or a deployment record.
 
 The badge and headline should use **319 lab definitions** and, when referring
 to workbook coverage, **308 workbook-mapped labs**. A deployment record should
-state the registered count for that host; production is **314** and development
-**321** as of 2 January 2027 (production holds the two January Beginning
-Cybersecurity labs described below; development keeps extra draft test rows).
-The 5.65.105 integration pass adds seven repository lab definitions overall:
-the two Beginning Cybersecurity labs already on production
+state the registered count for that host; production is **319** and development
+**328** as of 2 January 2027 (development keeps 9 extra draft test rows).
+The 5.65.105 integration pass added seven repository lab definitions overall:
+the two Beginning Cybersecurity labs
 (`beginning-cybersecurity-4-3-phishing-simulation-operations` and
 `beginning-cybersecurity-4-4-vishing-voicemail-awareness`), three BunkerWeb WAF
 labs (`web-13-1..3`), and two AD labs
 (`windows-11-11-ad-trust-sidhistory` and `windows-11-12-ad-gpo-persistence`).
-The five new-to-host labs enter the catalogue on the next lab discovery during
-deployment. Refresh the counts from each host after discovery.
+Discovery during the 5.65.105 deployment registered them on production
+(Created 5, Updated 314) and development (Created 7, Updated 312), with
+validation 319 ok / 0 warnings / 0 errors.
 
 The student dashboard and exercise catalogue show **271 public exercises**,
 because 47 of the 319 are course-scoped and 1 is draft. Do not treat the 271
 total as a missing-content bug; confirm the public/course split before changing
 the count. On 28 December 2026 the production and development `labs` rows were
 reconciled with `lab.yaml` so the five `osint-2-*` safety-scoped labs are
-`course` on both hosts (production is 266 public / 47 course / 1 draft with the
-two January Beginning Cybersecurity labs; the development database has 321 rows
-including 9 extra draft test rows). The 5.65.105 integration pass adds five new
-public labs to the repository: three in the Web track
+`course` on both hosts (production is now 271 public / 47 course / 1 draft; the
+development database has 328 rows including 9 extra draft test rows, 10 draft
+total). The 5.65.105 integration pass added five new public labs to the
+repository: three in the Web track
 (`web-13-1-bunkerweb-edge-baseline-tuning`,
 `web-13-2-bunkerweb-crs-tuning-exceptions`,
 `web-13-3-bunkerweb-edge-incident-triage`) and two in the Windows track
