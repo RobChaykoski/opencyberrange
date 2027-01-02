@@ -2,6 +2,22 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.106] - 2027-01-02
+
+### Fixed
+
+- **Multi-worker startup deadlock:** schema initialization, Alembic, seed
+  steps, the integrity ledger, tenant RLS, database invariants, RBAC seed,
+  security-event RLS, and the evidence guard now run under one session-level
+  PostgreSQL advisory lock per worker start. Uvicorn workers can no longer
+  deadlock on overlapping startup DDL (which caused a transient production
+  backend restart on first boot).
+- **Workbook wiki link:** the `CH_WAF01` introduction now links to the
+  published `docs/BUNKERWEB-WAF.md` GitHub path instead of escaping the MkDocs
+  docs tree, removing the repeated wiki build warning.
+- **Docs link gate:** `scripts/check-links.py --mkdocs` now flags relative
+  Markdown links that resolve outside a MkDocs site's `docs_dir`.
+
 ## [5.65.105] - 2027-01-02
 
 ### Added

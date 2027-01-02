@@ -1,6 +1,6 @@
 # Project overview pack
 
-Status: **current for release 5.65.105** (2 January 2027).
+Status: **current for release 5.65.106** (2 January 2027).
 
 This folder is the single place for the platform's infrastructure, network,
 software inventory, data dictionary, and API contract. It is written for

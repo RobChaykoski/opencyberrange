@@ -5,7 +5,7 @@ SWOCTS Cyber Range - Main Application (powered by OpenCyberRange)
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, contextmanager
 import logging
 import os
 import time
@@ -14,9 +14,7 @@ from pathlib import Path
 
 from sqlalchemy import text
 from sqlalchemy.exc import (
-    IntegrityError,
     OperationalError,
-    ProgrammingError,
     TimeoutError as SQLAlchemyTimeoutError,
 )
 
@@ -170,6 +168,61 @@ def _release_scheduler_leadership() -> None:
 
 
 _SCHEMA_LOCK_KEY = 20261110
+_STARTUP_LOCK_KEY = 20261111
+
+
+@contextmanager
+def _serialized_startup_database():
+    """Serialize multi-worker database bootstrap under one advisory lock.
+
+    ``_initialize_schema`` and ``_stamp_or_upgrade_alembic`` take their own
+    lock, but the integrity ledger, tenant RLS, database invariants, RBAC seed,
+    security-event RLS, and evidence guard each run DDL or DML over overlapping
+    tables. When uvicorn workers enter different startup steps at the same
+    time their lock order can invert and deadlock. Hold one session-level
+    advisory lock on the runtime engine for the whole bootstrap so workers run
+    these idempotent steps in turn.
+
+    The schema engine deliberately keeps one connection in production, so this
+    lock uses the runtime pool (which has headroom) and leaves the schema
+    connection free for migrations. Non-PostgreSQL test databases skip the
+    lock.
+    """
+    if engine.dialect.name != "postgresql":
+        yield
+        return
+    lock_conn = engine.connect()
+    held = False
+    try:
+        trans = lock_conn.begin()
+        try:
+            # Several workers may each take a few seconds to finish bootstrap;
+            # keep the schema statement timeout from aborting the wait.
+            lock_conn.execute(text("SET LOCAL statement_timeout = '120s'"))
+            lock_conn.execute(
+                text("SELECT pg_advisory_lock(:key)"),
+                {"key": _STARTUP_LOCK_KEY},
+            )
+            trans.commit()
+            held = True
+        except Exception:
+            trans.rollback()
+            raise
+        yield
+    finally:
+        if held:
+            try:
+                lock_conn.execute(
+                    text("SELECT pg_advisory_unlock(:key)"),
+                    {"key": _STARTUP_LOCK_KEY},
+                )
+                lock_conn.commit()
+            except Exception:
+                try:
+                    lock_conn.rollback()
+                except Exception:
+                    pass
+        lock_conn.close()
 
 
 def _initialize_schema() -> None:
@@ -348,15 +401,16 @@ async def lifespan(app: FastAPI):
     validate_settings()
 
     # Wait for database to become available (handles Docker restart race condition
-    # where backend starts before PostgreSQL is accepting connections)
+    # where backend starts before PostgreSQL is accepting connections). Probe
+    # with the runtime engine before taking the bootstrap lock.
     import asyncio as _asyncio
 
     max_retries = 30
     retry_delay = 2  # seconds
     for attempt in range(1, max_retries + 1):
         try:
-            _initialize_schema()
-            logger.info("Database schema initialized successfully.")
+            with engine.connect() as _probe:
+                _probe.execute(text("SELECT 1"))
             break
         except OperationalError as e:
             if attempt == max_retries:
@@ -370,104 +424,97 @@ async def lifespan(app: FastAPI):
                 attempt, max_retries, str(e).split('\n')[0], retry_delay,
             )
             await _asyncio.sleep(retry_delay)
-        except (IntegrityError, ProgrammingError) as e:
-            # Multiple uvicorn workers can race on first startup. The advisory
-            # lock should prevent this, but retry once if the database reports
-            # a concurrent DDL winner.
-            if attempt == max_retries:
-                logger.error(
-                    "Schema initialization failed after %d attempts: %s",
-                    max_retries, str(e).split('\n')[0],
-                )
-                raise
-            logger.warning(
-                "Concurrent schema initialization (attempt %d/%d): %s -- retrying in %ds...",
-                attempt, max_retries, str(e).split('\n')[0], retry_delay,
-            )
-            await _asyncio.sleep(retry_delay)
 
-    # Schema changes now live in the Alembic migration graph (head
-    # 0083_inline_schema_parity consolidated the legacy startup DDL block).
-    # Run migrations immediately after create_all so every worker sees the
-    # current schema before seeding or serving requests.
-    _run_startup_step("Alembic migration", _stamp_or_upgrade_alembic)
+    # Serialize schema init, migrations, and idempotent seed steps across
+    # uvicorn workers. Overlapping startup DDL steps otherwise deadlock on
+    # shared tables (the integrity-ledger, tenant-RLS, and invariant passes
+    # each touch overlapping relations in different orders).
+    with _serialized_startup_database():
+        _initialize_schema()
+        logger.info("Database schema initialized successfully.")
 
-    # Backfill competency mapping snapshots for completions created before the
-    # versioned model existed. The suffix makes the backfill explicit.
-    try:
-        from app.database import SessionLocal as _BackfillSession
-        from app.services.competency_model import backfill_completion_mappings
+        # Schema changes now live in the Alembic migration graph (head
+        # 0083_inline_schema_parity consolidated the legacy startup DDL block).
+        # Run migrations immediately after create_all so every worker sees the
+        # current schema before seeding or serving requests.
+        _run_startup_step("Alembic migration", _stamp_or_upgrade_alembic)
 
-        _backfill_db = _BackfillSession()
+        # Backfill competency mapping snapshots for completions created before the
+        # versioned model existed. The suffix makes the backfill explicit.
         try:
-            _backfilled = backfill_completion_mappings(_backfill_db)
-            if _backfilled:
-                logger.info(
-                    "Backfilled competency mappings for %d lab completions",
-                    _backfilled,
-                )
-        finally:
-            _backfill_db.close()
-    except Exception as _exc:
-        logger.warning("Competency mapping backfill skipped: %s", _exc)
+            from app.database import SessionLocal as _BackfillSession
+            from app.services.competency_model import backfill_completion_mappings
 
-    # Seed default platform settings
-    from app.services.settings_service import seed_defaults
-    from app.database import SessionLocal
-    settings_db = SessionLocal()
-    try:
-        seed_defaults(settings_db)
-        # A row created before encrypted TOTP secrets must not stay plaintext
-        # forever. Re-encrypt in place; the read path keeps its safety net.
-        try:
-            from app.services import mfa as _mfa
-
-            _mfa.reencrypt_legacy_secrets(settings_db)
+            _backfill_db = _BackfillSession()
+            try:
+                _backfilled = backfill_completion_mappings(_backfill_db)
+                if _backfilled:
+                    logger.info(
+                        "Backfilled competency mappings for %d lab completions",
+                        _backfilled,
+                    )
+            finally:
+                _backfill_db.close()
         except Exception as _exc:
-            logger.warning("Legacy TOTP secret re-encryption skipped: %s", _exc)
-    finally:
-        settings_db.close()
+            logger.warning("Competency mapping backfill skipped: %s", _exc)
 
-    # Seed NICE Framework reference data from the bundled snapshot on first
-    # boot so the authoring dropdown works without outbound network access.
-    try:
-        from app.services.nice_framework import seed_if_empty as _seed_nice
-
-        _nice_db = SessionLocal()
+        # Seed default platform settings
+        from app.services.settings_service import seed_defaults
+        from app.database import SessionLocal
+        settings_db = SessionLocal()
         try:
-            _seed_nice(_nice_db)
-            from app.services.nice_framework import seed_lab_mappings as _seed_nice_labs
-            _seed_nice_labs(_nice_db)
-        finally:
-            _nice_db.close()
-    except Exception as _exc:
-        logger.warning("NICE Framework seed skipped: %s", _exc)
+            seed_defaults(settings_db)
+            # A row created before encrypted TOTP secrets must not stay plaintext
+            # forever. Re-encrypt in place; the read path keeps its safety net.
+            try:
+                from app.services import mfa as _mfa
 
-    # Enable each optional module this tier's entitlement grants, so the runtime
-    # gate (module_access_control middleware) unlocks without a manual toggle.
-    # entitlement.modules is written by the release pipeline from the tier's
-    # module list (e.g. ["soc"] on a SOC tier); base tiers have none.
-    from app import entitlement as _ent
-    from app.services import settings_service as _mod_ss
-    mod_db = SessionLocal()
-    try:
-        # Seed the entitlement's modules as the first-run DEFAULT only. Entitlement
-        # decides what a tier MAY enable; once the operator has completed setup,
-        # their choice (setup wizard or Admin Settings > Modules) is authoritative
-        # and must not be re-forced on every boot -- otherwise disabling a module
-        # never sticks. Before setup, seed the default so the module works
-        # out of the box on the entitled tier.
-        _setup_done = (_mod_ss.get_setting(mod_db, "setup_complete", "false") or "").lower() in ("true", "1", "yes")
-        if not _setup_done:
-            for _m in _ent.modules():
-                _key = f"module_{_m}_enabled"
-                if (_mod_ss.get_setting(mod_db, _key, "false") or "").lower() not in ("true", "1", "yes"):
-                    _mod_ss.set_setting(mod_db, _key, "true")
-                    logger.info("Enabled module '%s' from entitlement (first-run default)", _m)
-    except Exception as e:
-        logger.warning(f"Module enable seeding: {e}")
-    finally:
-        mod_db.close()
+                _mfa.reencrypt_legacy_secrets(settings_db)
+            except Exception as _exc:
+                logger.warning("Legacy TOTP secret re-encryption skipped: %s", _exc)
+        finally:
+            settings_db.close()
+
+        # Seed NICE Framework reference data from the bundled snapshot on first
+        # boot so the authoring dropdown works without outbound network access.
+        try:
+            from app.services.nice_framework import seed_if_empty as _seed_nice
+
+            _nice_db = SessionLocal()
+            try:
+                _seed_nice(_nice_db)
+                from app.services.nice_framework import seed_lab_mappings as _seed_nice_labs
+                _seed_nice_labs(_nice_db)
+            finally:
+                _nice_db.close()
+        except Exception as _exc:
+            logger.warning("NICE Framework seed skipped: %s", _exc)
+
+        # Enable each optional module this tier's entitlement grants, so the runtime
+        # gate (module_access_control middleware) unlocks without a manual toggle.
+        # entitlement.modules is written by the release pipeline from the tier's
+        # module list (e.g. ["soc"] on a SOC tier); base tiers have none.
+        from app import entitlement as _ent
+        from app.services import settings_service as _mod_ss
+        mod_db = SessionLocal()
+        try:
+            # Seed the entitlement's modules as the first-run DEFAULT only. Entitlement
+            # decides what a tier MAY enable; once the operator has completed setup,
+            # their choice (setup wizard or Admin Settings > Modules) is authoritative
+            # and must not be re-forced on every boot -- otherwise disabling a module
+            # never sticks. Before setup, seed the default so the module works
+            # out of the box on the entitled tier.
+            _setup_done = (_mod_ss.get_setting(mod_db, "setup_complete", "false") or "").lower() in ("true", "1", "yes")
+            if not _setup_done:
+                for _m in _ent.modules():
+                    _key = f"module_{_m}_enabled"
+                    if (_mod_ss.get_setting(mod_db, _key, "false") or "").lower() not in ("true", "1", "yes"):
+                        _mod_ss.set_setting(mod_db, _key, "true")
+                        logger.info("Enabled module '%s' from entitlement (first-run default)", _m)
+        except Exception as e:
+            logger.warning(f"Module enable seeding: {e}")
+        finally:
+            mod_db.close()
 
     # (SOC team-game scenario auto-discover and stuck-exercise recovery removed
     # with the team-game module.)
@@ -549,24 +596,25 @@ async def lifespan(app: FastAPI):
                 raise RuntimeError(message)
             logger.warning(message)
 
-    # Append-only change ledger for critical tables. The triggers attribute
-    # application writes to the authenticated actor and flag manual writes as
-    # unattributed.
-    _run_startup_step("Integrity ledger", _setup_integrity_ledger)
+    with _serialized_startup_database():
+        # Append-only change ledger for critical tables. The triggers attribute
+        # application writes to the authenticated actor and flag manual writes as
+        # unattributed.
+        _run_startup_step("Integrity ledger", _setup_integrity_ledger)
 
-    # Tenant columns, derivation triggers, and forced RLS on the learner-data
-    # tables. This is idempotent and backfills legacy rows from their owner.
-    _run_startup_step("Tenant RLS", _apply_tenant_rls)
-    _run_startup_step("Database invariants", _apply_db_invariants)
+        # Tenant columns, derivation triggers, and forced RLS on the learner-data
+        # tables. This is idempotent and backfills legacy rows from their owner.
+        _run_startup_step("Tenant RLS", _apply_tenant_rls)
+        _run_startup_step("Database invariants", _apply_db_invariants)
 
-    # Seed the reviewed RBAC catalog and install the append-only security event
-    # RLS policies. Both are idempotent; an admin's role edits survive a reboot.
-    _run_startup_step("RBAC catalog seed", _seed_rbac_catalog)
-    _run_startup_step("Security event RLS", _ensure_security_event_rls)
+        # Seed the reviewed RBAC catalog and install the append-only security event
+        # RLS policies. Both are idempotent; an admin's role edits survive a reboot.
+        _run_startup_step("RBAC catalog seed", _seed_rbac_catalog)
+        _run_startup_step("Security event RLS", _ensure_security_event_rls)
 
-    # Evidence content is append-only; review outcomes move only the workflow
-    # fields. The guard is idempotent and re-applied on every start.
-    _run_startup_step("Evidence append-only guard", _ensure_evidence_guard)
+        # Evidence content is append-only; review outcomes move only the workflow
+        # fields. The guard is idempotent and re-applied on every start.
+        _run_startup_step("Evidence append-only guard", _ensure_evidence_guard)
 
     # Enterprise deployments can fail fast when a protected route has no
     # authentication dependency. The default is a loud warning so a legacy

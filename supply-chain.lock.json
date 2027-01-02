@@ -88,7 +88,7 @@
       "sha256": "865370351bd1fde85a62f5c6607b48763592c437ef898ce3a9427398f28d0772"
     },
     "docs/CBOM.md": {
-      "sha256": "566d842cf0ce70d4bc0fb6cf839a555265db738814a2bb6b9d122f466fe512dc"
+      "sha256": "c5590c204f0fafdd4bb5e5cde88d650443722007585dfe845802c07270707d49"
     },
     "docs/CLEAN-ROOM.md": {
       "sha256": "d44f11c095af89c72fba69b48457d87458f5847fe6244e68c938a798a0326b2b"
@@ -472,10 +472,10 @@
       "sha256": "ebce9cfb2ac7054b84855f0917e795f3bcb2de5b4da8a226bf0ab5a1990a911e"
     },
     "platform/backend/app/data/about/about.json": {
-      "sha256": "85bdb215e8d5e4e0dfa349a5dfbe11ddec74587294b59f6af6049a57e53a8a8e"
+      "sha256": "b62a293c71132f59adb7c4b35a9d62d829213b2fd43f02b0feafcd740c0cc2b6"
     },
     "platform/backend/app/data/about/build.json": {
-      "sha256": "f3ecd04733e4143657e5e83371a37654a0a060f41c06de10eb7b46bc65701dfc"
+      "sha256": "a7b9717747a124c16670bf313afac5d983e6e6b09de641684f11786a5449457e"
     },
     "platform/backend/app/data/about/licenses/Aman-Hardikar-NOTICE.txt": {
       "sha256": "08a32880c958ace7f026a66549997cfe13f3b4de4ade22a1bf9ba17dc09e9e55"
@@ -514,7 +514,7 @@
       "sha256": "c5fbc9d2cbe71073d8a0905e63fad486c9554c00eb18152d908afc460cbc7258"
     },
     "platform/backend/app/data/about/licenses/LICENSING.md": {
-      "sha256": "341e680c631cd39a325d87169952203459eaec439bf29d655dff6e8f346418e5"
+      "sha256": "1493e27aeaddcd8512585bedaf05e0d6579ccd2672050a6f2f2880cb21741a1a"
     },
     "platform/backend/app/data/about/licenses/MIT.txt": {
       "sha256": "103cbbea10dd2fee9a43009631d8dc9ede92b3613e069ad1584d7bb5ecdca7ed"
@@ -607,16 +607,16 @@
       "sha256": "c95c24397264be2234483d20f93ab5c9630d21da0b3f2c8bf79e230e106c5052"
     },
     "platform/backend/app/data/about/sbom/cbom.json": {
-      "sha256": "781e3e288f84f11aefcff920c24d71a2d61d992407b0a9dc3c34a292206bb6ce"
+      "sha256": "56ee09005426cc70267cc46ad84240106f65ae63145af9f622114c74bda19cf0"
     },
     "platform/backend/app/data/about/sbom/frontend.cdx.json": {
-      "sha256": "d3c8b38c80d600130fa00ef4ea51be4ae51d5821d94ab9d9f0f69e5fb9759632"
+      "sha256": "3d1e7c8c4930ff30a69c9ca40de90595771d0cf3e3856d5ddd3bd5d3b373ebd4"
     },
     "platform/backend/app/data/about/sbom/manifest.json": {
-      "sha256": "457cc0409011969ac799fe789b4991d03cdb05a84938dfa212850bf157dcff58"
+      "sha256": "01cd6b89f04f031d50213b98b57104191502c31c52fb45a50872efe62adce76f"
     },
     "platform/backend/app/data/about/sbom/ready-labs-simulator.cdx.json": {
-      "sha256": "4487b536615cf05c9352fd6fce61289d938c944888b23e5eaf450fe2c511d8d2"
+      "sha256": "8973ba2a3f81ee5d151e20445e8136682cd3f6b0e0d5d33bb2a1a3f7fded1316"
     },
     "platform/backend/app/data/about/sbom/topology-node.cdx.json": {
       "sha256": "6f986540382f9b198f02e1ac6e193075ceaaa96318b6019a5fe198b734908ffb"
@@ -829,7 +829,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "ab1d87f5b3739d75f6a5f343215d6b7f5775673c22ea22aed537f81e5a01cc11"
+      "sha256": "3e654753d60769285217b01812880b8684889c3c15e02f1c82de981775c36337"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -850,7 +850,7 @@
       "sha256": "df207fa0bd94b22daea9a5bd1a83d304b3d671b797d815ab522a584fa9aa0419"
     },
     "platform/backend/app/main.py": {
-      "sha256": "369add054c29e26a52c8ba3ecb737130c836e04230d6c9de679ca9a9c39f8f8d"
+      "sha256": "127f9d2440ea0e6fec79ebb693523d096ccc7e0d4efd33559533635361b12247"
     },
     "platform/backend/app/models/__init__.py": {
       "sha256": "114d44831c0c4eda5fa50dfd17ae4238e986c2508939f17cb1aaff2a878a75f2"
@@ -1762,7 +1762,7 @@
       "sha256": "d7772d9aec3f152fe3c7c89bbc5983912414040f8a7cd6fc149b5c64b4da5890"
     },
     "platform/backend/app/version.py": {
-      "sha256": "2fb7789fd9bd9520d2a853b4998daa9c86cddc28f7d017212f52422708dd25b7"
+      "sha256": "8a952323932cab4c79a5dd59e79800a20c20beab14ee90d7e199f0fb9ba9928d"
     },
     "platform/backend/app/wiki_registry.json": {
       "sha256": "12588211086973f2326ee29d1a2545a951a913b1ca69e25d586d7974d0e75b2e"
@@ -1804,10 +1804,10 @@
       "sha256": "d26cf6cecace47b180fdf227862dc51f401ac43464d339dd0838afe51a02a4e5"
     },
     "platform/frontend/package-lock.json": {
-      "sha256": "184bbb6ede3d506b31fa52aa56bf2c0591dab7ea2c6245ac970a090d07b79fa2"
+      "sha256": "ceeb060adad2adceb8700579f14cd59dcbf33b961ca645dcd5d4ad5a10909992"
     },
     "platform/frontend/package.json": {
-      "sha256": "ca6f4fe8cfffa6f1c8299d37d39430e01314a4653bc20b949e87d9640a3b3ce8"
+      "sha256": "847893f44f05fcd47705caedf5cc590bcb467fe71007eb3fb51ab7a20a9b1e5e"
     },
     "platform/frontend/security-headers.conf": {
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
@@ -3073,7 +3073,7 @@
       "sha256": "e6167bfe4c081dbe5a7495e9cb46ee794e234978e3e460d4e62b9e26217f19a6"
     },
     "versions.yaml": {
-      "sha256": "701e679a12329de30e64f82251138bafeeb0805460d3f56ef3a1787eb0d68d92"
+      "sha256": "ab1fa167fad784ec422c854387cdfe4fa2d5f9262524c3fa791f14393db696a7"
     }
   },
   "generator": "scripts/supply_chain.py",
@@ -5012,6 +5012,6 @@
       ]
     }
   },
-  "release": "5.65.105",
+  "release": "5.65.106",
   "schema": 1
 }

@@ -2,10 +2,10 @@
   "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
   "bomFormat": "CycloneDX",
   "specVersion": "1.5",
-  "serialNumber": "urn:uuid:3b7227b4-877e-4e05-a10d-956bf2bf5ece",
+  "serialNumber": "urn:uuid:2baf305f-0563-431c-b876-4ad09b037753",
   "version": 1,
   "metadata": {
-    "timestamp": "2027-01-02T05:12:09.727Z",
+    "timestamp": "2027-01-02T16:11:21.952Z",
     "lifecycles": [
       {
         "phase": "pre-build"
@@ -19,12 +19,12 @@
       }
     ],
     "component": {
-      "bom-ref": "opencyberrange-frontend@5.65.105",
+      "bom-ref": "opencyberrange-frontend@5.65.106",
       "type": "library",
       "name": "frontend",
-      "version": "5.65.105",
+      "version": "5.65.106",
       "scope": "required",
-      "purl": "pkg:npm/opencyberrange-frontend@5.65.105",
+      "purl": "pkg:npm/opencyberrange-frontend@5.65.106",
       "properties": [
         {
           "name": "cdx:npm:package:private",
@@ -8892,7 +8892,7 @@
   ],
   "dependencies": [
     {
-      "ref": "opencyberrange-frontend@5.65.105",
+      "ref": "opencyberrange-frontend@5.65.106",
       "dependsOn": [
         "@novnc/novnc@1.7.0",
         "@simplewebauthn/browser@14.2.0",

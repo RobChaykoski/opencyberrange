@@ -1,9 +1,25 @@
 # Documentation update backlog
 
-Last reviewed: **2 January 2027** (Release `5.65.105`). This is the persistent
+Last reviewed: **2 January 2027** (Release `5.65.106`). This is the persistent
 hand-off list for the next documentation pass so decisions and known gaps do not
 depend on chat memory. Verify live state against the signed tag, `versions.yaml`,
 and `docs/COUNTS.md` before editing.
+
+## Completed in the 5.65.106 release pass
+
+- Fixed the `CH_WAF01` workbook intro link to point at the published
+  `docs/BUNKERWEB-WAF.md` GitHub path, removing the MkDocs missing-target
+  warning from every workbook site build.
+- Extended `scripts/check-links.py --mkdocs` to flag relative Markdown links
+  that escape a MkDocs site's `docs_dir`, with a regression test.
+- Serialized the multi-worker database startup sequence (schema, Alembic,
+  seeds, integrity ledger, tenant RLS, database invariants, RBAC seed,
+  security-event RLS, evidence guard) under a PostgreSQL advisory lock on the
+  runtime engine, eliminating the startup DDL deadlock, with unit and
+  PostgreSQL concurrency tests.
+- Refreshed release metadata and artefacts to `5.65.106`, re-signed the
+  supply-chain lock, deployed to development and production, and verified the
+  wiki build has no missing-target warning.
 
 ## Completed in the 5.65.105 release pass
 

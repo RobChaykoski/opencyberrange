@@ -254,6 +254,41 @@ def check_mkdocs_nav(config_path: Path) -> list[str]:
     return problems
 
 
+def check_mkdocs_relative_targets(config_path: Path) -> list[str]:
+    """Flag relative links that resolve outside a MkDocs site's docs_dir.
+
+    MkDocs only builds files inside docs_dir; a ``../../docs/...`` link can
+    exist on disk while still rendering as a missing page in the published
+    wiki (and emitting a build warning).
+    """
+    problems: list[str] = []
+    try:
+        config = yaml.load(config_path.read_text(encoding="utf-8"), Loader=_DocsLoader) or {}  # security-delta: allow unsafe yaml load  # restricted docs-only loader
+    except yaml.YAMLError:
+        return problems
+    docs_dir = (config_path.parent / (config.get("docs_dir") or "docs")).resolve()
+    if not docs_dir.is_dir():
+        return problems
+    for path in sorted(docs_dir.rglob("*.md")):
+        text = strip_code(path.read_text(encoding="utf-8", errors="replace"))
+        for match in LINK_RE.finditer(text):
+            target = match.group(1).strip()
+            if not target or target.startswith("#") or target.lower().startswith(SKIP_SCHEMES):
+                continue
+            if SCHEME_RE.match(target) or target.startswith("/") or "{{" in target:
+                continue
+            resolved, _ = resolve_target(path, target)
+            if resolved is None:
+                continue
+            try:
+                resolved.relative_to(docs_dir)
+            except ValueError:
+                problems.append(
+                    f"{path}: relative link {target} points outside the MkDocs docs tree"
+                )
+    return problems
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paths", nargs="*", help="Files or directories to check")
@@ -290,6 +325,7 @@ def main() -> int:
     if args.mkdocs:
         for config in sorted(REPO_ROOT.glob("mkdocs-*.yml")):
             problems.extend(check_mkdocs_nav(config))
+            problems.extend(check_mkdocs_relative_targets(config))
 
     if _EXTERNAL_WARNINGS:
         print(

@@ -18,4 +18,4 @@ A training range is evaluating a BunkerWeb edge in front of its learning platfor
 - Write a baseline note that recommends detect mode before enforcement.
 
 ## Safety and scope
-All data, hostnames, and identifiers are synthetic. Use only the simulator host shown in the RangeBox panel and never a real system or service. See [`docs/BUNKERWEB-WAF.md`](../../docs/BUNKERWEB-WAF.md) for the optional platform edge runbook.
+All data, hostnames, and identifiers are synthetic. Use only the simulator host shown in the RangeBox panel and never a real system or service. See [`docs/BUNKERWEB-WAF.md`](https://github.com/RobChaykoski/opencyberrange/blob/main/docs/BUNKERWEB-WAF.md) for the optional platform edge runbook.

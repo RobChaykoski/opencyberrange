@@ -1,7 +1,7 @@
 # Next steps
 
-Status: **Release `5.65.105` is deployed to development and production.** This
-page tracks what is left; the deployed state is
+Status: **Release `5.65.106` is the current release.** This page tracks what
+is left; the deployed state is
 [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](PRODUCTION-DEPLOYMENT-STATEMENT.md).
 
 ## Now

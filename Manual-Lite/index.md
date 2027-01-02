@@ -51,6 +51,11 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.106
+
+- **Reliable multi-worker startup.** Startup database steps now run one worker at a time under a PostgreSQL advisory lock, avoiding a transient restart when several workers apply schema, ledger, and RLS updates together.
+- **Cleaner workbook wiki build.** The BunkerWeb edge-WAF chapter links to the published runbook on GitHub instead of a path outside the wiki tree, and the documentation link checker now catches links that escape a site's docs folder.
+
 ## What's new in Release 5.65.105
 
 - **Better on a phone.** The platform shell, navigation, sign-in pages, RangeBox workspace, Workbook, and Manual-Lite now have touch-friendly controls, compact layouts, contained tables and code blocks, and an "Open phone workspace" path instead of desktop-only warnings.

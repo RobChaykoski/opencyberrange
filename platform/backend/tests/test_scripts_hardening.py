@@ -73,6 +73,43 @@ def test_nginx_quiets_source_map_probes():
         assert "access_log off;" in text
 
 
+def test_check_links_flags_relative_links_outside_mkdocs_docs_tree(tmp_path):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "ocr_check_links", SCRIPTS / "check-links.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+
+    docs_dir = tmp_path / "docs"
+    docs_dir.mkdir()
+    (docs_dir / "index.md").write_text(
+        "See [outside](../outside.md).\n", encoding="utf-8"
+    )
+    (tmp_path / "outside.md").write_text("# Outside\n", encoding="utf-8")
+    config = tmp_path / "mkdocs-test.yml"
+    config.write_text("docs_dir: docs\nnav:\n  - index.md\n", encoding="utf-8")
+
+    problems = module.check_mkdocs_relative_targets(config)
+    assert any("outside the MkDocs docs tree" in item for item in problems)
+
+
+def test_bunkerweb_workbook_links_to_published_docs_outside_wiki_tree():
+    text = (
+        ROOT
+        / "Workbook"
+        / "CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning"
+        / "00_Introduction.md"
+    ).read_text(encoding="utf-8")
+    assert "../../docs/BUNKERWEB-WAF.md" not in text
+    assert (
+        "https://github.com/RobChaykoski/opencyberrange/blob/main/docs/BUNKERWEB-WAF.md"
+        in text
+    )
+
+
 def test_lab_isolation_audit_flags_management_endpoint_in_declared_targets(tmp_path):
     import json
 
