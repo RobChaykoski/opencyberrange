@@ -43,12 +43,10 @@ and `docs/COUNTS.md` before editing.
   supply-chain lock, deployed to development and production from the signed tag,
   and recorded 319 registered labs on production (328 on development including
   9 extra draft test rows) with 0 stale terminal sessions.
-- Known minor follow-ups for the next pass: the `CH_WAF01` workbook intro links
-  to `docs/BUNKERWEB-WAF.md` outside the wiki docs tree (fix link target or
-  point to the GitHub path); the production backend restarted once during
-  concurrent multi-worker integrity-ledger startup DDL before becoming healthy,
-  so serialize startup DDL steps under one advisory lock; consider rebuilding
-  the wiki after the link fix.
+- Known minor follow-ups for the next pass (both fixed in 5.65.106): the
+  `CH_WAF01` workbook intro linked to `docs/BUNKERWEB-WAF.md` outside the wiki
+  docs tree; the production backend restarted once during concurrent
+  multi-worker integrity-ledger startup DDL before becoming healthy.
 
 ## Completed in the 5.65.104 release pass
 

@@ -9,6 +9,40 @@ another document disagrees, this page and the signed tag win.
 > replaced with placeholders. The private deployment inventory holds the live
 > values. See [`PUBLICATION-METADATA-POLICY.md`](PUBLICATION-METADATA-POLICY.md).
 
+## 5.65.106 deployment verification
+
+Production and development. Release 5.65.106 serializes multi-worker database
+startup under one PostgreSQL advisory lock (schema, Alembic, seeds, integrity
+ledger, tenant RLS, database invariants, RBAC seed, security-event RLS, and
+evidence guard), fixes the `CH_WAF01` workbook link to the published runbook,
+and extends the MkDocs link checker to reject links outside a site's docs tree.
+
+| Check | Result |
+|---|---|
+| `/api/version` | `5.65.106` on production and development |
+| `/health` | Backend health endpoint healthy; database up |
+| Alembic | `0083_inline_schema_parity` (no migration change) |
+| Signed tag | `v5.65.106` on `da3bf88c` |
+| Rollback | `pre-v5.65.106` backend (`opencyberrange-backend`) and frontend (`ocr-frontend`) images on production |
+| Tests | All 7 triggered gates green on `da3bf88c` (CI, CodeQL, Image vulnerability scan, OpenSSF Scorecard, Quality checks, Security delta review, Trivy security scan); backend 1,387 passed / 685 DB-skipped locally plus PostgreSQL 17 DB-backed startup-lock, invariant, and crash-cleanup tests passed; ruff clean; frontend 341 passed, lint 0 errors, a11y baseline 562, i18n 6044, build and bundle budget passed; release preflight passed |
+| Docs and licence checks | Documentation map 538, links 1,676 files clean, publication audit 0; licence compliance OK; CBOM, simulator SBOM, OpenAPI 556 paths / 624 operations, API manual, and OpenMetadata export current; supply chain 1,025 files / 319 labs signed and verified; generated artefacts and version strings refreshed to 5.65.106; workbook MkDocs build has no `CH_WAF01` missing-target warning |
+| Deploy | Production: `bash scripts/deploy-inplace.sh --tag v5.65.106` checked out the signed tag, rebuilt/recreated backend and frontend, rebuilt 21 wiki sites, synced lab tool metadata (updated 0), and started the background changed-lab check; production tracked files are clean at the tag. Development: `DEPLOY_TAG=v5.65.106 bash scripts/deploy-updates.sh --platform` completed (backup `20270102_162550`, 21 wiki sites). Both hosts report `5.65.106` healthy |
+| Startup health | Production backend `restarts=0`, healthy, with no startup deadlock or application errors after deploy; development `restarts=0`, healthy |
+| Lab discovery | Production: Created 0, Updated 319, validation 319 ok / 0 warnings / 0 errors; registered labs 319 (271 public / 47 course / 1 draft); development database 328 rows including 9 extra draft test rows; terminal `lab_sessions` with missing `stopped_at` 0 on both hosts |
+| Post-install | Production 32 passed / 0 failed / 0 warnings; development 31 passed / 0 failed / 0 warnings; tenant isolation `PASSED` on both (49 tenant tables, 0 leaked) |
+| Login and workbook checks | `/login` returns 200; `/wiki/` returns 302 with `Location: /login`; `:8443/wiki/` returns 302; `/assets/config.js` returns 404; `ocr-monitor` reports OK (`issues: []` at 16:44:23Z); `/api/version` returns 200 |
+| GitHub Release | <https://github.com/RobChaykoski/opencyberrange/releases/tag/v5.65.106> |
+
+| Published artefacts | Result |
+|---|---|
+| `Publish release` workflow | Success on `da3bf88c` |
+| `Publish documentation` workflow | Success on `da3bf88c` |
+
+Human review of the 89 pending competency contracts (82 December 2026
+ready-lab contracts plus seven January 2027 integration labs) and unreviewed
+integrity-ledger writes remains open; this release did not fabricate or alter
+any review decision.
+
 ## 5.65.105 deployment verification
 
 Production and development. Release 5.65.105 integrates the two January
@@ -42,8 +76,8 @@ probes, and source-map log noise.
 One transient production backend restart occurred on first multi-worker
 startup when concurrent integrity-ledger DDL deadlocked; the container
 restarted once and has been healthy since. Startup-step serialization under a
-single advisory lock and the `CH_WAF01` workbook link target are queued for the
-next pass. Human review of the 89 pending competency contracts (82 December
+single advisory lock and the `CH_WAF01` workbook link target were fixed in
+5.65.106. Human review of the 89 pending competency contracts (82 December
 2026 ready-lab contracts plus seven January 2027 integration labs) and
 unreviewed integrity-ledger writes remains open; this release did not
 fabricate or alter any review decision.
