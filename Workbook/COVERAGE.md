@@ -7,7 +7,7 @@ links.
 | Track | Labs with workbook |
 |---|---:|
 | AI | 15 |
-| Beginning Cybersecurity | 19 |
+| Beginning Cybersecurity | 20 |
 | Cyber-Physical | 3 |
 | Detection | 7 |
 | Forensics | 5 |
@@ -26,7 +26,7 @@ links.
 | Vulnerability Management | 8 |
 | Web | 41 |
 | Windows | 63 |
-| **Total** | **302** |
+| **Total** | **303** |
 
 ## Labs
 
@@ -66,6 +66,7 @@ links.
 | Beginning Cybersecurity | RangeBox Log Review (`beginning-cybersecurity-2-5-rangebox-log-review`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/07_Logs_and_Event_Review/` |
 | Beginning Cybersecurity | RangeBox Network Basics (`beginning-cybersecurity-2-1-rangebox-network-basics`) | `wiki/range/beginning-cybersecurity/CH_BC02_Command_Line_Files_Networks/05_Network_Communication_and_Ports/` |
 | Beginning Cybersecurity | Read the Link Before You Click (`beginning-cybersecurity-1-6-read-the-link`) | `wiki/range/beginning-cybersecurity/CH_BC01_RangeBox_Foundations/06_Read_The_Link/` |
+| Beginning Cybersecurity | Vishing and Voicemail Awareness (`beginning-cybersecurity-4-4-vishing-voicemail-awareness`) | `wiki/range/beginning-cybersecurity/CH_BC04_Applied_Challenges/04_Vishing_Voicemail_Awareness/` |
 | Cyber-Physical | Blackout on the Grid (ICS/SCADA substation) (`cyber-physical-2-1-blackout-on-the-grid`) | `wiki/range/cyber-physical/CH_CP02_Blackout_on_the_Grid/01_Blackout_on_the_Grid/` |
 | Cyber-Physical | Ghost Horizon (GNSS spoofing) (`cyber-physical-1-1-ghost-horizon`) | `wiki/range/cyber-physical/CH_CP01_Ghost_Horizon/01_Ghost_Horizon/` |
 | Cyber-Physical | Silent Orbit (satellite telemetry / CCSDS) (`cyber-physical-3-1-silent-orbit`) | `wiki/range/cyber-physical/CH_CP03_Silent_Orbit/01_Silent_Orbit/` |

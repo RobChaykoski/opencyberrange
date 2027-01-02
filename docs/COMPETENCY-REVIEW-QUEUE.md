@@ -14,15 +14,15 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 
 | Measure | Value |
 |---|---:|
-| Contracts | **313** |
+| Contracts | **314** |
 | Reviewed | **230** |
-| Awaiting review | **83** |
-| Review coverage | **73.5%** |
+| Awaiting review | **84** |
+| Review coverage | **73.2%** |
 
 | Track | Awaiting review |
 |---|---:|
 | AI | 10 |
-| Beginning Cybersecurity | 1 |
+| Beginning Cybersecurity | 2 |
 | Cyber-Physical | 3 |
 | Detection | 7 |
 | Identity | 8 |
@@ -36,7 +36,7 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 
 | Contract status | Count |
 |---|---:|
-| `baseline_derived` | 83 |
+| `baseline_derived` | 84 |
 
 ## Review campaign
 
@@ -85,6 +85,7 @@ Per-track worksheets: [`docs/reviews/competency/`](reviews/competency/README.md)
 | `ai-5-1-skill-inventory-approval` Skill Inventory and Approval (AST09) | AI | beginner | public | 45 | AI-008, AI-004, PROF-001, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `ai-5-2-cross-platform-manifest-mapping` Cross-Platform Manifest Mapping (AST10) | AI | intermediate | public | 60 | AI-004, AI-008, PROF-004, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `beginning-cybersecurity-4-3-phishing-simulation-operations` GoPhish Phishing Simulation Operations | Beginning Cybersecurity | intermediate | public | 45 | PROF-001, PROF-004, PROF-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `beginning-cybersecurity-4-4-vishing-voicemail-awareness` Vishing and Voicemail Awareness | Beginning Cybersecurity | intermediate | public | 40 | PROF-001, PROF-004, PROF-007 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `cyber-physical-1-1-ghost-horizon` Ghost Horizon (GNSS spoofing) | Cyber-Physical | intermediate | public | 90 | NTN-001, NTN-003, NTN-004, NET-031 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `cyber-physical-2-1-blackout-on-the-grid` Blackout on the Grid (ICS/SCADA substation) | Cyber-Physical | intermediate | public | 120 | OT-001, OT-002, OT-003, OT-006 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `cyber-physical-3-1-silent-orbit` Silent Orbit (satellite telemetry / CCSDS) | Cyber-Physical | advanced | public | 120 | NTN-003, NTN-004, NTN-005, NET-031 | flag, validation_step, analyst_answer, artifact | baseline_derived |

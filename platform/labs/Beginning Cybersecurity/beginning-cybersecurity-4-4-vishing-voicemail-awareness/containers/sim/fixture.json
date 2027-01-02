@@ -1,0 +1,132 @@
+{
+  "defensive_takeaway": "Caller ID can be spoofed and a supplied callback number can belong to the attacker. Hang up, verify the request through a number you already know, and never share a one-time code or password with an unsolicited caller. An authorized vishing simulation uses consenting or synthetic recipients, an owned caller ID, quiet hours, a mandatory disclosure and aggregate-only reporting to OpenGRC.",
+  "endpoints": {
+    "/datasets/voicemail-case.json": {
+      "case_marker": "verify-callback-with-known-number",
+      "grc_boundary": {
+        "control": "AT-2(3) Social Engineering and Mining",
+        "evidence_schema": "vishing-awareness/v1",
+        "evidence_type": "awareness-training",
+        "framework": "NIST SP 800-53 Rev. 5",
+        "allowed_fields": [
+          "aggregateOnly",
+          "dryRun",
+          "campaign.id",
+          "campaign.name",
+          "script.id",
+          "script.title",
+          "provider",
+          "consent.verified",
+          "consent.allowlistCount",
+          "consent.eligibleRecipients",
+          "consent.invalidConsentSuppressed",
+          "consent.suppressed",
+          "delivery.callsAttempted",
+          "delivery.callsAccepted",
+          "delivery.callsFailed",
+          "delivery.answeredByHuman",
+          "delivery.voicemailDetected",
+          "delivery.voicemailsLeft",
+          "controls.disclosureIncluded",
+          "controls.callerIdOwned",
+          "controls.noCredentialCapture",
+          "controls.quietHoursEnforced",
+          "controls.recordingEnabled",
+          "rateLimitPerMinute",
+          "maxCalls"
+        ],
+        "never_send": [
+          "phone_numbers",
+          "recipient_names",
+          "recipient_labels",
+          "consent_reference_values",
+          "audio_recordings",
+          "voicemail_audio",
+          "transcripts_with_recipient_data",
+          "credentials_or_one_time_codes"
+        ]
+      },
+      "red_flags": [
+        "Urgency: account lockout threatened within thirty minutes",
+        "Caller-supplied callback number rather than a number from the official portal",
+        "Request to have a one-time verification code ready",
+        "Displayed caller name can be spoofed",
+        "No independent notification in the official portal"
+      ],
+      "safe_response": {
+        "do_not": [
+          "do not call the number supplied by the voicemail",
+          "do not share a one-time code, password, or token",
+          "do not confirm identity or approve anything from the call",
+          "do not forward the voicemail or audio to anyone outside the awareness process"
+        ],
+        "proof_marker": "verify-callback-with-known-number",
+        "steps": [
+          "Hang up and do not act on the caller-supplied number",
+          "Find the service desk number in the Koski Labs portal or a trusted directory",
+          "Call the known number and verify whether any account issue exists",
+          "Report the voicemail to the service desk or awareness team",
+          "If you already shared something, report it immediately so credentials can be rotated"
+        ]
+      },
+      "schema": "ocr.vishing-awareness-case/1",
+      "simulation_boundary": {
+        "aggregate_only_evidence": true,
+        "allowlist_only": true,
+        "caller_id_spoofing": false,
+        "consent_required": true,
+        "credential_capture": false,
+        "disclosure_required": true,
+        "owned_caller_id_only": true,
+        "quiet_hours_enforced": true,
+        "recording_recipients": false,
+        "voice_cloning": false
+      },
+      "source": "synthetic-simulator",
+      "voicemail": {
+        "audio_asset": "../audio/vishing-voicemail-sample.wav",
+        "caller_display_name": "Koski Labs IT Service Desk",
+        "caller_number": "+1-555-0100 (reserved fictional example number)",
+        "id": "voicemail-training-001",
+        "received_at": "2027-01-01T14:05:00Z",
+        "transcript": "Synthetic training example. This is the Koski Labs IT service desk calling about an unusual sign-in on your account. Your access will be limited unless you call us back at extension 555 0100 within thirty minutes and have your one-time verification code ready. This was an authorized Koski Labs security awareness simulation. Never share passwords or one-time verification codes with an unsolicited caller. Hang up and verify unexpected requests through the Koski Labs portal or a phone number you already know."
+      }
+    }
+  },
+  "environment": "`sim:8080` serves `/api/case`, `/datasets/voicemail-case.json` and `/api/evidence`; submit the proof marker to `/flag`. Tools: `browser`, `curl`, `python3`.",
+  "lab_id": "beginning-cybersecurity-4-4-vishing-voicemail-awareness",
+  "objective": "Analyse a synthetic voicemail, identify vishing red flags, choose a safe verification response, and explain the aggregate-only OpenGRC AT-2(3) boundary.",
+  "proof": "verify-callback-with-known-number",
+  "records": [
+    {
+      "confidence": "provisional",
+      "id": "ev-01",
+      "marker": "verify-callback-with-known-number",
+      "observation": "The voicemail creates urgency with a thirty-minute lockout deadline and asks the recipient to call a caller-supplied number.",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-02",
+      "marker": "verify-callback-with-known-number",
+      "observation": "The caller asks for a one-time verification code to be ready; no unsolicited caller should receive a code or password.",
+      "source": "synthetic-case-fixture"
+    },
+    {
+      "confidence": "provisional",
+      "id": "ev-03",
+      "marker": "verify-callback-with-known-number",
+      "observation": "The safe response is to hang up and verify through a known service-desk number; OpenGRC receives aggregate counts only, never phone numbers, audio or recipient rows.",
+      "source": "synthetic-case-fixture"
+    }
+  ],
+  "report_questions": [
+    "Which details made the voicemail suspicious?",
+    "What should you never do with a caller-supplied number or a one-time code?",
+    "How would you verify the request through a separate channel?",
+    "Which vishing simulation data may leave the lab for OpenGRC, and which must stay private?"
+  ],
+  "scenario": "A fictional staff member receives a voicemail from someone claiming to be the Koski Labs IT service desk. The caller says an unusual sign-in will lock the account in thirty minutes and asks the recipient to call a supplied callback number with a one-time verification code ready. Review the transcript and synthetic audio, identify red flags, choose a safe response, and explain the aggregate-only OpenGRC AT-2(3) boundary.",
+  "tasks": "1. Read `/api/case` and `/datasets/voicemail-case.json` and listen to or read the synthetic voicemail.\n2. List the red flags in the voicemail.\n3. Write the safe response using a known callback channel; do not call the supplied number.\n4. Identify the aggregate-only evidence fields permitted for OpenGRC AT-2(3).\n5. Submit the safe-response proof marker to `/flag` and record your finding.",
+  "title": "Vishing and Voicemail Awareness"
+}

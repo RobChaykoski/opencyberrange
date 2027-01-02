@@ -5,15 +5,15 @@ when updating the README, release notes, or a deployment record.
 
 | Count | Value | Source |
 |---|---:|---|
-| Lab definitions | **313** | every `platform/labs/**/lab.yaml` |
-| Unique lab slugs | **313** | directory name of each `lab.yaml` |
-| Tester manifests | **313** | `platform/tester/manifests/*.yaml` |
-| Competency contracts | **313** | `platform/backend/app/data/competency-contracts.yaml` |
-| Labs with a workbook link | **302** | non-empty `workbook:` in `lab.yaml` |
+| Lab definitions | **314** | every `platform/labs/**/lab.yaml` |
+| Unique lab slugs | **314** | directory name of each `lab.yaml` |
+| Tester manifests | **314** | `platform/tester/manifests/*.yaml` |
+| Competency contracts | **314** | `platform/backend/app/data/competency-contracts.yaml` |
+| Labs with a workbook link | **303** | non-empty `workbook:` in `lab.yaml` |
 | Labs without a workbook link | **11** | remaining `lab.yaml` files |
 | Registered labs (production) | **313** | `labs` table after discovery (verified 1 January 2027) |
 | Registered labs (development) | **321** | `labs` table; development keeps extra test rows (verified 28 December 2026) |
-| Public catalogue labs | **265** | `visibility = 'public'`; what a student sees before course enrolment |
+| Public catalogue labs | **266** | `visibility = 'public'`; what a student sees before course enrolment |
 | Course-scoped labs | **47** | `visibility = 'course'`; visible only inside an assigned course |
 | Draft labs | **1** | `visibility = 'draft'`; not visible to learners |
 | Tracks | **20** | track folders under `platform/labs` |

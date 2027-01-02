@@ -826,8 +826,8 @@ tracks:
         display_name: "Applied Challenges"
         difficulty: "intermediate"
         prerequisites: [BEG03]
-        exercises: 3
-        estimated_minutes: 105
+        exercises: 4
+        estimated_minutes: 145
         recommended_next: NET00
         status: published
         intro: CH_BC04_Applied_Challenges/00_Introduction.md

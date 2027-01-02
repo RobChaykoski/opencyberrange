@@ -105,7 +105,7 @@ See the [framework alignment](FRAMEWORKS.md) for the selective mapping.
 
 | Track ID | Display name | Audience | Difficulty | Prerequisites | Exercises | Duration | Status |
 |---|---|---|---|---|---:|---|---|
-| `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 19 | 7h 45m | published |
+| `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 20 | 8h 25m | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 25 | 21h 45m | published |
 | `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 41 | 53h 20m | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | published |
@@ -126,7 +126,7 @@ See the [framework alignment](FRAMEWORKS.md) for the selective mapping.
 | `cyber-physical` | Cyber-Physical Security | Learners assessing trust in navigation, industrial safety, and space-link command systems through virtual simulators. | advanced | NET00, OT01 | 3 | 5h 30m | published |
 | `ntn` | Non-Terrestrial Systems Security | Learners investigating spacecraft telemetry, ground-segment command trust, satellite access handover, and mission resilience using simulated systems only. | intermediate | NET00 | 8 | 10h 15m | published |
 
-**Total:** 302 exercises across 20 tracks and 138 chapters.
+**Total:** 303 exercises across 20 tracks and 138 chapters.
 
 See the [full curriculum map](CURRICULUM.md) and the [cross-curriculum terminology](TERMINOLOGY.md).
 

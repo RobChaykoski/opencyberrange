@@ -133,6 +133,7 @@ Two rules keep this sane:
 | Capability | Tool | OpenGRC | OCR | Boundary |
 |---|---|---|---|---|
 | Phishing and awareness campaigns | Gophish | Campaign templates, aggregate click/report rates as awareness evidence | Phishing-recognition labs, `beginning-cybersecurity-4-3-phishing-simulation-operations` (campaign safety, aggregate-only OpenGRC AT-2 evidence), and leadership injects | Fictional recipients only; no real staff addresses; consent and allowlist before any send |
+| Vishing and voicemail awareness | Custom vishing runner (HTTP/Twilio adapters) + synthetic audio | Aggregate `vishing-awareness/v1` evidence for AT-2(3) Social Engineering and Mining | Vishing/voicemail awareness lab and approved simulation scripts | Consent/allowlist and owned caller ID only; no caller-ID spoofing, voice cloning, credential capture or recipient recordings |
 | Patch and version compliance | PatchMon | Patch status, exceptions, and SLA evidence | Patch-management labs and the "cost of delay" scenario | Read-only evidence; no agent on learner devices |
 | Identity bus | Authentik | SSO for OpenGRC and its tools | SSO for the platform | One IdP for Gophish, PatchMon, Weblate, and OpenAEV too; no second password store |
 

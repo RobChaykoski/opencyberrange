@@ -42,15 +42,15 @@ activity, rate it again. The number is for you, not for a stage.
 - No local setup; exercises 4.1 and 4.2 use only the browser, and exercise 4.3 uses the lab environment's terminal tools (`curl`, `python3`) against the offline simulator
 
 Exercises 4.1 and 4.2 work in the lab browser and need no terminal or local
-setup. Exercise 4.3 adds an offline simulator dossier that you can inspect with
-`curl` and `python3` from the lab environment; the RangeBox panel shows the
-simulator hostname.
+setup. Exercises 4.3 and 4.4 add offline simulator dossiers that you can inspect
+with `curl` and `python3` from the lab environment; the RangeBox panel shows the
+simulator hostname, and the 4.4 workbook page includes synthetic voicemail audio.
 
 ## How to Work Safely
 
-- The Community Dev Day portal and GoPhish campaign dossier in these exercises are
-  **fictional**. The speakers, talks, files, recipients, and campaigns are made up
-  for training.
+- The Community Dev Day portal, GoPhish campaign dossier, and vishing voicemail in
+  these exercises are **fictional**. The speakers, talks, files, recipients,
+  campaigns, phone numbers, and audio are made up for training.
 - Do not use real names, real email addresses, or real attendee information in
   your answers.
 - Do not upload a lab file to a third-party website. Use the lab's browser tools.
@@ -72,4 +72,5 @@ simulator hostname.
 2. [Exercise 4.2 -- Crypto Rug Pull](02_Crypto_Rug_Pull.md) — trace a simulated
    token ledger, identify the drained wallet, and explain the scam anatomy.
 3. [Exercise 4.3 -- GoPhish Phishing Simulation Operations](03_Phishing_Simulation_Operations.md) — review a draft awareness campaign, fix unsafe settings, and explain the aggregate-only OpenGRC evidence boundary.
-4. [Chapter Review](03_Chapter_Review.md) — consolidate the applied lessons.
+4. [Exercise 4.4 -- Vishing and Voicemail Awareness](04_Vishing_Voicemail_Awareness.md) — analyse a synthetic voicemail, identify vishing red flags, and explain the aggregate-only OpenGRC AT-2(3) boundary.
+5. [Chapter Review](03_Chapter_Review.md) — consolidate the applied lessons.
