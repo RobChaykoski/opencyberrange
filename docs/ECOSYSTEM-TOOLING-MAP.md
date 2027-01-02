@@ -349,9 +349,14 @@ Proxmox + Docker/Compose stack and OpenCyberRange.
   limits, body caps, metrics and optional token auth. Revisit only if API
   gateway requirements grow.
 - **Rancher:** not applicable; no Kubernetes cluster and no migration planned.
-- **BunkerWeb:** staging-only WAF candidate, not deployed; keep NPM + Authentik
-  + OPNsense/SNI as production edge and pilot only against one low-risk app.
+- **BunkerWeb:** loopback staging pilot completed on OCR-v2 using pinned
+  `bunkerweb-all-in-one` 1.6.20 against a disposable nginx fixture: ready in
+  ~20 s, baseline HTTP 200 with security headers, SQLi/XSS query probes
+  returned 429 and path traversal 404; containers/network were removed after
+  the test. It is not integrated with NPM, Authentik or OPNsense/SNI, which
+  remain the production edge; any real deployment needs a maintenance window
+  to validate proxy/auth/cert/WebSocket behavior.
 
-No OCR runtime, edge or orchestrator configuration was changed by this
-evaluation.
+No persistent OCR runtime, edge or orchestrator configuration was changed by
+this evaluation.
 
