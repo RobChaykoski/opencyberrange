@@ -1,14 +1,15 @@
 # Next steps
 
-Status: **Release `5.65.104` is deployed to development and production.** This
-page tracks what is left; the deployed state is
+Status: **Release `5.65.105` is the current release.** This page tracks what is
+left; the deployed state is
 [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](PRODUCTION-DEPLOYMENT-STATEMENT.md).
 
 ## Now
 
-1. **Review the 82 ready-lab contracts and keep contracts current.** 230 of
-   312 lab contracts are reviewed; the 82 December 2026 ready-lab contracts
-   await SME review using the [review guide](COMPETENCY-REVIEW-GUIDE.md) and
+1. **Review the pending lab contracts and keep contracts current.** 230 of
+   319 lab contracts are reviewed; 89 await SME review (82 December 2026
+   ready-lab contracts plus seven January 2027 integration labs) using the
+   [review guide](COMPETENCY-REVIEW-GUIDE.md) and
    [review queue](COMPETENCY-REVIEW-QUEUE.md). Re-attest a contract when its lab
    changes. Clear `python scripts/audit-release6-coverage.py --require-reviewed`
    before the Release 6.0 clean-install and restore-drill rehearsal.

@@ -2,6 +2,48 @@
 
 All notable changes to OpenCyberRange are recorded here.
 
+## [5.65.105] - 2027-01-02
+
+### Added
+
+- **Optional BunkerWeb edge WAF and labs:** added `deploy/bunkerweb/` with
+  digest-pinned BunkerWeb 1.6.20 and scheduler Compose assets (detect-only
+  ModSecurity defaults, loopback management ports), `docs/BUNKERWEB-WAF.md`,
+  and three deterministic Web-track labs (`web-13-1-bunkerweb-edge-baseline-tuning`,
+  `web-13-2-bunkerweb-crs-tuning-exceptions`,
+  `web-13-3-bunkerweb-edge-incident-triage`) with workbook pages and tester
+  manifests. BunkerWeb remains an optional separate AGPL-3.0 edge, not bundled.
+- **Active Directory and social-awareness labs:** added
+  `windows-11-11-ad-trust-sidhistory`, `windows-11-12-ad-gpo-persistence`,
+  `beginning-cybersecurity-4-3-phishing-simulation-operations`, and
+  `beginning-cybersecurity-4-4-vishing-voicemail-awareness` with simulator
+  fixtures, workbook pages, quizzes, and tester manifests; extended the AD
+  pathway and companion guides.
+- **External resource evaluation:** documented evaluation decisions and licence
+  boundaries for AWS security tooling, OWASP ASVS 4.0, OSINT, static analysis,
+  and reverse-engineering lists in `docs/INTEGRATION-EVALUATION-2027-01.md`,
+  `docs/AWS-SECURITY-TOOLS-COMPANION.md`, `docs/OWASP-ASVS-4.0-LAB-MAP.md`,
+  `docs/AD-ATTACK-DEFENSE-COMPANION.md`, and
+  `docs/AWESOME-LIST-SUBMISSIONS.md`. Added the OWASP ASVS CC BY-SA notice.
+- **Mobile UX:** compact, touch-friendly platform shell and navigation,
+  thumb-reachable RangeBox toolbar and flag dock, readable Workbook and
+  Manual-Lite tables/code/links, compact guest login layouts, and positive
+  "Open phone workspace" guidance.
+
+### Changed
+
+- **Lab discovery schema guard:** `discover_labs.py` now inspects the existing
+  `labs` columns before running `ALTER TABLE`, eliminating recurring
+  `must be owner of table labs` errors when the runtime role does not own the
+  schema.
+- **Session cleanup invariant:** startup DB invariants backfill `stopped_at`
+  for terminal (`stopped`, `expired`, `error`) lab sessions left open by older
+  cleanup paths.
+- **Quieter monitoring and logs:** health probes use `/login` instead of the
+  `/wiki/` redirect endpoint, and nginx returns a quiet 404 for `.map`
+  source-map probes. Updated `docs/ECOSYSTEM-TOOLING-MAP.md` with the
+  container/runtime tooling evaluation and BunkerWeb staging pilot notes.
+
 ## [5.65.104] - 2026-12-31
 
 ### Fixed

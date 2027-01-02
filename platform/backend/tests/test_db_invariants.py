@@ -79,6 +79,10 @@ def test_terminal_sessions_get_stopped_at_backfilled(db_session, test_lab):
     db_session.refresh(session)
     assert session.stopped_at is not None
 
+    # Release the lab foreign key before the test_lab fixture tears the lab down.
+    db_session.delete(session)
+    db_session.commit()
+
 
 def test_consent_events_and_audit_proof_cannot_be_deleted(db_session):
     db_invariants.apply(database.engine)

@@ -51,6 +51,12 @@ pages live in the [Professional supplement](09_Professional/index.md) and the
 [Enterprise supplement](10_Enterprise/index.md). See
 [Manual editions](VERSIONS.md) for the feature matrix.
 
+## What's new in Release 5.65.105
+
+- **Better on a phone.** The platform shell, navigation, sign-in pages, RangeBox workspace, Workbook, and Manual-Lite now have touch-friendly controls, compact layouts, contained tables and code blocks, and an "Open phone workspace" path instead of desktop-only warnings.
+- **New optional WAF and Active Directory labs.** Added three BunkerWeb edge-WAF labs (`web-13-1` to `web-13-3`), two Active Directory labs (`windows-11-11` and `windows-11-12`), and the GoPhish phishing-simulation and vishing-awareness Beginning Cybersecurity labs, with workbook pages, quizzes, and deterministic simulator fixtures.
+- **Clearer optional edge and external guidance.** Added the optional BunkerWeb edge-WAF deployment guide, AWS security tooling and OWASP ASVS 4.0 lab maps, Active Directory companion guidance, and the 2027 external-resource evaluation.
+
 ## What's new in Release 5.65.104
 
 - **Sign-in stays reachable.** Opening the sign-in page or following a workbook redirect now returns the login screen instead of a directory error, including after a frontend rebuild.

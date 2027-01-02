@@ -1,6 +1,6 @@
 # Release 6.0 rehearsal plan
 
-Status: **prepared; execution waits on the 82 ready-lab SME contract reviews**.
+Status: **prepared; execution waits on the 89 pending SME contract reviews**.
 This is the operator runbook for the final Release 6.0 clean-install,
 migration, and restore-drill rehearsal. The authoritative scope remains
 [`RELEASE-6-SCOPE.md`](RELEASE-6-SCOPE.md); the signed tag and `versions.yaml`
@@ -23,8 +23,8 @@ python scripts/generate-lab-simulator-sbom.py --check
 python scripts/release-preflight.py
 ```
 
-`audit-release6-coverage.py --require-reviewed` currently fails only on the 82
-`baseline_derived` contracts (230 of 312 reviewed); structural gaps are 0. Do
+`audit-release6-coverage.py --require-reviewed` currently fails only on the 89
+`baseline_derived` contracts (230 of 319 reviewed); structural gaps are 0. Do
 not edit the generated contracts or fabricate reviewer attestations. Reviews
 are recorded through `/contract-review` or the reviewed export workflow in
 [`COMPETENCY-REVIEW-GUIDE.md`](COMPETENCY-REVIEW-GUIDE.md).
@@ -89,15 +89,15 @@ account does not reappear after restore (suppression ledger) and that the
    [`PRODUCTION-DEPLOYMENT-STATEMENT.md`](PRODUCTION-DEPLOYMENT-STATEMENT.md).
 5. Confirm the `Publish release` and `Publish documentation` workflows succeed.
 
-## Current evidence (28 December 2026)
+## Current evidence (2 January 2027)
 
 - Code-side Release 6.0 items: evidence engine, rubric registry, analytics,
   coverage shape, learner-visible score gate, authentication hardening, and
   recovery-code-used notifications are implemented.
-- Catalogue: 312 labs / 20 tracks / 301 workbook-mapped; every new lab has a
+- Catalogue: 319 labs / 20 tracks / 308 workbook-mapped; every new lab has a
   workbook page, prerequisites, tools metadata, evidence requirement, manifest,
   quiz fallback, and competency contract.
 - `audit-release6-coverage.py --fail-on-gaps`: 0 structural gaps;
-  `--require-reviewed`: blocked by the 82 pending SME reviews.
+  `--require-reviewed`: blocked by the 89 pending SME reviews.
 - Restore drill and clean-install rehearsal remain to be executed against the
   final 6.0 candidate after the reviews clear.

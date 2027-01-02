@@ -92,8 +92,8 @@ scrape_configs:
     authorization:
       type: Bearer
       credentials_file: /etc/prometheus/longbox_metrics_token
-    static_configs:
-      - targets: ["172.16.16.55:3100"]
-        labels:
-          service: longbox
-          environment: production
+    file_sd_configs:
+      - files:
+          - /etc/prometheus/targets/longbox.yml
+          - /etc/prometheus/targets/local/longbox.yml
+        refresh_interval: 60s

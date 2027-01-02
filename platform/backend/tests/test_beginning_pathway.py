@@ -23,7 +23,7 @@ def _labs():
 
 def test_pathway_slugs_and_levels_are_beginner_numbered():
     rows = _labs()
-    assert len(rows) == 18
+    assert len(rows) == 20
     levels = set()
     for slug in rows:
         assert slug.startswith(f"{PREFIX}-"), slug

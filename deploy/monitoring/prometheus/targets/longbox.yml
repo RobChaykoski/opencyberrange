@@ -1,0 +1,12 @@
+# Longbox metrics endpoint. Keep private addresses out of the public tree:
+# create targets/local/longbox.yml (gitignored) for the deployment.
+#
+# Example local/longbox.yml:
+# - targets:
+#     - <longbox-host>:3100
+#   labels:
+#     environment: production
+#     service: longbox
+#     owner: operations
+
+[]

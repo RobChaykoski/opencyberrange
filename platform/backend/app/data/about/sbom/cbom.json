@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.6",
-  "serialNumber": "urn:uuid:f1f3cde6-37d8-5d4a-a5db-3f30e2542c1d",
+  "serialNumber": "urn:uuid:4d8739d6-fe77-5f33-be9b-40979aeb35c5",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-31T00:00:00Z",
+    "timestamp": "2027-01-02T00:00:00Z",
     "tools": [
       {
         "vendor": "SWOCTS",
@@ -16,7 +16,7 @@
       "type": "application",
       "bom-ref": "platform",
       "name": "SWOCTS Cyber Range",
-      "version": "5.65.104"
+      "version": "5.65.105"
     },
     "properties": [
       {

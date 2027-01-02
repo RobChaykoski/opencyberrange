@@ -44,6 +44,36 @@ The project source and its original content are licensed under the
 [`BUILD_NOTICE.md`](BUILD_NOTICE.md). Third-party components remain under
 their own licences; the project licence does not override them.
 
+## January 2027 external resource evaluation
+
+The January 2027 evaluation (`docs/INTEGRATION-EVALUATION-2027-01.md`) records
+these references and the licence handling used:
+
+- **BunkerWeb** (`bunkerity/bunkerweb` 1.6.20, AGPL-3.0,
+  <https://github.com/bunkerity/bunkerweb>) is pulled as an unmodified,
+  digest-pinned container by the optional `deploy/bunkerweb/` stack. No source
+  or documentation is redistributed in this repository. If the image is
+  modified and offered as a network service, the AGPL-3.0 corresponding-source
+  obligation applies.
+- **OWASP ASVS 4.0.3** (CC BY-SA 4.0) is the source of the derived chapter map
+  in `docs/OWASP-ASVS-4.0-LAB-MAP.md` and
+  `platform/backend/app/data/asvs-4.0-lab-map.yaml`. Notice:
+  `THIRD_PARTY_LICENSES/OWASP-ASVS-4.0-CC-BY-SA-4.0-NOTICE.txt`.
+- **AD-Attack-Defense** (`infosecn1nja/AD-Attack-Defense`) declares no licence;
+  it is link-only and no content is copied.
+- **toniblyx/my-arsenal-of-aws-security-tools** (Apache-2.0) and
+  **wtsxDev/reverse-engineering** (no licence declared) are reference-only;
+  no content is copied.
+- **jivoi/awesome-osint** (CC-BY-SA-4.0) is link-only in the OSINT register;
+  derived lists would keep the share-alike notice.
+- **analysis-tools-dev/static-analysis** (MIT), **awesome-pcaptools**,
+  **awesome-web-security**, **awesome-cyber-skills**, **awesome-devsecops**
+  (CC0-1.0), **j00ru/ctf-tasks** (Apache-2.0), and the OWASP Testing Project
+  archive are link-only reading references in
+  `docs/LEARNING-RESOURCES.md`; no third-party text is vendored.
+- **How to start RE/malware analysis?** (`hshrzd.wordpress.com`) has no explicit
+  permissive licence and is link-only.
+
 ## Optional SOC copilot service
 
 `services/soc-copilot/` adapts the advisory-only alert triage helper from

@@ -1,7 +1,7 @@
 # Software metadata and versions
 
-Status: **product identity and API contract current for release 5.65.104**
-(31 December 2026); current/pinned values are aligned with
+Status: **product identity and API contract current for release 5.65.105**
+(2 January 2027); current/pinned values are aligned with
 `requirements.txt` and `platform/frontend/package-lock.json` (latest
 dependency check 28 December 2026).
 
@@ -19,10 +19,10 @@ wave.
 | Item | Value |
 |---|---|
 | Product | SWOCTS Cyber Range (powered by OpenCyberRange) |
-| Release | `5.65.104` |
-| Latest signed release | `v5.65.104` (current) |
-| Signed tag | `v5.65.104` |
-| Release date | 31 December 2026 |
+| Release | `5.65.105` |
+| Latest signed release | `v5.65.105` (current) |
+| Signed tag | `v5.65.105` |
+| Release date | 2 January 2027 |
 | Edition profile | Community / Academic (`lite`, single-host) |
 | Licence | PolyForm Noncommercial License 1.0.0 |
 | Repository | `RobChaykoski/opencyberrange` |

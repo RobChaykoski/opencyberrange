@@ -23,10 +23,10 @@ still register and compete in CyberPatriot to reach the National Finals.
 
 | CyberTitan characteristic | OCR capability | Evidence |
 |---|---|---|
-| CyberPatriot-lineage Windows and network defence | Windows, Active Directory, and network tracks with hands-on labs | 312 labs / 20 tracks; `windows-11-*` AD series; network track |
-| Classroom answer-sharing defeats static exercises | Per-session flag rotation and evidence-based grading | 238 labs rotate per session; 74 keep static flags; `audit_flag_exposure.py --fail-on-leaks` reports 0 leaked answers |
-| Educators are subject generalists, not security engineers | Workbook, lab briefs, hints that name the phase and evidence rather than the answer | 301 workbook-mapped labs; instructor kit; answer-key-free hints |
-| Middle and secondary students | Age-neutral Beginning Cybersecurity pathway | 18 labs, levels 1-4, age-inclusive gate |
+| CyberPatriot-lineage Windows and network defence | Windows, Active Directory, and network tracks with hands-on labs | 319 labs / 20 tracks; `windows-11-*` AD series; network track |
+| Classroom answer-sharing defeats static exercises | Per-session flag rotation and evidence-based grading | 244 labs rotate per session; 75 keep static flags; `audit_flag_exposure.py --fail-on-leaks` reports 0 leaked answers |
+| Educators are subject generalists, not security engineers | Workbook, lab briefs, hints that name the phase and evidence rather than the answer | 308 workbook-mapped labs; instructor kit; answer-key-free hints |
+| Middle and secondary students | Age-neutral Beginning Cybersecurity pathway | 20 labs, levels 1-4, age-inclusive gate |
 | Teams run in schools with variable connectivity | Single-host, offline-capable deployment with a local wiki | One modest box; no cloud dependency; offline tooling |
 | Program reporting to funders | Evidence records, completion analytics, quarterly-capable metrics | Evidence engine, Cyber DNA, `scripts/pilot-metrics.py` |
 | Minors' data must stay protected | Self-hosted, minors excluded from analytics by default, privacy gate in CI | `docs/PRIVACY-AUDIT.md`; `audit-privacy-exclusions.py` |

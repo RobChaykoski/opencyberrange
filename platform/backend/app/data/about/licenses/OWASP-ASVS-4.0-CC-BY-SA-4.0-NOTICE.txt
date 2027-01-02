@@ -1,0 +1,20 @@
+OWASP Application Security Verification Standard 4.0 notice
+
+The OWASP Application Security Verification Standard (ASVS) 4.0.3 is by the
+OWASP Application Security Verification Standard Project team and is licensed
+under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+
+You are free to share and adapt the material for any purpose, provided you give
+appropriate credit, link to the licence, indicate changes, and distribute your
+contributions under the same licence.
+
+OpenCyberRange's `docs/OWASP-ASVS-4.0-LAB-MAP.md` and
+`platform/backend/app/data/asvs-4.0-lab-map.yaml` are a derived mapping to
+OpenCyberRange labs and platform evidence. The mapping is shared under
+CC BY-SA 4.0. Lab slugs and platform annotations are OpenCyberRange's own work;
+ASVS chapter titles, requirement IDs, and requirement summaries are from the
+upstream standard.
+
+Source: https://github.com/OWASP/ASVS/tree/master/4.0
+Licence: https://creativecommons.org/licenses/by-sa/4.0/
+Repository: https://github.com/OWASP/ASVS

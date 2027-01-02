@@ -1,9 +1,9 @@
 # Catalogue coverage against critical infrastructure
 
-What the 312 labs cover, expressed in the language a critical-infrastructure
+What the 319 labs cover, expressed in the language a critical-infrastructure
 training buyer already uses: the ten sectors and the NIST Cybersecurity
 Framework functions. Counts come from the lab manifests in `platform/labs/`
-(verified 28 December 2026; `docs/COUNTS.md` is the count index); the sector
+(verified 2 January 2027; `docs/COUNTS.md` is the count index); the sector
 mapping is editorial, based on each track's briefs, not a certification.
 
 Related: [Why RangeBox exists](WHY-RANGEBOX.md),

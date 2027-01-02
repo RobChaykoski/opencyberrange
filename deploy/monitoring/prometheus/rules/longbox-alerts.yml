@@ -9,7 +9,7 @@ groups:
           service: longbox
         annotations:
           summary: "Longbox production is unreachable"
-          description: "Prometheus cannot scrape Longbox at 172.16.16.55:3100 for 5 minutes."
+          description: "Prometheus cannot scrape the Longbox metrics endpoint for 5 minutes."
 
       - alert: LongboxBackupStale
         expr: longbox_backup_fresh == 0 and longbox_backup_disabled == 0

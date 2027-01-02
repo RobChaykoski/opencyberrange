@@ -24,9 +24,9 @@ Tools: `browser`, `curl`, `python3`.
 
 Listen to the synthetic voicemail sample if your browser supports audio:
 
-<audio controls src="../audio/vishing-voicemail-sample.wav"></audio>
+<audio controls src="audio/vishing-voicemail-sample.wav"></audio>
 
-[Download the synthetic voicemail sample](../audio/vishing-voicemail-sample.wav)
+[Download the synthetic voicemail sample](audio/vishing-voicemail-sample.wav)
 
 **Transcript:**
 

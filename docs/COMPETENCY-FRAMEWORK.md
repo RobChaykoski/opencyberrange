@@ -13,7 +13,7 @@ not ready for Release 6.
 | Piece | Release 5 state |
 |---|---|
 | Taxonomy | 246 competencies across 16 domains and categories (`app/data/competency-taxonomy.yaml`) |
-| Lab contracts | 317 labs mapped; **230 reviewed**, **87 baseline derived awaiting review** (`app/data/competency-contracts.yaml`) |
+| Lab contracts | 319 labs mapped; **230 reviewed**, **89 baseline derived awaiting review** (`app/data/competency-contracts.yaml`) |
 | Scoring | Five dimensions: knowledge 20%, execution 30%, troubleshooting 20%, documentation 15%, communication 15% |
 | Pathways | 13 curriculum roles with critical competencies and capstone briefs (`app/data/curriculum-roles.yaml`) |
 | Mapping | Chapter, track, category, and primary-axis mapping (`app/data/competency-mapping.yaml`) |
@@ -21,7 +21,7 @@ not ready for Release 6.
 | Evidence | Completion, attempt, hint, quiz, workbook, and snapshot records |
 
 The original review campaign covered the first 230 labs. The 82 ready-lab
-contracts added in December 2026 plus the five January 2027 integration labs
+contracts added in December 2026 plus the seven January 2027 integration labs
 are explicitly mapped and baseline-derived; they are listed in the
 [review queue](COMPETENCY-REVIEW-QUEUE.md). When a lab changes, re-attest it
 using the [competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
@@ -137,10 +137,10 @@ they were computed with.
 
 ## Review queue
 
-The 82 baseline contracts from the December 2026 ready-lab pack and the five
+The 82 baseline contracts from the December 2026 ready-lab pack and the seven
 January 2027 integration labs already carry competency IDs, weights, evidence
 weights, prerequisites, duration, and reliability; the earlier 230 contracts
-are reviewed. Release 6 completes the subject-matter review of the remaining 87:
+are reviewed. Release 6 completes the subject-matter review of the remaining 89:
 
 1. Prioritize by recorded completions and pathway exposure.
 2. Review the contract against the lab, workbook, and harness.
@@ -164,7 +164,7 @@ are reviewed. Release 6 completes the subject-matter review of the remaining 87:
 
 ## Acceptance criteria
 
-- 317 of 317 labs have a reviewed contract (currently 230 of 317), or a
+- 319 of 319 labs have a reviewed contract (currently 230 of 319), or a
   documented exception with an owner and a date.
 - 100% of workbooks, quizzes, assessments, capstones, and badges have a mapping.
 - A read API exposes the taxonomy and mappings with a version and a change log.

@@ -14,8 +14,9 @@ lab.
 
 Status on 23 December 2026, after adding six labs (`web-3-4`, `web-3-5`,
 `web-11-12`, `identity-2-2`, `identity-2-3`, `windows-11-10`): 230 labs at that
-point; the catalogue now has **312 labs** after the ready-lab pack. Counts are
-owned by `docs/COUNTS.md` and `scripts/check-lab-counts.py`.
+point; the catalogue now has **319 labs** after the ready-lab pack and the
+January 2027 integration labs. Counts are owned by `docs/COUNTS.md` and
+`scripts/check-lab-counts.py`.
 
 ## Legend
 
