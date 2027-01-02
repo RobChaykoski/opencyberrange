@@ -1818,9 +1818,6 @@
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
     },
-    "platform/frontend/src/api/schema.d.ts": {
-      "sha256": "b8fd810cf8136bb88609820b7c3573ee33ade2bd30cea73cf182dbdb37cc9ac4"
-    },
     "platform/frontend/src/components/AchievementMedallion.vue": {
       "sha256": "f4744215dec5e850dd1710028cd92d37fa85bc270c48229969f6b1cb21beec0d"
     },
