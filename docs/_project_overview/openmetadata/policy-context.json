@@ -5601,6 +5601,66 @@
     "controls": [],
     "training_data": true
   },
+  "contract:web-13-1-bunkerweb-edge-baseline-tuning": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "contract:web-13-2-bunkerweb-crs-tuning-exceptions": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "contract:web-13-3-bunkerweb-edge-incident-triage": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
   "contract:web-2-1-basic-sql-injection-get": {
     "classification": "confidential",
     "owner": "curriculum",
@@ -5988,6 +6048,46 @@
     "training_data": true
   },
   "contract:windows-11-10-host-evasion-detection": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "contract:windows-11-11-ad-trust-sidhistory": {
+    "classification": "confidential",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "contract:windows-11-12-ad-gpo-persistence": {
     "classification": "confidential",
     "owner": "curriculum",
     "steward": "curriculum",
@@ -14966,6 +15066,66 @@
     "controls": [],
     "training_data": true
   },
+  "lab:web-13-1-bunkerweb-edge-baseline-tuning": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "lab:web-13-2-bunkerweb-crs-tuning-exceptions": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "lab:web-13-3-bunkerweb-edge-incident-triage": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
   "lab:web-2-1-basic-sql-injection-get": {
     "classification": "restricted",
     "owner": "curriculum",
@@ -15353,6 +15513,46 @@
     "training_data": true
   },
   "lab:windows-11-10-host-evasion-detection": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "lab:windows-11-11-ad-trust-sidhistory": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "lab:windows-11-12-ad-gpo-persistence": {
     "classification": "restricted",
     "owner": "curriculum",
     "steward": "curriculum",
@@ -21265,6 +21465,66 @@
     "controls": [],
     "training_data": true
   },
+  "manifest:web-13-1-bunkerweb-edge-baseline-tuning": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "manifest:web-13-2-bunkerweb-crs-tuning-exceptions": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "manifest:web-13-3-bunkerweb-edge-incident-triage": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
   "manifest:web-2-1-basic-sql-injection-get": {
     "classification": "restricted",
     "owner": "curriculum",
@@ -21652,6 +21912,46 @@
     "training_data": true
   },
   "manifest:windows-11-10-host-evasion-detection": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "manifest:windows-11-11-ad-trust-sidhistory": {
+    "classification": "restricted",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": true,
+    "contains_assessment_answer_key": true,
+    "contains_secrets": false,
+    "publication_safe": false,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "manifest:windows-11-12-ad-gpo-persistence": {
     "classification": "restricted",
     "owner": "curriculum",
     "steward": "curriculum",
@@ -28085,6 +28385,66 @@
     "controls": [],
     "training_data": true
   },
+  "workbook:web-13-1-bunkerweb-edge-baseline-tuning": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "workbook:web-13-2-bunkerweb-crs-tuning-exceptions": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "workbook:web-13-3-bunkerweb-edge-incident-triage": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "owasp_asvs",
+      "owasp_top10"
+    ],
+    "controls": [],
+    "training_data": true
+  },
   "workbook:web-2-1-basic-sql-injection-get": {
     "classification": "internal",
     "owner": "curriculum",
@@ -28432,6 +28792,46 @@
     "training_data": true
   },
   "workbook:windows-11-10-host-evasion-detection": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "workbook:windows-11-11-ad-trust-sidhistory": {
+    "classification": "internal",
+    "owner": "curriculum",
+    "steward": "curriculum",
+    "contains_pii": false,
+    "contains_phi": false,
+    "contains_pci": false,
+    "contains_infrastructure_metadata": false,
+    "contains_assessment_answer_key": false,
+    "contains_secrets": false,
+    "publication_safe": true,
+    "jurisdiction": "canada",
+    "retention": "curriculum lifetime",
+    "frameworks": [
+      "mitre_attack",
+      "nice"
+    ],
+    "controls": [],
+    "training_data": true
+  },
+  "workbook:windows-11-12-ad-gpo-persistence": {
     "classification": "internal",
     "owner": "curriculum",
     "steward": "curriculum",

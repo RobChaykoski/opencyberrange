@@ -7,6 +7,11 @@ The platform is designed to run behind a TLS-terminating reverse proxy. This
 page records the settings that matter and the edge controls that complement
 [anti-scraping](ANTI-SCRAPING.md).
 
+For an optional BunkerWeb WAF edge (AGPL-3.0, digest-pinned, detect-only by
+default, side-by-side evaluation ports, cutover and rollback), see
+[`BUNKERWEB-WAF.md`](BUNKERWEB-WAF.md). The Nginx Proxy Manager guidance below
+remains the default edge.
+
 ## Nginx Proxy Manager
 
 ### Proxy host

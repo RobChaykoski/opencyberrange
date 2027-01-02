@@ -1620,6 +1620,192 @@ watch(() => props.sessionId, (newVal, oldVal) => {
   color: var(--danger);
 }
 
+/* Phone workspace: a compact scrollable toolbar, a docked thumb-friendly
+   flag form, and 16px form controls so mobile browsers do not auto-zoom. */
+@media (max-width: 768px) {
+  .rangebox {
+    margin-bottom: 0;
+  }
+
+  .rangebox__toolbar {
+    padding: 0.4rem 0.5rem;
+    gap: 0.3rem;
+  }
+
+  .rangebox__toolbar-left {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+
+  .rangebox__status {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .rangebox__label,
+  .rangebox__fullscreen-note {
+    display: none;
+  }
+
+  .rangebox__toolbar-right {
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rangebox__toolbar-right::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rangebox__btn,
+  .rangebox__select {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+
+  .rangebox__btn {
+    padding: 0.45rem 0.6rem;
+    font-size: 0.76rem;
+  }
+
+  .rangebox__select {
+    font-size: 16px;
+  }
+
+  .rangebox__btn--close {
+    order: -1;
+    margin-left: 0;
+  }
+
+  .rangebox__viewport {
+    min-height: 220px;
+  }
+
+  .rangebox__clipboard {
+    padding: 0.5rem;
+    max-height: 42dvh;
+    overflow-y: auto;
+  }
+
+  .rangebox__clipboard textarea {
+    font-size: 16px;
+  }
+
+  .rangebox__clipboard-actions,
+  .rangebox__clipboard-group {
+    width: 100%;
+  }
+
+  .rangebox__clipboard-group {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .rangebox__clipboard-group .rangebox__btn {
+    flex: 1 1 auto;
+  }
+
+  .rangebox__lab-dock {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    padding: 0.5rem 0.55rem calc(0.5rem + env(safe-area-inset-bottom));
+  }
+
+  .rangebox__lab-meta {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rangebox__lab-meta::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rangebox__lab-name {
+    max-width: 55vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .rangebox__lab-hint,
+  .rangebox__flag-hint {
+    display: none;
+  }
+
+  .rangebox__ip-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  .rangebox__flag-form {
+    width: 100%;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+
+  .rangebox__flag-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .rangebox__flag-input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .rangebox__flag-form .rangebox__btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0.45rem 0.65rem;
+  }
+
+  .rangebox__flag-form .rangebox__icon-btn {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+  }
+
+  .rangebox__flag-message {
+    flex-basis: 100%;
+    order: 10;
+  }
+
+  .rangebox__disconnected {
+    padding: 1rem;
+  }
+
+  .rangebox__disconnected-actions {
+    width: 100%;
+  }
+
+  .rangebox__disconnected-actions .rangebox__btn {
+    flex: 1 1 auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rangebox__spinner,
   .rangebox__status--connecting .rangebox__status-dot,

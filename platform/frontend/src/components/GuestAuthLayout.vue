@@ -312,6 +312,15 @@ const brandAriaLabel = computed(() => `${props.poweredLabel}: open the OpenCyber
 }
 
 @media (max-width: 640px) {
+  .guest-auth-hero {
+    display: none;
+  }
+
+  .guest-auth-split {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
   .guest-powered {
     top: 0.6rem;
     right: 0.6rem;

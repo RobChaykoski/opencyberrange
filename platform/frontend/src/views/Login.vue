@@ -1533,6 +1533,15 @@ const handleLogin = async () => {
 }
 
 @media (max-width: 560px) {
+  .login-hero-panel {
+    display: none;
+  }
+
+  .login-split {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
   .login-powered {
     top: 0.6rem;
     right: 0.6rem;

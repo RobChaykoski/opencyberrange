@@ -1,0 +1,117 @@
+title: "BunkerWeb Edge: Baseline and Log Triage"
+category: web
+difficulty: beginner
+estimated_time: 60
+prerequisites:
+  - web-11-1-api-inventory
+# By completion students will be able to:
+learning_outcomes:
+  - Read BunkerWeb edge settings for reverse proxy, WebSocket, upload, and method compatibility
+  - Interpret ModSecurity CRS transaction records in detect-only mode
+  - Distinguish a legitimate lab answer from a scanner or attack probe
+  - Write a baseline note that recommends detect mode before enforcement
+mapped_skills:
+  - web_api
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Write a tuning note that states the current rule-engine mode, one normal workflow, and one false-positive risk.
+learning_concepts:
+  - BunkerWeb
+  - ModSecurity
+  - OWASP Core Rule Set
+  - WAF baseline
+  - detect-only mode
+competency_tags:
+  - web.waf_baseline
+  - web.modsecurity
+  - web.modsecurity_detect_only
+  - web.api
+defensive_skills:
+  - start_new_waf_deployments_in_detect_mode
+  - review_waf_transactions_before_blocking
+  - preserve_platform_methods_websockets_and_upload_paths
+  - do_not_ban_learners_on_answer_content
+evidence_required:
+  - flag
+  - command_output
+  - triage_note
+  - interpretation
+analyst_finding_required: true
+report_questions:
+  - Which setting controls whether ModSecurity blocks or only logs a match?
+  - Which lab workflow would break if HTTP methods or body size were left at the wrong default?
+  - Which transaction is a false-positive candidate, and what evidence supports that conclusion?
+  - What would you verify before switching the edge to blocking mode?
+mitre_attack:
+  - tactic: Reconnaissance
+    technique: T1595.002
+    technique_name: Vulnerability Scanning
+    detection: Review WAF transaction logs for scanner user agents and repeated probe patterns; validate against the audit window.
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2027-01-01'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{bunk3rw3b_d3t3ct_0nly}
+description: "Read a BunkerWeb edge baseline, inspect synthetic ModSecurity CRS transactions, and identify the active rule-engine mode before promoting enforcement."
+visibility: public
+week: 13
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+  - curl
+  - python3
+scenario: "A training range is evaluating a BunkerWeb edge in front of its learning platform. The edge is running with platform-compatible settings and a detect-only ModSecurity baseline. Read the settings and synthetic transactions, identify the false-positive candidate, and record the active rule-engine mode before recommending any blocking change."
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape."
+defensive_takeaways: "Start a WAF edge in detect mode, keep the platform HTTP methods, WebSocket, buffering, and upload settings compatible, and review false positives before enforcing blocks."
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2027-01-01'
+hostnames:
+- ip_offset: '61'
+  hostname: sim
+  description: Synthetic offline WAF case simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: WAF case simulator
+    type: server
+    ip_offset: '61'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Read `MODSECURITY_SEC_RULE_ENGINE` in the settings endpoint.
+  unlock_after_minutes: 5
+- text: Compare the learner answer transaction with the scanner transaction; a rule match is evidence, not proof of an attack.
+  unlock_after_minutes: 20
+- text: The edge should log before it blocks; the marker is the active rule-engine value.
+  unlock_after_minutes: 45
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='web-13-1-bunkerweb-edge-baseline-tuning' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Baseline settings expose the rule-engine mode
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/bunkerweb/settings',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if 'DetectionOnly' in d and '520m' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'DetectionOnly'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=DetectionOnly',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20
+workbook: wiki/range/webpt/CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning/

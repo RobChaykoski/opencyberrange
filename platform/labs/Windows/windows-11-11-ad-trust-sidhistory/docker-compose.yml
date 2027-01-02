@@ -1,0 +1,25 @@
+services:
+  sim:
+    build:
+      context: ../../_shared/simulator
+      dockerfile: Dockerfile
+    hostname: sim
+    mem_limit: 192m
+    cpus: 0.25
+    pids_limit: 128
+    labels:
+      ip_offset: '64'
+    environment:
+      LAB_ID: windows-11-11-ad-trust-sidhistory
+      FLAG: OCR{4d_7rus7_s1dh1s70ry}
+      LAB_FIXTURE: /app/fixture.json
+    volumes:
+    - ${LABS_HOST_PATH}/Windows/windows-11-11-ad-trust-sidhistory/containers/sim/fixture.json:/app/fixture.json:ro
+    read_only: true
+    tmpfs:
+    - /tmp:size=16m
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    restart: unless-stopped

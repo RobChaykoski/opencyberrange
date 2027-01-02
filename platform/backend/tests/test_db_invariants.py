@@ -11,7 +11,7 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 
 from app import database
 from app.auth import get_password_hash
-from app.models import ConsentAudit, ConsentEvent, Course, CourseEnrollment, User
+from app.models import ConsentAudit, ConsentEvent, Course, CourseEnrollment, LabSession, User
 from app.services import db_invariants
 
 pytestmark = pytest.mark.db
@@ -55,6 +55,29 @@ def test_duplicate_enrollment_is_rejected_by_the_database(db_session):
     with pytest.raises(IntegrityError):
         db_session.commit()
     db_session.rollback()
+
+
+def test_terminal_sessions_get_stopped_at_backfilled(db_session, test_lab):
+    db_invariants.apply(database.engine)
+    user = _user(db_session)
+    now = datetime.now()
+    session = LabSession(
+        user_id=user.id,
+        lab_id=test_lab.id,
+        status="stopped",
+        started_at=now - timedelta(hours=1),
+        expires_at=now,
+        stopped_at=None,
+    )
+    db_session.add(session)
+    db_session.commit()
+    db_session.refresh(session)
+    assert session.stopped_at is None
+
+    db_invariants.apply(database.engine)
+    db_session.expire(session)
+    db_session.refresh(session)
+    assert session.stopped_at is not None
 
 
 def test_consent_events_and_audit_proof_cannot_be_deleted(db_session):

@@ -61,19 +61,19 @@ def test_bundle_counts_and_policy_context_are_complete():
     relations = json.loads(serialized["relations.json"])["relations"]
     classifications = json.loads(serialized["classifications.json"])
 
-    assert summary["labs"] == 312
-    assert labs["count"] == 312
-    assert summary["competencyContracts"] == 312
-    assert summary["competencyContractStatus"] == {"baseline_derived": 82, "reviewed": 230}
-    assert summary["evidencePolicy"] == {"notebook_required": 140, "reviewed_opt_out": 172}
+    assert summary["labs"] == 317
+    assert labs["count"] == 317
+    assert summary["competencyContracts"] == 317
+    assert summary["competencyContractStatus"] == {"baseline_derived": 87, "reviewed": 230}
+    assert summary["evidencePolicy"] == {"notebook_required": 145, "reviewed_opt_out": 172}
     assert summary["tracks"] == 20
-    assert summary["workbooks"] == 301
+    assert summary["workbooks"] == 306
     assert summary["controls"] == 10
     assert summary["quizPathways"] == 11
     assert summary["quizQuestions"] == 188
     assert summary["achievements"] == 49
     assert sum(1 for term in glossary if term["termType"] == "competency") == 246
-    assert len(assessments["testerManifests"]) == 312
+    assert len(assessments["testerManifests"]) == 317
     assert len(controls["controls"]) == 10
     assert len(curriculum["tracks"]) == 20
 

@@ -1,0 +1,107 @@
+{
+  "lab_id": "web-13-1-bunkerweb-edge-baseline-tuning",
+  "title": "BunkerWeb Edge: Baseline and Log Triage",
+  "scenario": "A training range is evaluating a BunkerWeb edge in front of its learning platform. The edge is running with platform-compatible settings and a detect-only ModSecurity baseline.",
+  "objective": "Read the edge baseline and synthetic ModSecurity transactions and identify the active rule-engine mode before promoting enforcement.",
+  "environment": "BunkerWeb WAF case simulator at sim:8080 (/api/bunkerweb/settings, /api/bunkerweb/transactions, /api/evidence).",
+  "tasks": "(1) Read the edge settings and describe each protection; (2) Inspect the three ModSecurity transactions and separate normal platform traffic from scanner noise; (3) Decide whether detect or block mode is safe for learner answer submissions; (4) Record the active rule-engine value as the evidence marker and write the tuning note.",
+  "report_questions": [
+    "Which setting controls whether ModSecurity blocks or only logs a match?",
+    "Which lab workflow would break if HTTP methods or body size were left at the wrong default?",
+    "Which transaction is a false-positive candidate, and what evidence supports that conclusion?",
+    "What would you verify before switching the edge to blocking mode?"
+  ],
+  "defensive_takeaway": "Start a WAF edge in detect mode, keep the platform HTTP methods, WebSocket, buffering, and upload settings compatible, and review false positives before enforcing blocks.",
+  "proof": "DetectionOnly",
+  "records": [
+    {
+      "id": "cfg-01",
+      "marker": "DetectionOnly",
+      "observation": "SECURITY_MODE=detect and MODSECURITY_SEC_RULE_ENGINE=DetectionOnly; CRS v4 is loaded and logs matches without blocking.",
+      "source": "bunkerweb-scheduler-env"
+    },
+    {
+      "id": "tx-101",
+      "marker": "DetectionOnly",
+      "observation": "Learner answer submission with SQL-looking markdown matched CRS 942430 and was logged only; the platform returned 200.",
+      "source": "modsecurity-audit-log"
+    },
+    {
+      "id": "tx-102",
+      "marker": "DetectionOnly",
+      "observation": "Automated scanner user agent matched CRS 913100; logged only in the baseline window.",
+      "source": "modsecurity-audit-log"
+    },
+    {
+      "id": "tx-103",
+      "marker": "DetectionOnly",
+      "observation": "Workbook upload over the platform API returned 200 with request buffering disabled and MAX_CLIENT_SIZE=520m.",
+      "source": "access-log"
+    }
+  ],
+  "endpoints": {
+    "/api/bunkerweb/settings": {
+      "marker": "DetectionOnly",
+      "edge": "bunkerweb",
+      "version": "1.6.20",
+      "security_mode": "detect",
+      "modsecurity_rule_engine": "DetectionOnly",
+      "modsecurity_crs_version": "4",
+      "server_name": "labs.example.com",
+      "serve_files": "no",
+      "use_reverse_proxy": "yes",
+      "reverse_proxy_host": "https://frontend:443",
+      "reverse_proxy_ws": "yes",
+      "reverse_proxy_buffering": "no",
+      "reverse_proxy_request_buffering": "no",
+      "reverse_proxy_read_timeout": "3600s",
+      "max_client_size": "520m",
+      "allowed_methods": "GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD|QUERY",
+      "use_bad_behavior": "no",
+      "use_limit_req": "no",
+      "use_dnsbl": "no",
+      "use_bunkernet": "no",
+      "notes": [
+        "Upstream is the platform frontend on https with certificate verification disabled.",
+        "TLS is terminated at the evaluation edge with a generated certificate.",
+        "Learner answer text can contain attack-like strings; review before enabling blocks."
+      ]
+    },
+    "/api/bunkerweb/transactions": [
+      {
+        "id": "TX-101",
+        "marker": "DetectionOnly",
+        "client": "10.20.30.41",
+        "request": "POST /api/submissions",
+        "rule_id": 942430,
+        "rule_message": "Restricted SQL Character Anomaly Detection (args): # of special characters exceeded",
+        "verdict": "logged-only",
+        "status": 200,
+        "note": "Learner submitted a markdown answer that quotes a SQL injection example."
+      },
+      {
+        "id": "TX-102",
+        "marker": "DetectionOnly",
+        "client": "10.20.30.99",
+        "request": "GET /login?next=/../",
+        "rule_id": 913100,
+        "rule_message": "Found user-agent which is not allowed",
+        "verdict": "logged-only",
+        "status": 200,
+        "note": "Scanner user agent probed the login page during the baseline window."
+      },
+      {
+        "id": "TX-103",
+        "marker": "DetectionOnly",
+        "client": "10.20.30.41",
+        "request": "POST /api/admin/curriculum/upload",
+        "rule_id": null,
+        "rule_message": "no rule match",
+        "verdict": "allowed",
+        "status": 200,
+        "note": "Large workbook upload completed with request buffering disabled."
+      }
+    ],
+    "/api/bunkerweb/tuning-note": "# Baseline observation\n\nThe edge is evaluating traffic with ModSecurity in DetectionOnly mode. The platform uses PUT, PATCH, DELETE and OPTIONS, streams uploads and SSE with buffering off, and keeps VNC WebSockets alive for up to 3600 seconds. Learner answers can contain SQL-like or script-like text, so TX-101 is a false-positive candidate. Keep detect mode until normal learner flows are reviewed, then promote to block only with narrow exclusions."
+  }
+}

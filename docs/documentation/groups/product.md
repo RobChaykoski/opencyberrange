@@ -8,7 +8,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 - **NIST SP 800-53 Rev. 5:** CM-3, SA-10, SI-12
 - **Owner:** Product lead
 
-74 document(s) in this group.
+75 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -17,6 +17,7 @@ Scope, releases, deliverables, editions, roadmaps, counts, handoffs, and the pub
 | [Age inclusivity](../../AGE-INCLUSIVITY.md) | `reference` | internal | unreviewed |  | unset |
 | [AI Mentor](../../AI-MENTOR.md) | `design` | internal | unreviewed |  | unset |
 | [Authentication hardening for Release 6.0](../../AUTH-HARDENING-6.0.md) | `reference` | internal | unreviewed |  | unset |
+| [Awesome-list submission kit](../../AWESOME-LIST-SUBMISSIONS.md) | `procedure` | internal | unreviewed |  | unset |
 | [Beginner help coverage](../../BEGINNER-HELP-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Catalogue coverage against critical infrastructure](../../CATALOGUE-COVERAGE.md) | `reference` | internal | unreviewed |  | unset |
 | [Cryptography Bill of Materials (CBOM)](../../CBOM.md) | `reference` | internal | unreviewed |  | unset |

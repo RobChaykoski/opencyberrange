@@ -116,7 +116,11 @@ TRACKS = [   {   'name': 'Windows Penetration Testing',
                       {   'level_number': 12,
                           'name': 'API Security Top 10',
                           'description': 'OWASP API Security Top 10 object, token, schema, '
-                                         'resource, flow, upstream, and inventory risks.'}]},
+                                         'resource, flow, upstream, and inventory risks.'},
+                      {   'level_number': 13,
+                          'name': 'WAF and Edge Defense',
+                          'description': 'BunkerWeb edge baseline, ModSecurity CRS tuning, '
+                                         'and WAF incident triage.'}]},
     {   'name': 'Network Security',
         'slug': 'network',
         'description': 'Learn network analysis, traffic capture, man-in-the-middle attacks, and '

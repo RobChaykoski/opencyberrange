@@ -1,0 +1,101 @@
+{
+  "lab_id": "windows-11-11-ad-trust-sidhistory",
+  "title": "Active Directory: Trust Boundaries and SIDHistory Abuse",
+  "scenario": "Trailline's identity team is reviewing a forest trust after an acquisition. The synthetic directory snapshot shows the trust object, migrated accounts, and directory audit events.",
+  "objective": "Enumerate the trust and its SID filtering state, find the account whose SIDHistory includes a privileged domain SID, and write the trust-hardening finding.",
+  "environment": "AD trust case simulator at sim:8080 (/api/ad/trusts, /api/ad/identities, /api/ad/events, /api/evidence).",
+  "tasks": "(1) Enumerate the trust and its SID filtering and quarantine settings; (2) Review migrated accounts and identify the account carrying a privileged SID in SIDHistory; (3) Correlate 4765/4766 directory events with that account; (4) Record the injected-SIDHistory marker as the evidence token and write the remediation finding.",
+  "report_questions": [
+    "Which trust connects the two forests, and is SID filtering enforced on it?",
+    "Which account carries a privileged SID in SIDHistory, and what evidence proves it?",
+    "What does SIDHistory in the directory snapshot not prove about a live logon?",
+    "Which control would have blocked or detected this path before escalation?"
+  ],
+  "defensive_takeaway": "Treat every forest and external trust as a privilege boundary. Enforce SID filtering, keep trust administration in a tiered administrative model, review SIDHistory on migration accounts, and alert on 4765/4766 and trust-property changes.",
+  "proof": "sidhistory_injected",
+  "records": [
+    {
+      "id": "trust-01",
+      "marker": "sidhistory_injected",
+      "observation": "Forest trust lab.example <-> partner.example has sid_filtering_enabled=false and quarantine_enabled=false.",
+      "source": "directory-trust-snapshot"
+    },
+    {
+      "id": "id-02",
+      "marker": "sidhistory_injected",
+      "observation": "svc-forest-migrate carries SIDHistory S-1-5-21-1004336348-1177238915-682003330-512 (partner Domain Admins RID 512).",
+      "source": "directory-identity-snapshot"
+    },
+    {
+      "id": "evt-03",
+      "marker": "sidhistory_injected",
+      "observation": "Event 4765/4766 recorded SIDHistory added to svc-forest-migrate during migration; no approval ticket is linked.",
+      "source": "directory-security-log"
+    }
+  ],
+  "endpoints": {
+    "/api/ad/trusts": [
+      {
+        "marker": "sidhistory_injected",
+        "trust_name": "partner.example",
+        "direction": "outbound",
+        "trust_type": "forest",
+        "sid_filtering_enabled": false,
+        "quarantine_enabled": false,
+        "selective_authentication": false,
+        "note": "Acquisition trust created for a migration project and never reviewed after cutover."
+      }
+    ],
+    "/api/ad/identities": [
+      {
+        "marker": "sidhistory_injected",
+        "sam_account_name": "svc-forest-migrate",
+        "display_name": "Forest Migration Service",
+        "domain": "lab.example",
+        "enabled": true,
+        "member_of": ["Migration Operators"],
+        "sid": "S-1-5-21-3623811015-3361044348-30300820-1107",
+        "sid_history": ["S-1-5-21-1004336348-1177238915-682003330-512"],
+        "sid_history_interpretation": "RID 512 is the partner domain's Domain Admins group; an injected SIDHistory value on an enabled migration account crosses the trust boundary.",
+        "evidence_marker": "sidhistory_injected"
+      },
+      {
+        "marker": "sidhistory_injected",
+        "sam_account_name": "analyst",
+        "display_name": "Helpdesk Analyst",
+        "domain": "lab.example",
+        "enabled": true,
+        "member_of": ["Helpdesk"],
+        "sid": "S-1-5-21-3623811015-3361044348-30300820-1001",
+        "sid_history": [],
+        "note": "Low-privilege starting account."
+      }
+    ],
+    "/api/ad/events": [
+      {
+        "marker": "sidhistory_injected",
+        "event_id": 4765,
+        "time": "2026-12-18T02:14:09Z",
+        "target_account": "svc-forest-migrate",
+        "detail": "SIDHistory was added to an account.",
+        "actor": "LAB\\migration-admin"
+      },
+      {
+        "marker": "sidhistory_injected",
+        "event_id": 4766,
+        "time": "2026-12-18T02:14:10Z",
+        "target_account": "svc-forest-migrate",
+        "detail": "SIDHistory addition failed or completed with partial attributes.",
+        "actor": "LAB\\migration-admin"
+      },
+      {
+        "marker": "sidhistory_injected",
+        "event_id": 5136,
+        "time": "2026-12-18T02:14:12Z",
+        "target_object": "CN=partner.example,CN=System,DC=lab,DC=example,DC=org",
+        "detail": "Trust object flags changed: SID filtering and quarantine disabled during migration."
+      }
+    ],
+    "/api/ad/remediation-note": "# Trust review\n\nEnforce SID filtering on the partner.example forest trust, remove the migration account's SIDHistory after a documented migration review, alert on 4765/4766 and 5136 changes to trust objects, keep trust administration in the tier-0 model, and review trust properties quarterly. Directory evidence alone does not prove a live logon across the trust; correlate authentication events before claiming access."
+  }
+}

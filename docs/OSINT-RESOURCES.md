@@ -27,6 +27,7 @@ from them is vendored, and none is assigned to a learner.
 | Index | Licence | Use | Caveat |
 |---|---|---|---|
 | [OSINT Framework](https://osintframework.com/) | MIT (code and data, Justin Nordine) | Category tree for username, email, domain, image, and geolocation tooling; its `T`/`D`/`R`/`M` legend (local install, Google dork, registration, manual URL edit) teaches tool selection | Hundreds of external targets, each with its own terms and paywall; verify before use |
+| [awesome-osint](https://github.com/jivoi/awesome-osint) | CC-BY-SA-4.0 | Broad curated index of OSINT tools, sources, and research techniques | Link only; derived lists keep the CC BY-SA 4.0 notice; verify each target's own terms and never substitute real people or organisations for lab targets |
 
 Rules for using an index:
 

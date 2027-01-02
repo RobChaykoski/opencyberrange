@@ -53,6 +53,7 @@ LABS_DIR = os.environ.get('LABS_DIR', '/labs')
 
 
 from app.services.lab_naming import parse_lab_slug
+from app.services.lab_columns import ensure_lab_validation_columns
 
 
 def hash_flag(flag):
@@ -198,19 +199,10 @@ def discover_labs():
     db = SessionLocal()
     
     try:
-        # Ensure validation columns exist (idempotent migration)
-        for col, coltype in [
-            ("validation_status", "VARCHAR(20)"),
-            ("validation_errors", "TEXT"),
-            ("validated_at", "TIMESTAMP"),
-            ("requires_kvm", "BOOLEAN DEFAULT FALSE"),
-            ("counts_toward_certificate", "BOOLEAN DEFAULT TRUE NOT NULL"),
-        ]:
-            try:
-                db.execute(text(f"ALTER TABLE labs ADD COLUMN {col} {coltype}"))  # sql-safe: DDL; col/coltype from the constant allowlist above (identifiers can't be bound params)
-                db.commit()
-            except Exception:
-                db.rollback()  # Column already exists
+        # Ensure validation columns exist without issuing ALTER TABLE for
+        # columns that are already present (the runtime role may not own the
+        # schema and PostgreSQL reports "must be owner" even on a no-op).
+        ensure_lab_validation_columns(db)
 
         # Create any missing tracks/levels before scanning. A new pathway can
         # introduce a level (for example level 11) that the installed database

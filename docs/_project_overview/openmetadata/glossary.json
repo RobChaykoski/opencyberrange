@@ -3936,6 +3936,16 @@
         "fqn": "OpenCyberRangeGlossary.NICE.K0752"
       },
       {
+        "resourceId": "nice:K0755",
+        "name": "K0755",
+        "displayName": "K0755",
+        "termType": "nice_knowledge",
+        "description": "Knowledge of configuration management (CM) tools and techniques",
+        "parent": "NICE v2.2.0",
+        "source": "NICE Framework v2.2.0",
+        "fqn": "OpenCyberRangeGlossary.NICE.K0755"
+      },
+      {
         "resourceId": "nice:K0757",
         "name": "K0757",
         "displayName": "K0757",
@@ -4124,6 +4134,16 @@
         "parent": "NICE v2.2.0",
         "source": "NICE Framework v2.2.0",
         "fqn": "OpenCyberRangeGlossary.NICE.K0831"
+      },
+      {
+        "resourceId": "nice:K0844",
+        "name": "K0844",
+        "displayName": "K0844",
+        "termType": "nice_knowledge",
+        "description": "Knowledge of cyber attack stages",
+        "parent": "NICE v2.2.0",
+        "source": "NICE Framework v2.2.0",
+        "fqn": "OpenCyberRangeGlossary.NICE.K0844"
       },
       {
         "resourceId": "nice:K0848",
@@ -6204,6 +6224,16 @@
         "parent": "NICE v2.2.0",
         "source": "NICE Framework v2.2.0",
         "fqn": "OpenCyberRangeGlossary.NICE.T1187"
+      },
+      {
+        "resourceId": "nice:T1190",
+        "name": "T1190",
+        "displayName": "T1190",
+        "termType": "nice_task",
+        "description": "Determine hardware configuration",
+        "parent": "NICE v2.2.0",
+        "source": "NICE Framework v2.2.0",
+        "fqn": "OpenCyberRangeGlossary.NICE.T1190"
       },
       {
         "resourceId": "nice:T1191",

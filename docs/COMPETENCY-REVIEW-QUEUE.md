@@ -14,10 +14,10 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 
 | Measure | Value |
 |---|---:|
-| Contracts | **312** |
+| Contracts | **317** |
 | Reviewed | **230** |
-| Awaiting review | **82** |
-| Review coverage | **73.7%** |
+| Awaiting review | **87** |
+| Review coverage | **72.6%** |
 
 | Track | Awaiting review |
 |---|---:|
@@ -31,11 +31,12 @@ See [Competency contract review guide](COMPETENCY-REVIEW-GUIDE.md).
 | Security Operations | 8 |
 | Space | 7 |
 | Vulnerability Management | 8 |
-| Web | 10 |
+| Web | 13 |
+| Windows | 2 |
 
 | Contract status | Count |
 |---|---:|
-| `baseline_derived` | 82 |
+| `baseline_derived` | 87 |
 
 ## Review campaign
 
@@ -155,6 +156,11 @@ Per-track worksheets: [`docs/reviews/competency/`](reviews/competency/README.md)
 | `web-12-7-ssrf-outbound-fetch-design` API7 — SSRF and Outbound Fetch Design | Web | advanced | public | 90 | WEB-012, APP-004, CLD-005, NET-015 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-12-8-api-misconfiguration-review` API8 — API Misconfiguration Review | Web | beginner | public | 45 | APP-001, WEB-012, WEB-009, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 | `web-12-9-api-inventory-and-deprecation` API9 — API Inventory and Deprecation | Web | intermediate | public | 60 | APP-001, APP-003, PROF-003, PROF-001 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-13-1-bunkerweb-edge-baseline-tuning` BunkerWeb Edge: Baseline and Log Triage | Web | beginner | public | 60 | WEB-019, WEB-009, PROF-001, PROF-004 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-13-2-bunkerweb-crs-tuning-exceptions` BunkerWeb Edge: CRS Tuning and Exceptions | Web | intermediate | public | 75 | WEB-009, WEB-012, APP-004, PROF-003 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `web-13-3-bunkerweb-edge-incident-triage` BunkerWeb Edge: Incident Triage and Cutover Review | Web | intermediate | public | 90 | SOC-001, IR-002, WEB-019, PROF-010 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `windows-11-11-ad-trust-sidhistory` Active Directory: Trust Boundaries and SIDHistory Abuse | Windows | advanced | public | 120 | LIN-020, WIN-012, WIN-021 | flag, validation_step, analyst_answer, artifact | baseline_derived |
+| `windows-11-12-ad-gpo-persistence` Active Directory: GPO Abuse and SYSVOL Credential Exposure | Windows | advanced | public | 110 | LIN-020, WIN-012, WIN-021 | flag, validation_step, analyst_answer, artifact | baseline_derived |
 
 ## Review rule
 

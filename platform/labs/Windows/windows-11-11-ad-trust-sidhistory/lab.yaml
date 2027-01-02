@@ -1,0 +1,135 @@
+title: "Active Directory: Trust Boundaries and SIDHistory Abuse"
+category: privilege-escalation
+difficulty: advanced
+estimated_time: 120
+prerequisites:
+  - windows-11-1-ad-domain-enumeration
+# By completion students will be able to:
+learning_outcomes:
+  - Enumerate a forest trust and identify its SID filtering configuration
+  - Identify an account whose SIDHistory carries a privileged domain SID
+  - Explain how SIDHistory preserves access across a trust boundary
+  - Recommend SID filtering, trust tiering, and audit controls for trust migration accounts
+  - Write an analyst finding that separates directory evidence from inference
+mapped_skills:
+  - identity_access
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Write an analyst finding that names the trust, the injected SIDHistory account, and the mitigation.
+learning_concepts:
+  - Active Directory trusts
+  - SID filtering
+  - SIDHistory
+  - domain migration accounts
+  - kerberos trust tickets
+competency_tags:
+  - identity.trusts
+  - identity.sidhistory
+  - identity.access
+  - identity.audit
+defensive_skills:
+  - enable_sid_filtering_on_external_and_forest_trusts
+  - audit_sidhistory_on_migrated_accounts
+  - monitor_directory_events_4765_and_4766
+  - tier_trust_administration_and_review_quarterly
+evidence_required:
+  - flag
+  - directory_map
+  - evidence_artifact
+  - interpretation
+analyst_finding_required: true
+report_questions:
+  - Which trust connects the two forests, and is SID filtering enforced on it?
+  - Which account carries a privileged SID in SIDHistory, and what evidence proves it?
+  - What does SIDHistory in the directory snapshot not prove about a live logon?
+  - Which control would have blocked or detected this path before escalation?
+mitre_attack:
+  - tactic: Discovery
+    technique: T1482
+    technique_name: Domain Trust Discovery
+    detection: Review directory trust enumeration and LDAP queries for trust objects from non-administrative accounts.
+  - tactic: Privilege Escalation
+    technique: T1134.005
+    technique_name: SID-History Injection
+    detection: Alert on SIDHistory writes and on 4765/4766 events for migrated or service accounts.
+  - tactic: Persistence
+    technique: T1078.002
+    technique_name: Domain Accounts
+    detection: Correlate trust logon events and privileged group membership changes with trust boundary reviews.
+owner: OpenCyberRange Curriculum
+content_version: 1.0.0
+reviewed_at: '2027-01-01'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{4d_7rus7_s1dh1s70ry}
+description: "A synthetic forest trust connects lab.example and partner.example. Enumerate the trust, identify a migration account carrying a privileged SIDHistory value, and write the trust-hardening finding."
+visibility: public
+week: 11
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+  - curl
+  - python3
+scenario: |
+  Trailline's identity team is reviewing a forest trust after an acquisition. The
+  synthetic directory snapshot shows the trust object, a set of migrated
+  accounts, and directory audit events. Enumerate the trust and its SID filtering
+  state, find the account whose SIDHistory includes a privileged domain SID,
+  recover the assessment marker from the evidence bundle, and write the
+  remediation note.
+
+  This is a safe, simulated directory. All names, SIDs, and events are synthetic
+  and served from the lab simulator; no real domain is contacted.
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape."
+defensive_takeaways: "Treat every forest and external trust as a privilege boundary. Enforce SID filtering, keep trust administration in a tiered administrative model, review SIDHistory on migration accounts, and alert on 4765/4766 and trust-property changes."
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2027-01-01'
+hostnames:
+- ip_offset: '64'
+  hostname: sim
+  description: Synthetic offline AD trust case simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: AD trust case simulator
+    type: server
+    ip_offset: '64'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Read the trust object first; look at `sid_filtering_enabled` and `trust_type`.
+  unlock_after_minutes: 5
+- text: A migration account keeps SIDHistory so old access continues; look for a Domain Admins RID in that field.
+  unlock_after_minutes: 25
+- text: The marker is a property of the injected SIDHistory evidence record.
+  unlock_after_minutes: 60
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='windows-11-11-ad-trust-sidhistory' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Identities endpoint includes the injected SIDHistory evidence
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/ad/identities',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if 'sidhistory_injected' in d and 'S-1-5-21' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'sidhistory_injected'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=sidhistory_injected',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20
+workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory/

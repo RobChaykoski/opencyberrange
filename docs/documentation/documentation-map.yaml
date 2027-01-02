@@ -291,6 +291,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/AD-ATTACK-DEFENSE-COMPANION.md
+  title: AD-Attack-Defense companion map
+  group: curriculum
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/ADAPTIVE-PLATFORM.md
   title: An adaptive platform
   group: product
@@ -816,6 +841,56 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/AWESOME-LIST-SUBMISSIONS.md
+  title: Awesome-list submission kit
+  group: product
+  doc_type: procedure
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: semiannual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/AWS-SECURITY-TOOLS-COMPANION.md
+  title: AWS security tools companion map
+  group: curriculum
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
 - path: docs/BACKUP-RESTORE-TEST.md
   title: Backup and restore testing
   group: operations
@@ -954,6 +1029,31 @@ documents:
   review:
     status: unreviewed
     cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/BUNKERWEB-WAF.md
+  title: BunkerWeb edge WAF (optional evaluation)
+  group: operations
+  doc_type: procedure
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: semiannual
     last_reviewed: null
     next_review: null
     reviewer: null
@@ -3241,6 +3341,31 @@ documents:
     published: true
     evidence: false
     retention: R2
+- path: docs/INTEGRATION-EVALUATION-2027-01.md
+  title: External resource evaluation - January 2027
+  group: research
+  doc_type: assessment
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: true
+    retention: R0
 - path: docs/INTERFACE-DESIGN-DECISIONS.md
   title: Interface and experience decisions
   group: product
@@ -4843,6 +4968,31 @@ documents:
     retention: R2
 - path: docs/OT01-LAB-PROMPTS.md
   title: OT/IoT Lab Prompts - SWOCTS Cyber Range
+  group: curriculum
+  doc_type: reference
+  audience:
+  - developer
+  classification: internal
+  lifecycle: active
+  sensitivity:
+  - none
+  review:
+    status: unreviewed
+    cadence: annual
+    last_reviewed: null
+    next_review: null
+    reviewer: null
+    approver: null
+  relevance: null
+  score: null
+  requirements: []
+  storage:
+    source: git
+    published: true
+    evidence: false
+    retention: R2
+- path: docs/OWASP-ASVS-4.0-LAB-MAP.md
+  title: OWASP ASVS 4.0 lab map
   group: curriculum
   doc_type: reference
   audience:

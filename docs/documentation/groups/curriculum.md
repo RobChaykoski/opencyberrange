@@ -8,13 +8,14 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 - **NIST SP 800-53 Rev. 5:** AT-2, PM-5, SA-11
 - **Owner:** Curriculum lead
 
-106 document(s) in this group.
+109 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
 | [Academy, instructor, and reporting IA](../../ACADEMY-INSTRUCTOR-REPORTING-IA.md) | `reference` | internal | unreviewed |  | unset |
 | [Achievements and recognition](../../ACHIEVEMENTS.md) | `reference` | internal | unreviewed |  | unset |
 | [Active Directory attack and remediation pathway](../../ACTIVE-DIRECTORY-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
+| [AD-Attack-Defense companion map](../../AD-ATTACK-DEFENSE-COMPANION.md) | `reference` | internal | unreviewed |  | unset |
 | [AI governance and security pathway](../../AI-GOVERNANCE-AND-SECURITY-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
 | [AI security and agentic skill labs](../../AI-SECURITY-AGENTIC-LABS.md) | `reference` | internal | unreviewed |  | unset |
 | [Analytics governance](../../ANALYTICS-GOVERNANCE.md) | `reference` | internal | unreviewed |  | unset |
@@ -24,6 +25,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Attack simulation dashboard](../../ATTACK-SIMULATION-DASHBOARD.md) | `reference` | internal | unreviewed |  | unset |
 | [Automated scoring and AI: transparency statement](../../AUTOMATED-SCORING.md) | `reference` | internal | unreviewed |  | unset |
 | [Automotive and aerospace security pathways](../../AUTOMOTIVE-AND-AEROSPACE-PATHWAY.md) | `reference` | internal | unreviewed |  | unset |
+| [AWS security tools companion map](../../AWS-SECURITY-TOOLS-COMPANION.md) | `reference` | internal | unreviewed |  | unset |
 | [Basic learning analytics](../../BASIC-LEARNING-ANALYTICS.md) | `reference` | internal | unreviewed |  | unset |
 | [Beginning Cybersecurity pathway rename](../../BEGINNING-PATHWAY-RENAME.md) | `reference` | internal | unreviewed |  | unset |
 | [Capstone Builder](../../CAPSTONE-BUILDER.md) | `reference` | internal | unreviewed |  | unset |
@@ -91,6 +93,7 @@ Learning design, tracks and pathways, labs, competencies, assessment, analytics,
 | [Open Badges 3.0 — scope and build plan](../../OPEN-BADGES-3.0-SCOPE.md) | `standard` | internal | unreviewed |  | unset |
 | [OSINT resources](../../OSINT-RESOURCES.md) | `reference` | internal | unreviewed |  | unset |
 | [OT/IoT Lab Prompts - SWOCTS Cyber Range](../../OT01-LAB-PROMPTS.md) | `reference` | internal | unreviewed |  | unset |
+| [OWASP ASVS 4.0 lab map](../../OWASP-ASVS-4.0-LAB-MAP.md) | `reference` | internal | unreviewed |  | unset |
 | [OWASP Top 10 2025 labs](../../OWASP-TOP10-LABS.md) | `reference` | internal | unreviewed |  | unset |
 | [Phone OSINT exercises](../../PHONE-OSINT-EXERCISES.md) | `reference` | internal | unreviewed |  | unset |
 | [Certification practice](../../PRACTICE-EXAMS.md) | `reference` | internal | unreviewed |  | unset |

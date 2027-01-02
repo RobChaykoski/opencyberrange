@@ -1024,10 +1024,12 @@ const userInitial = computed(() => {
     position: fixed;
     left: 0;
     top: 0;
-    width: min(86vw, 320px);
-    min-width: min(86vw, 320px);
+    width: min(88vw, 340px);
+    min-width: min(88vw, 340px);
     height: 100vh;
-  height: 100dvh;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
     transform: translateX(-100%);
     transition: transform 0.2s ease;
     z-index: 300;
@@ -1039,22 +1041,66 @@ const userInitial = computed(() => {
   }
 
   .sidebar--collapsed {
-    width: min(86vw, 320px);
-    min-width: min(86vw, 320px);
+    width: min(88vw, 340px);
+    min-width: min(88vw, 340px);
   }
 
   .sidebar__brand {
-    padding-top: 1rem;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem 3.25rem 0.75rem 0.9rem;
+  }
+
+  .brand-link {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .brand-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .brand-text {
+    align-items: flex-start;
+  }
+
+  .mobile-close-btn {
+    top: calc(0.5rem + env(safe-area-inset-top));
+    right: 0.55rem;
+    width: 44px;
+    height: 44px;
   }
 
   .sidebar__nav {
-    padding-bottom: 1rem;
+    padding: 0.4rem 0 1rem;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-section__label {
+    padding-top: 0.6rem;
+    padding-bottom: 0.35rem;
+    font-size: 0.68rem;
   }
 
   .sidebar .nav-item {
+    min-height: 48px;
+    padding-top: 0.65rem;
+    padding-bottom: 0.65rem;
+    font-size: 0.88rem;
+  }
+
+  .sidebar__footer {
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  .privacy-btn,
+  .tour-btn,
+  .logout-btn {
     min-height: 44px;
-    padding-top: 0.6rem;
-    padding-bottom: 0.6rem;
   }
 }
 

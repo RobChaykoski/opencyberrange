@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "labs": 312,
+  "labs": 317,
   "tracks": 20,
-  "workbooks": 301,
-  "competencyContracts": 312,
+  "workbooks": 306,
+  "competencyContracts": 317,
   "competencyContractStatus": {
-    "baseline_derived": 82,
+    "baseline_derived": 87,
     "reviewed": 230
   },
   "competencyDomains": 16,
@@ -16,22 +16,22 @@
     "CWE": 36,
     "IEC_62443": 6,
     "MITRE_ATLAS": 11,
-    "MITRE_ATTACK": 114,
-    "NICE": 244,
+    "MITRE_ATTACK": 116,
+    "NICE": 246,
     "NIST_800_82": 6,
     "NIST_AI_RMF": 5,
     "NIST_CSF": 100,
     "NIST_SSDF": 4,
-    "OWASP_ASVS": 41,
+    "OWASP_ASVS": 44,
     "OWASP_LLM": 14,
-    "OWASP_TOP10": 43
+    "OWASP_TOP10": 46
   },
   "achievements": 49,
-  "badges": 102,
+  "badges": 103,
   "quizPathways": 11,
   "quizQuestions": 188,
   "rubrics": 5,
-  "niceTerms": 348,
+  "niceTerms": 351,
   "controls": 10,
   "controlLabMappings": 30,
   "controlUsage": {
@@ -47,19 +47,19 @@
     "SMALLBIZ-10": 4
   },
   "evidencePolicy": {
-    "notebook_required": 140,
+    "notebook_required": 145,
     "reviewed_opt_out": 172
   },
   "flagPosture": {
-    "session_rotated": 220,
+    "session_rotated": 225,
     "static": 74,
     "static_fallback": 18
   },
   "difficulty": {
-    "advanced": 43,
-    "beginner": 112,
+    "advanced": 45,
+    "beginner": 113,
     "expert": 1,
-    "intermediate": 156
+    "intermediate": 158
   },
   "category": {
     "ai": 15,
@@ -76,15 +76,15 @@
     "osint": 10,
     "ot": 6,
     "post-exploitation": 11,
-    "privilege-escalation": 8,
+    "privilege-escalation": 10,
     "reconnaissance": 14,
     "space": 10,
-    "web": 45
+    "web": 48
   },
   "dataDictionaryFields": 587,
   "dataDictionaryTables": 128,
-  "relations": 8489,
-  "policyContextResources": 1468,
+  "relations": 8612,
+  "policyContextResources": 1488,
   "byTrack": [
     {
       "slug": "ai",
@@ -305,25 +305,25 @@
     {
       "slug": "web",
       "displayName": "Web",
-      "labs": 41,
-      "workbookMappedLabs": 41,
+      "labs": 44,
+      "workbookMappedLabs": 44,
       "contractsReviewed": 31,
-      "contractsPending": 10,
-      "notebookRequired": 15,
+      "contractsPending": 13,
+      "notebookRequired": 18,
       "reviewedOptOut": 26,
-      "sessionRotated": 31,
+      "sessionRotated": 34,
       "effectiveStatic": 10
     },
     {
       "slug": "windows",
       "displayName": "Windows",
-      "labs": 65,
-      "workbookMappedLabs": 63,
+      "labs": 67,
+      "workbookMappedLabs": 65,
       "contractsReviewed": 65,
-      "contractsPending": 0,
-      "notebookRequired": 1,
+      "contractsPending": 2,
+      "notebookRequired": 3,
       "reviewedOptOut": 64,
-      "sessionRotated": 38,
+      "sessionRotated": 40,
       "effectiveStatic": 27
     }
   ]

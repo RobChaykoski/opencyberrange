@@ -721,16 +721,16 @@
             >
               <div class="desktop-fallback">
                 <template v-if="isRangeBoxActive && isMobile">
-                  <h3 class="section-title">Desktop is built for a larger screen</h3>
+                  <h3 class="section-title">RangeBox on your phone</h3>
                   <p>
-                    The interactive desktop needs a laptop or desktop with a keyboard and
-                    mouse. You can still open it full-screen, or use the Exercise tab.
+                    Open the full-screen phone workspace with touch-sized controls and a
+                    docked flag form. Turn your phone sideways for a wider desktop view.
                   </p>
                   <router-link
                     :to="{ path: '/rangebox', query: { session: rangeboxSessionId, mobile: 'true' } }"
                     class="btn btn--primary btn--sm"
                   >
-                    Open the desktop
+                    Open phone workspace
                   </router-link>
                 </template>
                 <template v-else-if="activeLab.session">
@@ -4807,7 +4807,30 @@ watch(timeRemaining, (val) => {
   .active-lab-panel.active-lab-panel--workspace {
     top: 56px;
     height: calc(100vh - 56px);
-  height: calc(100dvh - 56px);
+    height: calc(100dvh - 56px);
+  }
+
+  .workspace-tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .workspace-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .workspace-tabs__tab,
+  .workspace-tabs__notebook-link {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0.5rem 0.8rem;
+    white-space: nowrap;
+  }
+
+  .active-lab-panel__header {
+    padding: 0.55rem 0.75rem;
   }
 }
 

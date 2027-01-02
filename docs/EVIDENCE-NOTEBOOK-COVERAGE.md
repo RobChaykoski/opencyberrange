@@ -11,8 +11,8 @@ Register reviewed: **2026-12-23**.
 
 ## Summary
 
-- Labs total: **312**
-- Opt-in (evidence notebook required): **140**
+- Labs total: **317**
+- Opt-in (evidence notebook required): **145**
 - Reviewed opt-out: **172**
 - Unclassified: **0**
 
@@ -36,8 +36,8 @@ Register reviewed: **2026-12-23**.
 | Software Security | 6 | 0 | 6 |
 | Space | 8 | 0 | 8 |
 | Vulnerability Management | 8 | 0 | 8 |
-| Web | 15 | 26 | 41 |
-| Windows | 1 | 64 | 65 |
+| Web | 18 | 26 | 44 |
+| Windows | 3 | 64 | 67 |
 
 ## Opt-in labs
 
@@ -179,10 +179,15 @@ Register reviewed: **2026-12-23**.
 | `web-12-7-ssrf-outbound-fetch-design` | Web | API7 — SSRF and Outbound Fetch Design |
 | `web-12-8-api-misconfiguration-review` | Web | API8 — API Misconfiguration Review |
 | `web-12-9-api-inventory-and-deprecation` | Web | API9 — API Inventory and Deprecation |
+| `web-13-1-bunkerweb-edge-baseline-tuning` | Web | BunkerWeb Edge: Baseline and Log Triage |
+| `web-13-2-bunkerweb-crs-tuning-exceptions` | Web | BunkerWeb Edge: CRS Tuning and Exceptions |
+| `web-13-3-bunkerweb-edge-incident-triage` | Web | BunkerWeb Edge: Incident Triage and Cutover Review |
 | `web-2-1-http-status-trust` | Web | Trailline - Status Code Trust |
 | `web-3-4-postgres-injection-to-rce` | Web | Tracking Portal SQL Injection to Database RCE |
 | `web-3-5-webshell-upload-filter-bypass` | Web | KYC Upload Filter Bypass to Web Shell |
 | `windows-11-10-host-evasion-detection` | Windows | Host Evasion and Credential Theft Telemetry Triage |
+| `windows-11-11-ad-trust-sidhistory` | Windows | Active Directory: Trust Boundaries and SIDHistory Abuse |
+| `windows-11-12-ad-gpo-persistence` | Windows | Active Directory: GPO Abuse and SYSVOL Credential Exposure |
 
 ## Opt-out register by reason
 

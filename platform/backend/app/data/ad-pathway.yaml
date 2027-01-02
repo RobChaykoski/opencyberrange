@@ -66,12 +66,13 @@ modules:
 - id: AD-02
   title: Domain Enumeration and Attack-Path Mapping
   difficulty: beginner
-  estimated_minutes: 90
+  estimated_minutes: 180
   prerequisites:
   - AD-01
   datasets: []
   existing_labs:
   - windows-11-1-ad-domain-enumeration
+  - windows-11-11-ad-trust-sidhistory
   planned_labs: []
   competencies:
   - id: WIN-022
@@ -309,12 +310,13 @@ modules:
 - id: AD-09
   title: GPO, LAPS, and Tiered Administration Defence
   difficulty: intermediate
-  estimated_minutes: 90
+  estimated_minutes: 200
   prerequisites:
   - AD-05
   datasets: []
   existing_labs:
   - windows-11-8-gpo-laps-defence
+  - windows-11-12-ad-gpo-persistence
   planned_labs: []
   competencies:
   - id: WIN-011
@@ -336,6 +338,7 @@ modules:
   outcomes:
   - Review GPO links, delegation, and local administrator exposure.
   - Explain LAPS, gMSA, and tiered administration as compensating controls.
+  - Identify GPO write permissions and SYSVOL GPP credential exposure and write the remediation.
   - Identify one policy change that would break a path found earlier.
   - Write a verification step for the policy change.
   safety: Read-only GPO review unless the synthetic lab explicitly authorises a change.

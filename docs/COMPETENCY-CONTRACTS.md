@@ -20,9 +20,9 @@ history. Those signals are prohibited for every lab.
 
 ## Coverage
 
-- Labs: **312**
+- Labs: **317**
 - Reviewed: **230**
-- Baseline derived, awaiting review: **82**
+- Baseline derived, awaiting review: **87**
 
 ## Highest-use reviewed labs
 

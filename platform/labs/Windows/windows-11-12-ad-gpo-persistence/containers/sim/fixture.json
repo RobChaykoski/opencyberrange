@@ -1,0 +1,92 @@
+{
+  "lab_id": "windows-11-12-ad-gpo-persistence",
+  "title": "Active Directory: GPO Abuse and SYSVOL Credential Exposure",
+  "scenario": "Trailline's security team is reviewing Group Policy after a suspicious workstation configuration change. The synthetic snapshot contains GPO permissions, policy change events, and a SYSVOL excerpts bundle.",
+  "objective": "Identify which GPO was abused for persistence, find the exposed Group Policy Preferences cpassword, and recommend the cleanup and detection changes.",
+  "environment": "AD GPO case simulator at sim:8080 (/api/ad/gpos, /api/ad/sysvol, /api/ad/events, /api/evidence).",
+  "tasks": "(1) Review GPO permissions and links to find write access held by a non-tier-0 group; (2) Inspect SYSVOL excerpts for exposed cpassword material; (3) Correlate GPO change events with the SYSVOL and scheduled-task evidence; (4) Record the SYSVOL exposure marker as the evidence token and write the remediation finding.",
+  "report_questions": [
+    "Which GPO was modified, by which principal, and through what permission?",
+    "Where is the cpassword exposure in SYSVOL, and what could an attacker do with it?",
+    "Which event would you alert on to catch this persistence step earlier?",
+    "What does the evidence not prove about whether the persistence ran on a host?"
+  ],
+  "defensive_takeaway": "Limit who can edit and link GPOs, remove cpassword material from SYSVOL and rotate affected passwords, prefer LAPS and managed service accounts, and alert on GPO object changes and new scheduled tasks.",
+  "proof": "cpassword",
+  "records": [
+    {
+      "id": "gpo-01",
+      "marker": "cpassword",
+      "observation": "GPO Workstation Baseline grants Write to Helpdesk Technicians; a scheduled-task policy was modified outside the change window.",
+      "source": "gpo-permission-snapshot"
+    },
+    {
+      "id": "sysvol-01",
+      "marker": "cpassword",
+      "observation": "SYSVOL Policies/{GUID}/Machine/Preferences/Groups/Groups.xml contains a Group Policy Preferences cpassword value.",
+      "source": "sysvol-excerpt"
+    },
+    {
+      "id": "evt-01",
+      "marker": "cpassword",
+      "observation": "Event 5136 changed the gPCMachineExtensionNames attribute on the Workstation Baseline GPO; event 4688 shows a startup script launching from SYSVOL.",
+      "source": "directory-security-log"
+    }
+  ],
+  "endpoints": {
+    "/api/ad/gpos": [
+      {
+        "marker": "cpassword",
+        "display_name": "Workstation Baseline",
+        "guid": "{2B7F5D3C-6D7A-4A31-9F19-7E2C1A8B4D01}",
+        "linked_to": "OU=Workstations,DC=lab,DC=example,DC=org",
+        "permissions": [
+          {"principal": "Domain Admins", "rights": ["Read", "Write", "Link"]},
+          {"principal": "Helpdesk Technicians", "rights": ["Read", "Write"]}
+        ],
+        "last_modified": "2026-12-29T23:41:12Z",
+        "modified_by": "LAB\\helpdesk-svc",
+        "policy_setting": "Computer Configuration > Preferences > Control Panel Settings > Scheduled Tasks",
+        "note": "Helpdesk group holds Write on a GPO linked to all workstations; unusual modification time outside change control."
+      }
+    ],
+    "/api/ad/sysvol": {
+      "marker": "cpassword",
+      "files": [
+        {
+          "path": "\\\\lab.example\\SYSVOL\\lab.example\\Policies\\{2B7F5D3C-6D7A-4A31-9F19-7E2C1A8B4D01}\\Machine\\Preferences\\Groups\\Groups.xml",
+          "modified": "2024-08-11T03:22:00Z",
+          "excerpt": "<Groups><User name=\"svc-backup\"><Properties action=\"Update\" cpassword=\"SYNTHETIC-NOT-A-REAL-SECRET\" newName=\"\" description=\"Synthetic training value cpassword\"/></User></Groups>",
+          "marker": "cpassword",
+          "note": "Group Policy Preferences cpassword material remains in SYSVOL even though the password is synthetic for this lab."
+        }
+      ]
+    },
+    "/api/ad/events": [
+      {
+        "marker": "cpassword",
+        "event_id": 5136,
+        "time": "2026-12-29T23:41:12Z",
+        "actor": "LAB\\helpdesk-svc",
+        "target": "CN={2B7F5D3C-6D7A-4A31-9F19-7E2C1A8B4D01},CN=Policies,CN=System,DC=lab,DC=example,DC=org",
+        "attribute": "gPCMachineExtensionNames",
+        "detail": "GPO object changed to add preference extension names for a scheduled task."
+      },
+      {
+        "marker": "cpassword",
+        "event_id": 4688,
+        "time": "2026-12-30T00:03:51Z",
+        "actor": "LAB\\WS-014$",
+        "detail": "New process created from a SYSVOL startup script path during boot; policy refresh occurred after the GPO change."
+      },
+      {
+        "marker": "cpassword",
+        "event_id": 4662,
+        "time": "2026-12-29T23:39:02Z",
+        "actor": "LAB\\helpdesk-svc",
+        "detail": "Directory object access consistent with editing GPO attributes."
+      }
+    ],
+    "/api/ad/remediation-note": "# GPO review\n\nRemove Helpdesk Technicians' Write right on Workstation Baseline and keep GPO edit/link rights in the tier-0 administration model. Delete the legacy Groups.xml cpassword file from SYSVOL and rotate the affected account password; the cpassword value is reversible. Prefer LAPS for local administrator passwords and gMSA for service accounts. Alert on 5136/5137 changes to Group Policy Container objects, on new startup scripts, and on scheduled-task creation outside approved change windows. Evidence shows policy modification and exposed preferences; host execution and credential reuse require endpoint telemetry to confirm."
+  }
+}

@@ -13497,6 +13497,177 @@ labs:
     usage_source: null
     review_status: baseline_derived
     reviewed_at: null
+  web-13-1-bunkerweb-edge-baseline-tuning:
+    lab_id: web-13-1-bunkerweb-edge-baseline-tuning
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 60
+    prerequisites:
+    - web-11-1-api-inventory
+    workbook: wiki/range/webpt/CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning/
+    competency_ids:
+    - id: WEB-019
+      weight: 0.4
+    - id: WEB-009
+      weight: 0.3
+    - id: PROF-001
+      weight: 0.2
+    - id: PROF-004
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-13-1-bunkerweb-edge-baseline-tuning.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write a tuning note that states the current rule-engine mode, one normal workflow, and one false-positive risk.
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-13-2-bunkerweb-crs-tuning-exceptions:
+    lab_id: web-13-2-bunkerweb-crs-tuning-exceptions
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    prerequisites:
+    - web-13-1-bunkerweb-edge-baseline-tuning
+    workbook: wiki/range/webpt/CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/
+    competency_ids:
+    - id: WEB-009
+      weight: 0.4
+    - id: WEB-012
+      weight: 0.3
+    - id: APP-004
+      weight: 0.2
+    - id: PROF-003
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-13-2-bunkerweb-crs-tuning-exceptions.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write a tuning record naming the false-positive transaction, the narrow exclusion scope, and the verification step.
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  web-13-3-bunkerweb-edge-incident-triage:
+    lab_id: web-13-3-bunkerweb-edge-incident-triage
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    prerequisites:
+    - web-13-2-bunkerweb-crs-tuning-exceptions
+    workbook: wiki/range/webpt/CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage/
+    competency_ids:
+    - id: SOC-001
+      weight: 0.4
+    - id: IR-002
+      weight: 0.3
+    - id: WEB-019
+      weight: 0.2
+    - id: PROF-010
+      weight: 0.1
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/web-13-3-bunkerweb-edge-incident-triage.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an incident note that identifies the false-positive transaction, the true-positive attack block, and the recommended change.
+    test_steps: 4
+    flag_required: true
+    content_version: 0.1.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   web-2-1-basic-sql-injection-get:
     lab_id: web-2-1-basic-sql-injection-get
     track: Web
@@ -14626,6 +14797,116 @@ labs:
     usage_source: null
     review_status: reviewed
     reviewed_at: '2026-12-24'
+  windows-11-11-ad-trust-sidhistory:
+    lab_id: windows-11-11-ad-trust-sidhistory
+    track: Windows
+    difficulty: advanced
+    expected_duration_minutes: 120
+    prerequisites:
+    - windows-11-1-ad-domain-enumeration
+    workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory/
+    competency_ids:
+    - id: LIN-020
+      weight: 0.4
+    - id: WIN-012
+      weight: 0.35
+    - id: WIN-021
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/windows-11-11-ad-trust-sidhistory.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that names the trust, the injected SIDHistory account, and the mitigation.
+    test_steps: 4
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
+  windows-11-12-ad-gpo-persistence:
+    lab_id: windows-11-12-ad-gpo-persistence
+    track: Windows
+    difficulty: advanced
+    expected_duration_minutes: 110
+    prerequisites:
+    - windows-11-8-gpo-laps-defence
+    workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/12_AD_GPO_Persistence/
+    competency_ids:
+    - id: LIN-020
+      weight: 0.4
+    - id: WIN-012
+      weight: 0.35
+    - id: WIN-021
+      weight: 0.25
+    evidence:
+    - type: flag
+      weight: 0.35
+      source: lab.flag
+      validation: exact_match
+    - type: validation_step
+      weight: 0.35
+      source: platform/tester/manifests/windows-11-12-ad-gpo-persistence.yaml
+      validation: all_steps_pass
+    - type: analyst_answer
+      weight: 0.2
+      source: workbook.analysis_questions
+      validation: rubric
+    - type: artifact
+      weight: 0.1
+      source: submitted_artifact
+      validation: rubric
+    prohibited_collection:
+    - keystrokes
+    - mouse_movement
+    - exhaustive_terminal_history
+    assessment_reliability:
+      level: medium
+      score: 0.65
+      evidence_completeness: medium
+      determinism: deterministic
+      independent_validation: pending
+      rationale: Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed.
+    assessment_criteria:
+    - Submit the correct flag.
+    - Pass every automated test step in the lab manifest.
+    - Write an analyst finding that names the abused GPO, the SYSVOL exposure, and the remediation.
+    test_steps: 4
+    flag_required: true
+    content_version: 1.0.0
+    usage_rank: null
+    usage_completions: null
+    usage_source: null
+    review_status: baseline_derived
+    reviewed_at: null
   windows-11-2-kerberoasting:
     lab_id: windows-11-2-kerberoasting
     track: Windows

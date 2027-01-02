@@ -1,0 +1,127 @@
+{
+  "lab_id": "web-13-3-bunkerweb-edge-incident-triage",
+  "title": "BunkerWeb Edge: Incident Triage and Cutover Review",
+  "scenario": "The range owner enabled blocking mode on the BunkerWeb edge after a short baseline. During the next class a learner submission is rejected and the alert queue fills with WAF blocks.",
+  "objective": "Review the incident bundle and change log, identify the learner-impacting false positive and the genuine attack that was blocked, and recommend the narrow next step.",
+  "environment": "BunkerWeb WAF case simulator at sim:8080 (/api/bunkerweb/incidents/latest, /api/bunkerweb/audit-log, /api/evidence).",
+  "tasks": "(1) Read the incident summary and change log; (2) Classify TX-203, TX-204, and TX-205; (3) Identify the false-positive transaction that blocked a learner and the true-positive attack that should stay blocked; (4) Record the false-positive transaction ID as the evidence marker and write the incident note with verification and follow-up monitoring.",
+  "report_questions": [
+    "Which transaction is the learner-impacting false positive, and what evidence links it to the recent change?",
+    "Which event is a true positive that should stay blocked?",
+    "Why is a narrow exception preferable to disabling the WAF or rolling back the whole policy?",
+    "What monitoring would you add after the change?"
+  ],
+  "defensive_takeaway": "Correlate WAF blocks with change records, keep genuine attack rules enforced, and fix a scoped false positive with a narrow exception rather than a blanket rollback or rule-engine shutdown.",
+  "proof": "TX-205",
+  "records": [
+    {
+      "id": "inc-77",
+      "marker": "TX-205",
+      "observation": "Block mode was enabled by change CR-42 at 09:10 UTC. At 09:18 UTC a learner submission was rejected with 403 by CRS 942430.",
+      "source": "bunkerweb-incident-summary"
+    },
+    {
+      "id": "tx-204",
+      "marker": "TX-205",
+      "observation": "True positive: SQL injection probe on /search matched CRS 942100 and was blocked at 09:16 UTC.",
+      "source": "modsecurity-audit-log"
+    },
+    {
+      "id": "tx-205",
+      "marker": "TX-205",
+      "observation": "False positive: POST /api/labs/submission from learner 10.20.30.41 blocked by 942430 because the answer quoted SQL as part of an analyst finding.",
+      "source": "modsecurity-audit-log"
+    }
+  ],
+  "endpoints": {
+    "/api/bunkerweb/incidents/latest": {
+      "marker": "TX-205",
+      "incident_id": "INC-77",
+      "window": "2027-01-01T09:10:00Z/2027-01-01T09:25:00Z",
+      "summary": "Blocking mode enabled by change CR-42; one learner submission rejected; one SQL injection probe blocked; scanner noise increased.",
+      "change_ref": "CR-42",
+      "events": [
+        {
+          "transaction_id": "TX-203",
+          "time": "2027-01-01T09:12:04Z",
+          "client": "10.20.30.99",
+          "route": "GET /login",
+          "rule_id": "913100",
+          "outcome": "blocked",
+          "classification_hint": "scanner_noise",
+          "note": "Automated scanner user agent; no learner impact."
+        },
+        {
+          "transaction_id": "TX-204",
+          "time": "2027-01-01T09:16:22Z",
+          "client": "10.20.30.77",
+          "route": "GET /search?q=1%27%20OR%20%271%27%3D%271",
+          "rule_id": "942100",
+          "outcome": "blocked",
+          "classification_hint": "true_positive_attack",
+          "note": "SQL injection probe; enforcement should stay."
+        },
+        {
+          "transaction_id": "TX-205",
+          "time": "2027-01-01T09:18:40Z",
+          "client": "10.20.30.41",
+          "route": "POST /api/labs/submission",
+          "rule_id": "942430",
+          "outcome": "blocked",
+          "classification_hint": "learner_impacting_false_positive",
+          "note": "Learner answer quotes SQL injection examples in a remediation finding."
+        }
+      ],
+      "recommended_action_hint": "Keep block mode, add a narrow exception for 942430 on ARGS:json.answer on the submission route, then verify both the learner flow and the /search probe."
+    },
+    "/api/bunkerweb/audit-log": [
+      {
+        "marker": "TX-205",
+        "time": "2027-01-01T09:10:00Z",
+        "change": "CR-42",
+        "actor": "range-owner",
+        "detail": "Switched SECURITY_MODE from detect to block and MODSECURITY_SEC_RULE_ENGINE from DetectionOnly to On after a 30-minute baseline."
+      },
+      {
+        "marker": "TX-205",
+        "time": "2027-01-01T09:12:00Z",
+        "change": "CR-42",
+        "actor": "bw-scheduler",
+        "detail": "Configuration pushed; CRS v4 loaded; allowed methods include GET, POST, PUT, PATCH, DELETE, OPTIONS, HEAD, QUERY."
+      },
+      {
+        "marker": "TX-205",
+        "time": "2027-01-01T09:20:00Z",
+        "change": "INC-77",
+        "actor": "on-call",
+        "detail": "Learner reported 403 on submission; incident bundle opened for triage."
+      }
+    ],
+    "/api/bunkerweb/cutover-plan": {
+      "marker": "TX-205",
+      "options": [
+        {
+          "option": "A",
+          "action": "Rollback to detect-only mode",
+          "risk": "drops enforcement for the true-positive SQL injection probe until re-tuned"
+        },
+        {
+          "option": "B",
+          "action": "Disable ModSecurity rule engine",
+          "risk": "removes all CRS enforcement and is not proportionate to one scoped false positive"
+        },
+        {
+          "option": "C",
+          "action": "Add a narrow exception for rule 942430 on ARGS:json.answer only and retest TX-205 and TX-204",
+          "risk": "low; keeps enforcement on the search route and all other fields"
+        }
+      ],
+      "verification": [
+        "Submission with answer text containing SQL examples returns 200.",
+        "SQL injection probe on /search is still blocked by 942100.",
+        "Scanner host header test is still blocked by 920350 or 913100 as applicable.",
+        "Record the exception ticket, owner, and review date."
+      ]
+    }
+  }
+}

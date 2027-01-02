@@ -308,6 +308,7 @@ COVERED_DIRS = [
     "platform/backend/app",
     "platform/backend/alembic",
     "platform/frontend/src",
+    "deploy/bunkerweb",
 ]
 COVERED_DIR_EXCLUDE_DIRS = {
     "__pycache__",

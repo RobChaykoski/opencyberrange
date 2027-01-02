@@ -12829,6 +12829,178 @@ labs:
         reviewed.
     review_status: baseline_derived
     reviewed_at: null
+  web-13-1-bunkerweb-edge-baseline-tuning:
+    track: Web
+    difficulty: beginner
+    expected_duration_minutes: 60
+    workbook: wiki/range/webpt/CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning/
+    skills_earned:
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.4
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.3
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.4
+      category: Web Vulnerabilities
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.3
+      category: Web Security
+    - id: PROF-001
+      name: Technical Documentation
+      weight: 0.2
+      category: Professional Practice
+    - id: PROF-004
+      name: Critical Thinking
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-13-2-bunkerweb-crs-tuning-exceptions:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 75
+    workbook: wiki/range/webpt/CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/
+    skills_earned:
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.4
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.3
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.2
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+    competencies_proven:
+    - id: WEB-009
+      name: Input Validation
+      weight: 0.4
+      category: Web Security
+    - id: WEB-012
+      name: API Security Fundamentals
+      weight: 0.3
+      category: Web Security
+    - id: APP-004
+      name: API Resource and Rate Limits
+      weight: 0.2
+      category: API Security
+    - id: PROF-003
+      name: Risk Assessment
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: APPSEC
+      label: Modern Application Security
+    - id: PROF
+      label: Professional Skills
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  web-13-3-bunkerweb-edge-incident-triage:
+    track: Web
+    difficulty: intermediate
+    expected_duration_minutes: 90
+    workbook: wiki/range/webpt/CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage/
+    skills_earned:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.3
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.2
+    - id: PROF-010
+      name: Report Writing
+      weight: 0.1
+    competencies_proven:
+    - id: SOC-001
+      name: Alert Triage
+      weight: 0.4
+      category: SOC Operations
+    - id: IR-002
+      name: Triage Techniques
+      weight: 0.3
+      category: Response Process
+    - id: WEB-019
+      name: OWASP Top 10 Mapping
+      weight: 0.2
+      category: Web Vulnerabilities
+    - id: PROF-010
+      name: Report Writing
+      weight: 0.1
+      category: Professional Practice
+    knowledge_domains:
+    - id: IR
+      label: Incident Response
+    - id: PROF
+      label: Professional Skills
+    - id: SOC
+      label: SIEM and SOC Operations
+    - id: WEB
+      label: Web Technologies
+    practice_axes:
+    - Web and API
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   web-2-1-basic-sql-injection-get:
     track: Web
     difficulty: beginner
@@ -13870,6 +14042,103 @@ labs:
         reviewed.
     review_status: reviewed
     reviewed_at: '2026-12-24'
+  windows-11-11-ad-trust-sidhistory:
+    track: Windows
+    difficulty: advanced
+    expected_duration_minutes: 120
+    workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory/
+    skills_earned:
+    - id: LIN-020
+      name: Sudo Configuration
+      weight: 0.4
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.35
+    - id: WIN-021
+      name: Persistence Detection
+      weight: 0.25
+    competencies_proven:
+    - id: LIN-020
+      name: Sudo Configuration
+      weight: 0.4
+      category: Linux Security
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.35
+      category: Active Directory
+    - id: WIN-021
+      name: Persistence Detection
+      weight: 0.25
+      category: Windows Security
+    knowledge_domains:
+    - id: LIN
+      label: Linux
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
+  windows-11-12-ad-gpo-persistence:
+    track: Windows
+    difficulty: advanced
+    expected_duration_minutes: 110
+    workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/12_AD_GPO_Persistence/
+    skills_earned:
+    - id: LIN-020
+      name: Sudo Configuration
+      weight: 0.4
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.35
+    - id: WIN-021
+      name: Persistence Detection
+      weight: 0.25
+    competencies_proven:
+    - id: LIN-020
+      name: Sudo Configuration
+      weight: 0.4
+      category: Linux Security
+    - id: WIN-012
+      name: Authentication Concepts
+      weight: 0.35
+      category: Active Directory
+    - id: WIN-021
+      name: Persistence Detection
+      weight: 0.25
+      category: Windows Security
+    knowledge_domains:
+    - id: LIN
+      label: Linux
+    - id: WIN
+      label: Windows
+    practice_axes:
+    - Identity and access
+    - Incident and forensics
+    evidence_artifacts:
+    - flag
+    - automated validation
+    - analyst finding
+    - submitted artifact
+    confidence:
+      score: 0.65
+      level: medium
+      basis: Baseline contract derived from the reviewed competency mapping. The evidence types and weights
+        are explicit; live harness evidence and analyst-answer moderation are required before marking
+        reviewed.
+    review_status: baseline_derived
+    reviewed_at: null
   windows-11-2-kerberoasting:
     track: Windows
     difficulty: intermediate

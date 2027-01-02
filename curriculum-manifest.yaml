@@ -124,8 +124,8 @@ tracks:
         display_name: "Active Directory Attack Pathway"
         difficulty: "intermediate"
         prerequisites: [WIN10]
-        exercises: 10
-        estimated_minutes: 1025
+        exercises: 12
+        estimated_minutes: 1255
         recommended_next: LIN01
         status: published
         intro: CH_WIN11_AD_Pathway/00_Introduction.md
@@ -534,6 +534,35 @@ tracks:
         estimated_minutes: 75
         status: published
         intro: CH_API10_API10_Unsafe_Upstream_Consumption/00_Introduction.md
+      - id: WAF01
+        directory: CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning
+        display_name: "WAF1 BunkerWeb Edge Baseline and Log Triage"
+        difficulty: beginner
+        prerequisites: [WEB11]
+        exercises: 1
+        estimated_minutes: 60
+        recommended_next: WAF02
+        status: published
+        intro: CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/00_Introduction.md
+      - id: WAF02
+        directory: CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions
+        display_name: "WAF2 BunkerWeb CRS Tuning and Exceptions"
+        difficulty: intermediate
+        prerequisites: [WAF01]
+        exercises: 1
+        estimated_minutes: 75
+        recommended_next: WAF03
+        status: published
+        intro: CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/00_Introduction.md
+      - id: WAF03
+        directory: CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage
+        display_name: "WAF3 BunkerWeb Edge Incident Triage and Cutover Review"
+        difficulty: intermediate
+        prerequisites: [WAF02]
+        exercises: 1
+        estimated_minutes: 90
+        status: published
+        intro: CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/00_Introduction.md
   - id: malware
     pathway_order: 5
     display_name: "Malware Analysis"

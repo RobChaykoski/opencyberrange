@@ -1,0 +1,118 @@
+title: "BunkerWeb Edge: Incident Triage and Cutover Review"
+category: web
+difficulty: intermediate
+estimated_time: 90
+prerequisites:
+  - web-13-2-bunkerweb-crs-tuning-exceptions
+# By completion students will be able to:
+learning_outcomes:
+  - Triage WAF block events against a recent configuration change
+  - Separate scanner noise, a true attack block, and a learner-impacting false positive
+  - Decide between rollback, a narrow exception, and continued enforcement
+  - Write an incident note with evidence, decision, and follow-up verification
+mapped_skills:
+  - web_api
+  - incident_forensics
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Write an incident note that identifies the false-positive transaction, the true-positive attack block, and the recommended change.
+analyst_finding_required: true
+learning_concepts:
+  - WAF incident triage
+  - BunkerWeb
+  - ModSecurity audit log
+  - change correlation
+  - rollback versus exception
+competency_tags:
+  - web.waf_incident
+  - web.alert_triage
+  - web.change_review
+  - web.api
+defensive_skills:
+  - correlate_waf_blocks_with_recent_change_records
+  - avoid_full_rollback_for_one_scoped_false_positive
+  - keep_true_attack_rules_enforced
+  - verify_after_waf_rule_changes
+evidence_required:
+  - flag
+  - timeline
+  - triage_note
+  - analyst_report
+report_questions:
+  - Which transaction is the learner-impacting false positive, and what evidence links it to the recent change?
+  - Which event is a true positive that should stay blocked?
+  - Why is a narrow exception preferable to disabling the WAF or rolling back the whole policy?
+  - What monitoring would you add after the change?
+mitre_attack:
+  - tactic: Initial Access
+    technique: T1190
+    technique_name: Exploit Public-Facing Application
+    detection: Correlate WAF block events with change records and keep CRS enforcement for the real SQL injection probe while excluding only the false-positive field.
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2027-01-01'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{w4f_3dg3_1nc1d3n7}
+description: "Triage a BunkerWeb edge incident after a change promoted blocking mode, separate a false positive, scanner noise, and a real attack block, and write the cutover decision."
+visibility: public
+week: 13
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+  - curl
+  - python3
+scenario: "The range owner enabled blocking mode on the BunkerWeb edge after a short baseline. During the next class a learner submission is rejected and the alert queue fills with WAF blocks. Review the incident bundle and change log, identify the learner-impacting false positive and the genuine attack that was blocked, and recommend the narrow next step."
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape."
+defensive_takeaways: "Correlate WAF blocks with change records, keep genuine attack rules enforced, and fix a scoped false positive with a narrow exception rather than a blanket rollback or rule-engine shutdown."
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2027-01-01'
+hostnames:
+- ip_offset: '63'
+  hostname: sim
+  description: Synthetic offline WAF case simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: WAF case simulator
+    type: server
+    ip_offset: '63'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Start with the incident summary and the change log; note when blocking mode was enabled.
+  unlock_after_minutes: 5
+- text: '`TX-205` is a learner answer rejected by 942430; compare it with `TX-204` on the search route.'
+  unlock_after_minutes: 25
+- text: The recommended next step is a narrow exception, not turning the rule engine off.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='web-13-3-bunkerweb-edge-incident-triage' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Incident bundle includes the learner-impacting false positive
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/bunkerweb/incidents/latest',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if 'TX-205' in d and '942430' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'TX-205'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=TX-205',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20
+workbook: wiki/range/webpt/CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage/

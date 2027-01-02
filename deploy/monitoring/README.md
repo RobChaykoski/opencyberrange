@@ -16,6 +16,11 @@ Compose project so a platform outage does not take the dashboard with it.
 - Push-based backup and local-monitor heartbeats.
 - Prometheus scrape targets.
 
+Probe a direct `200` route (`/api/version`, `/login`, a health endpoint) rather
+than an auth-redirected path such as `/wiki/`. With redirects followed, every
+scrape of `/wiki/` becomes two requests and two log lines per 30 seconds, which
+crowds out real errors in the platform access logs.
+
 The target files contain placeholder hosts only. Replace them with the
 institution's public service URLs, host addresses, and private management
 addresses. Do not use a wildcard.

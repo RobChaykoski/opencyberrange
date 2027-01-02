@@ -1212,6 +1212,24 @@ badges:
     - WEB-009
     - WEB-010
     - WEB-012
+  web:13:
+    track_slug: web
+    level_number: 13
+    labs:
+    - web-13-1-bunkerweb-edge-baseline-tuning
+    - web-13-2-bunkerweb-crs-tuning-exceptions
+    - web-13-3-bunkerweb-edge-incident-triage
+    competencies:
+    - APP-004
+    - IR-002
+    - PROF-001
+    - PROF-003
+    - PROF-004
+    - PROF-010
+    - SOC-001
+    - WEB-009
+    - WEB-012
+    - WEB-019
   windows:1:
     track_slug: windows
     level_number: 1
@@ -1384,6 +1402,8 @@ badges:
     labs:
     - windows-11-1-ad-domain-enumeration
     - windows-11-10-host-evasion-detection
+    - windows-11-11-ad-trust-sidhistory
+    - windows-11-12-ad-gpo-persistence
     - windows-11-2-kerberoasting
     - windows-11-3-asrep-spray
     - windows-11-4-acl-dacl-abuse

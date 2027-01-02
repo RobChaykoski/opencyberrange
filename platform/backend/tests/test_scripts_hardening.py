@@ -60,6 +60,19 @@ def test_lab_isolation_audit_has_no_unsudoed_rangebox_privilege_finding():
     assert "lab-target-management-endpoint" not in result.stdout
 
 
+def test_monitor_probes_login_instead_of_wiki_redirect():
+    text = (SCRIPTS / "monitor-deployment.sh").read_text(encoding="utf-8")
+    assert "https://127.0.0.1:8443/login" in text
+    assert "https://127.0.0.1:8443/wiki/" not in text
+
+
+def test_nginx_quiets_source_map_probes():
+    for name in ("nginx.conf", "nginx-ssl.conf"):
+        text = (ROOT / "platform" / "frontend" / name).read_text(encoding="utf-8")
+        assert "location ~* \\.map$ {" in text
+        assert "access_log off;" in text
+
+
 def test_lab_isolation_audit_flags_management_endpoint_in_declared_targets(tmp_path):
     import json
 

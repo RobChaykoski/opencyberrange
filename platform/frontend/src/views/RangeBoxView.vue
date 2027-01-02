@@ -1,14 +1,13 @@
 <template>
   <RangeBoxHome v-if="!ready" />
   <div v-else-if="isMobile && !mobileBypass" class="rangebox-mobile-gate">
-    <h1>RangeBox desktop</h1>
+    <h1>RangeBox on your phone</h1>
     <p>
-      The interactive desktop is built for a laptop or desktop with a keyboard
-      and mouse. On a phone the small screen and touch keyboard make lab work
-      unreliable.
+      Open the full-screen phone workspace with touch-sized controls and a
+      docked flag form. Turn your phone sideways for a wider desktop view.
     </p>
     <router-link :to="mobileViewerLink" class="rangebox-mobile-gate__primary" @click="rememberMobileBypass">
-      Open the full-screen desktop anyway
+      Open phone workspace
     </router-link>
     <router-link to="/exercises" class="rangebox-mobile-gate__secondary">
       Back to exercises
@@ -114,43 +113,50 @@ watch([sessionId, isStandalone, adminTargetUserId], loadLabContext, { immediate:
 .rangebox-mobile-gate {
   min-height: 100vh;
   min-height: 100dvh;
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: center;
   gap: 0.85rem;
   max-width: 560px;
   margin: 0 auto;
-  padding: 1.5rem;
+  padding: calc(1.5rem + env(safe-area-inset-top)) calc(1.25rem + env(safe-area-inset-right)) calc(1.5rem + env(safe-area-inset-bottom)) calc(1.25rem + env(safe-area-inset-left));
   background: var(--bg-primary);
   color: var(--text-secondary);
+  overflow-y: auto;
 }
 
 .rangebox-mobile-gate h1 {
   margin: 0;
   color: var(--text-primary);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
 .rangebox-mobile-gate p {
   margin: 0;
   line-height: 1.6;
+  font-size: 0.95rem;
 }
 
 .rangebox-mobile-gate__primary,
 .rangebox-mobile-gate__secondary {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
   font-weight: 600;
   text-decoration: none;
+  text-align: center;
 }
 
 .rangebox-mobile-gate__primary {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent, #fff);
 }
 
 .rangebox-mobile-gate__secondary {

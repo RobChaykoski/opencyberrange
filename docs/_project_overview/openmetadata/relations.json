@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "relationCount": 8489,
+  "relationCount": 8612,
   "relations": [
     {
       "from": "lab:ai-1-1-prompt-injection-basics",
@@ -2363,6 +2363,36 @@
       "type": "ALIGNED_TO_FRAMEWORK"
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "framework:OWASP_ASVS",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "framework:OWASP_TOP10",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "framework:OWASP_ASVS",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "framework:OWASP_TOP10",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "framework:OWASP_ASVS",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "framework:OWASP_TOP10",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "framework:CWE",
       "type": "ALIGNED_TO_FRAMEWORK"
@@ -2559,6 +2589,26 @@
     },
     {
       "from": "lab:windows-11-10-host-evasion-detection",
+      "to": "framework:NICE",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "framework:MITRE_ATTACK",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "framework:NICE",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "framework:MITRE_ATTACK",
+      "type": "ALIGNED_TO_FRAMEWORK"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
       "to": "framework:NICE",
       "type": "ALIGNED_TO_FRAMEWORK"
     },
@@ -4303,6 +4353,21 @@
       "type": "BELONGS_TO"
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "track:web",
+      "type": "BELONGS_TO"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "track:web",
+      "type": "BELONGS_TO"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "track:web",
+      "type": "BELONGS_TO"
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "track:web",
       "type": "BELONGS_TO"
@@ -4399,6 +4464,16 @@
     },
     {
       "from": "lab:windows-11-10-host-evasion-detection",
+      "to": "track:windows",
+      "type": "BELONGS_TO"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "track:windows",
+      "type": "BELONGS_TO"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
       "to": "track:windows",
       "type": "BELONGS_TO"
     },
@@ -12051,6 +12126,102 @@
       }
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "competency:PROF-001",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.2
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "competency:PROF-004",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.1
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "competency:WEB-009",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.3
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "competency:WEB-019",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "competency:APP-004",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.2
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "competency:PROF-003",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.1
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "competency:WEB-009",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "competency:WEB-012",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.3
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "competency:IR-002",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.3
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "competency:PROF-010",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.1
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "competency:SOC-001",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "competency:WEB-019",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.2
+      }
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "competency:WEB-007",
       "type": "COVERS_COMPETENCY",
@@ -12648,6 +12819,54 @@
       "type": "COVERS_COMPETENCY",
       "properties": {
         "weight": 0.1
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "competency:LIN-020",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "competency:WIN-012",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.35
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "competency:WIN-021",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.25
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "competency:LIN-020",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.4
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "competency:WIN-012",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.35
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "competency:WIN-021",
+      "type": "COVERS_COMPETENCY",
+      "properties": {
+        "weight": 0.25
       }
     },
     {
@@ -15696,6 +15915,21 @@
       "type": "HAS_ASSESSMENT_CONTRACT"
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "contract:web-13-1-bunkerweb-edge-baseline-tuning",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "contract:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "contract:web-13-3-bunkerweb-edge-incident-triage",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "contract:web-2-1-basic-sql-injection-get",
       "type": "HAS_ASSESSMENT_CONTRACT"
@@ -15793,6 +16027,16 @@
     {
       "from": "lab:windows-11-10-host-evasion-detection",
       "to": "contract:windows-11-10-host-evasion-detection",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "contract:windows-11-11-ad-trust-sidhistory",
+      "type": "HAS_ASSESSMENT_CONTRACT"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "contract:windows-11-12-ad-gpo-persistence",
       "type": "HAS_ASSESSMENT_CONTRACT"
     },
     {
@@ -17661,6 +17905,21 @@
       "type": "HAS_PREREQUISITE"
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "lab:web-11-1-api-inventory",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "lab:web-1-1-basic-directory-enumeration",
       "type": "HAS_PREREQUISITE"
@@ -17818,6 +18077,16 @@
     {
       "from": "lab:windows-11-10-host-evasion-detection",
       "to": "lab:windows-11-7-dcsync-tickets",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "lab:windows-11-1-ad-domain-enumeration",
+      "type": "HAS_PREREQUISITE"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "lab:windows-11-8-gpo-laps-defence",
       "type": "HAS_PREREQUISITE"
     },
     {
@@ -19491,6 +19760,21 @@
       "type": "HAS_TESTER_MANIFEST"
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "manifest:web-13-1-bunkerweb-edge-baseline-tuning",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "manifest:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "manifest:web-13-3-bunkerweb-edge-incident-triage",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "manifest:web-2-1-basic-sql-injection-get",
       "type": "HAS_TESTER_MANIFEST"
@@ -19588,6 +19872,16 @@
     {
       "from": "lab:windows-11-10-host-evasion-detection",
       "to": "manifest:windows-11-10-host-evasion-detection",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "manifest:windows-11-11-ad-trust-sidhistory",
+      "type": "HAS_TESTER_MANIFEST"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "manifest:windows-11-12-ad-gpo-persistence",
       "type": "HAS_TESTER_MANIFEST"
     },
     {
@@ -21687,6 +21981,30 @@
       }
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "workbook:web-13-1-bunkerweb-edge-baseline-tuning",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "WAF01"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "workbook:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "WAF02"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "workbook:web-13-3-bunkerweb-edge-incident-triage",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "WAF03"
+      }
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "workbook:web-2-1-basic-sql-injection-get",
       "type": "HAS_WORKBOOK",
@@ -21825,6 +22143,22 @@
     {
       "from": "lab:windows-11-10-host-evasion-detection",
       "to": "workbook:windows-11-10-host-evasion-detection",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "WIN11"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "workbook:windows-11-11-ad-trust-sidhistory",
+      "type": "HAS_WORKBOOK",
+      "properties": {
+        "chapterId": "WIN11"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "workbook:windows-11-12-ad-gpo-persistence",
       "type": "HAS_WORKBOOK",
       "properties": {
         "chapterId": "WIN11"
@@ -44575,6 +44909,214 @@
       }
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:DD-WRL-003",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:DD-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:K0783",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:K0844",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:K0969",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:PD-WRL-007",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:S0172",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:S0175",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "nice:T1319",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:DD-WRL-003",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:DD-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:K0639",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:K0674",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:PD-WRL-007",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:S0466",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "nice:T1319",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:DD-WRL-003",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:DD-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:K0755",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:K0783",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:K0844",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:PD-WRL-007",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:S0642",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:T1108",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:T1190",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "nice:T1319",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "nice:DD-WRL-003",
       "type": "MAPPED_TO_NICE",
@@ -46465,6 +47007,198 @@
     {
       "from": "lab:windows-11-10-host-evasion-detection",
       "to": "nice:T1250",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:IO-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:IO-WRL-006",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:K0742",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:K0746",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:K0747",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:PD-WRL-001",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:S0574",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:S0587",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:S0844",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:T0292",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:T0309",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "nice:T1548",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:IO-WRL-005",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:IO-WRL-006",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:K0685",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:K0746",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:K0747",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "knowledge"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:PD-WRL-001",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "workRole"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:S0448",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:S0449",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:S0484",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "skill"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:T1119",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:T1130",
+      "type": "MAPPED_TO_NICE",
+      "properties": {
+        "componentType": "task"
+      }
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
+      "to": "nice:T1177",
       "type": "MAPPED_TO_NICE",
       "properties": {
         "componentType": "task"
@@ -53019,6 +53753,21 @@
       "type": "PRIMARY_COMPETENCY"
     },
     {
+      "from": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "to": "learning-competency:web_api",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
+      "from": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "to": "learning-competency:web_api",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
+      "from": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "to": "learning-competency:web_api",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
       "from": "lab:web-2-1-basic-sql-injection-get",
       "to": "learning-competency:web_api",
       "type": "PRIMARY_COMPETENCY"
@@ -53115,6 +53864,16 @@
     },
     {
       "from": "lab:windows-11-10-host-evasion-detection",
+      "to": "learning-competency:identity_access",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
+      "from": "lab:windows-11-11-ad-trust-sidhistory",
+      "to": "learning-competency:identity_access",
+      "type": "PRIMARY_COMPETENCY"
+    },
+    {
+      "from": "lab:windows-11-12-ad-gpo-persistence",
       "to": "learning-competency:identity_access",
       "type": "PRIMARY_COMPETENCY"
     },
@@ -54599,6 +55358,21 @@
       "type": "REQUIRES_LAB"
     },
     {
+      "from": "badge:web:13",
+      "to": "lab:web-13-1-bunkerweb-edge-baseline-tuning",
+      "type": "REQUIRES_LAB"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "lab:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "type": "REQUIRES_LAB"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "lab:web-13-3-bunkerweb-edge-incident-triage",
+      "type": "REQUIRES_LAB"
+    },
+    {
       "from": "badge:web:2",
       "to": "lab:web-2-1-basic-sql-injection-get",
       "type": "REQUIRES_LAB"
@@ -54696,6 +55470,16 @@
     {
       "from": "badge:windows:11",
       "to": "lab:windows-11-10-host-evasion-detection",
+      "type": "REQUIRES_LAB"
+    },
+    {
+      "from": "badge:windows:11",
+      "to": "lab:windows-11-11-ad-trust-sidhistory",
+      "type": "REQUIRES_LAB"
+    },
+    {
+      "from": "badge:windows:11",
+      "to": "lab:windows-11-12-ad-gpo-persistence",
       "type": "REQUIRES_LAB"
     },
     {
@@ -57591,6 +58375,56 @@
     {
       "from": "badge:web:12",
       "to": "competency:WEB-012",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:APP-004",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:IR-002",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:PROF-001",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:PROF-003",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:PROF-004",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:PROF-010",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:SOC-001",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:WEB-009",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:WEB-012",
+      "type": "VALIDATES_COMPETENCY"
+    },
+    {
+      "from": "badge:web:13",
+      "to": "competency:WEB-019",
       "type": "VALIDATES_COMPETENCY"
     },
     {

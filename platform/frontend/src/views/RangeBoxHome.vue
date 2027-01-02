@@ -2,8 +2,8 @@
   <div class="rangebox-home">
     <div class="rangebox-home__container">
       <MobileEfficiencyNotice
-        title="RangeBox desktop"
-        message="The in-browser desktop needs a keyboard and a wide screen. Launching and using it from a phone is slow; use a laptop or desktop for lab work."
+        title="RangeBox phone workspace"
+        message="On a phone, RangeBox opens full-screen with touch-sized controls and a docked flag form. Turn your phone sideways for the best desktop view."
         storage-key="ocr.notice.rangebox"
       />
       <header class="rangebox-home__hero">
@@ -120,13 +120,13 @@
       </section>
 
       <section v-else-if="showViewer && status === 'running' && isMobile" class="rangebox-mobile-note">
-        <h2>Desktop recommended</h2>
+        <h2>RangeBox phone workspace</h2>
         <p>
-          The interactive RangeBox desktop is built for a laptop or desktop with a keyboard
-          and mouse. On a phone, the small screen and touch keyboard make lab work unreliable.
+          Open the full-screen phone workspace with touch-sized controls and a
+          docked flag form. Turn your phone sideways for a wider desktop view.
         </p>
         <router-link :to="{ path: '/rangebox', query: { standalone: 'true' } }" class="rangebox-mobile-note__link">
-          Open the full-screen desktop anyway
+          Open phone workspace
         </router-link>
       </section>
     </div>
@@ -766,6 +766,15 @@ onUnmounted(() => {
 .rangebox-mobile-note__link:hover {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+.rangebox-mobile-note__link {
+  width: 100%;
+  justify-content: center;
+  min-height: 48px;
+  border-color: var(--accent);
+  background: var(--accent-bg);
+  color: var(--accent-text);
 }
 
 @media (max-width: 720px) {

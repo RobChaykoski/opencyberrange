@@ -1,0 +1,136 @@
+# Optional BunkerWeb WAF edge in front of the OpenCyberRange frontend.
+#
+# This stack is opt-in and lives outside the platform Compose project. It joins
+# the platform's existing bridge network to reach the frontend over TLS and
+# publishes its own host ports, so it can be evaluated side by side before any
+# port cutover. See docs/BUNKERWEB-WAF.md for the full runbook.
+#
+# Usage:
+#   cp .env.example .env    # set SERVER_NAME, BUNKERWEB_API_TOKEN, OCR_NETWORK
+#   docker compose --env-file .env up -d
+#   curl -k --resolve "${SERVER_NAME}:18443:127.0.0.1" "https://${SERVER_NAME}:18443/"
+
+x-bunkerweb-env: &bunkerweb-env
+  API_WHITELIST_IP: ${API_WHITELIST_IP:-172.31.240.0/24 127.0.0.0/8}
+  API_TOKEN: ${BUNKERWEB_API_TOKEN:?set BUNKERWEB_API_TOKEN (openssl rand -hex 32)}
+
+x-ocr-logging: &ocr-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  bunkerweb:
+    image: bunkerity/bunkerweb:1.6.20@sha256:c618d7ee1258aa444c547b7dd25602eda93ed744c6f549d59435db75f3f2f397
+    container_name: ocr-bunkerweb
+    logging: *ocr-logging
+    mem_limit: ${BUNKERWEB_MEM_LIMIT:-512m}
+    pids_limit: 256
+    read_only: true
+    tmpfs:
+      - /tmp:mode=0770,uid=0,gid=101
+      - /var/tmp/bunkerweb:mode=0770,uid=0,gid=101
+      - /var/run/bunkerweb:mode=0770,uid=0,gid=101
+      - /var/cache/bunkerweb:mode=0770,uid=0,gid=101
+      - /var/lib/bunkerweb:mode=0770,uid=0,gid=101
+      - /var/www/html:mode=0770,uid=0,gid=101
+      - /etc/bunkerweb:mode=0770,uid=0,gid=101
+      - /etc/bunkerweb/configs:mode=0770,uid=0,gid=101
+      - /etc/nginx:mode=0770,uid=0,gid=101
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      <<: *bunkerweb-env
+    ports:
+      # Non-default host ports allow side-by-side evaluation with ocr-frontend
+      # on 80/443. Change to "80:8080/tcp" and "443:8443/tcp" at cutover.
+      - "${BUNKERWEB_HTTP_PORT:-18080}:8080/tcp"
+      - "${BUNKERWEB_HTTPS_PORT:-18443}:8443/tcp"
+    networks:
+      - bw-universe
+      - ocr-edge
+    restart: unless-stopped
+
+  bw-scheduler:
+    image: bunkerity/bunkerweb-scheduler:1.6.20@sha256:b86563543d4e56c3f24f113bc61d67922d15fc4dd5acbb32c963bb8f391951fe
+    container_name: ocr-bunkerweb-scheduler
+    logging: *ocr-logging
+    mem_limit: ${BUNKERWEB_SCHEDULER_MEM_LIMIT:-256m}
+    pids_limit: 192
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - bunkerweb_data:/data
+    environment:
+      <<: *bunkerweb-env
+      BUNKERWEB_INSTANCES: "bunkerweb"
+      SERVER_NAME: ${SERVER_NAME:?set SERVER_NAME to the public platform hostname}
+      MULTISITE: "no"
+      SERVE_FILES: "no"
+      DISABLE_DEFAULT_SERVER: ${BUNKERWEB_DISABLE_DEFAULT_SERVER:-yes}
+      SECURITY_MODE: ${BUNKERWEB_SECURITY_MODE:-detect}
+      USE_REVERSE_PROXY: "yes"
+      REVERSE_PROXY_URL: "/"
+      REVERSE_PROXY_HOST: ${OCR_UPSTREAM:-https://frontend:443}
+      REVERSE_PROXY_WS: "yes"
+      # The platform frontend presents its own self-signed certificate; TLS to
+      # the upstream is still encrypted, it is just not CA-verified.
+      REVERSE_PROXY_SSL_VERIFY: "no"
+      REVERSE_PROXY_SSL_SNI: "yes"
+      REVERSE_PROXY_SSL_SNI_NAME: ${BUNKERWEB_UPSTREAM_SNI:-frontend}
+      REVERSE_PROXY_CONNECT_TIMEOUT: "60s"
+      REVERSE_PROXY_READ_TIMEOUT: "3600s"
+      REVERSE_PROXY_SEND_TIMEOUT: "3600s"
+      REVERSE_PROXY_BUFFERING: "no"
+      REVERSE_PROXY_REQUEST_BUFFERING: "no"
+      MAX_CLIENT_SIZE: ${BUNKERWEB_MAX_CLIENT_SIZE:-520m}
+      # The platform REST API uses PUT/PATCH/DELETE/OPTIONS as well as GET/POST.
+      ALLOWED_METHODS: "GET|POST|PUT|PATCH|DELETE|OPTIONS|HEAD|QUERY"
+      # TLS: self-signed for evaluation; terminate public TLS upstream or mount
+      # real certificates when promoting this edge.
+      AUTO_LETS_ENCRYPT: "no"
+      GENERATE_SELF_SIGNED_SSL: "yes"
+      USE_MODSECURITY: "yes"
+      USE_MODSECURITY_CRS: "yes"
+      MODSECURITY_CRS_VERSION: "4"
+      MODSECURITY_SEC_RULE_ENGINE: ${BUNKERWEB_MODSEC_ENGINE:-DetectionOnly}
+      # The platform sets and tests its own caching, compression, headers, rate
+      # limits, crawler block, and session policy. Keep BunkerWeb's overlapping
+      # controls off so the WAF does not double them or ban normal lab traffic.
+      USE_GZIP: "no"
+      USE_CLIENT_CACHE: "no"
+      USE_BAD_BEHAVIOR: "no"
+      USE_ANTIBOT: "no"
+      USE_LIMIT_REQ: "no"
+      USE_DNSBL: ${BUNKERWEB_USE_DNSBL:-no}
+      USE_BUNKERNET: "no"
+      SEND_ANONYMOUS_REPORT: "no"
+      USE_REAL_IP: ${BUNKERWEB_USE_REAL_IP:-no}
+      LOG_LEVEL: "info"
+    networks:
+      - bw-universe
+    depends_on:
+      - bunkerweb
+    restart: unless-stopped
+
+volumes:
+  bunkerweb_data:
+
+networks:
+  # Scheduler <-> BunkerWeb API network. The subnet is fixed so the API
+  # allowlist and the scheduler's API client agree without host networking.
+  bw-universe:
+    name: ocr-bw-universe
+    ipam:
+      driver: default
+      config:
+        - subnet: 172.31.240.0/24
+  # The platform Compose project's default bridge. The service name `frontend`
+  # resolves on this network; BunkerWeb itself is also resolvable as
+  # `ocr-bunkerweb` for a reverse proxy placed in front of it.
+  ocr-edge:
+    external: true
+    name: ${OCR_NETWORK:-opencyberrange_default}

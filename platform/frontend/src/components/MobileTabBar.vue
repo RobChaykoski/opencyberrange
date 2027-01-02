@@ -73,7 +73,7 @@ const isActive = (item) => {
     align-items: stretch;
     justify-content: space-around;
     gap: 0.25rem;
-    padding: 0.3rem 0.35rem calc(0.3rem + env(safe-area-inset-bottom));
+    padding: 0.35rem calc(0.35rem + env(safe-area-inset-right)) calc(0.35rem + env(safe-area-inset-bottom)) calc(0.35rem + env(safe-area-inset-left));
     background: var(--bg-secondary);
     border-top: 1px solid var(--border-color);
     box-shadow: 0 -8px 24px rgba(2, 6, 23, 0.18);
@@ -82,24 +82,24 @@ const isActive = (item) => {
   .mobile-tabbar__item {
     flex: 1 1 0;
     min-width: 0;
-    min-height: 44px;
+    min-height: 52px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 0.15rem;
-    padding: 0.3rem 0.2rem;
+    padding: 0.3rem 0.15rem;
     border-radius: 10px;
     color: var(--text-secondary);
     text-decoration: none;
-    font-size: 0.68rem;
+    font-size: 0.72rem;
     font-weight: 600;
     line-height: 1.1;
   }
 
   .mobile-tabbar__item svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
   }
 
   .mobile-tabbar__item--active {

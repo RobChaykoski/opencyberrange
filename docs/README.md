@@ -97,6 +97,12 @@ group, a label set, a review cadence, and a storage/retention class.
 - [Legal and institutional readiness](LEGAL-READINESS.md)
 - [Flag exposure](FLAG-EXPOSURE.md)
 - [Upstream licence permission request](UPSTREAM-LICENSE-PERMISSION-REQUEST.md)
+- [External resource evaluation - January 2027](INTEGRATION-EVALUATION-2027-01.md)
+- [BunkerWeb edge WAF (optional)](BUNKERWEB-WAF.md)
+- [OWASP ASVS 4.0 lab map](OWASP-ASVS-4.0-LAB-MAP.md)
+- [AD-Attack-Defense companion map](AD-ATTACK-DEFENSE-COMPANION.md)
+- [AWS security tools companion map](AWS-SECURITY-TOOLS-COMPANION.md)
+- [Awesome-list submission kit](AWESOME-LIST-SUBMISSIONS.md)
 
 ## Release 6 planning
 

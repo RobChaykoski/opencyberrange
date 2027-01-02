@@ -1,0 +1,137 @@
+title: "Active Directory: GPO Abuse and SYSVOL Credential Exposure"
+category: privilege-escalation
+difficulty: advanced
+estimated_time: 110
+prerequisites:
+  - windows-11-8-gpo-laps-defence
+# By completion students will be able to:
+learning_outcomes:
+  - Identify GPO write permissions and links that allow persistence
+  - Recognise Group Policy Preferences cpassword exposure in SYSVOL
+  - Correlate directory and policy-change events into a persistence timeline
+  - Recommend GPO ACL, SYSVOL cleanup, and detection controls
+  - Write an analyst finding that states impact, confidence, and residual risk
+mapped_skills:
+  - identity_access
+  - incident_forensics
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Write an analyst finding that names the abused GPO, the SYSVOL exposure, and the remediation.
+learning_concepts:
+  - Group Policy Objects
+  - SYSVOL
+  - Group Policy Preferences
+  - cpassword
+  - GPO write permissions
+  - persistence detection
+competency_tags:
+  - identity.gpo_abuse
+  - identity.sysvol_cpassword
+  - identity.persistence
+  - identity.audit
+defensive_skills:
+  - restrict_gpo_edit_and_link_permissions
+  - remove_cpassword_from_sysvol_and_rotate_affected_passwords
+  - audit_group_policy_changes_and_scheduled_tasks
+  - use_laps_and_managed_service_accounts
+evidence_required:
+  - flag
+  - timeline
+  - evidence_artifact
+  - interpretation
+analyst_finding_required: true
+report_questions:
+  - Which GPO was modified, by which principal, and through what permission?
+  - Where is the cpassword exposure in SYSVOL, and what could an attacker do with it?
+  - Which event would you alert on to catch this persistence step earlier?
+  - What does the evidence not prove about whether the persistence ran on a host?
+mitre_attack:
+  - tactic: Defense Evasion
+    technique: T1484.001
+    technique_name: Group Policy Modification
+    detection: Alert on 5136/5137 changes to Group Policy Container objects and on GPO write access by non-tier-0 accounts.
+  - tactic: Credential Access
+    technique: T1552.006
+    technique_name: Group Policy Preferences
+    detection: Audit SYSVOL for Groups.xml, Services.xml, and other files containing cpassword; remove and rotate affected secrets.
+  - tactic: Persistence
+    technique: T1053.005
+    technique_name: Scheduled Task
+    detection: Alert on scheduled-task creation via GPO-preferred startup scripts or policy changes outside an approved change window.
+owner: OpenCyberRange Curriculum
+content_version: 1.0.0
+reviewed_at: '2027-01-01'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{4d_gp0_p3rs1s73nc3}
+description: "A synthetic domain change audit shows a workstation baseline GPO modified outside change control, plus a SYSVOL Group Policy Preferences file containing cpassword. Identify the persistence path, recover the marker, and write the remediation."
+visibility: public
+week: 11
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+  - curl
+  - python3
+scenario: |
+  Trailline's security team is reviewing Group Policy after a suspicious
+  workstation configuration change. The synthetic snapshot contains GPO
+  permissions, policy change events, and a SYSVOL excerpts bundle. Identify
+  which GPO was abused for persistence, find the exposed Group Policy
+  Preferences cpassword, recover the assessment marker, and recommend the
+  cleanup and detection changes.
+
+  This is a safe, simulated directory. All names, GUIDs, and events are
+  synthetic and served from the lab simulator; no real domain is contacted.
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape."
+defensive_takeaways: "Limit who can edit and link GPOs, remove cpassword material from SYSVOL and rotate affected passwords, prefer LAPS and managed service accounts, and alert on GPO object changes and new scheduled tasks."
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2027-01-01'
+hostnames:
+- ip_offset: '65'
+  hostname: sim
+  description: Synthetic offline AD GPO case simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: AD GPO case simulator
+    type: server
+    ip_offset: '65'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: Check who holds Write or Link rights on each GPO, not only which GPO is linked.
+  unlock_after_minutes: 5
+- text: Look in SYSVOL for a file that contains `cpassword`; do not try to recover a real password.
+  unlock_after_minutes: 25
+- text: Correlate the 5136 GPO object change with the scheduled-task policy change.
+  unlock_after_minutes: 55
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='windows-11-12-ad-gpo-persistence' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: SYSVOL excerpt exposes the cpassword evidence marker
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/ad/sysvol',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if 'cpassword' in d and 'Groups.xml' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'cpassword'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=cpassword',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20
+workbook: wiki/range/winpt/CH_WIN11_AD_Pathway/12_AD_GPO_Persistence/

@@ -765,6 +765,17 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
 }
 
 /* Global button system. Views that define their own scoped .btn win by
@@ -895,7 +906,7 @@ textarea:focus-visible,
     justify-content: space-between;
     gap: 0.5rem;
     min-height: 56px;
-    padding: 0.35rem 0.65rem;
+    padding: calc(0.35rem + env(safe-area-inset-top)) calc(0.65rem + env(safe-area-inset-right)) 0.35rem calc(0.65rem + env(safe-area-inset-left));
     background: var(--bg-secondary);
     border-bottom: 1px solid var(--border-color);
   }
@@ -935,9 +946,9 @@ textarea:focus-visible,
     gap: 0.45rem;
     color: var(--text-primary);
     text-decoration: none;
-    font-size: 0.78rem;
+    font-size: 0.85rem;
     font-weight: 800;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.1em;
   }
 
   .mobile-topbar__brand img {
@@ -956,15 +967,58 @@ textarea:focus-visible,
   }
 
   .main-content--with-tabbar {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
   }
 
+  /* Keep the footer links reachable on phones, but as one swipeable strip
+     instead of a tall wrapped block above the bottom tab bar. */
   .app-footer {
-    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding: 0.45rem calc(0.65rem + env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) calc(0.65rem + env(safe-area-inset-left));
+    font-size: 0.68rem;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-footer::-webkit-scrollbar {
+    display: none;
+  }
+
+  .app-footer__verify,
+  .app-footer__version {
+    flex: 0 0 auto;
+    margin-left: 0;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .app-footer__powered-label {
+    display: none;
   }
 
   .app-root--nav-open .main-content {
     overflow: hidden;
+  }
+
+  /* iOS Safari zooms a focused form control below 16px and leaves the page
+     scrolled sideways. Keep mobile inputs readable at 16px. */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .btn--sm,
+  .btn--xs {
+    min-height: 44px;
   }
 }
 

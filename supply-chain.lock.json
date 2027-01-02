@@ -45,6 +45,15 @@
     "db/bootstrap-db-roles.sql": {
       "sha256": "0ddd3fb65983a4f54913ddaa6472686692791971868df0d600c2d0c7a63eb3a7"
     },
+    "deploy/bunkerweb/.env.example": {
+      "sha256": "f1fc783257d5eb88c5033204357af691a79c71c3734073cf60a89c7e91443a15"
+    },
+    "deploy/bunkerweb/README.md": {
+      "sha256": "fec4d72dd45d85cec198bd67b9683a3da0532b823e3c913d1d30655bd701c596"
+    },
+    "deploy/bunkerweb/docker-compose.yml": {
+      "sha256": "e19cefb7b17e1c73a670fc43cd1ee95d70cb9a3f10e6d2b24a4209582fa742bc"
+    },
     "deploy/host-hardening.sh": {
       "sha256": "bb3a02c56b07ded15bdf5628140a22628cf297b3566504a0c669a966a511852b"
     },
@@ -613,13 +622,16 @@
       "sha256": "a736a77c7d7d874cae3df545a3c9db2aa4737d886af3c6ea9b44f62dd8db76d3"
     },
     "platform/backend/app/data/ad-pathway.yaml": {
-      "sha256": "ae7447af25af1e61ceb88a5743dd7c9cf58d75912acf39d94bedf542d25dbd69"
+      "sha256": "0f0865a3af3f06774079ef66bd0a23f22ff6c617c38846e15497b87eefa59c4f"
+    },
+    "platform/backend/app/data/asvs-4.0-lab-map.yaml": {
+      "sha256": "1d2ccef6f61b8feb07d7604a693d95ee2fe580f06a7ef41a63860b0b8d5cd62c"
     },
     "platform/backend/app/data/attack-techniques.yaml": {
       "sha256": "a5218ab3b7039ce0c279723b5ed6839e41530b7cb194694797e9402ce2dbe50f"
     },
     "platform/backend/app/data/badge-competencies.yaml": {
-      "sha256": "dc0a9a0c87580295719bcfa8df0a3b26416c04e62a9d744e586a408f395c48dc"
+      "sha256": "e96596f0d9248ff71420b9f71394a5a0f5f4aa1cd26558cc6c33bec7169caef9"
     },
     "platform/backend/app/data/campaigns/linux-exposure-to-response.yaml": {
       "sha256": "65515c6dab30ed2fa55739adb481e7c42f323e003aea9720cac78562bf97fd5d"
@@ -637,10 +649,10 @@
       "sha256": "b4e5cc77a8408624fcdd3b95e22773d1ce59fd5ea755e4100e1bae7c47648460"
     },
     "platform/backend/app/data/competency-contracts.yaml": {
-      "sha256": "43efa45235b78f77a436c07f02f6b215b8d990047001e8c8307a3d6ddf1f7552"
+      "sha256": "7f48fd564818f3372f4b8b1e5dd6e29e0ea989bbd6b74ec92bf3567c9d88d3b8"
     },
     "platform/backend/app/data/competency-mapping.yaml": {
-      "sha256": "2464e23f711ebc9d667ef23600affdcc218bd9d0d2f571c13733912a8a6c5e0f"
+      "sha256": "217bfbdfe696b05720e7b9157d0de64700c291f703d05a7a835d4077e6d3d958"
     },
     "platform/backend/app/data/competency-taxonomy.yaml": {
       "sha256": "7c2d95d9d7394799c9802667d67affe7530d07baa1e793a17ca25782d71ebd69"
@@ -766,7 +778,7 @@
       "sha256": "ce04dde4b6218e9a2635bc2885767d0ecce2f19c3b47803c50ac7cdd8ab4d081"
     },
     "platform/backend/app/data/lab-outcomes.yaml": {
-      "sha256": "7211818215b1c532eebbb6fb94b3ded768addc3f3e4d86e455e88bfd638bf0f7"
+      "sha256": "b36c88a50e9a381f039af4ccae61d118147521bd53da4371e2365fa32b09bb69"
     },
     "platform/backend/app/data/lab-tools.yaml": {
       "sha256": "41a0f1d64bf8a0a8c2317ec7cacde944e975cf168adb7f51819bc80cfe1bfcca"
@@ -781,7 +793,7 @@
       "sha256": "a89c04cfad035e478fd05249a7e6bcd8cfd3b6d5ecb5eb20403982dd2ba81dd2"
     },
     "platform/backend/app/data/nice/lab-mappings.yaml": {
-      "sha256": "a9df7eb88b62b4c2c088bb84af2f5c01122d07e0ad36a6b95ea7319f8ea86fe4"
+      "sha256": "285101030417161b21a66962a19f008c51b7db65a660e6def17e35df728c0e83"
     },
     "platform/backend/app/data/nice/nice-v2.2.0.json.gz": {
       "sha256": "462e45859d788197344f6321e9995a2c2e16508e7aa41f03ad26d262b388b41f"
@@ -790,7 +802,7 @@
       "sha256": "c23012b2a214d6bbad2ade8ae511509844671c0dff0aa9369279c43c8c00396c"
     },
     "platform/backend/app/data/opengrc-training-map.json": {
-      "sha256": "91173546bee4dfbfa514c347c70da9808efa8a7ffe2d8bfa3cb6475c6178a310"
+      "sha256": "1d8985d56f4ad547dfa4310055bad665d0f9f4e12b8a46eed197d212a370563a"
     },
     "platform/backend/app/data/owasp-security-baseline.yaml": {
       "sha256": "a67628fe072235c02aeecb19b468f5c71fd4e5d66163f6a3a2c4c3c19caa3fc4"
@@ -814,7 +826,7 @@
       "sha256": "d28e2c951d7c13a83b0a74ec25ad2f7c956bc51706537d6cb66facf37ac24c99"
     },
     "platform/backend/app/data/software-integrity.json": {
-      "sha256": "53314ca0b70fe8a1643a49842e888502b47095fad6cf28ad97abe2af92e31de0"
+      "sha256": "42dc6468f92e43f81a561b65f1aeae6a9d654f4cecb62abbc8999e38362e7e7d"
     },
     "platform/backend/app/data/survey-templates.yaml": {
       "sha256": "aa9531e8a172de90631c108fe0a030168238d92200aa7e47eec715e6af0be0a6"
@@ -1144,7 +1156,7 @@
       "sha256": "2bce43f5cb12200dfb6cd989bd81e6c088c3918650d8e21d7fc47f99ad289bca"
     },
     "platform/backend/app/scripts/discover_labs.py": {
-      "sha256": "9438a52b8dfa8f5c80573c4aa213e7a13bac8d093142b9e172cf7f9cf90d2eb3"
+      "sha256": "32d61928c091d2444a2e704304b67c248bc1f8c19ef1bdb25e32b981d50c56ee"
     },
     "platform/backend/app/scripts/export_career_profiles.py": {
       "sha256": "cdf45b9654dce2440c7de6cb85528a8751bdbe524b834a610340e02f51cea0f0"
@@ -1177,7 +1189,7 @@
       "sha256": "c44aa6f8bbb6d055aee806b5467536b6ac05c35a5041882f43899818c4a6dfeb"
     },
     "platform/backend/app/scripts/seed_curriculum.py": {
-      "sha256": "20b4d87a91cdf16026d091cc0db137cb0808dae7add7bfc4eba748bc5c20407f"
+      "sha256": "c6367d9ff88e73647334148f097a7c7b04fc48a963cc9e8db5f44605cbd8838e"
     },
     "platform/backend/app/scripts/seed_demo_class.py": {
       "sha256": "6915f64adf916a6715607a0bf3c4d7609ff91fe8ca7a3c5488a368ad2a68d781"
@@ -1390,7 +1402,7 @@
       "sha256": "5a8aa3cbba5f03938cb11066307349a1d3e58a49e2ae2d8c30d2c142f7079c22"
     },
     "platform/backend/app/services/db_invariants.py": {
-      "sha256": "eb6bf0f3ece09237af6f6eb8bf3df7cdc6b951cba6a23fd4b2a2dc8179b6acbf"
+      "sha256": "1631efb70de5a21edf2f41205ddf1cbead020a8348dea18391d63acbb03abd91"
     },
     "platform/backend/app/services/devfest.py": {
       "sha256": "eececcf3d85fdce6d9dc4a8f904930e5d675213c671e6c8ab774133cb871d312"
@@ -1487,6 +1499,9 @@
     },
     "platform/backend/app/services/journeys.py": {
       "sha256": "8e9ddd6079fd2dd52be0a3f71c0bd4ee8353af3107c95561d303d2d8a2994d5e"
+    },
+    "platform/backend/app/services/lab_columns.py": {
+      "sha256": "5f9fc1c09e422a1115184cf5bcae7b1f4de06be13298f7630b50ac6fc8bf989a"
     },
     "platform/backend/app/services/lab_issues.py": {
       "sha256": "960dae4378285cdcf0c1e349e556eb9cd0ac96485cbecfb70a3b3e6d8d98bee7"
@@ -1780,10 +1795,10 @@
       "sha256": "5e773728234f776d387017e7fe46368a308fc80167c64ffdd6d2a46e86cf4b9e"
     },
     "platform/frontend/nginx-ssl.conf": {
-      "sha256": "27811730ee6c9338a269d2de15087f7cc4d293f78dcdbdf0d2f1703c979b3f4b"
+      "sha256": "599fbb73cb77abf39e08b948df0e73859d8661dca35cf716bc4a837d1fef3b5a"
     },
     "platform/frontend/nginx.conf": {
-      "sha256": "8a1c27858157bd3b779dc18ea002d92b91f9267e552e90a90addb15600665866"
+      "sha256": "d26cf6cecace47b180fdf227862dc51f401ac43464d339dd0838afe51a02a4e5"
     },
     "platform/frontend/package-lock.json": {
       "sha256": "9ea7c753cf50f34cb03b68e442fdb7cf33a5dff2b65bbde5cbc02204170dca8e"
@@ -1795,7 +1810,7 @@
       "sha256": "b8d0f637ac26a0ef7ee4b357c32f97a5066e331a60559d0ec6a94833fcfe93d3"
     },
     "platform/frontend/src/App.vue": {
-      "sha256": "9d3228131cc25e381d061bbf810df3cd0bd8ceb2d7f531b63f7ffacd96c68ee8"
+      "sha256": "15759b6b269b7e78ce9c1e50d0ca46c3e31cfd056efd3b689d83f9c5bbc8a92d"
     },
     "platform/frontend/src/api/axios.js": {
       "sha256": "25f918730ca441e2d2202e7f9b069fc27accdb7006f3be8b349b2957dc85bc04"
@@ -1852,7 +1867,7 @@
       "sha256": "37e93289ff21a47eb4aa2531bde86b1a80cccf93ce764a89874649615310655a"
     },
     "platform/frontend/src/components/AppSidebar.vue": {
-      "sha256": "b94fdc3344d13ab20cf8ffa923ebad9d6c59a4ca0bdd95f70df8ff2806dcd506"
+      "sha256": "e9c4d361726430490c8e96f8511e3cdc7f5ad4d05bc8d9267ce77f2856c593d4"
     },
     "platform/frontend/src/components/AuditHistory.vue": {
       "sha256": "6fd348630ad701b1df91d51577b2c6491d9518eb421bfee4da8ec497a3eaa934"
@@ -1963,7 +1978,7 @@
       "sha256": "9becc46ce7dfd066bbec3a802c0feb1992d9e2d121cbc6f6ff16fd841fdabe14"
     },
     "platform/frontend/src/components/GuestAuthLayout.vue": {
-      "sha256": "12cdd439b9cfc4ca52c4bff52a6f26297090de055b4985b1c7574e767bc28533"
+      "sha256": "6e7f2d6afe30064e7902dcc740257033f09f3b4b1bccc48bdbcb44014b209c1f"
     },
     "platform/frontend/src/components/GuestLabAllowlist.vue": {
       "sha256": "91b7d45961553bd5499b49579d19c791df2b2bb3bef5bf38b7e40b52799704be"
@@ -1999,10 +2014,10 @@
       "sha256": "f8d8f1811919d7d9af90f7fddf976fda3b4b94fb62dc8e84872b5a136b9c3dda"
     },
     "platform/frontend/src/components/MobileEfficiencyNotice.vue": {
-      "sha256": "53db10ebc9167833310e80995569ee910a3c060e2139716715093e91c4d18bd3"
+      "sha256": "0550995cfb42317675431ddb2fc4a0fdcdd0757b81b5e0a021ccb975ae9bf421"
     },
     "platform/frontend/src/components/MobileTabBar.vue": {
-      "sha256": "fcffa13c9be1edbccc45805822a55440c078711b0d0153391c5c487a0aa71c95"
+      "sha256": "4c667a558096aa27956f799eced9ef29fe0a2beab0d28d04dbf6f86c68e09fe3"
     },
     "platform/frontend/src/components/MomentumPanel.vue": {
       "sha256": "59534ff1064ec7683cd4304265fbfeab509190198d16893c2f6cfa89c980080e"
@@ -2053,7 +2068,7 @@
       "sha256": "2d801f88f882aad8e785940c8ce6dc7225ddf063b95f8361a2343341bece3519"
     },
     "platform/frontend/src/components/RangeBox.vue": {
-      "sha256": "5b1a5a06b32aafb08c3f2388b871230014f77b25fbb3caf6d5d2dd4c27927835"
+      "sha256": "d9b09ab2234b7de68cf70d97ac069f3ee7f3a7ed150c497d5164e6ede6c9ed6e"
     },
     "platform/frontend/src/components/ReauthDialog.vue": {
       "sha256": "3273e2fe9060ab4a0c6d79453b49022b6ef039f2a357e4186c557e301d67c4d5"
@@ -2219,6 +2234,9 @@
     },
     "platform/frontend/src/components/__tests__/InstructorReadinessPanel.test.js": {
       "sha256": "b569efbe58b27f2de5dc3d8347aff13f512766cd20cabe6d39419ee40f2dffb4"
+    },
+    "platform/frontend/src/components/__tests__/MobileUxContract.test.js": {
+      "sha256": "1029a600caea362bd9b6bc93e04ed9bbadabe337fcff505f35c06f8e668800b4"
     },
     "platform/frontend/src/components/__tests__/NotificationPreferencesPanel.test.js": {
       "sha256": "9ece862461a96a4aac09dee1deb4beab2d86bf1519891df609e03a9e2a482fd3"
@@ -2698,7 +2716,7 @@
       "sha256": "6803ea92b9f34092d302bcee3a22fab2dc1a2ffd2d7cb18175a37e0a456b657e"
     },
     "platform/frontend/src/views/Login.vue": {
-      "sha256": "8bc0b4561644b721ef04d27be5d27e3175f762b774220470fb55d0f3f3e0571c"
+      "sha256": "81f62d30a81ac0ede46fd22cfc4076d9fecea7917df7938efc57fbeb09f45abb"
     },
     "platform/frontend/src/views/MyEvidence.vue": {
       "sha256": "2419613862093900d8c25515f2595ae8b72eb7db3bbe53563e83944201f9c19e"
@@ -2716,10 +2734,10 @@
       "sha256": "c39e6f612bd5bba28b01865b6c444112932c6bcda513263d7747665c9b1d1436"
     },
     "platform/frontend/src/views/RangeBoxHome.vue": {
-      "sha256": "791aaac6ad7824173c34bbeb8deaf45c1d2434117353f638d0dc89b8c9aa7e80"
+      "sha256": "2398be47c41cc804065c7ebe8d1dbbfd10b32253bcbd6e73a0f79aa59c316f56"
     },
     "platform/frontend/src/views/RangeBoxView.vue": {
-      "sha256": "c27e0ee4d544270b24f876bce9a8ea626e4842dbc54c83682a0d40d8a596f65d"
+      "sha256": "c856413e247b94f820f55fa8ba3dd31dcb81a5793d84a02b9a6628ebf5614c28"
     },
     "platform/frontend/src/views/Register.vue": {
       "sha256": "1a01165a46bbfde30ee9b07f84c9b1d00ca344bf49753140ffe7dd89da8af9ca"
@@ -2752,7 +2770,7 @@
       "sha256": "925809390cf4c3192b1c0056bc7c57b539b7456a2921264326dc5f0a4dc7f48d"
     },
     "platform/frontend/src/views/TrackDetail.vue": {
-      "sha256": "c3f4cb511ca9abe2fea5e988b4e14142091ba5141e3829cd89a04e7dbd33f490"
+      "sha256": "cf66a1263b77548ab83d7dcfc1e204fb8ca41ddf893c2d0f0048380445cfe37c"
     },
     "platform/frontend/src/views/VerifyCertificate.vue": {
       "sha256": "59a16875994a24880c2d1bd58f550107865fd01deef08d410efc6adc201e3489"
@@ -2995,7 +3013,7 @@
       "sha256": "70fe5a91f2d4acec4dee8b05f710a07aa86854c8cf6bfa4a197c2ac9f2e6a369"
     },
     "scripts/monitor-deployment.sh": {
-      "sha256": "0950c42d4331950a9cfff2ef4dfd86946a9d8dff524a7f4ccdf2eff8bf5e2136"
+      "sha256": "b140c0d8b91c8581e89200e51dcd4ff990df29401e7e6ac1fa59e8a4ac2fe160"
     },
     "scripts/pilot-metrics.py": {
       "sha256": "848fe80351fa862b50bcf0868ca60836d9567cf4c53e7f1e9853ea0fa43ad76b"
@@ -3022,7 +3040,7 @@
       "sha256": "c987b10bb1c70c4955d356acab83486123ee477513fa9272aaa8d566e8b100b8"
     },
     "scripts/supply_chain.py": {
-      "sha256": "23448fdcc1a6d7cad75dff27d3cc84302a7101d58ece63dad0f0ffba89b12f2b"
+      "sha256": "de6f106b2d50e4b5b5a11f69abefd8225416bf21707593bc4b7eeace18b828d8"
     },
     "scripts/sync-dev-bind-mount.sh": {
       "sha256": "726a5b5f259ee7a1a9e0c1e6cd51873ba4b77d66ffa19f27266da3c288ed3783"
@@ -4478,6 +4496,24 @@
         "sim"
       ]
     },
+    "web-13-1-bunkerweb-edge-baseline-tuning": {
+      "content_hash": "20c9f00aadd20b9a91dc34f23aa4efd8f8bacd786ea1a2781362029f5925d3ff",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-13-2-bunkerweb-crs-tuning-exceptions": {
+      "content_hash": "c1ec71956ee829b783d8193ce66e67bd7ef1d1bb91d26bcf599bcd975004e81a",
+      "services": [
+        "sim"
+      ]
+    },
+    "web-13-3-bunkerweb-edge-incident-triage": {
+      "content_hash": "ee82858ee65d263439fc2bc7734595284fc0672def4055cb97bf63c1c8deb100",
+      "services": [
+        "sim"
+      ]
+    },
     "web-2-1-basic-sql-injection-get": {
       "content_hash": "b438f3c477c3d1a5dc5317813d17f494649f6f5bd7173155f6f404163783d93d",
       "services": [
@@ -4607,6 +4643,18 @@
       "content_hash": "82bbe57f5eab7685d125ee742c1c82d34cc73c7414d0d6dd42fd02c190507660",
       "services": [
         "telemetry"
+      ]
+    },
+    "windows-11-11-ad-trust-sidhistory": {
+      "content_hash": "f63cf4d6b1bc10d3d4eca4d42f70a2ab294391a51856c056a529f293c0022109",
+      "services": [
+        "sim"
+      ]
+    },
+    "windows-11-12-ad-gpo-persistence": {
+      "content_hash": "20c8be2291fff59c357b782c0271feecb833d5b2f5b8c2f91d245de19db0ead8",
+      "services": [
+        "sim"
       ]
     },
     "windows-11-2-kerberoasting": {

@@ -1770,13 +1770,13 @@
       "resourceId": "track:web",
       "name": "web",
       "displayName": "Web",
-      "labs": 41,
-      "workbookMappedLabs": 41,
+      "labs": 44,
+      "workbookMappedLabs": 44,
       "contractsReviewed": 31,
-      "contractsPending": 10,
-      "notebookRequired": 15,
+      "contractsPending": 13,
+      "notebookRequired": 18,
       "reviewedOptOut": 26,
-      "sessionRotated": 31,
+      "sessionRotated": 34,
       "effectiveStatic": 10,
       "curriculumManifestId": "webpt",
       "audience": "Intermediate learners who can use a terminal and understand HTTP basics.",
@@ -1979,6 +1979,42 @@
           "exercises": 1,
           "estimatedMinutes": 75,
           "status": "published"
+        },
+        {
+          "id": "WAF01",
+          "directory": "CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning",
+          "displayName": "WAF1 BunkerWeb Edge Baseline and Log Triage",
+          "difficulty": "beginner",
+          "prerequisites": [
+            "WEB11"
+          ],
+          "exercises": 1,
+          "estimatedMinutes": 60,
+          "status": "published"
+        },
+        {
+          "id": "WAF02",
+          "directory": "CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions",
+          "displayName": "WAF2 BunkerWeb CRS Tuning and Exceptions",
+          "difficulty": "intermediate",
+          "prerequisites": [
+            "WAF01"
+          ],
+          "exercises": 1,
+          "estimatedMinutes": 75,
+          "status": "published"
+        },
+        {
+          "id": "WAF03",
+          "directory": "CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage",
+          "displayName": "WAF3 BunkerWeb Edge Incident Triage and Cutover Review",
+          "difficulty": "intermediate",
+          "prerequisites": [
+            "WAF02"
+          ],
+          "exercises": 1,
+          "estimatedMinutes": 90,
+          "status": "published"
         }
       ]
     },
@@ -1986,13 +2022,13 @@
       "resourceId": "track:windows",
       "name": "windows",
       "displayName": "Windows",
-      "labs": 65,
-      "workbookMappedLabs": 63,
+      "labs": 67,
+      "workbookMappedLabs": 65,
       "contractsReviewed": 65,
-      "contractsPending": 0,
-      "notebookRequired": 1,
+      "contractsPending": 2,
+      "notebookRequired": 3,
       "reviewedOptOut": 64,
-      "sessionRotated": 38,
+      "sessionRotated": 40,
       "effectiveStatic": 27,
       "curriculumManifestId": "winpt",
       "audience": "Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience.",
@@ -2132,8 +2168,8 @@
           "prerequisites": [
             "WIN10"
           ],
-          "exercises": 10,
-          "estimatedMinutes": 1025,
+          "exercises": 12,
+          "estimatedMinutes": 1255,
           "status": "published"
         }
       ]
@@ -4211,6 +4247,36 @@
       "directoryExists": true
     },
     {
+      "resourceId": "workbook:web-13-1-bunkerweb-edge-baseline-tuning",
+      "fullyQualifiedName": "opencyberrange.curriculum.web.workbook.web-13-1-bunkerweb-edge-baseline-tuning",
+      "labSlug": "web-13-1-bunkerweb-edge-baseline-tuning",
+      "trackSlug": "web",
+      "path": "wiki/range/webpt/CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning/",
+      "chapterId": "WAF01",
+      "chapterDirectory": "CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning",
+      "directoryExists": true
+    },
+    {
+      "resourceId": "workbook:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "fullyQualifiedName": "opencyberrange.curriculum.web.workbook.web-13-2-bunkerweb-crs-tuning-exceptions",
+      "labSlug": "web-13-2-bunkerweb-crs-tuning-exceptions",
+      "trackSlug": "web",
+      "path": "wiki/range/webpt/CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/",
+      "chapterId": "WAF02",
+      "chapterDirectory": "CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions",
+      "directoryExists": true
+    },
+    {
+      "resourceId": "workbook:web-13-3-bunkerweb-edge-incident-triage",
+      "fullyQualifiedName": "opencyberrange.curriculum.web.workbook.web-13-3-bunkerweb-edge-incident-triage",
+      "labSlug": "web-13-3-bunkerweb-edge-incident-triage",
+      "trackSlug": "web",
+      "path": "wiki/range/webpt/CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage/",
+      "chapterId": "WAF03",
+      "chapterDirectory": "CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage",
+      "directoryExists": true
+    },
+    {
       "resourceId": "workbook:web-1-7-directory-traversal",
       "fullyQualifiedName": "opencyberrange.curriculum.web.workbook.web-1-7-directory-traversal",
       "labSlug": "web-1-7-directory-traversal",
@@ -5146,6 +5212,26 @@
       "labSlug": "windows-11-10-host-evasion-detection",
       "trackSlug": "windows",
       "path": "wiki/range/winpt/CH_WIN11_AD_Pathway/10_Host_Evasion_Detection/",
+      "chapterId": "WIN11",
+      "chapterDirectory": "CH_WIN11_AD_Pathway",
+      "directoryExists": true
+    },
+    {
+      "resourceId": "workbook:windows-11-11-ad-trust-sidhistory",
+      "fullyQualifiedName": "opencyberrange.curriculum.windows.workbook.windows-11-11-ad-trust-sidhistory",
+      "labSlug": "windows-11-11-ad-trust-sidhistory",
+      "trackSlug": "windows",
+      "path": "wiki/range/winpt/CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory/",
+      "chapterId": "WIN11",
+      "chapterDirectory": "CH_WIN11_AD_Pathway",
+      "directoryExists": true
+    },
+    {
+      "resourceId": "workbook:windows-11-12-ad-gpo-persistence",
+      "fullyQualifiedName": "opencyberrange.curriculum.windows.workbook.windows-11-12-ad-gpo-persistence",
+      "labSlug": "windows-11-12-ad-gpo-persistence",
+      "trackSlug": "windows",
+      "path": "wiki/range/winpt/CH_WIN11_AD_Pathway/12_AD_GPO_Persistence/",
       "chapterId": "WIN11",
       "chapterDirectory": "CH_WIN11_AD_Pathway",
       "directoryExists": true
@@ -6252,6 +6338,27 @@
         ]
       },
       "API10": {
+        "primary_competency": "web_api",
+        "framework_refs": [
+          "OWASP_TOP10",
+          "OWASP_ASVS"
+        ]
+      },
+      "WAF01": {
+        "primary_competency": "web_api",
+        "framework_refs": [
+          "OWASP_TOP10",
+          "OWASP_ASVS"
+        ]
+      },
+      "WAF02": {
+        "primary_competency": "web_api",
+        "framework_refs": [
+          "OWASP_TOP10",
+          "OWASP_ASVS"
+        ]
+      },
+      "WAF03": {
         "primary_competency": "web_api",
         "framework_refs": [
           "OWASP_TOP10",
@@ -10302,6 +10409,29 @@
       ]
     },
     {
+      "resourceId": "badge:web:13",
+      "name": "web:13",
+      "trackSlug": "web",
+      "levelNumber": 13,
+      "labs": [
+        "web-13-1-bunkerweb-edge-baseline-tuning",
+        "web-13-2-bunkerweb-crs-tuning-exceptions",
+        "web-13-3-bunkerweb-edge-incident-triage"
+      ],
+      "competencies": [
+        "APP-004",
+        "IR-002",
+        "PROF-001",
+        "PROF-003",
+        "PROF-004",
+        "PROF-010",
+        "SOC-001",
+        "WEB-009",
+        "WEB-012",
+        "WEB-019"
+      ]
+    },
+    {
       "resourceId": "badge:web:2",
       "name": "web:2",
       "trackSlug": "web",
@@ -10390,6 +10520,8 @@
       "labs": [
         "windows-11-1-ad-domain-enumeration",
         "windows-11-10-host-evasion-detection",
+        "windows-11-11-ad-trust-sidhistory",
+        "windows-11-12-ad-gpo-persistence",
         "windows-11-2-kerberoasting",
         "windows-11-3-asrep-spray",
         "windows-11-4-acl-dacl-abuse",
@@ -10771,8 +10903,8 @@
             "prerequisites": [
               "WIN10"
             ],
-            "exercises": 10,
-            "estimated_minutes": 1025,
+            "exercises": 12,
+            "estimated_minutes": 1255,
             "recommended_next": "LIN01",
             "status": "published",
             "intro": "CH_WIN11_AD_Pathway/00_Introduction.md"
@@ -11358,6 +11490,47 @@
             "estimated_minutes": 75,
             "status": "published",
             "intro": "CH_API10_API10_Unsafe_Upstream_Consumption/00_Introduction.md"
+          },
+          {
+            "id": "WAF01",
+            "directory": "CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning",
+            "display_name": "WAF1 BunkerWeb Edge Baseline and Log Triage",
+            "difficulty": "beginner",
+            "prerequisites": [
+              "WEB11"
+            ],
+            "exercises": 1,
+            "estimated_minutes": 60,
+            "recommended_next": "WAF02",
+            "status": "published",
+            "intro": "CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/00_Introduction.md"
+          },
+          {
+            "id": "WAF02",
+            "directory": "CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions",
+            "display_name": "WAF2 BunkerWeb CRS Tuning and Exceptions",
+            "difficulty": "intermediate",
+            "prerequisites": [
+              "WAF01"
+            ],
+            "exercises": 1,
+            "estimated_minutes": 75,
+            "recommended_next": "WAF03",
+            "status": "published",
+            "intro": "CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/00_Introduction.md"
+          },
+          {
+            "id": "WAF03",
+            "directory": "CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage",
+            "display_name": "WAF3 BunkerWeb Edge Incident Triage and Cutover Review",
+            "difficulty": "intermediate",
+            "prerequisites": [
+              "WAF02"
+            ],
+            "exercises": 1,
+            "estimated_minutes": 90,
+            "status": "published",
+            "intro": "CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/00_Introduction.md"
           }
         ]
       },

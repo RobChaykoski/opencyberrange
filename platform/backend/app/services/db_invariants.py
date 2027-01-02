@@ -121,10 +121,36 @@ def ensure_one_active_session(conn) -> None:
     logger.info("Active lab-session uniqueness index ready")
 
 
+def ensure_terminal_sessions_closed(conn) -> None:
+    """Backfill stopped_at for terminal lab sessions left open by old cleanup.
+
+    Historical cleanup paths marked rows stopped/expired/error without setting
+    stopped_at. Analytics and learning-time calculations rely on the end
+    timestamp, so close those rows deterministically using the session expiry
+    (or start time) rather than wall-clock time.
+    """
+    if conn.dialect.name != "postgresql":
+        return
+    result = conn.execute(
+        text(
+            """
+            UPDATE lab_sessions
+            SET stopped_at = COALESCE(stopped_at, expires_at, started_at, now())
+            WHERE status IN ('stopped', 'expired', 'error')
+              AND stopped_at IS NULL
+            """
+        )
+    )
+    count = getattr(result, "rowcount", 0) or 0
+    if count:
+        logger.info("Closed %s terminal lab session(s) with missing stopped_at", count)
+
+
 def apply(engine) -> None:
     if engine.dialect.name != "postgresql":
         return
     with engine.begin() as conn:
         ensure_enrollment_unique(conn)
         ensure_one_active_session(conn)
+        ensure_terminal_sessions_closed(conn)
         ensure_audit_protection(conn)

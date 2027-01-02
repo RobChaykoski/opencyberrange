@@ -148,5 +148,14 @@ nav:
   - "API10: API10 Unsafe Upstream Consumption":
     - Introduction: CH_API10_API10_Unsafe_Upstream_Consumption/00_Introduction.md
     - "API10 \u2014 Unsafe Upstream Consumption": CH_API10_API10_Unsafe_Upstream_Consumption/01_API10_Unsafe_Upstream_Consumption.md
+  - "WAF01: WAF1 BunkerWeb Edge Baseline and Log Triage":
+    - Introduction: CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/00_Introduction.md
+    - "WAF1 \u2014 BunkerWeb Edge Baseline and Log Triage": CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning.md
+  - "WAF02: WAF2 BunkerWeb CRS Tuning and Exceptions":
+    - Introduction: CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/00_Introduction.md
+    - "WAF2 \u2014 BunkerWeb CRS Tuning and Exceptions": CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions.md
+  - "WAF03: WAF3 BunkerWeb Edge Incident Triage and Cutover Review":
+    - Introduction: CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/00_Introduction.md
+    - "WAF3 \u2014 BunkerWeb Edge Incident Triage and Cutover Review": CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

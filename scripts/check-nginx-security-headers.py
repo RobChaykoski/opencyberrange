@@ -138,6 +138,11 @@ for path in NGINX_FILES:
     if "error_page 403 = @wiki_denied;" not in wiki_index:
         fail(f"{path.name} /wiki/ must redirect 403 with the named wiki denied location")
 
+    # Source maps are not shipped; DevTools probes should be a quiet 404.
+    map_probe = block_after(text, "location ~* \\.map$ {")
+    if not map_probe or "return 404;" not in map_probe or "access_log off;" not in map_probe:
+        fail(f"{path.name} must return a quiet 404 for .map source-map probes")
+
 if failures:
     sys.exit(1)
 

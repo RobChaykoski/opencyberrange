@@ -24,9 +24,9 @@ links.
 | Software Security | 6 |
 | Space | 8 |
 | Vulnerability Management | 8 |
-| Web | 41 |
-| Windows | 63 |
-| **Total** | **301** |
+| Web | 44 |
+| Windows | 65 |
+| **Total** | **306** |
 
 ## Labs
 
@@ -246,6 +246,9 @@ links.
 | Web | API9 — API Inventory and Deprecation (`web-12-9-api-inventory-and-deprecation`) | `wiki/range/webpt/CH_API09_API9_API_Inventory_and_Deprecation/01_API9_API_Inventory_and_Deprecation/` |
 | Web | Basic Directory Enumeration (`web-1-1-basic-directory-enumeration`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/05_Content_Directory_and_File_Discovery/` |
 | Web | Basic SQL Injection (Login) (`web-2-1-basic-sql-injection-get`) | `wiki/range/webpt/CH_WEB02_Web_Exploitation/01_Basic_SQL_Injection/` |
+| Web | BunkerWeb Edge: Baseline and Log Triage (`web-13-1-bunkerweb-edge-baseline-tuning`) | `wiki/range/webpt/CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning/` |
+| Web | BunkerWeb Edge: CRS Tuning and Exceptions (`web-13-2-bunkerweb-crs-tuning-exceptions`) | `wiki/range/webpt/CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/` |
+| Web | BunkerWeb Edge: Incident Triage and Cutover Review (`web-13-3-bunkerweb-edge-incident-triage`) | `wiki/range/webpt/CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage/` |
 | Web | Comprehensive Web Reconnaissance (`web-1-6-comprehensive-web-reconnaissance`) | `wiki/range/webpt/CH_WEB01_Web_Reconnaissance/11_Comprehensive_Web_Reconnaissance/` |
 | Web | DevSecOps: Anonymous Kubelet API and Secret Exposure (`web-11-12-kubelet-anonymous-api`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/12_Kubelet_Anonymous_API/` |
 | Web | DevSecOps: CI/CD Pipeline Security (`web-11-6-devsecops-pipeline`) | `wiki/range/webpt/CH_WEB11_AppSec_Pathway/06_DevSecOps_Pipeline/` |
@@ -278,8 +281,10 @@ links.
 | Windows | Active Directory: Credential Dumping and Ticket Abuse (`windows-11-7-dcsync-tickets`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/07_DCSync_and_Tickets/` |
 | Windows | Active Directory: Delegation Abuse (`windows-11-5-delegation-abuse`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/05_Delegation_Abuse/` |
 | Windows | Active Directory: Domain Enumeration and Attack-Path Mapping (`windows-11-1-ad-domain-enumeration`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/01_AD_Domain_Enumeration/` |
+| Windows | Active Directory: GPO Abuse and SYSVOL Credential Exposure (`windows-11-12-ad-gpo-persistence`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/12_AD_GPO_Persistence/` |
 | Windows | Active Directory: GPO, LAPS, and Tiered Administration Defence (`windows-11-8-gpo-laps-defence`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/08_GPO_and_LAPS_Defence/` |
 | Windows | Active Directory: Kerberoasting (`windows-11-2-kerberoasting`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/02_Kerberoasting/` |
+| Windows | Active Directory: Trust Boundaries and SIDHistory Abuse (`windows-11-11-ad-trust-sidhistory`) | `wiki/range/winpt/CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory/` |
 | Windows | Basic Windows Port Scan (`windows-1-1-basic-port-scan`) | `wiki/range/winpt/CH01_Enumeration/01_Basic_Port_Scan/` |
 | Windows | CME Credential Reuse Automation (`windows-8-5-cme-credential-reuse-automation`) | `wiki/range/winpt/CH08_Credential_Reuse/05_CME_Credential_Reuse_Automation/` |
 | Windows | Complete Windows Penetration Test (`windows-9-3-complete-windows-penetration-test`) | `wiki/range/winpt/CH09_Assessment/03_Complete_Windows_Penetration_Test/` |

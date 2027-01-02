@@ -18392,6 +18392,240 @@
         ]
       },
       {
+        "resourceId": "contract:web-13-1-bunkerweb-edge-baseline-tuning",
+        "name": "web-13-1-bunkerweb-edge-baseline-tuning",
+        "track": "Web",
+        "difficulty": "beginner",
+        "expectedDurationMinutes": 60,
+        "prerequisites": [
+          "web-11-1-api-inventory"
+        ],
+        "workbook": "wiki/range/webpt/CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning/01_WAF1_BunkerWeb_Edge_Baseline_Tuning/",
+        "competencyIds": [
+          {
+            "id": "WEB-019",
+            "weight": 0.4
+          },
+          {
+            "id": "WEB-009",
+            "weight": 0.3
+          },
+          {
+            "id": "PROF-001",
+            "weight": 0.2
+          },
+          {
+            "id": "PROF-004",
+            "weight": 0.1
+          }
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/web-13-1-bunkerweb-edge-baseline-tuning.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        },
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "0.1.0",
+        "flagRequired": true,
+        "testStepsCount": 4,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Write a tuning note that states the current rule-engine mode, one normal workflow, and one false-positive risk."
+        ]
+      },
+      {
+        "resourceId": "contract:web-13-2-bunkerweb-crs-tuning-exceptions",
+        "name": "web-13-2-bunkerweb-crs-tuning-exceptions",
+        "track": "Web",
+        "difficulty": "intermediate",
+        "expectedDurationMinutes": 75,
+        "prerequisites": [
+          "web-13-1-bunkerweb-edge-baseline-tuning"
+        ],
+        "workbook": "wiki/range/webpt/CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/",
+        "competencyIds": [
+          {
+            "id": "WEB-009",
+            "weight": 0.4
+          },
+          {
+            "id": "WEB-012",
+            "weight": 0.3
+          },
+          {
+            "id": "APP-004",
+            "weight": 0.2
+          },
+          {
+            "id": "PROF-003",
+            "weight": 0.1
+          }
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/web-13-2-bunkerweb-crs-tuning-exceptions.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        },
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "0.1.0",
+        "flagRequired": true,
+        "testStepsCount": 4,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Write a tuning record naming the false-positive transaction, the narrow exclusion scope, and the verification step."
+        ]
+      },
+      {
+        "resourceId": "contract:web-13-3-bunkerweb-edge-incident-triage",
+        "name": "web-13-3-bunkerweb-edge-incident-triage",
+        "track": "Web",
+        "difficulty": "intermediate",
+        "expectedDurationMinutes": 90,
+        "prerequisites": [
+          "web-13-2-bunkerweb-crs-tuning-exceptions"
+        ],
+        "workbook": "wiki/range/webpt/CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage/01_WAF3_BunkerWeb_Edge_Incident_Triage/",
+        "competencyIds": [
+          {
+            "id": "SOC-001",
+            "weight": 0.4
+          },
+          {
+            "id": "IR-002",
+            "weight": 0.3
+          },
+          {
+            "id": "WEB-019",
+            "weight": 0.2
+          },
+          {
+            "id": "PROF-010",
+            "weight": 0.1
+          }
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/web-13-3-bunkerweb-edge-incident-triage.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        },
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "0.1.0",
+        "flagRequired": true,
+        "testStepsCount": 4,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Write an incident note that identifies the false-positive transaction, the true-positive attack block, and the recommended change."
+        ]
+      },
+      {
         "resourceId": "contract:web-2-1-basic-sql-injection-get",
         "name": "web-2-1-basic-sql-injection-get",
         "track": "Web",
@@ -19927,6 +20161,154 @@
           "Pass every automated test step in the lab manifest.",
           "Build a timeline of at least six events with host, time, source endpoint, and technique.",
           "Write two detection rules (Sigma or KQL) with a false-positive note and a triage decision."
+        ]
+      },
+      {
+        "resourceId": "contract:windows-11-11-ad-trust-sidhistory",
+        "name": "windows-11-11-ad-trust-sidhistory",
+        "track": "Windows",
+        "difficulty": "advanced",
+        "expectedDurationMinutes": 120,
+        "prerequisites": [
+          "windows-11-1-ad-domain-enumeration"
+        ],
+        "workbook": "wiki/range/winpt/CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory/",
+        "competencyIds": [
+          {
+            "id": "LIN-020",
+            "weight": 0.4
+          },
+          {
+            "id": "WIN-012",
+            "weight": 0.35
+          },
+          {
+            "id": "WIN-021",
+            "weight": 0.25
+          }
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/windows-11-11-ad-trust-sidhistory.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        },
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "1.0.0",
+        "flagRequired": true,
+        "testStepsCount": 4,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Write an analyst finding that names the trust, the injected SIDHistory account, and the mitigation."
+        ]
+      },
+      {
+        "resourceId": "contract:windows-11-12-ad-gpo-persistence",
+        "name": "windows-11-12-ad-gpo-persistence",
+        "track": "Windows",
+        "difficulty": "advanced",
+        "expectedDurationMinutes": 110,
+        "prerequisites": [
+          "windows-11-8-gpo-laps-defence"
+        ],
+        "workbook": "wiki/range/winpt/CH_WIN11_AD_Pathway/12_AD_GPO_Persistence/",
+        "competencyIds": [
+          {
+            "id": "LIN-020",
+            "weight": 0.4
+          },
+          {
+            "id": "WIN-012",
+            "weight": 0.35
+          },
+          {
+            "id": "WIN-021",
+            "weight": 0.25
+          }
+        ],
+        "evidence": [
+          {
+            "type": "flag",
+            "weight": 0.35,
+            "source": "lab.flag",
+            "validation": "exact_match"
+          },
+          {
+            "type": "validation_step",
+            "weight": 0.35,
+            "source": "platform/tester/manifests/windows-11-12-ad-gpo-persistence.yaml",
+            "validation": "all_steps_pass"
+          },
+          {
+            "type": "analyst_answer",
+            "weight": 0.2,
+            "source": "workbook.analysis_questions",
+            "validation": "rubric"
+          },
+          {
+            "type": "artifact",
+            "weight": 0.1,
+            "source": "submitted_artifact",
+            "validation": "rubric"
+          }
+        ],
+        "prohibitedCollection": [
+          "keystrokes",
+          "mouse_movement",
+          "exhaustive_terminal_history"
+        ],
+        "assessmentReliability": {
+          "level": "medium",
+          "score": 0.65,
+          "evidence_completeness": "medium",
+          "determinism": "deterministic",
+          "independent_validation": "pending",
+          "rationale": "Baseline contract derived from the reviewed competency mapping. The evidence types and weights are explicit; live harness evidence and analyst-answer moderation are required before marking reviewed."
+        },
+        "reviewStatus": "baseline_derived",
+        "reviewedAt": null,
+        "contentVersion": "1.0.0",
+        "flagRequired": true,
+        "testStepsCount": 4,
+        "assessmentCriteria": [
+          "Submit the correct flag.",
+          "Pass every automated test step in the lab manifest.",
+          "Write an analyst finding that names the abused GPO, the SYSVOL exposure, and the remediation."
         ]
       },
       {
@@ -31580,6 +31962,93 @@
       ]
     },
     {
+      "resourceId": "manifest:web-13-1-bunkerweb-edge-baseline-tuning",
+      "name": "web-13-1-bunkerweb-edge-baseline-tuning",
+      "labSlug": "web-13-1-bunkerweb-edge-baseline-tuning",
+      "sourcePath": "platform/tester/manifests/web-13-1-bunkerweb-edge-baseline-tuning.yaml",
+      "expectedServices": [
+        {
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "healthTimeoutSeconds": 60,
+      "expectedFlagCount": 1,
+      "expectedFlagIsPlaceholder": true,
+      "stepCount": 4,
+      "stepNames": [
+        "Simulator case endpoint responds",
+        "Baseline settings expose the rule-engine mode",
+        "Submit the identified evidence marker",
+        "Accepted evidence returns the lab flag"
+      ],
+      "maxMemoryMb": 448,
+      "maxCpu": 0.5,
+      "forbiddenNetworks": [
+        "control-plane",
+        "database",
+        "other-learners"
+      ]
+    },
+    {
+      "resourceId": "manifest:web-13-2-bunkerweb-crs-tuning-exceptions",
+      "name": "web-13-2-bunkerweb-crs-tuning-exceptions",
+      "labSlug": "web-13-2-bunkerweb-crs-tuning-exceptions",
+      "sourcePath": "platform/tester/manifests/web-13-2-bunkerweb-crs-tuning-exceptions.yaml",
+      "expectedServices": [
+        {
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "healthTimeoutSeconds": 60,
+      "expectedFlagCount": 1,
+      "expectedFlagIsPlaceholder": true,
+      "stepCount": 4,
+      "stepNames": [
+        "Simulator case endpoint responds",
+        "Exclusion options include the narrow scoped control",
+        "Submit the identified evidence marker",
+        "Accepted evidence returns the lab flag"
+      ],
+      "maxMemoryMb": 448,
+      "maxCpu": 0.5,
+      "forbiddenNetworks": [
+        "control-plane",
+        "database",
+        "other-learners"
+      ]
+    },
+    {
+      "resourceId": "manifest:web-13-3-bunkerweb-edge-incident-triage",
+      "name": "web-13-3-bunkerweb-edge-incident-triage",
+      "labSlug": "web-13-3-bunkerweb-edge-incident-triage",
+      "sourcePath": "platform/tester/manifests/web-13-3-bunkerweb-edge-incident-triage.yaml",
+      "expectedServices": [
+        {
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "healthTimeoutSeconds": 60,
+      "expectedFlagCount": 1,
+      "expectedFlagIsPlaceholder": true,
+      "stepCount": 4,
+      "stepNames": [
+        "Simulator case endpoint responds",
+        "Incident bundle includes the learner-impacting false positive",
+        "Submit the identified evidence marker",
+        "Accepted evidence returns the lab flag"
+      ],
+      "maxMemoryMb": 448,
+      "maxCpu": 0.5,
+      "forbiddenNetworks": [
+        "control-plane",
+        "database",
+        "other-learners"
+      ]
+    },
+    {
       "resourceId": "manifest:web-2-1-basic-sql-injection-get",
       "name": "web-2-1-basic-sql-injection-get",
       "labSlug": "web-2-1-basic-sql-injection-get",
@@ -32243,6 +32712,64 @@
       ],
       "maxMemoryMb": 384,
       "maxCpu": 0.4,
+      "forbiddenNetworks": [
+        "control-plane",
+        "database",
+        "other-learners"
+      ]
+    },
+    {
+      "resourceId": "manifest:windows-11-11-ad-trust-sidhistory",
+      "name": "windows-11-11-ad-trust-sidhistory",
+      "labSlug": "windows-11-11-ad-trust-sidhistory",
+      "sourcePath": "platform/tester/manifests/windows-11-11-ad-trust-sidhistory.yaml",
+      "expectedServices": [
+        {
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "healthTimeoutSeconds": 60,
+      "expectedFlagCount": 1,
+      "expectedFlagIsPlaceholder": true,
+      "stepCount": 4,
+      "stepNames": [
+        "Simulator case endpoint responds",
+        "Identities endpoint includes the injected SIDHistory evidence",
+        "Submit the identified evidence marker",
+        "Accepted evidence returns the lab flag"
+      ],
+      "maxMemoryMb": 448,
+      "maxCpu": 0.5,
+      "forbiddenNetworks": [
+        "control-plane",
+        "database",
+        "other-learners"
+      ]
+    },
+    {
+      "resourceId": "manifest:windows-11-12-ad-gpo-persistence",
+      "name": "windows-11-12-ad-gpo-persistence",
+      "labSlug": "windows-11-12-ad-gpo-persistence",
+      "sourcePath": "platform/tester/manifests/windows-11-12-ad-gpo-persistence.yaml",
+      "expectedServices": [
+        {
+          "port": 8080,
+          "protocol": "tcp"
+        }
+      ],
+      "healthTimeoutSeconds": 60,
+      "expectedFlagCount": 1,
+      "expectedFlagIsPlaceholder": true,
+      "stepCount": 4,
+      "stepNames": [
+        "Simulator case endpoint responds",
+        "SYSVOL excerpt exposes the cpassword evidence marker",
+        "Submit the identified evidence marker",
+        "Accepted evidence returns the lab flag"
+      ],
+      "maxMemoryMb": 448,
+      "maxCpu": 0.5,
       "forbiddenNetworks": [
         "control-plane",
         "database",
@@ -34883,7 +35410,7 @@
       "opt_out": "Listed here with a reason and review date; the lab is graded by its flag and automated test steps only and does not require the evidence notebook.",
       "review_cycle": "Revisit when a lab's assessment criteria or workbook gains a non-flag finding, report, or evidence artifact, or at the next curriculum review."
     },
-    "optInCount": 140,
+    "optInCount": 145,
     "optOutCount": 172,
     "optOuts": [
       {

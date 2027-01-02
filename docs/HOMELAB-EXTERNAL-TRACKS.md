@@ -38,7 +38,7 @@ Apply these rules before starting any external homelab track:
 | Track | Optional outside-the-platform route | OpenCyberRange companion | Approximate ceiling |
 |---|---|---|---|
 | **Wazuh SIEM** | Official single-node Wazuh 4.14.10 containers bound to loopback | `soc-4-1-endpoint-detection-wazuh` | ~9 GiB with the WAF target stack |
-| **WAF + Juice Shop** | OWASP ModSecurity CRS in front of a pinned Juice Shop target | [`JUICE-SHOP-LABS.md`](JUICE-SHOP-LABS.md), [`API-SECURITY-LABS.md`](API-SECURITY-LABS.md) | ~2.5 GiB |
+| **WAF + Juice Shop** | OWASP ModSecurity CRS in front of a pinned Juice Shop target, or the optional BunkerWeb edge (`docs/BUNKERWEB-WAF.md`) | [`JUICE-SHOP-LABS.md`](JUICE-SHOP-LABS.md), [`API-SECURITY-LABS.md`](API-SECURITY-LABS.md), `web-13-1..3` WAF labs | ~2.5 GiB |
 | **Local AI SOC triage** | [`services/soc-copilot`](../services/soc-copilot/README.md) with deterministic fallback and optional local Ollama | `soc-5-1-alert-triage-case-management` | 256 MiB for the copilot; model budget separate |
 | **Security Onion** | Official ISO VM; start in Import mode, then Evaluation | `soc-8-1-security-onion-capstone` | 4–6 GiB Import / 10–12 GiB Evaluation |
 | **Android static analysis** | Local MobSF container for static APK review | No bundled lab; pair with mobile security concepts | ~3 GiB |

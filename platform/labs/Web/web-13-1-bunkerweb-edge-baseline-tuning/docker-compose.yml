@@ -1,0 +1,25 @@
+services:
+  sim:
+    build:
+      context: ../../_shared/simulator
+      dockerfile: Dockerfile
+    hostname: sim
+    mem_limit: 192m
+    cpus: 0.25
+    pids_limit: 128
+    labels:
+      ip_offset: '61'
+    environment:
+      LAB_ID: web-13-1-bunkerweb-edge-baseline-tuning
+      FLAG: OCR{bunk3rw3b_d3t3ct_0nly}
+      LAB_FIXTURE: /app/fixture.json
+    volumes:
+    - ${LABS_HOST_PATH}/Web/web-13-1-bunkerweb-edge-baseline-tuning/containers/sim/fixture.json:/app/fixture.json:ro
+    read_only: true
+    tmpfs:
+    - /tmp:size=16m
+    security_opt:
+    - no-new-privileges:true
+    cap_drop:
+    - ALL
+    restart: unless-stopped

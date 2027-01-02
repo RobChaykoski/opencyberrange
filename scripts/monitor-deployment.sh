@@ -78,8 +78,10 @@ check_health() {
 
 check_workbook() {
   local code
-  code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 10 https://127.0.0.1:8443/wiki/ || echo 000)
-  [ "$code" = "200" ] || [ "$code" = "302" ] || issues+=("workbook-8443")
+  # /login is a 200 SPA route on the legacy 8443 origin; /wiki/ intentionally
+  # redirects to /login when unauthenticated and produced noisy 302 probes.
+  code=$(curl -sk -o /dev/null -w '%{http_code}' --max-time 10 https://127.0.0.1:8443/login || echo 000)
+  [ "$code" = "200" ] || issues+=("workbook-8443")
 }
 
 check_containers() {

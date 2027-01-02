@@ -1,5 +1,5 @@
 framework: NICE
-generated_at: '2026-12-26T20:29:52.873190+00:00'
+generated_at: '2027-01-02T03:24:23.357090+00:00'
 mappings:
   ai-1-1-prompt-injection-basics:
     confidence: medium
@@ -5148,6 +5148,62 @@ mappings:
     - DD-WRL-005
     - PD-WRL-007
     - DD-WRL-003
+  web-13-1-bunkerweb-edge-baseline-tuning:
+    confidence: low
+    knowledge:
+    - K0783
+    - K0844
+    - K0969
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0172
+    - S0175
+    source: derived_from_competency_and_category
+    tasks:
+    - T1319
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-13-2-bunkerweb-crs-tuning-exceptions:
+    confidence: low
+    knowledge:
+    - K0639
+    - K0674
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0466
+    source: derived_from_competency_and_category
+    tasks:
+    - T1319
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
+  web-13-3-bunkerweb-edge-incident-triage:
+    confidence: medium
+    knowledge:
+    - K0755
+    - K0783
+    - K0844
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0642
+    source: derived_from_competency_and_category
+    tasks:
+    - T1108
+    - T1190
+    - T1319
+    work_roles:
+    - DD-WRL-005
+    - PD-WRL-007
+    - DD-WRL-003
   web-2-1-basic-sql-injection-get:
     confidence: medium
     knowledge:
@@ -5585,6 +5641,50 @@ mappings:
     - PD-WRL-003
     - PD-WRL-002
     - IN-WRL-001
+  windows-11-11-ad-trust-sidhistory:
+    confidence: medium
+    knowledge:
+    - K0742
+    - K0746
+    - K0747
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0844
+    - S0574
+    - S0587
+    source: derived_from_competency_and_category
+    tasks:
+    - T1548
+    - T0292
+    - T0309
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
+  windows-11-12-ad-gpo-persistence:
+    confidence: medium
+    knowledge:
+    - K0746
+    - K0747
+    - K0685
+    review_status: provisional
+    reviewed_at: null
+    reviewed_by: null
+    skills:
+    - S0448
+    - S0449
+    - S0484
+    source: derived_from_competency_and_category
+    tasks:
+    - T1130
+    - T1119
+    - T1177
+    work_roles:
+    - PD-WRL-001
+    - IO-WRL-005
+    - IO-WRL-006
   windows-11-2-kerberoasting:
     confidence: medium
     knowledge:

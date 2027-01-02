@@ -15,7 +15,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 |---|---|---|---|---|---:|---|---|---|---|---|
 | `beginning-cybersecurity` | Beginning Cybersecurity | New learners with everyday computer experience and no assumed cybersecurity background. Suitable for any age. | beginner | None | 18 | 7h 00m | RangeBox with browser, terminal, and beginner lab targets | `netfor` | Entry-level Cyber Defense Analyst; IT Support; SOC Analyst (entry) | published |
 | `netfor` | Network Security | Beginner-to-intermediate learners who need network foundations, log analysis, and packet evidence. | beginner | BEG04 | 25 | 21h 45m | RangeBox with terminal, browser, and network lab targets | `webpt` | Network Defender; SOC Analyst; Network Engineer | published |
-| `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 41 | 53h 20m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
+| `webpt` | Web Application Security | Intermediate learners who can use a terminal and understand HTTP basics. | intermediate | NET00, NET01 | 44 | 57h 05m | RangeBox with browser, terminal, and web lab targets | `software-security` | Application Security Tester; Penetration Tester; Secure Developer | published |
 | `software-security` | Software Security | Intermediate learners who can read code and understand web requests. | intermediate | WEB02 | 6 | 2h 55m | RangeBox with browser and software-security lab targets | `malware` | Secure Developer; Application Security Engineer; Penetration Tester | published |
 | `malware` | Malware Analysis | Intermediate learners with networking and forensic evidence experience. | intermediate | NET02, FOR01 | 10 | 7h 25m | RangeBox with terminal and isolated malware-analysis targets | `forensics` | Malware Analyst; Incident Responder; Threat Intelligence Analyst | published |
 | `forensics` | Digital Forensics | Intermediate learners who want to investigate memory, disk, endpoint, email, browser, and network evidence. | intermediate | NET02 | 5 | 4h 35m | RangeBox with forensic evidence images, PCAPs, and the synthetic DFIR evidence pack | `osint` | Digital Forensics Examiner; Incident Responder; Threat Intelligence Analyst | published |
@@ -23,7 +23,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `identity` | Identity & Access | Intermediate learners interested in authentication, federation, and account lifecycle. | intermediate | NET00 | 14 | 18h 45m | RangeBox with browser and identity lab targets; Keycloak, Authentik, and OpenIAM containers or VMs | `forensics` | IAM Analyst; SOC Analyst; Identity Engineer | published |
 | `ot` | OT/ICS Security | Intermediate learners interested in industrial control systems and Modbus. | intermediate | NET00 | 4 | 3h 00m | RangeBox with terminal and Modbus lab target | `ai` | OT Security Analyst; ICS Engineer; SOC Analyst | published |
 | `ai` | AI Hacking | Intermediate learners exploring prompt injection, policy bypass, and AI-assisted security. | intermediate | WEB02 | 15 | 14h 15m | RangeBox with browser and mock AI lab target | `winpt` | AI Security Analyst; Red Team Operator; Secure AI Developer | published |
-| `winpt` | Windows Penetration Testing | Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience. | intermediate | BEG04, NET00 | 63 | 120h 20m | RangeBox with terminal, browser, and Windows lab targets | `linpt` | Penetration Tester; Red Team Operator; SOC Analyst | published |
+| `winpt` | Windows Penetration Testing | Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience. | intermediate | BEG04, NET00 | 65 | 124h 10m | RangeBox with terminal, browser, and Windows lab targets | `linpt` | Penetration Tester; Red Team Operator; SOC Analyst | published |
 | `linpt` | Linux Fundamentals | Intermediate learners building Linux enumeration, SSH access, privilege escalation, and detection skills. | intermediate | WIN09 | 30 | 38h 45m | RangeBox with terminal and Linux lab targets | `webpt` | Penetration Tester; Linux Administrator; Incident Responder | published |
 | `msfpt` | Metasploit Operations | Learners who have completed the beginner pathway or have equivalent Linux and network service experience. | intermediate | LIN01, NET00 | 8 | 13h 15m | RangeBox with terminal, Kali tools, and a KVM-capable isolated Metasploitable 2 target | `soc` | Penetration Tester; Red Team Operator; SOC Analyst | published |
 | `vm` | Vulnerability Management | Learners moving from exploitation into defensive exposure management, asset ownership, and remediation. | intermediate | BEG04, NET00 | 8 | 10h 15m | RangeBox with Linux and Windows targets, OpenVAS/Greenbone, and a synthetic asset inventory | `soc` | Vulnerability Management Analyst; Security Analyst; Risk Analyst; Patch Manager | published |
@@ -67,6 +67,9 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `API08` | API8 API Misconfiguration | `CH_API08_API8_API_Misconfiguration` | beginner | API07 | 1 | 45m | `API09` | published |
 | `API09` | API9 API Inventory and Deprecation | `CH_API09_API9_API_Inventory_and_Deprecation` | intermediate | API08 | 1 | 1h 00m | `API10` | published |
 | `API10` | API10 Unsafe Upstream Consumption | `CH_API10_API10_Unsafe_Upstream_Consumption` | advanced | API09 | 1 | 1h 15m | `—` | published |
+| `WAF01` | WAF1 BunkerWeb Edge Baseline and Log Triage | `CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning` | beginner | WEB11 | 1 | 1h 00m | `WAF02` | published |
+| `WAF02` | WAF2 BunkerWeb CRS Tuning and Exceptions | `CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions` | intermediate | WAF01 | 1 | 1h 15m | `WAF03` | published |
+| `WAF03` | WAF3 BunkerWeb Edge Incident Triage and Cutover Review | `CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage` | intermediate | WAF02 | 1 | 1h 30m | `—` | published |
 | `SWSEC01` | Software Security Foundations | `CH_SWSEC_Software_Security` | intermediate | WEB02 | 2 | 30m | `SWSEC02` | published |
 | `SWSEC02` | API Testing with Karate | `CH_SWSEC_Karate_API_Testing` | intermediate | SWSEC01 | 4 | 2h 25m | `MAL01` | published |
 | `MAL01` | Malware Fundamentals | `CH_MAL01_Malware_Fundamentals` | intermediate | NET02 | 7 | 5h 25m | `MAL02` | published |
@@ -112,7 +115,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `WIN08` | Credential Reuse and Lateral Movement | `CH08_Credential_Reuse` | intermediate | WIN07 | 5 | 10h 00m | `WIN09` | published |
 | `WIN09` | Complete Network Assessment | `CH09_Assessment` | intermediate | WIN08 | 3 | 6h 00m | `WIN10` | published |
 | `WIN10` | Active Directory and Authentication | `CH_WIN10_AD_Authentication` | beginner | WIN02 | 2 | 1h 15m | `WIN11` | published |
-| `WIN11` | Active Directory Attack Pathway | `CH_WIN11_AD_Pathway` | intermediate | WIN10 | 10 | 17h 05m | `LIN01` | published |
+| `WIN11` | Active Directory Attack Pathway | `CH_WIN11_AD_Pathway` | intermediate | WIN10 | 12 | 20h 55m | `LIN01` | published |
 | `LIN01` | Linux Service Enumeration | `CH_LIN01_Linux_Service_Enumeration` | beginner | WIN01 | 6 | 12h 00m | `LIN01B` | published |
 | `LIN01B` | Network Discovery | `CH_LIN01B_Network_Discovery` | beginner | LIN01 | 2 | 1h 10m | `LIN02` | published |
 | `LIN02` | SSH Authentication and Discovery | `CH_LIN02_SSH_Authentication` | intermediate | LIN01B | 3 | 6h 00m | `LIN02B` | published |
@@ -227,8 +230,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** Intermediate learners who can use a terminal and understand HTTP basics.
 - **Difficulty:** intermediate
 - **Track prerequisites:** NET00, NET01
-- **Exercises:** 41
-- **Estimated duration:** 53h 20m
+- **Exercises:** 44
+- **Estimated duration:** 57h 05m
 - **Required environment:** RangeBox with browser, terminal, and web lab targets
 - **Recommended next track:** `software-security`
 - **Role alignment:** Application Security Tester, Penetration Tester, Secure Developer
@@ -252,6 +255,9 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 | `API08` — API8 API Misconfiguration | `CH_API08_API8_API_Misconfiguration` | API07 | `API09` |
 | `API09` — API9 API Inventory and Deprecation | `CH_API09_API9_API_Inventory_and_Deprecation` | API08 | `API10` |
 | `API10` — API10 Unsafe Upstream Consumption | `CH_API10_API10_Unsafe_Upstream_Consumption` | API09 | `—` |
+| `WAF01` — WAF1 BunkerWeb Edge Baseline and Log Triage | `CH_WAF01_WAF1_BunkerWeb_Edge_Baseline_Tuning` | WEB11 | `WAF02` |
+| `WAF02` — WAF2 BunkerWeb CRS Tuning and Exceptions | `CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions` | WAF01 | `WAF03` |
+| `WAF03` — WAF3 BunkerWeb Edge Incident Triage and Cutover Review | `CH_WAF03_WAF3_BunkerWeb_Edge_Incident_Triage` | WAF02 | `—` |
 
 ### Software Security (`software-security`)
 
@@ -398,8 +404,8 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 - **Audience:** Intermediate learners who have completed the beginner pathway or have equivalent terminal and networking experience.
 - **Difficulty:** intermediate
 - **Track prerequisites:** BEG04, NET00
-- **Exercises:** 63
-- **Estimated duration:** 120h 20m
+- **Exercises:** 65
+- **Estimated duration:** 124h 10m
 - **Required environment:** RangeBox with terminal, browser, and Windows lab targets
 - **Recommended next track:** `linpt`
 - **Role alignment:** Penetration Tester, Red Team Operator, SOC Analyst
@@ -622,7 +628,7 @@ Framework alignment is selective. See [Framework alignment](FRAMEWORKS.md).
 
 ## Recommended pathway
 
-`BEG01` → `BEG02` → `BEG03` → `BEG04` → `NET00` → `NET01` → `NET01B` → `NET02` → `NET03` → `NET04` → `NET00B` → `NET00C` → `NET00D` → `WEB01` → `WEB01B` → `WEB02` → `WEB02B` → `WEB03` → `WEB11` → `API01` → `API02` → `API03` → `API04` → `API05` → `API06` → `API07` → `API08` → `API09` → `API10` → `SWSEC01` → `SWSEC02` → `MAL01` → `MAL02` → `MAL03` → `FOR01` → `FOR02` → `FOR03` → `FOR03B` → `OSINT01` → `OSINT02` → `OSINT03` → `IAM01` → `IAM02` → `IAM03` → `IAM04` → `IAM05` → `IAM06` → `IAM07` → `IAM08` → `IAM09` → `OT01` → `OT02` → `AI01` → `AI02` → `AI03` → `AI04` → `AI05` → `AI06` → `AI07` → `AI08` → `AI09` → `AI10` → `AI11` → `AI12` → `WIN01` → `WIN02` → `WIN03` → `WIN04` → `WIN05` → `WIN06` → `WIN07` → `WIN08` → `WIN09` → `WIN10` → `WIN11` → `LIN01` → `LIN01B` → `LIN02` → `LIN02B` → `LIN03` → `LIN03B` → `LIN04` → `LIN05` → `LIN09` → `MSF01` → `MSF02` → `VM01` → `VM02` → `VM03` → `VM04` → `VM05` → `VM06` → `VM07` → `VM08` → `SOC01` → `SOC02` → `SOC03` → `SOC04` → `SOC05` → `SOC06` → `SOC07` → `SOC08` → `PLAT01` → `PLAT02` → `PLAT03` → `PLAT04` → `PLAT05` → `PLAT06` → `PLAT07` → `PLAT08` → `PLAT09` → `NENG01` → `NENG02` → `NENG03` → `NENG04` → `NENG05` → `NENG06` → `NENG07` → `NENG08` → `NENG09` → `DET01` → `DET02` → `DET03` → `DET04` → `DET05` → `DET06` → `DET07` → `CP01` → `CP02` → `CP03` → `NTN01` → `NTN02` → `NTN03` → `NTN04` → `NTN05` → `NTN06` → `NTN07` → `NTN08`
+`BEG01` → `BEG02` → `BEG03` → `BEG04` → `NET00` → `NET01` → `NET01B` → `NET02` → `NET03` → `NET04` → `NET00B` → `NET00C` → `NET00D` → `WEB01` → `WEB01B` → `WEB02` → `WEB02B` → `WEB03` → `WEB11` → `API01` → `API02` → `API03` → `API04` → `API05` → `API06` → `API07` → `API08` → `API09` → `API10` → `WAF01` → `WAF02` → `WAF03` → `SWSEC01` → `SWSEC02` → `MAL01` → `MAL02` → `MAL03` → `FOR01` → `FOR02` → `FOR03` → `FOR03B` → `OSINT01` → `OSINT02` → `OSINT03` → `IAM01` → `IAM02` → `IAM03` → `IAM04` → `IAM05` → `IAM06` → `IAM07` → `IAM08` → `IAM09` → `OT01` → `OT02` → `AI01` → `AI02` → `AI03` → `AI04` → `AI05` → `AI06` → `AI07` → `AI08` → `AI09` → `AI10` → `AI11` → `AI12` → `WIN01` → `WIN02` → `WIN03` → `WIN04` → `WIN05` → `WIN06` → `WIN07` → `WIN08` → `WIN09` → `WIN10` → `WIN11` → `LIN01` → `LIN01B` → `LIN02` → `LIN02B` → `LIN03` → `LIN03B` → `LIN04` → `LIN05` → `LIN09` → `MSF01` → `MSF02` → `VM01` → `VM02` → `VM03` → `VM04` → `VM05` → `VM06` → `VM07` → `VM08` → `SOC01` → `SOC02` → `SOC03` → `SOC04` → `SOC05` → `SOC06` → `SOC07` → `SOC08` → `PLAT01` → `PLAT02` → `PLAT03` → `PLAT04` → `PLAT05` → `PLAT06` → `PLAT07` → `PLAT08` → `PLAT09` → `NENG01` → `NENG02` → `NENG03` → `NENG04` → `NENG05` → `NENG06` → `NENG07` → `NENG08` → `NENG09` → `DET01` → `DET02` → `DET03` → `DET04` → `DET05` → `DET06` → `DET07` → `CP01` → `CP02` → `CP03` → `NTN01` → `NTN02` → `NTN03` → `NTN04` → `NTN05` → `NTN06` → `NTN07` → `NTN08`
 
 ## Evidence ladder
 

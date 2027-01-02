@@ -162,5 +162,7 @@ nav:
     - "Exercise 11.8 -- GPO, LAPS, and Tiered Administration Defence": CH_WIN11_AD_Pathway/08_GPO_and_LAPS_Defence.md
     - "Exercise 11.9 -- Attack Path and Remediation Capstone": CH_WIN11_AD_Pathway/09_AD_Capstone.md
     - "Exercise 11.10 -- Host Evasion and Credential Theft Telemetry Triage": CH_WIN11_AD_Pathway/10_Host_Evasion_Detection.md
+    - "Exercise 11.11 -- Trust Boundaries and SIDHistory Abuse": CH_WIN11_AD_Pathway/11_AD_Trust_SIDHistory.md
+    - "Exercise 11.12 -- GPO Abuse and SYSVOL Credential Exposure": CH_WIN11_AD_Pathway/12_AD_GPO_Persistence.md
   - "IoT security references": IOT-SECURITY-REFERENCES.md
   - "Free training and certifications": FREE-TRAINING-AND-CERTIFICATIONS.md

@@ -98,6 +98,9 @@ Frameworks registered but not mapped yet are shown as **Not yet**. They remain i
 | `API08` | API8 API Misconfiguration | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `API09` | API9 API Inventory and Deprecation | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `API10` | API10 Unsafe Upstream Consumption | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `WAF01` | WAF1 BunkerWeb Edge Baseline and Log Triage | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `WAF02` | WAF2 BunkerWeb CRS Tuning and Exceptions | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
+| `WAF03` | WAF3 BunkerWeb Edge Incident Triage and Cutover Review | Web Application Security | `web_api` | `OWASP_TOP10` (OWASP Top 10), `OWASP_ASVS` (OWASP Application Security Verification Standard) |
 | `MAL01` | Malware Fundamentals | Malware Analysis | `malware` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `MAL02` | Executable Analysis | Malware Analysis | `malware` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |
 | `MAL03` | Detection and Triage | Malware Analysis | `malware` | `NICE` (NICE Workforce Framework for Cybersecurity), `MITRE_ATTACK` (MITRE ATT&CK) |

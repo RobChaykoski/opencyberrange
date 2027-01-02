@@ -1,0 +1,117 @@
+title: "BunkerWeb Edge: CRS Tuning and Exceptions"
+category: web
+difficulty: intermediate
+estimated_time: 75
+prerequisites:
+  - web-13-1-bunkerweb-edge-baseline-tuning
+# By completion students will be able to:
+learning_outcomes:
+  - Compare a false positive and a true positive ModSecurity CRS transaction
+  - Choose a narrow rule-and-target exclusion instead of disabling the rule engine
+  - Explain why broad rule exclusions weaken WAF coverage
+  - Document a change with its scope, verification, and rollback step
+mapped_skills:
+  - web_api
+assessment_criteria:
+  - Submit the correct flag.
+  - Pass every automated test step in the lab manifest.
+  - Write a tuning record naming the false-positive transaction, the narrow exclusion scope, and the verification step.
+learning_concepts:
+  - ModSecurity CRS
+  - rule exclusions
+  - false positives
+  - ruleRemoveTargetById
+  - change review
+competency_tags:
+  - web.waf_tuning
+  - web.crs_exception
+  - web.rule_exclusion
+  - web.api
+defensive_skills:
+  - keep_the_rule_engine_enabled
+  - scope_exceptions_to_one_rule_and_one_field
+  - compare_false_and_true_positive_transactions
+  - verify_the_exception_with_positive_and_negative_tests
+evidence_required:
+  - flag
+  - command_output
+  - request_response
+  - tuning_record
+analyst_finding_required: true
+report_questions:
+  - Which transaction is the false positive, and how does it differ from the true positive?
+  - Why is a field-scoped exclusion safer than turning off the rule engine or removing the rule ID everywhere?
+  - What positive and negative tests would you run after the change?
+  - What residual risk remains after the exception?
+mitre_attack:
+  - tactic: Initial Access
+    technique: T1190
+    technique_name: Exploit Public-Facing Application
+    detection: Keep CRS enforcement on for the vulnerable route while excluding only the learner-answer field that triggers the false positive.
+owner: OpenCyberRange Curriculum
+content_version: 0.1.0
+reviewed_at: '2027-01-01'
+review_status: new lab; static validation pending live walkthrough
+flag: OCR{cr5_narr0w_3xc3pt10n}
+description: "Tune a BunkerWeb ModSecurity CRS false positive on learner answer text without disabling rule enforcement, and document the narrow exception and verification."
+visibility: public
+week: 13
+offline_only: true
+personal_data: synthetic
+minor_safe_defaults: true
+tools:
+  - curl
+  - python3
+scenario: "The training range promoted its BunkerWeb edge after a baseline review, but learner answer submissions now trigger CRS rule 942430 while a real SQL injection probe hits 942100. Compare the transactions, choose the narrowest exclusion that keeps enforcement for the real attack, and write the change record."
+troubleshooting: "If the simulator does not answer, confirm the lab is running and use the hostname shown in the RangeBox panel. The fixture is deterministic, so every run returns the same evidence shape."
+defensive_takeaways: "Tune WAF false positives with the narrowest possible scope: keep the rule engine on, exclude one rule for one argument on one route, and test both the benign flow and the real attack pattern."
+difficulty_evidence: Static fixture and test contract verified locally; live student walkthrough pending.
+difficulty_evidence_source: validator_and_static_walkthrough
+difficulty_evidence_sample: 0
+difficulty_evidence_quality: provisional
+difficulty_evidence_reviewed_at: '2027-01-01'
+hostnames:
+- ip_offset: '62'
+  hostname: sim
+  description: Synthetic offline WAF case simulator (HTTP/8080)
+topology:
+  nodes:
+  - id: sim
+    label: WAF case simulator
+    type: server
+    ip_offset: '62'
+    ports:
+    - 8080
+    services:
+    - http
+    x: 1
+    y: 1
+hints:
+- text: '`ruleRemoveTargetById` scopes an exclusion to a rule ID and a target; look for it in the exclusion options.'
+  unlock_after_minutes: 5
+- text: TX-201 is a learner answer; TX-202 is a live SQL injection probe against a search route.
+  unlock_after_minutes: 25
+- text: Disabling SecRuleEngine or removing 942430 globally also drops coverage for real traffic.
+  unlock_after_minutes: 50
+test:
+  expected_services:
+  - port: 8080
+    protocol: tcp
+  steps:
+  - name: Simulator case endpoint responds
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/api/case',timeout=10));print('ok' if d.get('lab_id')=='web-13-2-bunkerweb-crs-tuning-exceptions' else 'bad')"
+    expect: ok
+    timeout: 20
+  - name: Exclusion options include the narrow scoped control
+    command: python3 -c "import urllib.request;d=urllib.request.urlopen('http://{target.sim}:8080/api/bunkerweb/exclusions',timeout=10).read().decode('utf-8','ignore');print('evidence_ok' if 'ruleRemoveTargetById' in d and '942430' in d else 'missing')"
+    expect: evidence_ok
+    timeout: 20
+  - name: Submit the identified evidence marker
+    command: python3 -c "import json,urllib.request;r=urllib.request.Request('http://{target.sim}:8080/flag',data=json.dumps({'proof':'ruleRemoveTargetById'}).encode(),headers={'Content-Type':'application/json'});d=json.load(urllib.request.urlopen(r,timeout=10));print('accepted' if d.get('accepted') else 'denied')"
+    expect: accepted
+    timeout: 20
+  - name: Accepted evidence returns the lab flag
+    command: python3 -c "import json,urllib.request;d=json.load(urllib.request.urlopen('http://{target.sim}:8080/flag?proof=ruleRemoveTargetById',timeout=10));print(d.get('flag',''))"
+    expect: OCR{
+    timeout: 20
+workbook: wiki/range/webpt/CH_WAF02_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/01_WAF2_BunkerWeb_CRS_Tuning_and_Exceptions/

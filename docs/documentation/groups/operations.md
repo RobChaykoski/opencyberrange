@@ -8,7 +8,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 - **NIST SP 800-53 Rev. 5:** CM-6, CP-10, IR-4, SI-2, SI-4, AU-2, AU-6
 - **Owner:** Platform operator
 
-36 document(s) in this group.
+37 document(s) in this group.
 
 | Document | Type | Classification | Review | Score | Next review |
 |---|---|---|---|---:|---|
@@ -16,6 +16,7 @@ Deployment, runbooks, backup and restore, availability, monitoring, database int
 | [Alembic drift inventory](../../ALEMBIC-DRIFT-INVENTORY.md) | `reference` | internal | unreviewed |  | unset |
 | [Backup and restore testing](../../BACKUP-RESTORE-TEST.md) | `procedure` | internal | unreviewed |  | unset |
 | [Browser and device matrix](../../BROWSER-MATRIX.md) | `reference` | internal | unreviewed |  | unset |
+| [BunkerWeb edge WAF (optional evaluation)](../../BUNKERWEB-WAF.md) | `procedure` | internal | unreviewed |  | unset |
 | [Database integrity and change attribution](../../DATABASE-INTEGRITY.md) | `reference` | internal | unreviewed |  | unset |
 | [Database schema and Alembic migrations](../../DATABASE-MIGRATIONS.md) | `reference` | internal | unreviewed |  | unset |
 | [Dependency and image workflow](../../DEPENDENCY-WORKFLOW.md) | `procedure` | internal | unreviewed |  | unset |

@@ -18,6 +18,17 @@ background reading around a lab; it is never the assessed path.
 | [CyberStart Canada](https://cybersecurecatalyst.ca/cyberstart/) | Proprietary program page; free program with eligibility rules | Link only. Verify current age, region, and availability with Rogers Cybersecure Catalyst |
 | [Great Learning Academy free cybersecurity courses](https://www.mygreatlearning.com/cybersecurity/free-courses) | Proprietary provider content; free with provider account | Link only. Free courses may issue a provider certificate of completion; verify current terms |
 | [Dark Reading Resource Library](https://www.darkreading.com/resources) | Vendor-sponsored and gated content | Link only; background and current-awareness reading, not assessed content |
+| [How to start RE/malware analysis?](https://hshrzd.wordpress.com/how-to-start/) | No explicit licence on the personal blog | Link only. Do not copy blog text into the Workbook, a lab, or a quiz bank |
+| [j00ru/ctf-tasks](https://github.com/j00ru/ctf-tasks) | Apache-2.0 | Link only; advanced external binary/kernel exploitation practice, not hosted or assessed by OpenCyberRange |
+| [awesome-pcaptools](https://github.com/caesar0301/awesome-pcaptools) | CC0-1.0 | Link only; PCAP/network traffic tooling reference for lab authors |
+| [awesome-web-security](https://github.com/qazbnm456/awesome-web-security) | CC0-1.0 (per repository README) | Link only; web-security reading and tooling reference |
+| [awesome-cyber-skills](https://github.com/joe-shenouda/awesome-cyber-skills) | CC0-1.0 | Link only; hands-on environment index and gap benchmark |
+| [awesome-devsecops](https://github.com/devsecops/awesome-devsecops) | CC0-1.0 | Link only; DevSecOps reading/tooling index; note free/open-source wording when submitting |
+| [awesome-osint](https://github.com/jivoi/awesome-osint) | CC-BY-SA-4.0 | Link only in the OSINT external index; derived lists would keep the share-alike notice |
+| [wtsxDev/reverse-engineering](https://github.com/wtsxDev/reverse-engineering) | No licence declared - all rights reserved | Link only. Do not copy its list or descriptions |
+| [analysis-tools-dev/static-analysis](https://github.com/analysis-tools-dev/static-analysis) | MIT | Link only; SAST/linter tooling reference for DevSecOps and Software Security reading |
+| [OWASP ASVS 4.0](https://github.com/OWASP/ASVS/tree/master/4.0) | CC-BY-SA-4.0 | Derived chapter map keeps the CC BY-SA 4.0 notice; see [OWASP ASVS 4.0 lab map](OWASP-ASVS-4.0-LAB-MAP.md) |
+| [OWASP Testing Project archive](https://archive.owasp.org/index.php/OWASP_Testing_Project) | Archived OWASP wiki content; reference only | Link only; historical methodology, superseded by WSTG and ASVS |
 
 If either source changes its licence, or if a guide is ever quoted at length,
 record it in `platform/backend/app/data/external-datasets.yaml` first, as the
@@ -68,6 +79,24 @@ worth assigning as a warm-up or a wrap-up, not as an assessment.
 |---|---|---|
 | [Copyright & licenses for people who ship code](https://quizbun.fyi/quizzes/copyright-and-licenses-for-people-who-ship-code/) | 51 | MIT's one condition, Apache-2.0's patent grant, what actually triggers AGPL §13, why "no licence" means all rights reserved, SPDX expressions, DCO vs CLA. It is the best short treatment of the rules this repository is itself subject to: PolyForm licence, GPL tools kept reference-only, bundled notices surviving a build. Fits `SWSEC01` and instructor onboarding |
 | [Hollywood hacking: real or nonsense?](https://quizbun.fyi/quizzes/hollywood-hacking-real-or-nonsense/) | 14 | `nmap -sS`, the SSH default port, why `10.2.2.2` implies where the attacker sits, the real SSH1 CRC32 bug, and why "Enhance!" cannot invent detail. A low-stakes way to make `network-0-*` and `windows-1-2` feel concrete |
+
+## Reverse engineering, low-level practice, and curated indexes
+
+Additional reading for learners and lab authors. None of these is an assessed
+path, and none is vendored.
+
+| Resource | Where it fits | Note |
+|---|---|---|
+| [How to start RE/malware analysis?](https://hshrzd.wordpress.com/how-to-start/) | Malware and Forensics tracks; `malware-1-3-ghidra-static-reversing` and the YARA/PE labs | Isolated-VM setup, debugger/disassembler learning, sample-handling cautions. Link only; no explicit blog licence |
+| [wtsxDev/reverse-engineering](https://github.com/wtsxDev/reverse-engineering) | Malware/Forensics learners wanting books, courses, and tool lists | Link only; no licence declared |
+| [j00ru/ctf-tasks](https://github.com/j00ru/ctf-tasks) | Advanced external practice in Windows/Linux exploitation and reverse engineering | Apache-2.0; not hosted, no pwn track or kernel lab environment today |
+| [awesome-pcaptools](https://github.com/caesar0301/awesome-pcaptools) | Network analysis, packet capture, and forensics lab authoring | CC0-1.0; PCAP tooling index |
+| [analysis-tools-dev/static-analysis](https://github.com/analysis-tools-dev/static-analysis) | DevSecOps, Software Security, and Platform Engineering reading; SAST/linter selection | MIT; complements `web-11-6-devsecops-pipeline` and `software-security-3-4-negative-tests-and-evidence` |
+| [awesome-cyber-skills](https://github.com/joe-shenouda/awesome-cyber-skills) | Hands-on environment discovery and competitive/gap review | CC0-1.0; OpenCyberRange listing submission kit is in [Awesome-list submissions](AWESOME-LIST-SUBMISSIONS.md) |
+| [awesome-web-security](https://github.com/qazbnm456/awesome-web-security) | Web-security reading and tooling discovery | CC0-1.0; current README is generated from YAML entries |
+| [awesome-devsecops](https://github.com/devsecops/awesome-devsecops) | DevSecOps tools and training index | CC0-1.0; last pushed May 2024; free/open-source wording needs licence care |
+| [awesome-osint](https://github.com/jivoi/awesome-osint) | OSINT tooling and footprinting background; see [OSINT resources](OSINT-RESOURCES.md) | CC-BY-SA-4.0; link only |
+| [OWASP Testing Project archive](https://archive.owasp.org/index.php/OWASP_Testing_Project) | Historical web-testing methodology background | Use current OWASP WSTG/ASVS and [ASVS lab map](OWASP-ASVS-4.0-LAB-MAP.md) for current mapping |
 
 ## Opportunities and further learning (Career Atlas)
 

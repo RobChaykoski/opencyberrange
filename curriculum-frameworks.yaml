@@ -266,6 +266,9 @@ chapter_defaults:
   API08: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
   API09: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
   API10: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  WAF01: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  WAF02: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
+  WAF03: {primary_competency: web_api, framework_refs: [OWASP_TOP10, OWASP_ASVS]}
   NET00B: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
   NET00C: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}
   NET00D: {primary_competency: network_systems, framework_refs: [NICE, NIST_CSF]}

@@ -98,6 +98,13 @@ OWASP ZAP is a desktop scanner. OCR exposes a first-party scan planner in the
 Tools panel and uses ZAP in the `web-11-11-zap-baseline-triage` Web lab; the
 planner does not bundle or run ZAP. See `docs/ZAP-SCAN-PLANNER.md`.
 
+BunkerWeb is an optional, digest-pinned edge WAF evaluated outside the platform
+Compose project; the platform does not link or redistribute its AGPL-3.0 code.
+See `docs/BUNKERWEB-WAF.md`, `deploy/bunkerweb/`, and the `web-13-*` labs.
+Cloud-security tool categories from the AWS arsenal list are mapped in
+`docs/AWS-SECURITY-TOOLS-COMPANION.md`; static-analysis tooling reading is
+registered in `docs/LEARNING-RESOURCES.md`. Neither adds a runtime dependency.
+
 Nuclei is a template-driven scanner. OCR exposes a first-party Nuclei scan
 planner in the Tools panel that produces a single-target, template-scoped
 command with no OAST callbacks, no update checks, and conservative limits; the
