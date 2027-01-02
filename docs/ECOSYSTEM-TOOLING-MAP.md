@@ -327,3 +327,31 @@ audit events.
 4. Shared CI gates: SonarQube, Dependency-Check, ScanCode, signed artifacts.
 5. Shared network/asset context: NetBox to Ralph, LibreNMS/Oxidized/NAPALM for
    operational evidence, Fleet for endpoint posture.
+
+## Container/runtime tooling evaluation (2027-01-02)
+
+Evaluated ctop, gVisor, Moby, Kong, Rancher and BunkerWeb for fit with the
+Proxmox + Docker/Compose stack and OpenCyberRange.
+
+- **gVisor:** potential opt-in CPU-only sandbox runtime for untrusted
+  OpenCyberRange simulator/parser/benchmark workers. Not for GPU Ollama, ARTEX
+  Docker-socket runners, or core infrastructure. Pilot on OCR-v2 was attempted
+  (runsc release 20261231.0, checksum verified) but blocked by lack of sudo to
+  install `/usr/local/bin/runsc`, update Docker `daemon.json`, and restart
+  Docker; rootless OCI smoke failed (`/proc/self/exe: permission denied`).
+  No runtime change was applied. Requires an admin maintenance window and
+  per-lab compatibility testing before any OCR use.
+- **ctop:** admin-only convenience; installed on VM 1088 only (not on OCR/lab
+  hosts) because it needs Docker socket access. Existing cAdvisor/Grafana/
+  lab-status/Docker Ops remain the monitoring path.
+- **Moby:** Docker Engine is already Moby upstream; no deployment change.
+- **Kong:** deferred; current `ollama-guard` provides path filtering, rate
+  limits, body caps, metrics and optional token auth. Revisit only if API
+  gateway requirements grow.
+- **Rancher:** not applicable; no Kubernetes cluster and no migration planned.
+- **BunkerWeb:** staging-only WAF candidate, not deployed; keep NPM + Authentik
+  + OPNsense/SNI as production edge and pilot only against one low-risk app.
+
+No OCR runtime, edge or orchestrator configuration was changed by this
+evaluation.
+
