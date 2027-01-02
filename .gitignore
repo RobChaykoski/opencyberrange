@@ -11,6 +11,7 @@
 .env.*
 *.env.local
 !**/.env.example
+deploy/monitoring/prometheus/longbox_metrics_token
 
 # Private deployment inventory and local publication index (never publish).
 .local/

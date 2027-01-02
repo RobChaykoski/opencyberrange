@@ -1,0 +1,42 @@
+groups:
+  - name: longbox
+    rules:
+      - alert: LongboxDown
+        expr: up{job="longbox"} == 0
+        for: 5m
+        labels:
+          severity: critical
+          service: longbox
+        annotations:
+          summary: "Longbox production is unreachable"
+          description: "Prometheus cannot scrape Longbox at 172.16.16.55:3100 for 5 minutes."
+
+      - alert: LongboxBackupStale
+        expr: longbox_backup_fresh == 0 and longbox_backup_disabled == 0
+        for: 10m
+        labels:
+          severity: warning
+          service: longbox
+        annotations:
+          summary: "Longbox local backup is stale or failed"
+          description: "Check /api/health and the longbox backup log; last backup age is longbox_backup_age_seconds."
+
+      - alert: LongboxOffsiteStale
+        expr: longbox_offsite_fresh == 0 and longbox_backup_disabled == 0
+        for: 10m
+        labels:
+          severity: warning
+          service: longbox
+        annotations:
+          summary: "Longbox offsite backup is stale or failed"
+          description: "The 04:15 offsite backup timer or Unraid share needs attention."
+
+      - alert: LongboxRestoreDrillOverdue
+        expr: (longbox_restore_drill_age_seconds > 2592000 or longbox_restore_drill_age_seconds < 0) and longbox_backup_disabled == 0
+        for: 1h
+        labels:
+          severity: info
+          service: longbox
+        annotations:
+          summary: "Routine reminder: run a Longbox restore drill"
+          description: "Run npm run restore:drill (or docker exec longbox node /app/scripts/restore-drill.mjs) on production."

@@ -84,3 +84,16 @@ scrape_configs:
         target_label: instance
       - target_label: __address__
         replacement: blackbox:9115
+
+  - job_name: longbox
+    metrics_path: /api/metrics
+    scrape_interval: 60s
+    scrape_timeout: 10s
+    authorization:
+      type: Bearer
+      credentials_file: /etc/prometheus/longbox_metrics_token
+    static_configs:
+      - targets: ["172.16.16.55:3100"]
+        labels:
+          service: longbox
+          environment: production
